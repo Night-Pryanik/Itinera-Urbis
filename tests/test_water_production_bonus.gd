@@ -116,41 +116,42 @@ func _test_data(gdata: Node, state: Dictionary) -> void:
     check(wheel_description.contains("+25%") and wheel_description.contains("only")
             and wheel_description.contains("fresh water"),
             "the technology description must state that the +25% bonus needs water", state)
-    for field in ["production_multiplier", "building_production_multiplier"]:
+    for field in ["profession_production_multiplier"]:
         check(ww.get(field, {}) is Dictionary and not ww.get(field, {}).is_empty(),
                 "the record of the \"%s\" technology must fill %s" % [WATER_TECH, field],
                 state)
 
-    var fw_imp: Dictionary = fw.get("production_multiplier", {})
-    var ww_imp: Dictionary = ww.get("production_multiplier", {})
-    check(not fw_imp.has("vineyard") and not ww_imp.has("vineyard"),
+    # The bonuses target the trades, not the producers.
+    var fw_prof: Dictionary = fw.get("profession_production_multiplier", {})
+    var ww_prof: Dictionary = ww.get("profession_production_multiplier", {})
+    check(not fw_prof.has(str(gdata.get_profession_for_improvement("vineyard")))
+            and not ww_prof.has(str(gdata.get_profession_for_improvement("vineyard"))),
             "the vineyard is dry-farmed: it must appear in no water table", state)
-    check(fw_imp.has("farm") and fw_imp.has("plantation"),
+    check(fw_prof.has("farmer") and fw_prof.has("planter"),
             "both kinds of cultivated plants must be irrigated", state)
-    for imp_id in ["mine", "quarry"]:
-        check(not fw_imp.has(imp_id),
-                "\"%s\" must not get IRRIGATION (it belongs to the water wheel)" % imp_id,
+    for prof_id in ["miner", "quarryman"]:
+        check(not fw_prof.has(prof_id),
+                "\"%s\" must not get IRRIGATION (it belongs to the water wheel)" % prof_id,
                 state)
-        check(ww_imp.has(imp_id),
-                "\"%s\" must get the water wheel bonus" % imp_id, state)
-    var fw_bld: Dictionary = fw.get("building_production_multiplier", {})
-    var ww_bld: Dictionary = ww.get("building_production_multiplier", {})
-    check(fw_bld.has("leatherworker_house"),
+        check(ww_prof.has(prof_id),
+                "\"%s\" must get the water wheel bonus" % prof_id, state)
+    check(fw_prof.has("tanner"),
             "the tanner must get the fresh-water bonus", state)
-    check(not ww_bld.has("forge") and not ww_bld.has("smithing_workshop"),
+    check(fw_prof.has("distiller"),
+            "the distiller must get the fresh-water bonus", state)
+    check(not ww_prof.has("blacksmith"),
             "the water-driven forge gains capacity instead of a speed bonus", state)
-    for building_id in ["bloomery", "smelter"]:
-        check(ww_bld.has(building_id),
-                "\"%s\" must get the water-driven bellows bonus" % building_id, state)
-    check(not fw_bld.has("water_mill") and not ww_bld.has("water_mill"),
+    check(ww_prof.has("smelter"),
+            "the smelter must get the water-driven bellows bonus", state)
+    check(not fw_prof.has("miller") and not ww_prof.has("miller"),
             "the Water Mill must not be paid twice for its wheel", state)
 
 # --- 2. Irrigation rows of the improvements -----------------------------------
 func _test_improvements(gdata: Node, cdata: Node, state: Dictionary) -> void:
-    var fw_imp: Dictionary = gdata.modifiers.get("fresh_water", {}).get(
-            "production_multiplier", {})
+    var fw_prof: Dictionary = gdata.modifiers.get("fresh_water", {}).get(
+            "profession_production_multiplier", {})
     for imp_id in ["farm", "plantation"]:
-        var expected := float(fw_imp.get(imp_id, 1.0))
+        var expected := float(fw_prof.get(str(gdata.get_profession_for_improvement(imp_id)), 1.0))
         check(expected > 1.0,
                 "the irrigation bonus of \"%s\" must be greater than 1" % imp_id, state)
         var dry: float = cdata.get_improvement_production_multiplier(imp_id, false)
@@ -166,13 +167,14 @@ func _test_improvements(gdata: Node, cdata: Node, state: Dictionary) -> void:
         check(dry_rows.is_empty(),
                 "\"%s\": a dry hex must not show any water row" % imp_id, state)
         var irrigated := _rows(wet_rows, WATER_LABEL)
-        if fw_imp.has(imp_id):
+        var prof_id := str(gdata.get_profession_for_improvement(imp_id))
+        if fw_prof.has(prof_id):
             check(irrigated.size() == 1,
                     "\"%s\": a wet hex must show exactly one fresh-water row (got %d)"
                             % [imp_id, irrigated.size()], state)
             if not irrigated.is_empty():
                 check(is_equal_approx(float(irrigated[0].get("multiplier", 0.0)),
-                            float(fw_imp[imp_id])),
+                            float(fw_prof[prof_id])),
                         "\"%s\": the row must carry the multiplier from the data" % imp_id,
                         state)
             check(wet_rows.size() == 1,
@@ -185,8 +187,9 @@ func _test_improvements(gdata: Node, cdata: Node, state: Dictionary) -> void:
 
 # --- 3. The Water Wheel gate --------------------------------------------------
 func _test_water_wheel(gdata: Node, cdata: Node, state: Dictionary) -> void:
-    var ww_imp: Dictionary = _tech_record(gdata, WATER_TECH).get(
-            "production_multiplier", {})
+    var ww_prof: Dictionary = _tech_record(gdata, WATER_TECH).get(
+            "profession_production_multiplier", {})
+    var targets := {"mine": "miner", "quarry": "quarryman"}
     # Water without the technology is irrigation, not motive power.
     for imp_id in ["mine", "quarry"]:
         check(_tech_rows(cdata.get_tech_production_modifiers(imp_id, false, true),
@@ -203,7 +206,8 @@ func _test_water_wheel(gdata: Node, cdata: Node, state: Dictionary) -> void:
                 "\"%s\": a wet hex with the wheel must show exactly one row (got %d)"
                         % [imp_id, wet.size()], state)
         if not wet.is_empty():
-            check(is_equal_approx(float(wet[0].get("multiplier", 0.0)), float(ww_imp[imp_id])),
+            check(is_equal_approx(float(wet[0].get("multiplier", 0.0)),
+                        float(ww_prof[targets[imp_id]])),
                     "\"%s\": the row must carry the water wheel multiplier" % imp_id, state)
             check(str(wet[0].get("label", "")).contains(tech_name),
                     "\"%s\": the row must name the technology that unlocked it" % imp_id, state)
@@ -219,15 +223,15 @@ func _test_water_wheel(gdata: Node, cdata: Node, state: Dictionary) -> void:
             "the mine tooltip must show the water wheel row", state)
     var wet_mult: float = cdata.get_improvement_production_multiplier("mine", true)
     var dry_mult: float = cdata.get_improvement_production_multiplier("mine", false)
-    check(is_equal_approx(wet_mult, dry_mult * float(ww_imp["mine"])),
+    check(is_equal_approx(wet_mult, dry_mult * float(ww_prof["miner"])),
             "the mine output must be multiplied by the water wheel value", state)
 
 # --- 4. City buildings use their own id map -----------------------------------
 func _test_buildings(gdata: Node, cdata: Node, state: Dictionary) -> void:
-    var fw_bld: Dictionary = gdata.modifiers.get("fresh_water", {}).get(
-            "building_production_multiplier", {})
-    var ww_bld: Dictionary = _tech_record(gdata, WATER_TECH).get(
-            "building_production_multiplier", {})
+    var fw_prof: Dictionary = gdata.modifiers.get("fresh_water", {}).get(
+            "profession_production_multiplier", {})
+    var ww_prof: Dictionary = _tech_record(gdata, WATER_TECH).get(
+            "profession_production_multiplier", {})
 
     # The tanner works with water; no technology is needed.
     var tanner: Array = cdata.get_building_production_modifiers("leatherworker_house", true)
@@ -238,11 +242,11 @@ func _test_buildings(gdata: Node, cdata: Node, state: Dictionary) -> void:
         check(str(tanner[0].get("label", "")).contains(WATER_LABEL),
                 "the tanner's row must be the fresh-water row", state)
         check(is_equal_approx(float(tanner[0].get("multiplier", 0.0)),
-                    float(fw_bld["leatherworker_house"])),
+                    float(fw_prof["tanner"])),
                 "the tanner's row must carry the multiplier from the data", state)
     check(is_equal_approx(
                 cdata.get_building_production_multiplier("leatherworker_house", true),
-                float(fw_bld["leatherworker_house"])),
+                float(fw_prof["tanner"])),
             "the tanner's production multiplier must come from fresh_water", state)
     check(cdata.get_building_production_modifiers("leatherworker_house", false).is_empty(),
             "a tanner without water must have no water bonus", state)
@@ -256,7 +260,7 @@ func _test_buildings(gdata: Node, cdata: Node, state: Dictionary) -> void:
                     % bloomery.size(), state)
     if not bloomery.is_empty():
         check(is_equal_approx(float(bloomery[0].get("multiplier", 0.0)),
-                    float(ww_bld["bloomery"])),
+                    float(ww_prof["smelter"])),
                 "the bloomery's row must carry the water wheel multiplier", state)
     check(_tech_rows(cdata.get_building_production_modifiers("bloomery", false),
                 WATER_TECH).is_empty(),

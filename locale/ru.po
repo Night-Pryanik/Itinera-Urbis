@@ -5816,40 +5816,12 @@ msgid "Construction: -10% labor cost"
 msgstr "Строительство: -10% к затратам труда"
 
 msgctxt "modifiers.tech_modifiers.name"
-msgid "Farms, animal mill: +20% production"
-msgstr "Фермы, мельница с животной тягой: +20% к производству"
-
-msgctxt "modifiers.tech_modifiers.name"
-msgid "Farms, plantations: +25% production"
-msgstr "Фермы, плантации: +25% к производству"
-
-msgctxt "modifiers.tech_modifiers.name"
-msgid "Farms: +50% production"
-msgstr "Фермы: +50% к производству"
-
-msgctxt "modifiers.tech_modifiers.name"
 msgid "Fresh water passes through in a chain (up to 3 tiles)"
 msgstr "Передача пресной воды по цепочке (до 3 гексов)"
 
 msgctxt "modifiers.tech_modifiers.name"
 msgid "Fresh water passes through in a chain (up to 4 tiles)"
 msgstr "Передача пресной воды по цепочке (до 4 гексов)"
-
-msgctxt "modifiers.tech_modifiers.name"
-msgid "Mine, quarry, Builder's Yard: +10% production"
-msgstr "Шахта, каменоломня, строительный двор: +10% к производству"
-
-msgctxt "modifiers.tech_modifiers.name"
-msgid "Mine, quarry, bloomery, smelter: +25% production only where fresh water is available"
-msgstr "Шахта, каменоломня, сыродутная печь, плавильня: +25% к производству только при наличии пресной воды"
-
-msgctxt "modifiers.tech_modifiers.name"
-msgid "Mine, quarry: +10% production"
-msgstr "Шахта, каменоломня: +10% к производству"
-
-msgctxt "modifiers.tech_modifiers.name"
-msgid "Plantations: +30% production"
-msgstr "Плантации: +30% к производству"
 
 msgctxt "modifiers.tech_modifiers.name"
 msgid "Reduces the effect of distance from the city on labor cost when building improvements by 20%"
@@ -5862,10 +5834,6 @@ msgstr "Снижает вклад расстояния от города в ст
 msgctxt "modifiers.tech_modifiers.name"
 msgid "Reduces the effect of distance from the city on the outpost fee by 20%"
 msgstr "Снижает вклад расстояния от города в плату за факторию на 20%"
-
-msgctxt "modifiers.tech_modifiers.name"
-msgid "Woodcutter's camp: +10% production"
-msgstr "Лесная делянка: +10% к производству"
 
 msgctxt "priority_names"
 msgid "Best quality"
@@ -8668,8 +8636,8 @@ msgid "Unlocks the recipe for hopped beer."
 msgstr "Открывает рецепт хмелевого пива."
 
 msgctxt "technologies.description"
-msgid "Unlocks the toothed wheel: the gears that pass a rotation on to the working tool.\n+25% to the production of mines, quarries, animal mills, oil mills, oilmaker's, weaver's and silkmaker's houses and weaver's, mason's, carpenter's and jeweler's workshops."
-msgstr "Открывает зубчатое колесо: шестерни, передающие вращение рабочему инструменту.\n+25% к производству шахт и каменоломен, мельниц с животной тягой, маслобоен, домов маслодела, ткача и шелкопряда, а также ткацкой, каменотёсной, плотничьей и ювелирной мастерских."
+msgid "Unlocks the toothed wheel: the gears that pass a rotation on to the working tool.\n+25% to the production of mines, quarries, animal, water and wind mills, oil mills, oilmaker's, weaver's and silkmaker's houses and weaver's, mason's, carpenter's and jeweler's workshops."
+msgstr "Открывает зубчатое колесо: шестерни, передающие вращение рабочему инструменту.\n+25% к производству шахт и каменоломен, животных, водяных и ветряных мельниц, маслобоен, домов маслодела, ткача и шелкопряда, а также ткацкой, каменотёсной, плотничьей и ювелирной мастерских."
 
 msgctxt "technologies.description"
 msgid "Unlocks the use of draft animals to turn millstones."
@@ -10168,10 +10136,6 @@ msgid "Allows sea trade with coastal towns through harbors without a road"
 msgstr "Позволяет торговать по морю с прибрежными городками через пристани без дороги"
 
 msgctxt "modifiers.tech_modifiers.name"
-msgid "Fishing boats: +25% production"
-msgstr "Рыбацкие лодки: +25% к производству"
-
-msgctxt "modifiers.tech_modifiers.name"
 msgid "Reduces the effect of distance from the city on scouting cost by 30%"
 msgstr "Снижает влияние расстояния от города на стоимость разведки на 30%"
 
@@ -10305,10 +10269,6 @@ msgstr "Чеканит монету города из меди, серебра �
 msgid " + %s%% from the Tax Yard"
 msgstr " + %s%% с податного двора"
 
-msgctxt "modifiers.tech_modifiers.name"
-msgid "Assaying: +50% to the Mint's seigniorage"
-msgstr "Пробирное дело: +50% к сеньоражу монетного двора"
-
 msgctxt "technologies.name"
 msgid "Banking"
 msgstr "Банковское дело"
@@ -10336,10 +10296,6 @@ msgstr "Доход от торговли на внутреннем рынке: +
 msgctxt "modifiers.tech_modifiers.name"
 msgid "External-market trade income: +10%"
 msgstr "Доход от торговли на внешнем рынке: +10%"
-
-msgctxt "modifiers.tech_modifiers.name"
-msgid "Mine, quarry, animal mill, oil mill, oilmaker's, weaver's and silkmaker's houses, weaver's, mason's, carpenter's and jeweler's workshops: +25% production"
-msgstr "Шахты, каменоломни, мельницы с животной тягой, маслобойни, дома маслодела, ткача и шелкопряда, мастерские ткача, каменотёса, плотника и ювелира: +25% к производству"
 
 msgid " × %.2f from researched technologies"
 msgstr " × %.2f от изученных технологий"
@@ -11170,3 +11126,132 @@ msgstr "Тканевая одежда"
 msgctxt "product_groups.name"
 msgid "Wool Clothes"
 msgstr "Шерстяная одежда"
+
+
+msgctxt "professions.name"
+msgid "Optician"
+msgstr "Оптик"
+
+msgctxt "professions.description"
+msgid "Grinds glass into lenses and sets them in frames."
+msgstr "Изготавливает стекла для линз и вставляет их в оправы."
+
+msgctxt "professions.flavor"
+msgid "A lens is not made in the furnace: it is ground out of glass that is already clear. The optician takes a piece of glass, cuts and grinds it against abrasives to the curve that bends light, and sets it in a frame — a magnifier for reading, spectacles for the eye that has lost its youth. The craft depends on the glassmaker's melt, but its own skill is the patience of the curve, not the heat of the pot."
+msgstr "Линза не создаётся в печи: её вытачивают из уже прозрачного стекла. Оптик берёт кусок стекла, режет и точит его об абразив до кривой, преломляющей свет, и вставляет в оправу — лупу для чтения, очки для глаза, лишившегося юности. Ремесло зависит от плавки стеклодела, но его собственное мастерство — это терпение кривой, а не жар горна."
+
+msgctxt "professions.name"
+msgid "Silk Maker"
+msgstr "Шелкопряд"
+
+msgctxt "professions.description"
+msgid "Reels silk from cocoons and makes silk cloth."
+msgstr "Размотывает шелк с коконов и изготавливает шелковую ткань."
+
+msgctxt "professions.flavor"
+msgid "Sericulture — raising silkworms and reeling the thread from their cocoons — began in East Asia and spread along the trade routes to the Mediterranean and beyond. The silk maker reels the thread from the cocoon, prepares it for the loom and turns it into cloth; the work is delicate, and the worms must be fed and kept warm through the whole season."
+msgstr "Шелководство — разведение шелкопрядов и размотка шёлка с их коконов — зародилось в Восточной Азии и распространилось по торговым путям до Средиземноморья и дальше. Шелкопряд разматывает шёлк с коконов, готовит его для станка и превращает в ткань; работа деликатна, а червей нужно кормить и поить теплотой весь сезон."
+
+msgctxt "buildings.flavor"
+msgid "Glass is made by melting sand with a flux, and it can be blown into shape while hot. The craft appeared in several ancient regions and travelled with the workers who knew the recipe. A glassmaker's house gives the town vessels and glassware that clay and wood cannot."
+msgstr "Стекло создаётся расплавлением песка с добавкой, и его можно выдувать в форму, пока оно горячее. Ремесло возникло в нескольких древних регионах и распространилось вместе с рабочими, знавшими рецепт. Дом стеклодела даёт городу сосуды и стеклянную посуду, которую глина и древесина не могут дать."
+
+msgctxt "buildings.name"
+msgid "Glass Workshop"
+msgstr "Стеклянная мастерская"
+
+msgctxt "buildings.description"
+msgid "Spins molten glass into a flat crown and cuts it into window panes."
+msgstr "Вращает расплавленное стекло в плоскую корону и разрезает его на оконные стекла."
+
+msgctxt "buildings.flavor"
+msgid "The glass workshop takes the melt a step beyond blowing vessels. A worker gathers a gob, blows it into a globe, transfers it to a pontil rod and sets it spinning in the furnace until centrifugal force opens it into a great flat disc. Radial cuts turn the disc into a stack of clear window panes. The craft needs a steady furnace and a steady hand, and it gives the town the glass that lets daylight into the walls of its buildings."
+msgstr "Стеклянная мастерская проходит один шаг дальше выдувания сосудов. Рабочий берёт порцию стекла, выдувает её в шар, переносит на большую палочку и помещает во вращающуюся печь, где центробежная сила раскрывает её в огромный плоский диск. Радиальные резы превращают диск в стопку прозрачных оконных стёкол. Ремесло требует устойчивой печи и устойчивой руки, и оно даёт городу стекло, которое впускает дневной свет в стены его зданий."
+
+msgctxt "buildings.name"
+msgid "Optical Workshop"
+msgstr "Оптическая мастерская"
+
+msgctxt "buildings.description"
+msgid "Grinds and polishes clear glass into lenses, magnifying glasses and spectacles."
+msgstr "Изготавливает и полирует прозрачное стекло в линзы, лупы и очки."
+
+msgctxt "buildings.flavor"
+msgid "A lens is a curve ground so exactly that it bends light to a point. In the optical workshop, clear glass is cut, ground against abrasives and polished until a curved face magnifies, focuses or corrects; the craft needs a steady hand and a patient eye, and it turns a piece of glass into the instrument that lets a scholar read what the unaided eye cannot."
+msgstr "Линза — это кривая, отточенная настолько точно, что она сгибает свет в точку. В оптической мастерской прозрачное стекло режет, точит об абразив и полирует до тех пор, пока изогнутая поверхность не начинает увеличивать, фокусировать или корректировать; ремесло требует устойчивой руки и терпеливого глаза, и оно превращает кусок стекла в инструмент, который позволяет учёному прочитать то, что глаз без него не может."
+
+msgctxt "technologies.description"
+msgid "Unlocks the optical workshop: ground lenses, magnifying glasses and spectacles for the scholar's work. The later chemistry of flint glass adds the prism, the scholar's finest optical aid."
+msgstr "Открывает оптическую мастерскую: отточенные линзы, лупы и очки для работы учёного. Поздняя химия хрустального стекла добавляет призму — лучший оптический вспомогательный инструмент учёного."
+
+msgctxt "technologies.name"
+msgid "Wire Drawing"
+msgstr "Протяжка проволоки"
+
+msgctxt "technologies.description"
+msgid "+10% production to the blacksmith and the jeweler."
+msgstr "+10% к производству кузнеца и ювелира."
+
+msgctxt "technologies.flavor"
+msgid "A hardened plate with a tapered hole turns a thick metal bar into a thin, even wire: pull the bar through and the wire issues from the far side, smooth and uniform in one length. The draw plate spread through the Middle Ages and gave both the smith and the jeweler a new material — wire for rigging and chains, for the delicate frames and settings of ornaments, and for instruments whose parts could now be cut to a hair's breadth. The steady pull through the plate did what hammering alone never could."
+msgstr "Закалённая пластина с суженным отверстием превращает толстый металлический стержень в тонкую, ровную проволоку: протягивают стержень, и проволока выходит с другой стороны, гладкая и равномерная на всём длине. Протяжная пластина распространилась в Средние века и дала и кузнецу, и ювелиру новый материал — проволоку для рангоута и цепей, для изящных ободьев и креплений украшений и для приборов, детали которых теперь можно было нарезать до ширины волоса. Ровное протягивание через пластину сделало то, чего одно только ударение молотом никогда не могло."
+
+msgctxt "technologies.name"
+msgid "Crown Glass"
+msgstr "Кронглас"
+
+msgctxt "technologies.description"
+msgid "Allows you to build the glass workshop (2 production slots) and upgrade the glassmaker's house into it. Unlocks crown glass: large flat window panes spun from a molten crown."
+msgstr "Позволяет построить стеклянную мастерскую (2 производственных слота) и переоборудовать дом стеклодела в неё. Открывает кронглас: крупные плоские оконные стекла, полученные вращением расплавленной короны."
+
+msgctxt "technologies.flavor"
+msgid "A blown globe, reheated and set spinning on the end of a rod, flings itself open into a flat disc under its own weight. Cut radially from the centre outward, the disc yields a stack of large, clear panes — crown glass, the great window glass of the age. Before it, a window was a mosaic of small leaded quarries or a few thick, greenish sheets; the crown let a wall become a sheet of light, and the craft spread wherever a glasshouse could keep a furnace hot."
+msgstr "Выдутый шар, снова нагретый и помещённый на вращение на конце палочки, раскрывается под собственным весом в плоский диск. Радиальные резы от центра к краю дают стопку крупных прозрачных стёкол — кронглас, большое оконное стекло той эпохи. До него окно было мозаикой мелких стёкол на свинце или несколькими толстыми зелёными листами; коронка позволяла стене стать полотном света, и ремесло распространилось там, где стеклодувная мастерская могла держать печь горячей."
+
+msgctxt "modifiers.tech_modifiers.name"
+msgid "Farmers: +50% production"
+msgstr "Фермеры: +50% к производству"
+
+msgctxt "modifiers.tech_modifiers.name"
+msgid "Planters: +30% production"
+msgstr "Плантаторы: +30% к производству"
+
+msgctxt "modifiers.tech_modifiers.name"
+msgid "Mine, quarry, smelter: +25% production only where fresh water is available"
+msgstr "Шахта, каменоломня, плавильня: +25% к производству только при наличии пресной воды"
+
+msgctxt "modifiers.tech_modifiers.name"
+msgid "Mine, quarry, oilmaker, weaver, silk maker, mason, jeweler, carpenter, miller: +25% production"
+msgstr "Шахта, каменоломня, маслодел, ткач, шелкопряд, каменотёс, ювелир, плотник, мельник: +25% к производству"
+
+msgctxt "modifiers.tech_modifiers.name"
+msgid "Mine, quarry, builder: +10% production"
+msgstr "Шахта, каменоломня, строитель: +10% к производству"
+
+msgctxt "modifiers.tech_modifiers.name"
+msgid "Lumberjack: +10% production"
+msgstr "Лесоруб: +10% к производству"
+
+msgctxt "modifiers.tech_modifiers.name"
+msgid "Farmers, animal mill: +20% production"
+msgstr "Фермеры, мельница с животной тягой: +20% к производству"
+
+msgctxt "modifiers.tech_modifiers.name"
+msgid "Farmers, planters: +25% production"
+msgstr "Фермеры, плантаторы: +25% к производству"
+
+msgctxt "modifiers.tech_modifiers.name"
+msgid "Assaying: +50% to the mint worker's output"
+msgstr "Пробирное дело: +50% к продукции монетчика"
+
+msgctxt "modifiers.tech_modifiers.name"
+msgid "Fishermen: +25% production"
+msgstr "Рыбаки: +25% к производству"
+
+msgctxt "modifiers.tech_modifiers.name"
+msgid "Optician: +10% production"
+msgstr "Оптик: +10% к производству"
+
+msgctxt "modifiers.tech_modifiers.name"
+msgid "Blacksmith and jeweler: +10% production"
+msgstr "Кузнец и ювелир: +10% к производству"

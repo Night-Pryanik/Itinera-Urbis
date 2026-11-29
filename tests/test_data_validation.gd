@@ -32,7 +32,9 @@
 #      all. Every map that names a registry (produces, additional_cost,
 #      cover_chance, terrain_config, production_multiplier, priority_names)
 #      must report a key that is not the id of a declared record, and must stay
-#      silent when the registry is empty.
+#      silent when the registry is empty. The profession-keyed
+#      profession_production_multiplier map is covered here too (the
+#      profession, like the building, is a registry id).
 #   5) Real data/*.json: the validator does not crash, problems correctly
 #      point at the owning product, and non-ASCII in identifiers is absent
 #      (the only exception to the rule "the list of problems on real data is
@@ -67,6 +69,8 @@ func _initialize():
         _test_dict_keys(state)
     if WATCHDOG.wants_case("blacklisted_modifier_buildings"):
         _test_blacklisted_modifier_buildings(state)
+    if WATCHDOG.wants_case("profession_modifier_maps"):
+        _test_profession_modifier_maps(state)
     if WATCHDOG.wants_case("real_data"):
         _test_real_data(state)
     if WATCHDOG.wants_case("localization"):
@@ -654,6 +658,55 @@ func _test_blacklisted_modifier_buildings(state: Dictionary) -> void:
             and _find(bl_problems, "consumption_member", "removed_boat", "@boats_bl").is_empty(),
             "a blacklisted product in consumption members stays silent", state)
     gd.free()
+
+
+# --- 4b) Profession-keyed production multipliers --------------------------
+
+func _test_profession_modifier_maps(state: Dictionary) -> void:
+    var gd = _make_data()
+    gd.raw_data = {
+        "professions": [{"id": "blacksmith", "name": "Blacksmith"}],
+        "buildings": [{"id": "forge", "name": "Forge", "profession": "blacksmith"}],
+        "modifiers": {"tech_modifiers": [{
+            "tech_id": "t_fire",
+            "profession_production_multiplier": {"blacksmith": 1.1},
+        }]},
+    }
+    var validator := DataValidator.new()
+    _check_valid_map_no_key_problems(gd, validator, "a profession-keyed multiplier map belongs to the schema", state)
+
+    # A profession that is not in the professions registry is a misspelling.
+    gd.raw_data["modifiers"] = {"tech_modifiers": [{
+        "tech_id": "t_fire",
+        "profession_production_multiplier": {"typo_prof": 1.1},
+    }]}
+    var problems: Array = validator.validate(gd)
+    var keys: Array = []
+    for problem in _only_unknown_keys(problems):
+        if str(problem.get("field", "")).contains("profession_production_multiplier"):
+            keys.append(problem)
+    check(keys.size() == 1, "only the misspelled profession is reported", state)
+    for problem in keys:
+        check(str(problem.get("ref_id", "")) == "typo_prof",
+                "the profession id itself is highlighted as unknown", state)
+
+    # The same map keyed to a known building still validates: the building-keyed
+    # and profession-keyed maps are independent and both are in the schema.
+    gd.raw_data["modifiers"] = {"tech_modifiers": [{
+        "tech_id": "t_fire",
+        "building_production_multiplier": {"forge": 1.25},
+        "profession_production_multiplier": {"blacksmith": 1.1},
+    }]}
+    problems = validator.validate(gd)
+    _check_valid_map_no_key_problems(gd, validator, "both keyed maps can coexist on one tech", state)
+
+    gd.free()
+
+
+func _check_valid_map_no_key_problems(gd: Node, validator, message: String, state: Dictionary) -> void:
+    var problems: Array = validator.validate(gd)
+    check(_only_unknown_fields(problems).is_empty(), message, state)
+    check(_only_unknown_keys(problems).is_empty(), message, state)
 
 
 # --- 5) Real data: the validator does not crash ---------------------------

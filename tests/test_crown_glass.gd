@@ -125,6 +125,19 @@ func _test_bonus(gd: Node, city: Node) -> void:
     _check(str(workshop.get("profession", "")) == "optician",
         "the optical workshop is worked by the optician")
 
+    # The bonus targets the optician's trade, not the building: one entry reaches
+    # every building the profession works in.
+    var mod_record: Dictionary = {}
+    for entry in gd.modifiers.get("tech_modifiers", []):
+        if str(entry.get("tech_id", "")) == "crown_glass":
+            mod_record = entry
+            break
+    _check(not mod_record.is_empty(), "crown glass has a tech modifier")
+    if not mod_record.is_empty():
+        var prof_mult: Dictionary = mod_record.get("profession_production_multiplier", {})
+        _check(absf(float(prof_mult.get("optician", 1.0)) - 1.1) < 0.0001,
+            "crown glass raises the optician trade by 10%")
+
     # Mastering crown glass improves the optician's lens grinding: the thick
     # bullseye centre of the disc is the finest blank for a lens.
     var saved_techs: Array = city.unlocked_technologies.duplicate()

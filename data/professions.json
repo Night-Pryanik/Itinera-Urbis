@@ -288,6 +288,13 @@
       "description": "Weaves cloth, clothes and carpets from fibers."
     },
     {
+      "id": "silk_maker",
+      "flavor": "Sericulture — raising silkworms and reeling the thread from their cocoons — began in East Asia and spread along the trade routes to the Mediterranean and beyond. The silk maker reels the thread from the cocoon, prepares it for the loom and turns it into cloth; the work is delicate, and the worms must be fed and kept warm through the whole season.",
+      "name": "Silk Maker",
+      "icon": "silk_maker_house.png",
+      "description": "Reels silk from cocoons and makes silk cloth."
+    },
+    {
       "id": "paper_maker",
       "flavor": "Paper was invented in China, where craftsmen beat mulberry and other fibres into pulp, suspended them in water and lifted thin sheets on a screened frame; the technique spread through Asia to the Islamic world and beyond. Makers cooked and macerated plant material, formed sheets, pressed and dried them, producing a cheap, light writing surface that gradually displaced costlier materials. Mills using water power and, later, machines for pulping and forming mass-produced paper transformed scale. The essential operation — fibre in water, sheet on a screen — remained unchanged for centuries.",
       "name": "Paper Maker",

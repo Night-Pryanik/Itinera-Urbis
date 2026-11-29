@@ -1,9 +1,13 @@
 {
   "modifiers": {
-    // The bonus blocks of a source that is NOT a technology. Every block carries
-    // two id maps: production_multiplier for the improvements of the map and
-    // building_production_multiplier for the buildings of the city, so a bonus
-    // may target either kind of producer.
+    // The bonus blocks of a source that is NOT a technology.
+    //
+    // A bonus targets a TRADE wherever it works: the field "profession_production_
+    // multiplier" names a profession, and the bonus reaches every building and map
+    // improvement that profession works in — one entry, without listing the
+    // producers. The building-targeted "building_production_multiplier" is the
+    // exception: a bonus that must not cover the whole trade (a geared mill, a
+    // water-driven bellows) stays keyed to the specific building.
     //
     // The effects of the technologies live in "tech_modifiers": every record there
     // belongs to one technology, and the bonus follows the technology. A record
@@ -16,15 +20,17 @@
     // itself decides whether the hex or the city has water. The vineyard is
     // deliberately absent: its grapes are dry-farmed.
     "fresh_water": {
-      "production_multiplier": { "farm": 1.5, "plantation": 1.5 },
-      "building_production_multiplier": { "leatherworker_house": 1.25, "leatherworker_workshop": 1.25, "distillery": 1.25 }
+      "profession_production_multiplier": {
+        "farmer": 1.5, "planter": 1.5,
+        "tanner": 1.25, "distiller": 1.25
+      }
     },
     "tech_modifiers": [
       {
         "tech_id": "plow",
         "icon": "production_bonus.png",
-        "name": "Farms: +50% production",
-        "production_multiplier": { "farm": 1.5 }
+        "name": "Farmers: +50% production",
+        "profession_production_multiplier": { "farmer": 1.5 }
       },
       {
         "tech_id": "wheel",
@@ -53,8 +59,8 @@
       {
         "tech_id": "calendar",
         "icon": "production_bonus.png",
-        "name": "Plantations: +30% production",
-        "production_multiplier": { "plantation": 1.3 }
+        "name": "Planters: +30% production",
+        "profession_production_multiplier": { "planter": 1.3 }
       },
       {
         // Water as a source of MECHANICAL MOTION: ore washing and stamps at a
@@ -62,13 +68,14 @@
         // needs the running water AND the Water Power technology — unlike
         // irrigation, which needs the water only, and unlike the Water Mill,
         // whose own recipe already encodes the gain from the Water Wheel.
+        // The bonus targets the trades: the miner and the quarryman on the map,
+        // and the smelter in the bloomery and the blast furnace.
         "tech_id": "water_power",
         "icon": "water_chain.png",
-        "name": "Mine, quarry, bloomery, smelter: +25% production only where fresh water is available",
+        "name": "Miner, quarryman, smelter: +25% production only where fresh water is available",
         "requires_water": true,
-        "production_multiplier": { "mine": 1.25, "quarry": 1.25 },
-        "building_production_multiplier": {
-          "bloomery": 1.25, "smelter": 1.25
+        "profession_production_multiplier": {
+          "miner": 1.25, "quarryman": 1.25, "smelter": 1.25
         }
       },
       {
@@ -78,15 +85,21 @@
         // or a human arm may turn the same gears.
         // The hoists of the mine and the quarry are a technology of their own
         // (the hoisting mechanisms): the gears pass the turn on, the winch lifts.
-        // The Hand Mill is not listed either: it is turned by hand.
+        // The bonus targets the trades, so one entry reaches every building of
+        // each: the miner and the quarryman on the map, and the oilmaker, weaver,
+        // silk maker, mason, jeweler and carpenter in their workshops. The gears
+        // drive the miller's trade too, so every mill the miller works in — the
+        // animal mill, the water mill and the windmill — turns with them. The Hand
+        // Mill is not a miller's building: it is turned by hand and has no
+        // profession, so it is left out.
         "tech_id": "cogwheel",
         "icon": "production_bonus.png",
-        "name": "Mine, quarry, animal mill, oil mill, oilmaker's, weaver's and silkmaker's houses, weaver's, mason's, carpenter's and jeweler's workshops: +25% production",
-        "production_multiplier": { "mine": 1.25, "quarry": 1.25 },
-        "building_production_multiplier": {
-          "animal_mill": 1.25, "oilmaker_house": 1.25, "oil_mill": 1.25, "weaver_house": 1.25, "weaver_workshop": 1.25,
-          "silk_maker_house": 1.25, "mason_workshop": 1.25, "jeweler_house": 1.25,
-          "carpenter_workshop": 1.25
+        "name": "Miner, quarryman, oilmaker, weaver, silk maker, mason, jeweler, carpenter, miller: +25% production",
+        "profession_production_multiplier": {
+          "miner": 1.25, "quarryman": 1.25,
+          "oilmaker": 1.25, "weaver": 1.25, "silk_maker": 1.25,
+          "mason": 1.25, "jeweler": 1.25, "carpenter": 1.25,
+          "miller": 1.25
         }
       },
       {
@@ -94,30 +107,35 @@
         // shaft and the stone onto a wall. The gears may turn it, the water may turn
         // it, an animal may walk round it — the hoist itself is the machine. In the
         // Builder's Yard it multiplies the virtual yield that speeds up every build.
+        // The bonus targets the trades: the miner and the quarryman on the map, and
+        // the builder in the Builder's Yard.
         "tech_id": "hoisting_mechanisms",
         "icon": "production_bonus.png",
-        "name": "Mine, quarry, Builder's Yard: +10% production",
-        "production_multiplier": { "mine": 1.1, "quarry": 1.1 },
-        "building_production_multiplier": { "builders_yard": 1.1 }
+        "name": "Miner, quarryman, builder: +10% production",
+        "profession_production_multiplier": {
+          "miner": 1.1, "quarryman": 1.1, "builder": 1.1
+        }
       },
       {
         // The craft of the machine itself: the frame that holds the parts, the
         // crank and the connecting rod that turn one motion into another. The
         // mills get a second run of stones, the forest camp a saw that cuts
-        // without stopping.
+        // without stopping. The saw targets the lumberjack's trade.
         "tech_id": "mechanics",
         "icon": "production_bonus.png",
-        "name": "Woodcutter's camp: +10% production",
-        "production_multiplier": { "lumberjack_hut": 1.1 },
+        "name": "Lumberjack: +10% production",
+        "profession_production_multiplier": { "lumberjack": 1.1 },
         "building_production_slots": { "animal_mill": 1, "water_mill": 1 }
       },
       {
         // Padded rigid shoulder harness: draft horses pull heavier plows, mill
-        // sweeps and road wagons without choking on a throat strap.
+        // sweeps and road wagons without choking on a throat strap. The bonus
+        // targets the farmer's trade on the map; the animal mill is the exception
+        // and stays building-keyed (the other mills are not driven by draft power).
         "tech_id": "horse_collar",
         "icon": "production_bonus.png",
-        "name": "Farms, animal mill: +20% production",
-        "production_multiplier": { "farm": 1.2 },
+        "name": "Farmers, animal mill: +20% production",
+        "profession_production_multiplier": { "farmer": 1.2 },
         "building_production_multiplier": { "animal_mill": 1.2 }
       },
       {
@@ -128,11 +146,12 @@
       },
       {
         // Alternating cereals, pulses, fodder and rested fallow restores soil
-        // fertility on arable farms and cash-crop plantations alike.
+        // fertility on arable farms and cash-crop plantations alike. The bonus
+        // targets the farmer and the planter trades.
         "tech_id": "crop_rotation",
         "icon": "production_bonus.png",
-        "name": "Farms, plantations: +25% production",
-        "production_multiplier": { "farm": 1.25, "plantation": 1.25 }
+        "name": "Farmers, planters: +25% production",
+        "profession_production_multiplier": { "farmer": 1.25, "planter": 1.25 }
       },
       {
         // Blacklisted buildings remain in the map but receive no effect.
@@ -151,10 +170,11 @@
       {
         // The seigniorage of the Mint is scaled by the building's output multiplier, so a
         // staffed assayer with the craft of assaying takes more coin out of every strike.
+        // The bonus targets the mint worker's trade, which works only in the Mint.
         "tech_id": "assaying",
         "icon": "coin_stack.png",
-        "name": "Assaying: +50% to the Mint's seigniorage",
-        "building_production_multiplier": { "mint": 1.5 }
+        "name": "Assaying: +50% to the mint worker's output",
+        "profession_production_multiplier": { "mint_worker": 1.5 }
       },
       {
         "tech_id": "banking",
@@ -196,8 +216,8 @@
       {
         "tech_id": "compass",
         "icon": "production_bonus.png",
-        "name": "Fishing boats: +25% production",
-        "production_multiplier": { "fishing_boats": 1.25 }
+        "name": "Fishermen: +25% production",
+        "profession_production_multiplier": { "fisherman": 1.25 }
       },
       {
         "tech_id": "compass",
@@ -218,11 +238,25 @@
       {
         // The thick centre of a crown-glass disc — the bullseye — is the finest piece of
         // glass in the melt for grinding: a clear, dense blank for a lens. Mastering crown
-        // glass therefore gives the optician a modest boost to lens grinding.
+        // glass therefore gives the optician a modest boost to lens grinding. The bonus
+        // targets the trade, so it reaches every building the optician works in.
         "tech_id": "crown_glass",
         "icon": "production_bonus.png",
-        "name": "Optical workshop: +10% production",
-        "building_production_multiplier": { "optical_workshop": 1.1 }
+        "name": "Optician: +10% production",
+        "profession_production_multiplier": { "optician": 1.1 }
+      },
+      {
+        // Drawing metal through a draw plate gives the smith and the jeweler a thin,
+        // even wire — a material both trades work into their goods. The bonus targets the
+        // trades themselves, so it reaches every building each works in: the forge and its
+        // smithing workshop for the blacksmith, the jeweler's house for the jeweler.
+        "tech_id": "wire_drawing",
+        "icon": "production_bonus.png",
+        "name": "Blacksmith and jeweler: +10% production",
+        "profession_production_multiplier": {
+          "blacksmith": 1.1,
+          "jeweler": 1.1
+        }
       }
     ],
     "terrain_modifiers": [
