@@ -111,7 +111,7 @@
         // the builder in the Builder's Yard.
         "tech_id": "hoisting_mechanisms",
         "icon": "production_bonus.png",
-        "name": "Mine, quarry, builder: +10% production",
+        "name": "Miner, quarryman, builder: +10% production",
         "profession_production_multiplier": {
           "miner": 1.1, "quarryman": 1.1, "builder": 1.1
         }
