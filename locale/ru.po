@@ -11198,15 +11198,15 @@ msgstr "Закалённая пластина с суженным отверст
 
 msgctxt "technologies.name"
 msgid "Crown Glass"
-msgstr "Коронное стекло"
+msgstr "Кронглас"
 
 msgctxt "technologies.description"
 msgid "Allows you to build the glass workshop (2 production slots) and upgrade the glassmaker's house into it. Unlocks crown glass: large flat window panes spun from a molten crown."
-msgstr "Позволяет построить стеклянную мастерскую (2 производственных слота) и переоборудовать дом стеклодела в неё. Открывает коронное стекло: крупные плоские оконные стекла, полученные вращением расплавленной короны."
+msgstr "Позволяет построить стеклянную мастерскую (2 производственных слота) и переоборудовать дом стеклодела в неё. Открывает кронглас: крупные плоские оконные стекла, полученные вращением расплавленной короны."
 
 msgctxt "technologies.flavor"
 msgid "A blown globe, reheated and set spinning on the end of a rod, flings itself open into a flat disc under its own weight. Cut radially from the centre outward, the disc yields a stack of large, clear panes — crown glass, the great window glass of the age. Before it, a window was a mosaic of small leaded quarries or a few thick, greenish sheets; the crown let a wall become a sheet of light, and the craft spread wherever a glasshouse could keep a furnace hot."
-msgstr "Выдутый шар, снова нагретый и помещённый на вращение на конце палочки, раскрывается под собственным весом в плоский диск. Радиальные резы от центра к краю дают стопку крупных прозрачных стёкол — коронное стекло, большое оконное стекло той эпохи. До него окно было мозаикой мелких стёкол на свинце или несколькими толстыми зелёными листами; коронка позволяла стене стать полотном света, и ремесло распространилось там, где стеклодувная мастерская могла держать печь горячей."
+msgstr "Выдутый шар, снова нагретый и помещённый на вращение на конце палочки, раскрывается под собственным весом в плоский диск. Радиальные резы от центра к краю дают стопку крупных прозрачных стёкол — кронглас, большое оконное стекло той эпохи. До него окно было мозаикой мелких стёкол на свинце или несколькими толстыми зелёными листами; коронка позволяла стене стать полотном света, и ремесло распространилось там, где стеклодувная мастерская могла держать печь горячей."
 
 msgctxt "modifiers.tech_modifiers.name"
 msgid "Farmers: +50% production"
