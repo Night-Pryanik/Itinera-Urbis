@@ -906,7 +906,7 @@ func _test_building_scoped_consumption(state: Dictionary) -> void:
             % [amount, spent_canvas], state)
 
     # Priority against a city-wide "all" rule on millstone: excludes water_mill, windmill
-    # and oilmaker_house (3), while the hand_mill miller remains inside "all".
+    # and oilmaker_house (3), while the hand mill (which consumes nothing) remains inside "all".
     var prev_pop: int = _cdata.total_population
     _cdata.total_population = maxi(prev_pop, 6)
     _gdata.consumption_rules.append({
