@@ -587,10 +587,10 @@
       "upgrades_into": "scriptorium"
     },
     {
-      "id": "carpenter_workshop",
-      "name": "Carpenter's Workshop",
+      "id": "carpenter_house",
+      "name": "Carpenter's House",
       "description": "Saws timber into planks for construction and crafts.",
-      "flavor": "A saw turns a log into planks, which are easier to carry and build with than the whole trunk. Woodworking is among the oldest crafts, since wood is abundant and easy to shape. The workshop supplies every other trade that needs timber.",
+      "flavor": "A saw turns a log into planks, which are easier to carry and build with than the whole trunk. Woodworking is among the oldest crafts, since wood is abundant and easy to shape. The carpenter's house supplies every other trade that needs timber.",
       "work_cost": 30,
       "maintenance_cost": 9.0,
       "additional_cost": [ { "wood": 120 } ],
@@ -598,6 +598,21 @@
       "profession": "carpenter",
       "production_slots": 1.0,
       "unlock_tech": "wood_processing",
+      "upgrades_into": "carpenter_workshop",
+      "default_recipes": [ "planks" ]
+    },
+    {
+      "id": "carpenter_workshop",
+      "name": "Carpenter's Workshop",
+      "description": "Saws and turns timber on foot-driven lathes for construction and crafts.",
+      "flavor": "A treadle spins the workpiece with the foot, leaving both hands to guide the chisel. Wood turners used foot-driven lathes in Asia and in the workshops of the Islamic world long before such tools became common elsewhere, shaping round ware, spokes and tool handles. Several lathes and saw benches under one roof let one carpenter prepare far more timber in a day without taking on more hands.",
+      "work_cost": 50,
+      "maintenance_cost": 14.4,
+      "additional_cost": [ { "planks": 150 }, { "@processed_construction_materials": 100 } ],
+      "icon": "carpenter_workshop.png",
+      "profession": "carpenter",
+      "production_slots": 2.0,
+      "unlock_tech": "treadle_lathe",
       "default_recipes": [ "planks" ]
     },
     {

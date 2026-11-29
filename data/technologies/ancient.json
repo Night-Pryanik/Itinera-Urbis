@@ -101,7 +101,7 @@
       "era": "ancient",
       "science_cost": 3.0,
       "icon": "wood_processing.png",
-      "description": "Allows you to build forest plots (logging) and the carpenter's workshop (timber → planks).",
+      "description": "Allows you to build forest plots (logging) and the carpenter's house (timber → planks).",
       "flavor": "Wood is the oldest building material, and with the first axes people learned to fell trees and saw the trunks into planks."
     },
     {

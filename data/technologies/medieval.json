@@ -236,6 +236,16 @@
       "icon": "high_temperature_firing.png",
       "description": "Allows you to build the pottery workshop (2 production slots) and upgrade potter's houses into it.",
       "flavor": "A hotter fire changes the clay itself: the body vitrifies and mineral glazes melt into a skin that holds water. Potters reached such heat in East Asia and in the workshops of the Islamic world long before it became common elsewhere, reading the flame and mixing fluxes from ash and metal oxides. With a kiln that holds the heat through a whole firing, a workshop turns a household craft into a daily trade."
+    },
+    {
+      "id": "treadle_lathe",
+      "name": "Treadle Lathe",
+      "era": "medieval",
+      "science_cost": 5.0,
+      "prerequisites": [ [ "wood_processing", "mechanics" ] ],
+      "icon": "treadle_lathe.png",
+      "description": "Allows you to build the carpenter's workshop (2 production slots) and upgrade carpenter's houses into it.",
+      "flavor": "A bow lathe is worked with one hand on the cord and the other on the chisel. A treadle takes the cord's motion to the foot and leaves both hands on the tool, so the cut is steadier and the piece can be longer. Wood turners in Asia and in the workshops of the Islamic world used foot-driven lathes long before they became common elsewhere; the mechanism turns a carpenter's bench into a workshop trade."
     }
   ]
 }

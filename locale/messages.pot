@@ -3418,6 +3418,10 @@ msgid "Saws timber into planks for construction and crafts."
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "Saws and turns timber on foot-driven lathes for construction and crafts."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "Sews sheets of parchment or paper into books under a leather cover."
 msgstr ""
 
@@ -3499,6 +3503,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Builder's Yard"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Carpenter's House"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -8364,7 +8372,7 @@ msgid "Allows you to build farms."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build forest plots (logging) and the carpenter's workshop (timber → planks)."
+msgid "Allows you to build forest plots (logging) and the carpenter's house (timber → planks)."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -9963,6 +9971,18 @@ msgid "Horizontal foot-treadle looms weave different batches in parallel."
 msgstr ""
 
 msgctxt "technologies.name"
+msgid "Treadle Lathe"
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Allows you to build the carpenter's workshop (2 production slots) and upgrade carpenter's houses into it."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "A bow lathe is worked with one hand on the cord and the other on the chisel. A treadle takes the cord's motion to the foot and leaves both hands on the tool, so the cut is steadier and the piece can be longer. Wood turners in Asia and in the workshops of the Islamic world used foot-driven lathes long before they became common elsewhere; the mechanism turns a carpenter's bench into a workshop trade."
+msgstr ""
+
+msgctxt "technologies.name"
 msgid "Treadle Loom"
 msgstr ""
 
@@ -10718,7 +10738,11 @@ msgid "A library is more than a store of sheets: it keeps knowledge available to
 msgstr ""
 
 msgctxt "buildings.flavor"
-msgid "A saw turns a log into planks, which are easier to carry and build with than the whole trunk. Woodworking is among the oldest crafts, since wood is abundant and easy to shape. The workshop supplies every other trade that needs timber."
+msgid "A saw turns a log into planks, which are easier to carry and build with than the whole trunk. Woodworking is among the oldest crafts, since wood is abundant and easy to shape. The carpenter's house supplies every other trade that needs timber."
+msgstr ""
+
+msgctxt "buildings.flavor"
+msgid "A treadle spins the workpiece with the foot, leaving both hands to guide the chisel. Wood turners used foot-driven lathes in Asia and in the workshops of the Islamic world long before such tools became common elsewhere, shaping round ware, spokes and tool handles. Several lathes and saw benches under one roof let one carpenter prepare far more timber in a day without taking on more hands."
 msgstr ""
 
 msgctxt "buildings.flavor"

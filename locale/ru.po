@@ -3494,6 +3494,10 @@ msgid "Saws timber into planks for construction and crafts."
 msgstr "Распиливает древесину на доски для строительства и ремёсел."
 
 msgctxt "buildings.description"
+msgid "Saws and turns timber on foot-driven lathes for construction and crafts."
+msgstr "Распиливает и вытачивает древесину на ножных токарных станках для строительства и ремёсел."
+
+msgctxt "buildings.description"
 msgid "Sews sheets of parchment or paper into books under a leather cover."
 msgstr "Сшивает листы пергамента или бумаги в книги под кожаным переплётом."
 
@@ -3576,6 +3580,10 @@ msgstr "Дом варщика"
 msgctxt "buildings.name"
 msgid "Builder's Yard"
 msgstr "Строительный двор"
+
+msgctxt "buildings.name"
+msgid "Carpenter's House"
+msgstr "Дом плотника"
 
 msgctxt "buildings.name"
 msgid "Carpenter's Workshop"
@@ -8412,8 +8420,8 @@ msgid "Allows you to build farms."
 msgstr "Позволяет строить фермы."
 
 msgctxt "technologies.description"
-msgid "Allows you to build forest plots (logging) and the carpenter's workshop (timber → planks)."
-msgstr "Даёт возможность строить лесную делянку (добыча древесины) и плотницкую мастерскую (древесина → доски)."
+msgid "Allows you to build forest plots (logging) and the carpenter's house (timber → planks)."
+msgstr "Даёт возможность строить лесную делянку (добыча древесины) и дом плотника (древесина → доски)."
 
 msgctxt "technologies.description"
 msgid "Allows you to build improvements on explored resource hexes outside the Region. Such an outpost needs a road to the city and costs coins on top of labour; the further from the city, the more expensive."
@@ -10011,6 +10019,18 @@ msgid "Horizontal foot-treadle looms weave different batches in parallel."
 msgstr "Горизонтальные станки с ножным переключением галев позволяют ткать разные партии параллельно."
 
 msgctxt "technologies.name"
+msgid "Treadle Lathe"
+msgstr "Ножной токарный станок"
+
+msgctxt "technologies.description"
+msgid "Allows you to build the carpenter's workshop (2 production slots) and upgrade carpenter's houses into it."
+msgstr "Даёт возможность строить плотницкую мастерскую (2 слота производства) и улучшать дома плотника в неё."
+
+msgctxt "technologies.flavor"
+msgid "A bow lathe is worked with one hand on the cord and the other on the chisel. A treadle takes the cord's motion to the foot and leaves both hands on the tool, so the cut is steadier and the piece can be longer. Wood turners in Asia and in the workshops of the Islamic world used foot-driven lathes long before they became common elsewhere; the mechanism turns a carpenter's bench into a workshop trade."
+msgstr "У лукового станка одну руку занимает тетива, другую — стамеска. Педаль передаёт движение тетивы ноге и оставляет обе руки на инструменте, поэтому рез получается ровнее, а заготовку можно взять длиннее. Токари в Азии и в мастерских исламского мира пользовались ножными станками задолго до того, как они стали обычными в других краях; этот механизм превращает верстак плотника в промысел мастерской."
+
+msgctxt "technologies.name"
 msgid "Treadle Loom"
 msgstr "Педальный ткацкий станок"
 
@@ -10793,8 +10813,12 @@ msgid "A library is more than a store of sheets: it keeps knowledge available to
 msgstr "Библиотека — не просто хранилище листов: она сохраняет знание для людей, которые сами его не писали. Собрания создавали храмы, дворцы и учёные во многих частях света. В городе библиотека — место, где написанное знание превращается в науку."
 
 msgctxt "buildings.flavor"
-msgid "A saw turns a log into planks, which are easier to carry and build with than the whole trunk. Woodworking is among the oldest crafts, since wood is abundant and easy to shape. The workshop supplies every other trade that needs timber."
-msgstr "Пила превращает бревно в доски, которые легче возить и строить, чем целый ствол. Обработка дерева — одно из древнейших ремесёл, ведь дерево повсюду и его легко обрабатывать. Мастерская обеспечивает все остальные ремёсла древесиной."
+msgid "A saw turns a log into planks, which are easier to carry and build with than the whole trunk. Woodworking is among the oldest crafts, since wood is abundant and easy to shape. The carpenter's house supplies every other trade that needs timber."
+msgstr "Пила превращает бревно в доски, которые легче возить и строить, чем целый ствол. Обработка дерева — одно из древнейших ремесёл, ведь дерево повсюду и его легко обрабатывать. Дом плотника обеспечивает все остальные ремёсла древесиной."
+
+msgctxt "buildings.flavor"
+msgid "A treadle spins the workpiece with the foot, leaving both hands to guide the chisel. Wood turners used foot-driven lathes in Asia and in the workshops of the Islamic world long before such tools became common elsewhere, shaping round ware, spokes and tool handles. Several lathes and saw benches under one roof let one carpenter prepare far more timber in a day without taking on more hands."
+msgstr "Педаль вращает заготовку ногой, оставляя обе руки свободными для стамески. Токари работали на ножных станках в Азии и в мастерских исламского мира задолго до того, как такие инструменты стали обычными в других краях, — они вытачивали круглую посуду, спицы и рукояти инструментов. Несколько станков и пильных верстаков под одной крышей позволяют одному плотнику заготовить гораздо больше древесины за день, не нанимая дополнительных рабочих."
 
 msgctxt "buildings.flavor"
 msgid "A market is a place where goods change hands regularly rather than by chance encounter. Such meeting places exist in every farming society, from the highlands of the Americas to the river towns of Asia and Africa. The town's market turns trade into a lasting institution."
