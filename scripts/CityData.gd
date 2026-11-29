@@ -3008,19 +3008,58 @@ func _has_building(building_id: String) -> bool:
     return false
 
 # --- THE UPGRADES OF THE BUILDINGS ---
-# A building can have an improved version: the field "upgrades_into" in buildings.json
-# (for example, hand_mill -> animal_mill). The upgrade is an ordinary build in the common pool
+# A building can have one or several improved versions: the field "upgrades_into" in
+# buildings.json holds an id or an array of ids (for example, hand_mill ->
+# [animal_mill, water_mill, windmill]). The upgrade is an ordinary build in the common pool
 # of the labour (build_manager), but during it the building continues to work as usual,
-# and on the completion it is replaced by the improved version with the transfer of the settings
+# and on the completion it is replaced by the chosen version with the transfer of the settings
 # (the recipes of the slots, the priority of the quality; the worker remains bound to the index of the
 # building, therefore the state "working/paused" is transferred by itself).
-# Returns the id of the improved version of the building (the field "upgrades_into") or an empty
-# string, if the building has no improvement.
-func get_building_upgrade_target(building_id: String) -> String:
+# Returns the declared ids of the improved versions in the order of the data.
+func get_building_upgrade_targets(building_id: String) -> Array:
     for b in GameData.buildings:
         if b.get("id", "") == building_id:
-            return String(b.get("upgrades_into", ""))
-    return ""
+            var field = b.get("upgrades_into", "")
+            if field is Array:
+                var ids: Array = []
+                for item in field:
+                    var id := String(item)
+                    if id != "" and not ids.has(id):
+                        ids.append(id)
+                return ids
+            var single := String(field)
+            return [single] if single != "" else []
+    return []
+
+# The first declared target, for the callers that address one id. Buildings with a single
+# upgrade have exactly one; a branching building keeps the order of its data.
+func get_building_upgrade_target(building_id: String) -> String:
+    var ids := get_building_upgrade_targets(building_id)
+    return ids[0] if not ids.is_empty() else ""
+
+# The targets that exist in the data and whose technologies are researched. The choice
+# window offers only these: an upgrade locked behind an unresearched technology is not shown.
+func get_unlocked_building_upgrade_targets(building_id: String) -> Array:
+    var ids: Array = []
+    for item in get_building_upgrade_targets(building_id):
+        var id := String(item)
+        if GameData.get_building_data(id).is_empty():
+            continue
+        if not is_building_unlocked(id):
+            continue
+        ids.append(id)
+    return ids
+
+# The available upgrades of a built building, with the records of the improved versions.
+func get_available_building_upgrades(idx: int) -> Array:
+    if idx < 0 or idx >= city_built_buildings.size():
+        return []
+    var from_id: String = city_built_buildings[idx].get("id", "")
+    var options: Array = []
+    for item in get_unlocked_building_upgrade_targets(from_id):
+        var id := String(item)
+        options.append({"id": id, "data": GameData.get_building_data(id)})
+    return options
 
 # Returns the data of the going upgrade of the building by its index in the city
 # (an empty dictionary, if the upgrade is not going). It proxies the request into build_manager,
@@ -3035,8 +3074,8 @@ func get_building_upgrade_data(idx: int) -> Dictionary:
     return bm.get_building_upgrade_by_index(idx)
 
 # Can the upgrade of the building under the index idx be started:
-# - the building has the field upgrades_into;
-# - the improved version is unlocked by a technology (its unlock_tech is learned);
+# - the building declares at least one improved version (upgrades_into);
+# - at least one of them is unlocked by a technology;
 # - the upgrade of this building is not going yet.
 func can_upgrade_building(idx: int) -> bool:
     if idx < 0 or idx >= city_built_buildings.size():
@@ -3044,34 +3083,35 @@ func can_upgrade_building(idx: int) -> bool:
     var from_id: String = city_built_buildings[idx].get("id", "")
     if from_id == "":
         return false
-    var upgrade_to: String = get_building_upgrade_target(from_id)
-    if upgrade_to == "":
-        return false
-    if not is_building_unlocked(upgrade_to):
+    if get_unlocked_building_upgrade_targets(from_id).is_empty():
         return false
     if not get_building_upgrade_data(idx).is_empty():
         return false
     return true
 
-# Starts the upgrade of the building under the index idx into its improved version.
-# It atomically writes off the additional_cost of the improved version and registers the build of the
-# upgrade in build_manager (or completes the upgrade instantly, if the work_cost of the improved
-# version == 0 or the debug flag "Ignore building requirements" is enabled). It returns
-# { "ok": bool, "reason": String } for the UI.
-func start_building_upgrade(idx: int) -> Dictionary:
+# Starts the upgrade of the building under the index idx. upgrade_to selects one of the
+# declared improved versions; when it is empty the first unlocked one is used (the choice
+# window of the building panel passes the id explicitly). It atomically writes off the
+# additional_cost of the improved version and registers the build of the upgrade in build_manager
+# (or completes it instantly, if work_cost == 0 or "Ignore building requirements" is enabled).
+# Returns { "ok": bool, "reason": String } for the UI.
+func start_building_upgrade(idx: int, upgrade_to: String = "") -> Dictionary:
     if idx < 0 or idx >= city_built_buildings.size():
         return {"ok": false, "reason": tr("Building not found")}
     var from_id: String = city_built_buildings[idx].get("id", "")
-    var upgrade_to: String = get_building_upgrade_target(from_id)
-    if upgrade_to == "":
+    var declared: Array = get_building_upgrade_targets(from_id)
+    if declared.is_empty():
         return {"ok": false, "reason": tr("This building has no improved version")}
+    if upgrade_to == "":
+        var unlocked: Array = get_unlocked_building_upgrade_targets(from_id)
+        if unlocked.is_empty():
+            return {"ok": false, "reason": tr("Research the technology that unlocks an improved version first")}
+        upgrade_to = String(unlocked[0])
+    elif not declared.has(upgrade_to):
+        return {"ok": false, "reason": tr("This building has no such upgrade")}
 
-    var upgrade_data = null
-    for b in GameData.buildings:
-        if b.get("id", "") == upgrade_to:
-            upgrade_data = b
-            break
-    if upgrade_data == null:
+    var upgrade_data = GameData.get_building_data(upgrade_to)
+    if upgrade_data.is_empty():
         return {"ok": false, "reason": tr("Improved building version not found")}
 
     # The improved version must be unlocked by a technology.
@@ -3108,7 +3148,7 @@ func start_building_upgrade(idx: int) -> Dictionary:
                 "col": -1,
                 "bar_color": UI_THEME.color("info"),
                 "bar_offset": 10,
-                "execute": func(): start_building_upgrade(idx),
+                "execute": func(): start_building_upgrade(idx, upgrade_to),
         }):
             emit_signal("city_updated")
             return {"ok": true, "reason": ""}
@@ -3126,7 +3166,7 @@ func start_building_upgrade(idx: int) -> Dictionary:
     if not cost_check["ok"]:
         var missing_names = []
         for m in cost_check.get("missing", []):
-            missing_names.append(str(m))
+            missing_names.append(GameData.format_resource_name(str(m)))
         return {"ok": false, "reason": tr("Missing: ") + ", ".join(missing_names)}
 
     var build_key = bm.start_building_upgrade(idx, from_id, upgrade_to)
@@ -3150,7 +3190,7 @@ func complete_building_upgrade(idx: int, upgrade_to: String) -> bool:
         return false
     var old_bld = city_built_buildings[idx]
     var from_id: String = old_bld.get("id", "")
-    if from_id == "" or get_building_upgrade_target(from_id) != upgrade_to:
+    if from_id == "" or not get_building_upgrade_targets(from_id).has(upgrade_to):
         return false
 
     # The settings of the old version: the selected recipes of the slots and the priority of the quality.

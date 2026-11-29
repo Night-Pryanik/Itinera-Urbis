@@ -47,6 +47,14 @@ msgctxt ""
 msgid "Can be upgraded into:"
 msgstr ""
 
+msgctxt ""
+msgid "Choose an upgrade"
+msgstr ""
+
+msgctxt ""
+msgid "Click to choose one of %d upgrades"
+msgstr ""
+
 msgid "Craft a product"
 msgstr ""
 
@@ -63,6 +71,10 @@ msgstr ""
 
 msgctxt ""
 msgid "Maintenance cost:"
+msgstr ""
+
+msgctxt ""
+msgid "Materials"
 msgstr ""
 
 msgid "Mint"
@@ -101,6 +113,10 @@ msgstr ""
 msgid "Rank %d"
 msgstr ""
 
+msgctxt ""
+msgid "Research the technology that unlocks an improved version first"
+msgstr ""
+
 msgid "Sell to towns"
 msgstr ""
 
@@ -109,6 +125,10 @@ msgstr ""
 
 msgctxt ""
 msgid "The chance that a main river reaching a lake or the sea splits into distributaries at its mouth."
+msgstr ""
+
+msgctxt ""
+msgid "This building has no such upgrade"
 msgstr ""
 
 msgctxt ""

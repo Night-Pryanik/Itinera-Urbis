@@ -59,6 +59,9 @@ func _run() -> void:
     # The upgraded building is present in the city, and the technology of the target is
     # researched — otherwise can_upgrade_building is false and the button is not created.
     city.city_built_buildings = [ {"id": from_id, "slots": ["empty"], "quality_priority": "best"}]
+    # Only this one version is available: the tooltip of a branching upgrade shows
+    # a general phrase instead of the costs, and this test checks the costs.
+    city.unlocked_technologies.clear()
     var unlock_tech := str(target.get("unlock_tech", ""))
     if not unlock_tech.is_empty() and not city.is_tech_unlocked(unlock_tech):
         city.unlocked_technologies.append(unlock_tech)
@@ -204,15 +207,19 @@ func _set_mouse_position(pos: Vector2) -> void:
 func _pick_upgrade_pair(gdata) -> Dictionary:
     for b in gdata.buildings:
         var from_id := str(b.get("id", ""))
-        var to_id := str(b.get("upgrades_into", ""))
-        if from_id.is_empty() or to_id.is_empty():
-            continue
-        for target in gdata.buildings:
-            if str(target.get("id", "")) != to_id:
+        var targets = b.get("upgrades_into", [])
+        if not (targets is Array):
+            targets = [targets]
+        for to_item in targets:
+            var to_id := str(to_item)
+            if to_id.is_empty():
                 continue
-            if target.has("additional_cost"):
-                return {"from": from_id, "target": target}
-            break
+            for target in gdata.buildings:
+                if str(target.get("id", "")) != to_id:
+                    continue
+                if target.has("additional_cost"):
+                    return {"from": from_id, "target": target}
+                break
     return {}
 
 # The first row of a group resource (a label with the composition tooltip) in the content.

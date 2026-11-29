@@ -10,7 +10,7 @@
       "additional_cost": [ { "planks": 30 } ],
       "icon": "hand_mill.png",
       "production_slots": 1.0,
-      "upgrades_into": "animal_mill",
+      "upgrades_into": [ "animal_mill", "water_mill", "windmill" ],
       "default_recipes": [ "grind_grain_hand" ]
     },
     {

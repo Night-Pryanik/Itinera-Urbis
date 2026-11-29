@@ -479,14 +479,19 @@ func _build_building_description(building_id: String) -> void:
     _add_labeled_block(tr("Production slots:"),
             str(int(record.get("production_slots", 0))))
 
-    var upgrade_id := str(record.get("upgrades_into", ""))
-    if upgrade_id != "":
+    var upgrade_ids: Variant = record.get("upgrades_into", [])
+    if not (upgrade_ids is Array):
+        upgrade_ids = [upgrade_ids]
+    var links: Array = []
+    for item in upgrade_ids:
+        var upgrade_id := str(item)
+        if upgrade_id == "" or GameData.get_building_data(upgrade_id).is_empty():
+            continue
+        links.append(_link(GameData.get_building_display_name(upgrade_id),
+                "buildings:" + upgrade_id))
+    if not links.is_empty():
         _add_separator()
-        var upgrade_value := "—"
-        if not GameData.get_building_data(upgrade_id).is_empty():
-            upgrade_value = _link(GameData.get_building_display_name(upgrade_id),
-                    "buildings:" + upgrade_id)
-        _add_labeled_block(tr("Can be upgraded into:"), upgrade_value)
+        _add_labeled_block(tr("Can be upgraded into:"), ", ".join(links))
 
     _add_separator()
     var flavor := str(record.get("flavor", ""))

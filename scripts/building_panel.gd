@@ -91,6 +91,17 @@ var _slot_progress_bars: Dictionary = {}
 # (see _process_upgrade_tooltip).
 var upgrade_tooltip_panel: Panel = null
 var upgrade_tooltip_content: VBoxContainer = null
+# The choice window of a building with several upgrade options. A Control panel, not a
+# Window: it belongs to the layer of the lists of the details panel and must not cut off
+# the tooltips drawn on top of it.
+var upgrade_choice_popup: Panel = null
+# The reason the chosen upgrade could not be started. It is shown inside the choice
+# window: the message line of the city interface lies under the details panel.
+var _upgrade_choice_error: String = ""
+# The improved version a successful upgrade of the shown type is heading for. When
+# the old id disappears from the city, the window follows this one instead of
+# showing an empty "Buildings: 0" page.
+var _upgrade_follow_id: String = ""
 # The building whose upgrade button is under the cursor, and the panel pinned for it.
 var _hovered_upgrade_btn: Button = null
 var _hovered_upgrade_index: int = -1
@@ -242,10 +253,24 @@ func open(building_id_arg: String, data: Dictionary):
     # has not changed").
     _last_panel_state = {}
     _consumption_expanded = false
+    _upgrade_follow_id = ""
+    _close_upgrade_choice()
     _refresh()
     show()
 
 func _refresh():
+    # An upgrade replaces the id in the city. Follow the improved version so that
+    # the window shows the building the player has just built, not an empty page.
+    if _upgrade_follow_id != "":
+        var upgraded_built := false
+        for bld in CityData.city_built_buildings:
+            if bld.get("id", "") == _upgrade_follow_id:
+                upgraded_built = true
+                break
+        if upgraded_built:
+            building_id = _upgrade_follow_id
+            _upgrade_follow_id = ""
+
     # We collect the indices of the built buildings with the required id
     var indices = []
     for idx in range(CityData.city_built_buildings.size()):
@@ -282,8 +307,10 @@ func _refresh():
     _slot_progress_bars.clear()
     # The header buttons are recreated — the tooltip of the upgrade may have
     # stayed hanging (the mouse_exited of a button being removed will not fire),
-    # so we hide it explicitly.
+    # so we hide it explicitly. The choice window points at the old button and is
+    # discarded with it.
     _hide_upgrade_tooltip()
+    _close_upgrade_choice()
     # The popup of the additional ingredient dies with the row it was opened from: its
     # radio buttons point at the buttons of that row.
     for p in popups_list:
@@ -329,12 +356,11 @@ func _refresh():
         header_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         header.add_child(header_label)
 
-        # The "Upgrade" button — next to a building that has an improved version
-        # (the upgrades_into field in buildings.json). It appears after the
-        # technology that opens the improved version has been researched. The
-        # tooltip shows the cost of building the improved version. While the
-        # upgrade is under way the building works as usual, and a progress bar
-        # is displayed instead of the button.
+        # The "Upgrade" button — next to a building with an unlocked improved version
+        # (the upgrades_into field in buildings.json). The tooltip shows the cost of
+        # the first available version; when there are several, the button opens the
+        # choice window. While the upgrade is under way the building works as usual,
+        # and a progress bar is displayed instead of the button.
         var upgrade_data = CityData.get_building_upgrade_data(b_index)
         if not upgrade_data.is_empty():
             # The upgrade of this building is already under way — we show the
@@ -360,7 +386,7 @@ func _refresh():
                 upgrade_btn.pressed.connect(_on_cancel_queued_upgrade_pressed.bind(b_index))
             else:
                 upgrade_btn.icon = _get_toggle_icon("upgrade")
-                upgrade_btn.pressed.connect(_on_upgrade_pressed.bind(b_index))
+                upgrade_btn.pressed.connect(_on_upgrade_pressed.bind(b_index, upgrade_btn))
             # The tooltip with the icons is drawn by a panel of its own on hover
             # (see _on_upgrade_btn_hovered) — the plain tooltip_text is not able
             # to show pictures. The panel sticks after a delay, therefore the mouse_exited
@@ -1040,6 +1066,8 @@ func _get_craft_bar_slot(craft_bar: ProgressBar) -> int:
 # sticking. The panel itself is shown by _process — after UPGRADE_TOOLTIP_DELAY,
 # like the details tooltip of a building on the "Buildings" tab.
 func _on_upgrade_btn_hovered(btn: Button, b_index: int):
+    if upgrade_choice_popup != null and upgrade_choice_popup.visible:
+        return
     if _hovered_upgrade_btn == btn and _hovered_upgrade_index == b_index:
         return
     # We moved from one upgrade button straight onto another: the panel of the
@@ -1069,6 +1097,13 @@ func _process_upgrade_tooltip(delta):
         return
     if not visible:
         _hide_upgrade_tooltip()
+        return
+    # The choice window owns the explanation while it is open: the tooltip must not
+    # come back under the cursor and cover the list of variants.
+    if upgrade_choice_popup != null and upgrade_choice_popup.visible:
+        _hide_upgrade_tooltip()
+        _upgrade_hover_timer = 0.0
+        _upgrade_leave_timer = 0.0
         return
     var mouse_pos := get_viewport().get_mouse_position()
     # The content of the tooltip does not catch the mouse (mouse_filter = IGNORE), so
@@ -1111,9 +1146,9 @@ func _process_upgrade_tooltip(delta):
     else:
         _upgrade_hover_timer = 0.0
 
-# Fills the content of the upgrade tooltip: the header "Upgrade to <icon>
-# "Name"", the labour, the materials line by line ("<icon> Planks x8"), the
-# additional_req condition.
+# Fills the content of the upgrade tooltip. With a single version it shows the cost
+# of that version; with a branching upgrade it names no variant at all — the choice
+# is made in the window that the button opens.
 # Returns false if there is nothing to show.
 func _fill_upgrade_tooltip_content(b_index: int) -> bool:
     # We clear the previous content (remove_child + queue_free — as in
@@ -1125,19 +1160,38 @@ func _fill_upgrade_tooltip_content(b_index: int) -> bool:
     if b_index < 0 or b_index >= CityData.city_built_buildings.size():
         return false
     var from_id: String = CityData.city_built_buildings[b_index].get("id", "")
-    var upgrade_to: String = CityData.get_building_upgrade_target(from_id)
-    if upgrade_to == "":
-        return false
-    var up_data = null
-    for b in GameData.buildings:
-        if b["id"] == upgrade_to:
-            up_data = b
-            break
-    if up_data == null:
+    var targets: Array = CityData.get_unlocked_building_upgrade_targets(from_id)
+    if targets.is_empty():
         return false
 
-    # The header: "Upgrade to" + the icon of the improved building + the name in
-    # quotes.
+    if targets.size() > 1:
+        var title := Label.new()
+        title.text = tr("Choose an upgrade")
+        title.add_theme_font_size_override("font_size", 16)
+        title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        upgrade_tooltip_content.add_child(title)
+        var hint := Label.new()
+        hint.text = tr("Click to choose one of %d upgrades") % targets.size()
+        hint.add_theme_color_override("font_color", UI_THEME.color("text_muted"))
+        hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        upgrade_tooltip_content.add_child(hint)
+        return true
+
+    var upgrade_to := String(targets[0])
+    var up_data: Dictionary = GameData.get_building_data(upgrade_to)
+    if up_data.is_empty():
+        return false
+    upgrade_tooltip_content.add_child(_make_upgrade_details(upgrade_to, up_data))
+    return true
+
+# The rich content of one upgrade: the header "Upgrade to <icon> «Name»", the
+# labour, the materials line by line ("<icon> Planks x8") and the additional_req
+# condition. Used in the tooltip of the upgrade button.
+func _make_upgrade_details(upgrade_to: String, up_data: Dictionary) -> VBoxContainer:
+    var box := VBoxContainer.new()
+    box.add_theme_constant_override("separation", 4)
+    box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
     var header = HBoxContainer.new()
     header.add_theme_constant_override("separation", 6)
     header.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1162,7 +1216,7 @@ func _fill_upgrade_tooltip_content(b_index: int) -> bool:
     name_label.add_theme_font_size_override("font_size", 16)
     name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
     header.add_child(name_label)
-    upgrade_tooltip_content.add_child(header)
+    box.add_child(header)
 
     # The labour — the same as for the actual upgrade (with the construction
     # modifier).
@@ -1172,7 +1226,7 @@ func _fill_upgrade_tooltip_content(b_index: int) -> bool:
         labor_label.text = tr("Work: %d") % work_cost
         labor_label.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
         labor_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        upgrade_tooltip_content.add_child(labor_label)
+        box.add_child(labor_label)
 
     # The materials: a row "<icon> Name xN" for every resource of every batch of
     # additional_cost. The icons and the group references are given by
@@ -1182,7 +1236,7 @@ func _fill_upgrade_tooltip_content(b_index: int) -> bool:
         var products_data = _get_all_resources()
         for bundle in bundles:
             for res_id in bundle:
-                upgrade_tooltip_content.add_child(ui_helpers.make_resource_entry(
+                box.add_child(ui_helpers.make_resource_entry(
                     res_id, products_data, int(bundle[res_id])))
 
     var additional_req = String(up_data.get("additional_req", ""))
@@ -1191,9 +1245,9 @@ func _fill_upgrade_tooltip_content(b_index: int) -> bool:
         req_label.text = tr("Requirement: city access to fresh water") if additional_req == "running_water" else tr("Requirement: ") + additional_req
         req_label.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
         req_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        upgrade_tooltip_content.add_child(req_label)
+        box.add_child(req_label)
 
-    return true
+    return box
 
 # The size, the position and the showing of the tooltip: under the button (as the
 # popups of the recipe selection), with a shift inside the screen at the edges.
@@ -1245,23 +1299,227 @@ func _on_cancel_queued_upgrade_pressed(b_index: int):
         city_ui.set_message(tr("Upgrade cancelled"))
     _refresh()
 
-# The handler of the "Upgrade" button: it starts the upgrade of the building; on
-# failure it shows the reason in the message line of the city interface.
-func _on_upgrade_pressed(b_index: int):
-    var result = CityData.start_building_upgrade(b_index)
+# The handler of the "Upgrade" button: a single available version starts at once,
+# several versions open the choice window.
+func _on_upgrade_pressed(b_index: int, button = null):
+    if b_index < 0 or b_index >= CityData.city_built_buildings.size():
+        return
+    var from_id: String = CityData.city_built_buildings[b_index].get("id", "")
+    var targets: Array = CityData.get_unlocked_building_upgrade_targets(from_id)
+    if targets.is_empty():
+        return
+    if targets.size() > 1:
+        if upgrade_choice_popup != null and upgrade_choice_popup.visible \
+                and int(upgrade_choice_popup.get_meta("upgrade_choice_index", -1)) == b_index:
+            _upgrade_choice_error = ""
+            _close_popup(upgrade_choice_popup)
+            return
+        _upgrade_choice_error = ""
+        if _open_upgrade_choice(b_index, targets, button):
+            _hide_upgrade_tooltip()
+        return
+    _start_building_upgrade(b_index, String(targets[0]))
+
+# Starts a chosen upgrade. On failure the reason is shown both in the HUD and in
+# the choice window, because the message line of the city interface is covered by
+# the details panel. Returns whether the upgrade started.
+func _start_building_upgrade(b_index: int, upgrade_to: String) -> bool:
+    var result = CityData.start_building_upgrade(b_index, upgrade_to)
     if not result.get("ok", false):
+        var reason := String(result.get("reason", ""))
+        _upgrade_choice_error = reason
         var city_ui = get_tree().root.find_child("CityUi", true, false)
         if city_ui and city_ui.has_method("set_message"):
-            city_ui.set_message(String(result.get("reason", "")))
-        return
-    # We rebuild the panel: instead of the button the progress bar of the upgrade
-    # will appear.
+            city_ui.set_message(reason)
+        var main_map = get_tree().root.find_child("MainMap", true, false)
+        if main_map and main_map.has_node("HUD"):
+            var hud = main_map.get_node("HUD")
+            if hud.has_method("show_message"):
+                hud.show_message(reason, GameData.HUD_MESSAGE_IMPORTANT)
+        return false
+    _upgrade_choice_error = ""
+    _upgrade_follow_id = upgrade_to
     # We hide the open popups before rebuilding the slots, so that they do not
     # refer to the elements being removed.
     for p in popups_list:
         if is_instance_valid(p) and p.visible:
             _close_popup(p)
+    _hide_upgrade_tooltip()
     _refresh()
+    return true
+
+# Opens the small list of the available upgrades of one building. The list lives
+# among the lists of the details panel, so Escape and a click outside close it in
+# the same way as a recipe list.
+func _open_upgrade_choice(b_index: int, targets: Array, button = null) -> bool:
+    if targets.size() <= 1:
+        return false
+    if upgrade_choice_popup == null or not is_instance_valid(upgrade_choice_popup):
+        upgrade_choice_popup = Panel.new()
+        upgrade_choice_popup.z_index = LISTS_Z_INDEX + 10
+        add_child(upgrade_choice_popup)
+    upgrade_choice_popup.add_theme_stylebox_override("panel", UI_THEME.panel_inset())
+    for child in upgrade_choice_popup.get_children():
+        upgrade_choice_popup.remove_child(child)
+        child.queue_free()
+
+    var vbox := VBoxContainer.new()
+    vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    vbox.add_theme_constant_override("separation", 6)
+    var title := Label.new()
+    title.text = tr("Choose an upgrade")
+    title.add_theme_font_size_override("font_size", 18)
+    title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    vbox.add_child(title)
+    var scroll := _wrap_popup_scroll(upgrade_choice_popup, vbox, 8)
+    upgrade_choice_popup.set_meta("popup_scroll", scroll)
+    upgrade_choice_popup.set_meta("upgrade_choice_index", b_index)
+
+    for item in targets:
+        var id := String(item)
+        var data: Dictionary = GameData.get_building_data(id)
+        if data.is_empty():
+            continue
+        var option := Button.new()
+        option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        var content := _make_upgrade_option_content(id, data)
+        content.set_anchors_preset(Control.PRESET_FULL_RECT)
+        content.offset_left = 8
+        content.offset_top = 6
+        content.offset_right = -8
+        content.offset_bottom = -6
+        option.add_child(content)
+        content.reset_size()
+        var content_size := content.get_combined_minimum_size()
+        option.custom_minimum_size = Vector2(maxf(240.0, content_size.x + 16.0),
+                maxf(28.0, content_size.y + 12.0))
+        option.set_meta("upgrade_choice_target", id)
+        option.pressed.connect(_on_upgrade_choice_selected.bind(b_index, id))
+        vbox.add_child(option)
+
+    if _upgrade_choice_error != "":
+        var error_label := Label.new()
+        error_label.text = _upgrade_choice_error
+        error_label.add_theme_color_override("font_color", UI_THEME.color("expense"))
+        error_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        error_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        error_label.set_meta("upgrade_choice_error", true)
+        vbox.add_child(error_label)
+
+    var cancel := Button.new()
+    cancel.text = tr("Cancel")
+    cancel.pressed.connect(_on_cancel_upgrade_choice)
+    vbox.add_child(cancel)
+
+    for p in popups_list:
+        if is_instance_valid(p) and p != upgrade_choice_popup and p.visible:
+            _close_popup(p)
+    upgrade_choice_popup.custom_minimum_size.x = 300
+    var opener: Control = button if button is Control and is_instance_valid(button) else null
+    var pos := Vector2(200, 200)
+    if opener != null:
+        pos = opener.global_position + Vector2(0, opener.size.y)
+    _fit_popup_size(upgrade_choice_popup, pos, opener)
+    if opener != null:
+        upgrade_choice_popup.set_meta("opener", opener)
+    elif upgrade_choice_popup.has_meta("opener"):
+        upgrade_choice_popup.remove_meta("opener")
+    if not popups_list.has(upgrade_choice_popup):
+        popups_list.append(upgrade_choice_popup)
+    upgrade_choice_popup.show()
+    open_popup = upgrade_choice_popup
+    # A pinned tooltip would otherwise be rebuilt a moment later while the cursor
+    # still stands on the button, and would cover the list.
+    _on_upgrade_btn_unhovered()
+    _hide_upgrade_tooltip()
+    return true
+
+# One row of the choice window: the name of the improved building, the labour, the
+# materials and the requirement. Every label ignores the mouse so that a click on
+# the row reaches the button underneath.
+func _make_upgrade_option_content(upgrade_to: String, up_data: Dictionary) -> Control:
+    var box := VBoxContainer.new()
+    box.add_theme_constant_override("separation", 2)
+    box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+    var head := HBoxContainer.new()
+    head.add_theme_constant_override("separation", 6)
+    head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    var icon_name := String(up_data.get("icon", ""))
+    if not icon_name.is_empty():
+        var tex = IconRegistry.get_texture(icon_name)
+        if tex:
+            var icon_rect := TextureRect.new()
+            icon_rect.texture = tex
+            icon_rect.custom_minimum_size = Vector2(24, 24)
+            icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+            icon_rect.stretch_mode = TextureRect.STRETCH_SCALE
+            icon_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+            head.add_child(icon_rect)
+    var name_label := Label.new()
+    name_label.text = "«%s»" % up_data.get("name", upgrade_to)
+    name_label.add_theme_font_size_override("font_size", 16)
+    name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    head.add_child(name_label)
+    box.add_child(head)
+
+    var work_cost = int(ceil(float(up_data.get("work_cost", 0)) * MapHelpers.get_construction_cost_mult()))
+    if work_cost > 0:
+        var labor_label := Label.new()
+        labor_label.text = tr("Work: %d") % work_cost
+        labor_label.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
+        labor_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        box.add_child(labor_label)
+
+    var materials: Array = []
+    for bundle in GameData.parse_additional_cost(up_data.get("additional_cost", [])):
+        for res_id in bundle:
+            materials.append("%s ×%d" % [GameData.format_resource_name(String(res_id)), int(bundle[res_id])])
+    if not materials.is_empty():
+        var mat_label := Label.new()
+        mat_label.text = tr("Materials") + ": " + ", ".join(materials)
+        mat_label.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
+        mat_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        box.add_child(mat_label)
+
+    var additional_req := String(up_data.get("additional_req", ""))
+    if additional_req != "":
+        var req_label := Label.new()
+        req_label.text = tr("Requirement: city access to fresh water") if additional_req == "running_water" else tr("Requirement: ") + additional_req
+        req_label.add_theme_color_override("font_color", UI_THEME.color("text_muted"))
+        req_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        box.add_child(req_label)
+    return box
+
+# A choice that fails keeps the window open: the player sees the reason in it and
+# can take another variant. A successful one closes it through _start_building_upgrade.
+func _on_upgrade_choice_selected(b_index: int, upgrade_to: String):
+    if _start_building_upgrade(b_index, upgrade_to):
+        return
+    if b_index < 0 or b_index >= CityData.city_built_buildings.size():
+        return
+    var from_id: String = CityData.city_built_buildings[b_index].get("id", "")
+    var targets: Array = CityData.get_unlocked_building_upgrade_targets(from_id)
+    if targets.size() <= 1:
+        _close_popup(upgrade_choice_popup)
+        return
+    var opener: Control = null
+    if upgrade_choice_popup != null and is_instance_valid(upgrade_choice_popup) \
+            and upgrade_choice_popup.has_meta("opener"):
+        var candidate = upgrade_choice_popup.get_meta("opener")
+        if candidate is Control and is_instance_valid(candidate):
+            opener = candidate
+    _open_upgrade_choice(b_index, targets, opener)
+
+func _on_cancel_upgrade_choice():
+    _upgrade_choice_error = ""
+    _close_popup(upgrade_choice_popup)
+
+func _close_upgrade_choice():
+    _upgrade_choice_error = ""
+    if upgrade_choice_popup != null and is_instance_valid(upgrade_choice_popup) \
+            and upgrade_choice_popup.visible:
+        _close_popup(upgrade_choice_popup)
 
 func _on_slot_button_pressed(_b_index: int, _slot_idx: int, popup, button):
     # Pressing the button of an already open list closes it. _input() leaves the

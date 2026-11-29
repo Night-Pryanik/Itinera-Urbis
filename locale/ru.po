@@ -45,6 +45,14 @@ msgctxt ""
 msgid "Can be upgraded into:"
 msgstr "Можно улучшить в:"
 
+msgctxt ""
+msgid "Choose an upgrade"
+msgstr "Выберите улучшение"
+
+msgctxt ""
+msgid "Click to choose one of %d upgrades"
+msgstr "Вариантов улучшения: %d — нажмите, чтобы выбрать."
+
 msgid "Craft a product"
 msgstr "Изготовить товар"
 
@@ -62,6 +70,10 @@ msgstr "Исторический очерк:"
 msgctxt ""
 msgid "Maintenance cost:"
 msgstr "Стоимость обслуживания:"
+
+msgctxt ""
+msgid "Materials"
+msgstr "Материалы"
 
 msgid "Mint"
 msgstr "Монетный двор"
@@ -99,6 +111,10 @@ msgstr "Профессии"
 msgid "Rank %d"
 msgstr "Ранг %d"
 
+msgctxt ""
+msgid "Research the technology that unlocks an improved version first"
+msgstr "Сначала изучите технологию, открывающую улучшенную версию"
+
 msgid "Sell to towns"
 msgstr "Продать городкам"
 
@@ -108,6 +124,10 @@ msgstr "Продано %d %s (%s) городкам"
 msgctxt ""
 msgid "The chance that a main river reaching a lake or the sea splits into distributaries at its mouth."
 msgstr "Шанс того, что главная река, впадающая в озеро или море, разделится на рукава у устья."
+
+msgctxt ""
+msgid "This building has no such upgrade"
+msgstr "У этого здания нет такого улучшения"
 
 msgctxt ""
 msgid "Unlocked by technology:"
