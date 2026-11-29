@@ -147,6 +147,10 @@ var _inner: Control # a large Control, the size = the whole area of the tree
 var _content: Control # the content of the tree (the columns, the headings of the eras)
 var _columns: Array = [] # [Control, Control, ...] by the columns
 var _tech_nodes: Dictionary = {} # tech_id -> {button, column, row}
+# The Y intervals occupied by the buttons of each column, in the coordinates of _inner.
+# The positions are assigned in rebuild() and do not change between rebuilds, so the
+# corridor search of an arrow reuses them instead of scanning every technology.
+var _occupied_y_by_column: Dictionary = {} # column -> [[y_start, y_end], ...]
 var _arrows_layer: Control # the Control in which _draw draws the arrows
 var _fonts_adjusted: bool = false # the deferred automatic selection of the font has already worked
 var _hovered_tech_id: String = "" # the ID of the technology the cursor is over
@@ -1310,6 +1314,7 @@ func rebuild():
         col.queue_free()
     _columns.clear()
     _tech_nodes.clear()
+    _occupied_y_by_column.clear()
 
     if is_instance_valid(_arrows_layer):
         _arrows_layer.queue_free()
@@ -1376,6 +1381,7 @@ func rebuild():
 
         var techs_in_col: Array = columns.get(c, [])
         var col_count: int = techs_in_col.size()
+        var occupied: Array = []
         for i in range(col_count):
             var tech_id: String = techs_in_col[i]
             var tech_data = _get_tech_data(tech_id)
@@ -1396,6 +1402,9 @@ func rebuild():
                 "column": c,
                 "row": i,
             }
+            var y: float = col_container.position.y + btn.position.y
+            occupied.append([y, y + BUTTON_HEIGHT])
+        _occupied_y_by_column[c] = occupied
 
     # The layer with the arrows — over the columns. z_index here must NOT be set:
     # it would lift the arrows above all the Controls of the canvas layer, including
@@ -2280,19 +2289,9 @@ func _find_free_y_between(parent_col: int, child_col: int, target_y: float) -> f
     # The horizontal segment of the arrow, going from the column parent_col to child_col,
     # physically intersects the intermediate columns. So as not to draw over
     # the buttons, it must pass at a Y free from the buttons in all these columns.
-    # The horizontal segment of the arrow, going from the column parent_col to child_col,
-    # physically intersects the intermediate columns. So as not to draw over
-    # the buttons, it must pass at a Y free from the buttons in all these columns.
     var occupied: Array = [] # [y_start, y_end] of the occupied intervals
     for c in range(parent_col + 1, child_col):
-        var col: Control = _columns[c]
-        for tech_id in _tech_nodes:
-            var entry = _tech_nodes[tech_id]
-            if entry["column"] != c:
-                continue
-            var btn: Button = entry["button"]
-            var y: float = col.position.y + btn.position.y
-            occupied.append([y, y + BUTTON_HEIGHT])
+        occupied.append_array(_occupied_y_by_column.get(c, []))
     if occupied.is_empty():
         # There are no intermediate columns — any Y is free.
         return target_y
