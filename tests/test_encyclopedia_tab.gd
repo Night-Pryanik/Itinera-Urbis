@@ -339,9 +339,9 @@ func _check_hand_mill_description(state: Dictionary, panel: Control, list: VBoxC
     check(str(labels[3].text).contains(tr("Unlocked by technology:"))
             and str(labels[3].text).contains("—"),
             "a building without an unlock is shown with a dash", state)
-    check(str(labels[4].text).contains("[url=professions:miller]")
-            and str(labels[4].text).contains(str(gdata.get_profession_name("miller"))),
-            "the worker is a link with the profession name", state)
+    check(str(labels[4].text).contains(tr("Who works:"))
+            and str(labels[4].text).contains("—"),
+            "the hand mill has no profession and is shown with a dash", state)
     check(str(labels[5].text).contains(tr("Production slots:"))
             and str(labels[5].text).contains("1"),
             "the number of slots comes from the building data", state)
@@ -354,21 +354,6 @@ func _check_hand_mill_description(state: Dictionary, panel: Control, list: VBoxC
             "the historical note comes from the building data", state)
 
     var name_label := panel.get_node_or_null("Body/DetailColumn/NameLabel") as Label
-    var back := panel.get_node_or_null("BackButton") as Button
-    var worker_link := _find_rich(box, "[url=professions:miller]") as RichTextLabel
-    if worker_link != null:
-        worker_link.meta_clicked.emit("professions:miller")
-        check(title != null and str(title.text) == tr("Professions"),
-                "the profession link opens the professions section", state)
-        check(name_label != null
-                and str(name_label.text) == str(gdata.get_profession_name("miller")),
-                "the profession link opens the miller page", state)
-        if back != null:
-            back.pressed.emit()
-            check(title != null and str(title.text) == tr("Buildings"),
-                    "back returns to the buildings section", state)
-            check(name_label != null and str(name_label.text) == mill_name,
-                    "back returns to the hand mill page", state)
 
     var upgrade_link := _find_rich(box, "[url=buildings:animal_mill]") as RichTextLabel
     check(upgrade_link != null, "the upgrade link survives the return", state)

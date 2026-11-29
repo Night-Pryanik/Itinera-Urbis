@@ -93,15 +93,17 @@ func _test_data(gdata: Node, state: Dictionary) -> void:
             "the record needs an icon for the Effects tab", state)
     check(str(gear.get("name", "")) != "",
             "the record needs a caption for the Effects tab", state)
-    # The bonus targets the trades (the main rule); the animal mill is the
-    # building-keyed exception (the gears drive only it, not the other mills).
-    for field in ["profession_production_multiplier", "building_production_multiplier"]:
-        check(gear.get(field, {}) is Dictionary and not gear.get(field, {}).is_empty(),
-                "the record of the \"%s\" technology must fill %s" % [GEAR_TECH, field],
-                state)
+    # The bonus targets the trades (the main rule): a single profession-keyed
+    # map. The gears drive the miller's trade too, so every mill the miller works
+    # in turns with them. No building-keyed map: the animal mill is no exception.
+    var prof: Dictionary = gear.get("profession_production_multiplier", {})
+    check(prof is Dictionary and not prof.is_empty(),
+            "the record of the \"%s\" technology must fill profession_production_multiplier" % GEAR_TECH,
+            state)
+    check(not bool(gear.has("building_production_multiplier")),
+            "the gear bonus must not be building-keyed: the trade is the target", state)
 
     # The map improvements: the miner and the quarryman.
-    var prof: Dictionary = gear.get("profession_production_multiplier", {})
     for prof_id in ["miner", "quarryman"]:
         check(prof.has(prof_id),
                 "\"%s\" must get the gear bonus (the ratchet and the geared winch)" % prof_id,
@@ -110,17 +112,9 @@ func _test_data(gdata: Node, state: Dictionary) -> void:
     for prof_id in ["oilmaker", "weaver", "silk_maker", "mason", "jeweler", "carpenter"]:
         check(prof.has(prof_id),
                 "the \"%s\" trade must get the gear bonus" % prof_id, state)
-
-    # The animal mill is the building-keyed exception; the other mills are not.
-    var bld: Dictionary = gear.get("building_production_multiplier", {})
-    check(bld.has("animal_mill"),
-            "the animal mill must get the gear bonus", state)
-    check(not bld.has("hand_mill"),
-            "the hand mill is turned by hands, not by gears", state)
-    check(not bld.has("water_mill"),
-            "the water mill pays for its wheel through its own recipe", state)
-    check(not bld.has("windmill"),
-            "the windmill pays for its sails through its own recipe", state)
+    # The miller: the gears drive every mill the miller works in.
+    check(prof.has("miller"),
+            "the miller must get the gear bonus (the gears drive every mill)", state)
 
 # --- 2. The technology --------------------------------------------------------
 func _test_technology(gdata: Node, state: Dictionary) -> void:
@@ -211,36 +205,35 @@ func _test_mechanics_do_not_mix(gdata: Node, cdata: Node, state: Dictionary) -> 
             "the mine must multiply the gear bonus and the water bonus (%.4f vs %.4f)"
                     % [mult, gear * water], state)
 
-# --- 5. City buildings use their own id map -----------------------------------
+# --- 5. City buildings reach the gear bonus through the miller's trade --------
 func _test_buildings(gdata: Node, cdata: Node, state: Dictionary) -> void:
-    var bld: Dictionary = _tech_record(gdata, GEAR_TECH).get(
-            "building_production_multiplier", {})
+    var prof: Dictionary = _tech_record(gdata, GEAR_TECH).get(
+            "profession_production_multiplier", {})
+    var gear_mult: float = float(prof.get("miller", 1.0))
     var tech_name: String = str(cdata.get_tech_name(GEAR_TECH))
 
-    var mill: Array = _tech_rows(cdata.get_building_production_modifiers("animal_mill", false),
-            GEAR_TECH)
-    check(mill.size() == 1,
-            "an animal mill with the gears must show exactly one row (got %d)" % mill.size(),
-            state)
-    if not mill.is_empty():
-        check(is_equal_approx(float(mill[0].get("multiplier", 0.0)),
-                    float(bld["animal_mill"])),
-                "the animal mill's row must carry the multiplier from the data", state)
-        check(str(mill[0].get("label", "")).contains(tech_name),
-                "the animal mill's row must name the technology", state)
+    # Every mill the miller works in turns with the gears — the animal mill, the
+    # water mill and the windmill: one profession, one entry, no building-keyed
+    # exception.
+    for mill_id in ["animal_mill", "water_mill", "windmill"]:
+        var mill: Array = _tech_rows(cdata.get_building_production_modifiers(mill_id, false),
+                GEAR_TECH)
+        check(mill.size() == 1,
+                "the %s with the gears must show exactly one row (got %d)" % [mill_id, mill.size()],
+                state)
+        if not mill.is_empty():
+            check(is_equal_approx(float(mill[0].get("multiplier", 0.0)), gear_mult),
+                    "the %s's row must carry the miller multiplier from the data" % mill_id, state)
+            check(str(mill[0].get("label", "")).contains(tech_name),
+                    "the %s's row must name the technology" % mill_id, state)
+        # The gears need no water: the same row without a drop of water.
+        check(is_equal_approx(
+                    cdata.get_building_production_multiplier(mill_id, false), gear_mult),
+                "the %s's production multiplier must come from the gears" % mill_id, state)
 
-    # The gears need no water: the same row without a drop of water.
-    check(is_equal_approx(
-                cdata.get_building_production_multiplier("animal_mill", false),
-                float(bld["animal_mill"])),
-            "the animal mill's production multiplier must come from the gears", state)
-
+    # The hand mill has no profession (it is turned by hand): no gear bonus.
     check(cdata.get_building_production_modifiers("hand_mill", false).is_empty(),
-            "the hand mill is turned by hands, not by gears", state)
-    check(cdata.get_building_production_modifiers("water_mill", false).is_empty(),
-            "the water mill must not receive a second bonus for the same wheel", state)
-    check(cdata.get_building_production_modifiers("windmill", false).is_empty(),
-            "the windmill must not receive a second bonus for its sails", state)
+            "the hand mill has no profession and is turned by hands, not by gears", state)
     check(cdata.get_building_production_modifiers("pottery_workshop", false).is_empty(),
             "a building outside the gear table must get no gear bonus", state)
 

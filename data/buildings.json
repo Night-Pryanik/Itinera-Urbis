@@ -9,7 +9,6 @@
       "maintenance_cost": 3.6,
       "additional_cost": [ { "planks": 30 } ],
       "icon": "hand_mill.png",
-      "profession": "miller",
       "production_slots": 1.0,
       "upgrades_into": "animal_mill",
       "default_recipes": [ "grind_grain_hand" ]

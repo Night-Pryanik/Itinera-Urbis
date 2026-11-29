@@ -728,13 +728,17 @@ func _test_actual_consumption(state: Dictionary, building_id: String) -> void:
 # 6. Building-scoped occupational consumption ("buildings")
 # -------------------------------------------------------
 
-# All four mills employ a miller: the hand mill spends nothing, animal and water mills
-# spend millstones, the windmill spends both millstones and canvas, and the oilmaker's
+# The three powered mills employ a miller: the animal and water mills spend
+# millstones, the windmill spends both millstones and canvas, and the oilmaker's
 # house shares the millstone rule while keeping its own unrestricted supplies.
+# The hand mill is not a miller's building — it is turned by hand and has no
+# profession.
 func _test_building_scoped_consumption(state: Dictionary) -> void:
-    for mill_id in ["hand_mill", "animal_mill", "water_mill", "windmill"]:
+    for mill_id in ["animal_mill", "water_mill", "windmill"]:
         check(str(_gdata.get_profession_for_building(mill_id)) == "miller",
             "\"%s\" must assign the miller profession" % mill_id, state)
+    check(str(_gdata.get_profession_for_building("hand_mill")) == "",
+        "the hand mill is turned by hand and must have no profession", state)
 
     check(_gdata.get_profession_consumption("miller").is_empty(),
         "miller must have no unrestricted consumption rules outside specific buildings", state)

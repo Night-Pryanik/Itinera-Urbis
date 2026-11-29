@@ -87,20 +87,19 @@
         // (the hoisting mechanisms): the gears pass the turn on, the winch lifts.
         // The bonus targets the trades, so one entry reaches every building of
         // each: the miner and the quarryman on the map, and the oilmaker, weaver,
-        // silk maker, mason, jeweler and carpenter in their workshops.
-        // The animal mill is the exception: the gears drive only it, not the other
-        // mills the miller works in, so it stays building-keyed. The Hand Mill is
-        // not listed either: it is turned by hand.
+        // silk maker, mason, jeweler and carpenter in their workshops. The gears
+        // drive the miller's trade too, so every mill the miller works in — the
+        // animal mill, the water mill and the windmill — turns with them. The Hand
+        // Mill is not a miller's building: it is turned by hand and has no
+        // profession, so it is left out.
         "tech_id": "cogwheel",
         "icon": "production_bonus.png",
-        "name": "Mine, quarry, oilmaker, weaver, silk maker, mason, jeweler, carpenter, animal mill: +25% production",
-        "building_production_multiplier": {
-          "animal_mill": 1.25
-        },
+        "name": "Mine, quarry, oilmaker, weaver, silk maker, mason, jeweler, carpenter, miller: +25% production",
         "profession_production_multiplier": {
           "miner": 1.25, "quarryman": 1.25,
           "oilmaker": 1.25, "weaver": 1.25, "silk_maker": 1.25,
-          "mason": 1.25, "jeweler": 1.25, "carpenter": 1.25
+          "mason": 1.25, "jeweler": 1.25, "carpenter": 1.25,
+          "miller": 1.25
         }
       },
       {

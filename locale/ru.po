@@ -8636,8 +8636,8 @@ msgid "Unlocks the recipe for hopped beer."
 msgstr "Открывает рецепт хмелевого пива."
 
 msgctxt "technologies.description"
-msgid "Unlocks the toothed wheel: the gears that pass a rotation on to the working tool.\n+25% to the production of mines, quarries, animal mills, oil mills, oilmaker's, weaver's and silkmaker's houses and weaver's, mason's, carpenter's and jeweler's workshops."
-msgstr "Открывает зубчатое колесо: шестерни, передающие вращение рабочему инструменту.\n+25% к производству шахт и каменоломен, мельниц с животной тягой, маслобоен, домов маслодела, ткача и шелкопряда, а также ткацкой, каменотёсной, плотничьей и ювелирной мастерских."
+msgid "Unlocks the toothed wheel: the gears that pass a rotation on to the working tool.\n+25% to the production of mines, quarries, animal, water and wind mills, oil mills, oilmaker's, weaver's and silkmaker's houses and weaver's, mason's, carpenter's and jeweler's workshops."
+msgstr "Открывает зубчатое колесо: шестерни, передающие вращение рабочему инструменту.\n+25% к производству шахт и каменоломен, животных, водяных и ветряных мельниц, маслобоен, домов маслодела, ткача и шелкопряда, а также ткацкой, каменотёсной, плотничьей и ювелирной мастерских."
 
 msgctxt "technologies.description"
 msgid "Unlocks the use of draft animals to turn millstones."
@@ -11221,8 +11221,8 @@ msgid "Mine, quarry, smelter: +25% production only where fresh water is availabl
 msgstr "Шахта, каменоломня, плавильня: +25% к производству только при наличии пресной воды"
 
 msgctxt "modifiers.tech_modifiers.name"
-msgid "Mine, quarry, oilmaker, weaver, silk maker, mason, jeweler, carpenter, animal mill: +25% production"
-msgstr "Шахта, каменоломня, маслодел, ткач, шелкопряд, каменотёс, ювелир, плотник, мельница с животной тягой: +25% к производству"
+msgid "Mine, quarry, oilmaker, weaver, silk maker, mason, jeweler, carpenter, miller: +25% production"
+msgstr "Шахта, каменоломня, маслодел, ткач, шелкопряд, каменотёс, ювелир, плотник, мельник: +25% к производству"
 
 msgctxt "modifiers.tech_modifiers.name"
 msgid "Mine, quarry, builder: +10% production"
