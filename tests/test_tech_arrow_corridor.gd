@@ -69,6 +69,9 @@ func _run() -> void:
     _check_lane_reservation(tree, state)
     _check_entry_points(tree, state)
     _check_few_bends(tree, state)
+    _check_crossing_avoidance(tree, state)
+    _check_entry_order(tree, state)
+    _check_approach_y(tree, state)
 
     _finish(state)
 
@@ -132,7 +135,7 @@ func _check_arrow_path(tree, state: Dictionary) -> void:
         if ends.is_empty():
             continue
         var path: PackedVector2Array = tree._build_arrow_path(
-            ends[0], ends[1], ends[2], ends[3], {}
+            ends[0], ends[1], ends[2], ends[3], {}, []
         )
         var low: float = minf(ends[0].y, ends[1].y) - tree.BUTTON_HEIGHT
         var high: float = maxf(ends[0].y, ends[1].y) + tree.BUTTON_HEIGHT
@@ -149,7 +152,7 @@ func _check_few_bends(tree, state: Dictionary) -> void:
     # Another arrow has taken the middle lane of the column before the era boundary.
     var used: Dictionary = { 19: { 1: 1 } }
     var path: PackedVector2Array = tree._build_arrow_path(
-        ends[0], ends[1], ends[2], ends[3], used
+        ends[0], ends[1], ends[2], ends[3], used, []
     )
     var verticals: int = 0
     for i in range(1, path.size()):
@@ -184,6 +187,44 @@ func _check_entry_points(tree, state: Dictionary) -> void:
         if y < 100.0 - tree.BUTTON_HEIGHT * 0.5 or y > 100.0 + tree.BUTTON_HEIGHT * 0.5:
             inside = false
     check(inside, "the entry points stay inside the button", state)
+
+func _check_crossing_avoidance(tree, state: Dictionary) -> void:
+    var saved: Dictionary = tree._arrow_lanes_by_column.duplicate(true)
+    tree._arrow_lanes_by_column = { 1: [[100.0, 108.0], [200.0, 208.0]] }
+    var plain: float = tree._choose_crossing_y(1, 140.0, 300.0, {}, [])
+    check(absf(plain - 108.0) <= 0.001,
+        "without a crossing the nearest lane is used (%.1f)" % plain, state)
+
+    var crossing_path: Array = [PackedVector2Array([
+        Vector2(300.0, 50.0), Vector2(300.0, 130.0)
+    ])]
+    var avoided: float = tree._choose_crossing_y(1, 140.0, 300.0, {}, crossing_path)
+    check(absf(avoided - 200.0) <= 0.001,
+        "the lane choice avoids crossing an earlier arrow (%.1f)" % avoided, state)
+    tree._arrow_lanes_by_column = saved
+
+func _check_entry_order(tree, state: Dictionary) -> void:
+    var plans: Array = [
+        {"edge": {"child_id": "crown_glass", "entry_index": 0}, "approach_y": 949.0},
+        {"edge": {"child_id": "crown_glass", "entry_index": 0}, "approach_y": 850.0},
+    ]
+    tree._assign_entry_indices(plans)
+    check(int(plans[1]["edge"]["entry_index"]) == 0 and int(plans[0]["edge"]["entry_index"]) == 1,
+        "the upper incoming arrow gets the upper entry point", state)
+
+func _check_approach_y(tree, state: Dictionary) -> void:
+    var with_turn: PackedVector2Array = PackedVector2Array([
+        Vector2(0.0, 100.0), Vector2(10.0, 100.0), Vector2(10.0, 150.0),
+        Vector2(20.0, 150.0), Vector2(20.0, 200.0), Vector2(30.0, 200.0),
+    ])
+    check(absf(tree._approach_y(with_turn, 3) - 150.0) <= 0.001,
+        "the approach Y is taken before the final turn (%.1f)" % tree._approach_y(with_turn, 3), state)
+
+    var zigzag: PackedVector2Array = PackedVector2Array([
+        Vector2(0.0, 100.0), Vector2(10.0, 100.0), Vector2(10.0, 200.0), Vector2(20.0, 200.0),
+    ])
+    check(absf(tree._approach_y(zigzag, 1) - 200.0) <= 0.001,
+        "a neighbouring-column arrow approaches at the entry (%.1f)" % tree._approach_y(zigzag, 1), state)
 
 # The original full scan over the live nodes, kept here as the reference.
 func _reference_free_y(tree, parent_col: int, child_col: int, target_y: float) -> float:

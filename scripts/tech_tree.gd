@@ -2225,21 +2225,13 @@ func _on_arrows_draw():
     _ensure_relations_maps()
 
     var line_width := 2.0 * _zoom
-    # The free gaps of a column are shared by all the arrows drawn on this hover:
-    # one arrow per gap keeps the lines of a chain distinguishable. Arrows entering the
-    # same button also get separate entry points so their final segments do not merge.
-    var used_lanes: Dictionary = {}
+    # Arrows are planned twice: the first pass finds the Y of the last horizontal run,
+    # so the entry points of the arrows that share a button can be assigned in their
+    # vertical order instead of the order of the dependency data.
     var incoming_total: Dictionary = {}
-    var incoming_seen: Dictionary = {}
+    var edges: Array = []
     for parent_id in _children_map:
-        if not _related_techs.has(parent_id):
-            continue
-        for child_id in _children_map[parent_id]:
-            if not _related_techs.has(child_id) or not _tech_nodes.has(child_id):
-                continue
-            incoming_total[child_id] = int(incoming_total.get(child_id, 0)) + 1
-    for parent_id in _children_map:
-        if not _tech_nodes.has(parent_id):
+        if not _tech_nodes.has(parent_id) or not _related_techs.has(parent_id):
             continue
         var parent_entry = _tech_nodes[parent_id]
         var parent_col: Control = _columns[parent_entry["column"]]
@@ -2249,9 +2241,8 @@ func _on_arrows_draw():
             parent_btn.position.x + parent_btn.size.x,
             parent_btn.position.y + parent_btn.size.y * 0.5
         )
-
         for child_id in _children_map[parent_id]:
-            if not _tech_nodes.has(child_id):
+            if not _tech_nodes.has(child_id) or not _related_techs.has(child_id):
                 continue
             var child_entry = _tech_nodes[child_id]
             var child_col: Control = _columns[child_entry["column"]]
@@ -2261,29 +2252,78 @@ func _on_arrows_draw():
                 child_btn.position.x,
                 child_btn.position.y + child_btn.size.y * 0.5
             )
+            edges.append({
+                "child_id": child_id,
+                "parent_right": parent_right,
+                "child_left": child_left,
+                "parent_col": parent_entry["column"],
+                "child_col": child_entry["column"],
+                "entry_index": 0,
+            })
+            incoming_total[child_id] = int(incoming_total.get(child_id, 0)) + 1
 
-            # On hover we show the arrows, both ends of which enter
-            # the highlighted chain (the parent and the child are a part of the path).
-            var is_related: bool = _related_techs.has(parent_id) and _related_techs.has(child_id)
-            if not is_related:
-                continue
+    var plans: Array = []
+    var probe_lanes: Dictionary = {}
+    var probe_paths: Array = []
+    for edge in edges:
+        var path: PackedVector2Array = _build_arrow_path(
+            edge["parent_right"], edge["child_left"],
+            edge["parent_col"], edge["child_col"], probe_lanes, probe_paths
+        )
+        probe_paths.append(path)
+        plans.append({"edge": edge, "approach_y": _approach_y(path, edge["child_col"] - edge["parent_col"])})
 
-            # We highlight the related arrows with blue.
-            var color: Color = color_hover
+    _assign_entry_indices(plans)
 
-            var total: int = int(incoming_total.get(child_id, 1))
-            var index: int = int(incoming_seen.get(child_id, 0))
-            incoming_seen[child_id] = index + 1
-            child_left.y = _arrow_entry_y(child_left.y, index, total)
+    var used_lanes: Dictionary = {}
+    var drawn_paths: Array = []
+    for plan in plans:
+        var edge: Dictionary = plan["edge"]
+        var child_left: Vector2 = edge["child_left"]
+        child_left.y = _arrow_entry_y(
+            child_left.y, edge["entry_index"], int(incoming_total.get(edge["child_id"], 1))
+        )
+        var points: PackedVector2Array = _build_arrow_path(
+            edge["parent_right"], child_left,
+            edge["parent_col"], edge["child_col"], used_lanes, drawn_paths
+        )
+        drawn_paths.append(points)
+        _arrows_layer.draw_polyline(points, color_hover, line_width, true)
+        _draw_arrow_head(child_left, Vector2(-1, 0), color_hover, line_width)
 
-            # For neighbouring columns — a simple zigzag in the gap between them;
-            # for distant ones — a path through a free gap in each intermediate column.
-            var points := _build_arrow_path(
-                parent_right, child_left,
-                parent_entry["column"], child_entry["column"], used_lanes
-            )
-            _arrows_layer.draw_polyline(points, color, line_width, true)
-            _draw_arrow_head(child_left, Vector2(-1, 0), color, line_width)
+func _approach_y(path: PackedVector2Array, span: int) -> float:
+    # The Y of the run before the final turn into the button. A neighbouring-column
+    # arrow approaches at the entry itself, so all such arrows share the same Y.
+    if span <= 1 or path.size() < 3:
+        return path[path.size() - 1].y
+    var before_entry: int = path.size() - 2
+    var before_turn: int = path.size() - 3
+    if absf(path[before_turn].x - path[before_entry].x) < 0.001:
+        return path[before_turn].y
+    return path[before_entry].y
+
+func _assign_entry_indices(plans: Array) -> void:
+    # Gives the upper incoming arrow the upper entry point of its button. Without this
+    # the arrows keep the order of the dependency data and swap at the button edge.
+    var grouped: Dictionary = {}
+    for i in range(plans.size()):
+        var child_id: String = plans[i]["edge"]["child_id"]
+        if not grouped.has(child_id):
+            grouped[child_id] = []
+        grouped[child_id].append(i)
+    for child_id in grouped:
+        var group: Array = grouped[child_id]
+        if group.size() <= 1:
+            continue
+        for i in range(1, group.size()):
+            var value: int = group[i]
+            var j: int = i - 1
+            while j >= 0 and plans[group[j]]["approach_y"] > plans[value]["approach_y"]:
+                group[j + 1] = group[j]
+                j -= 1
+            group[j + 1] = value
+        for i in range(group.size()):
+            plans[group[i]]["edge"]["entry_index"] = i
 
 func _arrow_entry_y(center_y: float, index: int, total: int) -> float:
     # Spread the arrows that enter the same button along its edge, keeping the first
@@ -2340,30 +2380,59 @@ func _build_free_lanes(occupied: Array) -> Array:
     return lanes
 
 func _free_y_in_column(col: int, target_y: float, used_lanes: Dictionary) -> float:
-    # Reserves one lane of this column for the arrow and returns a Y inside it. Arrows
-    # crossing the same column share the lanes, so they do not run on top of each other.
+    return _choose_crossing_y(col, target_y, -1.0, used_lanes, [])
+
+func _vertical_crossings(x: float, y1: float, y2: float, drawn_paths: Array) -> int:
+    # How many already drawn segments the vertical move from y1 to y2 would cross.
+    var low: float = minf(y1, y2)
+    var high: float = maxf(y1, y2)
+    var hits: int = 0
+    for path in drawn_paths:
+        for i in range(1, path.size()):
+            var a: Vector2 = path[i - 1]
+            var b: Vector2 = path[i]
+            if absf(a.x - b.x) < 0.001:
+                if absf(a.x - x) < 0.001 and maxf(a.y, b.y) >= low and minf(a.y, b.y) <= high:
+                    hits += 1
+            elif (a.x <= x and x <= b.x) or (b.x <= x and x <= a.x):
+                var t: float = (x - a.x) / (b.x - a.x)
+                var y: float = a.y + (b.y - a.y) * t
+                if y >= low and y <= high:
+                    hits += 1
+    return hits
+
+func _choose_crossing_y(col: int, current_y: float, gap_x: float, used_lanes: Dictionary, drawn_paths: Array) -> float:
+    # Reserves one lane of this column for the arrow. The lane is chosen by the smallest
+    # number of crossings with the arrows drawn earlier, then by the shortest vertical
+    # move from the current Y. a gap_x of -1 disables the crossing check.
     var lanes: Array = _arrow_lanes_by_column.get(col, [])
     if lanes.is_empty():
-        return target_y
+        return current_y
     var used: Dictionary = used_lanes.get(col, {})
     if not used_lanes.has(col):
         used_lanes[col] = used
 
     var best_y: float = -1.0
+    var best_hits: int = -1
     var best_dist: float = INF
     var best_count: int = 0
     var best_index: int = -1
     for i in range(lanes.size()):
         var count: int = int(used.get(i, 0))
-        var y: float = clampf(target_y, lanes[i][0], lanes[i][1])
-        var dist: float = absf(y - target_y)
-        if best_index < 0 or count < best_count or (count == best_count and dist < best_dist):
+        var y: float = clampf(current_y, lanes[i][0], lanes[i][1])
+        var hits: int = 0
+        if gap_x >= 0.0:
+            hits = _vertical_crossings(gap_x, current_y, y, drawn_paths)
+        var dist: float = absf(y - current_y)
+        if best_index < 0 or hits < best_hits or (hits == best_hits and count < best_count) \
+                or (hits == best_hits and count == best_count and dist < best_dist):
+            best_hits = hits
             best_count = count
             best_dist = dist
             best_y = y
             best_index = i
     if best_index < 0:
-        return target_y
+        return current_y
 
     used[best_index] = best_count + 1
     if best_count > 0:
@@ -2432,7 +2501,7 @@ func _simplify_arrow_path(points: PackedVector2Array) -> PackedVector2Array:
     result.append(points[points.size() - 1])
     return result
 
-func _build_arrow_path(parent_right: Vector2, child_left: Vector2, parent_col: int, child_col: int, used_lanes: Dictionary) -> PackedVector2Array:
+func _build_arrow_path(parent_right: Vector2, child_left: Vector2, parent_col: int, child_col: int, used_lanes: Dictionary, drawn_paths: Array) -> PackedVector2Array:
     # Builds the polyline of the arrow from the right edge of the parent to the left edge of the child.
     #
     # For neighbouring columns — a simple zigzag: its vertical segment lies in the empty
@@ -2463,8 +2532,8 @@ func _build_arrow_path(parent_right: Vector2, child_left: Vector2, parent_col: i
                 used[kept_lane] = int(used.get(kept_lane, 0)) + 1
                 free_y = current_y
             else:
-                var desired_y: float = lerpf(parent_right.y, child_left.y, float(i + 1) / float(span))
-                free_y = _free_y_in_column(cross_col, desired_y, used_lanes)
+                # Move to the closest free lane that does not cross an arrow drawn earlier.
+                free_y = _choose_crossing_y(cross_col, current_y, gap_x, used_lanes, drawn_paths)
             if free_y < 0.0:
                 # No free level in a column — a single corridor across all the columns.
                 var target_y: float = (parent_right.y + child_left.y) * 0.5
