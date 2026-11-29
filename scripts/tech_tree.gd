@@ -151,6 +151,7 @@ var _tech_nodes: Dictionary = {} # tech_id -> {button, column, row}
 # The positions are assigned in rebuild() and do not change between rebuilds, so the
 # corridor search of an arrow reuses them instead of scanning every technology.
 var _occupied_y_by_column: Dictionary = {} # column -> [[y_start, y_end], ...]
+var _arrow_lanes_by_column: Dictionary = {} # column -> [[y_start, y_end], ...] of the free gaps
 var _arrows_layer: Control # the Control in which _draw draws the arrows
 var _fonts_adjusted: bool = false # the deferred automatic selection of the font has already worked
 var _hovered_tech_id: String = "" # the ID of the technology the cursor is over
@@ -1315,6 +1316,7 @@ func rebuild():
     _columns.clear()
     _tech_nodes.clear()
     _occupied_y_by_column.clear()
+    _arrow_lanes_by_column.clear()
 
     if is_instance_valid(_arrows_layer):
         _arrows_layer.queue_free()
@@ -1405,6 +1407,7 @@ func rebuild():
             var y: float = col_container.position.y + btn.position.y
             occupied.append([y, y + BUTTON_HEIGHT])
         _occupied_y_by_column[c] = occupied
+        _arrow_lanes_by_column[c] = _build_free_lanes(occupied)
 
     # The layer with the arrows — over the columns. z_index here must NOT be set:
     # it would lift the arrows above all the Controls of the canvas layer, including
@@ -2222,6 +2225,19 @@ func _on_arrows_draw():
     _ensure_relations_maps()
 
     var line_width := 2.0 * _zoom
+    # The free gaps of a column are shared by all the arrows drawn on this hover:
+    # one arrow per gap keeps the lines of a chain distinguishable. Arrows entering the
+    # same button also get separate entry points so their final segments do not merge.
+    var used_lanes: Dictionary = {}
+    var incoming_total: Dictionary = {}
+    var incoming_seen: Dictionary = {}
+    for parent_id in _children_map:
+        if not _related_techs.has(parent_id):
+            continue
+        for child_id in _children_map[parent_id]:
+            if not _related_techs.has(child_id) or not _tech_nodes.has(child_id):
+                continue
+            incoming_total[child_id] = int(incoming_total.get(child_id, 0)) + 1
     for parent_id in _children_map:
         if not _tech_nodes.has(parent_id):
             continue
@@ -2255,15 +2271,27 @@ func _on_arrows_draw():
             # We highlight the related arrows with blue.
             var color: Color = color_hover
 
-            # The path of the arrow: for the neighbouring columns — a simple zigzag,
-            # for the distant ones — through a free Y-corridor, so as not to draw
-            # over the buttons of the intermediate columns.
+            var total: int = int(incoming_total.get(child_id, 1))
+            var index: int = int(incoming_seen.get(child_id, 0))
+            incoming_seen[child_id] = index + 1
+            child_left.y = _arrow_entry_y(child_left.y, index, total)
+
+            # For neighbouring columns — a simple zigzag in the gap between them;
+            # for distant ones — a path through a free gap in each intermediate column.
             var points := _build_arrow_path(
                 parent_right, child_left,
-                parent_entry["column"], child_entry["column"]
+                parent_entry["column"], child_entry["column"], used_lanes
             )
             _arrows_layer.draw_polyline(points, color, line_width, true)
             _draw_arrow_head(child_left, Vector2(-1, 0), color, line_width)
+
+func _arrow_entry_y(center_y: float, index: int, total: int) -> float:
+    # Spread the arrows that enter the same button along its edge, keeping the first
+    # and the last one inside the button.
+    if total <= 1:
+        return center_y
+    var spacing: float = minf(16.0 * _zoom, (BUTTON_HEIGHT - 16.0 * _zoom) / float(total - 1))
+    return center_y + (float(index) - float(total - 1) * 0.5) * spacing
 
 func _draw_arrow_head(pos: Vector2, dir: Vector2, color: Color, _line_width: float):
     # A small triangle-arrow at the end of the line.
@@ -2282,96 +2310,181 @@ func _column_gap_x(c: int) -> float:
     return COL_PADDING + c * (BUTTON_WIDTH + COL_GAP) + BUTTON_WIDTH + COL_GAP * 0.5
 
 func _find_free_y_between(parent_col: int, child_col: int, target_y: float) -> float:
-    # Looks for a free Y-level at which there are no buttons in ALL the intermediate columns
-    # (parent_col+1 .. child_col-1). It returns the Y closest to
-    # target_y, or -1, if there is no free level.
-    #
-    # The horizontal segment of the arrow, going from the column parent_col to child_col,
-    # physically intersects the intermediate columns. So as not to draw over
-    # the buttons, it must pass at a Y free from the buttons in all these columns.
+    # The Y closest to target_y that is free of buttons in every intermediate column,
+    # or -1 if there is no such level. Used as the fallback when a per-column route
+    # cannot be built.
     var occupied: Array = [] # [y_start, y_end] of the occupied intervals
     for c in range(parent_col + 1, child_col):
         occupied.append_array(_occupied_y_by_column.get(c, []))
     if occupied.is_empty():
         # There are no intermediate columns — any Y is free.
         return target_y
+    return _nearest_free_y(occupied, target_y)
 
-    # We sort by y_start.
-    occupied.sort()
-
-    # The margin for the thickness of the line (2px) + a small indent, so that the line does not
-    # touch the buttons closely.
+func _build_free_lanes(occupied: Array) -> Array:
+    # The usable Y ranges of the gaps between the buttons of a column (or a set of columns).
+    # The era-heading strip and the bottom indent are outside the columns and are not lanes.
+    var lanes: Array = []
     var margin: float = 4.0 * _zoom
+    var top: float = _col_y()
+    var bottom: float = _content.size.y - COL_PADDING
+    var sorted: Array = occupied.duplicate() # the cache keeps its own order
+    sorted.sort()
+    var cursor: float = top
+    for interval in sorted:
+        if interval[0] - cursor > margin * 2.0:
+            lanes.append([cursor + margin, interval[0] - margin])
+        cursor = max(cursor, interval[1])
+    if bottom - cursor > margin * 2.0:
+        lanes.append([cursor + margin, bottom - margin])
+    return lanes
+
+func _free_y_in_column(col: int, target_y: float, used_lanes: Dictionary) -> float:
+    # Reserves one lane of this column for the arrow and returns a Y inside it. Arrows
+    # crossing the same column share the lanes, so they do not run on top of each other.
+    var lanes: Array = _arrow_lanes_by_column.get(col, [])
+    if lanes.is_empty():
+        return target_y
+    var used: Dictionary = used_lanes.get(col, {})
+    if not used_lanes.has(col):
+        used_lanes[col] = used
+
     var best_y: float = -1.0
     var best_dist: float = INF
-    var cursor: float = 0.0 # the beginning of the current free gap
+    var best_count: int = 0
+    var best_index: int = -1
+    for i in range(lanes.size()):
+        var count: int = int(used.get(i, 0))
+        var y: float = clampf(target_y, lanes[i][0], lanes[i][1])
+        var dist: float = absf(y - target_y)
+        if best_index < 0 or count < best_count or (count == best_count and dist < best_dist):
+            best_count = count
+            best_dist = dist
+            best_y = y
+            best_index = i
+    if best_index < 0:
+        return target_y
 
-    for interval in occupied:
-        var y_start: float = interval[0]
-        var y_end: float = interval[1]
-        if y_start - cursor > margin * 2.0:
-            # The free gap [cursor, y_start] is wide enough.
-            var free_y: float = (cursor + y_start) * 0.5
-            var dist: float = absf(free_y - target_y)
-            if dist < best_dist:
-                best_dist = dist
-                best_y = free_y
-        cursor = max(cursor, y_end)
-
-    # The gap after the last occupied interval — to the end of the tree.
-    if _content.size.y - cursor > margin * 2.0:
-        var free_y: float = (cursor + _content.size.y) * 0.5
-        var dist: float = absf(free_y - target_y)
-        if dist < best_dist:
-            best_y = free_y
-
+    used[best_index] = best_count + 1
+    if best_count > 0:
+        # Every lane is taken: share the least used one with a small offset. The offset
+        # goes towards the side of the lane that still has room.
+        var lane: Array = lanes[best_index]
+        var step: float = 3.0 * _zoom * ceilf(best_count * 0.5)
+        var up: float = minf(best_y + step, lane[1])
+        var down: float = maxf(best_y - step, lane[0])
+        var can_up: bool = up > best_y + 0.001
+        var can_down: bool = down < best_y - 0.001
+        if can_up and can_down:
+            best_y = up if best_count % 2 == 1 else down
+        elif can_up:
+            best_y = up
+        elif can_down:
+            best_y = down
     return best_y
 
-func _build_arrow_path(parent_right: Vector2, child_left: Vector2, parent_col: int, child_col: int) -> PackedVector2Array:
-    # Builds the polyline of the arrow from the right edge of the parent to the left edge of the child.
-    #
-    # For the neighbouring columns (child_col - parent_col == 1) — a simple zigzag:
-    # the vertical segment lies in the empty gap between the columns and does not
-    # intersect the buttons.
-    #
-    
-    #
-    # For the distant columns (child_col - parent_col > 1) — a path through the free
-    # Y-corridor: the vertical segments in the gaps between the columns, the horizontal
-    # segment at a Y free from the buttons in all the intermediate columns.
-    #
-    # There is no free corridor — a fallback to the simple zigzag.
-    if child_col - parent_col <= 1:
-        var mid_x: float = (parent_right.x + child_left.x) * 0.5
-        return PackedVector2Array([
-            parent_right,
-            Vector2(mid_x, parent_right.y),
-            Vector2(mid_x, child_left.y),
-            child_left,
-        ])
+func _lane_for_y(col: int, y: float, used_lanes: Dictionary) -> int:
+    # An unused lane of this column that already contains y. Reusing it lets the arrow
+    # go straight through the column instead of adding a bend at the column gap.
+    var lanes: Array = _arrow_lanes_by_column.get(col, [])
+    var used: Dictionary = used_lanes.get(col, {})
+    for i in range(lanes.size()):
+        if not used.has(i) and y >= lanes[i][0] and y <= lanes[i][1]:
+            return i
+    return -1
 
-    var target_y: float = (parent_right.y + child_left.y) * 0.5
-    var free_y: float = _find_free_y_between(parent_col, child_col, target_y)
-    if free_y < 0.0:
-        # There is no free corridor — a fallback to the simple zigzag.
-        var mid_x: float = (parent_right.x + child_left.x) * 0.5
-        return PackedVector2Array([
-            parent_right,
-            Vector2(mid_x, parent_right.y),
-            Vector2(mid_x, child_left.y),
-            child_left,
-        ])
+func _nearest_free_y(occupied: Array, target_y: float) -> float:
+    # The point closest to target_y inside one of the free gaps. It uses the nearest
+    # point of the gap, not its middle, so a tall empty area above the buttons does not
+    # pull an arrow far from both of its ends.
+    var lanes: Array = _build_free_lanes(occupied)
+    var best_y: float = -1.0
+    var best_dist: float = INF
+    for lane in lanes:
+        var y: float = clampf(target_y, lane[0], lane[1])
+        var dist: float = absf(y - target_y)
+        if dist < best_dist:
+            best_dist = dist
+            best_y = y
+    return best_y
 
-    var gap1_x: float = _column_gap_x(parent_col)
-    var gap2_x: float = _column_gap_x(child_col - 1)
+func _simple_arrow_zigzag(parent_right: Vector2, child_left: Vector2) -> PackedVector2Array:
+    var mid_x: float = (parent_right.x + child_left.x) * 0.5
     return PackedVector2Array([
         parent_right,
-        Vector2(gap1_x, parent_right.y),
-        Vector2(gap1_x, free_y),
-        Vector2(gap2_x, free_y),
-        Vector2(gap2_x, child_left.y),
+        Vector2(mid_x, parent_right.y),
+        Vector2(mid_x, child_left.y),
         child_left,
     ])
+
+func _simplify_arrow_path(points: PackedVector2Array) -> PackedVector2Array:
+    # Drops the points that lie on a straight run: only the turns of the polyline remain.
+    if points.size() < 3:
+        return points
+    var result := PackedVector2Array([points[0]])
+    for i in range(1, points.size() - 1):
+        var prev: Vector2 = result[result.size() - 1]
+        var cur: Vector2 = points[i]
+        var next: Vector2 = points[i + 1]
+        var turn: float = (cur.x - prev.x) * (next.y - cur.y) - (cur.y - prev.y) * (next.x - cur.x)
+        if absf(turn) > 0.001:
+            result.append(cur)
+    result.append(points[points.size() - 1])
+    return result
+
+func _build_arrow_path(parent_right: Vector2, child_left: Vector2, parent_col: int, child_col: int, used_lanes: Dictionary) -> PackedVector2Array:
+    # Builds the polyline of the arrow from the right edge of the parent to the left edge of the child.
+    #
+    # For neighbouring columns — a simple zigzag: its vertical segment lies in the empty
+    # gap between the columns.
+    #
+    # For distant columns the vertical segments lie in the gaps between the columns, and every
+    # horizontal segment crosses one intermediate column at a Y free of its buttons. Choosing
+    # that Y per column keeps the line near the straight path between the ends instead of
+    # lifting it above the whole block of buttons.
+    var span: int = child_col - parent_col
+    if span <= 1:
+        return _simple_arrow_zigzag(parent_right, child_left)
+
+    var points := PackedVector2Array([parent_right])
+    for i in range(span):
+        var gap_x: float = _column_gap_x(parent_col + i)
+        points.append(Vector2(gap_x, points[points.size() - 1].y))
+        if i + 1 < span:
+            var cross_col: int = parent_col + i + 1
+            var current_y: float = points[points.size() - 1].y
+            var kept_lane: int = _lane_for_y(cross_col, current_y, used_lanes)
+            var free_y: float
+            if kept_lane >= 0:
+                # The previous lane is free here too: keep it and go straight on.
+                var used: Dictionary = used_lanes.get(cross_col, {})
+                if not used_lanes.has(cross_col):
+                    used_lanes[cross_col] = used
+                used[kept_lane] = int(used.get(kept_lane, 0)) + 1
+                free_y = current_y
+            else:
+                var desired_y: float = lerpf(parent_right.y, child_left.y, float(i + 1) / float(span))
+                free_y = _free_y_in_column(cross_col, desired_y, used_lanes)
+            if free_y < 0.0:
+                # No free level in a column — a single corridor across all the columns.
+                var target_y: float = (parent_right.y + child_left.y) * 0.5
+                var corridor_y: float = _find_free_y_between(parent_col, child_col, target_y)
+                if corridor_y < 0.0:
+                    return _simple_arrow_zigzag(parent_right, child_left)
+                var first_gap_x: float = _column_gap_x(parent_col)
+                var last_gap_x: float = _column_gap_x(child_col - 1)
+                return PackedVector2Array([
+                    parent_right,
+                    Vector2(first_gap_x, parent_right.y),
+                    Vector2(first_gap_x, corridor_y),
+                    Vector2(last_gap_x, corridor_y),
+                    Vector2(last_gap_x, child_left.y),
+                    child_left,
+                ])
+            points.append(Vector2(gap_x, free_y))
+    points.append(Vector2(points[points.size() - 1].x, child_left.y))
+    points.append(child_left)
+    return _simplify_arrow_path(points)
 
 func _process(_delta: float) -> void:
     # ScrollContainer has no per-pixel scroll signal, so the pinned headings follow the

@@ -64,6 +64,12 @@ func _run() -> void:
             - _reference_free_y(tree, 0, last_col, 100.0)) <= 0.001,
         "the corridor is unchanged after a rebuild", state)
 
+    _check_corridor_target(tree, state)
+    _check_arrow_path(tree, state)
+    _check_lane_reservation(tree, state)
+    _check_entry_points(tree, state)
+    _check_few_bends(tree, state)
+
     _finish(state)
 
 func _cached_interval_count(tree) -> int:
@@ -71,6 +77,113 @@ func _cached_interval_count(tree) -> int:
     for intervals in tree._occupied_y_by_column.values():
         total += intervals.size()
     return total
+
+func _check_corridor_target(tree, state: Dictionary) -> void:
+    var saved: Dictionary = tree._occupied_y_by_column.duplicate(true)
+
+    # The buttons occupy [800, 900], so Y = 700 is free above them. The corridor must
+    # use that Y instead of the middle of the empty space above the band.
+    tree._occupied_y_by_column = { 1: [[800.0, 900.0]] }
+    var above: float = tree._find_free_y_between(0, 2, 700.0)
+    check(absf(above - 700.0) <= 0.001,
+        "the corridor uses the target Y inside a free gap (%.1f)" % above, state)
+
+    # With the target inside the occupied band the line hugs its edge, not the middle
+    # of the empty space above or below the band.
+    var edge: float = tree._find_free_y_between(0, 2, 850.0)
+    check(edge >= 780.0 and edge <= 800.0,
+        "the corridor hugs the occupied band when the target is inside it (%.1f)" % edge, state)
+
+    # The strip of the era headings is not part of the routing area.
+    tree._occupied_y_by_column = { 1: [[200.0, 900.0]] }
+    var in_header: float = tree._find_free_y_between(0, 2, 20.0)
+    var top_edge: float = tree._col_y() + 4.0 * tree._zoom
+    check(absf(in_header - top_edge) <= 0.001,
+        "the corridor does not run through the era headings (%.1f)" % in_header, state)
+
+    tree._occupied_y_by_column = saved
+
+func _arrow_ends(tree, parent_id: String, child_id: String) -> Array:
+    var parent: Dictionary = tree._tech_nodes.get(parent_id)
+    var child: Dictionary = tree._tech_nodes.get(child_id)
+    if parent == null or child == null:
+        return []
+    var parent_col: Control = tree._columns[parent["column"]]
+    var child_col: Control = tree._columns[child["column"]]
+    var parent_btn: Button = parent["button"]
+    var child_btn: Button = child["button"]
+    var parent_right: Vector2 = parent_col.position + Vector2(
+        parent_btn.position.x + parent_btn.size.x,
+        parent_btn.position.y + parent_btn.size.y * 0.5
+    )
+    var child_left: Vector2 = child_col.position + Vector2(
+        child_btn.position.x,
+        child_btn.position.y + child_btn.size.y * 0.5
+    )
+    return [parent_right, child_left, parent["column"], child["column"]]
+
+func _check_arrow_path(tree, state: Dictionary) -> void:
+    var pairs: Array = [
+        ["glassblowing", "mirror_making"],
+        ["mirror_making", "silvered_glass"],
+    ]
+    for pair in pairs:
+        var ends: Array = _arrow_ends(tree, pair[0], pair[1])
+        if ends.is_empty():
+            continue
+        var path: PackedVector2Array = tree._build_arrow_path(
+            ends[0], ends[1], ends[2], ends[3], {}
+        )
+        var low: float = minf(ends[0].y, ends[1].y) - tree.BUTTON_HEIGHT
+        var high: float = maxf(ends[0].y, ends[1].y) + tree.BUTTON_HEIGHT
+        var near_ends: bool = true
+        for point in path:
+            if point.y < low or point.y > high:
+                near_ends = false
+        check(near_ends, "the arrow %s -> %s stays near its ends" % [pair[0], pair[1]], state)
+
+func _check_few_bends(tree, state: Dictionary) -> void:
+    var ends: Array = _arrow_ends(tree, "mirror_making", "silvered_glass")
+    if ends.is_empty():
+        return
+    # Another arrow has taken the middle lane of the column before the era boundary.
+    var used: Dictionary = { 19: { 1: 1 } }
+    var path: PackedVector2Array = tree._build_arrow_path(
+        ends[0], ends[1], ends[2], ends[3], used
+    )
+    var verticals: int = 0
+    for i in range(1, path.size()):
+        if absf(path[i].x - path[i - 1].x) < 0.001:
+            verticals += 1
+    check(verticals <= 2,
+        "the arrow keeps one lane across the era boundary (%d vertical turns)" % verticals, state)
+
+func _check_lane_reservation(tree, state: Dictionary) -> void:
+    var saved: Dictionary = tree._arrow_lanes_by_column.duplicate(true)
+    tree._arrow_lanes_by_column = { 1: [[100.0, 108.0], [200.0, 208.0]] }
+    var used: Dictionary = {}
+    var first: float = tree._free_y_in_column(1, 150.0, used)
+    var second: float = tree._free_y_in_column(1, 150.0, used)
+    check(absf(first - second) > 4.0 * tree._zoom,
+        "two arrows crossing the same column use different lanes (%.1f, %.1f)" % [first, second], state)
+
+    var third: float = tree._free_y_in_column(1, 150.0, used)
+    check(absf(third - first) >= 2.0 * tree._zoom and absf(third - second) >= 2.0 * tree._zoom,
+        "a shared lane keeps the arrows apart (%.1f)" % third, state)
+    tree._arrow_lanes_by_column = saved
+
+func _check_entry_points(tree, state: Dictionary) -> void:
+    var first: float = tree._arrow_entry_y(100.0, 0, 2)
+    var second: float = tree._arrow_entry_y(100.0, 1, 2)
+    check(absf(first - second) >= 8.0 * tree._zoom,
+        "arrows entering one button use separate points (%.1f, %.1f)" % [first, second], state)
+
+    var inside: bool = true
+    for i in range(6):
+        var y: float = tree._arrow_entry_y(100.0, i, 6)
+        if y < 100.0 - tree.BUTTON_HEIGHT * 0.5 or y > 100.0 + tree.BUTTON_HEIGHT * 0.5:
+            inside = false
+    check(inside, "the entry points stay inside the button", state)
 
 # The original full scan over the live nodes, kept here as the reference.
 func _reference_free_y(tree, parent_col: int, child_col: int, target_y: float) -> float:
@@ -88,21 +201,23 @@ func _reference_free_y(tree, parent_col: int, child_col: int, target_y: float) -
         return target_y
     occupied.sort()
     var margin: float = 4.0 * tree._zoom
+    var top: float = tree._col_y()
+    var bottom: float = tree._content.size.y - tree.COL_PADDING
     var best_y: float = -1.0
     var best_dist: float = INF
-    var cursor: float = 0.0
+    var cursor: float = top
     for interval in occupied:
         var y_start: float = interval[0]
         var y_end: float = interval[1]
         if y_start - cursor > margin * 2.0:
-            var free_y: float = (cursor + y_start) * 0.5
+            var free_y: float = clampf(target_y, cursor + margin, y_start - margin)
             var dist: float = absf(free_y - target_y)
             if dist < best_dist:
                 best_dist = dist
                 best_y = free_y
         cursor = max(cursor, y_end)
-    if tree._content.size.y - cursor > margin * 2.0:
-        var free_y: float = (cursor + tree._content.size.y) * 0.5
+    if bottom - cursor > margin * 2.0:
+        var free_y: float = clampf(target_y, cursor + margin, bottom - margin)
         var dist: float = absf(free_y - target_y)
         if dist < best_dist:
             best_y = free_y
