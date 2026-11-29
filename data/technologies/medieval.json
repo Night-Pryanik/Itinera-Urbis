@@ -253,6 +253,7 @@
       "era": "medieval",
       "science_cost": 5.0,
       "prerequisites": [ [ "wood_processing", "water_power" ] ],
+      "icon": "water_sawmill.png",
       "description": "+20% to the production of the woodcutter's camp only where fresh water is available.",
       "flavor": "A stream turns the wheel, the crank drives a frame of saws, and the log creeps forward on its own carriage: one millrace does the work of a pit of sawyers. Water-driven saws were already at work in the Roman world, and medieval millwrights set the same linkage beside timber streams from East Asia to the Islamic world and Europe. Where the forest met a running wheel, wood could be cut without tiring a single arm."
     }
