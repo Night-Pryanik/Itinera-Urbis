@@ -1,11 +1,13 @@
 # Headless regression test for the wire drawing technology.
 #
 # Wire drawing is a medieval technology (prerequisite: metallurgy) that speeds up
-# the two metalworking professions that work wire into goods: the blacksmith (in
-# the forge and its smithing workshop upgrade) and the jeweler (in the jeweler's
-# house). The test checks the technology, its prerequisite, the modifier record
-# and the resulting +10% production multiplier on every building these professions
-# work in.
+# the two metalworking trades that work wire into goods: the blacksmith and the
+# jeweler. The bonus targets the PROFESSIONS, not the buildings, so one entry per
+# trade reaches every building the profession works in — the forge and its
+# smithing workshop upgrade for the blacksmith, the jeweler's house for the
+# jeweler — without listing them. The test checks the technology, its prerequisite,
+# the profession-targeted modifier record and the resulting +10% multiplier on
+# every building of both trades.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -48,8 +50,8 @@ func _test_technology(gd: Node) -> void:
     _check(str(tech.get("icon", "")) != "", "wire drawing names an icon")
 
 func _test_professions(gd: Node) -> void:
-    # The bonus is expressed per building; these are exactly the buildings the two
-    # professions work in, so the modifier below reaches both trades.
+    # The bonus is expressed per profession; these are exactly the buildings the
+    # two trades work in, so the profession-targeted modifier reaches all of them.
     for b in BUILDINGS:
         var building: Dictionary = _record(gd.buildings, str(b["id"]))
         _check(not building.is_empty(), "building exists: " + str(b["id"]))
@@ -67,10 +69,13 @@ func _test_modifier(gd: Node) -> void:
     _check(not record.is_empty(), "wire drawing has a tech modifier")
     if record.is_empty():
         return
-    var mult: Dictionary = record.get("building_production_multiplier", {})
-    for b in BUILDINGS:
-        _check(absf(float(mult.get(str(b["id"]), 1.0)) - 1.1) < 0.0001,
-            "wire drawing raises " + str(b["id"]) + " output by 10%")
+    # The bonus targets the trades themselves: one entry per profession, so it
+    # reaches every building the profession works in without listing them.
+    var prof_mult: Dictionary = record.get("profession_production_multiplier", {})
+    _check(absf(float(prof_mult.get("blacksmith", 1.0)) - 1.1) < 0.0001,
+        "wire drawing raises the blacksmith trade by 10%")
+    _check(absf(float(prof_mult.get("jeweler", 1.0)) - 1.1) < 0.0001,
+        "wire drawing raises the jeweler trade by 10%")
 
 func _test_multiplier(city: Node) -> void:
     var saved_techs: Array = city.unlocked_technologies.duplicate()

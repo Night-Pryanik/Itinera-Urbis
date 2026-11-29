@@ -3607,12 +3607,25 @@ func get_water_production_modifiers(owner_id: String, is_building: bool,
 # or both. A record marked "requires_water" needs the fresh water as well: the
 # water-driven machinery only works where the water runs.
 # The obsolete target "<id>_production" is kept for improvements only.
+#
+# A technology may also speed up a whole TRADE: the record carries a
+# "profession_production_multiplier" map, and a building gets the bonus of every
+# technology whose map names the profession it works with. One entry then reaches
+# every building the profession works in — the base and every upgrade — without
+# listing them. The building-targeted maps stay for the bonuses that belong to the
+# machine rather than to the trade (a geared winch, a water-driven hammer) and for
+# the buildings that have no profession at all.
 func get_tech_production_modifiers(owner_id: String, is_building: bool,
         has_fresh_water: bool) -> Array:
     var result: Array = []
     if owner_id == "" or (is_building and GameData.get_building_data(owner_id).is_empty()):
         return result
     var field := "building_production_multiplier" if is_building else "production_multiplier"
+    # The profession the building works with, read once: it selects the
+    # profession-targeted bonuses that apply to this building.
+    var profession_id := ""
+    if is_building:
+        profession_id = GameData.get_profession_for_building(owner_id)
     for tm in GameData.modifiers.get("tech_modifiers", []):
         var tech_id = tm.get("tech_id", "")
         if tech_id == "" or not is_tech_unlocked(tech_id):
@@ -3620,6 +3633,8 @@ func get_tech_production_modifiers(owner_id: String, is_building: bool,
         if bool(tm.get("requires_water", false)) and not has_fresh_water:
             continue
         var tech_name := get_tech_name(tech_id)
+        # The building-targeted multiplier: a machine bonus, or a building without a
+        # profession that cannot carry a trade bonus at all.
         var multipliers = tm.get(field, {})
         if multipliers.has(owner_id):
             var m = float(multipliers[owner_id])
@@ -3630,6 +3645,19 @@ func get_tech_production_modifiers(owner_id: String, is_building: bool,
                     "bonus": tech_name,
                     "tech": tech_id
                 })
+        # The profession-targeted multiplier: one entry per trade, applied to every
+        # building the profession works in.
+        if is_building and profession_id != "":
+            var prof_mult: Dictionary = tm.get("profession_production_multiplier", {})
+            if prof_mult.has(profession_id):
+                var pm = float(prof_mult[profession_id])
+                if pm != 1.0:
+                    result.append({
+                        "label": "+%d%% (%s)" % [int(round((pm - 1.0) * 100.0)), tech_name],
+                        "multiplier": pm,
+                        "bonus": tech_name,
+                        "tech": tech_id
+                    })
         if is_building:
             continue
         for mod in tm.get("modifiers", []):

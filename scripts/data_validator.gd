@@ -246,13 +246,15 @@ const KEY_TERRAINS := "terrains"
 const KEY_TERRAIN_FAMILIES := "terrain_families"
 const KEY_IMPROVEMENTS := "improvements"
 const KEY_BUILDINGS := "buildings"
+const KEY_PROFESSIONS := "professions"
 const KEY_PRIORITIES := "priorities"
 
 # The registries that are simply the ids of one collection of records: the name of the registry is
 # the name of the collection. The other two are assembled from several places (_key_registries).
-# KEY_BUILDINGS is here for the production bonuses of the city buildings (see BUILDING_MAP).
+# KEY_BUILDINGS is here for the production bonuses of the city buildings (see BUILDING_MAP),
+# KEY_PROFESSIONS for the trade bonuses of the professions (see PROFESSION_MAP).
 const PLAIN_REGISTRIES := [KEY_RESOURCES, KEY_COVERS, KEY_TERRAINS,
-        KEY_IMPROVEMENTS, KEY_BUILDINGS]
+        KEY_IMPROVEMENTS, KEY_BUILDINGS, KEY_PROFESSIONS]
 
 # The kind of the entity a key of the registry has to name — for the text of the problem. The
 # @-group reference of KEY_GROUP_REFS is decided per key: "planks" is a resource, "@planks" a group.
@@ -263,6 +265,7 @@ const REGISTRY_TARGETS := {
     KEY_TERRAIN_FAMILIES: "terrain_family",
     KEY_IMPROVEMENTS: "improvement",
     KEY_BUILDINGS: "building",
+    KEY_PROFESSIONS: "profession",
     KEY_PRIORITIES: "priority_option",
 }
 
@@ -285,12 +288,14 @@ const OWNER_KINDS := {
 #   cover_chance — the covers that may grow on a terrain;
 #   production_multiplier — the improvement whose output is multiplied;
 #   building_production_multiplier — the CITY BUILDING whose output is multiplied;
+#   profession_production_multiplier — the PROFESSION whose every building is multiplied;
 #   priority_names — the labels of the quality priority options.
 const RESOURCE_MAP := {"id_map": LEAF, "keys": KEY_RESOURCES}
 const COST_MAP := {"id_map": LEAF, "keys": KEY_GROUP_REFS}
 const COVER_MAP := {"id_map": LEAF, "keys": KEY_COVERS}
 const IMPROVEMENT_MAP := {"id_map": LEAF, "keys": KEY_IMPROVEMENTS}
 const BUILDING_MAP := {"id_map": LEAF, "keys": KEY_BUILDINGS}
+const PROFESSION_MAP := {"id_map": LEAF, "keys": KEY_PROFESSIONS}
 const PRIORITY_MAP := {"id_map": LEAF, "keys": KEY_PRIORITIES}
 
 # The field that identifies a record, where it is not "id": a consumption rule is addressed by the
@@ -595,6 +600,7 @@ const MODIFIER_FIELDS := {
         "requires_water": LEAF,
         "production_multiplier": IMPROVEMENT_MAP,
         "building_production_multiplier": BUILDING_MAP,
+        "profession_production_multiplier": PROFESSION_MAP,
         "building_production_slots": BUILDING_MAP,
         "modifiers": {"array": {"target": LEAF, "type": LEAF, "value": LEAF}},
     }},

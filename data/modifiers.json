@@ -96,9 +96,9 @@
         // Builder's Yard it multiplies the virtual yield that speeds up every build.
         "tech_id": "hoisting_mechanisms",
         "icon": "production_bonus.png",
-        "name": "Mine, quarry, Builder's Yard: +10% production",
+        "name": "Mine, quarry, builder: +10% production",
         "production_multiplier": { "mine": 1.1, "quarry": 1.1 },
-        "building_production_multiplier": { "builders_yard": 1.1 }
+        "profession_production_multiplier": { "builder": 1.1 }
       },
       {
         // The craft of the machine itself: the frame that holds the parts, the
@@ -151,10 +151,11 @@
       {
         // The seigniorage of the Mint is scaled by the building's output multiplier, so a
         // staffed assayer with the craft of assaying takes more coin out of every strike.
+        // The bonus targets the mint worker's trade, which works only in the Mint.
         "tech_id": "assaying",
         "icon": "coin_stack.png",
-        "name": "Assaying: +50% to the Mint's seigniorage",
-        "building_production_multiplier": { "mint": 1.5 }
+        "name": "Assaying: +50% to the mint worker's output",
+        "profession_production_multiplier": { "mint_worker": 1.5 }
       },
       {
         "tech_id": "banking",
@@ -218,24 +219,24 @@
       {
         // The thick centre of a crown-glass disc — the bullseye — is the finest piece of
         // glass in the melt for grinding: a clear, dense blank for a lens. Mastering crown
-        // glass therefore gives the optician a modest boost to lens grinding.
+        // glass therefore gives the optician a modest boost to lens grinding. The bonus
+        // targets the trade, so it reaches every building the optician works in.
         "tech_id": "crown_glass",
         "icon": "production_bonus.png",
-        "name": "Optical workshop: +10% production",
-        "building_production_multiplier": { "optical_workshop": 1.1 }
+        "name": "Optician: +10% production",
+        "profession_production_multiplier": { "optician": 1.1 }
       },
       {
         // Drawing metal through a draw plate gives the smith and the jeweler a thin,
-        // even wire — a material both trades work into their goods. The bonus is applied
-        // to every building these professions work in: the forge and its upgrade for the
-        // blacksmith, and the jeweler's house for the jeweler.
+        // even wire — a material both trades work into their goods. The bonus targets the
+        // trades themselves, so it reaches every building each works in: the forge and its
+        // smithing workshop for the blacksmith, the jeweler's house for the jeweler.
         "tech_id": "wire_drawing",
         "icon": "production_bonus.png",
         "name": "Blacksmith and jeweler: +10% production",
-        "building_production_multiplier": {
-          "forge": 1.1,
-          "smithing_workshop": 1.1,
-          "jeweler_house": 1.1
+        "profession_production_multiplier": {
+          "blacksmith": 1.1,
+          "jeweler": 1.1
         }
       }
     ],
