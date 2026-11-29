@@ -94,7 +94,7 @@
         // profession, so it is left out.
         "tech_id": "cogwheel",
         "icon": "production_bonus.png",
-        "name": "Mine, quarry, oilmaker, weaver, silk maker, mason, jeweler, carpenter, miller: +25% production",
+        "name": "Miner, quarryman, oilmaker, weaver, silk maker, mason, jeweler, carpenter, miller: +25% production",
         "profession_production_multiplier": {
           "miner": 1.25, "quarryman": 1.25,
           "oilmaker": 1.25, "weaver": 1.25, "silk_maker": 1.25,
