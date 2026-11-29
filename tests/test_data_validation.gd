@@ -665,6 +665,7 @@ func _test_blacklisted_modifier_buildings(state: Dictionary) -> void:
 func _test_profession_modifier_maps(state: Dictionary) -> void:
     var gd = _make_data()
     gd.raw_data = {
+        "professions": [{"id": "blacksmith", "name": "Blacksmith"}],
         "buildings": [{"id": "forge", "name": "Forge", "profession": "blacksmith"}],
         "modifiers": {"tech_modifiers": [{
             "tech_id": "t_fire",
