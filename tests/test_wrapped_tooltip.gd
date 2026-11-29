@@ -18,6 +18,9 @@
 #      under the mouse and shows OUR wrapping label inside its popup, at the wrap width —
 #      and not the single-line label it would build by itself.
 #   5. THE CLICK SURVIVES. A button under a carrier still receives its press.
+#   6. THE POPUP STAYS INSIDE THE VIEWPORT. The engine places the built-in tooltip from
+#      screen pixels but clamps it against the logical viewport, so with a scaled interface
+#      a tall hint on a button near the bottom is cut off. The carrier corrects the popup.
 #
 # Case 4 is the only one that needs the real tooltip machinery: the engine shows a tooltip
 # only for the control the hover actually reaches, so the test pushes a mouse motion into
@@ -195,6 +198,18 @@ func _test_live_tooltip() -> void:
             "the long hint must really be broken into several lines (height %.1f px for a line of %.1f px)"
                 % [content.size.y, line_height])
 
+    # The carrier re-clamps its popup to the viewport. Push the popup past the bottom
+    # edge the way the engine does on a scaled interface and check it is brought back.
+    var popup := _find_popup(carrier)
+    _check(popup != null, "the tooltip popup must be reachable from its carrier")
+    if popup != null:
+        var vp := root.get_visible_rect()
+        popup.position = Vector2i(popup.position.x, int(vp.size.y) - 10)
+        carrier._clamp_popup_to_viewport()
+        _check(popup.position.y + popup.size.y <= vp.size.y + 0.5,
+            "the popup must fit above the bottom edge of the viewport (bottom %d for a viewport of %.1f)"
+                % [popup.position.y + popup.size.y, vp.size.y])
+
     # The click must survive the carrier: PASS and not STOP.
     _click(Vector2(100, 20))
     await process_frame
@@ -218,6 +233,12 @@ func _find_tooltip_content(owner: Node) -> Label:
             for child in node.get_children():
                 if child is Label:
                     return child
+    return null
+
+func _find_popup(owner: Node) -> PopupPanel:
+    for node in _walk(owner):
+        if node is PopupPanel and node.visible:
+            return node
     return null
 
 func _walk(node: Node) -> Array:

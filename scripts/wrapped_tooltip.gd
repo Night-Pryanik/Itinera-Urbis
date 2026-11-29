@@ -36,6 +36,9 @@ const CARRIER_NAME: String = "WrappedTooltipCarrier"
 # passes its own value to attach().
 var tooltip_max_width: float = DEFAULT_MAX_WIDTH
 
+# The gap the popup keeps from the right/bottom edge of the viewport.
+const VIEWPORT_MARGIN: float = 4.0
+
 
 func _init() -> void:
 	# PASS, and not STOP: the carrier must be picked as the owner of the tooltip, but a
@@ -44,7 +47,35 @@ func _init() -> void:
 
 
 func _make_custom_tooltip(for_text: String) -> Object:
-	return build(for_text, tooltip_max_width)
+	var content: Label = build(for_text, tooltip_max_width)
+	# The popup is first sized and placed from the content's minimum size, before a long
+	# hint has finished wrapping; it grows afterwards. Re-clamp as the content resizes.
+	content.resized.connect(_queue_popup_clamp)
+	_queue_popup_clamp()
+	return content
+
+
+func _queue_popup_clamp() -> void:
+	call_deferred("_clamp_popup_to_viewport")
+
+
+func _clamp_popup_to_viewport() -> void:
+	# The engine places the popup from the mouse in SCREEN pixels but compares it with the
+	# viewport in LOGICAL pixels, so with a scaled interface its flip can still leave a tall
+	# popup hanging past the bottom edge. Its own position has to be corrected here.
+	var popup: Window = null
+	for child in get_children(true):
+		if child is PopupPanel and child.visible:
+			popup = child
+			break
+	if popup == null:
+		return
+	# For an embedded popup both its position and its size are in the coordinates of its
+	# embedder — the viewport of this carrier — even though the engine computed the
+	# position from screen pixels.
+	var max_pos := (get_viewport_rect().size
+			- Vector2(popup.size.x + VIEWPORT_MARGIN, popup.size.y + VIEWPORT_MARGIN)).max(Vector2.ZERO)
+	popup.position = popup.position.clamp(Vector2i.ZERO, Vector2i(max_pos))
 
 
 # --- The mechanism -------------------------------------------------------------
