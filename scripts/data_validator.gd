@@ -582,11 +582,13 @@ const PRODUCT_GROUP_BONUS_FIELDS := {
     "tiers": {"array": {"min_varieties": LEAF, "value": LEAF}},
 }
 
-# A bonus block of a source that is NOT a technology (fresh_water). Both id maps
-# are optional: a block may speed up only improvements, only city buildings, or
-# both. A block has no technology of its own — the effect of a technology lives
-# in the record of that technology in "tech_modifiers".
+# A bonus block of a source that is NOT a technology (fresh_water). The maps
+# are optional: a block may speed up a whole trade (profession), only the
+# improvements of the map, only the city buildings, or a combination. A block
+# has no technology of its own — the effect of a technology lives in the record
+# of that technology in "tech_modifiers".
 const BONUS_BLOCK_FIELDS := {
+    "profession_production_multiplier": PROFESSION_MAP,
     "production_multiplier": IMPROVEMENT_MAP,
     "building_production_multiplier": BUILDING_MAP,
 }

@@ -185,6 +185,7 @@
       "maintenance_cost": 46.8,
       "additional_cost": [ { "planks": 150 }, { "@processed_construction_materials": 150 } ],
       "icon": "bloomery.png",
+      "profession": "smelter",
       "production_slots": 1.0,
       "unlock_tech": "iron_processing",
       "upgrades_into": "blast_furnace",
@@ -497,6 +498,7 @@
       "maintenance_cost": 100.0,
       "additional_cost": [ { "planks": 120 } ],
       "icon": "silk_maker_house.png",
+      "profession": "silk_maker",
       "production_slots": 1.0,
       "unlock_tech": "sericulture",
       "default_recipes": [ "silk" ]

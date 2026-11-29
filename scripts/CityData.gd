@@ -3584,22 +3584,43 @@ func get_water_production_modifiers(owner_id: String, is_building: bool,
     if owner_id == "" or not has_fresh_water:
         return result
     var field := "building_production_multiplier" if is_building else "production_multiplier"
+    # The profession this producer works with: a fresh-water block may target a
+    # whole trade (the farmer, the planter, the tanner, the distiller), so one
+    # entry reaches every building and map improvement of that profession.
+    var profession_id := ""
+    if is_building:
+        profession_id = GameData.get_profession_for_building(owner_id)
+    else:
+        profession_id = GameData.get_profession_for_improvement(owner_id)
     for block_id in WATER_BONUS_BLOCKS:
         var block: Dictionary = GameData.modifiers.get(block_id, {})
         if block.is_empty():
             continue
+        # The building/improvement-targeted map: the exception, a bonus that must
+        # not cover the whole trade.
         var multipliers: Dictionary = block.get(field, {})
-        if not multipliers.has(owner_id):
-            continue
-        var m := float(multipliers[owner_id])
-        if m == 1.0:
-            continue
-        var pct := int(round((m - 1.0) * 100.0))
-        result.append({
-            "label": tr("+%d%% (Fresh water access)") % pct,
-            "multiplier": m,
-            "bonus": tr("Fresh water")
-        })
+        if multipliers.has(owner_id):
+            var m := float(multipliers[owner_id])
+            if m != 1.0:
+                var pct := int(round((m - 1.0) * 100.0))
+                result.append({
+                    "label": tr("+%d%% (Fresh water access)") % pct,
+                    "multiplier": m,
+                    "bonus": tr("Fresh water")
+                })
+        # The profession-targeted map: one entry per trade, applied to every
+        # building and map improvement the profession works in.
+        if profession_id != "":
+            var prof_mult: Dictionary = block.get("profession_production_multiplier", {})
+            if prof_mult.has(profession_id):
+                var pm := float(prof_mult[profession_id])
+                if pm != 1.0:
+                    var ppct := int(round((pm - 1.0) * 100.0))
+                    result.append({
+                        "label": tr("+%d%% (Fresh water access)") % ppct,
+                        "multiplier": pm,
+                        "bonus": tr("Fresh water")
+                    })
     return result
 
 # The production bonuses from the researched technologies. The same two id maps
@@ -3609,23 +3630,27 @@ func get_water_production_modifiers(owner_id: String, is_building: bool,
 # The obsolete target "<id>_production" is kept for improvements only.
 #
 # A technology may also speed up a whole TRADE: the record carries a
-# "profession_production_multiplier" map, and a building gets the bonus of every
+# "profession_production_multiplier" map, and a producer gets the bonus of every
 # technology whose map names the profession it works with. One entry then reaches
-# every building the profession works in — the base and every upgrade — without
-# listing them. The building-targeted maps stay for the bonuses that belong to the
-# machine rather than to the trade (a geared winch, a water-driven hammer) and for
-# the buildings that have no profession at all.
+# every building and map improvement the profession works in — the base and every
+# upgrade — without listing them. The building-targeted maps stay for the bonuses
+# that must not cover the whole trade (a geared mill, a water-driven bellows) and
+# for the buildings that have no profession at all.
 func get_tech_production_modifiers(owner_id: String, is_building: bool,
         has_fresh_water: bool) -> Array:
     var result: Array = []
     if owner_id == "" or (is_building and GameData.get_building_data(owner_id).is_empty()):
         return result
     var field := "building_production_multiplier" if is_building else "production_multiplier"
-    # The profession the building works with, read once: it selects the
-    # profession-targeted bonuses that apply to this building.
+    # The profession this producer works with, read once: it selects the
+    # profession-targeted bonuses that apply to it. A building carries the
+    # profession in its own record, a map improvement in its own — both name the
+    # trade the resident professional works at.
     var profession_id := ""
     if is_building:
         profession_id = GameData.get_profession_for_building(owner_id)
+    else:
+        profession_id = GameData.get_profession_for_improvement(owner_id)
     for tm in GameData.modifiers.get("tech_modifiers", []):
         var tech_id = tm.get("tech_id", "")
         if tech_id == "" or not is_tech_unlocked(tech_id):
@@ -3633,8 +3658,8 @@ func get_tech_production_modifiers(owner_id: String, is_building: bool,
         if bool(tm.get("requires_water", false)) and not has_fresh_water:
             continue
         var tech_name := get_tech_name(tech_id)
-        # The building-targeted multiplier: a machine bonus, or a building without a
-        # profession that cannot carry a trade bonus at all.
+        # The producer-targeted multiplier: the exception, a bonus that must not
+        # cover the whole trade (keyed to this building or this improvement).
         var multipliers = tm.get(field, {})
         if multipliers.has(owner_id):
             var m = float(multipliers[owner_id])
@@ -3646,8 +3671,8 @@ func get_tech_production_modifiers(owner_id: String, is_building: bool,
                     "tech": tech_id
                 })
         # The profession-targeted multiplier: one entry per trade, applied to every
-        # building the profession works in.
-        if is_building and profession_id != "":
+        # building and map improvement the profession works in.
+        if profession_id != "":
             var prof_mult: Dictionary = tm.get("profession_production_multiplier", {})
             if prof_mult.has(profession_id):
                 var pm = float(prof_mult[profession_id])

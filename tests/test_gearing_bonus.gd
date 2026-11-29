@@ -93,21 +93,28 @@ func _test_data(gdata: Node, state: Dictionary) -> void:
             "the record needs an icon for the Effects tab", state)
     check(str(gear.get("name", "")) != "",
             "the record needs a caption for the Effects tab", state)
-    for field in ["production_multiplier", "building_production_multiplier"]:
+    # The bonus targets the trades (the main rule); the animal mill is the
+    # building-keyed exception (the gears drive only it, not the other mills).
+    for field in ["profession_production_multiplier", "building_production_multiplier"]:
         check(gear.get(field, {}) is Dictionary and not gear.get(field, {}).is_empty(),
                 "the record of the \"%s\" technology must fill %s" % [GEAR_TECH, field],
                 state)
 
-    var imp: Dictionary = gear.get("production_multiplier", {})
-    for imp_id in ["mine", "quarry"]:
-        check(imp.has(imp_id),
-                "\"%s\" must get the gear bonus (the ratchet and the geared winch)" % imp_id,
+    # The map improvements: the miner and the quarryman.
+    var prof: Dictionary = gear.get("profession_production_multiplier", {})
+    for prof_id in ["miner", "quarryman"]:
+        check(prof.has(prof_id),
+                "\"%s\" must get the gear bonus (the ratchet and the geared winch)" % prof_id,
                 state)
+    # The trades in the city: one entry per profession reaches every building.
+    for prof_id in ["oilmaker", "weaver", "silk_maker", "mason", "jeweler", "carpenter"]:
+        check(prof.has(prof_id),
+                "the \"%s\" trade must get the gear bonus" % prof_id, state)
+
+    # The animal mill is the building-keyed exception; the other mills are not.
     var bld: Dictionary = gear.get("building_production_multiplier", {})
-    for building_id in ["animal_mill", "oilmaker_house", "weaver_house",
-            "weaver_workshop", "silk_maker_house", "mason_workshop", "jeweler_house", "carpenter_workshop"]:
-        check(bld.has(building_id),
-                "\"%s\" must get the gear bonus" % building_id, state)
+    check(bld.has("animal_mill"),
+            "the animal mill must get the gear bonus", state)
     check(not bld.has("hand_mill"),
             "the hand mill is turned by hands, not by gears", state)
     check(not bld.has("water_mill"),
@@ -138,8 +145,8 @@ func _test_technology(gdata: Node, state: Dictionary) -> void:
 
 # --- 3. The gate of the technology --------------------------------------------
 func _test_gate(gdata: Node, cdata: Node, state: Dictionary) -> void:
-    var imp: Dictionary = _tech_record(gdata, GEAR_TECH).get(
-            "production_multiplier", {})
+    var prof: Dictionary = _tech_record(gdata, GEAR_TECH).get(
+            "profession_production_multiplier", {})
     # Without the technology the gears are not there yet.
     check(_tech_rows(cdata.get_tech_production_modifiers("mine", false, true),
                 GEAR_TECH).is_empty(),
@@ -147,6 +154,7 @@ func _test_gate(gdata: Node, cdata: Node, state: Dictionary) -> void:
 
     cdata.unlocked_technologies.append(GEAR_TECH)
     var tech_name: String = str(cdata.get_tech_name(GEAR_TECH))
+    var targets := {"mine": "miner", "quarry": "quarryman"}
     for imp_id in ["mine", "quarry"]:
         var rows: Array = _tech_rows(cdata.get_tech_production_modifiers(imp_id, false, true),
                 GEAR_TECH)
@@ -154,7 +162,8 @@ func _test_gate(gdata: Node, cdata: Node, state: Dictionary) -> void:
                 "\"%s\": the researched gears must show exactly one row (got %d)"
                         % [imp_id, rows.size()], state)
         if not rows.is_empty():
-            check(is_equal_approx(float(rows[0].get("multiplier", 0.0)), float(imp[imp_id])),
+            check(is_equal_approx(float(rows[0].get("multiplier", 0.0)),
+                        float(prof[targets[imp_id]])),
                     "\"%s\": the row must carry the multiplier from the data" % imp_id, state)
             check(str(rows[0].get("label", "")).contains(tech_name),
                     "\"%s\": the row must name the technology that unlocked it" % imp_id, state)
@@ -194,9 +203,9 @@ func _test_mechanics_do_not_mix(gdata: Node, cdata: Node, state: Dictionary) -> 
 
     # Both mechanics multiply: the mine gets the water and the gears.
     var gear: float = float(_tech_record(gdata, GEAR_TECH).get(
-            "production_multiplier", {}).get("mine", 1.0))
+            "profession_production_multiplier", {}).get("miner", 1.0))
     var water: float = float(_tech_record(gdata, WATER_TECH).get(
-            "production_multiplier", {}).get("mine", 1.0))
+            "profession_production_multiplier", {}).get("miner", 1.0))
     var mult: float = cdata.get_improvement_production_multiplier("mine", true)
     check(is_equal_approx(mult, gear * water),
             "the mine must multiply the gear bonus and the water bonus (%.4f vs %.4f)"

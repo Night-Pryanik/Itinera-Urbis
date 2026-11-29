@@ -95,11 +95,11 @@ func _test_data(gdata: Node, state: Dictionary) -> void:
         check(not bool(record.get("requires_water", false)),
                 "the \"%s\" technology must not ask for the water" % tech_id, state)
 
-    var hoist: Dictionary = _tech_record(gdata, HOIST_TECH).get("production_multiplier", {})
-    for imp_id in ["mine", "quarry"]:
-        check(hoist.has(imp_id),
-                "the hoist must speed up the \"%s\"" % imp_id, state)
-    check(not hoist.has("lumberjack_hut"),
+    var hoist: Dictionary = _tech_record(gdata, HOIST_TECH).get("profession_production_multiplier", {})
+    for prof_id in ["miner", "quarryman"]:
+        check(hoist.has(prof_id),
+                "the hoist must speed up the \"%s\"" % prof_id, state)
+    check(not hoist.has("lumberjack"),
             "the woodcutter's camp is not a hoist", state)
 
     var mechanics: Dictionary = _tech_record(gdata, MECHANICS_TECH)
@@ -109,10 +109,10 @@ func _test_data(gdata: Node, state: Dictionary) -> void:
                 "the \"%s\" must get one slot from the mechanics" % building_id, state)
     check(not slots.has("hand_mill"),
             "the hand mill is turned by hands, not by the mechanics", state)
-    var camp: Dictionary = mechanics.get("production_multiplier", {})
-    check(camp.has("lumberjack_hut"),
+    var camp: Dictionary = mechanics.get("profession_production_multiplier", {})
+    check(camp.has("lumberjack"),
             "the woodcutter's camp must get the bonus of the mechanics", state)
-    check(not camp.has("mine"),
+    check(not camp.has("miner"),
             "the mine is not a part of the mechanics", state)
 
 
