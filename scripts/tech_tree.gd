@@ -70,9 +70,7 @@ const ZOOM_MAX: float = 1.6
 const ZOOM_STEP: float = 1.15 # one notch of the wheel
 const ZOOM_SMOOTHING: float = 14.0 # the rate of the approach to the target (1/s): a notch settles in ~0.2 s
 const ZOOM_SETTLED: float = 0.002 # the distance to the target at which the animation snaps
-const SETTINGS_PATH := "user://settings.cfg"
-const SETTINGS_SECTION := "interface"
-const SETTINGS_KEY := "tech_zoom"
+# The zoom lasts for this session only: a tree created for a loaded game starts at 100%.
 # The zoom the tree is built for, the zoom the wheel asks for and the zoom that is shown now.
 # The tree is drawn as a scaled picture, while the shown zoom differs from the built one.
 var _zoom: float = 1.0
@@ -194,8 +192,7 @@ func setup(parent: Control, current_lbl: Label, science_lbl: Label = null):
     _cached_layout = {}
     _layout_valid = false
     _relations_cache_valid = false
-    # The zoom is a player preference: the tree is built with the metrics of the saved zoom.
-    _zoom = _load_zoom_level()
+    _zoom = 1.0
     _zoom_target = _zoom
     _zoom_visual = _zoom
     _update_metrics()
@@ -379,7 +376,6 @@ func _settle_zoom() -> void:
     _zoom_animating = false
     _zoom_visual = _zoom_target
     _apply_zoom_scale()
-    _save_zoom_level()
 
 # Sets the zoom of the tree at once, without the animation. The middle of the view stays
 # on the same point of the tree.
@@ -398,25 +394,6 @@ func set_zoom(value: float) -> void:
     _zoom_visual = target
     _zoom_animating = false
     _apply_zoom_scale()
-    _save_zoom_level()
-
-# The zoom of the tree is a player preference: it lives in settings.cfg next to the zoom
-# of the map.
-func _load_zoom_level() -> float:
-    var config := ConfigFile.new()
-    if config.load(SETTINGS_PATH) != OK:
-        return 1.0
-    return clampf(float(config.get_value(SETTINGS_SECTION, SETTINGS_KEY, 1.0)),
-            ZOOM_MIN, ZOOM_MAX)
-
-func _save_zoom_level() -> void:
-    var config := ConfigFile.new()
-    config.load(SETTINGS_PATH)
-    # The zoom that is shown is stored, and not the zoom the tree is built for: the tree
-    # is drawn as a scaled picture, and the zoom of the layout is not the zoom of the
-    # player.
-    config.set_value(SETTINGS_SECTION, SETTINGS_KEY, _zoom_visual)
-    config.save(SETTINGS_PATH)
 
 # Invalidates the cached layout. Call it when the static tech data changes
 # (new mods, changed dependencies, a changed era assignment, a language reload),
@@ -787,7 +764,6 @@ func _end_pinch() -> void:
         return
     _pinching = false
     _pinch_ended_msec = Time.get_ticks_msec()
-    _save_zoom_level()
     _drag_possible = false
     _dragging = false
 

@@ -15,7 +15,7 @@
 #       the range of the bars lags one layout pass behind the growing tree.
 #   5. The wheel over a row of the unlocked content that overflows does not zoom the tree.
 #   6. The wheel outside the tree does not zoom it.
-#   7. The zoom is stored in the settings.
+#   7. The zoom is not stored in the settings, and a new tree starts at 100%.
 extends SceneTree
 
 # The hang watchdog — see tests/watchdog.gd.
@@ -29,6 +29,11 @@ func _initialize():
 
 func _run() -> void:
     var state: Dictionary = {"failed": false}
+    # A stale zoom in the settings must not follow the player into a new game.
+    var config := ConfigFile.new()
+    config.load("user://settings.cfg")
+    config.set_value("interface", "tech_zoom", 1.4)
+    config.save("user://settings.cfg")
     get_root().get_node("SaveManager").new_game()
     var main_map = load("res://scenes/MainMap.tscn").instantiate()
     get_root().add_child(main_map)
@@ -55,10 +60,9 @@ func _run() -> void:
 
     var tree = city_ui.tech_tree
     var scroll: ScrollContainer = tree._scroll
-    # The zoom is a player preference — the test starts from a known value and puts the
-    # value of the player back at the end.
-    var original_zoom: float = tree._zoom
-    tree.set_zoom(1.0)
+    # The zoom is session-only: even with a stale value in the settings, a new tree starts at 100%.
+    check(is_equal_approx(tree._zoom, 1.0) and is_equal_approx(tree._zoom_visual, 1.0),
+        "a new tree starts at 100%% zoom (%.2f)" % tree._zoom_visual, state)
     await _settle()
 
     var width_at_one: float = tree._inner.custom_minimum_size.x
@@ -196,15 +200,12 @@ func _run() -> void:
     check(is_equal_approx(tree._zoom_visual, zoom_before_outside),
         "the wheel outside the tree does not zoom it (%.2f)" % tree._zoom_visual, state)
 
-    # 7. The zoom is a player preference — it lives in the settings.
-    var config := ConfigFile.new()
+    # 7. The zoom is not written to the settings: the stale value from the start is still there.
     config.load("user://settings.cfg")
-    check(is_equal_approx(float(config.get_value("interface", "tech_zoom", -1.0)), tree._zoom_visual),
-        "the zoom is stored in the settings (%.2f)" % tree._zoom_visual, state)
-
-    # The preference of the player is put back.
-    tree.set_zoom(original_zoom)
-    await _settle()
+    check(is_equal_approx(float(config.get_value("interface", "tech_zoom", -1.0)), 1.4),
+        "the zoom is not stored in the settings", state)
+    config.erase_section_key("interface", "tech_zoom")
+    config.save("user://settings.cfg")
 
     _finish(state)
 

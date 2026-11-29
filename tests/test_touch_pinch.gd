@@ -94,6 +94,9 @@ func _test_tech_tree(state: Dictionary, main_map) -> void:
     var tree = city_ui.tech_tree
     tree.set_zoom(1.0)
     await process_frame
+    var config := ConfigFile.new()
+    config.load("user://settings.cfg")
+    var zoom_in_settings: float = float(config.get_value("interface", "tech_zoom", -1.0))
 
     var scroll: ScrollContainer = tree._scroll
     var middle: Vector2 = scroll.get_global_rect().get_center()
@@ -128,10 +131,9 @@ func _test_tech_tree(state: Dictionary, main_map) -> void:
     _touch(0, fingers[0], false)
     _touch(1, fingers[1], false)
     check(not tree._pinching, "lifting a finger ends the pinch of the tree", state)
-    var config := ConfigFile.new()
     config.load("user://settings.cfg")
-    check(is_equal_approx(float(config.get_value("interface", "tech_zoom", -1.0)), tree._zoom_visual),
-        "the zoom reached by the fingers is stored", state)
+    check(is_equal_approx(float(config.get_value("interface", "tech_zoom", -1.0)), zoom_in_settings),
+        "the zoom reached by the fingers is not stored", state)
 
 func _content_point(tree, screen: Vector2) -> Vector2:
     var scroll: ScrollContainer = tree._scroll
