@@ -11094,3 +11094,19 @@ msgstr ""
 msgctxt "product_groups.name"
 msgid "Wool Clothes"
 msgstr ""
+
+msgctxt "technologies.name"
+msgid "Water-Powered Sawmill"
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "+20% to the production of the woodcutter's camp only where fresh water is available."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "A stream turns the wheel, the crank drives a frame of saws, and the log creeps forward on its own carriage: one millrace does the work of a pit of sawyers. Water-driven saws were already at work in the Roman world, and medieval millwrights set the same linkage beside timber streams from East Asia to the Islamic world and Europe. Where the forest met a running wheel, wood could be cut without tiring a single arm."
+msgstr ""
+
+msgctxt "modifiers.tech_modifiers.name"
+msgid "Woodcutter's camp: +20% production only where fresh water is available"
+msgstr ""

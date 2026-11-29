@@ -11299,3 +11299,19 @@ msgstr "Оптик: +10% к производству"
 msgctxt "modifiers.tech_modifiers.name"
 msgid "Blacksmith and jeweler: +10% production"
 msgstr "Кузнец и ювелир: +10% к производству"
+
+msgctxt "technologies.name"
+msgid "Water-Powered Sawmill"
+msgstr "Лесопилка с водяным приводом"
+
+msgctxt "technologies.description"
+msgid "+20% to the production of the woodcutter's camp only where fresh water is available."
+msgstr "+20% к производительности лесной делянки только при наличии пресной воды."
+
+msgctxt "technologies.flavor"
+msgid "A stream turns the wheel, the crank drives a frame of saws, and the log creeps forward on its own carriage: one millrace does the work of a pit of sawyers. Water-driven saws were already at work in the Roman world, and medieval millwrights set the same linkage beside timber streams from East Asia to the Islamic world and Europe. Where the forest met a running wheel, wood could be cut without tiring a single arm."
+msgstr "Ручей вращает колесо, кривошип ведёт раму пил, а бревно само подаётся вперёд на санях: один водяной поток делает работу целой ямы пильщиков. Водяные пилы работали ещё в античном мире, а средневековые мельники ставили тот же механизм у лесных речек от Восточной Азии до исламского мира и Европы. Там, где лес встречался с вертящимся колесом, древесину резали без устали."
+
+msgctxt "modifiers.tech_modifiers.name"
+msgid "Woodcutter's camp: +20% production only where fresh water is available"
+msgstr "Лесная делянка: +20% к производству только при наличии пресной воды"

@@ -246,6 +246,15 @@
       "icon": "treadle_lathe.png",
       "description": "Allows you to build the carpenter's workshop (2 production slots) and upgrade carpenter's houses into it.",
       "flavor": "A bow lathe is worked with one hand on the cord and the other on the chisel. A treadle takes the cord's motion to the foot and leaves both hands on the tool, so the cut is steadier and the piece can be longer. Wood turners in Asia and in the workshops of the Islamic world used foot-driven lathes long before they became common elsewhere; the mechanism turns a carpenter's bench into a workshop trade."
+    },
+    {
+      "id": "water_sawmill",
+      "name": "Water-Powered Sawmill",
+      "era": "medieval",
+      "science_cost": 5.0,
+      "prerequisites": [ [ "wood_processing", "water_power" ] ],
+      "description": "+20% to the production of the woodcutter's camp only where fresh water is available.",
+      "flavor": "A stream turns the wheel, the crank drives a frame of saws, and the log creeps forward on its own carriage: one millrace does the work of a pit of sawyers. Water-driven saws were already at work in the Roman world, and medieval millwrights set the same linkage beside timber streams from East Asia to the Islamic world and Europe. Where the forest met a running wheel, wood could be cut without tiring a single arm."
     }
   ]
 }

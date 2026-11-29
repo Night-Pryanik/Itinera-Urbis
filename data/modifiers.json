@@ -257,6 +257,16 @@
           "blacksmith": 1.1,
           "jeweler": 1.1
         }
+      },
+      {
+        // The stream drives the saw frame: the bonus works only where fresh water
+        // runs. It reaches forest plots through the lumberjack trade, which works
+        // only in the woodcutter's camp.
+        "tech_id": "water_sawmill",
+        "icon": "water_chain.png",
+        "name": "Woodcutter's camp: +20% production only where fresh water is available",
+        "requires_water": true,
+        "profession_production_multiplier": { "lumberjack": 1.2 }
       }
     ],
     "terrain_modifiers": [
