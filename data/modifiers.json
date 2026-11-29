@@ -72,7 +72,7 @@
         // and the smelter in the bloomery and the blast furnace.
         "tech_id": "water_power",
         "icon": "water_chain.png",
-        "name": "Mine, quarry, smelter: +25% production only where fresh water is available",
+        "name": "Miner, quarryman, smelter: +25% production only where fresh water is available",
         "requires_water": true,
         "profession_production_multiplier": {
           "miner": 1.25, "quarryman": 1.25, "smelter": 1.25
