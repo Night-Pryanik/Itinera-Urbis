@@ -120,12 +120,12 @@ func _run() -> void:
         "dragging scrolls vertically (%.0f)" % scroll.scroll_vertical, state)
 
     # The release of the pan still reaches the button under the cursor. Its press
-    # must not turn into a research request.
-    # A lambda captures primitives by value, so the flag lives in an Array.
-    var research_started: Array = [false]
-    tree.research_requested.connect(func(_id): research_started[0] = true)
+    # must not turn into a selection (nor a research request).
+    var study_requested: Array = [false]
+    tree.research_requested.connect(func(_id): study_requested[0] = true)
     tree._on_tech_pressed("farming")
-    check(not research_started[0], "the release of a pan does not start a research", state)
+    check(tree.get_selected_tech_id().is_empty() and not study_requested[0],
+        "the release of a pan does not select a technology", state)
 
     # A short movement stays a click: it neither pans nor suppresses the next press.
     scroll.scroll_horizontal = 0
@@ -143,7 +143,11 @@ func _run() -> void:
     check(scroll.scroll_horizontal == 0 and not tree._suppress_click,
         "a movement below the threshold is not a pan", state)
     tree._on_tech_pressed("farming")
-    check(research_started[0], "a click after a pan starts the research", state)
+    check(tree.get_selected_tech_id() == "farming" and not study_requested[0],
+        "a click selects the technology and does not start a research", state)
+    tree._on_tech_pressed("farming")
+    check(tree.get_selected_tech_id().is_empty(),
+        "a repeated click clears the selection", state)
 
     _finish(state)
 

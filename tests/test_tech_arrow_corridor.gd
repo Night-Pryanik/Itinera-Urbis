@@ -72,6 +72,8 @@ func _run() -> void:
     _check_crossing_avoidance(tree, state)
     _check_entry_order(tree, state)
     _check_approach_y(tree, state)
+    _check_route_merging(tree, state)
+    _check_visibility(tree, state)
 
     _finish(state)
 
@@ -205,8 +207,10 @@ func _check_crossing_avoidance(tree, state: Dictionary) -> void:
 
 func _check_entry_order(tree, state: Dictionary) -> void:
     var plans: Array = [
-        {"edge": {"child_id": "crown_glass", "entry_index": 0}, "approach_y": 949.0},
-        {"edge": {"child_id": "crown_glass", "entry_index": 0}, "approach_y": 850.0},
+        {"edge": {"child_id": "crown_glass", "entry_index": 0, "child_left": Vector2(0.0, 899.0)},
+            "approach_y": 949.0, "merged": false, "entry_y": 899.0},
+        {"edge": {"child_id": "crown_glass", "entry_index": 0, "child_left": Vector2(0.0, 899.0)},
+            "approach_y": 850.0, "merged": false, "entry_y": 899.0},
     ]
     tree._assign_entry_indices(plans)
     check(int(plans[1]["edge"]["entry_index"]) == 0 and int(plans[0]["edge"]["entry_index"]) == 1,
@@ -225,6 +229,46 @@ func _check_approach_y(tree, state: Dictionary) -> void:
     ])
     check(absf(tree._approach_y(zigzag, 1) - 200.0) <= 0.001,
         "a neighbouring-column arrow approaches at the entry (%.1f)" % tree._approach_y(zigzag, 1), state)
+
+func _check_route_merging(tree, state: Dictionary) -> void:
+    var first_path: PackedVector2Array = PackedVector2Array([
+        Vector2(626.0, 581.0), Vector2(666.0, 581.0), Vector2(666.0, 308.0), Vector2(706.0, 308.0),
+    ])
+    var second_path: PackedVector2Array = PackedVector2Array([
+        Vector2(626.0, 763.0), Vector2(666.0, 763.0), Vector2(666.0, 308.0), Vector2(706.0, 308.0),
+    ])
+    check(tree._common_suffix_len(first_path, second_path) == 2,
+        "the two routes to the button share their final segment", state)
+
+    var plans: Array = []
+    for path in [first_path, second_path]:
+        plans.append({
+            "edge": {"child_id": "winemaking", "child_left": Vector2(706.0, 308.0)},
+            "path": path,
+            "full_path": path,
+            "merged": false,
+        })
+    tree._merge_shared_routes(plans)
+    check(not plans[0]["merged"] and plans[1]["merged"],
+        "the later arrow is the one that merges", state)
+    var trimmed: PackedVector2Array = plans[1]["path"]
+    check(trimmed.size() == 3 and trimmed[2].is_equal_approx(Vector2(666.0, 308.0)),
+        "the merged arrow stops at the junction (%.0f points)" % trimmed.size(), state)
+
+func _check_visibility(tree, state: Dictionary) -> void:
+    var view: Rect2 = tree._visible_tree_rect()
+    check(view.size.x > 0.0 and view.size.y > 0.0,
+        "the visible part of the tree has a size (%.0f x %.0f)" % [view.size.x, view.size.y], state)
+
+    var entry: Dictionary = tree._tech_nodes["mirror_making"]
+    var col: Control = tree._columns[entry["column"]]
+    var btn: Button = entry["button"]
+    var center: Vector2 = col.position + btn.position + btn.size * 0.5
+    check(tree._tech_is_visible(entry, Rect2(center - Vector2(10.0, 10.0), Vector2(20.0, 20.0))),
+        "a technology inside the visible rect is shown", state)
+    check(not tree._tech_is_visible(entry,
+            Rect2(center + Vector2(1000.0, 1000.0), Vector2(20.0, 20.0))),
+        "a technology outside the visible rect is skipped", state)
 
 # The original full scan over the live nodes, kept here as the reference.
 func _reference_free_y(tree, parent_col: int, child_col: int, target_y: float) -> float:

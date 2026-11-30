@@ -10,8 +10,10 @@
 #
 # The buttons of the same width, with an icon and the wrapping of the text onto 2 lines
 # (with an automatic decrease of the font, if it does not fit).
-# LMB — start the research (through the signal research_requested), or drag the tree
-# when the cursor moves past DRAG_THRESHOLD before the button is released.
+# LMB — select the technology (highlights it and shows the arrows of the direct
+# dependencies), or drag the tree when the cursor moves past DRAG_THRESHOLD
+# before the button is released. The research itself is started by a separate
+# button (request_research_selected).
 # The wheel — zoom the tree (as the wheel zooms the map).
 # Hover — the built-in tooltip with the description of the technology.
 extends Control
@@ -143,6 +145,7 @@ var _drag_start_scroll: Vector2 = Vector2.ZERO
 var _drag_possible: bool = false # LMB was pressed inside the tree
 var _dragging: bool = false # the threshold was passed, so this gesture is a pan
 var _suppress_click: bool = false # the release of a pan must not start a research
+var _empty_click_pending: bool = false # a press on empty space that may become a deselection click
 var _inner: Control # a large Control, the size = the whole area of the tree
 var _content: Control # the content of the tree (the columns, the headings of the eras)
 var _columns: Array = [] # [Control, Control, ...] by the columns
@@ -154,7 +157,8 @@ var _occupied_y_by_column: Dictionary = {} # column -> [[y_start, y_end], ...]
 var _arrow_lanes_by_column: Dictionary = {} # column -> [[y_start, y_end], ...] of the free gaps
 var _arrows_layer: Control # the Control in which _draw draws the arrows
 var _fonts_adjusted: bool = false # the deferred automatic selection of the font has already worked
-var _hovered_tech_id: String = "" # the ID of the technology the cursor is over
+var _selected_tech_id: String = "" # the ID of the technology selected with the LMB
+var _last_arrow_view: Vector3 = Vector3(-1.0, -1.0, -1.0) # scroll x/y and scale of the last arrow draw
 # --- The cached layout ---
 # _compute_layout() is a pure function of the static tech data (ids, prerequisites,
 # eras). Completing a research does not change any of it, so the layout stays valid
@@ -187,6 +191,7 @@ var _era_strip: ColorRect = null
 # the index of the file names is built there once per game.
 
 signal research_requested(tech_id: String)
+signal selection_changed(tech_id: String)
 
 func setup(parent: Control, current_lbl: Label, science_lbl: Label = null):
     current_label = current_lbl
@@ -680,12 +685,19 @@ func _input(event: InputEvent) -> void:
             var hovered := get_viewport().gui_get_hovered_control()
             if hovered is ScrollBar or not _scroll.get_global_rect().has_point(mb.global_position):
                 _drag_possible = false
+                _empty_click_pending = false
                 return
             _drag_possible = true
             _dragging = false
+            # A press on empty space becomes a deselection click if it does not grow
+            # into a pan: clicking the background clears the selection.
+            _empty_click_pending = not _is_over_tech_button(mb.global_position)
             _drag_start_mouse = mb.global_position
             _drag_start_scroll = Vector2(_scroll.scroll_horizontal, _scroll.scroll_vertical)
         else:
+            if _empty_click_pending and not _dragging and not _suppress_click:
+                _set_selected("")
+            _empty_click_pending = false
             _drag_possible = false
             _dragging = false
             # The tree may have been dragged: the point of the tree under the cursor is
@@ -1084,7 +1096,7 @@ func _normalize_era_columns(col_for: Dictionary) -> Dictionary:
 
 # --- The separation by eras: the helpers ---
 
-# Returns the human-readable name of the era by its id (as in technologies_tab.gd).
+# Returns the human-readable name of the era by its id.
 # The source is data/eras.json, it is loaded into GameData.eras.
 # If the era is not found — we return the id itself (fallback).
 func _get_era_name(era_id: String) -> String:
@@ -1428,6 +1440,11 @@ func rebuild():
     _arrows_layer.queue_redraw()
     _update_status_label()
 
+    # A finished research clears the selection of the technology that just became
+    # researched — its dependency arrows were only relevant while it was being planned.
+    if not _selected_tech_id.is_empty() and _selected_tech_id in CityData.unlocked_technologies:
+        _set_selected("")
+
     # The automatic selection of the font requires the layout to have already been computed.
     # We do it on the nearest frame.
     _fonts_adjusted = false
@@ -1517,10 +1534,6 @@ func _create_tech_button(tech_data: Dictionary) -> Button:
     # The click — upwards, through the signal.
     var tech_id: String = tech_data["id"]
     btn.pressed.connect(_on_tech_pressed.bind(tech_id))
-    
-    # Hover — the highlighting of the related technologies and the arrows.
-    btn.mouse_entered.connect(_on_tech_button_mouse_entered.bind(tech_id))
-    btn.mouse_exited.connect(_on_tech_button_mouse_exited.bind(tech_id))
 
     return btn
 
@@ -2135,63 +2148,55 @@ func _update_status_label():
     else:
         current_label.text = tr("No current research")
 func _on_tech_pressed(tech_id: String):
+    # A click selects the technology: a repeated click on the same one clears the
+    # selection. Selecting does not start the research — a separate button does.
     if _suppress_click:
         return
-    emit_signal("research_requested", tech_id)
+    _set_selected(tech_id if _selected_tech_id != tech_id else "")
 
-func _on_tech_button_mouse_entered(tech_id: String):
-    if _hovered_tech_id == tech_id:
+func _set_selected(tech_id: String):
+    if _selected_tech_id == tech_id:
         return
-    _hovered_tech_id = tech_id
-    _update_related_techs(tech_id)
-    _update_hover_states()
-
-func _on_tech_button_mouse_exited(tech_id: String):
-    if _hovered_tech_id != tech_id:
-        return
-    _hovered_tech_id = ""
-    _related_techs.clear()
-    _update_hover_states()
+    _selected_tech_id = tech_id
+    if tech_id.is_empty():
+        _related_techs.clear()
+    else:
+        _update_related_techs(tech_id)
+    _apply_highlight()
+    selection_changed.emit(tech_id)
 
 func _update_related_techs(tech_id: String):
-    # We assemble the WHOLE chain of the relations: all the ancestors up to the roots and all the descendants up to the leaves.
+    # Only the direct predecessors and the direct children are highlighted and get
+    # arrows — the whole chain is not assembled.
     _related_techs.clear()
     _related_techs[tech_id] = true # the technology itself is also highlighted
-
-    # The dependency maps "child -> [parents]" and "parent -> [children]". Built once
-    # and reused on every hover; invalidated when the static tech data changes.
     _ensure_relations_maps()
+    if _parents_map.has(tech_id):
+        for parent_id in _parents_map[tech_id]:
+            _related_techs[parent_id] = true
+    if _children_map.has(tech_id):
+        for child_id in _children_map[tech_id]:
+            _related_techs[child_id] = true
 
-    # All the ancestors (recursively, up to the roots).
-    _collect_ancestors(tech_id, _parents_map, _related_techs)
-    # All the descendants (recursively, up to the leaves).
-    _collect_descendants(tech_id, _children_map, _related_techs)
-
-func _collect_ancestors(tech_id: String, parents_map: Dictionary, result: Dictionary) -> void:
-    # Adds all the ancestors of tech_id to result along the chain (up to the roots).
-    if not parents_map.has(tech_id):
-        return
-    for parent_id in parents_map[tech_id]:
-        if result.has(parent_id):
-            continue
-        result[parent_id] = true
-        _collect_ancestors(parent_id, parents_map, result)
-
-func _collect_descendants(tech_id: String, children_map: Dictionary, result: Dictionary) -> void:
-    # Adds all the descendants of tech_id to result along the chain (up to the leaves).
-    if not children_map.has(tech_id):
-        return
-    for child_id in children_map[tech_id]:
-        if result.has(child_id):
-            continue
-        result[child_id] = true
-        _collect_descendants(child_id, children_map, result)
-
-func _update_hover_states():
-    # We update the styles of the buttons and redraw the arrows.
+func _apply_highlight():
+    # Updates the styles of the buttons and redraws the arrows.
     _update_states()
     if is_instance_valid(_arrows_layer):
         _arrows_layer.queue_redraw()
+
+func get_selected_tech_id() -> String:
+    return _selected_tech_id
+
+func request_research_selected() -> void:
+    if _selected_tech_id.is_empty():
+        return
+    emit_signal("research_requested", _selected_tech_id)
+
+func _is_over_tech_button(pos: Vector2) -> bool:
+    for entry in _tech_nodes.values():
+        if (entry["button"] as Button).get_global_rect().has_point(pos):
+            return true
+    return false
 
 func _on_arrows_draw():
     # We draw the vertical line-separators between the eras and the arrows
@@ -2214,8 +2219,8 @@ func _on_arrows_draw():
             ERA_LINE_WIDTH
         )
 
-    # We show the arrows only on hover over a technology.
-    if _hovered_tech_id.is_empty():
+    # We show the arrows only while a technology is selected.
+    if _selected_tech_id.is_empty():
         return
 
     var color_hover := UI_THEME.color("info") # a bright accent for the highlighted relations
@@ -2225,10 +2230,8 @@ func _on_arrows_draw():
     _ensure_relations_maps()
 
     var line_width := 2.0 * _zoom
-    # Arrows are planned twice: the first pass finds the Y of the last horizontal run,
-    # so the entry points of the arrows that share a button can be assigned in their
-    # vertical order instead of the order of the dependency data.
-    var incoming_total: Dictionary = {}
+    # All the direct relations are drawn, whether the buttons fit in the window or
+    # not — the viewport clips the parts that lie outside it.
     var edges: Array = []
     for parent_id in _children_map:
         if not _tech_nodes.has(parent_id) or not _related_techs.has(parent_id):
@@ -2260,36 +2263,98 @@ func _on_arrows_draw():
                 "child_col": child_entry["column"],
                 "entry_index": 0,
             })
-            incoming_total[child_id] = int(incoming_total.get(child_id, 0)) + 1
 
     var plans: Array = []
-    var probe_lanes: Dictionary = {}
-    var probe_paths: Array = []
+    var used_lanes: Dictionary = {}
+    var drawn_paths: Array = []
     for edge in edges:
         var path: PackedVector2Array = _build_arrow_path(
             edge["parent_right"], edge["child_left"],
-            edge["parent_col"], edge["child_col"], probe_lanes, probe_paths
-        )
-        probe_paths.append(path)
-        plans.append({"edge": edge, "approach_y": _approach_y(path, edge["child_col"] - edge["parent_col"])})
-
-    _assign_entry_indices(plans)
-
-    var used_lanes: Dictionary = {}
-    var drawn_paths: Array = []
-    for plan in plans:
-        var edge: Dictionary = plan["edge"]
-        var child_left: Vector2 = edge["child_left"]
-        child_left.y = _arrow_entry_y(
-            child_left.y, edge["entry_index"], int(incoming_total.get(edge["child_id"], 1))
-        )
-        var points: PackedVector2Array = _build_arrow_path(
-            edge["parent_right"], child_left,
             edge["parent_col"], edge["child_col"], used_lanes, drawn_paths
         )
-        drawn_paths.append(points)
-        _arrows_layer.draw_polyline(points, color_hover, line_width, true)
-        _draw_arrow_head(child_left, Vector2(-1, 0), color_hover, line_width)
+        drawn_paths.append(path)
+        plans.append({
+            "edge": edge,
+            "path": path,
+            "full_path": path,
+            "approach_y": _approach_y(path, edge["child_col"] - edge["parent_col"]),
+            "merged": false,
+            "entry_y": edge["child_left"].y,
+        })
+
+    _merge_shared_routes(plans)
+    _assign_entry_indices(plans)
+
+    for plan in plans:
+        var path: PackedVector2Array = plan["path"]
+        if path.size() < 2:
+            continue
+        if not plan["merged"]:
+            var entry_y: float = plan["entry_y"]
+            path[path.size() - 1] = Vector2(path[path.size() - 1].x, entry_y)
+            path[path.size() - 2] = Vector2(path[path.size() - 2].x, entry_y)
+        _arrows_layer.draw_polyline(path, color_hover, line_width, true)
+        if not plan["merged"]:
+            _draw_arrow_head(
+                Vector2(plan["edge"]["child_left"].x, plan["entry_y"]),
+                Vector2(-1.0, 0.0), color_hover, line_width
+            )
+
+func _merge_shared_routes(plans: Array) -> void:
+    # When an arrow repeats the route of an earlier one to the same button, it stops
+    # where they meet; the shared route keeps a single arrowhead at the button.
+    for i in range(plans.size()):
+        var plan: Dictionary = plans[i]
+        var best_len: int = 0
+        for j in range(i):
+            var earlier: Dictionary = plans[j]
+            if earlier["edge"]["child_id"] != plan["edge"]["child_id"]:
+                continue
+            var same: int = _common_suffix_len(earlier["full_path"], plan["full_path"])
+            if same >= 2 and same > best_len:
+                best_len = same
+        if best_len == 0:
+            continue
+        plan["merged"] = true
+        var trimmed: PackedVector2Array = PackedVector2Array()
+        var keep: int = plan["full_path"].size() - best_len + 1
+        for k in range(max(0, keep)):
+            trimmed.append(plan["full_path"][k])
+        plan["path"] = trimmed
+
+func _visible_tree_rect() -> Rect2:
+    # The part of the content the player can see, in the coordinates of the arrows.
+    # The top of the viewport is covered by the pinned band of the era headings.
+    if _scroll == null or _content == null:
+        return Rect2()
+    var k: float = maxf(_content.scale.x, 0.001)
+    var origin: Vector2 = (Vector2(_scroll.scroll_horizontal, _scroll.scroll_vertical) - _content.position) / k
+    origin.y += ERA_LABEL_HEIGHT
+    var size: Vector2 = _scroll.size / k
+    var vbar := _scroll.get_v_scroll_bar()
+    if vbar != null and vbar.visible:
+        size.x -= vbar.size.x / k
+    var hbar := _scroll.get_h_scroll_bar()
+    if hbar != null and hbar.visible:
+        size.y -= hbar.size.y / k
+    return Rect2(origin, Vector2(maxf(0.0, size.x), maxf(0.0, size.y)))
+
+func _tech_is_visible(entry: Dictionary, rect: Rect2) -> bool:
+    var col: Control = _columns[entry["column"]]
+    var btn: Button = entry["button"]
+    return rect.intersects(Rect2(col.position + btn.position, btn.size))
+
+func _common_suffix_len(a: PackedVector2Array, b: PackedVector2Array) -> int:
+    # How many trailing points of b coincide with the tail of a. Two or more points
+    # mean that the arrows share a whole segment rather than just an endpoint.
+    var same: int = 0
+    while same < a.size() and same < b.size():
+        var pa: Vector2 = a[a.size() - 1 - same]
+        var pb: Vector2 = b[b.size() - 1 - same]
+        if absf(pa.x - pb.x) > 0.001 or absf(pa.y - pb.y) > 0.001:
+            break
+        same += 1
+    return same
 
 func _approach_y(path: PackedVector2Array, span: int) -> float:
     # The Y of the run before the final turn into the button. A neighbouring-column
@@ -2307,6 +2372,8 @@ func _assign_entry_indices(plans: Array) -> void:
     # the arrows keep the order of the dependency data and swap at the button edge.
     var grouped: Dictionary = {}
     for i in range(plans.size()):
+        if plans[i]["merged"]:
+            continue
         var child_id: String = plans[i]["edge"]["child_id"]
         if not grouped.has(child_id):
             grouped[child_id] = []
@@ -2314,6 +2381,9 @@ func _assign_entry_indices(plans: Array) -> void:
     for child_id in grouped:
         var group: Array = grouped[child_id]
         if group.size() <= 1:
+            var only: Dictionary = plans[group[0]]
+            only["edge"]["entry_index"] = 0
+            only["entry_y"] = only["edge"]["child_left"].y
             continue
         for i in range(1, group.size()):
             var value: int = group[i]
@@ -2323,7 +2393,9 @@ func _assign_entry_indices(plans: Array) -> void:
                 j -= 1
             group[j + 1] = value
         for i in range(group.size()):
-            plans[group[i]]["edge"]["entry_index"] = i
+            var plan: Dictionary = plans[group[i]]
+            plan["edge"]["entry_index"] = i
+            plan["entry_y"] = _arrow_entry_y(plan["edge"]["child_left"].y, i, group.size())
 
 func _arrow_entry_y(center_y: float, index: int, total: int) -> float:
     # Spread the arrows that enter the same button along its edge, keeping the first
@@ -2559,6 +2631,14 @@ func _process(_delta: float) -> void:
     # ScrollContainer has no per-pixel scroll signal, so the pinned headings follow the
     # scroll from the frame tick. The city UI keeps processing during the active pause.
     _update_era_header()
+
+    # The arrows depend on the visible part of the tree: scrolling the window changes
+    # which relations are drawn, and ScrollContainer has no per-pixel scroll signal.
+    if _selected_tech_id != "" and is_instance_valid(_arrows_layer) and _scroll != null:
+        var view := Vector3(_scroll.scroll_horizontal, _scroll.scroll_vertical, _content.scale.x)
+        if not view.is_equal_approx(_last_arrow_view):
+            _last_arrow_view = view
+            _arrows_layer.queue_redraw()
 
     # The zoom of the tree approaches its target smoothly, as the zoom of the map does.
     _process_zoom(_delta)

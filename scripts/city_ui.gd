@@ -28,6 +28,7 @@ const UiHelpers = preload("res://scripts/ui_helpers.gd")
 @onready var reputation_specialization_button = $TabBarPanel/TabBar/ReputationSpecializationButton
 @onready var encyclopedia_button = $TabBarPanel/TabBar/EncyclopediaButton
 @onready var close_button_top = $CloseButtonTop
+@onready var start_research_button = $ContentPanel/TechnologiesPanel/StartResearchButton
 
 # The top bar
 # TopFoodLabel — an HBox container with three child labels: food / population /
@@ -199,7 +200,10 @@ func _ready():
         $ContentPanel/TechnologiesPanel/CurrentResearch/VBoxContainer/SciencePoolLabel
     )
     tech_tree.research_requested.connect(_on_research_requested)
+    tech_tree.selection_changed.connect(_on_selection_changed)
     $ContentPanel/TechnologiesPanel/TreeRoot.add_child(tech_tree)
+    start_research_button.pressed.connect(_on_start_research_pressed)
+    _update_start_research_button()
     # The static tech data may be reloaded (new game, language change). Invalidate
     # the cached layout so the next rebuild() recomputes it instead of reusing a stale one.
     GameData.data_reloaded.connect(tech_tree.invalidate_layout_cache)
@@ -455,6 +459,7 @@ func _refresh_light(force_resources := false):
     # but the habit of "not doing anything extra if it is not needed" matters.
     if active_tab == "technologies":
         tech_tree.update_progress()
+        _update_start_research_button()
 
 func _needs_full_refresh() -> bool:
     # A full refresh is required only on structural changes:
@@ -744,6 +749,22 @@ func _on_building_detail_requested(building_id: String):
 
 func _on_research_requested(tech_id: String):
     emit_signal("research_requested", tech_id)
+
+func _on_selection_changed(_tech_id: String):
+    _update_start_research_button()
+
+func _on_start_research_pressed():
+    # The button starts the research of the selected technology; the validation and
+    # the error messages live in CityData.start_research.
+    tech_tree.request_research_selected()
+    _update_start_research_button()
+
+func _update_start_research_button():
+    if tech_tree == null or not is_instance_valid(start_research_button):
+        return
+    var tid: String = tech_tree.get_selected_tech_id()
+    var enabled: bool = not tid.is_empty() and CityData.is_tech_available(tid)
+    start_research_button.disabled = not enabled
 
 func _process(delta):
     var mouse_pos = get_viewport().get_mouse_position()
