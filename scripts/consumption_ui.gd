@@ -71,8 +71,7 @@ static func format_bonus_suffix(min_bonus: float, max_bonus: float) -> String:
 # tr_n() is not available in a static function, so the plural call goes through
 # TranslationServer, which takes the same plural rule the catalog declared.
 static func _buildings_plural(count: int) -> String:
-    return str(TranslationServer.translate_plural(
-            "building", "buildings", count, "consumption_buildings"))
+    return str(TranslationServer.translate_plural("building", "buildings", count, "consumption_buildings"))
 
 
 # Assembles the display rows of the occupational consumption of a profession.

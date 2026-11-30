@@ -4168,6 +4168,22 @@ msgid "Grinds and polishes a clear glass lens into a magnifier."
 msgstr "Шлифует и полирует прозрачную стеклянную линзу до увеличительного стекла."
 
 msgctxt "crafts.description"
+msgid "Fuses quartz sand with lead and potash into dense, clear flint glass for grinding prisms and lenses."
+msgstr "Сплавляет кварцевый песок со свинцом и поташом в плотное прозрачное свинцовое стекло для шлифовки призм и линз."
+
+msgctxt "crafts.description"
+msgid "Grinds and polishes a flint-glass prism that splits light into its colours."
+msgstr "Шлифует и полирует призму из свинцового стекла, разлагающую свет на составляющие цвета."
+
+msgctxt "crafts.description"
+msgid "Grinds two matched lenses from lead-fluxed glass and sets them in a frame."
+msgstr "Шлифует две согласованные линзы из стекла на свинцовом флюсе и вставляет их в оправу."
+
+msgctxt "crafts.description"
+msgid "Melts quartz sand with soda or potash, spins the gob into a flat crown and cuts it into window panes."
+msgstr "Плавит кварцевый песок с содой или поташом, выдувает каплю в плоскую корону и разрезает её на оконные стёкла."
+
+msgctxt "crafts.description"
 msgid "Makes a batch of weapons to defend the city."
 msgstr "Создаёт партию оружия для защиты города"
 
@@ -5074,6 +5090,18 @@ msgstr "Железо (из чугуна)"
 msgctxt "crafts.name"
 msgid "Magnifying Glass"
 msgstr "Увеличительное стекло"
+
+msgctxt "crafts.name"
+msgid "Crown Glass"
+msgstr "Кронглас"
+
+msgctxt "crafts.name"
+msgid "Flint Glass"
+msgstr "Флинтглас"
+
+msgctxt "crafts.name"
+msgid "Prism"
+msgstr "Призма"
 
 msgctxt "crafts.name"
 msgid "Millstones"
@@ -10180,6 +10208,18 @@ msgid "Reduces the effect of distance from the city on scouting cost by 30%"
 msgstr "Снижает влияние расстояния от города на стоимость разведки на 30%"
 
 msgctxt "modifiers.tech_modifiers.name"
+msgid "Miner, quarryman, builder: +10% production"
+msgstr "Шахтёр, каменотёс, строитель: +10% к производству"
+
+msgctxt "modifiers.tech_modifiers.name"
+msgid "Miner, quarryman, oilmaker, weaver, silk maker, mason, jeweler, carpenter, miller: +25% production"
+msgstr "Шахтёр, каменотёс, маслодел, ткач, шелкопряд, каменщик, ювелир, плотник, мельник: +25% к производству"
+
+msgctxt "modifiers.tech_modifiers.name"
+msgid "Miner, quarryman, smelter: +25% production only where fresh water is available"
+msgstr "Шахтёр, каменотёс, плавильня: +25% к производству только при наличии пресной воды"
+
+msgctxt "modifiers.tech_modifiers.name"
 msgid "Scouting: up to 7 tiles per area, up to 2 simultaneous expeditions, +25% map scroll range"
 msgstr "Разведка: до 7 гексов в области, до 2 одновременных экспедиций, +25% к дальности прокрутки карты"
 
@@ -10945,6 +10985,18 @@ msgstr "Шерстяная одежда, которую спрашивают п�
 msgctxt "resources.name"
 msgid "Wool \"<city_name>\""
 msgstr "Шерсть «<city_name>»"
+
+msgctxt "resources.name"
+msgid "Crown Glass"
+msgstr "Кронглас"
+
+msgctxt "resources.name"
+msgid "Flint Glass"
+msgstr "Флинтглас"
+
+msgctxt "resources.name"
+msgid "Prism"
+msgstr "Призма"
 
 
 msgctxt "specializations.description"
