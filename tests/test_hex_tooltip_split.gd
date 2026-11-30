@@ -26,10 +26,12 @@ const WATCHDOG = preload("res://tests/watchdog.gd")
 # Markers of the property lines in the English source text. The test checks what
 # the player sees.
 const PROPERTY_MARKERS := ["Quality:", "Fresh water access", "Feed consumption",
-        "Fill level", "Fill time", "Herd"]
+        "Fill level", "Fill time", "Herd:"]
 # The pasture occupancy: which exact line appears depends on whether a worker is
-# present (full / current percentage / time to full).
-const FILL_MARKERS := ["Fill level", "Fill time", "Herd"]
+# present (full / current percentage / time to full). The colon is part of the
+# marker so that the profession row "Profession: Herder" (which is always shown
+# under the improvement) is not mistaken for a herd-occupancy line.
+const FILL_MARKERS := ["Fill level", "Fill time", "Herd:"]
 
 var _gdata = null
 var _mh = null

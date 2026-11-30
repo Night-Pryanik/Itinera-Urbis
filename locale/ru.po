@@ -54,6 +54,9 @@ msgstr "\nСнесите %s, чтобы построить %s"
 msgid "\nImprovement: %s%s"
 msgstr "\nУлучшение: %s%s"
 
+msgid "\nProfession: %s"
+msgstr "\nПрофессия: %s"
+
 msgid "\nResource: %s"
 msgstr "\nРесурс: %s"
 

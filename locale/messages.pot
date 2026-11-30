@@ -57,6 +57,9 @@ msgstr ""
 msgid "\nImprovement: %s%s"
 msgstr ""
 
+msgid "\nProfession: %s"
+msgstr ""
+
 msgid "\nResource: %s"
 msgstr ""
 

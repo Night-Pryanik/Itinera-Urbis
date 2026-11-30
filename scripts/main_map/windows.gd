@@ -21,6 +21,22 @@ func open_city():
     # The control panel of the hex is not needed while the interface of the city is open.
     control_panel.hide()
 
+# Opens the city interface on a page of the encyclopedia. It is called from the
+# control panel: the "Improvement:" and "Profession:" rows of the left column are
+# links, and a click routes here. Closing the city interface returns to the map as
+# usual (see _on_city_ui_close). No return origin is set: "Back" inside the
+# encyclopedia navigates its history, and the player leaves the window with its own
+# close button.
+func open_encyclopedia_page(section: String, id: String):
+    if section == "" or id == "":
+        return
+    city_ui.refresh()
+    city_ui.open_encyclopedia_page(section, id)
+    city_ui.show()
+    hud.hide()
+    control_panel.hide()
+    hide_map_treasury_tooltip()
+
 func _on_city_button_pressed():
     if pause_menu.visible:
         return

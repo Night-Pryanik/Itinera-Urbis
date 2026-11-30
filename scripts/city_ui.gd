@@ -500,6 +500,17 @@ func open_encyclopedia_profession(prof_id: String):
         encyclopedia_tab.set_return_origin(origin)
         encyclopedia_tab.show_entry("professions", prof_id)
 
+# Opens the encyclopedia on the page of an arbitrary section/entity. It is used by
+# the control panel of the map (the improvement and the profession links); unlike
+# open_encyclopedia_profession it sets no return origin — the city interface is
+# opened from the map, and "Back" inside the encyclopedia navigates its history.
+func open_encyclopedia_page(section: String, id: String):
+    if section == "" or id == "":
+        return
+    show_encyclopedia_tab()
+    if encyclopedia_tab:
+        encyclopedia_tab.show_entry(section, id)
+
 func _on_encyclopedia_return_to_tab(tab_id: String):
     _switch_tab(tab_id)
 

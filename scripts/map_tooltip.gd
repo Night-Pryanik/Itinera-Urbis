@@ -156,6 +156,25 @@ func _format_resource_label_for_text(res_id: String, res_name: String) -> String
     return "[img=18]%s[/img] %s" % [icon_path, res_name]
 
 
+# The BBCode of a clickable link for the info text of the control panel. The meta
+# is "section:id" — the same pair the encyclopedia's show_entry expects — and the
+# control panel routes the click to open_encyclopedia_page. Only the control panel
+# builds links (links = true); the ordinary tooltip keeps the plain text.
+func _link_bbcode(section: String, id: String, label: String) -> String:
+    var escaped := label.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
+    return "[url=%s:%s][color=%s][u]%s[/u][/color][/url]" % [
+            section, id, UI_THEME.color("info").to_html(false), escaped]
+
+
+# The click handler of the encyclopedia links inside the extended tooltip (the
+# improvement name in "Once built, …"). It routes the click to the map, which opens
+# the city interface on the page — the same path the control panel uses.
+func _route_encyclopedia_link(section: String, id: String) -> void:
+    var main_map = _map_renderer.main_map if _map_renderer != null else null
+    if main_map != null and main_map.has_method("open_encyclopedia_page"):
+        main_map.open_encyclopedia_page(section, id)
+
+
 # --- The road capacity: what the route to the city can carry ---
 
 # The average speed of the route from the hex to the city, or -1.0 when there is no route.
@@ -321,7 +340,7 @@ func delivery_lines(row: int, col: int) -> Array:
 # the display of the production does not diverge.
 # word_wrap — enables the wrapping of the words to the next line, if the text does not fit
 # into a single line (the control panel passes true, the tooltip — no).
-func render_products(products: Array, container: Node, word_wrap: bool = false):
+func render_products(products: Array, container: Node, word_wrap: bool = false, link_handler: Callable = Callable()):
     var wrap_mode = TextServer.AUTOWRAP_WORD_SMART if word_wrap else TextServer.AUTOWRAP_OFF
     for child in container.get_children():
         # free(), and not queue_free(): the immediate removal excludes a frame when
@@ -331,11 +350,31 @@ func render_products(products: Array, container: Node, word_wrap: bool = false):
     for item in products:
         var type = item.get("type", "label")
         if type == "header":
-            var label = Label.new()
-            label.text = item.get("text", "")
-            label.autowrap_mode = wrap_mode
-            label.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
-            container.add_child(label)
+            # A header that carries an encyclopedia link (the improvement name in
+            # "Once built, …"): it is a RichTextLabel so the embedded [url] is
+            # clickable. The rest of the row keeps the secondary colour; the link
+            # wears its own info colour (see _link_bbcode).
+            var link_section := str(item.get("link_section", ""))
+            var link_id := str(item.get("link_id", ""))
+            if link_section != "" and link_id != "" and link_handler.is_valid():
+                var rtl = RichTextLabel.new()
+                rtl.bbcode_enabled = true
+                rtl.fit_content = true
+                rtl.scroll_active = false
+                rtl.autowrap_mode = wrap_mode
+                rtl.meta_underlined = false
+                rtl.add_theme_color_override("default_color", UI_THEME.color("text_secondary"))
+                rtl.text = item.get("text", "")
+                var sec := link_section
+                var lid := link_id
+                rtl.meta_clicked.connect(func(_m): link_handler.call(sec, lid))
+                container.add_child(rtl)
+            else:
+                var label = Label.new()
+                label.text = item.get("text", "")
+                label.autowrap_mode = wrap_mode
+                label.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
+                container.add_child(label)
         elif type == "product":
             var hbox = HBoxContainer.new()
             var icon_path = item.get("icon_path", "")
@@ -413,11 +452,11 @@ func render_products(products: Array, container: Node, word_wrap: bool = false):
 # waiting for a hover, therefore the properties of the hex remain in it (in the ordinary tooltip
 # there are none — see _build_text with basic_only = true). products is the extended
 # production with the modifiers.
-func build_hex_info(row: int, col: int, tile_data: Array, city_row: int = 0, city_col: int = 0) -> Dictionary:
-    var text = _build_text(row, col, tile_data, city_row, city_col)
+func build_hex_info(row: int, col: int, tile_data: Array, city_row: int = 0, city_col: int = 0, links: bool = false) -> Dictionary:
+    var text = _build_text(row, col, tile_data, city_row, city_col, false, links)
     # It is impossible to build improvements on the hex of a city, therefore we do not show
     # the potential output of the product in the left column of the panel for it.
-    var products = [] if row == city_row and col == city_col else _collect_extended_production(row, col, tile_data)
+    var products = [] if row == city_row and col == city_col else _collect_extended_production(row, col, tile_data, links)
     return {"text": text, "products": products}
 
 
@@ -436,7 +475,7 @@ func update_tooltip_text(row: int, col: int, tile_data: Array, city_row: int = 0
     # the container from scratch and all the rows of the block would disappear (see the comment
     # to _extended_row).
     if _extended_row == row and _extended_col == col:
-        products = _collect_extended_block(row, col, tile_data)
+        products = _collect_extended_block(row, col, tile_data, true)
 
     # We update the UI only on a REAL change of the contents. A periodic
     # refresh (the occupancy of the pasture) calls this function several times
@@ -454,7 +493,7 @@ func update_tooltip_text(row: int, col: int, tile_data: Array, city_row: int = 0
         child.free()
 
     _tooltip_text_label.text = text
-    render_products(products, _tooltip_products_container)
+    render_products(products, _tooltip_products_container, false, _route_encyclopedia_link)
     _last_products_key = products_key
 
 
@@ -521,7 +560,7 @@ func update_extended_tooltip(row: int, col: int, tile_data: Array, _city_row: in
     _extended_row = row
     _extended_col = col
 
-    _render_extra_products(_collect_extended_block(row, col, tile_data))
+    _render_extra_products(_collect_extended_block(row, col, tile_data, true))
 
 
 # Assembles the rows of the extended block of the tooltip. The single source of these rows:
@@ -532,7 +571,7 @@ func update_extended_tooltip(row: int, col: int, tile_data: Array, _city_row: in
 # The function is PURE: it draws nothing and does not change the labels. A side effect here
 # would be twice as dangerous — it is called by the check from handle_process (InputHandler),
 # that is, every frame until the block is shown.
-func _collect_extended_block(row: int, col: int, tile_data: Array) -> Array:
+func _collect_extended_block(row: int, col: int, tile_data: Array, links: bool = false) -> Array:
     # The road level on the hex. It is added FIRST, before the checks below: on a hex with
     # a road, but without an improvement (for example, an empty hex under the road) all the earlier
     # exits would fire before, and the row would not appear at all — and that is exactly where
@@ -581,7 +620,7 @@ func _collect_extended_block(row: int, col: int, tile_data: Array) -> Array:
     if not res_data.has("produces"):
         return extra_products
 
-    extra_products.append_array(_collect_extended_production(row, col, tile_data))
+    extra_products.append_array(_collect_extended_production(row, col, tile_data, links))
     return extra_products
 
 
@@ -697,7 +736,7 @@ func clear_extended_tooltip():
 # "it has changed" and would rebuild the container in vain (and after it the key would still
 # become outdated — the comparison would go against what is not drawn).
 func _render_extra_products(products: Array):
-    render_products(products, _tooltip_products_container)
+    render_products(products, _tooltip_products_container, false, _route_encyclopedia_link)
     _last_products_key = var_to_str(products)
 
 
@@ -715,7 +754,7 @@ func _render_extra_products(products: Array):
 # basic_only = false (by default) — the FULL text for the left column of the control
 # panel: there everything is shown at once, without a hover delay, therefore
 # the properties of the hex remain in it (see build_hex_info).
-func _build_text(row: int, col: int, tile_data: Array, _city_row: int = 0, _city_col: int = 0, basic_only: bool = false) -> String:
+func _build_text(row: int, col: int, tile_data: Array, _city_row: int = 0, _city_col: int = 0, basic_only: bool = false, links: bool = false) -> String:
     var tile = tile_data[row][col]
     # The name of the hex: the terrain (with its climate zone) and the cover on top of it —
     # "Boreal, Plain", "Tropical, Hills, Tropical Forest" (GameData.terrain_display_name).
@@ -809,7 +848,27 @@ func _build_text(row: int, col: int, tile_data: Array, _city_row: int = 0, _city
             if res_data.get("improved_by", null) != null and res_data.has("produces"):
                 imp_status = tr(" (not built)")
 
-    text += tr("\nImprovement: %s%s") % [imp_name, imp_status]
+    var imp_caption: String = imp_name
+    if links and tile.improvement != null:
+        imp_caption = _link_bbcode("improvements", tile.improvement, imp_name)
+    text += tr("\nImprovement: %s%s") % [imp_caption, imp_status]
+
+    # The profession is a property of the improvement type and is shown whether or
+    # not a worker is assigned to it. A hex with a resource but no built improvement
+    # takes the profession of the improvement that would be built on it (improved_by).
+    var prof_id := ""
+    var prof_imp: String = ""
+    if tile.improvement != null:
+        prof_imp = str(tile.improvement)
+    elif res_id != "":
+        prof_imp = str(GameData.raw_resources.get(res_id, {}).get("improved_by", ""))
+    if prof_imp != "":
+        prof_id = GameData.get_profession_for_improvement(prof_imp)
+    if prof_id != "":
+        var prof_caption := GameData.get_profession_name(prof_id)
+        if links:
+            prof_caption = _link_bbcode("professions", prof_id, prof_caption)
+        text += tr("\nProfession: %s") % prof_caption
 
     # The properties of the hex (the quality, the feed, the occupancy, the access to fresh water) are
     # NOT shown in the ordinary tooltip — they live in the extended block. Here
@@ -832,7 +891,7 @@ func _build_text(row: int, col: int, tile_data: Array, _city_row: int = 0, _city
 
 
 # --- The collection of the extended production (with the modifiers) ---
-func _collect_extended_production(row: int, col: int, tile_data: Array) -> Array:
+func _collect_extended_production(row: int, col: int, tile_data: Array, links: bool = false) -> Array:
     var result = []
     var tile = tile_data[row][col]
     # The road to the city caps the output: the products whose rate exceeds the route's
@@ -863,7 +922,14 @@ func _collect_extended_production(row: int, col: int, tile_data: Array) -> Array
             var lj_icon_path0 = ""
             if wood_data0.has("icon"):
                 lj_icon_path0 = IconRegistry.icon_path(wood_data0["icon"])
-            result.append({"type": "header", "text": tr("Once built, %s will produce:") % lj_name})
+            var lj_header := {"type": "header",
+                    "text": tr("Once built, %s will produce:") % lj_name}
+            if links:
+                lj_header["text"] = tr("Once built, %s will produce:") % _link_bbcode(
+                        "improvements", "lumberjack_hut", lj_name)
+                lj_header["link_section"] = "improvements"
+                lj_header["link_id"] = "lumberjack_hut"
+            result.append(lj_header)
             result.append({"type": "product", "name": wood_data0.get("name", tr("Wood")),
                     "amount": lj_per_sec0, "icon_path": lj_icon_path0,
                     "suffix": " " + TranslationServer.translate("units/sec")})
@@ -912,11 +978,22 @@ func _collect_extended_production(row: int, col: int, tile_data: Array) -> Array
         return result
 
     var header_text = tr("Produces:")
+    var header_link_section := ""
+    var header_link_id := ""
     if tile.improvement == null:
         var improvement_id = res_data.get("improved_by", "")
         var imp_name_display = GameData.improvements.get(improvement_id, {}).get("name", improvement_id)
         header_text = tr("Once built, %s will produce:") % imp_name_display
-    result.append({"type": "header", "text": header_text})
+        if links:
+            header_text = tr("Once built, %s will produce:") % _link_bbcode(
+                    "improvements", improvement_id, imp_name_display)
+            header_link_section = "improvements"
+            header_link_id = improvement_id
+    var header_item := {"type": "header", "text": header_text}
+    if header_link_section != "":
+        header_item["link_section"] = header_link_section
+        header_item["link_id"] = header_link_id
+    result.append(header_item)
 
     # The growing resources: while the herd is filling up, the actual output of the
     # non-lethal produce (the milk, the wool, the eggs) is proportional to the

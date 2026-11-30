@@ -190,6 +190,10 @@ func initialize(main_node: Node):
 
     _info_label = $InfoVBox/InfoScroll/InfoContent/InfoLabel
     _info_label.bbcode_enabled = true
+    # The encyclopedia links in the info text (the improvement and the profession):
+    # the RichTextLabel meta_clicked carries "section:id", which this panel routes to
+    # the encyclopedia page (see _on_info_meta_clicked).
+    _info_label.meta_clicked.connect(_on_info_meta_clicked)
     _products_container = $InfoVBox/InfoScroll/InfoContent/ProductsContainer
     _actions_container = $ActionsVBox/ActionsScroll/ActionsContent/ActionsContainer
     _preview_container = $PreviewContainer/PreviewScroll/PreviewMargin/PreviewContent
@@ -293,9 +297,9 @@ func _refresh():
         _info_label.text = tr("Area not scouted — information unavailable.\n\nTerrain, resources and improvements become known after scouting.")
         map_tooltip.render_products([], _products_container, true)
     else:
-        var info = map_tooltip.build_hex_info(row, col, main_map.tile_data, main_map.city_row, main_map.city_col)
+        var info = map_tooltip.build_hex_info(row, col, main_map.tile_data, main_map.city_row, main_map.city_col, true)
         _info_label.text = info["text"]
-        map_tooltip.render_products(info["products"], _products_container, true)
+        map_tooltip.render_products(info["products"], _products_container, true, _on_products_link_clicked)
         # We show the route to the city as a SEPARATE row in the same block: it
         # does not relate to the properties of the hex, but to its connection with the city. Without it
         # the player on an improvement sees neither the length of the route, nor its speed, and
@@ -324,6 +328,27 @@ func _refresh():
     # of the same hex is not rebuilt, and the "ghost" road would have got stuck on
     # the old route (for example, after the scouting of the path to the town).
     _sync_road_preview_on_map()
+
+# A click on an encyclopedia link in the info text (the improvement or the
+# profession). The meta is "section:id" — the same pair the encyclopedia's show_entry
+# expects. The city interface opens on the page; closing it returns to the map.
+func _on_info_meta_clicked(meta: Variant) -> void:
+    var link := str(meta)
+    var separator := link.find(":")
+    if separator < 0:
+        return
+    if main_map == null or not main_map.has_method("open_encyclopedia_page"):
+        return
+    main_map.open_encyclopedia_page(
+            link.substr(0, separator), link.substr(separator + 1))
+
+# The click handler of the encyclopedia links in the products list of the left
+# column (the improvement name in "Once built, …"). The meta is already split into
+# section and id by render_products.
+func _on_products_link_clicked(section: String, id: String) -> void:
+    if main_map == null or not main_map.has_method("open_encyclopedia_page"):
+        return
+    main_map.open_encyclopedia_page(section, id)
 
 func _clear_ui():
     _info_label.text = tr("Select a hex on the map (LMB) to see information and available actions.")
