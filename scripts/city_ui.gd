@@ -542,7 +542,7 @@ func _refresh_all():
     elif active_tab == "technologies":
         tech_tree.refresh()
     elif active_tab == "trade":
-        trade_tab.refresh()
+        trade_tab.update_values()
     elif active_tab == "specialization":
         specialization_tab.refresh()
     elif active_tab == "encyclopedia":
@@ -578,10 +578,12 @@ func _switch_tab(tab_id: String):
     elif tab_id == "technologies":
         tech_tree.refresh()
     elif tab_id == "trade":
-        # The composition of the cards depends on the assignments and the population, therefore on
-        # opening the tab the list is rebuilt entirely. The same for the external column: the list
-        # of the towns discovered by the player changes with the scouting of the map.
-        trade_tab.refresh()
+        # The cards of the internal market are updated in place: the composition of the list
+        # depends on the assignments and the population, and a change of it rebuilds the cards
+        # (see trade_tab.update_values), but a mere opening of the tab does not. The external
+        # column is rebuilt entirely: the list of the towns discovered by the player changes
+        # with the scouting of the map.
+        trade_tab.update_values()
         external_trade_tab.refresh()
     elif tab_id == "effects":
         # The effects are derived from the state of the city (the hex, the researched

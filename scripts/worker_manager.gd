@@ -275,7 +275,10 @@ func _best_available_tier_member(entry: Dictionary, planned_prod: Variant = null
 # the rule specifies "members", falling back to the entry's base interval.
 func _entry_effective_interval(entry: Dictionary, include_planned: bool = false) -> float:
     if _has_member_overrides(entry):
-        var active := _best_available_tier_member(entry) if include_planned else _best_stocked_tier_member(entry, 1)
+        # The planned production is shared by all the entries of one calculation (see
+        # _planned_production_for): it is the same for every one of them.
+        var active := _best_available_tier_member(entry, _planned_production_for()) \
+                if include_planned else _best_stocked_tier_member(entry, 1)
         if not active.is_empty():
             return GameData.get_entry_member_interval(entry, active)
     return float(entry.get("interval", 0.0))
@@ -893,10 +896,11 @@ func get_planned_consumption_map(include_production_inputs: bool = true) -> Dict
     return result
 
 # The planned production of the city (CityData.get_planned_production_map) is the same for
-# every entry of one calculation of the planned consumption, and building it costs a full
-# pass over the buildings of the city. It is therefore built at the first use and shared by
-# the entries that follow. The cache is dropped when the calculation returns, so that a
-# later calculation always sees the current state of the city.
+# every entry of one calculation — of the planned consumption or of the consumption by the
+# population — and building it costs a full pass over the buildings of the city. It is
+# therefore built at the first use and shared by the entries that follow. The cache is
+# dropped when the calculation returns, so that a later calculation always sees the current
+# state of the city.
 var _planned_prod_cache: Dictionary = {}
 var _planned_prod_cache_valid: bool = false
 
@@ -946,6 +950,9 @@ func _planned_production_for() -> Dictionary:
 # professions, so nobody is counted twice (see _resident_consumer_count).
 func get_population_consumption_map() -> Dictionary:
     var result: Dictionary = {}
+    # The planned production of the city is needed by every tiered entry and by every row
+    # of the map (see is_resource_obtainable). It is built once here and shared by them all.
+    _planned_prod_cache_valid = false
     # The professional consumption: the workers at the improvements of the map.
     var workers = count_workers_by_profession()
     for prof_id in workers:
@@ -973,7 +980,10 @@ func get_population_consumption_map() -> Dictionary:
     # The tab "Trade" hides the rows that are unavailable right now under a disclosure,
     # so that the working list is not mixed with the resources the city cannot get.
     for display_key in result:
-        result[display_key]["available"] = is_resource_obtainable(result[display_key])
+        result[display_key]["available"] = is_resource_obtainable(
+                result[display_key], _planned_production_for())
+    # The calculation is over: the plan of the production must not outlive it.
+    _planned_prod_cache_valid = false
     return result
 
 # Whether the city can obtain a resource or a group right now: it is already in the
@@ -985,16 +995,19 @@ func get_population_consumption_map() -> Dictionary:
 # (CityData.get_planned_production_map) plus whatever already lies in the storage. A resource
 # that is neither stored nor produced is beyond the reach of the city: no improvement extracts
 # it, no recipe makes it, and the external trade that could import it is not implemented yet.
-func is_resource_obtainable(row: Dictionary) -> bool:
+#
+# The plan is given from the outside when the caller has already built it: the plan is the
+# same for every row of the map, and building it costs a full pass over the buildings.
+func is_resource_obtainable(row: Dictionary, planned: Variant = null) -> bool:
     var members: Array = row.get("members", [])
     if members.is_empty():
         return true
-    var planned: Dictionary = CityData.get_planned_production_map()
+    var plan: Dictionary = planned if planned is Dictionary else CityData.get_planned_production_map()
     for pid in members:
         var member := str(pid)
         if CityData.get_storage_amount(member) > 0:
             return true
-        if planned.has(member):
+        if plan.has(member):
             return true
     return false
 
@@ -1299,10 +1312,11 @@ func _planned_seigniorage_per_sec() -> float:
 # of the storage). The formula lives in one place not out of love for the beauty: when the copies
 # diverged, the card showed 3570 coins/sec, and the tooltip of the treasury 1260 -
 # and neither of them looked broken.
-func _planned_market_income_rows() -> Array:
+#
+# The plan of the consumption and the price of every good are given from the outside: they are
+# the same for the whole calculation, and building the plan costs a full walk of the professions.
+func _planned_market_income_rows(planned: Dictionary, per_pid: Dictionary) -> Array:
     var rows: Array = []
-    var per_pid := _planned_market_income_per_pid()
-    var planned := get_planned_consumption_map(false)
     for pid in per_pid:
         if not planned.has(pid):
             continue
@@ -1338,7 +1352,8 @@ func _planned_market_income_rows() -> Array:
 func get_population_income_map() -> Dictionary:
     var result: Dictionary = {}
     var planned := get_planned_consumption_map(false)
-    for row_data in _planned_market_income_rows():
+    var per_pid := _planned_market_income_per_pid(planned)
+    for row_data in _planned_market_income_rows(planned, per_pid):
         var pid := str(row_data["pid"])
         var entry: Dictionary = planned[pid].get(str(row_data["source"]), {})
         var dkey := str(entry.get("display_key", ""))
@@ -1403,10 +1418,11 @@ func get_actual_market_income_map() -> Dictionary:
 # available is whether the goods have any stock/production at all. For a GROUP
 # record a member without a presence is not sold: a group is "any suitable goods",
 # and without a filter all six members of the "Fruits" would fall into the income at once.
-func _planned_market_income_per_pid() -> Dictionary:
+#
+# The plan of the consumption is given from the outside: it is the same for the whole calculation.
+func _planned_market_income_per_pid(planned: Dictionary) -> Dictionary:
     var result: Dictionary = {}
     var planned_production := CityData.get_planned_production_map()
-    var planned := get_planned_consumption_map(false)
     for pid in planned:
         var market_price: int = int(round(
             float(CityData.get_internal_market_price(str(pid)))
@@ -1435,7 +1451,9 @@ func _fill_consumption_income(result: Dictionary) -> void:
     # Exactly the same rows as in the row "Income" of the cards of the "Trade"
     # (get_population_income_map) - a common helper, therefore a divergence of the numbers
     # between the card and the tooltip is impossible by construction.
-    for row_data in _planned_market_income_rows():
+    var planned := get_planned_consumption_map(false)
+    var per_pid := _planned_market_income_per_pid(planned)
+    for row_data in _planned_market_income_rows(planned, per_pid):
         var source_id := str(row_data["source"])
         if not type_dict.has(source_id):
             type_dict[source_id] = {}

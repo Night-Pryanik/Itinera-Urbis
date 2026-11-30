@@ -106,8 +106,8 @@ func set_worker_manager(wm: Node) -> void:
 
 # A full rebuild of the list of the cards: the composition of the resources is determined by the current
 # professions and the population, therefore it changes structurally (a worker
-# has been assigned, a building has been built). It is called on opening the tab and on
-# a divergence of the label of the composition (see update_values).
+# has been assigned, a building has been built). It is called on a divergence of the label of the
+# composition (see update_values).
 func refresh() -> void:
     if internal_list == null or not is_instance_valid(internal_list):
         return
@@ -204,12 +204,17 @@ func cards_count_in(list: Node) -> int:
 # A light update of the values of the existing cards: if the composition has changed
 # (including the transition of a row between available and unavailable), a full rebuild is
 # done by refresh(); otherwise only the texts of the already built cards are refreshed.
+#
+# It is the path of the opening of the tab: the cards of the list are expensive to build
+# (a card is a whole scene), and the mere opening of the tab does not change the
+# composition of the list.
 func update_values() -> void:
     if internal_list == null or not is_instance_valid(internal_list):
         return
     var data: Dictionary = _collect_data()
-    if _signature_of(data) != _signature:
-        # The composition of the list has changed — a full rebuild is needed.
+    if _signature_of(data) != _signature or internal_list.get_child_count() == 0:
+        # The composition of the list has changed — a full rebuild is needed. The empty
+        # list is a rebuild as well: it carries the note that nobody consumes anything.
         refresh()
         return
     for key in cards:
