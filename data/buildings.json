@@ -98,6 +98,7 @@
       "maintenance_cost": 25.2,
       "additional_cost": [ { "planks": 80 } ],
       "icon": "dairy.png",
+      "profession": "cheesemaker",
       "production_slots": 1.0,
       "unlock_tech": "cheese_making",
       "default_recipes": [ "cheese" ]

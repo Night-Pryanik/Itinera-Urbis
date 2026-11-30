@@ -7220,6 +7220,10 @@ msgid "Tends the still and draws strong spirits and rectified spirit from fermen
 msgstr ""
 
 msgctxt "professions.description"
+msgid "Tends the vat, sets the curd with rennet and presses it into cheese."
+msgstr ""
+
+msgctxt "professions.description"
 msgid "Turns sand and soda into glass."
 msgstr ""
 
@@ -7353,6 +7357,10 @@ msgstr ""
 
 msgctxt "professions.flavor"
 msgid "Keeping poultry and small stock around the house needed no pasture, only scraps and shelter. Chickens descend from wild fowl of South and Southeast Asia and spread through village yards worldwide; ducks were domesticated in Asia, guinea fowl in Africa, turkeys in Mesoamerica. Every region had its own barnyard bird.\n\nBirds that foraged and bred in a yard made this work a household task beside gardening and cooking. As flocks grew, keepers added coops and selective breeding, turning a few scavengers into a steady supply of eggs, meat and feathers close to the door."
+msgstr ""
+
+msgctxt "professions.flavor"
+msgid "Milk spoils quickly, so herders everywhere found ways to keep it: curdling the curd, pressing it and salting the wheel. The craft arose independently, from the highlands of East Africa and the steppes to the alpine pastures of Eurasia and the Americas.\n\nThe cheesemaker sets the curd with rennet, cuts it, drains the whey, presses the mass and salts and ages the wheel. Fresh milk becomes a good that keeps, travels and feeds the town through the lean months."
 msgstr ""
 
 msgctxt "professions.flavor"
@@ -7493,6 +7501,10 @@ msgstr ""
 
 msgctxt "professions.name"
 msgid "Charcoal Burner"
+msgstr ""
+
+msgctxt "professions.name"
+msgid "Cheesemaker"
 msgstr ""
 
 msgctxt "professions.name"
@@ -9013,6 +9025,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Reed Boat"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Rennet"
 msgstr ""
 
 msgctxt "resources.name"

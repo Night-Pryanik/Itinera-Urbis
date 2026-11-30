@@ -7218,6 +7218,10 @@ msgid "Tends the still and draws strong spirits and rectified spirit from fermen
 msgstr "Следит за перегонным кубом и выгоняет крепкие напитки и спирт-ректификат из сброженных напитков и сладкого сусла."
 
 msgctxt "professions.description"
+msgid "Tends the vat, sets the curd with rennet and presses it into cheese."
+msgstr "Ведёт варку, створаживает сгусток сычугом и прессует сыр."
+
+msgctxt "professions.description"
 msgid "Turns sand and soda into glass."
 msgstr "Превращает песок и соду в стекло."
 
@@ -7352,6 +7356,10 @@ msgstr "Украшения старше городов: бусы из раков
 msgctxt "professions.flavor"
 msgid "Keeping poultry and small stock around the house needed no pasture, only scraps and shelter. Chickens descend from wild fowl of South and Southeast Asia and spread through village yards worldwide; ducks were domesticated in Asia, guinea fowl in Africa, turkeys in Mesoamerica. Every region had its own barnyard bird.\n\nBirds that foraged and bred in a yard made this work a household task beside gardening and cooking. As flocks grew, keepers added coops and selective breeding, turning a few scavengers into a steady supply of eggs, meat and feathers close to the door."
 msgstr "Держать домашнюю птицу и мелкий скот во дворе не требовало пастбищ — хватало объедков и укрытия. Куры происходят от диких петухов Южной и Юго-Восточной Азии и распространились по дворам всего мира; уток одомашнили в Азии, цесарок в Африке, индеек в Мезоамерике. У каждого региона была своя дворовая птица.\n\nПтицы, которые сами кормились и размножались во дворе, делали эту работу домашним делом рядом с огородом и кухней. По мере роста стада заводили курятники и вели отбор, превращая нескольких скитальцев в постоянный источник яиц, мяса и перьев у самого порога."
+
+msgctxt "professions.flavor"
+msgid "Milk spoils quickly, so herders everywhere found ways to keep it: curdling the curd, pressing it and salting the wheel. The craft arose independently, from the highlands of East Africa and the steppes to the alpine pastures of Eurasia and the Americas.\n\nThe cheesemaker sets the curd with rennet, cuts it, drains the whey, presses the mass and salts and ages the wheel. Fresh milk becomes a good that keeps, travels and feeds the town through the lean months."
+msgstr "Молоко быстро портится, поэтому пастухи повсюду находили способы его сохранить: створаживая сгусток, прессуя его и засаливая круг. Это ремесло возникло независимо — от нагорий Восточной Африки и степей до альпийских пастбищ Евразии и Америк.\n\nСыровар ставит сгусток сычугом, режет его, сливает сыворотку, прессует массу, солит и выдерживает круг. Свежее молоко становится товаром, который хранится, путешествует и кормит город в постные месяцы."
 
 msgctxt "professions.flavor"
 msgid "Mining followed useful stone and metal below the surface: turquoise and copper in West Asia, tin in Central Asia, gold in Nubia and the Andes. Before explosives, picks and hammers broke rock, or fire-setting heated a face until water cracked it.\n\nDeep galleries required timber props, ventilation and drainage, and work was organized around shifts and haulage. Ore was sorted and crushed at the mouth, then sent to furnaces. Tools changed, but the sequence — locate a seam, follow it underground, hold the roof up, lift the rock out — was much the same everywhere."
@@ -7492,6 +7500,10 @@ msgstr "Свечник"
 msgctxt "professions.name"
 msgid "Charcoal Burner"
 msgstr "Углежог"
+
+msgctxt "professions.name"
+msgid "Cheesemaker"
+msgstr "Сыровар"
 
 msgctxt "professions.name"
 msgid "Clay Digger"
@@ -9012,6 +9024,10 @@ msgstr "Спирт-ректификат"
 msgctxt "resources.name"
 msgid "Reed Boat"
 msgstr "Тростниковая лодка"
+
+msgctxt "resources.name"
+msgid "Rennet"
+msgstr "Сычуг"
 
 msgctxt "resources.name"
 msgid "Resin"

@@ -426,6 +426,13 @@
       "name": "Butcher",
       "icon": "slaughterhouse.png",
       "description": "Cuts livestock into meat, hides and tallow for the city."
+    },
+    {
+      "id": "cheesemaker",
+      "flavor": "Milk spoils quickly, so herders everywhere found ways to keep it: curdling the curd, pressing it and salting the wheel. The craft arose independently, from the highlands of East Africa and the steppes to the alpine pastures of Eurasia and the Americas.\n\nThe cheesemaker sets the curd with rennet, cuts it, drains the whey, presses the mass and salts and ages the wheel. Fresh milk becomes a good that keeps, travels and feeds the town through the lean months.",
+      "name": "Cheesemaker",
+      "icon": "dairy.png",
+      "description": "Tends the vat, sets the curd with rennet and presses it into cheese."
     }
   ]
 }

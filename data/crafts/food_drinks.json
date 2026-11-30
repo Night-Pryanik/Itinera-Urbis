@@ -26,7 +26,7 @@
       "name": "Beef",
       "produced_in": [ "slaughterhouse" ],
       "resources": { "@bovines": 20 },
-      "result": { "beef": 120, "hide": 20, "tallow": 10 },
+      "result": { "beef": 120, "hide": 20, "tallow": 10, "rennet": 5 },
       "time": 5
     },
     {

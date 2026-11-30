@@ -141,7 +141,8 @@
         "furniture_maker",
         "mason",
         "builder",
-        "boatbuilder"
+        "boatbuilder",
+        "cheesemaker"
       ],
       "amount": 10,
       "interval": 10,
@@ -555,6 +556,28 @@
       "amount": 10,
       "interval": 15,
       "production_bonus": 0.1
+    },
+    {
+      // Salt brines the curd and salts the rind of the wheel. Salt is a map
+      // resource: it exists only where a salt pond, spring or deposit lies in the
+      // town's area — or, from the second era, where it can be bought from towns.
+      // The bonus is modest: a dairy whose city commands salt is rewarded, but the
+      // supply is a matter of geography and trade, not of technology alone.
+      "resource": "salt",
+      "profession": [ "cheesemaker" ],
+      "amount": 10,
+      "interval": 10,
+      "production_bonus": 0.1
+    },
+    {
+      // Rennet sets the curd, so it is the cheese maker's one indispensable supply.
+      // The slaughterhouse yields a little from every herd, so the bonus rewards the
+      // dairy that keeps a supply in storage.
+      "resource": "rennet",
+      "profession": [ "cheesemaker" ],
+      "amount": 5,
+      "interval": 15,
+      "production_bonus": 0.2
     }
   ]
 }

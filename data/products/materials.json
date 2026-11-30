@@ -2,6 +2,7 @@
   "resources": [
     { "id": "hide", "price": 5, "name": "Hide", "type": "product", "category": "material", "icon": "hide.png" },
     { "id": "tallow", "price": 5, "name": "Tallow", "type": "product", "category": "material", "icon": "tallow.png" },
+    { "id": "rennet", "price": 8, "name": "Rennet", "type": "product", "category": "material", "icon": "rennet.png" },
     { "id": "wool", "price": 8, "name": "Wool", "type": "product", "category": "material", "icon": "wool.png" },
     { "id": "wax", "price": 9, "name": "Wax", "type": "product", "category": "material", "icon": "wax.png" },
     {
