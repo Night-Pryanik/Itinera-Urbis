@@ -589,7 +589,7 @@
     {
       "id": "soap",
       "name": "Soap",
-      "produced_in": [ "soap_maker_house" ],
+      "produced_in": [ "soap_maker_house", "soap_workshop" ],
       "resources": [ [ { "vegetable_oil": 10 }, { "tallow": 10 } ], { "soda": 10 } ],
       "result": { "soap": 10 },
       "time": 5.0,
@@ -601,7 +601,7 @@
       // common salt turns it into firm bars, keeping natural soda far faster and thriftier.
       "id": "soap_from_potash",
       "name": "Soap (from potash lye)",
-      "produced_in": [ "soap_maker_house" ],
+      "produced_in": [ "soap_maker_house", "soap_workshop" ],
       "resources": [ [ { "tallow": 10 }, { "vegetable_oil": 10 } ], { "potash": 10 }, { "lime": 10 }, { "salt": 10 } ],
       "result": { "soap": 10 },
       "time": 9.0,
@@ -866,7 +866,7 @@
     {
       "id": "tallow_candles",
       "name": "Tallow Candles",
-      "produced_in": [ "chandler_house", "soap_maker_house" ],
+      "produced_in": [ "chandler_house", "soap_maker_house", "soap_workshop" ],
       "resources": { "tallow": 20 },
       "result": { "tallow_candles": 10 },
       "time": 5.0,

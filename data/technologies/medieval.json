@@ -122,6 +122,16 @@
       "flavor": "An alembic — a still of a retort and a cooled receiver — draws a fragrant essence from a heated mash or a steeped herb by boiling and condensing it. It stood in the workshops of Alexandria and in the courts of the caliphate, and perfumers everywhere learned to pass the same vapour through twice to make it purer. Where the scattered house mingled scents by hand, the workshop boils and condenses them, drawing more scent from less material."
     },
     {
+      "id": "soap_salting_out",
+      "name": "Salting Out Soap",
+      "era": "medieval",
+      "science_cost": 5.0,
+      "icon": "soap_salting_out.png",
+      "prerequisites": [ [ "soap_making", "alchemy" ] ],
+      "description": "Allows you to build the soap workshop (2 production slots) and upgrade soapmaker's houses into it.",
+      "flavor": "Salt does not make soap; it separates it. A batch of boiled fats and lye, once salted out with brine, breaks into a firm curd of soap floating above the spent lye, so a maker can lift out hard, dry bars instead of a soft paste. The trick turns a wash-day chore into a storable trade good wherever fats and alkali meet, and it asks nothing more than the boiling vat already at hand."
+    },
+    {
       "id": "mirror_making",
       "name": "Mirror Making",
       "era": "medieval",

@@ -3479,6 +3479,10 @@ msgid "Boils a sweet juice down to sugar."
 msgstr "Уваривает сладкий сок до сахара."
 
 msgctxt "buildings.description"
+msgid "Boils oil or tallow with lye and salts the batch out into hard, dry soap."
+msgstr "Варит масло или сало со щёлоком и высаливает смесь в твёрдое сухое мыло."
+
+msgctxt "buildings.description"
 msgid "Brews various low-alcohol drinks by fermentation."
 msgstr "Варка различных слабоалкогольных напитков путём ферментации."
 
@@ -3725,6 +3729,10 @@ msgstr "Пила превращает бревно в доски, которые
 msgctxt "buildings.flavor"
 msgid "A scriptorium is a room set aside for copying and correcting texts. Scribes worked in palaces, temples and monasteries in many regions; their careful copies carried much of the ancient world's writing to later generations. Here that work produces science for the town."
 msgstr "Скрипторий — комната, отведённая для переписывания и исправления текстов. Писцы работали во дворцах, храмах и монастырях во многих краях; их бережные копии сохранили немало древней письменности для потомков. Здесь эта работа даёт городу науку."
+
+msgctxt "buildings.flavor"
+msgid "A soap works runs the same boiling vats as the house, but it adds the salting-out step: brine breaks the batch into a firm curd of soap that floats above the spent lye, so the maker lifts out hard, dry bars instead of a soft paste. Separate vats and salt pans let several batches run side by side, turning a wash-day chore into a steady trade."
+msgstr "Мыловарня ведёт те же варочные чаны, что и дом, но добавляет этап высаливания: рассол разбивает массу на плотный творожистый сгусток мыла, всплывающий над отработанным щёлоком, так что мастер поднимает твёрдые сухие бруски вместо мягкой пасты. Отдельные чаны и солевые баки позволяют вести несколько партий рядом, превращая домашнюю стирку в постоянное ремесло."
 
 msgctxt "buildings.flavor"
 msgid "A tall shaft furnace reaches the temperature at which iron melts, so the metal can be tapped as a liquid and cast. It needs a steady blast of air, a charge of ore and flux, and a furnace that stands repeated heat. The blast furnace turns iron from a craft material into a bulk one."
@@ -4125,6 +4133,10 @@ msgstr "Кузнечный цех"
 msgctxt "buildings.name"
 msgid "Smokehouse"
 msgstr "Коптильня"
+
+msgctxt "buildings.name"
+msgid "Soap Workshop"
+msgstr "Мыловарня"
 
 msgctxt "buildings.name"
 msgid "Soapmaker's House"
@@ -9938,6 +9950,10 @@ msgid "Allows you to build the smelter and smelt metal out of ore."
 msgstr "Даёт возможность строить плавильную печь и плавить металл из руды."
 
 msgctxt "technologies.description"
+msgid "Allows you to build the soap workshop (2 production slots) and upgrade soapmaker's houses into it."
+msgstr "Даёт возможность строить мыловарную мастерскую (2 слота производства) и улучшать дома мыловара в неё."
+
+msgctxt "technologies.description"
 msgid "Allows you to build the soapmaker's house: vegetable oil or tallow with soda or potash → soap."
 msgstr "Даёт возможность строить дом мыловара: растительное масло или жир с содой или поташом → мыло."
 
@@ -10430,6 +10446,10 @@ msgid "Salt became an important product for preserving food."
 msgstr "Соль стала важным продуктом для сохранения пищи."
 
 msgctxt "technologies.flavor"
+msgid "Salt does not make soap; it separates it. A batch of boiled fats and lye, once salted out with brine, breaks into a firm curd of soap floating above the spent lye, so a maker can lift out hard, dry bars instead of a soft paste. The trick turns a wash-day chore into a storable trade good wherever fats and alkali meet, and it asks nothing more than the boiling vat already at hand."
+msgstr "Соль не делает мыло; она отделяет его. Котёл вскипячённого жира и щёлока после высаливания рассолом распадается на плотный сгусток мыла, плавающий над отработанным щёлоком, так что мастер может поднять твёрдые сухие бруски вместо мягкой пасты. Этот приём превращает возню со стиркой в запасной товар повсюду, где встречаются жир и щёлочь, и требует не больше того, что уже есть, — кипящего чана."
+
+msgctxt "technologies.flavor"
 msgid "Silk became a valuable material for clothing and trade, opening new possibilities for crafts and the economy."
 msgstr "Шёлк стал ценным материалом для одежды и торговли, открывая новые возможности для ремесел и экономики."
 
@@ -10856,6 +10876,10 @@ msgstr "Витьё канатов"
 msgctxt "technologies.name"
 msgid "Salt Extraction"
 msgstr "Добыча соли"
+
+msgctxt "technologies.name"
+msgid "Salting Out Soap"
+msgstr "Высаливание мыла"
 
 msgctxt "technologies.name"
 msgid "Screw Press"

@@ -500,6 +500,21 @@
       "profession": "soap_maker",
       "production_slots": 1.0,
       "unlock_tech": "soap_making",
+      "upgrades_into": "soap_workshop",
+      "default_recipes": [ "soap" ]
+    },
+    {
+      "id": "soap_workshop",
+      "name": "Soap Workshop",
+      "description": "Boils oil or tallow with lye and salts the batch out into hard, dry soap.",
+      "flavor": "A soap works runs the same boiling vats as the house, but it adds the salting-out step: brine breaks the batch into a firm curd of soap that floats above the spent lye, so the maker lifts out hard, dry bars instead of a soft paste. Separate vats and salt pans let several batches run side by side, turning a wash-day chore into a steady trade.",
+      "work_cost": 50,
+      "maintenance_cost": 12.0,
+      "additional_cost": [ { "planks": 150 }, { "@processed_construction_materials": 100 } ],
+      "icon": "soap_workshop.png",
+      "profession": "soap_maker",
+      "production_slots": 2.0,
+      "unlock_tech": "soap_salting_out",
       "default_recipes": [ "soap" ]
     },
     {

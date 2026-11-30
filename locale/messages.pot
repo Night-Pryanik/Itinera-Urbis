@@ -3482,6 +3482,10 @@ msgid "Boils a sweet juice down to sugar."
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "Boils oil or tallow with lye and salts the batch out into hard, dry soap."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "Brews various low-alcohol drinks by fermentation."
 msgstr ""
 
@@ -3727,6 +3731,10 @@ msgstr ""
 
 msgctxt "buildings.flavor"
 msgid "A scriptorium is a room set aside for copying and correcting texts. Scribes worked in palaces, temples and monasteries in many regions; their careful copies carried much of the ancient world's writing to later generations. Here that work produces science for the town."
+msgstr ""
+
+msgctxt "buildings.flavor"
+msgid "A soap works runs the same boiling vats as the house, but it adds the salting-out step: brine breaks the batch into a firm curd of soap that floats above the spent lye, so the maker lifts out hard, dry bars instead of a soft paste. Separate vats and salt pans let several batches run side by side, turning a wash-day chore into a steady trade."
 msgstr ""
 
 msgctxt "buildings.flavor"
@@ -4127,6 +4135,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Smokehouse"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Soap Workshop"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -9940,6 +9952,10 @@ msgid "Allows you to build the smelter and smelt metal out of ore."
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Allows you to build the soap workshop (2 production slots) and upgrade soapmaker's houses into it."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Allows you to build the soapmaker's house: vegetable oil or tallow with soda or potash → soap."
 msgstr ""
 
@@ -10432,6 +10448,10 @@ msgid "Salt became an important product for preserving food."
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "Salt does not make soap; it separates it. A batch of boiled fats and lye, once salted out with brine, breaks into a firm curd of soap floating above the spent lye, so a maker can lift out hard, dry bars instead of a soft paste. The trick turns a wash-day chore into a storable trade good wherever fats and alkali meet, and it asks nothing more than the boiling vat already at hand."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "Silk became a valuable material for clothing and trade, opening new possibilities for crafts and the economy."
 msgstr ""
 
@@ -10857,6 +10877,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Salt Extraction"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Salting Out Soap"
 msgstr ""
 
 msgctxt "technologies.name"
