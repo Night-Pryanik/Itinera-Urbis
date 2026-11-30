@@ -335,6 +335,9 @@ func _on_theme_applied() -> void:
     # window by hand, which means a rebuild of the rows. A hidden window is left alone —
     # the request stays, and the next opening of the city runs the full pass over it.
     resources_tab.request_rebuild()
+    # The tree of the technologies as well: its buttons carry the colours of the palette,
+    # and so do the headings of the eras and the plates of the arrows.
+    tech_tree.request_rebuild()
     if not visible:
         return
     _highlight_active_tab_button()
@@ -1068,6 +1071,9 @@ func _on_icons_changed() -> void:
     # The icon of a row of the lists is a texture that was set when the row was built, so
     # a new picture of a tileset needs the rows to be rebuilt.
     resources_tab.request_rebuild()
+    # The same for the tree of the technologies: the pictures of the technologies and of
+    # what they open stand on their buttons.
+    tech_tree.request_rebuild()
     if visible:
         _refresh_all()
 

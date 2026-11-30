@@ -180,6 +180,16 @@ var _tech_by_id: Dictionary = {} # tech_id -> tech data
 var _era_by_id: Dictionary = {}  # era_id -> era data
 var _tech_index_valid: bool = false
 
+# --- The rebuild of the tree ---
+# The tree is built from scratch only when its structure really changes. A research changes
+# the state of the buttons, not the tree itself, and building 105 buttons costs more than a
+# tenth of a second — therefore the tree is updated in place (see refresh()).
+var _rebuild_required: bool = true # the tree has to be built: the first time, or after a change
+# The signature of the recipes that the fame of the city has granted, at the time of the last
+# build. The row of the small icons at the bottom of a button is built only at the rebuild,
+# and the fame is the only thing in it that changes during a game.
+var _unlock_signature: String = ""
+
 # --- The separation by eras ---
 var _era_labels: Array = [] # the Label-headings of the eras (they are cleared in rebuild)
 var _era_groups: Array = [] # [{era_id, era_name, col_start, col_end, x_center, x_boundary}]
@@ -202,6 +212,8 @@ func setup(parent: Control, current_lbl: Label, science_lbl: Label = null):
     _cached_layout = {}
     _layout_valid = false
     _relations_cache_valid = false
+    # The tree itself has not been built yet: the first refresh() builds it.
+    _rebuild_required = true
     _zoom = 1.0
     _zoom_target = _zoom
     _zoom_visual = _zoom
@@ -414,6 +426,16 @@ func invalidate_layout_cache() -> void:
     # The static data may have changed (new mods, changed dependencies, an era change,
     # a language reload): the id -> tech / id -> era indexes are stale.
     _tech_index_valid = false
+    # The names of the technologies and their pictures are on the buttons, therefore the
+    # tree has to be built again.
+    _rebuild_required = true
+
+# Asks for the tree to be built again. Call it when the pictures of the technologies or the
+# palette of the interface have changed: the buttons carry both as per-node overrides, and
+# an update of the values does not bring them back. The request survives a hidden window —
+# the next opening of the tab builds the tree.
+func request_rebuild() -> void:
+    _rebuild_required = true
 
 # Builds the dependency maps once from GameData.technologies. Called lazily on the
 # first hover / arrows draw after the cache has been invalidated.
@@ -1441,14 +1463,18 @@ func rebuild():
     _update_status_label()
 
     # A finished research clears the selection of the technology that just became
-    # researched — its dependency arrows were only relevant while it was being planned.
-    if not _selected_tech_id.is_empty() and _selected_tech_id in CityData.unlocked_technologies:
-        _set_selected("")
+    # researched.
+    _clear_finished_selection()
 
     # The automatic selection of the font requires the layout to have already been computed.
     # We do it on the nearest frame.
     _fonts_adjusted = false
     _adjust_fonts.call_deferred()
+
+    # The tree stands as it is now: the next refresh() updates it in place, until the
+    # structure changes again.
+    _rebuild_required = false
+    _unlock_signature = _current_unlock_signature()
 
 func _create_tech_button(tech_data: Dictionary) -> Button:
     var btn := Button.new()
@@ -2108,9 +2134,15 @@ func _make_button_stylebox(bg_color: Color, border_width: int = 1) -> StyleBoxFl
     return s
 
 func refresh():
-    # A full update. It is used on the structural changes
-    # (a new/completed research).
-    rebuild()
+    # The tree is updated in place as long as its structure is the same: a research changes
+    # the state of the buttons, not the tree itself. A rebuild is needed when the structure
+    # changes — the static data of the technologies (invalidate_layout_cache), the pictures
+    # or the palette of the interface (request_rebuild), and the fame of the city, which
+    # opens the premium recipes and therefore changes the row of the icons on the buttons.
+    if _rebuild_required or _unlock_signature != _current_unlock_signature():
+        rebuild()
+    else:
+        update_values()
 
 func update_values():
     # A light update: only the styles/tooltips/progress.
@@ -2118,6 +2150,31 @@ func update_values():
     if is_instance_valid(_arrows_layer):
         _arrows_layer.queue_redraw()
     _update_status_label()
+    _clear_finished_selection()
+
+# A finished research clears the selection of the technology that just became researched —
+# its dependency arrows were only relevant while it was being planned.
+func _clear_finished_selection() -> void:
+    if _selected_tech_id.is_empty():
+        return
+    if _selected_tech_id in CityData.unlocked_technologies:
+        _set_selected("")
+
+# The signature of the recipes that the fame of the city has granted. The row of the small
+# icons at the bottom of a button is built only at the rebuild, and the fame is the only
+# thing in it that changes during a game: the rest comes from the static data (a change of
+# it invalidates the layout) and from the pictures (a change of them asks for a rebuild).
+func _current_unlock_signature() -> String:
+    var parts: Array = []
+    for craft in GameData.crafts:
+        var tech_id: String = craft.get("unlock_tech", "")
+        if tech_id.is_empty():
+            continue
+        if not CityData.is_craft_fame_granted(craft):
+            continue
+        parts.append("%s:%s" % [tech_id, craft.get("id", "")])
+    parts.sort()
+    return ",".join(parts)
 
 func update_progress():
     # A light update: only the label of the current research.
