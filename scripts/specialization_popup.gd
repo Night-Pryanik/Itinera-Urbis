@@ -18,6 +18,7 @@ extends Control
 
 const UI_THEME = preload("res://scripts/ui_theme.gd")
 const SpecCards = preload("res://scripts/specialization_cards.gd")
+const UiHelpers = preload("res://scripts/ui_helpers.gd")
 
 const PANEL_MIN_SIZE := Vector2(620, 520)
 const CANVAS_MARGIN := 12.0
@@ -150,20 +151,7 @@ func refresh() -> void:
 # still covers the whole canvas. At a large interface size the canvas is smaller than the design
 # size of the plate, so the plate gives up size and the list of the branches scrolls.
 func _place_panel() -> void:
-    var viewport_size := get_viewport_rect().size
-    size = viewport_size
-    position = Vector2.ZERO
-
-    var usable_bottom := viewport_size.y
-    var control_panel := get_tree().root.find_child("ControlPanel", true, false) as Control
-    if control_panel != null and control_panel.is_visible_in_tree():
-        usable_bottom = clampf(control_panel.get_global_rect().position.y, 0.0, viewport_size.y)
-
-    center.offset_top = CANVAS_MARGIN
-    center.offset_bottom = usable_bottom - viewport_size.y - CANVAS_MARGIN
-    panel.custom_minimum_size = Vector2(
-            minf(PANEL_MIN_SIZE.x, maxf(viewport_size.x - CANVAS_MARGIN * 2.0, 1.0)),
-            minf(PANEL_MIN_SIZE.y, maxf(usable_bottom - CANVAS_MARGIN * 2.0, 1.0)))
+    UiHelpers.place_centered_over_panel(self, center, panel, PANEL_MIN_SIZE, CANVAS_MARGIN)
 
 # Opens the window for the next unspent pick. Nothing happens when the city has nothing to spend:
 # the window is a consequence of the state, not a place to look the state up.

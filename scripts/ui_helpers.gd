@@ -310,6 +310,29 @@ static func device_scale(along_x: bool = false) -> float:
     var value := scale.x if along_x else scale.y
     return value if value > 0.0 else 1.0
 
+# Lays out the overlay of a modal window shown over the map: the root Control is stretched to
+# the viewport, and the plate is centred in the part of the canvas the bottom control panel
+# leaves free, so the panel stays readable while the world is stopped. The panel gives up size
+# (down to min_size) when the canvas is smaller than the design size. Returns the rectangle of
+# the usable area, for a caller that needs it.
+static func place_centered_over_panel(overlay: Control, center: CenterContainer, panel: Panel,
+        min_size: Vector2, margin: float = 12.0) -> Rect2:
+    var viewport_size := overlay.get_viewport_rect().size
+    overlay.size = viewport_size
+    overlay.position = Vector2.ZERO
+
+    var usable_bottom := viewport_size.y
+    var control_panel := overlay.get_tree().root.find_child("ControlPanel", true, false) as Control
+    if control_panel != null and control_panel.is_visible_in_tree():
+        usable_bottom = clampf(control_panel.get_global_rect().position.y, 0.0, viewport_size.y)
+
+    center.offset_top = margin
+    center.offset_bottom = usable_bottom - viewport_size.y - margin
+    panel.custom_minimum_size = Vector2(
+            minf(min_size.x, maxf(viewport_size.x - margin * 2.0, 1.0)),
+            minf(min_size.y, maxf(usable_bottom - margin * 2.0, 1.0)))
+    return Rect2(0.0, 0.0, viewport_size.x, usable_bottom)
+
 var message_label: Label
 
 func setup(main_ui: Control, message_lbl: Label):

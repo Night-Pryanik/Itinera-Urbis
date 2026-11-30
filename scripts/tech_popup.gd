@@ -9,7 +9,12 @@
 extends Control
 
 const UI_THEME = preload("res://scripts/ui_theme.gd")
+const UiHelpers = preload("res://scripts/ui_helpers.gd")
 
+const PANEL_MIN_SIZE := Vector2(560, 520)
+const CANVAS_MARGIN := 12.0
+
+var center: CenterContainer
 var panel: Panel
 var title_label: Label
 var description_label: Label
@@ -33,7 +38,7 @@ func _ready():
     dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(dim)
 
-    var center = CenterContainer.new()
+    center = CenterContainer.new()
     center.set_anchors_preset(Control.PRESET_FULL_RECT)
     add_child(center)
 
@@ -42,7 +47,7 @@ func _ready():
     # but it will never shrink below these values. We set 560×520 instead of
     # 560×420, so that the window by default is a bit taller and fits a typical
     # long flavor text without scrolling.
-    panel.custom_minimum_size = Vector2(560, 520)
+    panel.custom_minimum_size = PANEL_MIN_SIZE
     center.add_child(panel)
 
     var vbox = VBoxContainer.new()
@@ -170,11 +175,17 @@ func show_tech(tech_id: String, found_resources: Array = []):
             already_on_tab = true
         techs_btn.visible = not already_on_tab
 
-    # We set the size of the root Control = the size of the viewport, so that the overlay covers everything
-    var vp_size = get_viewport_rect().size
-    size = vp_size
-    position = Vector2.ZERO
+    # The window is placed on the canvas, and the plate is centred in the part the
+    # control panel of the hex leaves free, so the panel stays readable while the
+    # world is stopped (see _place_panel).
+    _place_panel()
     show()
+
+# The plate is centred in the part of the canvas the control panel of the hex leaves
+# free. At a large interface size the canvas is smaller than the design size of the
+# plate, so the plate gives up size and the list scrolls.
+func _place_panel() -> void:
+    UiHelpers.place_centered_over_panel(self, center, panel, PANEL_MIN_SIZE, CANVAS_MARGIN)
 
 func _on_ok_pressed():
     hide()
