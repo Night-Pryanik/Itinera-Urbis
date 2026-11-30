@@ -523,13 +523,20 @@ func refresh_light():
 func _refresh_all():
     resources_tab.refresh()
     buildings_tab.refresh_built()
-    tech_tree.refresh()
-    trade_tab.refresh()
     external_trade_tab.refresh()
     effects_tab.refresh()
-    specialization_tab.refresh()
     challenges_tab.refresh()
-    encyclopedia_tab.refresh()
+    # The heavy tabs are rebuilt only when they are on screen; each is refreshed again
+    # on opening (see _switch_tab), so skipping them here costs nothing but the time a
+    # full pass would spend on panels the player is not looking at.
+    if active_tab == "technologies":
+        tech_tree.refresh()
+    elif active_tab == "trade":
+        trade_tab.refresh()
+    elif active_tab == "specialization":
+        specialization_tab.refresh()
+    elif active_tab == "encyclopedia":
+        encyclopedia_tab.refresh()
     _refresh_specialization_dot()
     _update_food_label()
 
