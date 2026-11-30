@@ -1422,6 +1422,9 @@ msgstr ""
 msgid "Giant (200×200)"
 msgstr ""
 
+msgid "Go to encyclopedia page"
+msgstr ""
+
 msgid "Go to the technology list"
 msgstr ""
 
@@ -2104,6 +2107,9 @@ msgid "Production slots: %d"
 msgstr ""
 
 msgid "Products"
+msgstr ""
+
+msgid "Profession:"
 msgstr ""
 
 msgid "Professions"

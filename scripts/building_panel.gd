@@ -39,6 +39,12 @@ var content_vbox: VBoxContainer
 var close_button: Button
 var title_label: Label
 var info_label: Label
+# The profession that works in the buildings of this type (the "profession"
+# field in data/buildings.json), shown under the title as a clickable link to its
+# page in the encyclopedia. The row is rebuilt in _refresh() and hidden for a
+# building without a profession.
+var profession_box: VBoxContainer
+signal profession_link_clicked(prof_id: String)
 var slots_container: VBoxContainer
 # The "Consumes:" section — the professional consumption of the profession of a
 # citizen in the buildings of this type. It lives between "Buildings: N" and the
@@ -173,6 +179,11 @@ func _ready():
     info_label = Label.new()
     vbox.add_child(info_label)
 
+    profession_box = VBoxContainer.new()
+    profession_box.add_theme_constant_override("separation", 4)
+    profession_box.visible = false
+    vbox.add_child(profession_box)
+
     # The section of the professional consumption of the building ("Consumes:").
     # Its content is assembled by _refresh() — that way the section does not
     # depend on the slots being rebuilt.
@@ -284,6 +295,7 @@ func _refresh():
         for child in slots_container.get_children():
             child.queue_free()
         info_label.text = tr("Buildings: 0")
+        _clear_profession_section()
         _clear_consumption_section()
         _upgrade_progress_bars.clear()
         _slot_progress_bars.clear()
@@ -299,6 +311,8 @@ func _refresh():
     title_label.text = building_name
 
     info_label.text = tr("Buildings: %d") % indices.size()
+
+    _fill_profession_section()
 
     # We clear the old slots
     for child in slots_container.get_children():
@@ -584,6 +598,37 @@ func _refresh():
     # _refresh() and does not kill the OS tooltips of the header buttons
     # (toggle_btn, quality_btn).
     _last_panel_state = _collect_panel_state(tm)
+
+# The profession of the buildings of this type: a blue underlined link under the
+# title. A left click emits profession_link_clicked, which city_ui routes to the
+# page of the profession in the encyclopedia.
+func _fill_profession_section() -> void:
+    _clear_profession_section()
+    var prof_id := GameData.get_profession_for_building(building_id)
+    if prof_id == "" or not GameData.professions.has(prof_id):
+        return
+    var row = HBoxContainer.new()
+    row.add_theme_constant_override("separation", 4)
+    row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    var prefix = Label.new()
+    prefix.text = tr("Profession:")
+    prefix.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
+    prefix.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    row.add_child(prefix)
+    row.add_child(ui_helpers.make_profession_link(prof_id,
+            func(p: String): profession_link_clicked.emit(p)))
+    profession_box.add_child(row)
+    profession_box.visible = true
+
+# Clears the profession row and hides the section: for a building without a
+# profession there is nothing to show.
+func _clear_profession_section() -> void:
+    if profession_box == null:
+        return
+    for child in profession_box.get_children():
+        profession_box.remove_child(child)
+        child.queue_free()
+    profession_box.visible = false
 
 # Fills (or hides) the "Consumes:" section — the professional consumption of the
 # profession of a citizen in the buildings of THIS type. The sum over the working

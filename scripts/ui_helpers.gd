@@ -942,6 +942,27 @@ func make_resource_entry(res_id: String, products_data: Dictionary, amount: int 
     entry.add_child(consumed_label)
     return entry
 
+# A profession name rendered as a link, exactly like the links inside the
+# encyclopedia: blue, underlined by [u], with the pointing-hand cursor over a
+# [url]. A left click calls on_click with the profession id — the caller decides
+# what the link does (here, it opens the profession page of the encyclopedia).
+func make_profession_link(prof_id: String, on_click: Callable) -> Control:
+    var prof_name := GameData.get_profession_name(prof_id)
+    var link := RichTextLabel.new()
+    link.bbcode_enabled = true
+    link.fit_content = true
+    link.scroll_active = false
+    link.autowrap_mode = TextServer.AUTOWRAP_OFF
+    # The underline is drawn by [u] alone, so only the link carries a line.
+    link.meta_underlined = false
+    link.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+    link.tooltip_text = tr("Go to encyclopedia page")
+    link.meta_clicked.connect(func(_meta): on_click.call(prof_id))
+    var escaped := prof_name.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
+    link.text = "[url=%s][color=%s][u]%s[/u][/color][/url]" % [
+            prof_id, UI_THEME.color("info").to_html(false), escaped]
+    return link
+
 # Shows the tooltip with the composition of the group on hovering the row of a
 # resource
 func _on_resource_group_hover(_control: Control, res_id: String, products_data: Dictionary):

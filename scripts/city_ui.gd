@@ -184,10 +184,12 @@ func _ready():
     )
     buildings_tab.build_requested.connect(_on_build_requested)
     buildings_tab.building_detail_requested.connect(_on_building_detail_requested)
+    buildings_tab.profession_link_clicked.connect(open_encyclopedia_profession)
     add_child(buildings_tab)
 
     building_panel = load("res://scripts/building_panel.gd").new()
     add_child(building_panel)
+    building_panel.profession_link_clicked.connect(open_encyclopedia_profession)
     building_panel.hide()
 
     # The technology tree in the Civ style: horizontal scrolling, vertical
@@ -244,6 +246,7 @@ func _ready():
     encyclopedia_tab = load("res://scripts/encyclopedia_tab.gd").new()
     encyclopedia_tab.setup($ContentPanel/EncyclopediaPanel, ui_helpers)
     add_child(encyclopedia_tab)
+    encyclopedia_tab.return_to_tab_requested.connect(_on_encyclopedia_return_to_tab)
 
     # The signals of the buttons
     for btn in [resources_tab_button, buildings_tab_button, trade_tab_button, technologies_tab_button, effects_tab_button, era_challenges_button, specialization_tab_button, encyclopedia_button]:
@@ -479,6 +482,27 @@ func show_technologies_tab():
 func show_encyclopedia_tab():
     _switch_tab("encyclopedia")
 
+# Opens the encyclopedia on the page of a profession. Called from the profession
+# links of the building details tooltip and of the building panel.
+func open_encyclopedia_profession(prof_id: String):
+    if prof_id == "":
+        return
+    # The details tooltip and the building panel are overlays of the city
+    # interface: they must not outlive the navigation to the encyclopedia.
+    if ui_helpers:
+        ui_helpers.hide_building_detail_tooltip()
+    if building_panel:
+        building_panel.hide()
+    # The tab we are leaving: "Back" in the encyclopedia returns the player here.
+    var origin: String = active_tab
+    show_encyclopedia_tab()
+    if encyclopedia_tab:
+        encyclopedia_tab.set_return_origin(origin)
+        encyclopedia_tab.show_entry("professions", prof_id)
+
+func _on_encyclopedia_return_to_tab(tab_id: String):
+    _switch_tab(tab_id)
+
 func refresh_light():
     # A public method for a light refresh on a change of the assignments.
     # A change of the assignments is an action of the player: the resource values are updated
@@ -544,6 +568,9 @@ func _switch_tab(tab_id: String):
         # every opening rather than kept in step with the ticks.
         challenges_tab.refresh()
     elif tab_id == "encyclopedia":
+        # Opening the tab from the tab bar (not from a building link) leaves no
+        # tab to return to with "Back".
+        encyclopedia_tab.clear_return_origin()
         encyclopedia_tab.refresh()
 
     ui_helpers.set_message("")
@@ -963,6 +990,8 @@ func _close_ui():
     treasury_locked = false
     if building_panel:
         building_panel.hide()
+    if encyclopedia_tab:
+        encyclopedia_tab.clear_return_origin()
     hide()
     emit_signal("closed")
 

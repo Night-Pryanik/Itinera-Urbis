@@ -1419,6 +1419,9 @@ msgstr "Генерация морей..."
 msgid "Giant (200×200)"
 msgstr "Гигантская (200×200)"
 
+msgid "Go to encyclopedia page"
+msgstr "Перейти на страницу энциклопедии"
+
 msgid "Go to the technology list"
 msgstr "Перейти к списку технологий"
 
@@ -2102,6 +2105,9 @@ msgstr "Слотов производства: %d"
 
 msgid "Products"
 msgstr "Товары"
+
+msgid "Profession:"
+msgstr "Профессия:"
 
 msgid "Professions"
 msgstr "Профессии"

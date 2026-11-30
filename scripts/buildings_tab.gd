@@ -58,6 +58,7 @@ var _hovered_built_group_index: int = -1
 
 signal build_requested(building_id: String)
 signal building_detail_requested(building_id: String)
+signal profession_link_clicked(prof_id: String)
 
 func setup(list: Node, btn: Button, built_list: Node, food_lbl: Label, helpers: Node):
     buildings_list = list as VBoxContainer
@@ -792,6 +793,23 @@ func _make_bullet_row(symbol: String, text: String) -> HBoxContainer:
     row.add_child(label)
     return row
 
+# The "Profession:" row with the name as a clickable blue underlined link. On a
+# left click it emits profession_link_clicked, which city_ui routes to the page
+# of the profession in the encyclopedia.
+func _make_profession_row(prof_id: String) -> HBoxContainer:
+    var row = HBoxContainer.new()
+    row.add_theme_constant_override("separation", 4)
+    row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    row.add_child(_make_bullet("•"))
+    var prefix = Label.new()
+    prefix.text = tr("Profession:")
+    prefix.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
+    prefix.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    row.add_child(prefix)
+    row.add_child(ui_helpers.make_profession_link(prof_id,
+            func(p: String): profession_link_clicked.emit(p)))
+    return row
+
 func _show_building_details(bdata: Dictionary):
     if not ui_helpers:
         return
@@ -827,6 +845,13 @@ func _show_building_details(bdata: Dictionary):
         desc_label.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
         desc_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
         content.add_child(desc_label)
+
+    # The profession that will work in the building: a property of the type (the
+    # "profession" field in data/buildings.json) — a clickable link to its page in
+    # the encyclopedia. It is visible before the construction, next to the description.
+    var prof_id := GameData.get_profession_for_building(str(bdata.get("id", "")))
+    if prof_id != "" and GameData.professions.has(prof_id):
+        content.add_child(_make_profession_row(prof_id))
 
     # The heading of the cost
     var cost_header = Label.new()

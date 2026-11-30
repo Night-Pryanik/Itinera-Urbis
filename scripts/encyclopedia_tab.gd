@@ -56,6 +56,12 @@ var entity_group: ButtonGroup = null
 # survives the rebuilds of the lists, so the history survives them as well.
 var history: Array = []
 
+# The tab to return to with "Back" when the encyclopedia was opened from a
+# building link (the details tooltip or the building panel). Empty — "Back"
+# works inside the encyclopedia only.
+var _return_origin: String = ""
+signal return_to_tab_requested(tab_id: String)
+
 func setup(p: Control, ui_helpers: Node = null) -> void:
     if p == null or not is_instance_valid(p):
         return
@@ -129,6 +135,14 @@ func _page_state() -> Dictionary:
         "field_text": search_field.text if search_field != null else search_text,
     }
 
+func set_return_origin(tab_id: String) -> void:
+    _return_origin = tab_id
+    _update_back_button()
+
+func clear_return_origin() -> void:
+    _return_origin = ""
+    _update_back_button()
+
 func _push_history() -> void:
     var state := _page_state()
     if not history.is_empty() and history.back() == state:
@@ -140,9 +154,18 @@ func _push_history() -> void:
 
 func _update_back_button() -> void:
     if back_button != null and is_instance_valid(back_button):
-        back_button.disabled = history.is_empty()
+        back_button.disabled = history.is_empty() and _return_origin == ""
 
 func _on_back_pressed() -> void:
+    if _return_origin != "":
+        # The encyclopedia was opened from a building link: "Back" returns to the
+        # tab it came from and ends this inserted navigation.
+        var origin := _return_origin
+        _return_origin = ""
+        history.clear()
+        _update_back_button()
+        return_to_tab_requested.emit(origin)
+        return
     if history.is_empty():
         return
     var state: Dictionary = history.pop_back()
