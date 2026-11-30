@@ -393,6 +393,51 @@
       "icon": "flint_glass.png"
     },
     {
+      // Manganese-fined glass: a small charge of pyrolusite oxidizes the green iron tint
+      // out of ordinary soda-lime batch, yielding colourless glass for the optician's
+      // lenses and the builder's finest glazing.
+      "id": "fine_clear_glass",
+      "price": 20,
+      "name": "Fine Clear Glass",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "glassblowing",
+      "icon": "fine_clear_glass.png"
+    },
+    {
+      // Manganese-coloured glass: a heavier charge of pyrolusite tints the same melt
+      // amethyst-violet, the complement of cobalt smalt's blue in glazes and blown glass.
+      "id": "violet_glass",
+      "price": 24,
+      "name": "Violet Glass",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "glassblowing",
+      "icon": "violet_glass.png"
+    },
+    {
+      // The oldest red glass: copper stains the melt ruby, the red of Egyptian and Roman
+      // glass beads. The jeweler sets it into glass jewelry as an ornamental glass.
+      "id": "copper_ruby_glass",
+      "price": 28,
+      "name": "Copper Ruby Glass",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "glassmaking",
+      "icon": "copper_ruby_glass.png"
+    },
+    {
+      // The alchemists' gold-ruby glass: colloidal gold gives a deep, costly red. A
+      // jewellery-grade ornamental glass that chemistry unlocks.
+      "id": "gold_ruby_glass",
+      "price": 64,
+      "name": "Gold Ruby Glass",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "chemistry",
+      "icon": "gold_ruby_glass.png"
+    },
+    {
       // The mirror ladder follows the technique that makes the reflecting surface rather
       // than the date a kind of mirror reached any one region: polishing bronze is known
       // from ancient workshops on several continents, a mercury-tin backing needs the

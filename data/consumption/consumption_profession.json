@@ -382,6 +382,16 @@
       "production_bonus": 0.10
     },
     {
+      // Fine clear glass glazes the walls the builder raises: manganese-fined panes
+      // glaze windows without the green tint of common crown glass.
+      "resource": "fine_clear_glass",
+      "profession": [ "builder" ],
+      "buildings": [ "builders_yard" ],
+      "amount": 10,
+      "interval": 20,
+      "production_bonus": 0.10
+    },
+    {
       // Molten lead draws base impurities out of silver and gold in cupellation and assaying.
       "resource": "lead",
       "profession": [ "smelter", "jeweler" ],
@@ -441,6 +451,15 @@
     {
       // Smalt imparts a fire-fast cobalt blue to ceramic glazes and blown glass.
       "resource": "smalt",
+      "profession": [ "potter", "glassmaker" ],
+      "amount": 10,
+      "interval": 15,
+      "production_bonus": 0.15
+    },
+    {
+      // Violet glass imparts a fire-fast amethyst tone to ceramic glazes and blown glass,
+      // the complement of cobalt smalt's blue.
+      "resource": "violet_glass",
       "profession": [ "potter", "glassmaker" ],
       "amount": 10,
       "interval": 15,

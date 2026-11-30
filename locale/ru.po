@@ -4459,6 +4459,10 @@ msgctxt "craft_extra_kinds.name"
 msgid "Gemstones"
 msgstr "Самоцветы"
 
+msgctxt "craft_extra_kinds.name"
+msgid "Ornamental Glass"
+msgstr "Декоративное стекло"
+
 msgctxt "craft_extras.name"
 msgid "Lazurite"
 msgstr "Лазурит"
@@ -5056,6 +5060,22 @@ msgid "Melts lead with antimony and tin into sharp-casting printing alloy."
 msgstr "Сплавляет свинец с сурьмой и оловом в чётко отливающийся типографский сплав (гарт)."
 
 msgctxt "crafts.description"
+msgid "Melts quartz sand with an alkali and colours it amethyst-violet with a heavier charge of pyrolusite."
+msgstr "Плавит кварцевый песок со щёлочью и окрашивает его в аметистово-фиолетовый увеличенным зарядом пиролюзита."
+
+msgctxt "crafts.description"
+msgid "Melts quartz sand with an alkali and fines the melt with pyrolusite into clear, colourless glass."
+msgstr "Плавит кварцевый песок со щёлочью и осветляет расплав пиролюзитом в чистое бесцветное стекло."
+
+msgctxt "crafts.description"
+msgid "Melts quartz sand with an alkali and stains it ruby red with copper."
+msgstr "Плавит кварцевый песок со щёлочью и окрашивает его в рубиново-красный медью."
+
+msgctxt "crafts.description"
+msgid "Melts quartz sand with potash and colours it a deep ruby with colloidal gold."
+msgstr "Плавит кварцевый песок с поташом и окрашивает его в глубокий рубин коллоидным золотом."
+
+msgctxt "crafts.description"
 msgid "Melts quartz sand with potash, lime and charcoal into forest glassware."
 msgstr "Варит кварцевый песок с поташом, известью и углём в посуду из лесного стекла."
 
@@ -5276,8 +5296,8 @@ msgid "Turns papyrus stems into papyrus."
 msgstr "Превращает стебли папируса в папирус"
 
 msgctxt "crafts.description"
-msgid "Turns sand and soda into glass jewelry."
-msgstr "Превращает песок и соду в стеклянные украшения"
+msgid "Turns sand and soda into glass jewelry, adorned with ornamental glass."
+msgstr "Превращает песок и соду в стеклянные украшения, отделанные декоративным стеклом."
 
 msgctxt "crafts.description"
 msgid "Turns sand and soda into glassware."
@@ -5588,6 +5608,10 @@ msgid "Copper Precision Instruments"
 msgstr "Медные точные инструменты"
 
 msgctxt "crafts.name"
+msgid "Copper Ruby Glass"
+msgstr "Медное рубиновое стекло"
+
+msgctxt "crafts.name"
 msgid "Copper Tools"
 msgstr "Медные инструменты"
 
@@ -5634,6 +5658,10 @@ msgstr "Пусто"
 msgctxt "crafts.name"
 msgid "Fine Ceramics"
 msgstr "Тонкая керамика"
+
+msgctxt "crafts.name"
+msgid "Fine Clear Glass"
+msgstr "Чистое бесцветное стекло"
 
 msgctxt "crafts.name"
 msgid "Flint Glass"
@@ -5718,6 +5746,10 @@ msgstr "Золото"
 msgctxt "crafts.name"
 msgid "Gold Jewelry"
 msgstr "Золотые украшения"
+
+msgctxt "crafts.name"
+msgid "Gold Ruby Glass"
+msgstr "Золотое рубиновое стекло"
 
 msgctxt "crafts.name"
 msgid "Goose"
@@ -6242,6 +6274,10 @@ msgstr "Ярь-медянка"
 msgctxt "crafts.name"
 msgid "Vinegar"
 msgstr "Уксус"
+
+msgctxt "crafts.name"
+msgid "Violet Glass"
+msgstr "Фиолетовое стекло"
 
 msgctxt "crafts.name"
 msgid "Wax Candles"
@@ -8044,6 +8080,10 @@ msgid "Copper Precision Instruments"
 msgstr "Медные точные инструменты"
 
 msgctxt "resources.name"
+msgid "Copper Ruby Glass"
+msgstr "Медное рубиновое стекло"
+
+msgctxt "resources.name"
 msgid "Copper Tools"
 msgstr "Медные инструменты"
 
@@ -8142,6 +8182,10 @@ msgstr "Инжир"
 msgctxt "resources.name"
 msgid "Fine Ceramics"
 msgstr "Тонкая керамика"
+
+msgctxt "resources.name"
+msgid "Fine Clear Glass"
+msgstr "Чистое бесцветное стекло"
 
 msgctxt "resources.name"
 msgid "Fish"
@@ -8250,6 +8294,10 @@ msgstr "Золотой самородок"
 msgctxt "resources.name"
 msgid "Gold Ore"
 msgstr "Золотая руда"
+
+msgctxt "resources.name"
+msgid "Gold Ruby Glass"
+msgstr "Золотое рубиновое стекло"
 
 msgctxt "resources.name"
 msgid "Goose"
@@ -8800,6 +8848,10 @@ msgid "Pyrite"
 msgstr "Пирит"
 
 msgctxt "resources.name"
+msgid "Pyrolusite"
+msgstr "Пиролюзит"
+
+msgctxt "resources.name"
 msgid "Quartz Sand"
 msgstr "Кварцевый песок"
 
@@ -9238,6 +9290,10 @@ msgstr "Ярь-медянка"
 msgctxt "resources.name"
 msgid "Vinegar"
 msgstr "Уксус"
+
+msgctxt "resources.name"
+msgid "Violet Glass"
+msgstr "Фиолетовое стекло"
 
 msgctxt "resources.name"
 msgid "Walnut Tree"

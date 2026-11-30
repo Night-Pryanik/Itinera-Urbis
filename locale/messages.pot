@@ -4461,6 +4461,10 @@ msgctxt "craft_extra_kinds.name"
 msgid "Gemstones"
 msgstr ""
 
+msgctxt "craft_extra_kinds.name"
+msgid "Ornamental Glass"
+msgstr ""
+
 msgctxt "craft_extras.name"
 msgid "Lazurite"
 msgstr ""
@@ -5058,6 +5062,22 @@ msgid "Melts lead with antimony and tin into sharp-casting printing alloy."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Melts quartz sand with an alkali and colours it amethyst-violet with a heavier charge of pyrolusite."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Melts quartz sand with an alkali and fines the melt with pyrolusite into clear, colourless glass."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Melts quartz sand with an alkali and stains it ruby red with copper."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Melts quartz sand with potash and colours it a deep ruby with colloidal gold."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Melts quartz sand with potash, lime and charcoal into forest glassware."
 msgstr ""
 
@@ -5278,7 +5298,7 @@ msgid "Turns papyrus stems into papyrus."
 msgstr ""
 
 msgctxt "crafts.description"
-msgid "Turns sand and soda into glass jewelry."
+msgid "Turns sand and soda into glass jewelry, adorned with ornamental glass."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -5590,6 +5610,10 @@ msgid "Copper Precision Instruments"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Copper Ruby Glass"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Copper Tools"
 msgstr ""
 
@@ -5635,6 +5659,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Fine Ceramics"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Fine Clear Glass"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -5719,6 +5747,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Gold Jewelry"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Gold Ruby Glass"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -6243,6 +6275,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Vinegar"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Violet Glass"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -8046,6 +8082,10 @@ msgid "Copper Precision Instruments"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Copper Ruby Glass"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Copper Tools"
 msgstr ""
 
@@ -8143,6 +8183,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Fine Ceramics"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Fine Clear Glass"
 msgstr ""
 
 msgctxt "resources.name"
@@ -8251,6 +8295,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Gold Ore"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Gold Ruby Glass"
 msgstr ""
 
 msgctxt "resources.name"
@@ -8802,6 +8850,10 @@ msgid "Pyrite"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Pyrolusite"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Quartz Sand"
 msgstr ""
 
@@ -9239,6 +9291,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Vinegar"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Violet Glass"
 msgstr ""
 
 msgctxt "resources.name"

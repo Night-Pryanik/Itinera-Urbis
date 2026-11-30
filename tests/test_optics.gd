@@ -5,9 +5,9 @@ const WATCHDOG = preload("res://tests/watchdog.gd")
 
 const OPTICAL := [
     { "product": "magnifying_glass", "price": 40, "time": 12.0,
-      "inputs": { "glassware": 10 } },
+      "inputs": { "fine_clear_glass": 10 } },
     { "product": "spectacles", "price": 70, "time": 16.0,
-      "inputs": { "glassware": 20, "lead": 10 } },
+      "inputs": { "fine_clear_glass": 20, "lead": 10 } },
 ]
 
 var _failed := false
@@ -91,8 +91,8 @@ func _test_recipe(gd: Node, city: Node, item: Dictionary) -> void:
     _check(float(recipe.get("time", 0)) == float(item["time"]), "the lens keeps its time: " + pid)
     _check(int(recipe.get("result", {}).get(pid, 0)) == 10, "the recipe yields ten lenses: " + pid)
     var ingredient_ids := _ingredient_ids(recipe.get("resources", {}))
-    _check(ingredient_ids.has("glassware"),
-        "lenses are ground from the glassmaker's finished glassware: " + pid)
+    _check(ingredient_ids.has("fine_clear_glass"),
+        "lenses are ground from the glassmaker's fined clear glass: " + pid)
     for abrasive in ["@abrasives", "pumice", "ochre", "emery"]:
         _check(not ingredient_ids.has(abrasive), pid + " needs no additional abrasive ingredient")
 

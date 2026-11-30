@@ -363,6 +363,76 @@
       "description": "Fuses quartz sand with lead and potash into dense, clear flint glass for grinding prisms and lenses."
     },
     {
+      // Fining clarifies the melt: a small charge of pyrolusite oxidizes the green iron
+      // tint out of ordinary alkali glass. The optician grinds this colourless glass
+      // instead of common glassware, and the builder glazes with it.
+      "id": "fine_clear_glass",
+      "name": "Fine Clear Glass",
+      "produced_in": [ "glassmaker_house", "glass_workshop" ],
+      "resources": [
+        { "quartz_sand": 20 },
+        [ { "soda": 10 }, { "potash": 10 } ],
+        { "pyrolusite": 10 },
+        { "@smelting_fuel": 10 }
+      ],
+      "result": { "fine_clear_glass": 10 },
+      "time": 8.0,
+      "unlock_tech": "glassblowing",
+      "description": "Melts quartz sand with an alkali and fines the melt with pyrolusite into clear, colourless glass."
+    },
+    {
+      // Heavy manganese colours where light fines: the same ore that removes the iron
+      // green tints the melt amethyst-violet, the potter's and glassmaker's complement
+      // to cobalt smalt's blue.
+      "id": "violet_glass",
+      "name": "Violet Glass",
+      "produced_in": [ "glassmaker_house", "glass_workshop" ],
+      "resources": [
+        { "quartz_sand": 20 },
+        [ { "soda": 10 }, { "potash": 10 } ],
+        { "pyrolusite": 20 },
+        { "@smelting_fuel": 10 }
+      ],
+      "result": { "violet_glass": 10 },
+      "time": 8.0,
+      "unlock_tech": "glassblowing",
+      "description": "Melts quartz sand with an alkali and colours it amethyst-violet with a heavier charge of pyrolusite."
+    },
+    {
+      // Copper stains glass red, the oldest red glass of Egypt and Rome; a batch of it is
+      // a source for the jeweler's ornamental glass rather than a glaze colourant.
+      "id": "copper_ruby_glass",
+      "name": "Copper Ruby Glass",
+      "produced_in": [ "glassmaker_house", "glass_workshop" ],
+      "resources": [
+        { "quartz_sand": 20 },
+        [ { "soda": 10 }, { "potash": 10 } ],
+        { "copper": 10 },
+        { "@smelting_fuel": 10 }
+      ],
+      "result": { "copper_ruby_glass": 10 },
+      "time": 8.0,
+      "unlock_tech": "glassmaking",
+      "description": "Melts quartz sand with an alkali and stains it ruby red with copper."
+    },
+    {
+      // Colloidal gold colours glass a deep ruby, the alchemists' gold-ruby glass: a costlier
+      // ornamental glass that needs the chemistry-unlocked melt.
+      "id": "gold_ruby_glass",
+      "name": "Gold Ruby Glass",
+      "produced_in": [ "glassmaker_house", "glass_workshop" ],
+      "resources": [
+        { "quartz_sand": 20 },
+        { "potash": 10 },
+        { "gold": 10 },
+        { "@smelting_fuel": 10 }
+      ],
+      "result": { "gold_ruby_glass": 10 },
+      "time": 9.0,
+      "unlock_tech": "chemistry",
+      "description": "Melts quartz sand with potash and colours it a deep ruby with colloidal gold."
+    },
+    {
       "id": "bronze_mirror",
       "name": "Bronze Mirror",
       "produced_in": [ "jeweler_house" ],
@@ -429,11 +499,12 @@
     },
     {
       // The optician grinds the glassmaker's finished glass, not raw batch: the craft is
-      // the curve, not the melt. A vessel of clear glassware yields a stack of simple lenses.
+      // the curve, not the melt. A batch of manganese-fined clear glass yields a stack of
+      // simple lenses free of the green tint that spoils common glassware.
       "id": "magnifying_glass",
       "name": "Magnifying Glass",
       "produced_in": [ "optical_workshop" ],
-      "resources": { "glassware": 10 },
+      "resources": { "fine_clear_glass": 10 },
       "result": { "magnifying_glass": 10 },
       "time": 12.0,
       "unlock_tech": "optics",
@@ -442,11 +513,11 @@
     {
       // Flint character for the finer spectacles: lead raises the refractive index, which
       // lets matched lenses be ground thin enough for a frame. The optician grinds the
-      // glassmaker's glassware into the two lenses and sets them in a frame.
+      // glassmaker's fined clear glass into the two lenses and sets them in a frame.
       "id": "spectacles",
       "name": "Spectacles",
       "produced_in": [ "optical_workshop" ],
-      "resources": { "glassware": 20, "lead": 10 },
+      "resources": { "fine_clear_glass": 20, "lead": 10 },
       "result": { "spectacles": 10 },
       "time": 16.0,
       "unlock_tech": "optics",

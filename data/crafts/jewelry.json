@@ -92,9 +92,10 @@
       "produced_in": [ "glassmaker_house" ],
       "resources": { "quartz_sand": 20, "soda": 10 },
       "result": { "glass_jewelry": 10 },
+      "extra_kinds": ["ornamental_glass"],
       "time": 5.0,
       "unlock_tech": "glassmaking",
-      "description": "Turns sand and soda into glass jewelry."
+      "description": "Turns sand and soda into glass jewelry, adorned with ornamental glass."
     },
     {
       "id": "nephrite_jewelry",

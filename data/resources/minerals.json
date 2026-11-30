@@ -212,6 +212,23 @@
       "color": [ 70, 74, 78 ]
     },
     {
+      "id": "pyrolusite_deposit",
+      "price": 10,
+      "name": "Pyrolusite",
+      "type": "raw",
+      "category": "minerals",
+      "group": "minerals",
+      "subgroup": "",
+      "strategic": true,
+      "tech_required": "glassblowing",
+      "allowed_terrain": [ "hill", "mountain" ],
+      "allowed_cover": [ "none", "temperate_rainforest_sparse", "temperate_dry_forest_sparse", "temperate_rainforest", "temperate_dry_forest" ],
+      "improved_by": "quarry",
+      "produces": { "pyrolusite": 10 },
+      "icon": "pyrolusite.png",
+      "color": [ 75, 75, 90 ]
+    },
+    {
       "id": "soda_deposit",
       "price": 8,
       "name": "Soda",

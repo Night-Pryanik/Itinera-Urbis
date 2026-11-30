@@ -29,7 +29,8 @@
 // and a murex purple is what makes them a status symbol, without any number being tuned per good.
   "craft_extra_kinds": [
     { "id": "gemstone", "name": "Gemstones" },
-    { "id": "dye", "name": "Dyes" }
+    { "id": "dye", "name": "Dyes" },
+    { "id": "ornamental_glass", "name": "Ornamental Glass" }
   ],
   "craft_extras": [
     { "id": "lazurite_ore", "name": "Lazurite", "kind": "gemstone", "amount": 10, "unlock_tech": "jewelry" },
@@ -41,6 +42,10 @@
     { "id": "coral", "kind": "gemstone", "amount": 10, "unlock_tech": "jewelry" },
     { "id": "amber", "kind": "gemstone", "amount": 10, "unlock_tech": "jewelry" },
 
+    // Ground mineral pigments (ultramarine, cinnabar, orpiment, lead white and such)
+    // appear here as dyes only as a stand-in until a culture and artists mechanic exists;
+    // real textile dyeing used plant and animal colorants, not ground minerals. Smalt in
+    // particular is crushed glass and cannot dye cloth, so it is deliberately absent here.
     { "id": "ochre", "kind": "dye", "amount": 10, "unlock_tech": "dyeing" },
     { "id": "woad", "kind": "dye", "amount": 10, "unlock_tech": "dyeing" },
     { "id": "rose_madder", "kind": "dye", "amount": 10, "unlock_tech": "dyeing" },
@@ -60,6 +65,11 @@
     { "id": "minium", "kind": "dye", "amount": 10, "unlock_tech": "limestone_burning" },
     { "id": "verdigris", "kind": "dye", "amount": 10, "unlock_tech": "dyeing" },
     { "id": "orpiment", "kind": "dye", "amount": 10, "unlock_tech": "dyeing" },
-    { "id": "smalt", "kind": "dye", "amount": 10, "unlock_tech": "potash_making" }
+
+    // Ornamental glasses are colourants for the jeweler's glass jewelry, not textile dyes:
+    // ground coloured glass adorns, it does not dye cloth.
+    { "id": "violet_glass", "kind": "ornamental_glass", "amount": 10, "unlock_tech": "glassblowing" },
+    { "id": "copper_ruby_glass", "kind": "ornamental_glass", "amount": 10, "unlock_tech": "glassmaking" },
+    { "id": "gold_ruby_glass", "kind": "ornamental_glass", "amount": 10, "unlock_tech": "chemistry" }
   ]
 }

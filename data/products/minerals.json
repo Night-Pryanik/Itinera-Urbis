@@ -17,6 +17,15 @@
       "unlock_tech": "masonry",
       "icon": "emery.png"
     },
+    {
+      "id": "pyrolusite",
+      "price": 10,
+      "name": "Pyrolusite",
+      "type": "product",
+      "category": "minerals",
+      "unlock_tech": "glassblowing",
+      "icon": "pyrolusite.png"
+    },
     { "id": "soda", "price": 8, "name": "Soda", "type": "product", "category": "minerals", "icon": "soda.png" },
     {
       "id": "bitumen",

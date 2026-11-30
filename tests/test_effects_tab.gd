@@ -127,8 +127,8 @@ func _run() -> void:
 
     var original_locale := TranslationServer.get_locale()
     TranslationServer.set_locale("ru")
-    check(tr("Mine, quarry, smelter: +25% production only where fresh water is available", "modifiers.tech_modifiers.name")
-            == "Шахта, каменоломня, плавильня: +25% к производству только при наличии пресной воды",
+    check(tr("Miner, quarryman, smelter: +25% production only where fresh water is available", "modifiers.tech_modifiers.name")
+            == "Шахтёр, каменотёс, плавильня: +25% к производству только при наличии пресной воды",
         "the Russian water wheel caption names the three distinct recipients and the water condition", state)
     TranslationServer.set_locale(original_locale)
 
