@@ -126,7 +126,7 @@
       "name": "Crown Glass",
       "era": "medieval",
       "science_cost": 5.0,
-      "icon": "crown_glass.png",
+      "icon": "crown_glass_tech.png",
       "prerequisites": [ [ "optics", "glassmaking" ] ],
       "description": "Allows you to build the glass workshop (2 production slots) and upgrade the glassmaker's house into it. Unlocks crown glass: large flat window panes spun from a molten crown.",
       "flavor": "A blown globe, reheated and set spinning on the end of a rod, flings itself open into a flat disc under its own weight. Cut radially from the centre outward, the disc yields a stack of large, clear panes — crown glass, the great window glass of the age. Before it, a window was a mosaic of small leaded quarries or a few thick, greenish sheets; the crown let a wall become a sheet of light, and the craft spread wherever a glasshouse could keep a furnace hot."
@@ -253,6 +253,7 @@
       "era": "medieval",
       "science_cost": 5.0,
       "prerequisites": [ [ "wood_processing", "water_power" ] ],
+      "icon": "water_sawmill.png",
       "description": "+20% to the production of the woodcutter's camp only where fresh water is available.",
       "flavor": "A stream turns the wheel, the crank drives a frame of saws, and the log creeps forward on its own carriage: one millrace does the work of a pit of sawyers. Water-driven saws were already at work in the Roman world, and medieval millwrights set the same linkage beside timber streams from East Asia to the Islamic world and Europe. Where the forest met a running wheel, wood could be cut without tiring a single arm."
     }
