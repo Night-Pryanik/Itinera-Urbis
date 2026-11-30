@@ -182,6 +182,16 @@
       "flavor": "The weaver works the shuttle with both hands while the feet raise and lower the heddles. Treadle looms were long established in East Asia and reached Europe in the eleventh to thirteenth centuries, probably through the Islamic world."
     },
     {
+      "id": "vat_dyeing",
+      "name": "Vat Dyeing",
+      "era": "medieval",
+      "science_cost": 5.0,
+      "prerequisites": [ [ "dyeing", "alchemy" ] ],
+      "icon": "vat_dyeing.png",
+      "description": "Allows you to build the dyeing workshop (2 production slots) and upgrade dyer's houses into it.",
+      "flavor": "In the Middle Ages dyeing grew into a trade with dedicated works and steady, dependable routines. Several vats let different batches and stages of the process run side by side, without waiting out one long cycle."
+    },
+    {
       "id": "rope_twisting",
       "name": "Rope Twisting",
       "era": "medieval",

@@ -755,6 +755,21 @@
       "profession": "dyer",
       "production_slots": 1.0,
       "unlock_tech": "dyeing",
+      "upgrades_into": "dyeing_workshop",
+      "default_recipes": [  ]
+    },
+    {
+      "id": "dyeing_workshop",
+      "name": "Dyeing Workshop",
+      "description": "Several dye vats run different batches and stages of dyeing side by side.",
+      "flavor": "A dye shop keeps separate vats for each step of a long process, so one batch can steep while another is fixed or rinsed. Several vats under one roof let different dyes and batches be worked at the same time.",
+      "work_cost": 50,
+      "maintenance_cost": 13.5,
+      "additional_cost": [ { "planks": 150 }, { "@processed_construction_materials": 100 } ],
+      "icon": "dyeing_workshop.png",
+      "profession": "dyer",
+      "production_slots": 2.0,
+      "unlock_tech": "vat_dyeing",
       "default_recipes": [  ]
     },
     {

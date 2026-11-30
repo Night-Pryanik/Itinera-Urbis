@@ -725,7 +725,7 @@
     {
       "id": "ink_from_green_vitriol_galls",
       "name": "Ink",
-      "produced_in": [ "dyer_house" ],
+      "produced_in": [ "dyer_house", "dyeing_workshop" ],
       "resources": { "green_vitriol": 10, "galls": 20 },
       "result": { "ink": 10 },
       "time": 5.0,
@@ -735,7 +735,7 @@
     {
       "id": "ink_from_iron_galls_vinegar",
       "name": "Ink",
-      "produced_in": [ "dyer_house" ],
+      "produced_in": [ "dyer_house", "dyeing_workshop" ],
       "resources": [ [ { "iron": 10 }, { "meteorite_iron": 10 } ], { "galls": 20 }, { "vinegar": 20 } ],
       "result": { "ink": 10 },
       "time": 5.0,
