@@ -207,7 +207,7 @@
     },
     {
       "id": "watchmaker",
-      "flavor": "A watch is a machine that shrinks a tower clock into a pocket. The watchmaker cuts wheels, hardens pivots, seats them in ruby bearings and caps the works with a sapphire crystal that will not scratch. The craft joins the jeweler's finish to the instrument maker's precision, and the result tells time wherever the wearer goes.",
+      "flavor": "A watch is a machine that shrinks a tower clock into a pocket. The watchmaker cuts wheels, hardens pivots, seats them in ruby bearings and caps the works with a crystal cut from flint glass that will not scratch. The craft joins the jeweler's finish to the instrument maker's precision, and the result tells time wherever the wearer goes.",
       "name": "Watchmaker",
       "icon": "profession_watchmaker.png",
       "description": "Assembles portable clocks from gears, a spring and a case."

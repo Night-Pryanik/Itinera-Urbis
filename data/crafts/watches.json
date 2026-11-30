@@ -18,20 +18,20 @@
     },
     {
       // The elite watch: a precious-metal case, a sprung movement seated in ruby bearings
-      // and capped with a scratch-resistant sapphire crystal.
+      // and capped with a crystal cut from flint glass.
       "id": "luxury_watch",
       "name": "Luxury Watch",
       "produced_in": [ "watchmaker_house" ],
       "resources": [
         [ { "brass": 10 }, { "gold": 10 }, { "silver": 10 } ],
         { "steel": 10 },
-        { "sapphire": 10 },
+        { "flint_glass": 10 },
         { "ruby": 10 }
       ],
       "result": { "luxury_watch": 10 },
       "time": 18.0,
       "unlock_tech": "clockwork",
-      "description": "Assembles a sprung gear movement in a precious-metal case under a sapphire crystal with ruby bearings."
+      "description": "Assembles a sprung gear movement in a precious-metal case under a flint-glass crystal with ruby bearings."
     }
   ]
 }

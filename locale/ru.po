@@ -3754,8 +3754,8 @@ msgid "A university is not a larger scriptorium: the work changes from copying w
 msgstr "Университет — не просто большой скрипторий: работа меняется от переписывания написанного к обучению и вопросу, что ещё может быть правдой. Дома высшего знания назывались по-разному в разных краях — академии, медресе, монастырские школы, братства мастеров, — но каждый держал тексты, учителей и учеников в одном месте."
 
 msgctxt "buildings.flavor"
-msgid "A watch is a machine that shrinks a tower clock into a pocket. The watchmaker cuts wheels, hardens pivots, seats them in ruby bearings and caps the works with a sapphire crystal that will not scratch; a brass, gold or silver case protects the movement. The craft joins the jeweler's finish to the instrument maker's precision."
-msgstr "Часы — это машина, которая сжимает башенные часы в карман. Часовщик режет колёса, закаливает оси, сажает их в рубиновые подшипники и закрывает механизм сапфировым стеклом, которое не царапается; корпус из латуни, золота или серебра защищает механизм. Ремесло соединяет отделку ювелира с точностью мастера инструментов."
+msgid "A watch is a machine that shrinks a tower clock into a pocket. The watchmaker cuts wheels, hardens pivots, seats them in ruby bearings and caps the works with a crystal cut from flint glass that will not scratch; a brass, gold or silver case protects the movement. The craft joins the jeweler's finish to the instrument maker's precision."
+msgstr "Часы — это машина, которая сжимает башенные часы в карман. Часовщик режет колёса, закаливает оси, сажает их в рубиновые подшипники и закрывает механизм хрусталем, выточенным из флинтгласа, который не царапается; корпус из латуни, золота или серебра защищает механизм. Ремесло соединяет отделку ювелира с точностью мастера инструментов."
 
 msgctxt "buildings.flavor"
 msgid "A water-driven hammer strikes without tiring a smith, so larger pieces of metal can be worked in one session. It is the same principle as the water mill, applied to a hammer instead of a grindstone. The workshop lets one smith do the work of several."
@@ -4521,8 +4521,8 @@ msgid "Alloys tin with antimony or lead into bright pewter for tableware."
 msgstr "Сплавляет олово с сурьмой или свинцом в светлый пьютер для посуды."
 
 msgctxt "crafts.description"
-msgid "Assembles a sprung gear movement in a precious-metal case under a sapphire crystal with ruby bearings."
-msgstr "Собирает заводной зубчатый механизм в корпусе из драгметалла под сапфировым стеклом с рубиновыми подшипниками."
+msgid "Assembles a sprung gear movement in a precious-metal case under a flint-glass crystal with ruby bearings."
+msgstr "Собирает заводной зубчатый механизм в корпусе из драгметалла под стеклом из флинтгласа с рубиновыми подшипниками."
 
 msgctxt "crafts.description"
 msgid "Assembles a steel gear movement in a brass case under a fined-glass crystal."
@@ -7245,8 +7245,8 @@ msgid "A lens is not made in the furnace: it is ground out of glass that is alre
 msgstr "Линза не создаётся в печи: её вытачивают из уже прозрачного стекла. Оптик берёт кусок стекла, режет и точит его об абразив до кривой, преломляющей свет, и вставляет в оправу — лупу для чтения, очки для глаза, лишившегося юности. Ремесло зависит от плавки стеклодела, но его собственное мастерство — это терпение кривой, а не жар горна."
 
 msgctxt "professions.flavor"
-msgid "A watch is a machine that shrinks a tower clock into a pocket. The watchmaker cuts wheels, hardens pivots, seats them in ruby bearings and caps the works with a sapphire crystal that will not scratch. The craft joins the jeweler's finish to the instrument maker's precision, and the result tells time wherever the wearer goes."
-msgstr "Часы — это машина, которая сжимает башенные часы в карман. Часовщик режет колёса, закаливает оси, сажает их в рубиновые подшипники и закрывает механизм сапфировым стеклом, которое не царапается. Ремесло соединяет отделку ювелира с точностью мастера инструментов, и результат показывает время, где бы ни был владелец."
+msgid "A watch is a machine that shrinks a tower clock into a pocket. The watchmaker cuts wheels, hardens pivots, seats them in ruby bearings and caps the works with a crystal cut from flint glass that will not scratch. The craft joins the jeweler's finish to the instrument maker's precision, and the result tells time wherever the wearer goes."
+msgstr "Часы — это машина, которая сжимает башенные часы в карман. Часовщик режет колёса, закаливает оси, сажает их в рубиновые подшипники и закрывает механизм хрусталем, выточенным из флинтгласа, который не царапается. Ремесло соединяет отделку ювелира с точностью мастера инструментов, и результат показывает время, где бы ни был владелец."
 
 msgctxt "professions.flavor"
 msgid "Alchemists worked across continents: Chinese and Indian practitioners sought elixirs and transmutations, Hellenistic and Islamic scholars built a huge corpus of laboratory practice, and similar pursuits existed in other traditions. Much of practical chemistry grew out of this search, whatever its mystical goals.\n\nRetorts, alembics, gentle heat and careful weighing let them distil acids, solvents and salts. Recipes were guarded and often written obscurely, so knowledge moved through apprenticeship and trade. When the search for gold faded, the same skills fed pharmacy, metallurgy and the growing study of matter."

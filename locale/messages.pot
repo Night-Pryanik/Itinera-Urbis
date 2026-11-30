@@ -3757,7 +3757,7 @@ msgid "A university is not a larger scriptorium: the work changes from copying w
 msgstr ""
 
 msgctxt "buildings.flavor"
-msgid "A watch is a machine that shrinks a tower clock into a pocket. The watchmaker cuts wheels, hardens pivots, seats them in ruby bearings and caps the works with a sapphire crystal that will not scratch; a brass, gold or silver case protects the movement. The craft joins the jeweler's finish to the instrument maker's precision."
+msgid "A watch is a machine that shrinks a tower clock into a pocket. The watchmaker cuts wheels, hardens pivots, seats them in ruby bearings and caps the works with a crystal cut from flint glass that will not scratch; a brass, gold or silver case protects the movement. The craft joins the jeweler's finish to the instrument maker's precision."
 msgstr ""
 
 msgctxt "buildings.flavor"
@@ -4523,7 +4523,7 @@ msgid "Alloys tin with antimony or lead into bright pewter for tableware."
 msgstr ""
 
 msgctxt "crafts.description"
-msgid "Assembles a sprung gear movement in a precious-metal case under a sapphire crystal with ruby bearings."
+msgid "Assembles a sprung gear movement in a precious-metal case under a flint-glass crystal with ruby bearings."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -7247,7 +7247,7 @@ msgid "A lens is not made in the furnace: it is ground out of glass that is alre
 msgstr ""
 
 msgctxt "professions.flavor"
-msgid "A watch is a machine that shrinks a tower clock into a pocket. The watchmaker cuts wheels, hardens pivots, seats them in ruby bearings and caps the works with a sapphire crystal that will not scratch. The craft joins the jeweler's finish to the instrument maker's precision, and the result tells time wherever the wearer goes."
+msgid "A watch is a machine that shrinks a tower clock into a pocket. The watchmaker cuts wheels, hardens pivots, seats them in ruby bearings and caps the works with a crystal cut from flint glass that will not scratch. The craft joins the jeweler's finish to the instrument maker's precision, and the result tells time wherever the wearer goes."
 msgstr ""
 
 msgctxt "professions.flavor"
