@@ -8,6 +8,18 @@ The game does not maintain backward compatibility with old save files. When addi
 
 If Godot is unavailable and the tests cannot be run locally, check the GitHub Actions test results after opening a pull request. Wait for the checks to complete, for example with `gh pr checks <number> --watch`, and report the result to the user. If a check fails, inspect the failed run's logs or annotations, address failures caused by the changes, and check the new run after pushing fixes. If the results cannot be retrieved, report that limitation rather than claiming the tests passed.
 
+## Localization Pipeline
+
+English is the source language of the project: the English text of a string is its translation key, and it lives in the code, in the scenes, and in the data. Each target language has one catalog, `locale/<code>.po`. Adding new player-visible text therefore requires both the English text in the project and a translation in every catalog.
+
+When an agent adds new text to the project — a `tr()` call in GDScript, a `text`/`tooltip_text`/`placeholder_text` in a `.tscn`, or a `name`/`description`/`flavor` field in `data/*.json` — it must run the localization pipeline:
+
+1. `python tools/i18n_build_po.py` — rebuilds the catalogs from the current project state: it extracts the new English keys and drops records for strings that no longer exist.
+2. Add the translation for each target language to `locale/<code>.po`. A new string left untranslated stays English in that language.
+3. Verify the catalogs with `tools/i18n_check_po.py` — it must report 0 untranslated entries (and no Cyrillic in the English catalog, no duplicates).
+
+The check is the acceptance gate: a change that adds text but leaves the catalogs broken fails the pipeline.
+
 ## Purpose
 
 Comments in this project should explain the **current state of the project**, not its development history.
