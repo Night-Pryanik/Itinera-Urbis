@@ -62,8 +62,17 @@ var active_flow_name: String = ""
 # The planned consumption of the resources is computed by it (see _update_planned_consumption_map).
 var worker_manager: Node = null
 # The cache of the map of the planned consumption: product_id -> { "Source name" -> {...} }.
-# It is recalculated on every update_data()/refresh() (once per tick with the city open).
+# It is recalculated on every update_data() (once per tick with the city open).
 var planned_consumption_map: Dictionary = {}
+# True when the data of the city has changed since the last calculation of the planned
+# consumption — the calculation is expensive, and it is done once per update of the data.
+var _planned_consumption_dirty: bool = true
+# True when the rows have to be rebuilt from scratch on the next full refresh: their look
+# has changed (the palette or the pictures), and the rows carry it as per-node overrides.
+var _rebuild_required: bool = true
+# The domesticated resources of the city as they were when the rows were built: a new
+# animal needs a new row in the section "Tamed resources".
+var _tamed_signature: Array = []
 # The cache of the map of the planned production (the recipes of the buildings with a citizen + the improvements
 # on the map): product_id ->
 # { "Source name" -> { "amount": N, "interval": S, "count": M } }.
@@ -162,13 +171,21 @@ func update_data(data: Dictionary):
     production_rates = data.get("production_rates", {})
     consumption_rates = data.get("consumption_rates", {})
     city_food_pool = data.get("city_food_pool", {})
+    _planned_consumption_dirty = true
     _update_planned_consumption_map()
     planned_production_map = CityData.get_planned_production_map()
 
 # Recalculates the cache of the planned consumption by worker_manager. If the reference has not
 # been passed yet (the early calls before the initialization of main_map) — the map is empty, the tab
 # works as before (only the actual dynamics per tick).
+#
+# The calculation is expensive, and the rebuild of the lists that follows the update of the data
+# works with the very same data — therefore it is done once: the flag tells that the data of the
+# city has changed since the last calculation.
 func _update_planned_consumption_map():
+    if not _planned_consumption_dirty:
+        return
+    _planned_consumption_dirty = false
     planned_consumption_map.clear()
     if worker_manager != null and is_instance_valid(worker_manager) \
             and worker_manager.has_method("get_planned_consumption_map"):
@@ -253,8 +270,20 @@ func _get_icon_texture(icon_file: String) -> Texture2D:
     return IconRegistry.get_texture(icon_file)
 
 func refresh():
+    # A full refresh: the list shows the goods of the city as they are now.
+    #
+    # The rows are rebuilt from scratch only when their composition or their look has
+    # changed — the goods of the list, the domesticated animals, the palette or the
+    # pictures. Otherwise the values of the rows that are already on the screen are
+    # updated in place. Every text node of a row costs a shaping of the face of the
+    # interface, and the rebuild of the rows is the most expensive part of the opening
+    # of the city — the player opens it often, and the goods of a city rarely change
+    # between two openings.
     _update_planned_consumption_map()
-    
+    if not _rebuild_required and _update_values_in_place():
+        return
+    _rebuild_required = false
+
     _clear_list(storage_list)
     _clear_list(tamed_list)
     food_toggles.clear()
@@ -277,6 +306,12 @@ func refresh():
     # thing that has to change there.
     _update_section_buttons()
 
+# Asks for the rows to be rebuilt on the next full refresh: the palette or the pictures of
+# the interface have changed, and the rows carry them as per-node overrides — a value
+# update does not bring them back.
+func request_rebuild() -> void:
+    _rebuild_required = true
+
 # Empties the list of a section. The rows are recreated from scratch on every full
 # refresh — the sections are cheap, and a rebuilt list always matches the data of the city.
 func _clear_list(list: Node) -> void:
@@ -291,6 +326,7 @@ func _clear_list(list: Node) -> void:
 func _fill_tamed_section() -> void:
     if tamed_list == null or not is_instance_valid(tamed_list):
         return
+    _tamed_signature = _current_tamed_signature()
     if CityData.domesticated_resources.size() > 0:
         var title = Label.new()
         title.text = tr("Tamed resources:")
@@ -348,11 +384,9 @@ func _fill_tamed_section() -> void:
 
 # --- The section "Storage" ---
 
-# The goods of the city by the categories.
-func _fill_storage_section() -> void:
-    if storage_list == null or not is_instance_valid(storage_list):
-        return
-    var grouped = {}
+# The goods of the city by the categories — the rows of the list follow this grouping.
+func _grouped_displayable() -> Dictionary:
+    var grouped := {}
     for prod_id in city_storage:
         # Science is not shown on the "Resources" tab: it is not a stored good,
         # but the research rate (see docs.md).
@@ -371,8 +405,12 @@ func _fill_storage_section() -> void:
         if not grouped.has(cat):
             grouped[cat] = []
         grouped[cat].append(prod_id)
+    return grouped
 
-    var ordered_cats = []
+# The categories of the grouped goods in the order of the rows: the categories of the data
+# first, and the categories that are not in the data after them.
+func _ordered_categories(grouped: Dictionary) -> Array:
+    var ordered_cats := []
     for cat_entry in categories:
         var cat_id = cat_entry["id"]
         if grouped.has(cat_id):
@@ -385,6 +423,39 @@ func _fill_storage_section() -> void:
                 break
         if not already:
             ordered_cats.append({"id": cat_id, "name": cat_id})
+    return ordered_cats
+
+# The goods that the rows of the list show, in the order of the rows. It is the list that
+# a rebuild of the rows would produce — the rows that are on the screen have to match it.
+func _ordered_displayable() -> Array:
+    var grouped := _grouped_displayable()
+    var out: Array = []
+    for cat_info in _ordered_categories(grouped):
+        for prod_id in grouped[cat_info["id"]]:
+            out.append(str(prod_id))
+    return out
+
+# True when the rows that are on the screen show exactly the goods that a rebuild would
+# show: the same goods, in the same order. A good that appeared or disappeared — or the
+# domesticated animals of the city — means that the rows have to be rebuilt.
+func _composition_matches() -> bool:
+    if _tamed_signature != _current_tamed_signature():
+        return false
+    var expected := _ordered_displayable()
+    var shown := displayed_products.keys()
+    if expected.size() != shown.size():
+        return false
+    for i in range(expected.size()):
+        if expected[i] != str(shown[i]):
+            return false
+    return true
+
+# The goods of the city by the categories.
+func _fill_storage_section() -> void:
+    if storage_list == null or not is_instance_valid(storage_list):
+        return
+    var grouped = _grouped_displayable()
+    var ordered_cats = _ordered_categories(grouped)
 
     for cat_info in ordered_cats:
         var cat_id = cat_info["id"]
@@ -479,6 +550,14 @@ func update_values():
     # A light refresh: we do not recreate the nodes, but update the texts of the existing ones.
     # If the composition of the list has changed (a source of income appeared or the last
     # one disappeared) — we call the full refresh.
+    if not _update_values_in_place():
+        refresh()
+
+# Updates the values of the rows that are already on the screen. Returns false when the
+# composition of the list has changed — the rows have to be rebuilt then.
+func _update_values_in_place() -> bool:
+    if not _composition_matches():
+        return false
     for prod_id in city_storage:
         # Science is stored in city_storage, but hidden in the storage — it is displayed
         # as a separate pool on the "Technologies" tab (see docs.md).
@@ -487,13 +566,7 @@ func update_values():
         # The general rule of the visibility of the row — see _is_displayable: the source
         # of income (the stock, the production per tick or the producer building).
         # The planned consumption of the row does not add.
-        var should_show = _is_displayable(prod_id)
-        # The composition of the list has changed (an income appeared or the last
-        # source disappeared) — we rebuild the list, as we do when a new product appears.
-        if should_show != displayed_products.has(prod_id):
-            refresh()
-            return
-        if not should_show:
+        if not _is_displayable(prod_id):
             continue
         var amount_label = amount_labels.get(prod_id)
         if amount_label != null and is_instance_valid(amount_label):
@@ -553,6 +626,16 @@ func update_values():
                     # the levels in the tooltip must disappear together with the stock.
                     CityData.get_quality_breakdown(active_flow_product)
                 )
+
+    return true
+
+# The domesticated resources of the city — the rows of the section "Tamed resources"
+# follow them, and a new animal means a new row.
+func _current_tamed_signature() -> Array:
+    var out: Array = []
+    for resource_id in CityData.domesticated_resources:
+        out.append(str(resource_id))
+    return out
 
 # Adds a label with the breakdown by quality to the resource row.
 # Only if there is data about the quality for the product (city_quality_detail).

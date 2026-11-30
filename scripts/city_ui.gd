@@ -330,6 +330,11 @@ func _ready():
 # Repaints the city from the palette that is current now: the same pass as the one that runs on a
 # structural change of the city, plus the highlight of the active tab button.
 func _on_theme_applied() -> void:
+    # The rows of the lists carry the colours of the palette as per-node overrides, and an
+    # override wins over the project theme: the palette has to be pushed through the whole
+    # window by hand, which means a rebuild of the rows. A hidden window is left alone —
+    # the request stays, and the next opening of the city runs the full pass over it.
+    resources_tab.request_rebuild()
     if not visible:
         return
     _highlight_active_tab_button()
@@ -524,12 +529,14 @@ func _refresh_all():
     resources_tab.refresh()
     buildings_tab.refresh_built()
     external_trade_tab.refresh()
-    effects_tab.refresh()
-    challenges_tab.refresh()
-    # The heavy tabs are rebuilt only when they are on screen; each is refreshed again
-    # on opening (see _switch_tab), so skipping them here costs nothing but the time a
-    # full pass would spend on panels the player is not looking at.
-    if active_tab == "technologies":
+    # The tabs that are not on screen are not rebuilt here: each is refreshed again on
+    # opening (see _switch_tab), so skipping them here costs nothing but the time a full
+    # pass would spend on panels the player is not looking at.
+    if active_tab == "effects":
+        effects_tab.refresh()
+    elif active_tab == "challenges":
+        challenges_tab.refresh()
+    elif active_tab == "technologies":
         tech_tree.refresh()
     elif active_tab == "trade":
         trade_tab.refresh()
@@ -1058,6 +1065,9 @@ func _setup_tab_bar_icons() -> void:
 # pictures, so both are rebuilt.
 func _on_icons_changed() -> void:
     _setup_tab_bar_icons()
+    # The icon of a row of the lists is a texture that was set when the row was built, so
+    # a new picture of a tileset needs the rows to be rebuilt.
+    resources_tab.request_rebuild()
     if visible:
         _refresh_all()
 

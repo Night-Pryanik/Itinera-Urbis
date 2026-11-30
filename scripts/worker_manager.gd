@@ -258,16 +258,16 @@ func _best_stocked_tier_member(entry: Dictionary, min_stock: int = 1) -> String:
 
 # Highest-tier member currently in stock, or (when none is stored yet) highest-tier
 # member currently being produced; "" if no member is obtainable.
-func _best_available_tier_member(entry: Dictionary) -> String:
+func _best_available_tier_member(entry: Dictionary, planned_prod: Variant = null) -> String:
     var stocked := _best_stocked_tier_member(entry, 1)
     if not stocked.is_empty():
         return stocked
-    var planned_prod: Dictionary = CityData.get_planned_production_map()
+    var plan: Dictionary = planned_prod if planned_prod is Dictionary else CityData.get_planned_production_map()
     for raw_pid in GameData.get_entry_members_ordered_by_tier(entry):
         var pid := str(raw_pid)
         if pid.is_empty():
             continue
-        if int(CityData.production_rates.get(pid, 0)) > 0 or not planned_prod.get(pid, {}).is_empty():
+        if int(CityData.production_rates.get(pid, 0)) > 0 or not plan.get(pid, {}).is_empty():
             return pid
     return ""
 
@@ -854,6 +854,7 @@ func _scoped_building_consumer_count(prof_id: String, buildings: Array, working_
 #      (excluding citizens covered by a dedicated rule for the same resource);
 #   3) the demand of built buildings' active craft slots and map improvements' feed.
 func get_planned_consumption_map(include_production_inputs: bool = true) -> Dictionary:
+    _planned_prod_cache_valid = false
     var result: Dictionary = {}
     var workers: Dictionary = count_workers_by_profession()
     var town_workers: Dictionary = CityData.get_townsfolk_professions_count()
@@ -871,6 +872,7 @@ func get_planned_consumption_map(include_production_inputs: bool = true) -> Dict
         _record_profession_planned(result, "all", CityData.total_population, true,
                 profession_counts, working_buildings)
     if not include_production_inputs:
+        _planned_prod_cache_valid = false
         return result
     # The demand of the buildings (the recipes): amount is for one craft, interval is the time of the recipe.
     var building_demand = CityData.get_building_planned_consumption()
@@ -887,7 +889,22 @@ func get_planned_consumption_map(include_production_inputs: bool = true) -> Dict
         for source_id in improvement_demand[pid]:
             var e: Dictionary = improvement_demand[pid][source_id]
             _record_planned_entry(result, str(pid), str(source_id), int(e.get("amount", 0)), float(e.get("interval", 0.0)), int(e.get("count", 1)), bool(e.get("is_group", false)), str(e.get("group_name", "")), false)
+    _planned_prod_cache_valid = false
     return result
+
+# The planned production of the city (CityData.get_planned_production_map) is the same for
+# every entry of one calculation of the planned consumption, and building it costs a full
+# pass over the buildings of the city. It is therefore built at the first use and shared by
+# the entries that follow. The cache is dropped when the calculation returns, so that a
+# later calculation always sees the current state of the city.
+var _planned_prod_cache: Dictionary = {}
+var _planned_prod_cache_valid: bool = false
+
+func _planned_production_for() -> Dictionary:
+    if not _planned_prod_cache_valid:
+        _planned_prod_cache = CityData.get_planned_production_map()
+        _planned_prod_cache_valid = true
+    return _planned_prod_cache
 
 # The consumption BY THE POPULATION, keyed by DISPLAY_KEY, is the source of the data for
 # the cards of the tab "Trade" (the left column).
@@ -1462,7 +1479,11 @@ func _append_planned_consumption_entry(result: Dictionary, source_id: String, en
     var interval = float(entry.get("interval", 0))
     var is_group: bool = entry.get("is_group", false)
     var tiered := _has_member_overrides(entry)
-    var active_tier := _best_available_tier_member(entry) if tiered else ""
+    var active_tier := ""
+    if tiered:
+        # The planned production is shared by all the entries of one calculation (see
+        # _planned_production_for): it is the same for every one of them.
+        active_tier = _best_available_tier_member(entry, _planned_production_for())
     var targets: Array = entry.get("group_members", []) if is_group else [entry.get("product_id", "")]
     var group_name: String = str(entry.get("product_name", "")) if is_group else ""
     for pid in targets:
