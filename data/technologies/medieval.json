@@ -112,6 +112,16 @@
       "flavor": "To boil a liquid and to catch its breath in a cold vessel is to take the spirit of a thing and leave the thing behind. The still stood in the workshops of Alexandria and in the courts of the caliphate, and the physicians of Song China distilled the liquor of the millet. What came out of the alembic was worth more than what was poured into it."
     },
     {
+      "id": "alembic",
+      "name": "Alembic",
+      "era": "medieval",
+      "science_cost": 5.0,
+      "icon": "alembic.png",
+      "prerequisites": [ [ "perfume_making", "distillation" ] ],
+      "description": "Allows you to build the perfumer's workshop (2 production slots) and upgrade perfumer's houses into it.",
+      "flavor": "An alembic — a still of a retort and a cooled receiver — draws a fragrant essence from a heated mash or a steeped herb by boiling and condensing it. It stood in the workshops of Alexandria and in the courts of the caliphate, and perfumers everywhere learned to pass the same vapour through twice to make it purer. Where the scattered house mingled scents by hand, the workshop boils and condenses them, drawing more scent from less material."
+    },
+    {
       "id": "mirror_making",
       "name": "Mirror Making",
       "era": "medieval",

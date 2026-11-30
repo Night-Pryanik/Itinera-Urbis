@@ -6,7 +6,7 @@
     {
       "id": "perfume",
       "name": "Perfume",
-      "produced_in": [ "perfumer_house" ],
+      "produced_in": [ "perfumer_house", "perfumer_workshop" ],
       "resources": [ [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "roses": 20 }, { "cinnamon": 20 } ], { "vegetable_oil": 10 } ],
       "result": { "perfume": 10 },
       "time": 5.0,
@@ -17,7 +17,7 @@
       // Rose petals are a perfume material: the hearth burns resins, camphor and sandalwood oil.
       "id": "incense",
       "name": "Incense",
-      "produced_in": [ "perfumer_house" ],
+      "produced_in": [ "perfumer_house", "perfumer_workshop" ],
       "resources": [ [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "sandalwood_oil": 20 } ], { "charcoal": 10 } ],
       "result": { "incense": 10 },
       "time": 5.0,
@@ -27,7 +27,7 @@
     {
       "id": "sandalwood_oil",
       "name": "Sandalwood Oil",
-      "produced_in": [ "perfumer_house" ],
+      "produced_in": [ "perfumer_house", "perfumer_workshop" ],
       "resources": { "sandalwood": 20 },
       "result": { "sandalwood_oil": 10 },
       "time": 8.0,
@@ -39,7 +39,7 @@
       // Cinnamon stays last so dedicated fragrant botanicals are spent before table spices.
       "id": "attar",
       "name": "Attar",
-      "produced_in": [ "perfumer_house" ],
+      "produced_in": [ "perfumer_house", "perfumer_workshop" ],
       "resources": [ [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "roses": 20 }, { "chamomile": 20 }, { "cinnamon": 20 } ] ],
       "result": { "attar": 5 },
       "time": 8.0,
@@ -49,7 +49,7 @@
     {
       "id": "floral_water",
       "name": "Floral Water",
-      "produced_in": [ "perfumer_house" ],
+      "produced_in": [ "perfumer_house", "perfumer_workshop" ],
       "resources": [ [ { "roses": 20 }, { "chamomile": 20 } ] ],
       "result": { "floral_water": 10 },
       "time": 6.0,
@@ -59,7 +59,7 @@
     {
       "id": "chamomile_oil",
       "name": "Chamomile Oil",
-      "produced_in": [ "perfumer_house" ],
+      "produced_in": [ "perfumer_house", "perfumer_workshop" ],
       "resources": { "chamomile": 20 },
       "result": { "chamomile_oil": 5 },
       "time": 8.0,
@@ -72,7 +72,7 @@
       // the rest only when needed.
       "id": "spirit_perfume",
       "name": "Fragrant Spirit",
-      "produced_in": [ "perfumer_house" ],
+      "produced_in": [ "perfumer_house", "perfumer_workshop" ],
       "resources": [
         { "rectified_spirit": 10 },
         [ { "sandalwood_oil": 10 }, { "chamomile_oil": 10 }, { "storax": 10 }, { "camphor": 10 }, { "nutmeg": 10 }, { "vanilla": 10 }, { "saffron": 10 } ]

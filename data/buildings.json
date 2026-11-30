@@ -840,6 +840,21 @@
       "production_slots": 1.0,
       "profession": "perfumer",
       "unlock_tech": "perfume_making",
+      "upgrades_into": "perfumer_workshop",
+      "default_recipes": [ "perfume" ]
+    },
+    {
+      "id": "perfumer_workshop",
+      "name": "Perfumer's Workshop",
+      "description": "An alembic stills fragrant waters and oils, while benches and vats blend perfumes and incense at a larger scale.",
+      "flavor": "An alembic — a still of a retort and a cooled receiver — draws a fragrant essence from a heated mash or a steeped herb by boiling and condensing it. It stood in the workshops of Alexandria and in the courts of the caliphate, and the same vapour could be passed through twice to come out purer. Where the scattered house mingled scents by hand, the workshop boils and condenses them, drawing more scent from less material. Separate stills and workbenches let several batches run side by side without waiting out one long cycle.",
+      "work_cost": 50,
+      "maintenance_cost": 28.1,
+      "additional_cost": [ { "planks": 150 }, { "@processed_construction_materials": 100 } ],
+      "icon": "perfumer_workshop.png",
+      "profession": "perfumer",
+      "production_slots": 2.0,
+      "unlock_tech": "alembic",
       "default_recipes": [ "perfume" ]
     },
     {

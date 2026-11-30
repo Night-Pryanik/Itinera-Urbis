@@ -3449,6 +3449,10 @@ msgid "A workshop for twisting ropes and cables."
 msgstr "Мастерская, где свивают канаты и тросы."
 
 msgctxt "buildings.description"
+msgid "An alembic stills fragrant waters and oils, while benches and vats blend perfumes and incense at a larger scale."
+msgstr "Аламбик перегоняет ароматные воды и масла, а верстаки и чаны на большем масштабе смешивают духи и фимиам."
+
+msgctxt "buildings.description"
 msgid "Assembles sprung gear movements and cases them into watches."
 msgstr "Собирает заводные зубчатые механизмы и заключает их в корпуса часов."
 
@@ -3751,6 +3755,10 @@ msgstr "Колесо в ручье вращает жернов, не утомл�
 msgctxt "buildings.flavor"
 msgid "A wooden boat needs a frame, planking and a way to seal the seams, all of which a yard can keep in repair. Boatbuilding traditions arose independently on rivers, lakes and coasts across the world. The yard builds the hull; the sailmaker and the ropemaker supply the rest."
 msgstr "Деревянному судну нужны каркас, обшивка и способ законопатить швы — всё это верфь может держать в порядке. Судостроение возникало независимо на реках, озёрах и побережьях по всему свету. Верфь строит корпус, а паруса и снасти поставляют другие мастерские."
+
+msgctxt "buildings.flavor"
+msgid "An alembic — a still of a retort and a cooled receiver — draws a fragrant essence from a heated mash or a steeped herb by boiling and condensing it. It stood in the workshops of Alexandria and in the courts of the caliphate, and the same vapour could be passed through twice to come out purer. Where the scattered house mingled scents by hand, the workshop boils and condenses them, drawing more scent from less material. Separate stills and workbenches let several batches run side by side without waiting out one long cycle."
+msgstr "Аламбик — перегонный куб с ретортой и охлаждаемым приёмником — вытягивает ароматную эссенцию из подогретой массы или настоянной травы, кипятя и конденсируя её. Он стоял в мастерских Александрии и при дворах Халифата, и один и тот же пар можно было прогнать дважды, чтобы он вышел чище. Там, где разрозненный дом смешивал ароматы вручную, мастерская кипятит и конденсирует их, добывая больше запаха из меньшего количества материала. Отдельные перегонные кубы и верстаки позволяют вести несколько партий рядом, не дожидаясь окончания долгого цикла."
 
 msgctxt "buildings.flavor"
 msgid "Aromatic resins, flowers and spices can be ground, mixed and burned to give a scent. Perfumes and incense were made in many ancient cultures, from East Asia to the Mediterranean and the Americas. The house works the raw resin into goods worth more than the material itself."
@@ -4063,6 +4071,10 @@ msgstr "Пергаментная мастерская"
 msgctxt "buildings.name"
 msgid "Perfumer's House"
 msgstr "Дом парфюмера"
+
+msgctxt "buildings.name"
+msgid "Perfumer's Workshop"
+msgstr "Парфюмерная мастерская"
 
 msgctxt "buildings.name"
 msgid "Potter's House"
@@ -9888,6 +9900,10 @@ msgid "Allows you to build the perfumer's house: fragrant resins and oil → per
 msgstr "Позволяет построить дом парфюмера: ароматические смолы и масло → духи."
 
 msgctxt "technologies.description"
+msgid "Allows you to build the perfumer's workshop (2 production slots) and upgrade perfumer's houses into it."
+msgstr "Даёт возможность строить парфюмерную мастерскую (2 слота производства) и улучшать дома парфюмера в неё."
+
+msgctxt "technologies.description"
 msgid "Allows you to build the pottery workshop (2 production slots) and upgrade potter's houses into it."
 msgstr "Даёт возможность строить гончарную мастерскую (2 слота производства) и улучшать дома гончара в неё."
 
@@ -10228,6 +10244,10 @@ msgid "Alchemists searching for elixirs in Tang and Song China ground saltpeter 
 msgstr "Алхимики эпох Тан и Сун, искавшие составы бессмертия, растёрли селитру с серой и углём и прозвали вспыхнувшую смесь «огненным снадобьем». Разойдясь по торговым путям через персидские, арабские и европейские мастерские, чёрное зерно переменило не только войну: забитое в пробуренный шпур, оно в одно мгновение раскалывало гранит и жильный камень, которые кайло и клинья брали неделями."
 
 msgctxt "technologies.flavor"
+msgid "An alembic — a still of a retort and a cooled receiver — draws a fragrant essence from a heated mash or a steeped herb by boiling and condensing it. It stood in the workshops of Alexandria and in the courts of the caliphate, and perfumers everywhere learned to pass the same vapour through twice to make it purer. Where the scattered house mingled scents by hand, the workshop boils and condenses them, drawing more scent from less material."
+msgstr "Аламбик — перегонный куб с ретортой и охлаждаемым приёмником — вытягивает ароматную эссенцию из подогретой массы или настоянной травы, кипятя и конденсируя её. Он стоял в мастерских Александрии и при дворах Халифата, и парфюмеры повсюду учились прогонять один и тот же пар дважды, чтобы он вышел чище. Там, где разрозненный дом смешивал ароматы вручную, мастерская кипятит и конденсирует их, добывая больше запаха из меньшего количества материала."
+
+msgctxt "technologies.flavor"
 msgid "An ancient throat-and-girth strap pressed against a horse's windpipe the moment it leaned into a heavy load; the harder the animal pulled, the less it could breathe. Developed along the northern frontiers of China from earlier breast-strap harness and carried west across the steppe to medieval farms and roads, the padded rigid collar shifted the pull onto the shoulders, turning the horse into a fast, tireless draft partner for plow, mill and wagon alike."
 msgstr "Древняя шейная упряжь сдавливала коню горло, стоило ему налечь на тяжёлый воз: чем сильнее тянуло животное, тем труднее ему было дышать. Выросший на северных рубежах Китая из нагрудной шлеи и пришедший через степи на средневековые пашни и дороги, жёсткий набивной хомут перенёс усилие на плечи — и сделал лошадь быстрой, неутомимой тягловой силой для плуга, мельницы и обоза."
 
@@ -10530,6 +10550,10 @@ msgstr "Сначала пряжу скручивали в пряди, затем
 msgctxt "technologies.name"
 msgid "Alchemy"
 msgstr "Алхимия"
+
+msgctxt "technologies.name"
+msgid "Alembic"
+msgstr "Аламбик"
 
 msgctxt "technologies.name"
 msgid "Animal Husbandry"

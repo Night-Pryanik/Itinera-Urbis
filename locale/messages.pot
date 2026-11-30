@@ -3452,6 +3452,10 @@ msgid "A workshop for twisting ropes and cables."
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "An alembic stills fragrant waters and oils, while benches and vats blend perfumes and incense at a larger scale."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "Assembles sprung gear movements and cases them into watches."
 msgstr ""
 
@@ -3753,6 +3757,10 @@ msgstr ""
 
 msgctxt "buildings.flavor"
 msgid "A wooden boat needs a frame, planking and a way to seal the seams, all of which a yard can keep in repair. Boatbuilding traditions arose independently on rivers, lakes and coasts across the world. The yard builds the hull; the sailmaker and the ropemaker supply the rest."
+msgstr ""
+
+msgctxt "buildings.flavor"
+msgid "An alembic — a still of a retort and a cooled receiver — draws a fragrant essence from a heated mash or a steeped herb by boiling and condensing it. It stood in the workshops of Alexandria and in the courts of the caliphate, and the same vapour could be passed through twice to come out purer. Where the scattered house mingled scents by hand, the workshop boils and condenses them, drawing more scent from less material. Separate stills and workbenches let several batches run side by side without waiting out one long cycle."
 msgstr ""
 
 msgctxt "buildings.flavor"
@@ -4065,6 +4073,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Perfumer's House"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Perfumer's Workshop"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -9890,6 +9902,10 @@ msgid "Allows you to build the perfumer's house: fragrant resins and oil → per
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Allows you to build the perfumer's workshop (2 production slots) and upgrade perfumer's houses into it."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Allows you to build the pottery workshop (2 production slots) and upgrade potter's houses into it."
 msgstr ""
 
@@ -10230,6 +10246,10 @@ msgid "Alchemists searching for elixirs in Tang and Song China ground saltpeter 
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "An alembic — a still of a retort and a cooled receiver — draws a fragrant essence from a heated mash or a steeped herb by boiling and condensing it. It stood in the workshops of Alexandria and in the courts of the caliphate, and perfumers everywhere learned to pass the same vapour through twice to make it purer. Where the scattered house mingled scents by hand, the workshop boils and condenses them, drawing more scent from less material."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "An ancient throat-and-girth strap pressed against a horse's windpipe the moment it leaned into a heavy load; the harder the animal pulled, the less it could breathe. Developed along the northern frontiers of China from earlier breast-strap harness and carried west across the steppe to medieval farms and roads, the padded rigid collar shifted the pull onto the shoulders, turning the horse into a fast, tireless draft partner for plow, mill and wagon alike."
 msgstr ""
 
@@ -10531,6 +10551,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Alchemy"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Alembic"
 msgstr ""
 
 msgctxt "technologies.name"
