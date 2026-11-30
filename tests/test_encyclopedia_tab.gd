@@ -121,9 +121,10 @@ func _run() -> void:
     var raw_names := {}
     for res_id in gdata.raw_resources.keys():
         raw_names[str(gdata.get_product_name(str(res_id)))] = true
-    check(list.get_child_count() == raw_names.size(),
+    var content := _rows_list(list)
+    check(content != null and int(content.item_count()) == raw_names.size(),
             "the middle column lists one row per resource (got %d of %d)"
-                    % [list.get_child_count(), raw_names.size()], state)
+                    % [int(content.item_count()) if content != null else 0, raw_names.size()], state)
     for ids in [["hematite_deposit", "limonite_deposit"],
             ["bitumen_deposit", "bitumen_deposit_asphalt"],
             ["salt_deposit_lake", "salt_deposit_underground", "salt_evaporation"]]:
@@ -138,9 +139,9 @@ func _run() -> void:
     var product_names := {}
     for product_id in gdata.products.keys():
         product_names[str(gdata.get_product_name(str(product_id)))] = true
-    check(list.get_child_count() == product_names.size(),
+    check(content != null and int(content.item_count()) == product_names.size(),
             "the middle column lists one row per product (got %d of %d)"
-                    % [list.get_child_count(), product_names.size()], state)
+                    % [int(content.item_count()) if content != null else 0, product_names.size()], state)
 
     var pictured := _first_row_with_icon(list)
     check(pictured != null, "a product row carries an icon", state)
@@ -184,9 +185,9 @@ func _run() -> void:
             "the concepts section has its own caption (got \"%s\")" % str(title.text), state)
     check(gdata.game_concepts.size() >= 1, "the encyclopedia has at least one concept", state)
     if not gdata.game_concepts.is_empty():
-        check(list.get_child_count() == gdata.game_concepts.size(),
+        check(int(content.item_count()) == gdata.game_concepts.size(),
                 "one row per game concept (got %d of %d)"
-                        % [list.get_child_count(), gdata.game_concepts.size()], state)
+                        % [int(content.item_count()), gdata.game_concepts.size()], state)
         var concept: Dictionary = gdata.game_concepts[0]
         var concept_name := str(concept.get("name", ""))
         var concept_row := _row_with_text(list, concept_name)
@@ -272,7 +273,7 @@ func _run() -> void:
     search.text_changed.emit("")
     check(str(title.text) == tr("Resources"),
             "the caption returns to the section when the query is cleared", state)
-    check(list.get_child_count() == raw_names.size(),
+    check(int(content.item_count()) == raw_names.size(),
             "clearing the query restores the list of the section", state)
 
     city_ui.hide()
@@ -620,29 +621,58 @@ func _find_underlined(node: Node, text: String) -> Label:
             return found
     return null
 
-func _first_row(list: VBoxContainer) -> Button:
-    if list.get_child_count() == 0:
+# The list of the entities. The list keeps only the rows that are on the screen, so
+# a name that is not on the screen is looked for among the names of the list, and the
+# list is scrolled to it before its row is taken.
+func _rows_list(list: VBoxContainer) -> Node:
+    if list == null or list.get_child_count() == 0:
         return null
-    return list.get_child(0) as Button
+    return list.get_child(0)
+
+func _first_row(list: VBoxContainer) -> Button:
+    var rows := _visible_rows(list)
+    return rows[0] if not rows.is_empty() else null
+
+func _visible_rows(list: VBoxContainer) -> Array:
+    var out: Array = []
+    var content := _rows_list(list)
+    if content == null:
+        return out
+    for child in content.get_children():
+        var row := child as Button
+        if row != null and row.visible:
+            out.append(row)
+    return out
 
 func _first_row_with_icon(list: VBoxContainer) -> Button:
-    for child in list.get_children():
-        var row := child as Button
-        if row != null and row.icon != null:
+    for row in _visible_rows(list):
+        if row.icon != null:
             return row
     return null
 
 func _row_with_text(list: VBoxContainer, text: String) -> Button:
-    var rows := _rows_with_text(list, text)
-    return rows[0] if not rows.is_empty() else null
+    var content := _rows_list(list)
+    if content == null:
+        return null
+    var ids: Array = content.item_ids()
+    var texts: Array = content.item_texts()
+    for i in range(texts.size()):
+        if str(texts[i]) == text:
+            content.scroll_to(str(ids[i]))
+            return content.row_for(str(ids[i]))
+    return null
 
+# The names of the list that stand for the given text: the variants of one entity
+# share one name, and every name of the list has one row.
 func _rows_with_text(list: VBoxContainer, text: String) -> Array:
-    var rows: Array = []
-    for child in list.get_children():
-        var row := child as Button
-        if row != null and str(row.text) == text:
-            rows.append(row)
-    return rows
+    var out: Array = []
+    var content := _rows_list(list)
+    if content == null:
+        return out
+    for row_text in content.item_texts():
+        if str(row_text) == text:
+            out.append(row_text)
+    return out
 
 func _finish(state: Dictionary) -> void:
     if state["failed"]:

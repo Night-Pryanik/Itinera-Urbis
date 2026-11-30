@@ -58,6 +58,9 @@ var _panel: Panel
 var _title_bar: Panel
 var _title_label: Label
 var _content_vbox: VBoxContainer
+# The scroll area of the lists. The list of the goods holds 421 rows and keeps only
+# the rows that are on the screen.
+var _scroll: ScrollContainer
 var _header_vbox: VBoxContainer
 var _status_label: Label
 
@@ -163,10 +166,11 @@ func _build_ui():
     _header_vbox.visible = false
     body.add_child(_header_vbox)
 
-    var scroll = ScrollContainer.new()
+    var scroll := ScrollContainer.new()
     scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
     scroll.mouse_filter = Control.MOUSE_FILTER_STOP
     body.add_child(scroll)
+    _scroll = scroll
 
     _content_vbox = VBoxContainer.new()
     _content_vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -342,6 +346,9 @@ func _fill_product_rows() -> void:
 # name, the name, the id]. The prefix is what the player sees typed — "Am" leaves amaranth
 # and amphora, not everything with an "am" inside. Only the rows are rebuilt on a keystroke,
 # never the field, so the caret and the focus stay where the typing happens.
+#
+# The list keeps only the rows that are on the screen: the goods of the city are 421,
+# and the player waits for the whole of them on every keystroke.
 func _add_filtered_rows(entries: Array, on_pick: Callable, slot: String) -> void:
     var needle := str(_pending_filters[slot]).to_lower()
     var rows := []
@@ -357,12 +364,22 @@ func _add_filtered_rows(entries: Array, on_pick: Callable, slot: String) -> void
         _content_vbox.add_child(hint)
         return
 
+    var items: Array = []
     for row in rows:
         var res_id := str(row[2])
-        var btn = _make_button("%s (%s)" % [row[1], res_id])
-        _set_item_icon(btn, res_id)
-        btn.pressed.connect(on_pick.bind(res_id))
-        _content_vbox.add_child(btn)
+        items.append({
+            "id": res_id,
+            "text": "%s (%s)" % [row[1], res_id],
+            "icon": str(GameData.get_resource_data(res_id).get("icon", "")),
+        })
+    var list = load("res://scripts/scrolling_list.gd").new()
+    list.row_height = 32.0
+    list.separation = 6
+    list.icon_size = LIST_ICON_SIZE
+    _content_vbox.add_child(list)
+    list.setup(_scroll)
+    list.row_pressed.connect(func(id: String): on_pick.call(id))
+    list.set_items(items)
 
 # The field of the search, fixed above the list together with the "back" button. Each
 # list keeps its own text: what was typed to find a good on the shelf does not hide the
@@ -782,19 +799,6 @@ func _make_button(text: String) -> Button:
     btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     btn.mouse_filter = Control.MOUSE_FILTER_STOP
     return btn
-
-# The picture of an item of a selection list: the same icon the city windows draw for
-# this resource, taken from the shared registry. An entry without an icon field in the
-# data (a specialization, not a thing the city holds) stays text-only, and a name the
-# registry does not know returns null, so nothing is set either way.
-func _set_item_icon(btn: Button, res_id: String) -> void:
-    var tex := IconRegistry.get_texture(str(GameData.get_resource_data(res_id).get("icon", "")))
-    if tex == null:
-        return
-    btn.icon = tex
-    btn.expand_icon = true
-    btn.add_theme_constant_override("icon_max_width", LIST_ICON_SIZE)
-    btn.add_theme_constant_override("icon_max_height", LIST_ICON_SIZE)
 
 # --- Dragging the window by its title ---
 func _on_title_bar_gui_input(event: InputEvent):

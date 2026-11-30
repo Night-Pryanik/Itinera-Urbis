@@ -51,7 +51,12 @@ var selected_section: String = "resources"
 var search_text: String = ""
 var selected_key: String = ""
 var section_buttons: Dictionary = {}
-var entity_group: ButtonGroup = null
+# The list of the entities of the open section. The list keeps only the rows that are
+# on the screen: the section of the goods holds 421 names, and the player waits for
+# the whole of them on every change of the section.
+var _rows: Node = null
+# The entries of the list, by their key.
+var _entries: Dictionary = {}
 # Each entry is a snapshot of the three fields that define an open page. The module
 # survives the rebuilds of the lists, so the history survives them as well.
 var history: Array = []
@@ -80,8 +85,18 @@ func setup(p: Control, ui_helpers: Node = null) -> void:
     detail_name = p.get_node_or_null("Body/DetailColumn/NameLabel") as Label
     description_box = p.get_node_or_null(
             "Body/DetailColumn/DescriptionScroll/Description") as VBoxContainer
-    entity_group = ButtonGroup.new()
-    entity_group.allow_unpress = false
+    if entity_list != null:
+        _rows = load("res://scripts/scrolling_list.gd").new()
+        _rows.name = "Rows"
+        _rows.row_height = 32.0
+        _rows.separation = 4.0
+        _rows.icon_size = ICON_SIZE
+        _rows.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+        _rows.toggle_rows = true
+        entity_list.add_child(_rows)
+        _rows.row_pressed.connect(_on_entity_pressed)
+        _rows.setup(p.get_node_or_null(
+                "Body/EntitiesColumn/ScrollContainer") as ScrollContainer)
     if search_field != null and not search_field.text_changed.is_connected(_on_search_text_changed):
         search_field.text_changed.connect(_on_search_text_changed)
     if back_button != null and not back_button.pressed.is_connected(_on_back_pressed):
@@ -321,45 +336,31 @@ func _merge_variants(entries: Array) -> Array:
     return merged
 
 func _rebuild_entities() -> void:
-    if entity_list == null or not is_instance_valid(entity_list):
+    if _rows == null or not is_instance_valid(_rows):
         return
-    for child in entity_list.get_children():
-        entity_list.remove_child(child)
-        child.queue_free()
-    var restored := false
+    _entries.clear()
+    var items: Array = []
     for entry in _visible_entries():
         var key := str(entry.get("key", ""))
-        var button := Button.new()
-        button.name = "Entity_%s" % key
-        button.text = str(entry.get("name", ""))
-        button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-        button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        button.custom_minimum_size = Vector2(0, 32)
-        button.toggle_mode = true
-        button.button_group = entity_group
-        var texture := IconRegistry.get_texture(str(entry.get("icon", "")))
-        if texture != null:
-            button.icon = texture
-            button.expand_icon = true
-            button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
-            button.add_theme_constant_override("icon_max_width", ICON_SIZE)
-            button.add_theme_constant_override("icon_max_height", ICON_SIZE)
-        button.pressed.connect(_on_entity_pressed.bind(entry))
-        entity_list.add_child(button)
-        if key == selected_key and selected_key != "":
-            button.set_pressed(true)
-            _show_detail(entry)
-            restored = true
-    if not restored:
+        _entries[key] = entry
+        items.append({
+            "id": key,
+            "text": str(entry.get("name", "")),
+            "icon": str(entry.get("icon", "")),
+        })
+    _rows.set_items(items)
+    _rows.set_selected(selected_key)
+    if selected_key != "" and _entries.has(selected_key):
+        _show_detail(_entries[selected_key])
+    else:
         _clear_detail()
 
-func _on_entity_pressed(entry: Dictionary) -> void:
-    var key := str(entry.get("key", ""))
+func _on_entity_pressed(key: String) -> void:
     if key != selected_key:
         _push_history()
     selected_key = key
-    _show_detail(entry)
+    if _entries.has(key):
+        _show_detail(_entries[key])
 
 # --- The column of the description ---
 
