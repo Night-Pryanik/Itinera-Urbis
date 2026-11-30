@@ -6305,7 +6305,7 @@ msgstr "Новое время"
 
 msgctxt "eras.name"
 msgid "Renaissance"
-msgstr "Возрождение"
+msgstr "Ренессанс"
 
 msgctxt "fame_groups.challenge.description"
 msgid "A thousand ceramic goods of exceptional quality sold to the towns — pottery, bricks, amphorae, porcelain, fine ceramics or clay tablets — earn the city a name for its kilns."
