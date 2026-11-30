@@ -23,6 +23,20 @@
       "prerequisites": [ [ "chemistry", "mirror_making" ] ],
       "description": "Unlocks mirrors made by depositing a film of silver on glass.",
       "flavor": "The amalgam mirror was bright, but its vapour sickened the room that made it and its film darkened with age. Chemistry offered a cleaner answer: silver dissolved in acid and laid down as a thin, even layer on clear glass. The reflection was truer, and it lasted."
+    },
+    {
+      // The practical mechanism of measuring time, not the study of time itself: the
+      // astronomy and calendars of earlier eras already asked when and how long. This
+      // technology is the craft of the portable clock — a spring, gears and a balance
+      // wheel that mark the hour in a hand and a dial.
+      "id": "clockwork",
+      "name": "Clockwork",
+      "era": "renaissance",
+      "science_cost": 8.0,
+      "icon": "clockwork.png",
+      "prerequisites": [ [ "precision_instruments", "optics" ] ],
+      "description": "Unlocks the watchmaker's house and pocket watches driven by wound springs and gears.",
+      "flavor": "A spring stores work by winding; gears let it out slowly and evenly; a balance wheel turns the escaping force into a steady tick. The result is a clock small enough to carry — the same mechanism that marked the tower now marks a pocket. It measures no new truth about time; it carries the art of dividing it into a hand and a dial."
     }
   ]
 }

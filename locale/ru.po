@@ -3449,6 +3449,10 @@ msgid "A workshop for twisting ropes and cables."
 msgstr "Мастерская, где свивают канаты и тросы."
 
 msgctxt "buildings.description"
+msgid "Assembles sprung gear movements and cases them into watches."
+msgstr "Собирает заводные зубчатые механизмы и заключает их в корпуса часов."
+
+msgctxt "buildings.description"
 msgid "Bakes bread from flour, the staple of the city diet."
 msgstr "Печёт хлеб из муки — основу рациона города."
 
@@ -3727,6 +3731,10 @@ msgstr "Педаль вращает заготовку ногой, оставл�
 msgctxt "buildings.flavor"
 msgid "A university is not a larger scriptorium: the work changes from copying what was written to teaching it and asking what else might be true. Houses of higher learning took different names in different regions — academies, madrasas, monastery schools, guilds of masters — but each kept texts, teachers and pupils together in one place."
 msgstr "Университет — не просто большой скрипторий: работа меняется от переписывания написанного к обучению и вопросу, что ещё может быть правдой. Дома высшего знания назывались по-разному в разных краях — академии, медресе, монастырские школы, братства мастеров, — но каждый держал тексты, учителей и учеников в одном месте."
+
+msgctxt "buildings.flavor"
+msgid "A watch is a machine that shrinks a tower clock into a pocket. The watchmaker cuts wheels, hardens pivots, seats them in ruby bearings and caps the works with a sapphire crystal that will not scratch; a brass, gold or silver case protects the movement. The craft joins the jeweler's finish to the instrument maker's precision."
+msgstr "Часы — это машина, которая сжимает башенные часы в карман. Часовщик режет колёса, закаливает оси, сажает их в рубиновые подшипники и закрывает механизм сапфировым стеклом, которое не царапается; корпус из латуни, золота или серебра защищает механизм. Ремесло соединяет отделку ювелира с точностью мастера инструментов."
 
 msgctxt "buildings.flavor"
 msgid "A water-driven hammer strikes without tiring a smith, so larger pieces of metal can be worked in one session. It is the same principle as the water mill, applied to a hammer instead of a grindstone. The workshop lets one smith do the work of several."
@@ -4133,6 +4141,10 @@ msgid "University"
 msgstr "Университет"
 
 msgctxt "buildings.name"
+msgid "Watchmaker's House"
+msgstr "Дом часовщика"
+
+msgctxt "buildings.name"
 msgid "Water Mill"
 msgstr "Водяная мельница"
 
@@ -4474,6 +4486,14 @@ msgstr "Малахит"
 msgctxt "crafts.description"
 msgid "Alloys tin with antimony or lead into bright pewter for tableware."
 msgstr "Сплавляет олово с сурьмой или свинцом в светлый пьютер для посуды."
+
+msgctxt "crafts.description"
+msgid "Assembles a sprung gear movement in a precious-metal case under a sapphire crystal with ruby bearings."
+msgstr "Собирает заводной зубчатый механизм в корпусе из драгметалла под сапфировым стеклом с рубиновыми подшипниками."
+
+msgctxt "crafts.description"
+msgid "Assembles a steel gear movement in a brass case under a fined-glass crystal."
+msgstr "Собирает стальной зубчатый механизм в латунном корпусе под стеклом из осветлённого стекла."
 
 msgctxt "crafts.description"
 msgid "Awards the milk of the city to the cheese the world asks for by the name of the city."
@@ -5904,6 +5924,10 @@ msgid "Luxury Furniture"
 msgstr "Элитная мебель"
 
 msgctxt "crafts.name"
+msgid "Luxury Watch"
+msgstr "Элитные часы"
+
+msgctxt "crafts.name"
 msgid "Magnifying Glass"
 msgstr "Увеличительное стекло"
 
@@ -6302,6 +6326,10 @@ msgstr "Уксус"
 msgctxt "crafts.name"
 msgid "Violet Glass"
 msgstr "Фиолетовое стекло"
+
+msgctxt "crafts.name"
+msgid "Watch"
+msgstr "Часы"
 
 msgctxt "crafts.name"
 msgid "Wax Candles"
@@ -6940,6 +6968,10 @@ msgid "Textile Crops"
 msgstr "Текстильные культуры"
 
 msgctxt "product_groups.name"
+msgid "Watches"
+msgstr "Часы"
+
+msgctxt "product_groups.name"
 msgid "Weapons"
 msgstr "Оружие"
 
@@ -6962,6 +6994,10 @@ msgstr "Писчие материалы"
 msgctxt "professions.description"
 msgid "A pseudo-profession that covers the whole population of the city, including employed citizens."
 msgstr "Псевдо-профессия: охватывает всё население города, включая занятых жителей."
+
+msgctxt "professions.description"
+msgid "Assembles portable clocks from gears, a spring and a case."
+msgstr "Собирает переносные часы из шестерён, пружины и корпуса."
 
 msgctxt "professions.description"
 msgid "Boils oils, alkali and resin into soap."
@@ -7170,6 +7206,10 @@ msgstr "Возделывает поля, ухаживает за посевам�
 msgctxt "professions.flavor"
 msgid "A lens is not made in the furnace: it is ground out of glass that is already clear. The optician takes a piece of glass, cuts and grinds it against abrasives to the curve that bends light, and sets it in a frame — a magnifier for reading, spectacles for the eye that has lost its youth. The craft depends on the glassmaker's melt, but its own skill is the patience of the curve, not the heat of the pot."
 msgstr "Линза не создаётся в печи: её вытачивают из уже прозрачного стекла. Оптик берёт кусок стекла, режет и точит его об абразив до кривой, преломляющей свет, и вставляет в оправу — лупу для чтения, очки для глаза, лишившегося юности. Ремесло зависит от плавки стеклодела, но его собственное мастерство — это терпение кривой, а не жар горна."
+
+msgctxt "professions.flavor"
+msgid "A watch is a machine that shrinks a tower clock into a pocket. The watchmaker cuts wheels, hardens pivots, seats them in ruby bearings and caps the works with a sapphire crystal that will not scratch. The craft joins the jeweler's finish to the instrument maker's precision, and the result tells time wherever the wearer goes."
+msgstr "Часы — это машина, которая сжимает башенные часы в карман. Часовщик режет колёса, закаливает оси, сажает их в рубиновые подшипники и закрывает механизм сапфировым стеклом, которое не царапается. Ремесло соединяет отделку ювелира с точностью мастера инструментов, и результат показывает время, где бы ни был владелец."
 
 msgctxt "professions.flavor"
 msgid "Alchemists worked across continents: Chinese and Indian practitioners sought elixirs and transmutations, Hellenistic and Islamic scholars built a huge corpus of laboratory practice, and similar pursuits existed in other traditions. Much of practical chemistry grew out of this search, whatever its mystical goals.\n\nRetorts, alembics, gentle heat and careful weighing let them distil acids, solvents and salts. Recipes were guarded and often written obscurely, so knowledge moved through apprenticeship and trade. When the search for gold faded, the same skills fed pharmacy, metallurgy and the growing study of matter."
@@ -7570,6 +7610,10 @@ msgstr "Сборщик податей"
 msgctxt "professions.name"
 msgid "Vinedresser"
 msgstr "Виноградарь"
+
+msgctxt "professions.name"
+msgid "Watchmaker"
+msgstr "Часовщик"
 
 msgctxt "professions.name"
 msgid "Water Drawer"
@@ -8548,6 +8592,10 @@ msgid "Luxury Furniture"
 msgstr "Элитная мебель"
 
 msgctxt "resources.name"
+msgid "Luxury Watch"
+msgstr "Элитные часы"
+
+msgctxt "resources.name"
 msgid "Maca"
 msgstr "Мака"
 
@@ -9356,6 +9404,10 @@ msgid "Walnuts"
 msgstr "Грецкие орехи"
 
 msgctxt "resources.name"
+msgid "Watch"
+msgstr "Часы"
+
+msgctxt "resources.name"
 msgid "Wax"
 msgstr "Воск"
 
@@ -10064,6 +10116,10 @@ msgid "Unlocks the use of draft animals to turn millstones."
 msgstr "Открывает использование тягловых животных для вращения мельничных жерновов."
 
 msgctxt "technologies.description"
+msgid "Unlocks the watchmaker's house and pocket watches driven by wound springs and gears."
+msgstr "Открывает дом часовщика и карманные часы на заводной пружине и шестернях."
+
+msgctxt "technologies.description"
 msgid "Unlocks the water mill: the running water sets the millstones in motion."
 msgstr "Открывает водяную мельницу: течение воды приводит в движение мельничные жернова."
 
@@ -10146,6 +10202,10 @@ msgstr "Дорога обрывается у берега, а корпус су�
 msgctxt "technologies.flavor"
 msgid "A shaft is only as deep as the rope that serves it. A drum on a windlass, a rope over a pulley, a capstan walked round by men or oxen — and in the Chinese mines a treadwheel the size of a house, turning all day like the water wheel it resembles. What the hoist brings up is what the mine is worth: the ore that cannot be lifted stays in the rock."
 msgstr "Шахта так глубока, насколько глубок канат, который её обслуживает. Барабан на лебедке, канат через блок, канатный ворот, вокруг которого ходят люди или быки, — а в китайских рудниках педальное колесо размером с дом, которое крутится весь день, как похожее на него водяное колесо. Что поднимает лебёдка, столько и стоит рудник: руда, которую нельзя поднять, остаётся в породе."
+
+msgctxt "technologies.flavor"
+msgid "A spring stores work by winding; gears let it out slowly and evenly; a balance wheel turns the escaping force into a steady tick. The result is a clock small enough to carry — the same mechanism that marked the tower now marks a pocket. It measures no new truth about time; it carries the art of dividing it into a hand and a dial."
+msgstr "Пружина запасает работу при заводе; шестерни выпускают её медленно и ровно; балансир превращает уходящую силу в ровное тиканье. В итоге — часы, которые можно носить с собой: тот же механизм, что отмечал башенные часы, теперь отмечает карман. Они не открывают новой истины о времени; они несут искусство делить его на стрелку и циферблат."
 
 msgctxt "technologies.flavor"
 msgid "A stream turns the wheel, the crank drives a frame of saws, and the log creeps forward on its own carriage: one millrace does the work of a pit of sawyers. Water-driven saws were already at work in the Roman world, and medieval millwrights set the same linkage beside timber streams from East Asia to the Islamic world and Europe. Where the forest met a running wheel, wood could be cut without tiring a single arm."
@@ -10538,6 +10598,10 @@ msgstr "Сыроварение"
 msgctxt "technologies.name"
 msgid "Chemistry"
 msgstr "Химия"
+
+msgctxt "technologies.name"
+msgid "Clockwork"
+msgstr "Заводные механизмы"
 
 msgctxt "technologies.name"
 msgid "Coal Mining"

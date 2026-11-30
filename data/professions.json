@@ -206,6 +206,13 @@
       "description": "Grinds glass into lenses and sets them in frames."
     },
     {
+      "id": "watchmaker",
+      "flavor": "A watch is a machine that shrinks a tower clock into a pocket. The watchmaker cuts wheels, hardens pivots, seats them in ruby bearings and caps the works with a sapphire crystal that will not scratch. The craft joins the jeweler's finish to the instrument maker's precision, and the result tells time wherever the wearer goes.",
+      "name": "Watchmaker",
+      "icon": "profession_watchmaker.png",
+      "description": "Assembles portable clocks from gears, a spring and a case."
+    },
+    {
       "id": "smelter",
       "flavor": "Extracting metal from ore by heat is an ancient, widespread art: copper was reduced from its ores in Anatolia, the Balkans, the Andes and Africa, each tradition developing its own furnace and flux. Smelters built clay shafts or bowl furnaces, layered ore with charcoal, and tapped the resulting metal or bloom. The basic chemistry changed little for millennia, though bellows, water power and larger furnaces steadily raised output. What changed most was scale, not the fundamental act of separating metal from stone.",
       "name": "Smelter Worker",

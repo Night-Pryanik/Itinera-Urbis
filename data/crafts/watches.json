@@ -1,0 +1,37 @@
+{
+  "crafts": [
+    {
+      // The everyday watch: a brass case, a steel movement and a plain fined-glass crystal —
+      // a personal clock any citizen can aspire to, without the precious stones of the elite one.
+      "id": "watch",
+      "name": "Watch",
+      "produced_in": [ "watchmaker_house" ],
+      "resources": [
+        { "brass": 10 },
+        { "steel": 10 },
+        { "fine_clear_glass": 10 }
+      ],
+      "result": { "watch": 10 },
+      "time": 12.0,
+      "unlock_tech": "clockwork",
+      "description": "Assembles a steel gear movement in a brass case under a fined-glass crystal."
+    },
+    {
+      // The elite watch: a precious-metal case, a sprung movement seated in ruby bearings
+      // and capped with a scratch-resistant sapphire crystal.
+      "id": "luxury_watch",
+      "name": "Luxury Watch",
+      "produced_in": [ "watchmaker_house" ],
+      "resources": [
+        [ { "brass": 10 }, { "gold": 10 }, { "silver": 10 } ],
+        { "steel": 10 },
+        { "sapphire": 10 },
+        { "ruby": 10 }
+      ],
+      "result": { "luxury_watch": 10 },
+      "time": 18.0,
+      "unlock_tech": "clockwork",
+      "description": "Assembles a sprung gear movement in a precious-metal case under a sapphire crystal with ruby bearings."
+    }
+  ]
+}

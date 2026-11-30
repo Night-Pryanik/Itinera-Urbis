@@ -435,6 +435,20 @@
       "default_recipes": [ "magnifying_glass" ]
     },
     {
+      "id": "watchmaker_house",
+      "name": "Watchmaker's House",
+      "description": "Assembles sprung gear movements and cases them into watches.",
+      "flavor": "A watch is a machine that shrinks a tower clock into a pocket. The watchmaker cuts wheels, hardens pivots, seats them in ruby bearings and caps the works with a sapphire crystal that will not scratch; a brass, gold or silver case protects the movement. The craft joins the jeweler's finish to the instrument maker's precision.",
+      "work_cost": 40,
+      "maintenance_cost": 12.0,
+      "additional_cost": [ { "planks": 120 }, { "@processed_construction_materials": 60 } ],
+      "icon": "watchmaker_house.png",
+      "profession": "watchmaker",
+      "production_slots": 1.0,
+      "unlock_tech": "clockwork",
+      "default_recipes": [ "watch", "luxury_watch" ]
+    },
+    {
       "id": "ropemaker_house",
       "name": "Ropemaker's House",
       "description": "A workshop for twisting ropes and cables.",

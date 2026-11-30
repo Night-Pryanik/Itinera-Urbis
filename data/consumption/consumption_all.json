@@ -238,6 +238,15 @@
       "interval": 10,
       "production_bonus": 0.0,
       "consume_all": false
+    },
+    {
+      // Watches are a durable personal luxury: citizens replace them as rarely as mirrors
+      // and at a fraction of the rate, for a watch is costlier than a trinket.
+      "resource": "@watches",
+      "profession": [ "all" ],
+      "amount": 1,
+      "interval": 40,
+      "production_bonus": 0.0
     }
   ]
 }

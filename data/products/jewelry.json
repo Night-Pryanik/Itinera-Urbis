@@ -161,6 +161,27 @@
       "category": "luxury",
       "unlock_tech": "jewelry",
       "icon": "sapphire_jewelry.png"
+    },
+    {
+      // The everyday watch: a simple brass-cased clock any citizen can aspire to.
+      "id": "watch",
+      "price": 40,
+      "name": "Watch",
+      "type": "product",
+      "category": "household_items",
+      "unlock_tech": "clockwork",
+      "icon": "watch.png"
+    },
+    {
+      // The elite watch: a precious-metal case, a sprung movement seated in ruby bearings
+      // and capped with a scratch-resistant sapphire crystal.
+      "id": "luxury_watch",
+      "price": 180,
+      "name": "Luxury Watch",
+      "type": "product",
+      "category": "luxury",
+      "unlock_tech": "clockwork",
+      "icon": "luxury_watch.png"
     }
   ]
 }

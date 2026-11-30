@@ -3452,6 +3452,10 @@ msgid "A workshop for twisting ropes and cables."
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "Assembles sprung gear movements and cases them into watches."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "Bakes bread from flour, the staple of the city diet."
 msgstr ""
 
@@ -3729,6 +3733,10 @@ msgstr ""
 
 msgctxt "buildings.flavor"
 msgid "A university is not a larger scriptorium: the work changes from copying what was written to teaching it and asking what else might be true. Houses of higher learning took different names in different regions — academies, madrasas, monastery schools, guilds of masters — but each kept texts, teachers and pupils together in one place."
+msgstr ""
+
+msgctxt "buildings.flavor"
+msgid "A watch is a machine that shrinks a tower clock into a pocket. The watchmaker cuts wheels, hardens pivots, seats them in ruby bearings and caps the works with a sapphire crystal that will not scratch; a brass, gold or silver case protects the movement. The craft joins the jeweler's finish to the instrument maker's precision."
 msgstr ""
 
 msgctxt "buildings.flavor"
@@ -4136,6 +4144,10 @@ msgid "University"
 msgstr ""
 
 msgctxt "buildings.name"
+msgid "Watchmaker's House"
+msgstr ""
+
+msgctxt "buildings.name"
 msgid "Water Mill"
 msgstr ""
 
@@ -4475,6 +4487,14 @@ msgstr ""
 
 msgctxt "crafts.description"
 msgid "Alloys tin with antimony or lead into bright pewter for tableware."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Assembles a sprung gear movement in a precious-metal case under a sapphire crystal with ruby bearings."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Assembles a steel gear movement in a brass case under a fined-glass crystal."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -5906,6 +5926,10 @@ msgid "Luxury Furniture"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Luxury Watch"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Magnifying Glass"
 msgstr ""
 
@@ -6303,6 +6327,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Violet Glass"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Watch"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -6942,6 +6970,10 @@ msgid "Textile Crops"
 msgstr ""
 
 msgctxt "product_groups.name"
+msgid "Watches"
+msgstr ""
+
+msgctxt "product_groups.name"
 msgid "Weapons"
 msgstr ""
 
@@ -6963,6 +6995,10 @@ msgstr ""
 
 msgctxt "professions.description"
 msgid "A pseudo-profession that covers the whole population of the city, including employed citizens."
+msgstr ""
+
+msgctxt "professions.description"
+msgid "Assembles portable clocks from gears, a spring and a case."
 msgstr ""
 
 msgctxt "professions.description"
@@ -7171,6 +7207,10 @@ msgstr ""
 
 msgctxt "professions.flavor"
 msgid "A lens is not made in the furnace: it is ground out of glass that is already clear. The optician takes a piece of glass, cuts and grinds it against abrasives to the curve that bends light, and sets it in a frame — a magnifier for reading, spectacles for the eye that has lost its youth. The craft depends on the glassmaker's melt, but its own skill is the patience of the curve, not the heat of the pot."
+msgstr ""
+
+msgctxt "professions.flavor"
+msgid "A watch is a machine that shrinks a tower clock into a pocket. The watchmaker cuts wheels, hardens pivots, seats them in ruby bearings and caps the works with a sapphire crystal that will not scratch. The craft joins the jeweler's finish to the instrument maker's precision, and the result tells time wherever the wearer goes."
 msgstr ""
 
 msgctxt "professions.flavor"
@@ -7571,6 +7611,10 @@ msgstr ""
 
 msgctxt "professions.name"
 msgid "Vinedresser"
+msgstr ""
+
+msgctxt "professions.name"
+msgid "Watchmaker"
 msgstr ""
 
 msgctxt "professions.name"
@@ -8550,6 +8594,10 @@ msgid "Luxury Furniture"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Luxury Watch"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Maca"
 msgstr ""
 
@@ -9358,6 +9406,10 @@ msgid "Walnuts"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Watch"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Wax"
 msgstr ""
 
@@ -10066,6 +10118,10 @@ msgid "Unlocks the use of draft animals to turn millstones."
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Unlocks the watchmaker's house and pocket watches driven by wound springs and gears."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Unlocks the water mill: the running water sets the millstones in motion."
 msgstr ""
 
@@ -10147,6 +10203,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "A shaft is only as deep as the rope that serves it. A drum on a windlass, a rope over a pulley, a capstan walked round by men or oxen — and in the Chinese mines a treadwheel the size of a house, turning all day like the water wheel it resembles. What the hoist brings up is what the mine is worth: the ore that cannot be lifted stays in the rock."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "A spring stores work by winding; gears let it out slowly and evenly; a balance wheel turns the escaping force into a steady tick. The result is a clock small enough to carry — the same mechanism that marked the tower now marks a pocket. It measures no new truth about time; it carries the art of dividing it into a hand and a dial."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -10539,6 +10599,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Chemistry"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Clockwork"
 msgstr ""
 
 msgctxt "technologies.name"
