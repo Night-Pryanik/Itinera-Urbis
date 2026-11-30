@@ -168,6 +168,36 @@
       "time": 15,
       "unlock_tech": "jewelry",
       "description": "Hammers and chases silver into fine goblets, dishes and ewers."
+    },
+    {
+      "id": "amethyst_jewelry",
+      "name": "Amethyst Jewelry",
+      "produced_in": [ "jeweler_house" ],
+      "resources": { "amethyst": 10 },
+      "result": { "amethyst_jewelry": 10 },
+      "time": 18,
+      "unlock_tech": "jewelry",
+      "description": "Makes jewelry out of amethyst."
+    },
+    {
+      "id": "ruby_jewelry",
+      "name": "Ruby Jewelry",
+      "produced_in": [ "jeweler_house" ],
+      "resources": { "ruby": 10 },
+      "result": { "ruby_jewelry": 10 },
+      "time": 18,
+      "unlock_tech": "jewelry",
+      "description": "Makes jewelry out of ruby."
+    },
+    {
+      "id": "sapphire_jewelry",
+      "name": "Sapphire Jewelry",
+      "produced_in": [ "jeweler_house" ],
+      "resources": { "sapphire": 10 },
+      "result": { "sapphire_jewelry": 10 },
+      "time": 18,
+      "unlock_tech": "jewelry",
+      "description": "Makes jewelry out of sapphire."
     }
   ]
 }

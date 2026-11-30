@@ -4974,6 +4974,10 @@ msgid "Makes jewelry out of amber."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Makes jewelry out of amethyst."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Makes jewelry out of bronze."
 msgstr ""
 
@@ -5015,6 +5019,14 @@ msgstr ""
 
 msgctxt "crafts.description"
 msgid "Makes jewelry out of porphyry."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Makes jewelry out of ruby."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Makes jewelry out of sapphire."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -5359,6 +5371,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Amber Jewelry"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Amethyst Jewelry"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -6062,6 +6078,10 @@ msgid "Rose Madder"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Ruby Jewelry"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Rum"
 msgstr ""
 
@@ -6079,6 +6099,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Sandalwood Oil"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Sapphire Jewelry"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -7638,6 +7662,14 @@ msgid "Amber Jewelry"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Amethyst"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Amethyst Jewelry"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Amphora"
 msgstr ""
 
@@ -8946,6 +8978,14 @@ msgid "Rubber"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Ruby"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Ruby Jewelry"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Rum"
 msgstr ""
 
@@ -8995,6 +9035,14 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Sandstone"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Sapphire"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Sapphire Jewelry"
 msgstr ""
 
 msgctxt "resources.name"

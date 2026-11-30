@@ -466,6 +466,15 @@
       "production_bonus": 0.15
     },
     {
+      // Sapphire is corundum, the scratch-resistant transparent stone the optician grinds
+      // into lenses that hold a polished edge; the bonus models its use as a durable optic.
+      "resource": "sapphire",
+      "profession": [ "optician" ],
+      "amount": 10,
+      "interval": 15,
+      "production_bonus": 0.15
+    },
+    {
       // Calcined plaster casts repeatable pottery and foundry moulds and dresses stonework.
       "resource": "plaster",
       "profession": [ "potter", "smelter", "mason" ],

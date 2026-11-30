@@ -134,6 +134,33 @@
       "category": "luxury",
       "unlock_tech": "jewelry",
       "icon": "coral_jewelry.png"
+    },
+    {
+      "id": "amethyst_jewelry",
+      "price": 120,
+      "name": "Amethyst Jewelry",
+      "type": "product",
+      "category": "luxury",
+      "unlock_tech": "jewelry",
+      "icon": "amethyst_jewelry.png"
+    },
+    {
+      "id": "ruby_jewelry",
+      "price": 180,
+      "name": "Ruby Jewelry",
+      "type": "product",
+      "category": "luxury",
+      "unlock_tech": "jewelry",
+      "icon": "ruby_jewelry.png"
+    },
+    {
+      "id": "sapphire_jewelry",
+      "price": 180,
+      "name": "Sapphire Jewelry",
+      "type": "product",
+      "category": "luxury",
+      "unlock_tech": "jewelry",
+      "icon": "sapphire_jewelry.png"
     }
   ]
 }

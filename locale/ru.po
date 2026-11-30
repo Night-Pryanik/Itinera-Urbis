@@ -4972,6 +4972,10 @@ msgid "Makes jewelry out of amber."
 msgstr "Изготавливает украшения из янтаря."
 
 msgctxt "crafts.description"
+msgid "Makes jewelry out of amethyst."
+msgstr "Создаёт украшения из аметиста"
+
+msgctxt "crafts.description"
 msgid "Makes jewelry out of bronze."
 msgstr "Создаёт украшения из бронзы"
 
@@ -5014,6 +5018,14 @@ msgstr "Изготовление украшений из жемчуга"
 msgctxt "crafts.description"
 msgid "Makes jewelry out of porphyry."
 msgstr "Изготовление украшений из порфира"
+
+msgctxt "crafts.description"
+msgid "Makes jewelry out of ruby."
+msgstr "Создаёт украшения из рубина"
+
+msgctxt "crafts.description"
+msgid "Makes jewelry out of sapphire."
+msgstr "Создаёт украшения из сапфира"
 
 msgctxt "crafts.description"
 msgid "Makes jewelry out of silver."
@@ -5358,6 +5370,10 @@ msgstr "Квасцы (из поташа)"
 msgctxt "crafts.name"
 msgid "Amber Jewelry"
 msgstr "Украшения из янтаря"
+
+msgctxt "crafts.name"
+msgid "Amethyst Jewelry"
+msgstr "Аметистовые украшения"
 
 msgctxt "crafts.name"
 msgid "Amphora"
@@ -6060,6 +6076,10 @@ msgid "Rose Madder"
 msgstr "Крапп"
 
 msgctxt "crafts.name"
+msgid "Ruby Jewelry"
+msgstr "Рубиновые украшения"
+
+msgctxt "crafts.name"
 msgid "Rum"
 msgstr "Ром"
 
@@ -6078,6 +6098,10 @@ msgstr "Селитра (селитряница)"
 msgctxt "crafts.name"
 msgid "Sandalwood Oil"
 msgstr "Сандаловое масло"
+
+msgctxt "crafts.name"
+msgid "Sapphire Jewelry"
+msgstr "Сапфировые украшения"
 
 msgctxt "crafts.name"
 msgid "Science"
@@ -7636,6 +7660,14 @@ msgid "Amber Jewelry"
 msgstr "Украшения из янтаря"
 
 msgctxt "resources.name"
+msgid "Amethyst"
+msgstr "Аметист"
+
+msgctxt "resources.name"
+msgid "Amethyst Jewelry"
+msgstr "Аметистовые украшения"
+
+msgctxt "resources.name"
 msgid "Amphora"
 msgstr "Амфора"
 
@@ -8944,6 +8976,14 @@ msgid "Rubber"
 msgstr "Каучук"
 
 msgctxt "resources.name"
+msgid "Ruby"
+msgstr "Рубин"
+
+msgctxt "resources.name"
+msgid "Ruby Jewelry"
+msgstr "Рубиновые украшения"
+
+msgctxt "resources.name"
 msgid "Rum"
 msgstr "Ром"
 
@@ -8994,6 +9034,14 @@ msgstr "Сандаловое масло"
 msgctxt "resources.name"
 msgid "Sandstone"
 msgstr "Песчаник"
+
+msgctxt "resources.name"
+msgid "Sapphire"
+msgstr "Сапфир"
+
+msgctxt "resources.name"
+msgid "Sapphire Jewelry"
+msgstr "Сапфировые украшения"
 
 msgctxt "resources.name"
 msgid "Science"

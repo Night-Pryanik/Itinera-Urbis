@@ -41,6 +41,9 @@
     { "id": "pearl", "kind": "gemstone", "amount": 10, "unlock_tech": "jewelry" },
     { "id": "coral", "kind": "gemstone", "amount": 10, "unlock_tech": "jewelry" },
     { "id": "amber", "kind": "gemstone", "amount": 10, "unlock_tech": "jewelry" },
+    { "id": "amethyst", "kind": "gemstone", "amount": 10, "unlock_tech": "jewelry" },
+    { "id": "ruby", "kind": "gemstone", "amount": 10, "unlock_tech": "jewelry" },
+    { "id": "sapphire", "kind": "gemstone", "amount": 10, "unlock_tech": "jewelry" },
 
     // Ground mineral pigments (ultramarine, cinnabar, orpiment, lead white and such)
     // appear here as dyes only as a stand-in until a culture and artists mechanic exists;

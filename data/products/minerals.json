@@ -146,6 +146,30 @@
       "type": "product",
       "category": "minerals",
       "icon": "coral.png"
+    },
+    {
+      "id": "amethyst",
+      "price": 16,
+      "name": "Amethyst",
+      "type": "product",
+      "category": "minerals",
+      "icon": "amethyst.png"
+    },
+    {
+      "id": "ruby",
+      "price": 32,
+      "name": "Ruby",
+      "type": "product",
+      "category": "minerals",
+      "icon": "ruby.png"
+    },
+    {
+      "id": "sapphire",
+      "price": 32,
+      "name": "Sapphire",
+      "type": "product",
+      "category": "minerals",
+      "icon": "sapphire.png"
     }
   ]
 }
