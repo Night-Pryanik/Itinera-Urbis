@@ -262,7 +262,7 @@
     {
       "id": "copper_precision_instruments",
       "name": "Copper Precision Instruments",
-      "produced_in": [ "forge", "smithing_workshop", "jeweler_house" ],
+      "produced_in": [ "forge", "smithing_workshop" ],
       "resources": { "copper": 20, "@smelting_fuel": 10 },
       "result": { "copper_precision_instruments": 10 },
       "time": 10.0,
@@ -272,7 +272,7 @@
     {
       "id": "bronze_precision_instruments",
       "name": "Bronze Precision Instruments",
-      "produced_in": [ "forge", "smithing_workshop", "jeweler_house" ],
+      "produced_in": [ "forge", "smithing_workshop" ],
       "resources": { "bronze": 20, "@smelting_fuel": 10 },
       "result": { "bronze_precision_instruments": 10 },
       "time": 10.0,
@@ -282,7 +282,7 @@
     {
       "id": "brass_precision_instruments",
       "name": "Brass Precision Instruments",
-      "produced_in": [ "forge", "smithing_workshop", "jeweler_house" ],
+      "produced_in": [ "forge", "smithing_workshop" ],
       "resources": { "brass": 20, "@smelting_fuel": 10 },
       "result": { "brass_precision_instruments": 10 },
       "time": 10.0,
@@ -292,7 +292,7 @@
     {
       "id": "iron_precision_instruments",
       "name": "Iron Precision Instruments",
-      "produced_in": [ "forge", "smithing_workshop", "jeweler_house" ],
+      "produced_in": [ "forge", "smithing_workshop" ],
       "resources": [ [ { "iron": 20 }, { "meteorite_iron": 20 } ], { "@smelting_fuel": 20 } ],
       "result": { "iron_precision_instruments": 10 },
       "time": 10.0,
@@ -302,7 +302,7 @@
     {
       "id": "steel_precision_instruments",
       "name": "Steel Precision Instruments",
-      "produced_in": [ "forge", "smithing_workshop", "jeweler_house" ],
+      "produced_in": [ "forge", "smithing_workshop" ],
       "resources": { "steel": 20, "@smelting_fuel": 20 },
       "result": { "steel_precision_instruments": 10 },
       "time": 10.0,
@@ -314,7 +314,7 @@
       // once both Precision Instruments is researched and the steel line's brand rung is earned.
       "id": "damascus_precision_instruments",
       "name": "Damascus Precision Instruments",
-      "produced_in": [ "forge", "smithing_workshop", "jeweler_house" ],
+      "produced_in": [ "forge", "smithing_workshop" ],
       "resources": { "damascus_steel": 20, "@smelting_fuel": 20 },
       "result": { "damascus_precision_instruments": 10 },
       "time": 12.0,

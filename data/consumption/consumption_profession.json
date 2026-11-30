@@ -315,7 +315,8 @@
     {
       // Calibrated balances, dividers, calipers and fine bench instruments aid
       // measurement in the library and scriptorium, weighing in the alchemist's
-      // house and assaying and engraving at the jeweler's bench.
+      // house, assaying and engraving at the jeweler's bench and the cutting of
+      // wheels and the seating of pivots at the watchmaker's.
       //
       // The metal sets the precision, as it does for the work tools (@instruments):
       // a soft copper or bronze scale bends and loses its graduation, while iron,
@@ -324,7 +325,7 @@
       // for the same metal in both rules. One kind is consumed at a time, the
       // better one first; all metals wear out at the same rate.
       "resource": "@precision_instruments",
-      "profession": [ "scientist", "alchemist", "jeweler" ],
+      "profession": [ "scientist", "alchemist", "jeweler", "watchmaker" ],
       "amount": 10,
       "interval": 20,
       "members": {
