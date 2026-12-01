@@ -4915,6 +4915,10 @@ msgid "Leaches nitrified lime earth with potash and crystallizes saltpeter."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Makes a red dye (brazilwood red) from rasped pernambuco wood."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Mashes malted grain with a starch source, so the malt's enzymes turn the starch to sugar, and boils the sweet mash down to a syrup."
 msgstr ""
 
@@ -5524,6 +5528,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Brass Tools"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Brazilwood Red"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -7923,6 +7931,10 @@ msgid "Brass Tools"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Brazilwood Red"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Bread"
 msgstr ""
 
@@ -8912,6 +8924,14 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Perfume"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Pernambuco Tree"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Pernambuco Wood"
 msgstr ""
 
 msgctxt "resources.name"

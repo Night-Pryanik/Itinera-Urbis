@@ -73,6 +73,16 @@
       "icon": "campeche.png"
     },
     {
+      // The red of the rasped pernambuco heartwood boiled in water.
+      "id": "brazilwood_red",
+      "price": 20,
+      "name": "Brazilwood Red",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "dyeing",
+      "icon": "brazilwood_red.png"
+    },
+    {
       "id": "carthamin",
       "price": 15,
       "name": "Carthamin",
