@@ -162,6 +162,10 @@
         }
       },
       {
+        "tech_id": "distillation",
+        "building_production_slots": { "alchemist_house": 1 }
+      },
+      {
         // The press repeats a page: the workshop binds a second setting of sheets
         // while the ink of the first one dries.
         "tech_id": "printing",
