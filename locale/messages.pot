@@ -4915,6 +4915,10 @@ msgid "Leaches nitrified lime earth with potash and crystallizes saltpeter."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Mashes malted grain with a starch source, so the malt's enzymes turn the starch to sugar, and boils the sweet mash down to a syrup."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Makes a batch of weapons to defend the city."
 msgstr ""
 
@@ -5975,6 +5979,10 @@ msgid "Malachite Jewelry"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Malt Syrup"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Mate"
 msgstr ""
 
@@ -6916,6 +6924,10 @@ msgstr ""
 
 msgctxt "product_groups.name"
 msgid "Leather Clothes"
+msgstr ""
+
+msgctxt "product_groups.name"
+msgid "Malted Grains"
 msgstr ""
 
 msgctxt "product_groups.name"
@@ -8672,6 +8684,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Malachite Jewelry"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Malt Syrup"
 msgstr ""
 
 msgctxt "resources.name"
