@@ -910,7 +910,7 @@
       "additional_cost": [ { "planks": 120 }, { "@processed_construction_materials": 80 } ],
       "icon": "distillery.png",
       "profession": "distiller",
-      "production_slots": 1.0,
+      "production_slots": 2.0,
       "unlock_tech": "distillation",
       "default_recipes": [  ]
     },
