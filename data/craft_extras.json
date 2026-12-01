@@ -56,6 +56,7 @@
     { "id": "carthamin", "kind": "dye", "amount": 10, "unlock_tech": "dyeing" },
     { "id": "malachite", "kind": "dye", "amount": 10, "unlock_tech": "dyeing" },
     { "id": "campeche", "kind": "dye", "amount": 10, "unlock_tech": "dyeing" },
+    { "id": "brazilwood_red", "kind": "dye", "amount": 10, "unlock_tech": "dyeing" },
     { "id": "sepia", "kind": "dye", "amount": 10, "unlock_tech": "dyeing" },
     { "id": "indigo", "kind": "dye", "amount": 10, "unlock_tech": "dyeing" },
     { "id": "cinnabar", "kind": "dye", "amount": 10, "unlock_tech": "dyeing" },

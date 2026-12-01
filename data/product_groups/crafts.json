@@ -195,11 +195,11 @@
       "products": [ "oak_bark", "chestnut_bark", "walnuts", "galls", "campeche_wood", "sumac_leaves", "quebracho_wood", "alum", "shale_oil" ]
     },
     {
-      // Precious hardwoods used for fine furniture: oak, maple, mahogany, rosewood and ebony.
-      // The furniture maker takes whichever species is available in storage.
+      // Precious hardwoods used for fine furniture: oak, maple, mahogany, rosewood, ebony and
+      // pernambuco. The furniture maker takes whichever species is available in storage.
       "id": "precious_woods",
       "name": "Precious Woods",
-      "products": [ "oak_wood", "maple_wood", "mahogany", "rosewood", "ebony" ]
+      "products": [ "oak_wood", "maple_wood", "mahogany", "rosewood", "ebony", "pernambuco_wood" ]
     },
     {
       // Broadleaf species whose ash yields rich potassium carbonate when leached: beech, oak,

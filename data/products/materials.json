@@ -432,6 +432,17 @@
       "icon": "campeche_wood.png"
     },
     {
+      // The heartwood of the pernambuco: a dye wood for the dyer's red and a
+      // precious hardwood of the "@precious_woods" group, so the two crafts
+      // compete for the same harvest.
+      "id": "pernambuco_wood", "price": 12,
+      "name": "Pernambuco Wood",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "dyeing",
+      "icon": "pernambuco_wood.png"
+    },
+    {
       "id": "safflower_leaves", "price": 7,
       "name": "Safflower Leaves",
       "type": "product",

@@ -319,6 +319,31 @@
       "color": [ 200, 255, 200 ]
     },
     {
+      // The pernambuco of the humid coastal forests: its dense orange-red
+      // heartwood is rasped and boiled for a red dye and worked into fine
+      // furniture, so the special timber feeds both the dyer and the furniture
+      // maker. The camp is the harvest point of the hex and gives the common
+      // timber of the trunk as well (docs.md, "Improvement types are a
+      // convention").
+      "id": "pernambuco_tree", "price": 12,
+      "name": "Pernambuco Tree",
+      "type": "raw",
+      "category": "technical_plants",
+      "group": "technical_plants",
+      "subgroup": "dye_plants",
+      "tech_required": "dyeing",
+      "allowed_terrain": [ "plain", "hill" ],
+      "allowed_cover": [
+        "none", "tropical_rainforest_sparse",
+        "tropical_dry_forest", "tropical_dry_forest_sparse"
+      ],
+      "allowed_climate_zones": [ "savanna_wet", "tropical_dry", "tropical_wet" ],
+      "improved_by": "lumberjack_hut",
+      "produces": { "wood": 10, "pernambuco_wood": 10 },
+      "icon": "pernambuco_tree.png",
+      "color": [ 200, 90, 50 ]
+    },
+    {
       "id": "safflower_field", "price": 7,
       "name": "Safflower",
       "type": "raw",
