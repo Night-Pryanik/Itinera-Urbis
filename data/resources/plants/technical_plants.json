@@ -959,6 +959,28 @@
       "color": [ 95, 165, 115 ]
     },
     {
+      // The aquilaria of the humid tropical woods: the dark fragrant resin forms
+      // in the heartwood around a wound in the bark, so the camp wounds the trunks
+      // and later cuts the darkened wood out without clearing the grove (docs.md,
+      // "Improvement types are a convention").
+      "id": "aquilaria_tree", "price": 16,
+      "name": "Aquilaria",
+      "type": "raw",
+      "category": "technical_plants",
+      "group": "technical_plants",
+      "subgroup": "aromatic_plants",
+      "allowed_terrain": [ "plain", "hill" ],
+      "allowed_cover": [
+        "none", "tropical_rainforest", "tropical_rainforest_sparse"
+      ],
+      "allowed_climate_zones": [ "tropical_wet", "savanna_wet" ],
+      "improved_by": "lumberjack_hut",
+      "tech_required": "wood_processing",
+      "produces": { "agarwood": 10 },
+      "icon": "aquilaria_tree.png",
+      "color": [ 110, 85, 60 ]
+    },
+    {
       "id": "chili_field", "price": 7,
       "name": "Chili",
       "type": "raw",

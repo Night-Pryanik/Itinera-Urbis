@@ -5301,6 +5301,10 @@ msgid "Smokes fish for long storage."
 msgstr "Коптит рыбу для длительного хранения"
 
 msgctxt "crafts.description"
+msgid "Soaks resinous agarwood chips and slowly distils them into a dark, lasting oil."
+msgstr "Вымачивает смолистую щепу агарового дерева и медленно перегоняет её в тёмное стойкое масло."
+
+msgctxt "crafts.description"
 msgid "Soaks ropes in tar to make them waterproof."
 msgstr "Пропитывает верёвки смолой для водонепроницаемости"
 
@@ -5407,6 +5411,10 @@ msgstr "Ткёт плотную парусину из растительных �
 msgctxt "crafts.description"
 msgid "Weaves the city's finest plant fibers into cloth known by its name."
 msgstr "Ткёт из лучших растительных волокон ткань, известную под именем города."
+
+msgctxt "crafts.name"
+msgid "Agarwood Oil"
+msgstr "Агаровое масло"
 
 msgctxt "crafts.name"
 msgid "Aged Cheese"
@@ -7725,6 +7733,14 @@ msgid "<city_name>-steel Weapons"
 msgstr "Оружие из стали «<city_name>»"
 
 msgctxt "resources.name"
+msgid "Agarwood"
+msgstr "Агаровое дерево"
+
+msgctxt "resources.name"
+msgid "Agarwood Oil"
+msgstr "Агаровое масло"
+
+msgctxt "resources.name"
 msgid "Agave"
 msgstr "Агава"
 
@@ -7791,6 +7807,10 @@ msgstr "Яблоки"
 msgctxt "resources.name"
 msgid "Aqua Regia"
 msgstr "Царская водка"
+
+msgctxt "resources.name"
+msgid "Aquilaria"
+msgstr "Аквилярия"
 
 msgctxt "resources.name"
 msgid "Arkhi"

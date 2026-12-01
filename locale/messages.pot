@@ -5303,6 +5303,10 @@ msgid "Smokes fish for long storage."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Soaks resinous agarwood chips and slowly distils them into a dark, lasting oil."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Soaks ropes in tar to make them waterproof."
 msgstr ""
 
@@ -5408,6 +5412,10 @@ msgstr ""
 
 msgctxt "crafts.description"
 msgid "Weaves the city's finest plant fibers into cloth known by its name."
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Agarwood Oil"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -7727,6 +7735,14 @@ msgid "<city_name>-steel Weapons"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Agarwood"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Agarwood Oil"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Agave"
 msgstr ""
 
@@ -7792,6 +7808,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Aqua Regia"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Aquilaria"
 msgstr ""
 
 msgctxt "resources.name"
