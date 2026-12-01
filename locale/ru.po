@@ -4913,6 +4913,10 @@ msgid "Leaches nitrified lime earth with potash and crystallizes saltpeter."
 msgstr "Выщелачивает селитряную известковую землю поташом и выпаривает селитру."
 
 msgctxt "crafts.description"
+msgid "Mashes malted grain with a starch source, so the malt's enzymes turn the starch to sugar, and boils the sweet mash down to a syrup."
+msgstr "Затирает солодуемые зерна с источником крахмала: ферменты солода превращают крахмал в сахар, а варильня уваривает сладкую мазь до сиропа"
+
+msgctxt "crafts.description"
 msgid "Makes a batch of weapons to defend the city."
 msgstr "Создаёт партию оружия для защиты города"
 
@@ -5973,6 +5977,10 @@ msgid "Malachite Jewelry"
 msgstr "Украшения из малахита"
 
 msgctxt "crafts.name"
+msgid "Malt Syrup"
+msgstr "Солодовый сироп"
+
+msgctxt "crafts.name"
 msgid "Mate"
 msgstr "Мате"
 
@@ -6915,6 +6923,10 @@ msgstr "Ламповые масла"
 msgctxt "product_groups.name"
 msgid "Leather Clothes"
 msgstr "Кожаная одежда"
+
+msgctxt "product_groups.name"
+msgid "Malted Grains"
+msgstr "Солодуемые зерновые"
 
 msgctxt "product_groups.name"
 msgid "Meat"
@@ -8671,6 +8683,10 @@ msgstr "Малахит (руда)"
 msgctxt "resources.name"
 msgid "Malachite Jewelry"
 msgstr "Украшения из малахита"
+
+msgctxt "resources.name"
+msgid "Malt Syrup"
+msgstr "Солодовый сироп"
 
 msgctxt "resources.name"
 msgid "Maple Sap"

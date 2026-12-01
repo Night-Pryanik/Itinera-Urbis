@@ -51,6 +51,41 @@
       ]
     },
     {
+      // The grains the brewer malts: steeped and left to sprout, then dried,
+      // so the starch of the grain turns to sugar under the enzymes the
+      // sprout has made. Barley is the malt of the beer, wheat and rye the
+      // malt of the bread and spirit traditions, oats malt the same way. The
+      // malt is not milled like the grain of the flour — the boiler spends it
+      // on the syrup, and the grain of the group stands for the malted grain
+      // wherever the recipe asks for it.
+      "id": "malted_grains",
+      "name": "Malted Grains",
+      "products": [
+        "barley",
+        "wheat",
+        "rye",
+        "oats"
+      ]
+    },
+    {
+      // The starch the malt's enzymes turn into sugar: the flour of the
+      // mill and the starchy grains the city can mash with it. The malted
+      // grains of the @malted_grains group are the enzyme side, so they
+      // are not listed here — the recipe asks for the two sides at once.
+      // Rice, corn, millet and sorghum are the classic adjuncts of the
+      // malt: starchy grains the amylase of the sprout works on like the
+      // starch of the flour.
+      "id": "starch_sources",
+      "name": "Starch Sources",
+      "products": [
+        "flour",
+        "rice",
+        "corn",
+        "millet",
+        "sorghum"
+      ]
+    },
+    {
       "id": "tableware_stones",
       "name": "Tableware Stones",
       "products": [

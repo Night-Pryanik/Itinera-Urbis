@@ -15,6 +15,19 @@
       "type": "product",
       "category": "sweeteners",
       "icon": "carob_syrup.png"
+    },
+    {
+      // The syrup of the malted grain mashed together with a starch source
+      // (the @starch_sources group: flour or a starchy grain): the enzymes
+      // of the malt turn the starch into sugar, and the boiler drives off
+      // the water. Like the carob one, it is a syrup and not a crystallised
+      // sugar, so it keeps its own shelf.
+      "id": "malt_syrup",
+      "price": 12,
+      "name": "Malt Syrup",
+      "type": "product",
+      "category": "sweeteners",
+      "icon": "malt_syrup.png"
     }
   ]
 }

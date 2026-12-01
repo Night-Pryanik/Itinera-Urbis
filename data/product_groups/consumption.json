@@ -156,7 +156,7 @@
     {
       "id": "sweeteners",
       "name": "Sweeteners",
-      "products": [ "sugar", "honey", "carob_syrup" ]
+      "products": [ "sugar", "honey", "carob_syrup", "malt_syrup" ]
     },
     {
       "id": "aux_food",
