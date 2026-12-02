@@ -1,4 +1,4 @@
-# Headless regression test for the musical instrument workshop and its string instruments:
+# Headless regression test for the musical instrument workshop and its instruments:
 #   godot --headless --path . --script res://tests/test_instrument_workshop.gd
 #
 # Checks:
@@ -7,12 +7,17 @@
 #   3. Three recipes make the same string instruments: gut strings from the start, silk
 #      strings after Sericulture and metal strings of any drawn metal after Wire Drawing.
 #   4. Every recipe completes a cycle in the workshop from its own string material.
-#   5. The musicians of the odeon wear the instruments out for a production bonus.
+#   5. Four recipes make the same wind instruments: wood from the start, bamboo or papyrus
+#      reed after Plantations, fired clay after Pottery and sheet metal after Metallurgy.
+#   6. The musicians of the odeon wear out both kinds of instruments, and each kind gives
+#      its own production bonus.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
 const BUILDING_ID := "instrument_workshop"
 const PRODUCT_ID := "string_instruments"
+const WIND_ID := "wind_instruments"
+const WIND_METALS := ["copper", "bronze", "brass", "silver", "gold"]
 const GUTS_ID := "guts"
 const STRING_METALS := ["copper", "bronze", "brass", "iron", "steel", "silver", "gold"]
 
@@ -31,6 +36,7 @@ func _run() -> void:
     _test_building(gd)
     _test_guts(gd)
     _test_recipes(gd, city)
+    _test_wind_recipes(gd, city)
     _test_consumption(gd)
 
     WATCHDOG.report_skipped()
@@ -99,19 +105,61 @@ func _test_recipes(gd: Node, city: Node) -> void:
         _check(not gd.products.get(metal_id, {}).is_empty(), "the string metal is a product: " + metal_id)
     _test_cycle(city, metal, {"planks": 20, "gold": 5}, "string_instruments_metal (gold)")
 
-func _test_consumption(gd: Node) -> void:
-    var found := false
-    for rule in gd.consumption_rules:
-        if str(rule.get("resource", "")) != PRODUCT_ID:
-            continue
-        if not rule.get("profession", []).has("musician"):
-            continue
-        found = true
-        _check(is_equal_approx(float(rule.get("production_bonus", 0)), 0.1),
-            "the instruments give the concerts a +10% bonus")
-    _check(found, "the musicians of the odeon use string instruments")
+func _test_wind_recipes(gd: Node, city: Node) -> void:
+    var product: Dictionary = gd.products.get(WIND_ID, {})
+    _check(not product.is_empty(), "the wind instruments are a product")
+    _check(str(product.get("unlock_tech", "")) == "art_patronage",
+        "the wind instruments are available with Patronage of the Arts")
 
-func _test_cycle(city: Node, recipe: Dictionary, inputs: Dictionary, label: String) -> void:
+    var expected := {
+        WIND_ID: {"tech": "art_patronage", "inputs": {"planks": 20}},
+        "wind_instruments_reed": {"tech": "plantations", "inputs": {"bamboo": 20}},
+        "wind_instruments_ceramic": {"tech": "pottery", "inputs": {"clay": 20}},
+        "wind_instruments_metal": {"tech": "metallurgy", "inputs": {"brass": 5}},
+    }
+    var count := 0
+    for recipe in gd.crafts:
+        if int(recipe.get("result", {}).get(WIND_ID, 0)) > 0:
+            count += 1
+            _check(recipe.get("produced_in", []) == [BUILDING_ID],
+                "the wind instruments are made only in the workshop: " + str(recipe.get("id", "")))
+    _check(count == 4, "four recipes make wind instruments (got %d)" % count)
+
+    for recipe_id in expected:
+        var recipe: Dictionary = gd.find_craft(recipe_id)
+        _check(not recipe.is_empty(), "the recipe exists: " + recipe_id)
+        if recipe.is_empty():
+            continue
+        _check(str(recipe.get("unlock_tech", "")) == str(expected[recipe_id]["tech"]),
+            "the recipe keeps its gate: " + recipe_id)
+        _test_cycle(city, recipe, expected[recipe_id]["inputs"], recipe_id, WIND_ID)
+
+    var reed: Dictionary = gd.find_craft("wind_instruments_reed")
+    var reeds: Array = _ingredient_ids(reed.get("resources", {}))
+    _check(reeds.has("bamboo") and reeds.has("papyrus_plant"), "the reed is bamboo or papyrus")
+    _test_cycle(city, reed, {"papyrus_plant": 20}, "wind_instruments_reed (papyrus)", WIND_ID)
+
+    var metal: Dictionary = gd.find_craft("wind_instruments_metal")
+    var metals: Array = _ingredient_ids(metal.get("resources", {}))
+    for metal_id in WIND_METALS:
+        _check(metals.has(metal_id), "horns can be hammered from " + metal_id)
+        _check(not gd.products.get(metal_id, {}).is_empty(), "the horn metal is a product: " + metal_id)
+
+func _test_consumption(gd: Node) -> void:
+    for product_id in [PRODUCT_ID, WIND_ID]:
+        var found := false
+        for rule in gd.consumption_rules:
+            if str(rule.get("resource", "")) != product_id:
+                continue
+            if not rule.get("profession", []).has("musician"):
+                continue
+            found = true
+            _check(is_equal_approx(float(rule.get("production_bonus", 0)), 0.1),
+                "the instruments give the concerts a +10% bonus: " + product_id)
+        _check(found, "the musicians of the odeon use " + product_id)
+
+func _test_cycle(city: Node, recipe: Dictionary, inputs: Dictionary, label: String,
+        output: String = PRODUCT_ID) -> void:
     city.city_storage.clear()
     for pid in inputs:
         city.add_to_storage(pid, inputs[pid], "common")
@@ -120,9 +168,9 @@ func _test_cycle(city: Node, recipe: Dictionary, inputs: Dictionary, label: Stri
     _check(bool(result.get("completed", false)), label + " completes a cycle")
     var quantity := 0
     for release in result.get("releases", []):
-        if str(release.get("pid", "")) == PRODUCT_ID:
+        if str(release.get("pid", "")) == output:
             quantity += int(release.get("amount", 0))
-    _check(quantity == int(recipe.get("result", {}).get(PRODUCT_ID, 0)), label + " releases its instruments")
+    _check(quantity == int(recipe.get("result", {}).get(output, 0)), label + " releases its instruments")
     for pid in inputs:
         _check(int(city.get_storage_amount(pid)) == 0, label + " consumes " + str(pid))
 

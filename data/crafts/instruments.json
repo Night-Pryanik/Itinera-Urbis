@@ -48,6 +48,62 @@
       "time": 10.0,
       "unlock_tech": "wire_drawing",
       "description": "Builds citterns and zithers from planks strung with drawn metal wire."
+    },
+    {
+      // The wind instruments of the instrument maker: a bored tube or vessel the player
+      // blows through. All four recipes give the same instruments from different
+      // materials: wood is there from the start, the reed tubes of bamboo or papyrus
+      // after Plantations, fired clay after Pottery and hammered metal after Metallurgy.
+      // The reed and the clay need little shaping, so they are the quickest; a metal horn
+      // must be hammered, bent and soldered, so it is the slowest.
+      "id": "wind_instruments",
+      "name": "Wind Instruments (wood)",
+      "produced_in": [ "instrument_workshop" ],
+      "resources": { "planks": 20 },
+      "result": { "wind_instruments": 10 },
+      "time": 10.0,
+      "unlock_tech": "art_patronage",
+      "description": "Bores flutes, shawms and pipes out of wooden planks."
+    },
+    {
+      "id": "wind_instruments_reed",
+      "name": "Wind Instruments (reed)",
+      "produced_in": [ "instrument_workshop" ],
+      "resources": [ [ { "bamboo": 20 }, { "papyrus_plant": 20 } ] ],
+      "result": { "wind_instruments": 10 },
+      "time": 8.0,
+      "unlock_tech": "plantations",
+      "description": "Cuts reed flutes and panpipes from bamboo or papyrus stems."
+    },
+    {
+      "id": "wind_instruments_ceramic",
+      "name": "Wind Instruments (ceramic)",
+      "produced_in": [ "instrument_workshop" ],
+      "resources": { "clay": 20 },
+      "result": { "wind_instruments": 10 },
+      "time": 8.0,
+      "unlock_tech": "pottery",
+      "description": "Models and fires ocarinas and clay whistles."
+    },
+    {
+      // Horns and trumpets are hammered from soft, workable sheet metal: copper,
+      // bronze and brass, or the silver and gold of ceremonial trumpets.
+      "id": "wind_instruments_metal",
+      "name": "Wind Instruments (metal)",
+      "produced_in": [ "instrument_workshop" ],
+      "resources": [
+        [
+          { "copper": 5 },
+          { "bronze": 5 },
+          { "brass": 5 },
+          { "silver": 5 },
+          { "gold": 5 }
+        ]
+      ],
+      "result": { "wind_instruments": 10 },
+      "time": 12.0,
+      "unlock_tech": "metallurgy",
+      "description": "Hammers trumpets and horns out of sheet metal."
     }
   ]
 }

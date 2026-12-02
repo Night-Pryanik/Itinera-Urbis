@@ -89,6 +89,15 @@
       "production_bonus": 0.1
     },
     {
+      // Wind instruments are a second supply of the odeon, separate from the strings:
+      // a musician with both kinds of instruments earns both bonuses.
+      "resource": "wind_instruments",
+      "profession": [ "musician" ],
+      "amount": 10,
+      "interval": 20,
+      "production_bonus": 0.1
+    },
+    {
       "resource": "writing_set",
       "profession": [ "scientist" ],
       "amount": 10,
