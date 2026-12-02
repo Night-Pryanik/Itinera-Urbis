@@ -80,6 +80,15 @@
       }
     },
     {
+      // A concert needs instruments: the musicians of the odeon wear out their strings
+      // and sound boxes, and well-kept instruments make a better performance.
+      "resource": "string_instruments",
+      "profession": [ "musician" ],
+      "amount": 10,
+      "interval": 20,
+      "production_bonus": 0.1
+    },
+    {
       "resource": "writing_set",
       "profession": [ "scientist" ],
       "amount": 10,

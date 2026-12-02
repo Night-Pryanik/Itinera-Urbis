@@ -17,7 +17,9 @@
       //
       // Every slaughter recipe has the same throughput: 20 heads into 120 units
       // of meat (24 per second) in 5 seconds, whatever the species, plus the
-      // hide of the animals that bear one. The craft takes time like every other
+      // hide of the animals that bear one. The mammals also give their guts,
+      // the material of gut strings; the birds and the rabbit are too small to
+      // give a usable length of gut. The craft takes time like every other
       // recipe, and one slaughterhouse fed at 4 heads per second (the pasture
       // batch in animals.json) runs without idle time. The slaughterhouse works
       // at its own rate and does not wait for the pasture: the batch is sized to
@@ -26,7 +28,7 @@
       "name": "Beef",
       "produced_in": [ "slaughterhouse" ],
       "resources": { "@bovines": 20 },
-      "result": { "beef": 120, "hide": 20, "tallow": 10, "rennet": 5 },
+      "result": { "beef": 120, "hide": 20, "tallow": 10, "rennet": 5, "guts": 10 },
       "time": 5
     },
     {
@@ -34,7 +36,7 @@
       "name": "Mutton",
       "produced_in": [ "slaughterhouse" ],
       "resources": { "live_sheep": 20 },
-      "result": { "mutton": 120, "tallow": 10, "rennet": 5 },
+      "result": { "mutton": 120, "tallow": 10, "rennet": 5, "guts": 10 },
       "time": 5
     },
     {
@@ -42,7 +44,7 @@
       "name": "Goat Meat",
       "produced_in": [ "slaughterhouse" ],
       "resources": { "live_goats": 20 },
-      "result": { "goat_meat": 120, "hide": 20, "tallow": 10, "rennet": 5 },
+      "result": { "goat_meat": 120, "hide": 20, "tallow": 10, "rennet": 5, "guts": 10 },
       "time": 5
     },
     {
@@ -50,7 +52,7 @@
       "name": "Horsemeat",
       "produced_in": [ "slaughterhouse" ],
       "resources": { "live_horses": 20 },
-      "result": { "horse_meat": 120, "hide": 20, "tallow": 10 },
+      "result": { "horse_meat": 120, "hide": 20, "tallow": 10, "guts": 10 },
       "time": 5
     },
     {
@@ -58,7 +60,7 @@
       "name": "Pork",
       "produced_in": [ "slaughterhouse" ],
       "resources": { "live_pigs": 20 },
-      "result": { "pork": 120, "hide": 20, "tallow": 10 },
+      "result": { "pork": 120, "hide": 20, "tallow": 10, "guts": 10 },
       "time": 5
     },
     {
@@ -66,7 +68,7 @@
       "name": "Venison",
       "produced_in": [ "slaughterhouse" ],
       "resources": { "live_deer": 20 },
-      "result": { "venison": 120, "hide": 20, "tallow": 10 },
+      "result": { "venison": 120, "hide": 20, "tallow": 10, "guts": 10 },
       "time": 5
     },
     {
@@ -74,7 +76,7 @@
       "name": "Camel Meat",
       "produced_in": [ "slaughterhouse" ],
       "resources": { "live_camel": 20 },
-      "result": { "camel_meat": 120, "hide": 20, "tallow": 10 },
+      "result": { "camel_meat": 120, "hide": 20, "tallow": 10, "guts": 10 },
       "time": 5
     },
     {
@@ -82,7 +84,7 @@
       "name": "Llama Meat",
       "produced_in": [ "slaughterhouse" ],
       "resources": { "live_llama": 20 },
-      "result": { "llama_meat": 120, "tallow": 10 },
+      "result": { "llama_meat": 120, "tallow": 10, "guts": 10 },
       "time": 5
     },
     {
@@ -90,7 +92,7 @@
       "name": "Alpaca Meat",
       "produced_in": [ "slaughterhouse" ],
       "resources": { "live_alpaca": 20 },
-      "result": { "alpaca_meat": 120, "tallow": 10 },
+      "result": { "alpaca_meat": 120, "tallow": 10, "guts": 10 },
       "time": 5
     },
     {

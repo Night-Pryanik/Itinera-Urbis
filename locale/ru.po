@@ -3482,6 +3482,10 @@ msgid "A workshop where artists paint pictures and carve sculptures for the city
 msgstr "Мастерская, где художники пишут картины и ваяют скульптуры для города."
 
 msgctxt "buildings.description"
+msgid "A workshop where string instruments are built for the city's musicians."
+msgstr "Мастерская, где делают струнные инструменты для музыкантов города."
+
+msgctxt "buildings.description"
 msgid "An alembic stills fragrant waters and oils, while benches and vats blend perfumes and incense at a larger scale."
 msgstr "Аламбик перегоняет ароматные воды и масла, а верстаки и чаны на большем масштабе смешивают духи и фимиам."
 
@@ -3764,6 +3768,10 @@ msgstr "Скрипторий — комната, отведённая для п�
 msgctxt "buildings.flavor"
 msgid "A soap works runs the same boiling vats as the house, but it adds the salting-out step: brine breaks the batch into a firm curd of soap that floats above the spent lye, so the maker lifts out hard, dry bars instead of a soft paste. Separate vats and salt pans let several batches run side by side, turning a wash-day chore into a steady trade."
 msgstr "Мыловарня ведёт те же варочные чаны, что и дом, но добавляет этап высаливания: рассол разбивает массу на плотный творожистый сгусток мыла, всплывающий над отработанным щёлоком, так что мастер поднимает твёрдые сухие бруски вместо мягкой пасты. Отдельные чаны и солевые баки позволяют вести несколько партий рядом, превращая домашнюю стирку в постоянное ремесло."
+
+msgctxt "buildings.flavor"
+msgid "A string instrument is a wooden sound box with strings stretched over it, and every tradition strung it with what it had: twisted gut for the lutes and harps of the Near East and the Mediterranean, silk for the zithers of China and Japan, drawn metal wire for later citterns and zithers. The workshop shapes and glues the wood, then strings and tunes each instrument for the musicians of the odeon."
+msgstr "Струнный инструмент — это деревянный резонатор с натянутыми над ним струнами, и каждая традиция натягивала то, что имела: кручёные кишки — на лютни и арфы Ближнего Востока и Средиземноморья, шёлк — на цитры Китая и Японии, тянутую металлическую проволоку — на поздние цистры и цитры. Мастерская выгибает и склеивает дерево, а затем натягивает струны и настраивает каждый инструмент для музыкантов одеона."
 
 msgctxt "buildings.flavor"
 msgid "A tall shaft furnace reaches the temperature at which iron melts, so the metal can be tapped as a liquid and cast. It needs a steady blast of air, a charge of ore and flux, and a furnace that stands repeated heat. The blast furnace turns iron from a craft material into a bulk one."
@@ -4108,6 +4116,10 @@ msgstr "Мастерская каменотёса"
 msgctxt "buildings.name"
 msgid "Mint"
 msgstr "Монетный двор"
+
+msgctxt "buildings.name"
+msgid "Musical Instrument Workshop"
+msgstr "Мастерская музыкальных инструментов"
 
 msgctxt "buildings.name"
 msgid "Odeon"
@@ -4657,8 +4669,20 @@ msgid "Builds a boat from reeds."
 msgstr "Создает лодку из тростника"
 
 msgctxt "crafts.description"
+msgid "Builds citterns and zithers from planks strung with drawn metal wire."
+msgstr "Делает цистры и цитры из досок со струнами из тянутой металлической проволоки."
+
+msgctxt "crafts.description"
+msgid "Builds lutes, harps and fiddles from planks strung with twisted gut."
+msgstr "Делает лютни, арфы и скрипки из досок со струнами из кручёных кишок."
+
+msgctxt "crafts.description"
 msgid "Builds planked wooden boats rigged with cloth sails and rope."
 msgstr "Строит дощатые деревянные лодки с парусом и канатной оснасткой."
+
+msgctxt "crafts.description"
+msgid "Builds zithers and lutes from planks strung with twisted silk."
+msgstr "Делает цитры и лютни из досок со струнами из кручёного шёлка."
 
 msgctxt "crafts.description"
 msgid "Burns broadleaf hardwood timber, leaches the ash and calcines the lye into potash."
@@ -6353,6 +6377,18 @@ msgid "Strike Silver Coins"
 msgstr "Чеканка серебряных монет"
 
 msgctxt "crafts.name"
+msgid "String Instruments (gut strings)"
+msgstr "Струнные инструменты (жильные струны)"
+
+msgctxt "crafts.name"
+msgid "String Instruments (metal strings)"
+msgstr "Струнные инструменты (металлические струны)"
+
+msgctxt "crafts.name"
+msgid "String Instruments (silk strings)"
+msgstr "Струнные инструменты (шёлковые струны)"
+
+msgctxt "crafts.name"
 msgid "Sugar"
 msgstr "Сахар"
 
@@ -7137,6 +7173,10 @@ msgid "Boils oils, alkali and resin into soap."
 msgstr "Варит мыло из масел, щёлочи и смолы."
 
 msgctxt "professions.description"
+msgid "Builds string instruments from wood and gut, silk or metal strings."
+msgstr "Делает струнные инструменты из дерева и жильных, шёлковых или металлических струн."
+
+msgctxt "professions.description"
 msgid "Burns wood or bamboo into charcoal."
 msgstr "Обжигает древесину или бамбук для получения угля."
 
@@ -7545,6 +7585,10 @@ msgid "Stone dressing is prehistoric: hammerstones shaped rough blocks, and comm
 msgstr "Обработка камня доисторична: каменные молоты придавали грубые формы блокам, и общины от Нила до Анд возводили из них стены и гробницы. Раствор был не везде: сухая кладка во многих регионах требовала лишь умения и терпения, другие использовали глину, известь или гипс.\n\nКаменщики добывали, тесали и клали камни, подгоняя швы так, чтобы вес чисто переходил в стену. Инструменты менялись медленно: бронзовые и железные долота, клинья и рычаги делали основную работу веками. Их ремесло строило дома, мосты, акведуки и храмы, а пропорции часто считались священным знанием, передаваемым между мастерами."
 
 msgctxt "professions.flavor"
+msgid "Stringed instruments are found across the world, from the harps of Mesopotamia and Egypt to the zithers of China and the lutes of Persia. The instrument maker bends and carves the wood, glues the sound box and strings it with gut, silk or metal, then tunes it by ear until it holds its pitch."
+msgstr "Струнные инструменты известны по всему миру — от арф Месопотамии и Египта до цитр Китая и лютен Персии. Мастер музыкальных инструментов гнёт и вырезает дерево, склеивает резонатор, натягивает струны из кишок, шёлка или металла и настраивает инструмент на слух, пока тот не станет держать строй."
+
+msgctxt "professions.flavor"
 msgid "Tar reaches the surface on its own: bitumen seeps in Mesopotamia, asphalt rises at Trinidad's Pitch Lake, conifers bleed resin across Eurasia and North America. People used it as glue and sealant long before kilns; Mesopotamian builders bonded bricks with natural bitumen.\n\nGathering seepage and resin was simple; boiling drove off water and thickened it into pitch for caulking boats. With growing demand, collectors turned to destructive distillation — heating wood in a closed pit to make tar and charcoal. The source shifted from a seep to a furnace, but the uses stayed the same."
 msgstr "Смола сама выходит на поверхность: битум сочится в Месопотамии, асфальт поднимается на Тринидадском озере, хвойные деревья выделяют смолу по всей Евразии и Северной Америке. Люди применяли её как клей и герметик задолго до печей; месопотамские строители скрепляли кирпичи природным битумом.\n\nСбор вытекающей смолы был простым делом; варка удаляла воду и сгущала её в смолу для конопатки лодок. С ростом спроса сборщики перешли к сухой перегонке — нагреву дерева в закрытой яме, чтобы получить смолу и уголь вместе. Источник сместился от трещины к печи, но способы применения остались прежними."
 
@@ -7671,6 +7715,10 @@ msgstr "Стеклодел"
 msgctxt "professions.name"
 msgid "Herder"
 msgstr "Скотовод"
+
+msgctxt "professions.name"
+msgid "Instrument Maker"
+msgstr "Мастер музыкальных инструментов"
 
 msgctxt "professions.name"
 msgid "Jeweler"
@@ -8605,6 +8653,10 @@ msgid "Gunpowder"
 msgstr "Чёрный порох"
 
 msgctxt "resources.name"
+msgid "Guts"
+msgstr "Кишки"
+
+msgctxt "resources.name"
 msgid "Gypsum"
 msgstr "Гипс"
 
@@ -9449,6 +9501,10 @@ msgid "Storax"
 msgstr "Стиракс"
 
 msgctxt "resources.name"
+msgid "String Instruments"
+msgstr "Струнные инструменты"
+
+msgctxt "resources.name"
 msgid "Sugar"
 msgstr "Сахар"
 
@@ -10157,8 +10213,8 @@ msgid "Allows you to build the tar pit and the tar distillery: resin or bitumen 
 msgstr "Даёт возможность строить смоляную яму и смолокурню: живица или битум → смола."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the theater, the odeon and the art workshop, which produce entertainment."
-msgstr "Разрешает строить театр, одеон и художественную мастерскую, которые производят развлечения."
+msgid "Allows you to build the theater, the odeon and the art workshop, which produce entertainment, and the musical instrument workshop."
+msgstr "Разрешает строить театр, одеон и художественную мастерскую, которые производят развлечения, а также мастерскую музыкальных инструментов."
 
 msgctxt "technologies.description"
 msgid "Allows you to build the tobacco workshop: tobacco leaf → tobacco."

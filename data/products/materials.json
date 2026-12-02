@@ -3,6 +3,9 @@
     { "id": "hide", "price": 5, "name": "Hide", "type": "product", "category": "material", "icon": "hide.png" },
     { "id": "tallow", "price": 5, "name": "Tallow", "type": "product", "category": "material", "icon": "tallow.png" },
     { "id": "rennet", "price": 8, "name": "Rennet", "type": "product", "category": "material", "icon": "rennet.png" },
+    // The cleaned, dried intestines of the butchered herd: twisted into the gut strings of
+    // the musical instrument maker.
+    { "id": "guts", "price": 3, "name": "Guts", "type": "product", "category": "material", "icon": "guts.png" },
     { "id": "wool", "price": 8, "name": "Wool", "type": "product", "category": "material", "icon": "wool.png" },
     { "id": "wax", "price": 9, "name": "Wax", "type": "product", "category": "material", "icon": "wax.png" },
     {

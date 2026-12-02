@@ -1,0 +1,53 @@
+{
+  "crafts": [
+    {
+      // The string instruments of the instrument maker: a wooden body and neck strung with
+      // whatever string the city can supply. All three recipes give the same instruments,
+      // so the string is only a matter of supply: gut comes from the slaughterhouse from
+      // the start, silk after Sericulture and drawn metal wire after Wire Drawing. The
+      // silk and the metal strings take less of the material and less time than the gut,
+      // which must be cleaned, twisted and dried before it can be strung.
+      "id": "string_instruments",
+      "name": "String Instruments (gut strings)",
+      "produced_in": [ "instrument_workshop" ],
+      "resources": { "planks": 20, "guts": 20 },
+      "result": { "string_instruments": 10 },
+      "time": 12.0,
+      "unlock_tech": "art_patronage",
+      "description": "Builds lutes, harps and fiddles from planks strung with twisted gut."
+    },
+    {
+      "id": "string_instruments_silk",
+      "name": "String Instruments (silk strings)",
+      "produced_in": [ "instrument_workshop" ],
+      "resources": { "planks": 20, "silk": 5 },
+      "result": { "string_instruments": 10 },
+      "time": 10.0,
+      "unlock_tech": "sericulture",
+      "description": "Builds zithers and lutes from planks strung with twisted silk."
+    },
+    {
+      // Any drawn metal makes a string: soft copper, bronze and brass, hard iron and
+      // steel, or the silver and gold of the costliest instruments.
+      "id": "string_instruments_metal",
+      "name": "String Instruments (metal strings)",
+      "produced_in": [ "instrument_workshop" ],
+      "resources": [
+        { "planks": 20 },
+        [
+          { "copper": 5 },
+          { "bronze": 5 },
+          { "brass": 5 },
+          { "iron": 5 },
+          { "steel": 5 },
+          { "silver": 5 },
+          { "gold": 5 }
+        ]
+      ],
+      "result": { "string_instruments": 10 },
+      "time": 10.0,
+      "unlock_tech": "wire_drawing",
+      "description": "Builds citterns and zithers from planks strung with drawn metal wire."
+    }
+  ]
+}

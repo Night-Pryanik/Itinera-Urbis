@@ -3485,6 +3485,10 @@ msgid "A workshop where artists paint pictures and carve sculptures for the city
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "A workshop where string instruments are built for the city's musicians."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "An alembic stills fragrant waters and oils, while benches and vats blend perfumes and incense at a larger scale."
 msgstr ""
 
@@ -3766,6 +3770,10 @@ msgstr ""
 
 msgctxt "buildings.flavor"
 msgid "A soap works runs the same boiling vats as the house, but it adds the salting-out step: brine breaks the batch into a firm curd of soap that floats above the spent lye, so the maker lifts out hard, dry bars instead of a soft paste. Separate vats and salt pans let several batches run side by side, turning a wash-day chore into a steady trade."
+msgstr ""
+
+msgctxt "buildings.flavor"
+msgid "A string instrument is a wooden sound box with strings stretched over it, and every tradition strung it with what it had: twisted gut for the lutes and harps of the Near East and the Mediterranean, silk for the zithers of China and Japan, drawn metal wire for later citterns and zithers. The workshop shapes and glues the wood, then strings and tunes each instrument for the musicians of the odeon."
 msgstr ""
 
 msgctxt "buildings.flavor"
@@ -4110,6 +4118,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Mint"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Musical Instrument Workshop"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -4659,7 +4671,19 @@ msgid "Builds a boat from reeds."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Builds citterns and zithers from planks strung with drawn metal wire."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Builds lutes, harps and fiddles from planks strung with twisted gut."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Builds planked wooden boats rigged with cloth sails and rope."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Builds zithers and lutes from planks strung with twisted silk."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -6355,6 +6379,18 @@ msgid "Strike Silver Coins"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "String Instruments (gut strings)"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "String Instruments (metal strings)"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "String Instruments (silk strings)"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Sugar"
 msgstr ""
 
@@ -7139,6 +7175,10 @@ msgid "Boils oils, alkali and resin into soap."
 msgstr ""
 
 msgctxt "professions.description"
+msgid "Builds string instruments from wood and gut, silk or metal strings."
+msgstr ""
+
+msgctxt "professions.description"
 msgid "Burns wood or bamboo into charcoal."
 msgstr ""
 
@@ -7547,6 +7587,10 @@ msgid "Stone dressing is prehistoric: hammerstones shaped rough blocks, and comm
 msgstr ""
 
 msgctxt "professions.flavor"
+msgid "Stringed instruments are found across the world, from the harps of Mesopotamia and Egypt to the zithers of China and the lutes of Persia. The instrument maker bends and carves the wood, glues the sound box and strings it with gut, silk or metal, then tunes it by ear until it holds its pitch."
+msgstr ""
+
+msgctxt "professions.flavor"
 msgid "Tar reaches the surface on its own: bitumen seeps in Mesopotamia, asphalt rises at Trinidad's Pitch Lake, conifers bleed resin across Eurasia and North America. People used it as glue and sealant long before kilns; Mesopotamian builders bonded bricks with natural bitumen.\n\nGathering seepage and resin was simple; boiling drove off water and thickened it into pitch for caulking boats. With growing demand, collectors turned to destructive distillation — heating wood in a closed pit to make tar and charcoal. The source shifted from a seep to a furnace, but the uses stayed the same."
 msgstr ""
 
@@ -7672,6 +7716,10 @@ msgstr ""
 
 msgctxt "professions.name"
 msgid "Herder"
+msgstr ""
+
+msgctxt "professions.name"
+msgid "Instrument Maker"
 msgstr ""
 
 msgctxt "professions.name"
@@ -8607,6 +8655,10 @@ msgid "Gunpowder"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Guts"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Gypsum"
 msgstr ""
 
@@ -9451,6 +9503,10 @@ msgid "Storax"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "String Instruments"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Sugar"
 msgstr ""
 
@@ -10159,7 +10215,7 @@ msgid "Allows you to build the tar pit and the tar distillery: resin or bitumen 
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the theater, the odeon and the art workshop, which produce entertainment."
+msgid "Allows you to build the theater, the odeon and the art workshop, which produce entertainment, and the musical instrument workshop."
 msgstr ""
 
 msgctxt "technologies.description"
