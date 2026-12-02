@@ -649,6 +649,7 @@ const GAME_BALANCE_BLOCKS := {
         "food_for_new_settler": LEAF,
         "initial_treasury": LEAF,
         "internal_market_price_multiplier": LEAF,
+        "entertainment_base_growth": LEAF,
     },
     "craft": {
         "craft_extra_synergy": LEAF,
@@ -2187,6 +2188,13 @@ func _validate_product_sources(products: Dictionary, produced_ids: Dictionary,
             continue
         var product = products[product_id]
         if not (product is Dictionary):
+            continue
+        # A virtual yield (data/products/pseudo.json) is not required to appear in the
+        # production graph: some are driven by the code itself — for example the base growth
+        # of the entertainment of the city (CityData._tick_entertainment), which is not
+        # released by a recipe or a building. A building that does produce one registers
+        # through the ordinary paths (additional_yield / display_result) and passes above.
+        if bool(product.get("virtual", false)):
             continue
         _add_missing_source(problems, _entity_name(product, pid), pid)
 

@@ -288,6 +288,7 @@ func _collect_data(main_map: Node) -> Dictionary:
         "food_per_citizen": CityData.food_per_citizen,
         "treasury": CityData.treasury,
         "maintenance_source_accum": CityData.maintenance_source_accum,
+        "entertainment_amount": CityData.entertainment_amount,
         "tile_data": _serialize_tile_data(main_map),
         "worker_assignments": main_map.worker_manager.serialize_assignments(),
         # The occupational consumption timers: for each worker with
@@ -408,6 +409,9 @@ func apply_loaded_data():
     CityData.treasury = int(saved_data.get("treasury", int(GameData.game_balance.get("initial_treasury", 10))))
     var saved_remainders = saved_data.get("maintenance_source_accum", {})
     CityData.maintenance_source_accum = saved_remainders if saved_remainders is Dictionary else {}
+    # The entertainment of the city. A save written before the mechanic carries no pool, and the
+    # city starts from zero (there is no migration of an old save).
+    CityData.entertainment_amount = float(saved_data.get("entertainment_amount", 0.0))
     CityData.maintenance_warning_cooldown = 0.0
     # The specialization of the city. The branches are restored as they are: a branch the data no
     # longer declares simply gives nothing (CityData looks the bonuses up by the data), and the city

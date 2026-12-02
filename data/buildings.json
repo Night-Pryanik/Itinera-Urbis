@@ -970,6 +970,51 @@
       "production_slots": 1.0,
       "unlock_tech": "shipbuilding",
       "default_recipes": [ "wooden_boat" ]
+    },
+    {
+      "id": "theater",
+      "name": "Theater",
+      "description": "A stage where artists perform plays and entertain the citizens.",
+      "flavor": "A theater is a building made for a performance: a stage the audience can see and hear. Plays have been staged in courts, marketplaces and raised wooden or stone theatres across many regions, and the craft of the actor turned a written story into a live event. The theater gives the city a place of public entertainment.",
+      "work_cost": 70,
+      "maintenance_cost": 2.0,
+      "additional_cost": [ { "planks": 150 }, { "@processed_construction_materials": 80 } ],
+      "icon": "theater.png",
+      "profession": "artist",
+      "production_slots": 1.0,
+      "unlock_tech": "art_patronage",
+      "default_recipes": [ "entertainment" ],
+      "additional_yield": { "entertainment": 1 }
+    },
+    {
+      "id": "odeon",
+      "name": "Odeon",
+      "description": "A roofed hall where musicians give concerts for the city.",
+      "flavor": "An odeon is a small, roofed hall built for listening, where a musician's playing reaches the whole town at once. Concert halls of this kind appeared in several traditions wherever music was performed for a gathered public. The odeon gives the city's musicians a stage of their own.",
+      "work_cost": 60,
+      "maintenance_cost": 1.5,
+      "additional_cost": [ { "planks": 120 }, { "@processed_construction_materials": 60 } ],
+      "icon": "odeon.png",
+      "profession": "musician",
+      "production_slots": 1.0,
+      "unlock_tech": "art_patronage",
+      "default_recipes": [ "entertainment" ],
+      "additional_yield": { "entertainment": 1 }
+    },
+    {
+      "id": "art_workshop",
+      "name": "Art Workshop",
+      "description": "A workshop where painters make works of art for the city.",
+      "flavor": "A painter's workshop holds easels, pigments and panels, and the work of turning them into durable images. Painting decorated walls and panels in traditions across the world, and a workshop gathered the trade in one place. The art workshop adds the painter's craft to the city's entertainment.",
+      "work_cost": 55,
+      "maintenance_cost": 1.5,
+      "additional_cost": [ { "planks": 100 }, { "@processed_construction_materials": 50 } ],
+      "icon": "art_workshop.png",
+      "profession": "painter",
+      "production_slots": 1.0,
+      "unlock_tech": "art_patronage",
+      "default_recipes": [ "entertainment" ],
+      "additional_yield": { "entertainment": 1 }
     }
   ]
 }

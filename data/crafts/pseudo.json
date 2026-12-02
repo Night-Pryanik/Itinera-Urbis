@@ -83,6 +83,19 @@
       "time": 10.0,
       "unlock_tech": "coinage",
       "description": "Gold struck into the heaviest coin of the city, kept for its largest bargains."
+    },
+    {
+      // A pass recipe, like "Science": it spends no material, and the building's fixed
+      // yield (additional_yield.entertainment) is the real output (see CityData.do_tick).
+      "id": "entertainment",
+      "name": "Entertainment",
+      "produced_in": [ "theater", "odeon", "art_workshop" ],
+      "resources": {  },
+      "result": {  },
+      "display_result": { "entertainment": 1 },
+      "time": 5.0,
+      "unlock_tech": "art_patronage",
+      "description": "Performances, music and works of art that entertain the citizens."
     }
   ]
 }

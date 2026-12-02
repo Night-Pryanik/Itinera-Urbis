@@ -433,6 +433,27 @@
       "name": "Cheesemaker",
       "icon": "dairy.png",
       "description": "Tends the vat, sets the curd with rennet and presses it into cheese."
+    },
+    {
+      "id": "artist",
+      "flavor": "Actors and storytellers have entertained audiences wherever people gathered — in courts, marketplaces and purpose-built theatres. The performer's craft is voice, gesture and timing, turning a written play into a live event. In the town the artist performs on the stage of the theater, adding to the city's entertainment.",
+      "name": "Artist",
+      "icon": "profession_artist.png",
+      "description": "Performs plays on the stage of the theater, adding to the city's entertainment."
+    },
+    {
+      "id": "musician",
+      "flavor": "Music has been played in every society, on instruments of bone, wood, string and brass. An odeon is a roofed hall built for listening, where a musician's playing reaches the whole town at once. The musician adds to the city's entertainment with concerts.",
+      "name": "Musician",
+      "icon": "profession_musician.png",
+      "description": "Gives concerts in the odeon, adding to the city's entertainment."
+    },
+    {
+      "id": "painter",
+      "flavor": "Painting decorates walls, panels and portable pictures in traditions across the world. The painter grinds pigments, mixes binders and lays colour onto a surface, making durable images. The art workshop turns the painter's craft into works the city values, adding to its entertainment.",
+      "name": "Painter",
+      "icon": "profession_painter.png",
+      "description": "Makes works of art in the workshop, adding to the city's entertainment."
     }
   ]
 }

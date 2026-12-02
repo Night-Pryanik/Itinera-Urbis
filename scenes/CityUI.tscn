@@ -181,6 +181,11 @@ custom_minimum_size = Vector2(36, 34)
 layout_mode = 2
 tooltip_text = "Tamed resources"
 
+[node name="CultureButton" type="Button" parent="ContentPanel/ResourcesPanel/SectionsBar" unique_id=1900000311]
+custom_minimum_size = Vector2(36, 34)
+layout_mode = 2
+tooltip_text = "Culture and Entertainment"
+
 [node name="StorageSection" type="VBoxContainer" parent="ContentPanel/ResourcesPanel" unique_id=1900000305]
 layout_mode = 1
 anchors_preset = 15
@@ -213,6 +218,24 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="TamedList" type="VBoxContainer" parent="ContentPanel/ResourcesPanel/TamedSection/ScrollContainer" unique_id=1900000310]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="CultureSection" type="VBoxContainer" parent="ContentPanel/ResourcesPanel" unique_id=1900000312]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ContentPanel/ResourcesPanel/CultureSection" unique_id=1900000313]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CultureList" type="VBoxContainer" parent="ContentPanel/ResourcesPanel/CultureSection/ScrollContainer" unique_id=1900000314]
 layout_mode = 2
 theme_override_constants/separation = 4
 

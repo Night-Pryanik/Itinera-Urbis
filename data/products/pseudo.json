@@ -45,6 +45,19 @@
       "category": "other",
       "icon": "bricks.png",
       "virtual": true
+    },
+    {
+      // Entertainment — a virtual resource of the culture of the city. The city generates a
+      // base amount of it by itself (like the base science), so the early game is not blocked,
+      // and the citizens consume it (see CityData._tick_entertainment). The pool and its flows
+      // are shown on the tab "Resources" in the section "Culture and entertainment", not in the
+      // storage lists.
+      "id": "entertainment",
+      "name": "Entertainment",
+      "type": "product",
+      "category": "other",
+      "icon": "entertainment.png",
+      "virtual": true
     }
   ]
 }

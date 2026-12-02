@@ -849,6 +849,9 @@ msgstr "Чанков куплено в эту эпоху: %d"
 msgid "Chunks left to buy: %d"
 msgstr "Чанков осталось купить: %d"
 
+msgid "Citizens"
+msgstr "Жители"
+
 msgid "City"
 msgstr "Город"
 
@@ -1140,6 +1143,9 @@ msgstr "Крафт «%s»: %s"
 msgid "Creating a new world..."
 msgstr "Создание нового мира..."
 
+msgid "Culture and Entertainment"
+msgstr "Культура и развлечения"
+
 msgid "Culture:"
 msgstr "Культура:"
 
@@ -1277,6 +1283,9 @@ msgstr "Развернуть панель"
 
 msgid "Expansion"
 msgstr "Развитие"
+
+msgid "Expense"
+msgstr "Расход"
 
 msgid "Expenses (actual, over the last %s sec):"
 msgstr "Расходы (факт, за последние %s сек):"
@@ -1550,6 +1559,9 @@ msgstr "Улучшения на карте: %s к производству"
 
 msgid "In storage: %d"
 msgstr "На складе: %d"
+
+msgid "Income"
+msgstr "Приход"
 
 msgid "Income to the treasury over %s sec: %s coins/sec"
 msgstr "Доход в казну за %s сек: %s монет/сек"
@@ -3446,6 +3458,14 @@ msgid "A place where scholars teach and study, turning written knowledge into sc
 msgstr "Место, где учёные обучают и учатся, превращая письменное знание в науку."
 
 msgctxt "buildings.description"
+msgid "A roofed hall where musicians give concerts for the city."
+msgstr "Крытый зал, где музыканты дают концерты для города."
+
+msgctxt "buildings.description"
+msgid "A stage where artists perform plays and entertain the citizens."
+msgstr "Сцена, где артисты играют спектакли и развлекают жителей."
+
+msgctxt "buildings.description"
 msgid "A tall shaft furnace that smelts iron ore with limestone or lime flux into molten cast iron."
 msgstr "Высокая шахтная печь, выплавляющая из железной руды с флюсом из известняка или извести жидкий чугун."
 
@@ -3456,6 +3476,10 @@ msgstr "Водяное колесо приводит в движение куз�
 msgctxt "buildings.description"
 msgid "A workshop for twisting ropes and cables."
 msgstr "Мастерская, где свивают канаты и тросы."
+
+msgctxt "buildings.description"
+msgid "A workshop where painters make works of art for the city."
+msgstr "Мастерская, где художники создают произведения искусства для города."
 
 msgctxt "buildings.description"
 msgid "An alembic stills fragrant waters and oils, while benches and vats blend perfumes and incense at a larger scale."
@@ -3726,6 +3750,10 @@ msgid "A market is a place where goods change hands regularly rather than by cha
 msgstr "Рынок — место, где товары меняют хозяина регулярно, а не при случайной встрече. Такие места встреч есть в каждом земледельческом обществе — от нагорий Америки до речных городов Азии и Африки. Городской рынок превращает торговлю в постоянный институт."
 
 msgctxt "buildings.flavor"
+msgid "A painter's workshop holds easels, pigments and panels, and the work of turning them into durable images. Painting decorated walls and panels in traditions across the world, and a workshop gathered the trade in one place. The art workshop adds the painter's craft to the city's entertainment."
+msgstr "В мастерской художника есть мольберты, пигменты и доски — всё, что нужно, чтобы превращать их в долговечные изображения. Живопись украшала стены и доски в традициях по всему миру, а мастерская собирала ремесло в одном месте. Художественная мастерская добавляет труд художника к развлечениям города."
+
+msgctxt "buildings.flavor"
 msgid "A sail is a piece of cloth cut and reinforced so that the wind can pull a boat. The craft grew with sailing itself, in every region where boats moved people and goods, and later served the windmill as well. The sailmaker turns woven canvas into power."
 msgstr "Парус — кусок ткани, раскроенный и укреплённый так, чтобы ветер тянул судно. Ремесло росло вместе с плаванием в каждом краю, где суда возили людей и товары, а позже понадобилось и ветряной мельнице. Парусная мастерская превращает тканое полотно в силу."
 
@@ -3748,6 +3776,10 @@ msgstr "Высокая шахтная печь достигает темпера
 msgctxt "buildings.flavor"
 msgid "A tax must be counted, stored and carried somewhere before it can pay for anything. Keeping the dues in one yard makes that work visible and gives the treasury a predictable income. Tax systems appear wherever a city has expenses no single household can meet."
 msgstr "Подать надо сосчитать, сложить и куда-то донести, прежде чем она сможет оплатить что-то. Двор, где собирают пошлины, делает эту работу заметной и даёт казне предсказуемый доход. Налоговые системы возникают там, где у города есть расходы, которые не потянуть одному домохозяйству."
+
+msgctxt "buildings.flavor"
+msgid "A theater is a building made for a performance: a stage the audience can see and hear. Plays have been staged in courts, marketplaces and raised wooden or stone theatres across many regions, and the craft of the actor turned a written story into a live event. The theater gives the city a place of public entertainment."
+msgstr "Театр — здание, созданное для представления: сцена, которую зрители видят и слышат. Спектакли ставились при дворах, на рыночных площадях и на деревянных или каменных подмостках во многих землях, а ремесло актёра превращало написанную историю в живое событие. Театр даёт городу место общего досуга."
 
 msgctxt "buildings.flavor"
 msgid "A treadle spins the workpiece with the foot, leaving both hands to guide the chisel. Wood turners used foot-driven lathes in Asia and in the workshops of the Islamic world long before such tools became common elsewhere, shaping round ware, spokes and tool handles. Several lathes and saw benches under one roof let one carpenter prepare far more timber in a day without taking on more hands."
@@ -3780,6 +3812,10 @@ msgstr "Деревянному судну нужны каркас, обшивк�
 msgctxt "buildings.flavor"
 msgid "An alembic — a still of a retort and a cooled receiver — draws a fragrant essence from a heated mash or a steeped herb by boiling and condensing it. It stood in the workshops of Alexandria and in the courts of the caliphate, and the same vapour could be passed through twice to come out purer. Where the scattered house mingled scents by hand, the workshop boils and condenses them, drawing more scent from less material. Separate stills and workbenches let several batches run side by side without waiting out one long cycle."
 msgstr "Аламбик — перегонный куб с ретортой и охлаждаемым приёмником — вытягивает ароматную эссенцию из подогретой массы или настоянной травы, кипятя и конденсируя её. Он стоял в мастерских Александрии и при дворах Халифата, и один и тот же пар можно было прогнать дважды, чтобы он вышел чище. Там, где разрозненный дом смешивал ароматы вручную, мастерская кипятит и конденсирует их, добывая больше запаха из меньшего количества материала. Отдельные перегонные кубы и верстаки позволяют вести несколько партий рядом, не дожидаясь окончания долгого цикла."
+
+msgctxt "buildings.flavor"
+msgid "An odeon is a small, roofed hall built for listening, where a musician's playing reaches the whole town at once. Concert halls of this kind appeared in several traditions wherever music was performed for a gathered public. The odeon gives the city's musicians a stage of their own."
+msgstr "Одеон — небольшой крытый зал, построенный для слушания, где игра музыканта сразу достигает всего города. Концертные залы такого рода появлялись в разных традициях там, где музыка звучала для собравшейся публики. Одеон даёт музыкантам города собственную сцену."
 
 msgctxt "buildings.flavor"
 msgid "Aromatic resins, flowers and spices can be ground, mixed and burned to give a scent. Perfumes and incense were made in many ancient cultures, from East Asia to the Mediterranean and the Americas. The house works the raw resin into goods worth more than the material itself."
@@ -3946,6 +3982,10 @@ msgid "Animal Mill"
 msgstr "Мельница с животной тягой"
 
 msgctxt "buildings.name"
+msgid "Art Workshop"
+msgstr "Художественная мастерская"
+
+msgctxt "buildings.name"
 msgid "Bakery"
 msgstr "Пекарня"
 
@@ -4070,6 +4110,10 @@ msgid "Mint"
 msgstr "Монетный двор"
 
 msgctxt "buildings.name"
+msgid "Odeon"
+msgstr "Одеон"
+
+msgctxt "buildings.name"
 msgid "Oil Mill"
 msgstr "Маслобойня"
 
@@ -4176,6 +4220,10 @@ msgstr "Смолокурня"
 msgctxt "buildings.name"
 msgid "Tax Yard"
 msgstr "Податный двор"
+
+msgctxt "buildings.name"
+msgid "Theater"
+msgstr "Театр"
 
 msgctxt "buildings.name"
 msgid "Tobacco Workshop"
@@ -5185,6 +5233,10 @@ msgid "Moulds clean beeswax around braided wicks into bright, smokeless candles.
 msgstr "Отливает чистый пчелиный воск вокруг плетёных фитилей в яркие бездымные свечи."
 
 msgctxt "crafts.description"
+msgid "Performances, music and works of art that entertain the citizens."
+msgstr "Представления, музыка и произведения искусства, которые развлекают жителей."
+
+msgctxt "crafts.description"
 msgid "Pours molten cast iron into moulds to make large batches of plowshares, hoes and heavy tools."
 msgstr "Отливает жидкий чугун в формы, массово выпуская лемехи, мотыги и тяжёлые инструменты."
 
@@ -5755,6 +5807,10 @@ msgstr "Утятина"
 msgctxt "crafts.name"
 msgid "Empty"
 msgstr "Пусто"
+
+msgctxt "crafts.name"
+msgid "Entertainment"
+msgstr "Развлечения"
 
 msgctxt "crafts.name"
 msgid "Fine Ceramics"
@@ -7185,6 +7241,10 @@ msgid "Gathers and boils down natural tar."
 msgstr "Собирает и выпаривает природную смолу."
 
 msgctxt "professions.description"
+msgid "Gives concerts in the odeon, adding to the city's entertainment."
+msgstr "Даёт концерты в одеоне, пополняя развлечения города."
+
+msgctxt "professions.description"
 msgid "Grinds aromatic resins into perfumes and incense."
 msgstr "Стирает ароматические смолы в духи и благовония."
 
@@ -7211,6 +7271,14 @@ msgstr "Обрабатывает известью, скоблит и сушит 
 msgctxt "professions.description"
 msgid "Makes dyes from natural materials."
 msgstr "Изготавливает красители из природных материалов."
+
+msgctxt "professions.description"
+msgid "Makes works of art in the workshop, adding to the city's entertainment."
+msgstr "Создаёт произведения искусства в мастерской, пополняя развлечения города."
+
+msgctxt "professions.description"
+msgid "Performs plays on the stage of the theater, adding to the city's entertainment."
+msgstr "Играет спектакли на сцене театра, пополняя развлечения города."
 
 msgctxt "professions.description"
 msgid "Reels silk from cocoons and makes silk cloth."
@@ -7291,6 +7359,10 @@ msgstr "Линза не создаётся в печи: её вытачиваю�
 msgctxt "professions.flavor"
 msgid "A watch is a machine that shrinks a tower clock into a pocket. The watchmaker cuts wheels, hardens pivots, seats them in ruby bearings and caps the works with a crystal cut from flint glass that will not scratch. The craft joins the jeweler's finish to the instrument maker's precision, and the result tells time wherever the wearer goes."
 msgstr "Часы — это машина, которая сжимает башенные часы в карман. Часовщик режет колёса, закаливает оси, сажает их в рубиновые подшипники и закрывает механизм хрусталем, выточенным из флинтгласа, который не царапается. Ремесло соединяет отделку ювелира с точностью мастера инструментов, и результат показывает время, где бы ни был владелец."
+
+msgctxt "professions.flavor"
+msgid "Actors and storytellers have entertained audiences wherever people gathered — in courts, marketplaces and purpose-built theatres. The performer's craft is voice, gesture and timing, turning a written play into a live event. In the town the artist performs on the stage of the theater, adding to the city's entertainment."
+msgstr "Актёры и рассказчики развлекали публику всюду, где собирались люди, — при дворах, на рыночных площадях и в специально выстроенных театрах. Ремесло исполнителя — это голос, жест и чувство момента, превращающие написанную пьесу в живое событие. В городе артист выступает на сцене театра, пополняя развлечения города."
 
 msgctxt "professions.flavor"
 msgid "Alchemists worked across continents: Chinese and Indian practitioners sought elixirs and transmutations, Hellenistic and Islamic scholars built a huge corpus of laboratory practice, and similar pursuits existed in other traditions. Much of practical chemistry grew out of this search, whatever its mystical goals.\n\nRetorts, alembics, gentle heat and careful weighing let them distil acids, solvents and salts. Recipes were guarded and often written obscurely, so knowledge moved through apprenticeship and trade. When the search for gold faded, the same skills fed pharmacy, metallurgy and the growing study of matter."
@@ -7413,6 +7485,10 @@ msgid "Mining followed useful stone and metal below the surface: turquoise and c
 msgstr "Добыча следовала за полезным камнем и металлом под землю: бирюза и медь в Западной Азии, олово в Средней Азии, золото в Нубии и Андах. До пороха породу ломали кирками и молотами или прогревали забой огнём, а затем поливали водой, чтобы камень треснул.\n\nГлубокие выработки требовали крепёжа, проветривания и откачки воды, а труд организовывался по сменам и подъёму руды. Руду сортировали и дробили у устья, затем отправляли в печи. Инструменты менялись, но последовательность — найти жилу, пройтись по ней под землёй, поддержать кровлю и поднять породу наверх — была почти одинаковой повсюду."
 
 msgctxt "professions.flavor"
+msgid "Music has been played in every society, on instruments of bone, wood, string and brass. An odeon is a roofed hall built for listening, where a musician's playing reaches the whole town at once. The musician adds to the city's entertainment with concerts."
+msgstr "Музыка звучала в каждом обществе — на инструментах из кости, дерева, струн и латуни. Одеон — крытый зал, построенный для слушания, где игра музыканта сразу достигает всего города. Музыкант пополняет развлечения города концертами."
+
+msgctxt "professions.flavor"
 msgid "Once metal could be won from ore, shaping it by hammering followed almost everywhere: smiths in Africa, Asia, Europe and the Americas forged tools, weapons and ornaments at a charcoal hearth. The craft demanded judgement of heat and hammer blow, and it absorbed new metals as they arrived — bronze, iron, steel, brass. Smiths often doubled as repairers and traders, their portable skill travelling with caravans and settlements. Mechanised rolling and casting later took over bulk production, yet hand forging persisted where a strong, custom piece was needed."
 msgstr "Когда металл научились получать из руды, почти везде последовала ковка: кузнецы Африки, Азии, Европы и Америк ковали инструменты, оружие и украшения на угольном горне. Ремесло требовало чутья к жару и удару молота и впитывало новые металлы по мере их появления — бронзу, железо, сталь, латунь. Кузнецы часто совмещали ремесло с починкой и торговлей, и их умение кочевало с караванами и поселениями. Позже прокат и литьё забрали массовое производство, но ручная ковка сохранилась там, где нужна была прочная вещь на заказ."
 
@@ -7423,6 +7499,10 @@ msgstr "Открытые карьеры давали камень для ору�
 msgctxt "professions.flavor"
 msgid "Organised taxation is as old as cities: ancient Egypt, Mesopotamia, China and the Inca state all kept censuses and assessed dues in grain, labour or coin. Collectors tallied households and harvests, assessed obligations and handed the proceeds to the treasury, often farming the task out to contractors who kept a cut. Methods ranged from tally sticks and papyrus rolls to quipu knots in the Andes. The underlying need — a reliable count of people and produce — outlasted every change of currency or regime."
 msgstr "Организованное налогообложение так же старо, как города: древний Египет, Месопотамия, Китай и государство инков вели переписи и взимали пошлины зерном, трудом или монетой. Сборщики подсчитывали домохозяйства и урожаи, определяли повинности и сдавали выручку в казну, нередко отдавая саму задачу откупщикам, оставлявшим себе долю. Способы менялись от бирок и папирусных свитков до узлов кипу в Андах. Потребность — надёжный учёт людей и продукта — пережила и смену валют, и смену режимов."
+
+msgctxt "professions.flavor"
+msgid "Painting decorates walls, panels and portable pictures in traditions across the world. The painter grinds pigments, mixes binders and lays colour onto a surface, making durable images. The art workshop turns the painter's craft into works the city values, adding to its entertainment."
+msgstr "Живопись украшает стены, доски и переносные картины в традициях по всему миру. Художник растирает пигменты, смешивает связующие и наносит цвет на поверхность, создавая долговечные изображения. Художественная мастерская превращает ремесло художника в работы, которые ценит город, пополняя его развлечения."
 
 msgctxt "professions.flavor"
 msgid "Paper was invented in China, where craftsmen beat mulberry and other fibres into pulp, suspended them in water and lifted thin sheets on a screened frame; the technique spread through Asia to the Islamic world and beyond. Makers cooked and macerated plant material, formed sheets, pressed and dried them, producing a cheap, light writing surface that gradually displaced costlier materials. Mills using water power and, later, machines for pulping and forming mass-produced paper transformed scale. The essential operation — fibre in water, sheet on a screen — remained unchanged for centuries."
@@ -7507,6 +7587,10 @@ msgstr "Алхимик"
 msgctxt "professions.name"
 msgid "All Citizens"
 msgstr "Все жители"
+
+msgctxt "professions.name"
+msgid "Artist"
+msgstr "Артист"
 
 msgctxt "professions.name"
 msgid "Beekeeper"
@@ -7613,12 +7697,20 @@ msgid "Mint Worker"
 msgstr "Монетчик"
 
 msgctxt "professions.name"
+msgid "Musician"
+msgstr "Музыкант"
+
+msgctxt "professions.name"
 msgid "Oilmaker"
 msgstr "Маслодел"
 
 msgctxt "professions.name"
 msgid "Optician"
 msgstr "Оптик"
+
+msgctxt "professions.name"
+msgid "Painter"
+msgstr "Художник"
 
 msgctxt "professions.name"
 msgid "Paper Maker"
@@ -8347,6 +8439,10 @@ msgstr "Яйца"
 msgctxt "resources.name"
 msgid "Emery"
 msgstr "Наждак"
+
+msgctxt "resources.name"
+msgid "Entertainment"
+msgstr "Развлечения"
 
 msgctxt "resources.name"
 msgid "Feathers"
@@ -10061,6 +10157,10 @@ msgid "Allows you to build the tar pit and the tar distillery: resin or bitumen 
 msgstr "Даёт возможность строить смоляную яму и смолокурню: живица или битум → смола."
 
 msgctxt "technologies.description"
+msgid "Allows you to build the theater, the odeon and the art workshop, which produce entertainment."
+msgstr "Разрешает строить театр, одеон и художественную мастерскую, которые производят развлечения."
+
+msgctxt "technologies.description"
 msgid "Allows you to build the tobacco workshop: tobacco leaf → tobacco."
 msgstr "Даёт возможность строить табачную мастерскую: табачный лист → табак."
 
@@ -10487,6 +10587,10 @@ msgstr "Не всякий лес даёт крепкий щёлок: смоли�
 msgctxt "technologies.flavor"
 msgid "Parchment became an important carrier of information in the ancient world."
 msgstr "Пергамент стал важным носителем информации в древнем мире."
+
+msgctxt "technologies.flavor"
+msgid "Patrons who support artists and performers turn crafts into public entertainment. Where money has a standard measure, a wealthy city can keep theaters, odeons and painters' workshops running, letting the arts flourish."
+msgstr "Покровители, поддерживающие артистов и исполнителей, превращают ремёсла в публичное развлечение. Где деньги имеют общепринятую меру, богатый город может содержать театры, одеоны и мастерские художников, позволяя искусствам процветать."
 
 msgctxt "technologies.flavor"
 msgid "People have tracked the turning of the seasons since the earliest times, but only now has the calendar become a standard tool of management: precise planning of sowing, pruning and harvest let plantations reach their full potential."
@@ -10919,6 +11023,10 @@ msgstr "Бумага"
 msgctxt "technologies.name"
 msgid "Parchment"
 msgstr "Пергамент"
+
+msgctxt "technologies.name"
+msgid "Patronage of the Arts"
+msgstr "Покровительство искусствам"
 
 msgctxt "technologies.name"
 msgid "Peat Cutting"

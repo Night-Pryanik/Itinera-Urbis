@@ -365,6 +365,16 @@
       "flavor": "The idea of value and exchange led to money, the basis of trade and city growth."
     },
     {
+      "id": "art_patronage",
+      "name": "Patronage of the Arts",
+      "era": "ancient",
+      "science_cost": 5.0,
+      "icon": "art_patronage.png",
+      "prerequisites": [ [ "currency" ] ],
+      "description": "Allows you to build the theater, the odeon and the art workshop, which produce entertainment.",
+      "flavor": "Patrons who support artists and performers turn crafts into public entertainment. Where money has a standard measure, a wealthy city can keep theaters, odeons and painters' workshops running, letting the arts flourish."
+    },
+    {
       "id": "canals",
       "name": "Canals",
       "era": "ancient",

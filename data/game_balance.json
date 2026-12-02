@@ -61,7 +61,15 @@
       // food_for_new_settler — the food paid once for the birth of a new citizen.
       //                        Balance constant reset to this default in CityData.setup()
       //                        on a new game; a loaded save overrides it.
-      "food_for_new_settler": 1000
+      "food_for_new_settler": 1000,
+
+      // entertainment_base_growth — the base income of the entertainment of the city
+      //                        (units/sec). The city generates this culture by itself,
+      //                        like the base science, so the early game is not blocked.
+      //                        The citizens consume one unit each (see CityData
+      //                        .ENTERTAINMENT_PER_CITIZEN). Read every tick in
+      //                        CityData._tick_entertainment.
+      "entertainment_base_growth": 10
     },
 
     // --- CRAFT: the price of a good with an additional ingredient ---

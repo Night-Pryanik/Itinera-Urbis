@@ -1,10 +1,11 @@
 # resources_tab.gd
 #
-# The tab "Resources" of the city. It is split into two sections, which are
+# The tab "Resources" of the city. It is split into three sections, which are
 # switched by a row of small icon buttons — the same idiom as the sections of the
 # foreign trade (see external_trade_tab.gd):
 #   · "storage"   — the warehouse of the city: the goods by the categories;
-#   · "tamed"     — the resources the city has domesticated, by the subgroups.
+#   · "tamed"     — the resources the city has domesticated, by the subgroups;
+#   · "culture"   — the entertainment of the city: the pool and its flows by source.
 #
 # The bonuses for the variety of the resources live on the tab "Effects" (see effects_tab.gd):
 # they act on the city as a whole, like the other effects, and not on its warehouse.
@@ -26,11 +27,13 @@ const UI_THEME = preload("res://scripts/ui_theme.gd")
 # The sections of the tab.
 const SECTION_STORAGE := "storage"
 const SECTION_TAMED := "tamed"
+const SECTION_CULTURE := "culture"
 
 # The icons of the section buttons. They are taken from the common registry
 # IconRegistry (autoload), the same way the buttons of the foreign trade take theirs.
 const ICON_SECTION_STORAGE := "new_resource.png"
 const ICON_SECTION_TAMED := "animal_husbandry.png"
+const ICON_SECTION_CULTURE := "entertainment.png"
 
 var ui_helpers: Node
 var products: Dictionary = {}
@@ -83,8 +86,15 @@ var planned_production_map: Dictionary = {}
 # is not the active one) and the list of its rows (filled in setup).
 var storage_section: Control = null
 var tamed_section: Control = null
+var culture_section: Control = null
 var storage_list: Node = null
 var tamed_list: Node = null
+var culture_list: Node = null
+# The label of the current amount and the rows of the flows of the culture section, kept to
+# update their text in place on every value refresh (their composition is stable).
+var culture_amount_label: Label = null
+var culture_income_row_labels: Dictionary = {}
+var culture_expense_row_labels: Dictionary = {}
 # The buttons of the section bar: [{ "button": Button, "id": section }].
 var section_buttons: Array = []
 var active_section: String = SECTION_STORAGE
@@ -95,11 +105,14 @@ func setup(panel: Control, helpers: Node):
         return
     storage_section = panel.get_node_or_null("StorageSection")
     tamed_section = panel.get_node_or_null("TamedSection")
+    culture_section = panel.get_node_or_null("CultureSection")
     storage_list = panel.get_node_or_null("StorageSection/ScrollContainer/StorageList")
     tamed_list = panel.get_node_or_null("TamedSection/ScrollContainer/TamedList")
+    culture_list = panel.get_node_or_null("CultureSection/ScrollContainer/CultureList")
     section_buttons = [
         {"button": panel.get_node_or_null("SectionsBar/StorageButton"), "id": SECTION_STORAGE},
         {"button": panel.get_node_or_null("SectionsBar/TamedButton"), "id": SECTION_TAMED},
+        {"button": panel.get_node_or_null("SectionsBar/CultureButton"), "id": SECTION_CULTURE},
     ]
     _setup_section_icons()
     _connect_section_buttons()
@@ -110,6 +123,7 @@ func setup(panel: Control, helpers: Node):
 func _setup_section_icons() -> void:
     _set_button_icon(_button_of(SECTION_STORAGE), ICON_SECTION_STORAGE, 30)
     _set_button_icon(_button_of(SECTION_TAMED), ICON_SECTION_TAMED, 30)
+    _set_button_icon(_button_of(SECTION_CULTURE), ICON_SECTION_CULTURE, 30)
 
 func _set_button_icon(button: Button, icon_name: String, max_size: int) -> void:
     if button == null or not is_instance_valid(button):
@@ -143,6 +157,8 @@ func _switch_section(section_id: String) -> void:
         storage_section.visible = section_id == SECTION_STORAGE
     if tamed_section != null and is_instance_valid(tamed_section):
         tamed_section.visible = section_id == SECTION_TAMED
+    if culture_section != null and is_instance_valid(culture_section):
+        culture_section.visible = section_id == SECTION_CULTURE
     _update_section_buttons()
 
 func _on_section_pressed(section_id: String) -> void:
@@ -286,6 +302,10 @@ func refresh():
 
     _clear_list(storage_list)
     _clear_list(tamed_list)
+    _clear_list(culture_list)
+    culture_amount_label = null
+    culture_income_row_labels.clear()
+    culture_expense_row_labels.clear()
     food_toggles.clear()
     _hovered_food_id = ""
     amount_labels.clear()
@@ -301,6 +321,7 @@ func refresh():
 
     _fill_tamed_section()
     _fill_storage_section()
+    _fill_culture_section()
     # The highlight of the buttons of the sections is a per-node override, so a rebuild of the
     # column re-asserts it together with the rows; on a change of the palette it is the only
     # thing that has to change there.
@@ -552,6 +573,10 @@ func update_values():
     # one disappeared) — we call the full refresh.
     if not _update_values_in_place():
         refresh()
+        return
+    # The culture section shows the live amounts and flows, so it is refreshed on every value
+    # update too; its rows are updated in place (their composition is stable).
+    _update_culture_values()
 
 # Updates the values of the rows that are already on the screen. Returns false when the
 # composition of the list has changed — the rows have to be rebuilt then.
@@ -828,3 +853,96 @@ func get_production_rates() -> Dictionary:
 
 func get_consumption_rates() -> Dictionary:
     return consumption_rates
+
+# --- The section "Culture and entertainment" ---
+
+# Rebuilds the rows of the culture section from scratch. Called on a full refresh.
+func _fill_culture_section() -> void:
+    if culture_list == null or not is_instance_valid(culture_list):
+        return
+    var amount := CityData.get_entertainment_amount()
+    var name := GameData.get_product_name(CityData.ENTERTAINMENT_PRODUCT_ID)
+    culture_amount_label = Label.new()
+    culture_amount_label.text = "%s: %d" % [name, int(round(amount))]
+    culture_amount_label.mouse_filter = Control.MOUSE_FILTER_PASS
+    culture_list.add_child(culture_amount_label)
+
+    var income_sources := CityData.get_entertainment_income_sources()
+    if not income_sources.is_empty():
+        culture_list.add_child(_culture_group_header(tr("Income")))
+        for source in income_sources:
+            _culture_flow_row(str(source), float(income_sources[source]), true)
+    var expense_sources := CityData.get_entertainment_expense_sources()
+    if not expense_sources.is_empty():
+        culture_list.add_child(_culture_group_header(tr("Expense")))
+        for source in expense_sources:
+            _culture_flow_row(str(source), float(expense_sources[source]), false)
+
+# Updates the texts of the culture rows in place. If the set of the sources has changed (a future
+# mechanic adds a source), the rows are rebuilt instead.
+func _update_culture_values() -> void:
+    if culture_list == null or not is_instance_valid(culture_list):
+        return
+    var income_sources := CityData.get_entertainment_income_sources()
+    var expense_sources := CityData.get_entertainment_expense_sources()
+    if not _same_source_keys(culture_income_row_labels, income_sources) \
+            or not _same_source_keys(culture_expense_row_labels, expense_sources):
+        _clear_list(culture_list)
+        _fill_culture_section()
+        return
+    if culture_amount_label != null and is_instance_valid(culture_amount_label):
+        var amount := CityData.get_entertainment_amount()
+        var name := GameData.get_product_name(CityData.ENTERTAINMENT_PRODUCT_ID)
+        culture_amount_label.text = "%s: %d" % [name, int(round(amount))]
+    for source in income_sources:
+        var lbl: Label = culture_income_row_labels.get(str(source))
+        if lbl != null and is_instance_valid(lbl):
+            lbl.text = "%s: +%s" % [_source_label(str(source)), _format_flow_rate(float(income_sources[source]))]
+    for source in expense_sources:
+        var lbl: Label = culture_expense_row_labels.get(str(source))
+        if lbl != null and is_instance_valid(lbl):
+            lbl.text = "%s: -%s" % [_source_label(str(source)), _format_flow_rate(float(expense_sources[source]))]
+
+# A group header of the culture section, styled like the group headers of the effects tab.
+func _culture_group_header(text: String) -> Label:
+    var header := Label.new()
+    header.text = text
+    header.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
+    return header
+
+# The display label of an entertainment source: the service rows carry a plain English key
+# (City, Citizens), while the entities carry a language-independent identifier (@bld:theater)
+# that GameData resolves to the localized name.
+func _source_label(source: String) -> String:
+    if source.begins_with("@"):
+        return GameData.get_source_display_name(source)
+    return tr(source)
+
+# A row of one source of the flow: the source name and its signed rate. The label is kept in
+# culture_income_row_labels / culture_expense_row_labels for an in-place update.
+func _culture_flow_row(source: String, amount: float, is_income: bool) -> void:
+    var label := Label.new()
+    var rate := _format_flow_rate(amount)
+    label.text = ("%s: +%s" % [_source_label(source), rate]) if is_income \
+            else ("%s: -%s" % [_source_label(source), rate])
+    label.add_theme_color_override("font_color",
+            UI_THEME.color("income") if is_income else UI_THEME.color("expense"))
+    label.mouse_filter = Control.MOUSE_FILTER_PASS
+    culture_list.add_child(label)
+    if is_income:
+        culture_income_row_labels[source] = label
+    else:
+        culture_expense_row_labels[source] = label
+
+# Formats a flow rate as a whole number when it is one, otherwise with one decimal.
+func _format_flow_rate(value: float) -> String:
+    return str(int(round(value))) if is_equal_approx(value, round(value)) else "%.1f" % value
+
+# True when the stored rows show exactly the given sources (the same keys, regardless of order).
+func _same_source_keys(stored: Dictionary, fresh: Dictionary) -> bool:
+    if stored.size() != fresh.size():
+        return false
+    for key in stored:
+        if not fresh.has(key):
+            return false
+    return true

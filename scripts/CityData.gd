@@ -372,6 +372,29 @@ var science_buildings_rate_per_sec: float = 0.0
 # Before the first tick — an empty dictionary (the tooltip shows only the base).
 var science_breakdown: Dictionary = {}
 
+# --- THE ENTERTAINMENT (culture) ---
+# The culture of the city: a pool the citizens consume, shown on the tab "Resources" in the
+# section "Culture and entertainment". Unlike science, entertainment accumulates into a stored
+# amount (entertainment_amount); only its flows are recomputed per tick, as a breakdown by
+# source for the display. The base income is the city's own culture (game_balance.json).
+const ENTERTAINMENT_PRODUCT_ID := "entertainment"
+# The entertainment one citizen writes off per tick.
+const ENTERTAINMENT_PER_CITIZEN: float = 1.0
+# The source names are English and are translated where they are drawn (resources_tab.gd), like
+# the treasury types (TAX_INCOME_TYPE): the keys of the breakdown must stay stable across languages.
+const ENTERTAINMENT_SOURCE_CITY: String = "City"
+const ENTERTAINMENT_SOURCE_CITIZENS: String = "Citizens"
+# The amount of the entertainment currently accumulated by the city. Saved with the city.
+var entertainment_amount: float = 0.0
+# The inflow/outflow per tick, by source: English label -> units/sec. Rebuilt every tick in
+# _tick_entertainment() and read by the section "Culture and entertainment".
+var entertainment_income_sources: Dictionary = {}
+var entertainment_expense_sources: Dictionary = {}
+# The contribution of the working entertainment buildings to the income, by source (English
+# building label -> units/sec). It is filled during the building loop of do_tick() and then
+# merged into entertainment_income_sources by _tick_entertainment().
+var entertainment_buildings_income: Dictionary = {}
+
 # The share of the poll tax added by staffed Tax Yards. One virtual unit of "coinage" of the
 # recipe "tax_collection" is +1% of the tax. It is recalculated from scratch in do_tick()
 # before the taxes are collected, so the collection and the tooltip of the treasury use the
@@ -434,6 +457,10 @@ func setup():
     research_science_accumulated = 0.0
     science_buildings_rate_per_sec = 0.0
     science_breakdown = {}
+    entertainment_amount = 0.0
+    entertainment_income_sources = {}
+    entertainment_expense_sources = {}
+    entertainment_buildings_income = {}
     tax_collector_share = 0.0
     current_era_index = 0
     last_research_messages = []
@@ -1896,6 +1923,7 @@ func do_tick():
     # science_breakdown.
     science_buildings_rate_per_sec = 0.0
     var science_breakdown_buildings: Array = []
+    entertainment_buildings_income.clear()
     tax_collector_share = 0.0
     builder_construction_share = 0.0
 
@@ -2066,6 +2094,18 @@ func do_tick():
                 }
                 science_breakdown_buildings.append(science_bld_entry)
 
+            # --- THE RECIPE "ENTERTAINMENT": the culture of the city ---
+            # A working cultural building adds its fixed yield (additional_yield.entertainment)
+            # to the city's entertainment income, like the science buildings add to research.
+            # The recipe is only a pass (see data/crafts/pseudo.json); the contributions are
+            # merged into the pool and the breakdown by _tick_entertainment().
+            if recipe_id == "entertainment":
+                var building_fixed := float(GameData.get_building_additional_yield(
+                        bld.get("id", "")).get("entertainment", 0))
+                entertainment_buildings_income[building_source] = \
+                        entertainment_buildings_income.get(building_source, 0.0) \
+                        + building_fixed * output_multiplier
+
             # --- THE VIRTUAL YIELDS OF THE RECIPE (data/crafts/pseudo.json) ---
             # Some recipes produce no good at all: their display_result holds a virtual product
             # instead (data/products/pseudo.json, "virtual"). The container never puts such a
@@ -2174,6 +2214,11 @@ func do_tick():
             record_consumption_source(pid, GameData.SRC_POP_FOOD, to_take)
             remaining -= to_take
 
+    # --- THE ENTERTAINMENT: the city's culture and what the citizens consume ---
+    # The pool and the flows are updated here, after the food and before the taxes, so the
+    # citizen count is the one of this tick (the growth/decline shows up from the next tick).
+    _tick_entertainment()
+
     # --- THE TAXES: every citizen pays the base tax into the treasury on every tick ---
     # The order matters: the collection goes AFTER the consumption of the food and BEFORE
     # _check_population_change() — the tax for the tick is paid by those who lived in this tick
@@ -2204,6 +2249,35 @@ func _planned_food_production_per_sec() -> int:
             else:
                 total += amount
     return int(round(total))
+
+# The culture of the city: the base growth of the city itself + the entertainment the citizens
+# consume. The amount is a stored pool; the flows are rebuilt per tick so the breakdown on the
+# tab "Resources" (section "Culture and entertainment") always shows the current sources.
+func _tick_entertainment() -> void:
+    var income_sources: Dictionary = {
+        ENTERTAINMENT_SOURCE_CITY: float(GameData.game_balance.get("entertainment_base_growth", 10))
+    }
+    for source in entertainment_buildings_income:
+        income_sources[source] = income_sources.get(source, 0.0) + entertainment_buildings_income[source]
+    entertainment_income_sources = income_sources
+    var expense := float(total_population) * ENTERTAINMENT_PER_CITIZEN
+    entertainment_expense_sources = { ENTERTAINMENT_SOURCE_CITIZENS: expense }
+    var total_income := 0.0
+    for value in income_sources.values():
+        total_income += float(value)
+    entertainment_amount = maxf(0.0, entertainment_amount + total_income - expense)
+
+# The current amount of the entertainment accumulated by the city.
+func get_entertainment_amount() -> float:
+    return entertainment_amount
+
+# The flow of the entertainment into the city per tick, by source (English label -> units/sec).
+func get_entertainment_income_sources() -> Dictionary:
+    return entertainment_income_sources
+
+# The flow of the entertainment the citizens consume per tick, by source (English label -> units/sec).
+func get_entertainment_expense_sources() -> Dictionary:
+    return entertainment_expense_sources
 
 func _check_population_change():
     var available_food = 0
