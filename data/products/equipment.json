@@ -1,6 +1,17 @@
 {
   "resources": [
     {
+      // Lutes, harps, fiddles and zithers from the instrument workshop: the working
+      // equipment of the musician, whatever string they are strung with.
+      "id": "string_instruments",
+      "price": 50,
+      "name": "String Instruments",
+      "type": "product",
+      "category": "equipment",
+      "unlock_tech": "art_patronage",
+      "icon": "string_instruments.png"
+    },
+    {
       // Paired stones dressed with furrows for grain mills and edge-runner stones for oil presses.
       "id": "millstone",
       "price": 24,

@@ -1,0 +1,146 @@
+# Headless regression test for the musical instrument workshop and its string instruments:
+#   godot --headless --path . --script res://tests/test_instrument_workshop.gd
+#
+# Checks:
+#   1. The workshop opens with Patronage of the Arts and is staffed by the instrument maker.
+#   2. The mammals of the herd give guts at the slaughterhouse; the birds give none.
+#   3. Three recipes make the same string instruments: gut strings from the start, silk
+#      strings after Sericulture and metal strings of any drawn metal after Wire Drawing.
+#   4. Every recipe completes a cycle in the workshop from its own string material.
+#   5. The musicians of the odeon wear the instruments out for a production bonus.
+extends SceneTree
+
+const WATCHDOG = preload("res://tests/watchdog.gd")
+const BUILDING_ID := "instrument_workshop"
+const PRODUCT_ID := "string_instruments"
+const GUTS_ID := "guts"
+const STRING_METALS := ["copper", "bronze", "brass", "iron", "steel", "silver", "gold"]
+
+var _failed := false
+
+func _initialize() -> void:
+    WATCHDOG.arm(self)
+    call_deferred("_run")
+
+func _run() -> void:
+    var gd = root.get_node("GameData")
+    gd.load_all_data()
+    var city = root.get_node("CityData")
+    city.setup()
+
+    _test_building(gd)
+    _test_guts(gd)
+    _test_recipes(gd, city)
+    _test_consumption(gd)
+
+    WATCHDOG.report_skipped()
+    print("INSTRUMENT WORKSHOP TEST FAILED" if _failed else "INSTRUMENT WORKSHOP TEST OK")
+    quit(1 if _failed else 0)
+
+func _test_building(gd: Node) -> void:
+    var building: Dictionary = gd.get_building_data(BUILDING_ID)
+    _check(not building.is_empty(), "the instrument workshop exists")
+    _check(str(building.get("unlock_tech", "")) == "art_patronage",
+        "the instrument workshop opens with Patronage of the Arts")
+    _check(str(building.get("profession", "")) == "instrument_maker",
+        "the instrument maker works in the workshop")
+    _check(not gd.get_profession("instrument_maker").is_empty(), "the instrument maker profession exists")
+    _check(building.get("default_recipes", []).has(PRODUCT_ID), "the workshop starts on gut-strung instruments")
+    var icons = root.get_node("IconRegistry")
+    _check(icons.get_texture(str(building.get("icon", ""))) != null, "the instrument workshop icon loads")
+
+    var product: Dictionary = gd.products.get(PRODUCT_ID, {})
+    _check(not product.is_empty(), "the string instruments are a product")
+    _check(str(product.get("unlock_tech", "")) == "art_patronage",
+        "the string instruments are available with Patronage of the Arts")
+
+func _test_guts(gd: Node) -> void:
+    var guts: Dictionary = gd.products.get(GUTS_ID, {})
+    _check(not guts.is_empty() and str(guts.get("category", "")) == "material", "guts are a material")
+    for recipe_id in ["beef", "mutton", "goat_meat", "horse_meat", "pork", "venison",
+            "camel_meat", "llama_meat", "alpaca_meat"]:
+        var recipe: Dictionary = gd.find_craft(recipe_id)
+        _check(int(recipe.get("result", {}).get(GUTS_ID, 0)) > 0, "butchering gives guts: " + recipe_id)
+    for recipe_id in ["chicken_meat", "turkey_meat", "duck_meat", "goose_meat", "pigeon_meat"]:
+        var recipe: Dictionary = gd.find_craft(recipe_id)
+        _check(not recipe.is_empty() and not recipe.get("result", {}).has(GUTS_ID),
+            "the birds give no guts: " + recipe_id)
+    var instrument_price := float(gd.products.get(PRODUCT_ID, {}).get("price", 0))
+    _check(float(guts.get("price", 0)) < instrument_price, "an instrument is worth more than its guts")
+
+func _test_recipes(gd: Node, city: Node) -> void:
+    var expected := {
+        PRODUCT_ID: {"tech": "art_patronage", "inputs": {"planks": 20, GUTS_ID: 20}},
+        "string_instruments_silk": {"tech": "sericulture", "inputs": {"planks": 20, "silk": 5}},
+        "string_instruments_metal": {"tech": "wire_drawing", "inputs": {"planks": 20, "iron": 5}},
+    }
+    var count := 0
+    for recipe in gd.crafts:
+        if int(recipe.get("result", {}).get(PRODUCT_ID, 0)) > 0:
+            count += 1
+            _check(recipe.get("produced_in", []) == [BUILDING_ID],
+                "the string instruments are made only in the workshop: " + str(recipe.get("id", "")))
+    _check(count == 3, "three recipes make string instruments (got %d)" % count)
+
+    for recipe_id in expected:
+        var recipe: Dictionary = gd.find_craft(recipe_id)
+        _check(not recipe.is_empty(), "the recipe exists: " + recipe_id)
+        if recipe.is_empty():
+            continue
+        _check(str(recipe.get("unlock_tech", "")) == str(expected[recipe_id]["tech"]),
+            "the recipe keeps its gate: " + recipe_id)
+        _check(_ingredient_ids(recipe.get("resources", {})).has("planks"), "the body is wooden: " + recipe_id)
+        _test_cycle(city, recipe, expected[recipe_id]["inputs"], recipe_id)
+
+    var metal: Dictionary = gd.find_craft("string_instruments_metal")
+    var metals: Array = _ingredient_ids(metal.get("resources", {}))
+    for metal_id in STRING_METALS:
+        _check(metals.has(metal_id), "metal strings can be drawn from " + metal_id)
+        _check(not gd.products.get(metal_id, {}).is_empty(), "the string metal is a product: " + metal_id)
+    _test_cycle(city, metal, {"planks": 20, "gold": 5}, "string_instruments_metal (gold)")
+
+func _test_consumption(gd: Node) -> void:
+    var found := false
+    for rule in gd.consumption_rules:
+        if str(rule.get("resource", "")) != PRODUCT_ID:
+            continue
+        if not rule.get("profession", []).has("musician"):
+            continue
+        found = true
+        _check(float(rule.get("production_bonus", 0)) > 0.0, "the instruments improve the concerts")
+    _check(found, "the musicians of the odeon use string instruments")
+
+func _test_cycle(city: Node, recipe: Dictionary, inputs: Dictionary, label: String) -> void:
+    city.city_storage.clear()
+    for pid in inputs:
+        city.add_to_storage(pid, inputs[pid], "common")
+    var container = load("res://scripts/craft_container.gd").new(recipe)
+    var result: Dictionary = container.tick(float(recipe.get("time", 1)), true, "best")
+    _check(bool(result.get("completed", false)), label + " completes a cycle")
+    var quantity := 0
+    for release in result.get("releases", []):
+        if str(release.get("pid", "")) == PRODUCT_ID:
+            quantity += int(release.get("amount", 0))
+    _check(quantity == int(recipe.get("result", {}).get(PRODUCT_ID, 0)), label + " releases its instruments")
+    for pid in inputs:
+        _check(int(city.get_storage_amount(pid)) == 0, label + " consumes " + str(pid))
+
+func _ingredient_ids(raw) -> Array:
+    var ids: Array = []
+    if raw is Dictionary:
+        return raw.keys()
+    if raw is Array:
+        for term in raw:
+            if term is Dictionary:
+                ids.append_array(term.keys())
+            elif term is Array:
+                for variant in term:
+                    if variant is Dictionary:
+                        ids.append_array(variant.keys())
+    return ids
+
+func _check(condition: bool, message: String) -> void:
+    if not condition:
+        _failed = true
+        push_error("ASSERT: " + message)
+        print("ASSERT FAILED: ", message)

@@ -451,6 +451,13 @@
       "description": "Gives concerts in the odeon, adding to the city's entertainment."
     },
     {
+      "id": "instrument_maker",
+      "flavor": "Stringed instruments are found across the world, from the harps of Mesopotamia and Egypt to the zithers of China and the lutes of Persia. The instrument maker bends and carves the wood, glues the sound box and strings it with gut, silk or metal, then tunes it by ear until it holds its pitch.",
+      "name": "Instrument Maker",
+      "icon": "profession_instrument_maker.png",
+      "description": "Builds string instruments from wood and gut, silk or metal strings."
+    },
+    {
       // The visual arts as a whole: the painter, the sculptor, the carver and the mosaicist
       // alike. The stage arts are the "performer" of the theater.
       "id": "artist",
