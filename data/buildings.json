@@ -1019,8 +1019,8 @@
     {
       "id": "instrument_workshop",
       "name": "Musical Instrument Workshop",
-      "description": "A workshop where string instruments are built for the city's musicians.",
-      "flavor": "A string instrument is a wooden sound box with strings stretched over it, and every tradition strung it with what it had: twisted gut for the lutes and harps of the Near East and the Mediterranean, silk for the zithers of China and Japan, drawn metal wire for later citterns and zithers. The workshop shapes and glues the wood, then strings and tunes each instrument for the musicians of the odeon.",
+      "description": "A workshop where string and wind instruments are built for the city's musicians.",
+      "flavor": "A string instrument is a wooden sound box with strings stretched over it, and every tradition strung it with what it had: twisted gut for the lutes and harps of the Near East and the Mediterranean, silk for the zithers of China and Japan, drawn metal wire for later citterns and zithers. Wind instruments are older still: flutes of wood, reed and bamboo, ocarinas and whistles of fired clay, horns and trumpets of hammered metal. The workshop makes both kinds for the musicians of the odeon.",
       "work_cost": 45,
       "maintenance_cost": 8.0,
       "additional_cost": [ { "planks": 100 }, { "@processed_construction_materials": 50 } ],
