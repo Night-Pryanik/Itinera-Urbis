@@ -104,6 +104,50 @@
       "time": 12.0,
       "unlock_tech": "metallurgy",
       "description": "Hammers trumpets and horns out of sheet metal."
+    },
+    {
+      // The percussion instruments of the instrument maker: something struck by the hand
+      // or a stick. All three recipes give the same instruments: wooden clappers, slit
+      // drums and woodblocks from the start, drums with a leather head on a wooden shell
+      // after Leatherworking, and cast or hammered gongs, cymbals and bells after Metallurgy.
+      "id": "percussion_instruments",
+      "name": "Percussion Instruments (wood)",
+      "produced_in": [ "instrument_workshop" ],
+      "resources": { "planks": 20 },
+      "result": { "percussion_instruments": 10 },
+      "time": 10.0,
+      "unlock_tech": "art_patronage",
+      "description": "Carves clappers, slit drums and woodblocks out of wooden planks."
+    },
+    {
+      "id": "percussion_instruments_leather",
+      "name": "Percussion Instruments (leather)",
+      "produced_in": [ "instrument_workshop" ],
+      "resources": { "planks": 10, "leather": 10 },
+      "result": { "percussion_instruments": 10 },
+      "time": 8.0,
+      "unlock_tech": "leatherworking",
+      "description": "Stretches leather heads over wooden shells into drums and tambourines."
+    },
+    {
+      // Gongs, cymbals and bells ring from the hard metals: copper and the bronze and brass
+      // of the bell founders, and iron and steel for the cowbell and the triangle.
+      "id": "percussion_instruments_metal",
+      "name": "Percussion Instruments (metal)",
+      "produced_in": [ "instrument_workshop" ],
+      "resources": [
+        [
+          { "copper": 5 },
+          { "bronze": 5 },
+          { "brass": 5 },
+          { "iron": 5 },
+          { "steel": 5 }
+        ]
+      ],
+      "result": { "percussion_instruments": 10 },
+      "time": 12.0,
+      "unlock_tech": "metallurgy",
+      "description": "Casts and hammers gongs, cymbals and bells out of metal."
     }
   ]
 }

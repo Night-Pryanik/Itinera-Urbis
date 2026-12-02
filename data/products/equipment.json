@@ -23,6 +23,17 @@
       "icon": "wind_instruments.png"
     },
     {
+      // Drums, tambourines, gongs, cymbals and clappers from the instrument workshop: the
+      // third kind of the musician's working equipment, whatever they are made of.
+      "id": "percussion_instruments",
+      "price": 35,
+      "name": "Percussion Instruments",
+      "type": "product",
+      "category": "equipment",
+      "unlock_tech": "art_patronage",
+      "icon": "percussion_instruments.png"
+    },
+    {
       // Paired stones dressed with furrows for grain mills and edge-runner stones for oil presses.
       "id": "millstone",
       "price": 24,

@@ -452,10 +452,10 @@
     },
     {
       "id": "instrument_maker",
-      "flavor": "Musical instruments are found across the world, from the harps of Mesopotamia and Egypt to the zithers of China, the lutes of Persia, the bamboo flutes of India and the clay ocarinas of the Americas. The instrument maker carves and glues the wood and strings it with gut, silk or metal, bores flutes from wood and reed, fires clay whistles and hammers metal horns, then tunes each instrument by ear.",
+      "flavor": "Musical instruments are found across the world, from the harps of Mesopotamia and Egypt to the zithers of China, the lutes of Persia, the bamboo flutes of India and the clay ocarinas of the Americas. The instrument maker carves and glues the wood and strings it with gut, silk or metal, bores flutes from wood and reed, fires clay whistles, hammers metal horns and gongs and stretches leather over drums, then tunes each instrument by ear.",
       "name": "Instrument Maker",
       "icon": "profession_instrument_maker.png",
-      "description": "Builds string and wind instruments from wood, gut, silk, reed, clay or metal."
+      "description": "Builds string, wind and percussion instruments from wood, gut, silk, reed, clay, leather or metal."
     },
     {
       // The visual arts as a whole: the painter, the sculptor, the carver and the mosaicist

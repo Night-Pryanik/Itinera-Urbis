@@ -3482,8 +3482,8 @@ msgid "A workshop where artists paint pictures and carve sculptures for the city
 msgstr "Мастерская, где художники пишут картины и ваяют скульптуры для города."
 
 msgctxt "buildings.description"
-msgid "A workshop where string and wind instruments are built for the city's musicians."
-msgstr "Мастерская, где делают струнные и духовые инструменты для музыкантов города."
+msgid "A workshop where string, wind and percussion instruments are built for the city's musicians."
+msgstr "Мастерская, где делают струнные, духовые и ударные инструменты для музыкантов города."
 
 msgctxt "buildings.description"
 msgid "An alembic stills fragrant waters and oils, while benches and vats blend perfumes and incense at a larger scale."
@@ -3770,8 +3770,8 @@ msgid "A soap works runs the same boiling vats as the house, but it adds the sal
 msgstr "Мыловарня ведёт те же варочные чаны, что и дом, но добавляет этап высаливания: рассол разбивает массу на плотный творожистый сгусток мыла, всплывающий над отработанным щёлоком, так что мастер поднимает твёрдые сухие бруски вместо мягкой пасты. Отдельные чаны и солевые баки позволяют вести несколько партий рядом, превращая домашнюю стирку в постоянное ремесло."
 
 msgctxt "buildings.flavor"
-msgid "A string instrument is a wooden sound box with strings stretched over it, and every tradition strung it with what it had: twisted gut for the lutes and harps of the Near East and the Mediterranean, silk for the zithers of China and Japan, drawn metal wire for later citterns and zithers. Wind instruments are older still: flutes of wood, reed and bamboo, ocarinas and whistles of fired clay, horns and trumpets of hammered metal. The workshop makes both kinds for the musicians of the odeon."
-msgstr "Струнный инструмент — это деревянный резонатор с натянутыми над ним струнами, и каждая традиция натягивала то, что имела: кручёные кишки — на лютни и арфы Ближнего Востока и Средиземноморья, шёлк — на цитры Китая и Японии, тянутую металлическую проволоку — на поздние цистры и цитры. Духовые инструменты ещё древнее: флейты из дерева, тростника и бамбука, окарины и свистульки из обожжённой глины, рога и трубы из кованого металла. Мастерская делает и те, и другие для музыкантов одеона."
+msgid "A string instrument is a wooden sound box with strings stretched over it, and every tradition strung it with what it had: twisted gut for the lutes and harps of the Near East and the Mediterranean, silk for the zithers of China and Japan, drawn metal wire for later citterns and zithers. Wind instruments are older still: flutes of wood, reed and bamboo, ocarinas and whistles of fired clay, horns and trumpets of hammered metal. Percussion is the oldest of all: wooden clappers and slit drums, drums with a leather head, bronze gongs and cymbals. The workshop makes all three kinds for the musicians of the odeon."
+msgstr "Струнный инструмент — это деревянный резонатор с натянутыми над ним струнами, и каждая традиция натягивала то, что имела: кручёные кишки — на лютни и арфы Ближнего Востока и Средиземноморья, шёлк — на цитры Китая и Японии, тянутую металлическую проволоку — на поздние цистры и цитры. Духовые инструменты ещё древнее: флейты из дерева, тростника и бамбука, окарины и свистульки из обожжённой глины, рога и трубы из кованого металла. Ударные — древнее всех: деревянные трещотки и щелевые барабаны, барабаны с кожаной мембраной, бронзовые гонги и тарелки. Мастерская делает все три вида для музыкантов одеона."
 
 msgctxt "buildings.flavor"
 msgid "A tall shaft furnace reaches the temperature at which iron melts, so the metal can be tapped as a liquid and cast. It needs a steady blast of air, a charge of ore and flux, and a furnace that stands repeated heat. The blast furnace turns iron from a craft material into a bulk one."
@@ -4717,6 +4717,10 @@ msgid "Calcines gypsum or alabaster into fine setting plaster for moulds and stu
 msgstr "Обжигает гипс или алебастр в схватывающийся строительный гипс для форм и отделки."
 
 msgctxt "crafts.description"
+msgid "Carves clappers, slit drums and woodblocks out of wooden planks."
+msgstr "Вырезает трещотки, щелевые барабаны и деревянные коробочки из досок."
+
+msgctxt "crafts.description"
 msgid "Casts a bronze disc and polishes its face into a reflecting surface."
 msgstr "Отливает бронзовый диск и полирует его поверхность до зеркального блеска."
 
@@ -4727,6 +4731,10 @@ msgstr "Отливает и гравирует тонкие латунные п�
 msgctxt "crafts.description"
 msgid "Casts and engraves graduated bronze calipers, dividers and geared dials."
 msgstr "Отливает и гравирует градуированные бронзовые штангенциркули, циркули и зубчатые лимбы."
+
+msgctxt "crafts.description"
+msgid "Casts and hammers gongs, cymbals and bells out of metal."
+msgstr "Отливает и выковывает из металла гонги, тарелки и колокольчики."
 
 msgctxt "crafts.description"
 msgid "Casts molten iron into thick-walled cauldrons, kettles and skillets."
@@ -5427,6 +5435,10 @@ msgstr "Перегоняет с паром лепестки роз или соц
 msgctxt "crafts.description"
 msgid "Steeps copper over vinegar vapour and scrapes off vivid blue-green verdigris."
 msgstr "Выдерживает медь над парами уксуса и соскабливает яркую сине-зелёную ярь-медянку."
+
+msgctxt "crafts.description"
+msgid "Stretches leather heads over wooden shells into drums and tambourines."
+msgstr "Натягивает кожаные мембраны на деревянные обечайки, делая барабаны и бубны."
 
 msgctxt "crafts.description"
 msgid "Sublimes salt and hearth soot in sealed vessels into white sal ammoniac."
@@ -6187,6 +6199,18 @@ msgstr "Пергамент"
 msgctxt "crafts.name"
 msgid "Pearl Jewelry"
 msgstr "Украшения из жемчуга"
+
+msgctxt "crafts.name"
+msgid "Percussion Instruments (leather)"
+msgstr "Ударные инструменты (кожа)"
+
+msgctxt "crafts.name"
+msgid "Percussion Instruments (metal)"
+msgstr "Ударные инструменты (металл)"
+
+msgctxt "crafts.name"
+msgid "Percussion Instruments (wood)"
+msgstr "Ударные инструменты (дерево)"
 
 msgctxt "crafts.name"
 msgid "Perfume"
@@ -7205,8 +7229,8 @@ msgid "Boils oils, alkali and resin into soap."
 msgstr "Варит мыло из масел, щёлочи и смолы."
 
 msgctxt "professions.description"
-msgid "Builds string and wind instruments from wood, gut, silk, reed, clay or metal."
-msgstr "Делает струнные и духовые инструменты из дерева, кишок, шёлка, тростника, глины или металла."
+msgid "Builds string, wind and percussion instruments from wood, gut, silk, reed, clay, leather or metal."
+msgstr "Делает струнные, духовые и ударные инструменты из дерева, кишок, шёлка, тростника, глины, кожи или металла."
 
 msgctxt "professions.description"
 msgid "Burns wood or bamboo into charcoal."
@@ -7561,8 +7585,8 @@ msgid "Music has been played in every society, on instruments of bone, wood, str
 msgstr "Музыка звучала в каждом обществе — на инструментах из кости, дерева, струн и латуни. Одеон — крытый зал, построенный для слушания, где игра музыканта сразу достигает всего города. Музыкант пополняет развлечения города концертами."
 
 msgctxt "professions.flavor"
-msgid "Musical instruments are found across the world, from the harps of Mesopotamia and Egypt to the zithers of China, the lutes of Persia, the bamboo flutes of India and the clay ocarinas of the Americas. The instrument maker carves and glues the wood and strings it with gut, silk or metal, bores flutes from wood and reed, fires clay whistles and hammers metal horns, then tunes each instrument by ear."
-msgstr "Музыкальные инструменты известны по всему миру — от арф Месопотамии и Египта до цитр Китая, лютен Персии, бамбуковых флейт Индии и глиняных окарин Америки. Мастер музыкальных инструментов вырезает и склеивает дерево и натягивает на него струны из кишок, шёлка или металла, сверлит флейты из дерева и тростника, обжигает глиняные свистульки и выковывает металлические рога, а затем настраивает каждый инструмент на слух."
+msgid "Musical instruments are found across the world, from the harps of Mesopotamia and Egypt to the zithers of China, the lutes of Persia, the bamboo flutes of India and the clay ocarinas of the Americas. The instrument maker carves and glues the wood and strings it with gut, silk or metal, bores flutes from wood and reed, fires clay whistles, hammers metal horns and gongs and stretches leather over drums, then tunes each instrument by ear."
+msgstr "Музыкальные инструменты известны по всему миру — от арф Месопотамии и Египта до цитр Китая, лютен Персии, бамбуковых флейт Индии и глиняных окарин Америки. Мастер музыкальных инструментов вырезает и склеивает дерево и натягивает на него струны из кишок, шёлка или металла, сверлит флейты из дерева и тростника, обжигает глиняные свистульки, выковывает металлические рога и гонги, натягивает кожу на барабаны, а затем настраивает каждый инструмент на слух."
 
 msgctxt "professions.flavor"
 msgid "Once metal could be won from ore, shaping it by hammering followed almost everywhere: smiths in Africa, Asia, Europe and the Americas forged tools, weapons and ornaments at a charcoal hearth. The craft demanded judgement of heat and hammer blow, and it absorbed new metals as they arrived — bronze, iron, steel, brass. Smiths often doubled as repairers and traders, their portable skill travelling with caravans and settlements. Mechanised rolling and casting later took over bulk production, yet hand forging persisted where a strong, custom piece was needed."
@@ -9115,6 +9139,10 @@ msgstr "Торф"
 msgctxt "resources.name"
 msgid "Pen Shell"
 msgstr "Пинна (виссонный моллюск)"
+
+msgctxt "resources.name"
+msgid "Percussion Instruments"
+msgstr "Ударные инструменты"
 
 msgctxt "resources.name"
 msgid "Perfume"
