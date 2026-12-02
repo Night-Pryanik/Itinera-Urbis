@@ -167,22 +167,22 @@ text = "Resource list"
 layout_mode = 0
 offset_left = 4.0
 offset_top = 32.0
-offset_right = 76.0
-offset_bottom = 66.0
+offset_right = 174.0
+offset_bottom = 86.0
 theme_override_constants/separation = 4
 
 [node name="StorageButton" type="Button" parent="ContentPanel/ResourcesPanel/SectionsBar" unique_id=1900000302]
-custom_minimum_size = Vector2(36, 34)
+custom_minimum_size = Vector2(54, 54)
 layout_mode = 2
 tooltip_text = "Storage"
 
 [node name="TamedButton" type="Button" parent="ContentPanel/ResourcesPanel/SectionsBar" unique_id=1900000303]
-custom_minimum_size = Vector2(36, 34)
+custom_minimum_size = Vector2(54, 54)
 layout_mode = 2
 tooltip_text = "Tamed resources"
 
 [node name="CultureButton" type="Button" parent="ContentPanel/ResourcesPanel/SectionsBar" unique_id=1900000311]
-custom_minimum_size = Vector2(36, 34)
+custom_minimum_size = Vector2(54, 54)
 layout_mode = 2
 tooltip_text = "Culture and Entertainment"
 
@@ -191,7 +191,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 70.0
+offset_top = 90.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -209,7 +209,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 70.0
+offset_top = 90.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -227,7 +227,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 70.0
+offset_top = 90.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -373,12 +373,12 @@ layout_mode = 2
 theme_override_constants/separation = 4
 
 [node name="DealsButton" type="Button" parent="ContentPanel/TradePanel/Split/ExternalPlate/ExternalPanel/SectionsBar" unique_id=1900000211]
-custom_minimum_size = Vector2(36, 34)
+custom_minimum_size = Vector2(54, 54)
 layout_mode = 2
 tooltip_text = "Trade deals"
 
 [node name="PartnersButton" type="Button" parent="ContentPanel/TradePanel/Split/ExternalPlate/ExternalPanel/SectionsBar" unique_id=1900000212]
-custom_minimum_size = Vector2(36, 34)
+custom_minimum_size = Vector2(54, 54)
 layout_mode = 2
 tooltip_text = "Trade partners"
 

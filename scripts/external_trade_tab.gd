@@ -1243,8 +1243,8 @@ func _fill_list(container: Node, rows: Array, empty_text: String) -> void:
 
 func _setup_icons() -> void:
     var icons := [
-        {"button": _button_of(section_buttons, SECTION_DEALS), "icon": ICON_SECTION_DEALS, "size": 30},
-        {"button": _button_of(section_buttons, SECTION_PARTNERS), "icon": ICON_SECTION_PARTNERS, "size": 30},
+        {"button": _button_of(section_buttons, SECTION_DEALS), "icon": ICON_SECTION_DEALS, "size": 50},
+        {"button": _button_of(section_buttons, SECTION_PARTNERS), "icon": ICON_SECTION_PARTNERS, "size": 50},
     ]
     for entry in deals_sort_buttons:
         icons.append({"button": entry["button"], "icon": _sort_icon(str(entry["key"])), "size": 22})

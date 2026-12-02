@@ -31,7 +31,7 @@ const SECTION_CULTURE := "culture"
 
 # The icons of the section buttons. They are taken from the common registry
 # IconRegistry (autoload), the same way the buttons of the foreign trade take theirs.
-const ICON_SECTION_STORAGE := "new_resource.png"
+const ICON_SECTION_STORAGE := "resource.png"
 const ICON_SECTION_TAMED := "animal_husbandry.png"
 const ICON_SECTION_CULTURE := "entertainment.png"
 
@@ -118,12 +118,12 @@ func setup(panel: Control, helpers: Node):
     _connect_section_buttons()
     _switch_section(active_section)
 
-# The icons of the section buttons — the same size as the icons of the section
-# buttons of the foreign trade.
+# The icons of the section buttons — sized for the larger 54x54 section buttons
+# of the resources tab (50 px leaves a small margin inside the button).
 func _setup_section_icons() -> void:
-    _set_button_icon(_button_of(SECTION_STORAGE), ICON_SECTION_STORAGE, 30)
-    _set_button_icon(_button_of(SECTION_TAMED), ICON_SECTION_TAMED, 30)
-    _set_button_icon(_button_of(SECTION_CULTURE), ICON_SECTION_CULTURE, 30)
+    _set_button_icon(_button_of(SECTION_STORAGE), ICON_SECTION_STORAGE, 50)
+    _set_button_icon(_button_of(SECTION_TAMED), ICON_SECTION_TAMED, 50)
+    _set_button_icon(_button_of(SECTION_CULTURE), ICON_SECTION_CULTURE, 50)
 
 func _set_button_icon(button: Button, icon_name: String, max_size: int) -> void:
     if button == null or not is_instance_valid(button):
