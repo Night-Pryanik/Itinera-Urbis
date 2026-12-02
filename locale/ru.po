@@ -3462,7 +3462,7 @@ msgid "A roofed hall where musicians give concerts for the city."
 msgstr "Крытый зал, где музыканты дают концерты для города."
 
 msgctxt "buildings.description"
-msgid "A stage where artists perform plays and entertain the citizens."
+msgid "A stage where performers act plays and entertain the citizens."
 msgstr "Сцена, где артисты играют спектакли и развлекают жителей."
 
 msgctxt "buildings.description"
@@ -3478,8 +3478,8 @@ msgid "A workshop for twisting ropes and cables."
 msgstr "Мастерская, где свивают канаты и тросы."
 
 msgctxt "buildings.description"
-msgid "A workshop where painters make works of art for the city."
-msgstr "Мастерская, где художники создают произведения искусства для города."
+msgid "A workshop where artists paint pictures and carve sculptures for the city."
+msgstr "Мастерская, где художники пишут картины и ваяют скульптуры для города."
 
 msgctxt "buildings.description"
 msgid "An alembic stills fragrant waters and oils, while benches and vats blend perfumes and incense at a larger scale."
@@ -3750,10 +3750,6 @@ msgid "A market is a place where goods change hands regularly rather than by cha
 msgstr "Рынок — место, где товары меняют хозяина регулярно, а не при случайной встрече. Такие места встреч есть в каждом земледельческом обществе — от нагорий Америки до речных городов Азии и Африки. Городской рынок превращает торговлю в постоянный институт."
 
 msgctxt "buildings.flavor"
-msgid "A painter's workshop holds easels, pigments and panels, and the work of turning them into durable images. Painting decorated walls and panels in traditions across the world, and a workshop gathered the trade in one place. The art workshop adds the painter's craft to the city's entertainment."
-msgstr "В мастерской художника есть мольберты, пигменты и доски — всё, что нужно, чтобы превращать их в долговечные изображения. Живопись украшала стены и доски в традициях по всему миру, а мастерская собирала ремесло в одном месте. Художественная мастерская добавляет труд художника к развлечениям города."
-
-msgctxt "buildings.flavor"
 msgid "A sail is a piece of cloth cut and reinforced so that the wind can pull a boat. The craft grew with sailing itself, in every region where boats moved people and goods, and later served the windmill as well. The sailmaker turns woven canvas into power."
 msgstr "Парус — кусок ткани, раскроенный и укреплённый так, чтобы ветер тянул судно. Ремесло росло вместе с плаванием в каждом краю, где суда возили людей и товары, а позже понадобилось и ветряной мельнице. Парусная мастерская превращает тканое полотно в силу."
 
@@ -3812,6 +3808,10 @@ msgstr "Деревянному судну нужны каркас, обшивк�
 msgctxt "buildings.flavor"
 msgid "An alembic — a still of a retort and a cooled receiver — draws a fragrant essence from a heated mash or a steeped herb by boiling and condensing it. It stood in the workshops of Alexandria and in the courts of the caliphate, and the same vapour could be passed through twice to come out purer. Where the scattered house mingled scents by hand, the workshop boils and condenses them, drawing more scent from less material. Separate stills and workbenches let several batches run side by side without waiting out one long cycle."
 msgstr "Аламбик — перегонный куб с ретортой и охлаждаемым приёмником — вытягивает ароматную эссенцию из подогретой массы или настоянной травы, кипятя и конденсируя её. Он стоял в мастерских Александрии и при дворах Халифата, и один и тот же пар можно было прогнать дважды, чтобы он вышел чище. Там, где разрозненный дом смешивал ароматы вручную, мастерская кипятит и конденсирует их, добывая больше запаха из меньшего количества материала. Отдельные перегонные кубы и верстаки позволяют вести несколько партий рядом, не дожидаясь окончания долгого цикла."
+
+msgctxt "buildings.flavor"
+msgid "An artist's workshop holds easels and pigments beside blocks of stone, chisels and modelling clay, and the work of turning them into durable images. Painting and sculpture decorated walls, halls and squares in traditions across the world, and a workshop gathered these crafts in one place. The art workshop adds the artist's craft to the city's entertainment."
+msgstr "В мастерской художника мольберты и пигменты соседствуют с каменными глыбами, резцами и глиной для лепки — всем, что нужно, чтобы превращать их в долговечные образы. Живопись и скульптура украшали стены, залы и площади в традициях по всему миру, а мастерская собирала эти ремёсла в одном месте. Художественная мастерская добавляет труд художника к развлечениям города."
 
 msgctxt "buildings.flavor"
 msgid "An odeon is a small, roofed hall built for listening, where a musician's playing reaches the whole town at once. Concert halls of this kind appeared in several traditions wherever music was performed for a gathered public. The odeon gives the city's musicians a stage of their own."
@@ -7273,12 +7273,12 @@ msgid "Makes dyes from natural materials."
 msgstr "Изготавливает красители из природных материалов."
 
 msgctxt "professions.description"
-msgid "Makes works of art in the workshop, adding to the city's entertainment."
-msgstr "Создаёт произведения искусства в мастерской, пополняя развлечения города."
+msgid "Paints pictures and carves sculptures in the art workshop, adding to the city's entertainment."
+msgstr "Пишет картины и ваяет скульптуры в художественной мастерской, пополняя развлечения города."
 
 msgctxt "professions.description"
-msgid "Performs plays on the stage of the theater, adding to the city's entertainment."
-msgstr "Играет спектакли на сцене театра, пополняя развлечения города."
+msgid "Performs on the stage of the theater, adding to the city's entertainment."
+msgstr "Выступает на сцене театра, пополняя развлечения города."
 
 msgctxt "professions.description"
 msgid "Reels silk from cocoons and makes silk cloth."
@@ -7361,8 +7361,8 @@ msgid "A watch is a machine that shrinks a tower clock into a pocket. The watchm
 msgstr "Часы — это машина, которая сжимает башенные часы в карман. Часовщик режет колёса, закаливает оси, сажает их в рубиновые подшипники и закрывает механизм хрусталем, выточенным из флинтгласа, который не царапается. Ремесло соединяет отделку ювелира с точностью мастера инструментов, и результат показывает время, где бы ни был владелец."
 
 msgctxt "professions.flavor"
-msgid "Actors and storytellers have entertained audiences wherever people gathered — in courts, marketplaces and purpose-built theatres. The performer's craft is voice, gesture and timing, turning a written play into a live event. In the town the artist performs on the stage of the theater, adding to the city's entertainment."
-msgstr "Актёры и рассказчики развлекали публику всюду, где собирались люди, — при дворах, на рыночных площадях и в специально выстроенных театрах. Ремесло исполнителя — это голос, жест и чувство момента, превращающие написанную пьесу в живое событие. В городе артист выступает на сцене театра, пополняя развлечения города."
+msgid "Actors, storytellers, dancers and acrobats have entertained audiences wherever people gathered — in courts, marketplaces and purpose-built theatres. The performer's craft is voice, gesture and timing, turning a story into a live event. In the town the performer takes the stage of the theater, adding to the city's entertainment."
+msgstr "Актёры, рассказчики, танцоры и акробаты развлекали публику всюду, где собирались люди, — при дворах, на рыночных площадях и в специально выстроенных театрах. Ремесло исполнителя — это голос, жест и чувство момента, превращающие историю в живое событие. В городе артист выходит на сцену театра, пополняя развлечения города."
 
 msgctxt "professions.flavor"
 msgid "Alchemists worked across continents: Chinese and Indian practitioners sought elixirs and transmutations, Hellenistic and Islamic scholars built a huge corpus of laboratory practice, and similar pursuits existed in other traditions. Much of practical chemistry grew out of this search, whatever its mystical goals.\n\nRetorts, alembics, gentle heat and careful weighing let them distil acids, solvents and salts. Recipes were guarded and often written obscurely, so knowledge moved through apprenticeship and trade. When the search for gold faded, the same skills fed pharmacy, metallurgy and the growing study of matter."
@@ -7501,8 +7501,8 @@ msgid "Organised taxation is as old as cities: ancient Egypt, Mesopotamia, China
 msgstr "Организованное налогообложение так же старо, как города: древний Египет, Месопотамия, Китай и государство инков вели переписи и взимали пошлины зерном, трудом или монетой. Сборщики подсчитывали домохозяйства и урожаи, определяли повинности и сдавали выручку в казну, нередко отдавая саму задачу откупщикам, оставлявшим себе долю. Способы менялись от бирок и папирусных свитков до узлов кипу в Андах. Потребность — надёжный учёт людей и продукта — пережила и смену валют, и смену режимов."
 
 msgctxt "professions.flavor"
-msgid "Painting decorates walls, panels and portable pictures in traditions across the world. The painter grinds pigments, mixes binders and lays colour onto a surface, making durable images. The art workshop turns the painter's craft into works the city values, adding to its entertainment."
-msgstr "Живопись украшает стены, доски и переносные картины в традициях по всему миру. Художник растирает пигменты, смешивает связующие и наносит цвет на поверхность, создавая долговечные изображения. Художественная мастерская превращает ремесло художника в работы, которые ценит город, пополняя его развлечения."
+msgid "Painters, sculptors, carvers and mosaicists made the images of their towns in traditions across the world: pictures on walls and panels, figures in stone, wood and clay. The artist grinds pigments and lays colour, or cuts the stone down to the figure hidden in the block. The art workshop turns these crafts into works the city values, adding to its entertainment."
+msgstr "Живописцы, скульпторы, резчики и мастера мозаики создавали образы своих городов в традициях по всему миру: картины на стенах и досках, фигуры из камня, дерева и глины. Художник растирает пигменты и кладёт цвет или отсекает от камня всё лишнее, освобождая скрытую в глыбе фигуру. Художественная мастерская превращает эти ремёсла в произведения, которые ценит город, пополняя его развлечения."
 
 msgctxt "professions.flavor"
 msgid "Paper was invented in China, where craftsmen beat mulberry and other fibres into pulp, suspended them in water and lifted thin sheets on a screened frame; the technique spread through Asia to the Islamic world and beyond. Makers cooked and macerated plant material, formed sheets, pressed and dried them, producing a cheap, light writing surface that gradually displaced costlier materials. Mills using water power and, later, machines for pulping and forming mass-produced paper transformed scale. The essential operation — fibre in water, sheet on a screen — remained unchanged for centuries."
@@ -7590,7 +7590,7 @@ msgstr "Все жители"
 
 msgctxt "professions.name"
 msgid "Artist"
-msgstr "Артист"
+msgstr "Художник"
 
 msgctxt "professions.name"
 msgid "Beekeeper"
@@ -7709,10 +7709,6 @@ msgid "Optician"
 msgstr "Оптик"
 
 msgctxt "professions.name"
-msgid "Painter"
-msgstr "Художник"
-
-msgctxt "professions.name"
 msgid "Paper Maker"
 msgstr "Бумагодел"
 
@@ -7723,6 +7719,10 @@ msgstr "Пергаментщик"
 msgctxt "professions.name"
 msgid "Peat Cutter"
 msgstr "Торфорез"
+
+msgctxt "professions.name"
+msgid "Performer"
+msgstr "Артист"
 
 msgctxt "professions.name"
 msgid "Perfumer"
@@ -10589,8 +10589,8 @@ msgid "Parchment became an important carrier of information in the ancient world
 msgstr "Пергамент стал важным носителем информации в древнем мире."
 
 msgctxt "technologies.flavor"
-msgid "Patrons who support artists and performers turn crafts into public entertainment. Where money has a standard measure, a wealthy city can keep theaters, odeons and painters' workshops running, letting the arts flourish."
-msgstr "Покровители, поддерживающие артистов и исполнителей, превращают ремёсла в публичное развлечение. Где деньги имеют общепринятую меру, богатый город может содержать театры, одеоны и мастерские художников, позволяя искусствам процветать."
+msgid "Patrons who support artists and performers turn crafts into public entertainment. Where money has a standard measure, a wealthy city can keep theaters, odeons and artists' workshops running, letting the arts flourish."
+msgstr "Покровители, поддерживающие художников и артистов, превращают ремёсла в публичное развлечение. Где деньги имеют общепринятую меру, богатый город может содержать театры, одеоны и мастерские художников, позволяя искусствам процветать."
 
 msgctxt "technologies.flavor"
 msgid "People have tracked the turning of the seasons since the earliest times, but only now has the calendar become a standard tool of management: precise planning of sowing, pruning and harvest let plantations reach their full potential."

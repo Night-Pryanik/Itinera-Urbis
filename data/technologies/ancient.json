@@ -372,7 +372,7 @@
       "icon": "art_patronage.png",
       "prerequisites": [ [ "currency" ] ],
       "description": "Allows you to build the theater, the odeon and the art workshop, which produce entertainment.",
-      "flavor": "Patrons who support artists and performers turn crafts into public entertainment. Where money has a standard measure, a wealthy city can keep theaters, odeons and painters' workshops running, letting the arts flourish."
+      "flavor": "Patrons who support artists and performers turn crafts into public entertainment. Where money has a standard measure, a wealthy city can keep theaters, odeons and artists' workshops running, letting the arts flourish."
     },
     {
       "id": "canals",
