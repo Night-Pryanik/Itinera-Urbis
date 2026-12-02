@@ -408,6 +408,24 @@
       "description": "Boils a sweet juice down to sugar."
     },
     {
+      // The malt is the enzyme, not the sugar: mashed with a starch source,
+      // the amylase of the sprouted grain turns the starch into sugar, and
+      // the boiler drives off the water. The two sides are spent together,
+      // so one recipe takes both — the malted grains of the @malted_grains
+      // group and the starch of the @starch_sources group: the flour of the
+      // mill or a starchy grain, rice and corn among them.
+      // The copy is neutral on purpose: the boiler takes any starch source,
+      // so naming one of them would tie this text to a single good.
+      "id": "malt_syrup",
+      "name": "Malt Syrup",
+      "produced_in": [ "sugar_boiler" ],
+      "resources": { "@malted_grains": 20, "@starch_sources": 20 },
+      "result": { "malt_syrup": 10 },
+      "time": 5.0,
+      "unlock_tech": "sugar_making",
+      "description": "Mashes malted grain with a starch source, so the malt's enzymes turn the starch to sugar, and boils the sweet mash down to a syrup."
+    },
+    {
       // Hopped beer is deliberately omitted: hop oils turn harsh in the still, so
       // plain beer keeps its own industrial niche alongside rice sake.
       "id": "grain_spirit",

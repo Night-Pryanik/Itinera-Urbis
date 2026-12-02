@@ -7,18 +7,19 @@
       "id": "perfume",
       "name": "Perfume",
       "produced_in": [ "perfumer_house", "perfumer_workshop" ],
-      "resources": [ [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "roses": 20 }, { "cinnamon": 20 } ], { "vegetable_oil": 10 } ],
+      "resources": [ [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "agarwood": 20 }, { "roses": 20 }, { "cinnamon": 20 } ], { "vegetable_oil": 10 } ],
       "result": { "perfume": 10 },
       "time": 5.0,
       "unlock_tech": "perfume_making",
       "description": "Dissolves the fragrant material in oil and keeps the scent in a jar."
     },
     {
-      // Rose petals are a perfume material: the hearth burns resins, camphor and sandalwood oil.
+      // Rose petals are a perfume material: the hearth burns resins, camphor, agarwood chips
+      // and sandalwood oil.
       "id": "incense",
       "name": "Incense",
       "produced_in": [ "perfumer_house", "perfumer_workshop" ],
-      "resources": [ [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "sandalwood_oil": 20 } ], { "charcoal": 10 } ],
+      "resources": [ [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "agarwood": 20 }, { "sandalwood_oil": 20 } ], { "charcoal": 10 } ],
       "result": { "incense": 10 },
       "time": 5.0,
       "unlock_tech": "perfume_making",
@@ -35,12 +36,24 @@
       "description": "Distils fragrant oil from sandalwood heartwood."
     },
     {
+      // The resinous wood is soaked before the still, and the oil comes over slowly:
+      // a long cycle for a small yield.
+      "id": "agarwood_oil",
+      "name": "Agarwood Oil",
+      "produced_in": [ "perfumer_house", "perfumer_workshop" ],
+      "resources": { "agarwood": 20 },
+      "result": { "agarwood_oil": 5 },
+      "time": 10.0,
+      "unlock_tech": "distillation",
+      "description": "Soaks resinous agarwood chips and slowly distils them into a dark, lasting oil."
+    },
+    {
       // The alembic concentrates the scent of the fragrant material into a small, valuable yield.
       // Cinnamon stays last so dedicated fragrant botanicals are spent before table spices.
       "id": "attar",
       "name": "Attar",
       "produced_in": [ "perfumer_house", "perfumer_workshop" ],
-      "resources": [ [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "roses": 20 }, { "chamomile": 20 }, { "cinnamon": 20 } ] ],
+      "resources": [ [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "agarwood": 20 }, { "roses": 20 }, { "chamomile": 20 }, { "cinnamon": 20 } ] ],
       "result": { "attar": 5 },
       "time": 8.0,
       "unlock_tech": "distillation",
@@ -75,7 +88,7 @@
       "produced_in": [ "perfumer_house", "perfumer_workshop" ],
       "resources": [
         { "rectified_spirit": 10 },
-        [ { "sandalwood_oil": 10 }, { "chamomile_oil": 10 }, { "storax": 10 }, { "camphor": 10 }, { "nutmeg": 10 }, { "vanilla": 10 }, { "saffron": 10 } ]
+        [ { "sandalwood_oil": 10 }, { "chamomile_oil": 10 }, { "agarwood_oil": 10 }, { "storax": 10 }, { "camphor": 10 }, { "nutmeg": 10 }, { "vanilla": 10 }, { "saffron": 10 } ]
       ],
       "result": { "spirit_perfume": 10 },
       "time": 10.0,

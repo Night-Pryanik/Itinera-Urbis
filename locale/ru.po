@@ -4922,6 +4922,14 @@ msgid "Leaches nitrified lime earth with potash and crystallizes saltpeter."
 msgstr "Выщелачивает селитряную известковую землю поташом и выпаривает селитру."
 
 msgctxt "crafts.description"
+msgid "Makes a red dye (brazilwood red) from rasped pernambuco wood."
+msgstr "Создаёт красный краситель (фернамбуковый красный) из натёртой древесины фернамбука."
+
+msgctxt "crafts.description"
+msgid "Mashes malted grain with a starch source, so the malt's enzymes turn the starch to sugar, and boils the sweet mash down to a syrup."
+msgstr "Затирает солодуемые зерна с источником крахмала: ферменты солода превращают крахмал в сахар, а варильня уваривает сладкую мазь до сиропа"
+
+msgctxt "crafts.description"
 msgid "Makes a batch of weapons to defend the city."
 msgstr "Создаёт партию оружия для защиты города"
 
@@ -5306,6 +5314,10 @@ msgid "Smokes fish for long storage."
 msgstr "Коптит рыбу для длительного хранения"
 
 msgctxt "crafts.description"
+msgid "Soaks resinous agarwood chips and slowly distils them into a dark, lasting oil."
+msgstr "Вымачивает смолистую щепу агарового дерева и медленно перегоняет её в тёмное стойкое масло."
+
+msgctxt "crafts.description"
 msgid "Soaks ropes in tar to make them waterproof."
 msgstr "Пропитывает верёвки смолой для водонепроницаемости"
 
@@ -5414,6 +5426,10 @@ msgid "Weaves the city's finest plant fibers into cloth known by its name."
 msgstr "Ткёт из лучших растительных волокон ткань, известную под именем города."
 
 msgctxt "crafts.name"
+msgid "Agarwood Oil"
+msgstr "Агаровое масло"
+
+msgctxt "crafts.name"
 msgid "Aged Cheese"
 msgstr "Выдержанный сыр"
 
@@ -5520,6 +5536,10 @@ msgstr "Латунные точные инструменты"
 msgctxt "crafts.name"
 msgid "Brass Tools"
 msgstr "Латунные инструменты"
+
+msgctxt "crafts.name"
+msgid "Brazilwood Red"
+msgstr "Фернамбуковый красный"
 
 msgctxt "crafts.name"
 msgid "Bread"
@@ -5980,6 +6000,10 @@ msgstr "Малахит"
 msgctxt "crafts.name"
 msgid "Malachite Jewelry"
 msgstr "Украшения из малахита"
+
+msgctxt "crafts.name"
+msgid "Malt Syrup"
+msgstr "Солодовый сироп"
 
 msgctxt "crafts.name"
 msgid "Mate"
@@ -6926,6 +6950,10 @@ msgid "Leather Clothes"
 msgstr "Кожаная одежда"
 
 msgctxt "product_groups.name"
+msgid "Malted Grains"
+msgstr "Солодуемые зерновые"
+
+msgctxt "product_groups.name"
 msgid "Meat"
 msgstr "Мясо"
 
@@ -7722,6 +7750,14 @@ msgid "<city_name>-steel Weapons"
 msgstr "Оружие из стали «<city_name>»"
 
 msgctxt "resources.name"
+msgid "Agarwood"
+msgstr "Агаровое дерево"
+
+msgctxt "resources.name"
+msgid "Agarwood Oil"
+msgstr "Агаровое масло"
+
+msgctxt "resources.name"
 msgid "Agave"
 msgstr "Агава"
 
@@ -7788,6 +7824,10 @@ msgstr "Яблоки"
 msgctxt "resources.name"
 msgid "Aqua Regia"
 msgstr "Царская водка"
+
+msgctxt "resources.name"
+msgid "Aquilaria"
+msgstr "Аквилярия"
 
 msgctxt "resources.name"
 msgid "Arkhi"
@@ -7896,6 +7936,10 @@ msgstr "Латунные точные инструменты"
 msgctxt "resources.name"
 msgid "Brass Tools"
 msgstr "Латунные инструменты"
+
+msgctxt "resources.name"
+msgid "Brazilwood Red"
+msgstr "Фернамбуковый красный"
 
 msgctxt "resources.name"
 msgid "Bread"
@@ -8682,6 +8726,10 @@ msgid "Malachite Jewelry"
 msgstr "Украшения из малахита"
 
 msgctxt "resources.name"
+msgid "Malt Syrup"
+msgstr "Солодовый сироп"
+
+msgctxt "resources.name"
 msgid "Maple Sap"
 msgstr "Кленовый сок"
 
@@ -8884,6 +8932,14 @@ msgstr "Пинна (виссонный моллюск)"
 msgctxt "resources.name"
 msgid "Perfume"
 msgstr "Духи"
+
+msgctxt "resources.name"
+msgid "Pernambuco Tree"
+msgstr "Фернамбуковое дерево"
+
+msgctxt "resources.name"
+msgid "Pernambuco Wood"
+msgstr "Древесина фернамбука"
 
 msgctxt "resources.name"
 msgid "Pewter"

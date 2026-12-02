@@ -4924,6 +4924,14 @@ msgid "Leaches nitrified lime earth with potash and crystallizes saltpeter."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Makes a red dye (brazilwood red) from rasped pernambuco wood."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Mashes malted grain with a starch source, so the malt's enzymes turn the starch to sugar, and boils the sweet mash down to a syrup."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Makes a batch of weapons to defend the city."
 msgstr ""
 
@@ -5308,6 +5316,10 @@ msgid "Smokes fish for long storage."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Soaks resinous agarwood chips and slowly distils them into a dark, lasting oil."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Soaks ropes in tar to make them waterproof."
 msgstr ""
 
@@ -5416,6 +5428,10 @@ msgid "Weaves the city's finest plant fibers into cloth known by its name."
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Agarwood Oil"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Aged Cheese"
 msgstr ""
 
@@ -5521,6 +5537,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Brass Tools"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Brazilwood Red"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -5981,6 +6001,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Malachite Jewelry"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Malt Syrup"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -6928,6 +6952,10 @@ msgid "Leather Clothes"
 msgstr ""
 
 msgctxt "product_groups.name"
+msgid "Malted Grains"
+msgstr ""
+
+msgctxt "product_groups.name"
 msgid "Meat"
 msgstr ""
 
@@ -7724,6 +7752,14 @@ msgid "<city_name>-steel Weapons"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Agarwood"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Agarwood Oil"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Agave"
 msgstr ""
 
@@ -7789,6 +7825,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Aqua Regia"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Aquilaria"
 msgstr ""
 
 msgctxt "resources.name"
@@ -7897,6 +7937,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Brass Tools"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Brazilwood Red"
 msgstr ""
 
 msgctxt "resources.name"
@@ -8684,6 +8728,10 @@ msgid "Malachite Jewelry"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Malt Syrup"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Maple Sap"
 msgstr ""
 
@@ -8885,6 +8933,14 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Perfume"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Pernambuco Tree"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Pernambuco Wood"
 msgstr ""
 
 msgctxt "resources.name"

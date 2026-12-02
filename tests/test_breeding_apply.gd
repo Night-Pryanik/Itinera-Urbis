@@ -104,6 +104,33 @@ func _find_empty_plain(main_map) -> Dictionary:
             if bool(tile.get("has_town", false)) or bool(tile.get("decorative", false)):
                 continue
             return {"row": r, "col": c}
+    return _clear_plain(main_map)
+
+
+# The composition of the seeded map follows the whole resource registry, so a new
+# resource in the data may leave the start region without a bare plain. The cases
+# test the improvement, not the generator: a free plain hex is then cleared of its
+# cover and natural resource to become the empty hex the player breeds on.
+func _clear_plain(main_map) -> Dictionary:
+    var gdata = get_root().get_node("GameData")
+    var tile_data = main_map.tile_data
+    for r in range(main_map.region_start_row, main_map.region_end_row + 1):
+        for c in range(main_map.region_start_col, main_map.region_end_col + 1):
+            if r < 0 or r >= tile_data.size() or c < 0 or c >= tile_data[r].size():
+                continue
+            var tile = tile_data[r][c]
+            if tile == null:
+                continue
+            if gdata.terrain_family(str(tile.get("terrain", ""))) != "plain":
+                continue
+            if tile.get("improvement", null) != null or tile.get("crop_bred", null) != null:
+                continue
+            if bool(tile.get("has_town", false)) or bool(tile.get("decorative", false)):
+                continue
+            tile["cover"] = "none"
+            tile["resource"] = null
+            tile.erase("quality")
+            return {"row": r, "col": c}
     return {}
 
 

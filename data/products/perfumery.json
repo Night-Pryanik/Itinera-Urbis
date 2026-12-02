@@ -47,6 +47,17 @@
       "icon": "camphor.png"
     },
     {
+      // The resin-soaked heartwood of the aquilaria: the costliest of the raw
+      // aromatics, burned in chips or distilled into agarwood oil.
+      "id": "agarwood",
+      "price": 40,
+      "name": "Agarwood",
+      "type": "product",
+      "category": "perfumery",
+      "unlock_tech": "wood_processing",
+      "icon": "agarwood.png"
+    },
+    {
       "id": "perfume",
       "price": 50,
       "name": "Perfume",
@@ -83,6 +94,18 @@
       "category": "perfumery",
       "unlock_tech": "distillation",
       "icon": "sandalwood_oil.png"
+    },
+    {
+      // Oud: the essential oil distilled from soaked agarwood chips. The resin
+      // gives up its oil slowly and sparingly, so the yield is small and the oil
+      // is worth far more than the wood, yet less than the fragrant spirit made from it.
+      "id": "agarwood_oil",
+      "price": 95,
+      "name": "Agarwood Oil",
+      "type": "product",
+      "category": "perfumery",
+      "unlock_tech": "distillation",
+      "icon": "agarwood_oil.png"
     },
     {
       // Fragrant hydrosol condensed from rose petals or chamomile blossoms,

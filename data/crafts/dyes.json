@@ -81,6 +81,16 @@
       "description": "Makes a dye (campeche) from campeche wood."
     },
     {
+      "id": "brazilwood_red",
+      "name": "Brazilwood Red",
+      "produced_in": [ "dyer_house", "dyeing_workshop" ],
+      "resources": { "pernambuco_wood": 20 },
+      "result": { "brazilwood_red": 10 },
+      "time": 5.0,
+      "unlock_tech": "dyeing",
+      "description": "Makes a red dye (brazilwood red) from rasped pernambuco wood."
+    },
+    {
       "id": "carthamin",
       "name": "Carthamin",
       "produced_in": [ "dyer_house", "dyeing_workshop" ],
