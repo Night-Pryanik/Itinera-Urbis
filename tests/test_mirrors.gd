@@ -67,7 +67,10 @@ func _test_recipe(gd: Node, city: Node, step: Dictionary) -> void:
     _check(not recipe.is_empty(), "recipe exists: " + rid)
     if recipe.is_empty():
         return
-    _check(recipe.get("produced_in", []) == [str(step["building"])], "the recipe keeps its building: " + rid)
+    var expected_producers := [str(step["building"])]
+    if rid == "silvered_mirror":
+        expected_producers.append("chemical_workshop")
+    _check(recipe.get("produced_in", []) == expected_producers, "the recipe keeps its buildings: " + rid)
     _check(str(recipe.get("unlock_tech", "")) == str(step["tech"]), "the recipe keeps its gate: " + rid)
     _check(int(recipe.get("result", {}).get(str(step["product"]), 0)) == 10,
         "the recipe yields ten mirrors: " + rid)

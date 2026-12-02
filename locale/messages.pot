@@ -834,6 +834,9 @@ msgstr ""
 msgid "Check a mod to add it to the game."
 msgstr ""
 
+msgid "Chemical Workshop"
+msgstr ""
+
 msgid "Choose"
 msgstr ""
 
@@ -1399,6 +1402,9 @@ msgid "Fullscreen without a border uses the whole monitor. Windowed mode uses th
 msgstr ""
 
 msgid "Fullwidth Latin"
+msgstr ""
+
+msgid "Furnaces, glass vessels and balances bring the practices of the alchemist into a larger workshop. Repeated distillation, controlled heating and measured charges make it possible to prepare several batches in parallel. The workshop keeps the older recipes while giving the growing chemical trades greater productive capacity."
 msgstr ""
 
 msgid "Game"
@@ -3157,6 +3163,9 @@ msgid "Upgrading the road to the city: %d sections"
 msgstr ""
 
 msgid "Upgrading to \"%s\""
+msgstr ""
+
+msgid "Uses furnaces, retorts and balances to prepare acids, salts and other chemical goods."
 msgstr ""
 
 msgid "Varieties: %d"

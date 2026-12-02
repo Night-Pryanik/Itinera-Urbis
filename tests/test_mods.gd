@@ -191,9 +191,15 @@ func _test_blacklist(state: Dictionary) -> void:
     check(not city_data.can_craft_in("sulfuric_acid_from_sulfur", "alchemist_house"),
             "a recipe cannot be used in a blacklisted building", state)
     var town_economy = load("res://scripts/town_economy.gd")
+    check(town_economy.is_recipe_ready(
+            _game_data.get_craft("sulfuric_acid_from_sulfur"), {"sulfur": true}),
+            "the chemical workshop keeps the recipe available after the alchemist house is removed", state)
+    var remaining_buildings: Array = _game_data.buildings
+    _game_data.buildings = remaining_buildings.filter(func(b): return b.get("id", "") != "chemical_workshop")
     check(not town_economy.is_recipe_ready(
             _game_data.get_craft("sulfuric_acid_from_sulfur"), {"sulfur": true}),
             "a recipe with no remaining producer is unavailable to towns too", state)
+    _game_data.buildings = remaining_buildings
 
     # The same identifier in two collections is two entities: the recipe and the product
     # "papyrus" are both gone, and neither took the other's place.

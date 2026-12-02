@@ -231,7 +231,7 @@
       // Zinc boils below its reduction temperature and must be condensed in closed retorts.
       "id": "zinc",
       "name": "Zinc",
-      "produced_in": [ "smelter", "alchemist_house" ],
+      "produced_in": [ "smelter", "alchemist_house", "chemical_workshop" ],
       "resources": { "calamine_ore": 20, "@smelting_fuel": 20 },
       "result": { "zinc": 10 },
       "time": 10.0,
