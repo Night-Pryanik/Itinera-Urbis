@@ -46,6 +46,8 @@ The project does not depict the story of European civilization gradually discove
 
 This principle influences the game's geography, chronology, technology progression, resource availability, cultural references, and naming conventions.
 
+Itinera Urbis is a fictional world on a different planet, neither Earth nor an alternate version of Earth's history. Its geology, resource distribution, material properties, and the relative abundance, scarcity, and value of resources may differ significantly from those of Earth. Real-world history, nature, and technology serve as sources of inspiration and plausibility references, not as binding rules or limitations. **Never assume that a material's rarity, price, or prestige in the real world applies to Itinera Urbis.** Any such assumptions must be supported by the established characteristics of the game's world, not by Earth-based conventions or stereotypes.
+
 ### 2. Alternate Geography
 
 The geographical setting of Itinera Urbis: Hearth to Horizon is deliberately independent of the actual arrangement of continents, ecosystems, and biogeographical regions on Earth.
