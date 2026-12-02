@@ -3,7 +3,7 @@
     {
       "id": "green_vitriol",
       "name": "Green Vitriol",
-      "produced_in": [ "alchemist_house" ],
+      "produced_in": [ "alchemist_house", "chemical_workshop" ],
       "resources": [ { "pyrite": 20 }, [ { "iron": 10 }, { "meteorite_iron": 10 } ] ],
       "result": { "green_vitriol": 10 },
       "time": 10.0,
@@ -15,7 +15,7 @@
       // earlier oil of vitriol is distilled from roasted green vitriol.
       "id": "sulfuric_acid_from_sulfur",
       "name": "Sulfuric Acid (from sulfur)",
-      "produced_in": [ "alchemist_house" ],
+      "produced_in": [ "alchemist_house", "chemical_workshop" ],
       "resources": { "sulfur": 20 },
       "result": { "sulfuric_acid": 10 },
       "time": 10.0,
@@ -25,7 +25,7 @@
     {
       "id": "sulfuric_acid_from_green_vitriol",
       "name": "Sulfuric Acid (from green vitriol)",
-      "produced_in": [ "alchemist_house" ],
+      "produced_in": [ "alchemist_house", "chemical_workshop" ],
       "resources": [ { "green_vitriol": 20 } ],
       "result": { "sulfuric_acid": 10 },
       "time": 10.0,
@@ -37,7 +37,7 @@
       // as raw feedstock for rectification.
       "id": "rectified_spirit",
       "name": "Rectified Spirit",
-      "produced_in": [ "distillery", "alchemist_house" ],
+      "produced_in": [ "distillery", "alchemist_house", "chemical_workshop" ],
       "resources": { "@alcohol": 20 },
       "result": { "rectified_spirit": 10 },
       "time": 10.0,
@@ -61,7 +61,7 @@
       // own still; rectified spirit steps in where alcohol is plentiful.
       "id": "spirit_varnish",
       "name": "Varnish",
-      "produced_in": [ "tar_distillery", "alchemist_house" ],
+      "produced_in": [ "tar_distillery", "alchemist_house", "chemical_workshop" ],
       "resources": [ { "rosin": 10 }, [ { "turpentine": 10 }, { "rectified_spirit": 10 } ] ],
       "result": { "spirit_varnish": 10 },
       "time": 8.0,
@@ -72,7 +72,7 @@
       // Heating oil shale without air releases the crude oil the refinery and the tannery take.
       "id": "shale_oil",
       "name": "Shale Oil",
-      "produced_in": [ "tar_distillery", "alchemist_house" ],
+      "produced_in": [ "tar_distillery", "alchemist_house", "chemical_workshop" ],
       "resources": { "oil_shale": 20, "@smelting_fuel": 10 },
       "result": { "shale_oil": 10 },
       "time": 10.0,
@@ -83,7 +83,7 @@
       // A second distillation of the crude oil drives off the light fraction used in lamps.
       "id": "kerosene",
       "name": "Kerosene",
-      "produced_in": [ "tar_distillery", "alchemist_house" ],
+      "produced_in": [ "tar_distillery", "alchemist_house", "chemical_workshop" ],
       "resources": { "shale_oil": 20, "@smelting_fuel": 10 },
       "result": { "kerosene": 10 },
       "time": 8.0,
@@ -95,7 +95,7 @@
       // workable pitch tar in the retort.
       "id": "white_naphtha",
       "name": "White Naphtha",
-      "produced_in": [ "tar_distillery", "alchemist_house" ],
+      "produced_in": [ "tar_distillery", "alchemist_house", "chemical_workshop" ],
       "resources": { "bitumen": 20 },
       "result": { "white_naphtha": 10, "tar": 10 },
       "time": 8.0,
@@ -105,7 +105,7 @@
     {
       "id": "mercury",
       "name": "Mercury",
-      "produced_in": [ "alchemist_house" ],
+      "produced_in": [ "alchemist_house", "chemical_workshop" ],
       "resources": { "cinnabar_ore": 20, "@smelting_fuel": 10 },
       "result": { "mercury": 10 },
       "time": 10.0,
@@ -117,7 +117,7 @@
       // can drop this route while hydrochloric acid keeps its alum and sulfuric routes.
       "id": "hydrochloric_acid_from_green_vitriol",
       "name": "Hydrochloric Acid (from green vitriol)",
-      "produced_in": [ "alchemist_house" ],
+      "produced_in": [ "alchemist_house", "chemical_workshop" ],
       "resources": { "salt": 20, "green_vitriol": 10 },
       "result": { "hydrochloric_acid": 10 },
       "time": 10.0,
@@ -127,7 +127,7 @@
     {
       "id": "hydrochloric_acid_from_alum",
       "name": "Hydrochloric Acid (from alum)",
-      "produced_in": [ "alchemist_house" ],
+      "produced_in": [ "alchemist_house", "chemical_workshop" ],
       "resources": { "salt": 20, "alum": 10 },
       "result": { "hydrochloric_acid": 10 },
       "time": 10.0,
@@ -139,7 +139,7 @@
       // acid cleanly from common salt with a higher yield than dry vitriol or alum roasting.
       "id": "hydrochloric_acid_from_sulfuric_acid",
       "name": "Hydrochloric Acid (from sulfuric acid)",
-      "produced_in": [ "alchemist_house" ],
+      "produced_in": [ "alchemist_house", "chemical_workshop" ],
       "resources": { "salt": 20, "sulfuric_acid": 10 },
       "result": { "hydrochloric_acid": 15 },
       "time": 10.0,
@@ -153,7 +153,7 @@
       // and nitric acid.
       "id": "saltpeter_nitrary",
       "name": "Saltpeter (nitrary)",
-      "produced_in": [ "lime_kilns", "alchemist_house" ],
+      "produced_in": [ "lime_kilns", "alchemist_house", "chemical_workshop" ],
       "resources": { "lime": 20, "potash": 10 },
       "result": { "saltpeter": 10 },
       "time": 12.0,
@@ -165,7 +165,7 @@
       // potash (Marggraf / Chaptal) for cities without natural alunite quarries.
       "id": "alum_from_potash",
       "name": "Alum (potash alum)",
-      "produced_in": [ "alchemist_house" ],
+      "produced_in": [ "alchemist_house", "chemical_workshop" ],
       "resources": [ [ { "kaolin": 10 }, { "clay": 10 } ], { "sulfuric_acid": 10 }, { "potash": 10 } ],
       "result": { "alum": 20 },
       "time": 10.0,
@@ -177,7 +177,7 @@
       // at a slower rate than mining natural crusts.
       "id": "sal_ammoniac_sublimation",
       "name": "Sal Ammoniac (sublimed)",
-      "produced_in": [ "alchemist_house" ],
+      "produced_in": [ "alchemist_house", "chemical_workshop" ],
       "resources": { "salt": 20, "@smelting_fuel": 20 },
       "result": { "sal_ammoniac": 10 },
       "time": 12.0,
@@ -204,7 +204,7 @@
       // mod leaves nitric acid reachable via alum and sulfuric acid.
       "id": "nitric_acid_from_green_vitriol",
       "name": "Nitric Acid (from green vitriol)",
-      "produced_in": [ "alchemist_house" ],
+      "produced_in": [ "alchemist_house", "chemical_workshop" ],
       "resources": { "saltpeter": 20, "green_vitriol": 10 },
       "result": { "nitric_acid": 10 },
       "time": 10.0,
@@ -214,7 +214,7 @@
     {
       "id": "nitric_acid_from_alum",
       "name": "Nitric Acid (from alum)",
-      "produced_in": [ "alchemist_house" ],
+      "produced_in": [ "alchemist_house", "chemical_workshop" ],
       "resources": { "saltpeter": 20, "alum": 10 },
       "result": { "nitric_acid": 10 },
       "time": 10.0,
@@ -226,7 +226,7 @@
       // saltpeter with higher yield than dry medieval vitriol or alum distillation.
       "id": "nitric_acid_from_sulfuric_acid",
       "name": "Nitric Acid (from sulfuric acid)",
-      "produced_in": [ "alchemist_house" ],
+      "produced_in": [ "alchemist_house", "chemical_workshop" ],
       "resources": { "saltpeter": 20, "sulfuric_acid": 10 },
       "result": { "nitric_acid": 15 },
       "time": 10.0,
@@ -237,7 +237,7 @@
       // Medieval alchemical route (Pseudo-Geber): dissolves sal ammoniac directly in aqua fortis.
       "id": "aqua_regia",
       "name": "Aqua Regia (from sal ammoniac)",
-      "produced_in": [ "alchemist_house" ],
+      "produced_in": [ "alchemist_house", "chemical_workshop" ],
       "resources": { "nitric_acid": 10, "sal_ammoniac": 10 },
       "result": { "aqua_regia": 10 },
       "time": 10.0,
@@ -249,7 +249,7 @@
       // acids directly with higher yield and without spending sal ammoniac.
       "id": "aqua_regia_from_acids",
       "name": "Aqua Regia (from acids)",
-      "produced_in": [ "alchemist_house" ],
+      "produced_in": [ "alchemist_house", "chemical_workshop" ],
       "resources": { "nitric_acid": 10, "hydrochloric_acid": 10 },
       "result": { "aqua_regia": 15 },
       "time": 10.0,
@@ -259,7 +259,7 @@
     {
       "id": "gunpowder",
       "name": "Gunpowder",
-      "produced_in": [ "alchemist_house" ],
+      "produced_in": [ "alchemist_house", "chemical_workshop" ],
       "resources": { "saltpeter": 20, "sulfur": 10, "charcoal": 10 },
       "result": { "gunpowder": 10 },
       "time": 10.0,

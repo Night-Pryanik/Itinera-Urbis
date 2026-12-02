@@ -28,6 +28,8 @@ func _run() -> void:
     _test_ui_rows(gdata, cdata, state)
     _test_grouped_slot_effects(gdata, cdata, state)
     _test_absent_building_ignored(gdata, cdata, state)
+    _test_distillation_slots(gdata, cdata, state)
+    _test_chemical_workshop(gdata, cdata, state)
 
     cdata.city_built_buildings.clear()
     cdata.building_construction.clear()
@@ -312,6 +314,84 @@ func _test_absent_building_ignored(gdata: Node, cdata: Node, state: Dictionary) 
         check(cdata.get_production_slot_count(building_id) == _base_slots(building_id) + 1,
                 "a restored building receives its bonus again", state)
     tree.free()
+
+func _test_distillation_slots(gdata: Node, cdata: Node, state: Dictionary) -> void:
+    cdata.unlocked_technologies.clear()
+    var grant := 0
+    for modifier in gdata.modifiers.get("tech_modifiers", []):
+        if str(modifier.get("tech_id", "")) == "distillation":
+            grant += int(modifier.get("building_production_slots", {}).get("alchemist_house", 0))
+    check(grant == 1, "distillation grants exactly one alchemist slot", state)
+    check(cdata.get_production_slot_count("alchemist_house") == 1,
+            "the alchemist has one slot before distillation", state)
+    cdata.city_built_buildings = [
+        {"id": "alchemist_house", "slots": ["green_vitriol"]},
+    ]
+    cdata.building_construction = {
+        "alchemist_site": {"building_id": "alchemist_house", "build_key": "alchemist_site",
+                "slots": ["empty"]}
+    }
+    cdata.current_research_tech_id = "distillation"
+    cdata.current_research_science_cost = 1
+    cdata._complete_research()
+    check(cdata.get_production_slot_count("alchemist_house") == 2,
+            "the alchemist has two slots after distillation", state)
+    check(cdata.city_built_buildings[0].get("slots", []) == ["green_vitriol", "empty"],
+            "distillation preserves the standing alchemist's recipe and adds an empty slot", state)
+    check(cdata.building_construction["alchemist_site"].get("slots", []) == ["empty", "empty"],
+            "distillation also expands an alchemist under construction", state)
+    check(cdata._auto_assign_slots("alchemist_house").size() == 2,
+            "a new alchemist starts with two slots after distillation", state)
+    cdata.sync_production_slots()
+    check(cdata.city_built_buildings[0].get("slots", []).size() == 2,
+            "repeated synchronization does not add more alchemist slots", state)
+    check(cdata.get_production_slot_count("distillery") == 2,
+            "the distillery keeps its two base slots without an extra distillation slot", state)
+
+func _test_chemical_workshop(gdata: Node, cdata: Node, state: Dictionary) -> void:
+    var workshop: Dictionary = gdata.get_building_data("chemical_workshop")
+    check(not workshop.is_empty(), "the chemical workshop exists", state)
+    check(str(workshop.get("unlock_tech", "")) == "chemistry",
+            "chemistry unlocks the chemical workshop", state)
+    check(int(workshop.get("production_slots", 0)) == 3,
+            "the chemical workshop has three base slots", state)
+    check(str(workshop.get("profession", "")) == "alchemist",
+            "the workshop retains the alchemist profession and its supplies", state)
+    check(cdata.get_building_upgrade_targets("alchemist_house") == ["chemical_workshop"],
+            "the alchemist's house upgrades to the chemical workshop", state)
+
+    cdata.unlocked_technologies = ["alchemy", "distillation"]
+    check(cdata.get_unlocked_building_upgrade_targets("alchemist_house").is_empty(),
+            "distillation alone does not unlock the workshop upgrade", state)
+    check(cdata.get_production_slot_count("chemical_workshop") == 3,
+            "the distillation bonus does not stack onto the workshop's base slots", state)
+    cdata.unlocked_technologies.append("chemistry")
+    check(cdata.get_unlocked_building_upgrade_targets("alchemist_house") == ["chemical_workshop"],
+            "chemistry makes the workshop upgrade available", state)
+    for recipe in gdata.crafts:
+        var producers: Array = recipe.get("produced_in", [])
+        if producers.has("alchemist_house"):
+            check(producers.has("chemical_workshop"),
+                    "the workshop inherits recipe %s" % str(recipe.get("id", "")), state)
+
+    cdata.city_built_buildings = [{
+        "id": "alchemist_house", "slots": ["green_vitriol", "rectified_spirit"],
+        "quality_priority": "best"
+    }]
+    check(cdata.complete_building_upgrade(0, "chemical_workshop"),
+            "the workshop upgrade completes", state)
+    var upgraded: Dictionary = cdata.city_built_buildings[0]
+    check(str(upgraded.get("id", "")) == "chemical_workshop",
+            "the upgrade replaces the alchemist's house with the workshop", state)
+    check(upgraded.get("slots", []) == ["green_vitriol", "rectified_spirit", "empty"],
+            "the workshop preserves both recipes and adds an empty third slot", state)
+    check(str(upgraded.get("quality_priority", "")) == "best",
+            "the workshop preserves quality priority", state)
+    check(cdata._auto_assign_slots("chemical_workshop").size() == 3,
+            "a newly built workshop also starts with three slots", state)
+    cdata.sync_production_slots()
+    check(cdata.city_built_buildings[0].get("slots", []).size() == 3,
+            "synchronization keeps the workshop at exactly three slots", state)
 
 func check(cond: bool, msg: String, state: Dictionary):
     if not cond:

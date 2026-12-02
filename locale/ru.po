@@ -831,6 +831,9 @@ msgstr "Испытания этой эпохи"
 msgid "Check a mod to add it to the game."
 msgstr "Отметьте модификацию, чтобы добавить её в игру."
 
+msgid "Chemical Workshop"
+msgstr "Химическая мастерская"
+
 msgid "Choose"
 msgstr "Выбрать"
 
@@ -1397,6 +1400,9 @@ msgstr "Полный экран без рамки занимает весь мо
 
 msgid "Fullwidth Latin"
 msgstr "полноширинная латинская"
+
+msgid "Furnaces, glass vessels and balances bring the practices of the alchemist into a larger workshop. Repeated distillation, controlled heating and measured charges make it possible to prepare several batches in parallel. The workshop keeps the older recipes while giving the growing chemical trades greater productive capacity."
+msgstr "Печи, стеклянные сосуды и весы переносят приёмы алхимика в более крупную мастерскую. Многократная перегонка, управляемый нагрев и точно отмеренные порции сырья позволяют готовить несколько партий параллельно. Мастерская сохраняет прежние рецепты и расширяет производственные возможности развивающихся химических ремёсел."
 
 msgid "Game"
 msgstr "Игра"
@@ -3155,6 +3161,9 @@ msgstr "Улучшение дороги до города: %d участков"
 
 msgid "Upgrading to \"%s\""
 msgstr "Идёт улучшение до «%s»"
+
+msgid "Uses furnaces, retorts and balances to prepare acids, salts and other chemical goods."
+msgstr "Использует печи, реторты и весы для изготовления кислот, солей и других химических продуктов."
 
 msgid "Varieties: %d"
 msgstr "Разновидностей: %d"

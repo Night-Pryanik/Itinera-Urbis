@@ -465,7 +465,7 @@
     {
       "id": "silvered_mirror",
       "name": "Silvered Mirror",
-      "produced_in": [ "alchemist_house" ],
+      "produced_in": [ "alchemist_house", "chemical_workshop" ],
       "resources": [
         { "quartz_sand": 20 },
         [ { "soda": 10 }, { "potash": 10 } ],

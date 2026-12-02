@@ -34,7 +34,7 @@
       "name": "Mutton",
       "produced_in": [ "slaughterhouse" ],
       "resources": { "live_sheep": 20 },
-      "result": { "mutton": 120, "tallow": 10 },
+      "result": { "mutton": 120, "tallow": 10, "rennet": 5 },
       "time": 5
     },
     {
@@ -42,7 +42,7 @@
       "name": "Goat Meat",
       "produced_in": [ "slaughterhouse" ],
       "resources": { "live_goats": 20 },
-      "result": { "goat_meat": 120, "hide": 20, "tallow": 10 },
+      "result": { "goat_meat": 120, "hide": 20, "tallow": 10, "rennet": 5 },
       "time": 5
     },
     {

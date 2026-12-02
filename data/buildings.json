@@ -828,6 +828,21 @@
       "profession": "alchemist",
       "production_slots": 1.0,
       "unlock_tech": "alchemy",
+      "upgrades_into": "chemical_workshop",
+      "default_recipes": [  ]
+    },
+    {
+      "id": "chemical_workshop",
+      "name": "Chemical Workshop",
+      "description": "Uses furnaces, retorts and balances to prepare acids, salts and other chemical goods.",
+      "flavor": "Furnaces, glass vessels and balances bring the practices of the alchemist into a larger workshop. Repeated distillation, controlled heating and measured charges make it possible to prepare several batches in parallel. The workshop keeps the older recipes while giving the growing chemical trades greater productive capacity.",
+      "work_cost": 70,
+      "maintenance_cost": 22.5,
+      "additional_cost": [ { "planks": 200 }, { "@processed_construction_materials": 150 }, { "glassware": 30 } ],
+      "icon": "alchemist_house.png",
+      "profession": "alchemist",
+      "production_slots": 3.0,
+      "unlock_tech": "chemistry",
       "default_recipes": [  ]
     },
     {
@@ -910,7 +925,7 @@
       "additional_cost": [ { "planks": 120 }, { "@processed_construction_materials": 80 } ],
       "icon": "distillery.png",
       "profession": "distiller",
-      "production_slots": 1.0,
+      "production_slots": 2.0,
       "unlock_tech": "distillation",
       "default_recipes": [  ]
     },
