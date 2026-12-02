@@ -107,7 +107,8 @@ func _test_consumption(gd: Node) -> void:
         if not rule.get("profession", []).has("musician"):
             continue
         found = true
-        _check(float(rule.get("production_bonus", 0)) > 0.0, "the instruments improve the concerts")
+        _check(is_equal_approx(float(rule.get("production_bonus", 0)), 0.1),
+            "the instruments give the concerts a +10% bonus")
     _check(found, "the musicians of the odeon use string instruments")
 
 func _test_cycle(city: Node, recipe: Dictionary, inputs: Dictionary, label: String) -> void:
