@@ -831,9 +831,6 @@ msgstr "Испытания этой эпохи"
 msgid "Check a mod to add it to the game."
 msgstr "Отметьте модификацию, чтобы добавить её в игру."
 
-msgid "Chemical Workshop"
-msgstr "Химическая мастерская"
-
 msgid "Choose"
 msgstr "Выбрать"
 
@@ -1400,9 +1397,6 @@ msgstr "Полный экран без рамки занимает весь мо
 
 msgid "Fullwidth Latin"
 msgstr "полноширинная латинская"
-
-msgid "Furnaces, glass vessels and balances bring the practices of the alchemist into a larger workshop. Repeated distillation, controlled heating and measured charges make it possible to prepare several batches in parallel. The workshop keeps the older recipes while giving the growing chemical trades greater productive capacity."
-msgstr "Печи, стеклянные сосуды и весы переносят приёмы алхимика в более крупную мастерскую. Многократная перегонка, управляемый нагрев и точно отмеренные порции сырья позволяют готовить несколько партий параллельно. Мастерская сохраняет прежние рецепты и расширяет производственные возможности развивающихся химических ремёсел."
 
 msgid "Game"
 msgstr "Игра"
@@ -3162,9 +3156,6 @@ msgstr "Улучшение дороги до города: %d участков"
 msgid "Upgrading to \"%s\""
 msgstr "Идёт улучшение до «%s»"
 
-msgid "Uses furnaces, retorts and balances to prepare acids, salts and other chemical goods."
-msgstr "Использует печи, реторты и весы для изготовления кислот, солей и других химических продуктов."
-
 msgid "Varieties: %d"
 msgstr "Разновидностей: %d"
 
@@ -3655,6 +3646,10 @@ msgid "Turns milk into cheese, a good that keeps for a long time."
 msgstr "Перерабатывает молоко в сыр — продукт, который долго хранится."
 
 msgctxt "buildings.description"
+msgid "Uses furnaces, retorts and balances to prepare acids, salts and other chemical goods."
+msgstr "Использует печи, реторты и весы для изготовления кислот, солей и других химических продуктов."
+
+msgctxt "buildings.description"
 msgid "Water-driven stampers beat plant fibres into pulp for paper."
 msgstr "Водяные толчеи размалывают растительные волокна в бумажную массу."
 
@@ -3817,6 +3812,10 @@ msgstr "Перегонка отделяет летучую жидкость от
 msgctxt "buildings.flavor"
 msgid "Fermentation turns grain into a low-alcohol drink that keeps better than the mash it came from. Brewing is known in many farming societies, from the Nile valley to the highlands of East Africa and the valleys of Asia. The brewer uses the same grain the miller and the baker use."
 msgstr "Брожение превращает зерно в слабоалкогольный напиток, который хранится лучше, чем исходная каша. Пивоварение известно многим земледельческим обществам — от долины Нила до нагорий Восточной Африки и долин Азии. Пивовар использует то же зерно, что мельник и пекарь."
+
+msgctxt "buildings.flavor"
+msgid "Furnaces, glass vessels and balances bring the practices of the alchemist into a larger workshop. Repeated distillation, controlled heating and measured charges make it possible to prepare several batches in parallel. The workshop keeps the older recipes while giving the growing chemical trades greater productive capacity."
+msgstr "Печи, стеклянные сосуды и весы переносят приёмы алхимика в более крупную мастерскую. Многократная перегонка, управляемый нагрев и точно отмеренные порции сырья позволяют готовить несколько партий параллельно. Мастерская сохраняет прежние рецепты и расширяет производственные возможности развивающихся химических ремёсел."
 
 msgctxt "buildings.flavor"
 msgid "Glass is made by melting sand with a flux, and it can be blown into shape while hot. The craft appeared in several ancient regions and travelled with the workers who knew the recipe. A glassmaker's house gives the town vessels and glassware that clay and wood cannot."
@@ -3989,6 +3988,10 @@ msgstr "Дом свечника"
 msgctxt "buildings.name"
 msgid "Charcoal Kiln"
 msgstr "Печь для обжига древесного угля"
+
+msgctxt "buildings.name"
+msgid "Chemical Workshop"
+msgstr "Химическая мастерская"
 
 msgctxt "buildings.name"
 msgid "Coke Oven"
@@ -4922,14 +4925,6 @@ msgid "Leaches nitrified lime earth with potash and crystallizes saltpeter."
 msgstr "Выщелачивает селитряную известковую землю поташом и выпаривает селитру."
 
 msgctxt "crafts.description"
-msgid "Makes a red dye (brazilwood red) from rasped pernambuco wood."
-msgstr "Создаёт красный краситель (фернамбуковый красный) из натёртой древесины фернамбука."
-
-msgctxt "crafts.description"
-msgid "Mashes malted grain with a starch source, so the malt's enzymes turn the starch to sugar, and boils the sweet mash down to a syrup."
-msgstr "Затирает солодуемые зерна с источником крахмала: ферменты солода превращают крахмал в сахар, а варильня уваривает сладкую мазь до сиропа"
-
-msgctxt "crafts.description"
 msgid "Makes a batch of weapons to defend the city."
 msgstr "Создаёт партию оружия для защиты города"
 
@@ -5000,6 +4995,10 @@ msgstr "Создает краситель (вайду) из листьев ва�
 msgctxt "crafts.description"
 msgid "Makes a green vitriol from pyrite and iron."
 msgstr "Создаёт железный купорос из пирита и железа"
+
+msgctxt "crafts.description"
+msgid "Makes a red dye (brazilwood red) from rasped pernambuco wood."
+msgstr "Создаёт красный краситель (фернамбуковый красный) из натёртой древесины фернамбука."
 
 msgctxt "crafts.description"
 msgid "Makes a set of tools for craftsmen."
@@ -5132,6 +5131,10 @@ msgstr "Изготавливает деревянные бочки."
 msgctxt "crafts.description"
 msgid "Makes wooden tablets with a hollow filled with wax."
 msgstr "Создает деревянные таблички с углублением, в которое залит воск"
+
+msgctxt "crafts.description"
+msgid "Mashes malted grain with a starch source, so the malt's enzymes turn the starch to sugar, and boils the sweet mash down to a syrup."
+msgstr "Затирает солодуемые зерна с источником крахмала: ферменты солода превращают крахмал в сахар, а варильня уваривает сладкую мазь до сиропа"
 
 msgctxt "crafts.description"
 msgid "Melts copper directly with metallic zinc into a cleaner, richer batch of brass."
@@ -7010,16 +7013,16 @@ msgid "Spices"
 msgstr "Специи"
 
 msgctxt "product_groups.name"
+msgid "Starch Sources"
+msgstr "Крахмалистые продукты"
+
+msgctxt "product_groups.name"
 msgid "Strong Spirits"
 msgstr "Крепкий алкоголь"
 
 msgctxt "product_groups.name"
 msgid "Sweeteners"
 msgstr "Подсластители"
-
-msgctxt "product_groups.name"
-msgid "Tableware"
-msgstr "Посуда"
 
 msgctxt "product_groups.name"
 msgid "Tableware Stones"
@@ -7036,6 +7039,10 @@ msgstr "Тара"
 msgctxt "product_groups.name"
 msgid "Textile Crops"
 msgstr "Текстильные культуры"
+
+msgctxt "product_groups.name"
+msgid "Vessels"
+msgstr "Посуда"
 
 msgctxt "product_groups.name"
 msgid "Watches"

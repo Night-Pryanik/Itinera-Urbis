@@ -834,9 +834,6 @@ msgstr ""
 msgid "Check a mod to add it to the game."
 msgstr ""
 
-msgid "Chemical Workshop"
-msgstr ""
-
 msgid "Choose"
 msgstr ""
 
@@ -1402,9 +1399,6 @@ msgid "Fullscreen without a border uses the whole monitor. Windowed mode uses th
 msgstr ""
 
 msgid "Fullwidth Latin"
-msgstr ""
-
-msgid "Furnaces, glass vessels and balances bring the practices of the alchemist into a larger workshop. Repeated distillation, controlled heating and measured charges make it possible to prepare several batches in parallel. The workshop keeps the older recipes while giving the growing chemical trades greater productive capacity."
 msgstr ""
 
 msgid "Game"
@@ -3165,9 +3159,6 @@ msgstr ""
 msgid "Upgrading to \"%s\""
 msgstr ""
 
-msgid "Uses furnaces, retorts and balances to prepare acids, salts and other chemical goods."
-msgstr ""
-
 msgid "Varieties: %d"
 msgstr ""
 
@@ -3658,6 +3649,10 @@ msgid "Turns milk into cheese, a good that keeps for a long time."
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "Uses furnaces, retorts and balances to prepare acids, salts and other chemical goods."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "Water-driven stampers beat plant fibres into pulp for paper."
 msgstr ""
 
@@ -3819,6 +3814,10 @@ msgstr ""
 
 msgctxt "buildings.flavor"
 msgid "Fermentation turns grain into a low-alcohol drink that keeps better than the mash it came from. Brewing is known in many farming societies, from the Nile valley to the highlands of East Africa and the valleys of Asia. The brewer uses the same grain the miller and the baker use."
+msgstr ""
+
+msgctxt "buildings.flavor"
+msgid "Furnaces, glass vessels and balances bring the practices of the alchemist into a larger workshop. Repeated distillation, controlled heating and measured charges make it possible to prepare several batches in parallel. The workshop keeps the older recipes while giving the growing chemical trades greater productive capacity."
 msgstr ""
 
 msgctxt "buildings.flavor"
@@ -3991,6 +3990,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Charcoal Kiln"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Chemical Workshop"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -4924,14 +4927,6 @@ msgid "Leaches nitrified lime earth with potash and crystallizes saltpeter."
 msgstr ""
 
 msgctxt "crafts.description"
-msgid "Makes a red dye (brazilwood red) from rasped pernambuco wood."
-msgstr ""
-
-msgctxt "crafts.description"
-msgid "Mashes malted grain with a starch source, so the malt's enzymes turn the starch to sugar, and boils the sweet mash down to a syrup."
-msgstr ""
-
-msgctxt "crafts.description"
 msgid "Makes a batch of weapons to defend the city."
 msgstr ""
 
@@ -5001,6 +4996,10 @@ msgstr ""
 
 msgctxt "crafts.description"
 msgid "Makes a green vitriol from pyrite and iron."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Makes a red dye (brazilwood red) from rasped pernambuco wood."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -5133,6 +5132,10 @@ msgstr ""
 
 msgctxt "crafts.description"
 msgid "Makes wooden tablets with a hollow filled with wax."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Mashes malted grain with a starch source, so the malt's enzymes turn the starch to sugar, and boils the sweet mash down to a syrup."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -7012,15 +7015,15 @@ msgid "Spices"
 msgstr ""
 
 msgctxt "product_groups.name"
+msgid "Starch Sources"
+msgstr ""
+
+msgctxt "product_groups.name"
 msgid "Strong Spirits"
 msgstr ""
 
 msgctxt "product_groups.name"
 msgid "Sweeteners"
-msgstr ""
-
-msgctxt "product_groups.name"
-msgid "Tableware"
 msgstr ""
 
 msgctxt "product_groups.name"
@@ -7037,6 +7040,10 @@ msgstr ""
 
 msgctxt "product_groups.name"
 msgid "Textile Crops"
+msgstr ""
+
+msgctxt "product_groups.name"
+msgid "Vessels"
 msgstr ""
 
 msgctxt "product_groups.name"

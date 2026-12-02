@@ -838,7 +838,7 @@
       "flavor": "Furnaces, glass vessels and balances bring the practices of the alchemist into a larger workshop. Repeated distillation, controlled heating and measured charges make it possible to prepare several batches in parallel. The workshop keeps the older recipes while giving the growing chemical trades greater productive capacity.",
       "work_cost": 70,
       "maintenance_cost": 22.5,
-      "additional_cost": [ { "planks": 200 }, { "@processed_construction_materials": 150 }, { "glassware": 30 } ],
+      "additional_cost": [ { "planks": 200 }, { "@processed_construction_materials": 150 } ],
       "icon": "alchemist_house.png",
       "profession": "alchemist",
       "production_slots": 3.0,

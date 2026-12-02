@@ -86,10 +86,12 @@
       "products": [ "tea", "coffee", "cocoa", "mate", "karkadeh", "mineral_water" ]
     },
     {
-      // The citizens set the table with every kind of vessel in stock, from
-      // common pottery to silver plate.
+      // The town sets its table and equips the alchemist's bench from the same stock
+      // of vessels, from common pottery to silver plate. One shared group keeps the
+      // two demands from writing off the same goods twice: a professional rule for
+      // the alchemists takes priority over the citizens' "all" rule for this key.
       "id": "tableware",
-      "name": "Tableware",
+      "name": "Vessels",
       "products": [
         "pottery",
         "stone_tableware",
