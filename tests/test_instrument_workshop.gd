@@ -9,8 +9,10 @@
 #   4. Every recipe completes a cycle in the workshop from its own string material.
 #   5. Four recipes make the same wind instruments: wood from the start, bamboo or papyrus
 #      reed after Plantations, fired clay after Pottery and sheet metal after Metallurgy.
-#   6. The musicians of the odeon wear out both kinds of instruments, and each kind gives
-#      its own production bonus.
+#   6. Three recipes make the same percussion instruments: wood from the start, leather
+#      drumheads after Leatherworking and metal gongs and cymbals after Metallurgy.
+#   7. The musicians of the odeon wear out all three kinds of instruments, and each kind
+#      gives its own production bonus.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -18,6 +20,8 @@ const BUILDING_ID := "instrument_workshop"
 const PRODUCT_ID := "string_instruments"
 const WIND_ID := "wind_instruments"
 const WIND_METALS := ["copper", "bronze", "brass", "silver", "gold"]
+const PERCUSSION_ID := "percussion_instruments"
+const PERCUSSION_METALS := ["copper", "bronze", "brass", "iron", "steel"]
 const GUTS_ID := "guts"
 const STRING_METALS := ["copper", "bronze", "brass", "iron", "steel", "silver", "gold"]
 
@@ -37,6 +41,7 @@ func _run() -> void:
     _test_guts(gd)
     _test_recipes(gd, city)
     _test_wind_recipes(gd, city)
+    _test_percussion_recipes(gd, city)
     _test_consumption(gd)
 
     WATCHDOG.report_skipped()
@@ -145,8 +150,43 @@ func _test_wind_recipes(gd: Node, city: Node) -> void:
         _check(metals.has(metal_id), "horns can be hammered from " + metal_id)
         _check(not gd.products.get(metal_id, {}).is_empty(), "the horn metal is a product: " + metal_id)
 
+func _test_percussion_recipes(gd: Node, city: Node) -> void:
+    var product: Dictionary = gd.products.get(PERCUSSION_ID, {})
+    _check(not product.is_empty(), "the percussion instruments are a product")
+    _check(str(product.get("unlock_tech", "")) == "art_patronage",
+        "the percussion instruments are available with Patronage of the Arts")
+
+    var expected := {
+        PERCUSSION_ID: {"tech": "art_patronage", "inputs": {"planks": 20}},
+        "percussion_instruments_leather": {"tech": "leatherworking", "inputs": {"planks": 10, "leather": 10}},
+        "percussion_instruments_metal": {"tech": "metallurgy", "inputs": {"bronze": 5}},
+    }
+    var count := 0
+    for recipe in gd.crafts:
+        if int(recipe.get("result", {}).get(PERCUSSION_ID, 0)) > 0:
+            count += 1
+            _check(recipe.get("produced_in", []) == [BUILDING_ID],
+                "the percussion instruments are made only in the workshop: " + str(recipe.get("id", "")))
+    _check(count == 3, "three recipes make percussion instruments (got %d)" % count)
+
+    for recipe_id in expected:
+        var recipe: Dictionary = gd.find_craft(recipe_id)
+        _check(not recipe.is_empty(), "the recipe exists: " + recipe_id)
+        if recipe.is_empty():
+            continue
+        _check(str(recipe.get("unlock_tech", "")) == str(expected[recipe_id]["tech"]),
+            "the recipe keeps its gate: " + recipe_id)
+        _test_cycle(city, recipe, expected[recipe_id]["inputs"], recipe_id, PERCUSSION_ID)
+
+    var metal: Dictionary = gd.find_craft("percussion_instruments_metal")
+    var metals: Array = _ingredient_ids(metal.get("resources", {}))
+    for metal_id in PERCUSSION_METALS:
+        _check(metals.has(metal_id), "gongs and cymbals can be made from " + metal_id)
+        _check(not gd.products.get(metal_id, {}).is_empty(), "the gong metal is a product: " + metal_id)
+    _test_cycle(city, metal, {"iron": 5}, "percussion_instruments_metal (iron)", PERCUSSION_ID)
+
 func _test_consumption(gd: Node) -> void:
-    for product_id in [PRODUCT_ID, WIND_ID]:
+    for product_id in [PRODUCT_ID, WIND_ID, PERCUSSION_ID]:
         var found := false
         for rule in gd.consumption_rules:
             if str(rule.get("resource", "")) != product_id:

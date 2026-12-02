@@ -3485,7 +3485,7 @@ msgid "A workshop where artists paint pictures and carve sculptures for the city
 msgstr ""
 
 msgctxt "buildings.description"
-msgid "A workshop where string and wind instruments are built for the city's musicians."
+msgid "A workshop where string, wind and percussion instruments are built for the city's musicians."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -3773,7 +3773,7 @@ msgid "A soap works runs the same boiling vats as the house, but it adds the sal
 msgstr ""
 
 msgctxt "buildings.flavor"
-msgid "A string instrument is a wooden sound box with strings stretched over it, and every tradition strung it with what it had: twisted gut for the lutes and harps of the Near East and the Mediterranean, silk for the zithers of China and Japan, drawn metal wire for later citterns and zithers. Wind instruments are older still: flutes of wood, reed and bamboo, ocarinas and whistles of fired clay, horns and trumpets of hammered metal. The workshop makes both kinds for the musicians of the odeon."
+msgid "A string instrument is a wooden sound box with strings stretched over it, and every tradition strung it with what it had: twisted gut for the lutes and harps of the Near East and the Mediterranean, silk for the zithers of China and Japan, drawn metal wire for later citterns and zithers. Wind instruments are older still: flutes of wood, reed and bamboo, ocarinas and whistles of fired clay, horns and trumpets of hammered metal. Percussion is the oldest of all: wooden clappers and slit drums, drums with a leather head, bronze gongs and cymbals. The workshop makes all three kinds for the musicians of the odeon."
 msgstr ""
 
 msgctxt "buildings.flavor"
@@ -4719,6 +4719,10 @@ msgid "Calcines gypsum or alabaster into fine setting plaster for moulds and stu
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Carves clappers, slit drums and woodblocks out of wooden planks."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Casts a bronze disc and polishes its face into a reflecting surface."
 msgstr ""
 
@@ -4728,6 +4732,10 @@ msgstr ""
 
 msgctxt "crafts.description"
 msgid "Casts and engraves graduated bronze calipers, dividers and geared dials."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Casts and hammers gongs, cymbals and bells out of metal."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -5428,6 +5436,10 @@ msgstr ""
 
 msgctxt "crafts.description"
 msgid "Steeps copper over vinegar vapour and scrapes off vivid blue-green verdigris."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Stretches leather heads over wooden shells into drums and tambourines."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -6188,6 +6200,18 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Pearl Jewelry"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Percussion Instruments (leather)"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Percussion Instruments (metal)"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Percussion Instruments (wood)"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -7207,7 +7231,7 @@ msgid "Boils oils, alkali and resin into soap."
 msgstr ""
 
 msgctxt "professions.description"
-msgid "Builds string and wind instruments from wood, gut, silk, reed, clay or metal."
+msgid "Builds string, wind and percussion instruments from wood, gut, silk, reed, clay, leather or metal."
 msgstr ""
 
 msgctxt "professions.description"
@@ -7563,7 +7587,7 @@ msgid "Music has been played in every society, on instruments of bone, wood, str
 msgstr ""
 
 msgctxt "professions.flavor"
-msgid "Musical instruments are found across the world, from the harps of Mesopotamia and Egypt to the zithers of China, the lutes of Persia, the bamboo flutes of India and the clay ocarinas of the Americas. The instrument maker carves and glues the wood and strings it with gut, silk or metal, bores flutes from wood and reed, fires clay whistles and hammers metal horns, then tunes each instrument by ear."
+msgid "Musical instruments are found across the world, from the harps of Mesopotamia and Egypt to the zithers of China, the lutes of Persia, the bamboo flutes of India and the clay ocarinas of the Americas. The instrument maker carves and glues the wood and strings it with gut, silk or metal, bores flutes from wood and reed, fires clay whistles, hammers metal horns and gongs and stretches leather over drums, then tunes each instrument by ear."
 msgstr ""
 
 msgctxt "professions.flavor"
@@ -9116,6 +9140,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Pen Shell"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Percussion Instruments"
 msgstr ""
 
 msgctxt "resources.name"
