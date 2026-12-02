@@ -435,11 +435,13 @@
       "description": "Tends the vat, sets the curd with rennet and presses it into cheese."
     },
     {
-      "id": "artist",
-      "flavor": "Actors and storytellers have entertained audiences wherever people gathered — in courts, marketplaces and purpose-built theatres. The performer's craft is voice, gesture and timing, turning a written play into a live event. In the town the artist performs on the stage of the theater, adding to the city's entertainment.",
-      "name": "Artist",
-      "icon": "profession_artist.png",
-      "description": "Performs plays on the stage of the theater, adding to the city's entertainment."
+      // The stage arts: actors, storytellers, dancers and acrobats. The makers of the visual
+      // arts are the "artist" of the art workshop.
+      "id": "performer",
+      "flavor": "Actors, storytellers, dancers and acrobats have entertained audiences wherever people gathered — in courts, marketplaces and purpose-built theatres. The performer's craft is voice, gesture and timing, turning a story into a live event. In the town the performer takes the stage of the theater, adding to the city's entertainment.",
+      "name": "Performer",
+      "icon": "profession_performer.png",
+      "description": "Performs on the stage of the theater, adding to the city's entertainment."
     },
     {
       "id": "musician",
@@ -449,11 +451,13 @@
       "description": "Gives concerts in the odeon, adding to the city's entertainment."
     },
     {
-      "id": "painter",
-      "flavor": "Painting decorates walls, panels and portable pictures in traditions across the world. The painter grinds pigments, mixes binders and lays colour onto a surface, making durable images. The art workshop turns the painter's craft into works the city values, adding to its entertainment.",
-      "name": "Painter",
-      "icon": "profession_painter.png",
-      "description": "Makes works of art in the workshop, adding to the city's entertainment."
+      // The visual arts as a whole: the painter, the sculptor, the carver and the mosaicist
+      // alike. The stage arts are the "performer" of the theater.
+      "id": "artist",
+      "flavor": "Painters, sculptors, carvers and mosaicists made the images of their towns in traditions across the world: pictures on walls and panels, figures in stone, wood and clay. The artist grinds pigments and lays colour, or cuts the stone down to the figure hidden in the block. The art workshop turns these crafts into works the city values, adding to its entertainment.",
+      "name": "Artist",
+      "icon": "profession_artist.png",
+      "description": "Paints pictures and carves sculptures in the art workshop, adding to the city's entertainment."
     }
   ]
 }

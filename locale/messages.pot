@@ -3465,7 +3465,7 @@ msgid "A roofed hall where musicians give concerts for the city."
 msgstr ""
 
 msgctxt "buildings.description"
-msgid "A stage where artists perform plays and entertain the citizens."
+msgid "A stage where performers act plays and entertain the citizens."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -3481,7 +3481,7 @@ msgid "A workshop for twisting ropes and cables."
 msgstr ""
 
 msgctxt "buildings.description"
-msgid "A workshop where painters make works of art for the city."
+msgid "A workshop where artists paint pictures and carve sculptures for the city."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -3753,10 +3753,6 @@ msgid "A market is a place where goods change hands regularly rather than by cha
 msgstr ""
 
 msgctxt "buildings.flavor"
-msgid "A painter's workshop holds easels, pigments and panels, and the work of turning them into durable images. Painting decorated walls and panels in traditions across the world, and a workshop gathered the trade in one place. The art workshop adds the painter's craft to the city's entertainment."
-msgstr ""
-
-msgctxt "buildings.flavor"
 msgid "A sail is a piece of cloth cut and reinforced so that the wind can pull a boat. The craft grew with sailing itself, in every region where boats moved people and goods, and later served the windmill as well. The sailmaker turns woven canvas into power."
 msgstr ""
 
@@ -3814,6 +3810,10 @@ msgstr ""
 
 msgctxt "buildings.flavor"
 msgid "An alembic — a still of a retort and a cooled receiver — draws a fragrant essence from a heated mash or a steeped herb by boiling and condensing it. It stood in the workshops of Alexandria and in the courts of the caliphate, and the same vapour could be passed through twice to come out purer. Where the scattered house mingled scents by hand, the workshop boils and condenses them, drawing more scent from less material. Separate stills and workbenches let several batches run side by side without waiting out one long cycle."
+msgstr ""
+
+msgctxt "buildings.flavor"
+msgid "An artist's workshop holds easels and pigments beside blocks of stone, chisels and modelling clay, and the work of turning them into durable images. Painting and sculpture decorated walls, halls and squares in traditions across the world, and a workshop gathered these crafts in one place. The art workshop adds the artist's craft to the city's entertainment."
 msgstr ""
 
 msgctxt "buildings.flavor"
@@ -7275,11 +7275,11 @@ msgid "Makes dyes from natural materials."
 msgstr ""
 
 msgctxt "professions.description"
-msgid "Makes works of art in the workshop, adding to the city's entertainment."
+msgid "Paints pictures and carves sculptures in the art workshop, adding to the city's entertainment."
 msgstr ""
 
 msgctxt "professions.description"
-msgid "Performs plays on the stage of the theater, adding to the city's entertainment."
+msgid "Performs on the stage of the theater, adding to the city's entertainment."
 msgstr ""
 
 msgctxt "professions.description"
@@ -7363,7 +7363,7 @@ msgid "A watch is a machine that shrinks a tower clock into a pocket. The watchm
 msgstr ""
 
 msgctxt "professions.flavor"
-msgid "Actors and storytellers have entertained audiences wherever people gathered — in courts, marketplaces and purpose-built theatres. The performer's craft is voice, gesture and timing, turning a written play into a live event. In the town the artist performs on the stage of the theater, adding to the city's entertainment."
+msgid "Actors, storytellers, dancers and acrobats have entertained audiences wherever people gathered — in courts, marketplaces and purpose-built theatres. The performer's craft is voice, gesture and timing, turning a story into a live event. In the town the performer takes the stage of the theater, adding to the city's entertainment."
 msgstr ""
 
 msgctxt "professions.flavor"
@@ -7503,7 +7503,7 @@ msgid "Organised taxation is as old as cities: ancient Egypt, Mesopotamia, China
 msgstr ""
 
 msgctxt "professions.flavor"
-msgid "Painting decorates walls, panels and portable pictures in traditions across the world. The painter grinds pigments, mixes binders and lays colour onto a surface, making durable images. The art workshop turns the painter's craft into works the city values, adding to its entertainment."
+msgid "Painters, sculptors, carvers and mosaicists made the images of their towns in traditions across the world: pictures on walls and panels, figures in stone, wood and clay. The artist grinds pigments and lays colour, or cuts the stone down to the figure hidden in the block. The art workshop turns these crafts into works the city values, adding to its entertainment."
 msgstr ""
 
 msgctxt "professions.flavor"
@@ -7711,10 +7711,6 @@ msgid "Optician"
 msgstr ""
 
 msgctxt "professions.name"
-msgid "Painter"
-msgstr ""
-
-msgctxt "professions.name"
 msgid "Paper Maker"
 msgstr ""
 
@@ -7724,6 +7720,10 @@ msgstr ""
 
 msgctxt "professions.name"
 msgid "Peat Cutter"
+msgstr ""
+
+msgctxt "professions.name"
+msgid "Performer"
 msgstr ""
 
 msgctxt "professions.name"
@@ -10591,7 +10591,7 @@ msgid "Parchment became an important carrier of information in the ancient world
 msgstr ""
 
 msgctxt "technologies.flavor"
-msgid "Patrons who support artists and performers turn crafts into public entertainment. Where money has a standard measure, a wealthy city can keep theaters, odeons and painters' workshops running, letting the arts flourish."
+msgid "Patrons who support artists and performers turn crafts into public entertainment. Where money has a standard measure, a wealthy city can keep theaters, odeons and artists' workshops running, letting the arts flourish."
 msgstr ""
 
 msgctxt "technologies.flavor"
