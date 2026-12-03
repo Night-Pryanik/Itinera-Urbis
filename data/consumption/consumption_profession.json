@@ -107,6 +107,24 @@
       "production_bonus": 0.1
     },
     {
+      // The players' costumes are drawn from the city's clothing: the theater spends
+      // them for its performances, separate from the musician's instruments.
+      "resource": "@clothes",
+      "profession": [ "performer" ],
+      "amount": 10,
+      "interval": 20,
+      "production_bonus": 0.1
+    },
+    {
+      // Pigments paint the stage set and the actors' makeup: one supply serves both,
+      // like the painter's palette but for the stage instead of the panel.
+      "resource": "@pigments",
+      "profession": [ "performer" ],
+      "amount": 10,
+      "interval": 20,
+      "production_bonus": 0.1
+    },
+    {
       "resource": "writing_set",
       "profession": [ "scientist" ],
       "amount": 10,
