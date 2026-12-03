@@ -4969,6 +4969,10 @@ msgid "Finishes hides into the city's renowned leather."
 msgstr "Выделывает шкуры, получая прославленную кожу города."
 
 msgctxt "crafts.description"
+msgid "Fires clay figurines, adding to the city's entertainment."
+msgstr "Обжигает глиняные фигурки, добавляя городу развлечений."
+
+msgctxt "crafts.description"
 msgid "Fires clay into building bricks."
 msgstr "Обжигает глину в строительные кирпичи"
 
@@ -5007,6 +5011,10 @@ msgstr "Сплавляет кварцевый песок, окисел мета�
 msgctxt "crafts.description"
 msgid "Fuses roasted cobalt ore with quartz sand and potash and grinds the blue glass into smalt."
 msgstr "Сплавляет кобальтовую руду с кварцевым песком и поташом и размалывает синее стекло в смальту."
+
+msgctxt "crafts.description"
+msgid "Glues feathers into pictures on a ground, adding to the city's entertainment."
+msgstr "Приклеивает перья в картины на основе, добавляя городу развлечений."
 
 msgctxt "crafts.description"
 msgid "Gold struck into the heaviest coin of the city, kept for its largest bargains."
@@ -5055,6 +5063,14 @@ msgstr "Настаивает спирт-ректификат на травах �
 msgctxt "crafts.description"
 msgid "Inlays coloured tesserae into plaster on the city's walls, adding to the city's entertainment."
 msgstr "Выкладывает цветные тессеры на штукатурке на стенах города, добавляя городу развлечений."
+
+msgctxt "crafts.description"
+msgid "Inlays shell and pearl into a ground, adding to the city's entertainment."
+msgstr "Инкрустирует раковины и жемчуг в основу, добавляя городу развлечений."
+
+msgctxt "crafts.description"
+msgid "Lacquers painted wood, adding to the city's entertainment."
+msgstr "Покрывает расписанное дерево лаком, добавляя городу развлечений."
 
 msgctxt "crafts.description"
 msgid "Leaches nitrified lime earth with potash and crystallizes saltpeter."
@@ -5917,6 +5933,10 @@ msgid "Entertainment"
 msgstr "Развлечения"
 
 msgctxt "crafts.name"
+msgid "Featherwork"
+msgstr "Перьевая мозаика"
+
+msgctxt "crafts.name"
 msgid "Fine Ceramics"
 msgstr "Тонкая керамика"
 
@@ -6115,6 +6135,10 @@ msgstr "Каркаде"
 msgctxt "crafts.name"
 msgid "Kerosene"
 msgstr "Керосин"
+
+msgctxt "crafts.name"
+msgid "Lacquerware"
+msgstr "Лаковые изделия"
 
 msgctxt "crafts.name"
 msgid "Lazurite Jewelry"
@@ -6401,6 +6425,10 @@ msgid "Shale Oil"
 msgstr "Сланцевое масло"
 
 msgctxt "crafts.name"
+msgid "Shell Inlay"
+msgstr "Инкрустация раковинами"
+
+msgctxt "crafts.name"
 msgid "Silk"
 msgstr "Шёлк"
 
@@ -6535,6 +6563,10 @@ msgstr "Сбор податей"
 msgctxt "crafts.name"
 msgid "Tea"
 msgstr "Чай"
+
+msgctxt "crafts.name"
+msgid "Terra Cotta"
+msgstr "Терракота"
 
 msgctxt "crafts.name"
 msgid "Tin"
@@ -7251,6 +7283,10 @@ msgstr "Скульптурный металл"
 msgctxt "product_groups.name"
 msgid "Sculpture Stone"
 msgstr "Скульптурный камень"
+
+msgctxt "product_groups.name"
+msgid "Shell Materials"
+msgstr "Ракушечные материалы"
 
 msgctxt "product_groups.name"
 msgid "Spices"
@@ -8939,6 +8975,14 @@ msgstr "Кенаф"
 msgctxt "resources.name"
 msgid "Kerosene"
 msgstr "Керосин"
+
+msgctxt "resources.name"
+msgid "Lacquer"
+msgstr "Лак"
+
+msgctxt "resources.name"
+msgid "Lacquer Tree"
+msgstr "Лаковое дерево"
 
 msgctxt "resources.name"
 msgid "Lawsonia"

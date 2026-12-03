@@ -93,7 +93,8 @@ func _test_data(gdata: Node, city: Node) -> void:
             break
     _check(int(workshop.get("additional_yield", {}).get("entertainment", 0)) == 1,
         "the art workshop yields the base entertainment like the other cultural buildings")
-    for craft_id in ["sculpture", "painting", "fresco", "mosaic"]:
+    for craft_id in ["sculpture", "painting", "fresco", "mosaic", "terra_cotta",
+            "featherwork", "shell_inlay", "lacquerware"]:
         var c: Dictionary = {}
         for rec in gdata.crafts:
             if str(rec.get("id", "")) == craft_id:
@@ -103,13 +104,17 @@ func _test_data(gdata: Node, city: Node) -> void:
             craft_id + " declares a yield of two entertainment")
 
     # Each craft gates on the technology of its defining material, not on patronage alone:
-    # sculpture and painting need only the art workshop, while fresco needs lime plaster and
-    # mosaic needs the glass of its tesserae.
+    # sculpture and painting need only the art workshop, fresco and mosaic need lime and
+    # glass, and the world crafts gate on their own materials.
     var expected_tech := {
         "sculpture": "art_patronage",
         "painting": "art_patronage",
         "fresco": "limestone_burning",
         "mosaic": "glassmaking",
+        "terra_cotta": "pottery",
+        "featherwork": "art_patronage",
+        "shell_inlay": "art_patronage",
+        "lacquerware": "wood_processing",
     }
     for craft_id in expected_tech:
         var c: Dictionary = {}
@@ -145,6 +150,7 @@ func _test_data(gdata: Node, city: Node) -> void:
 
     _test_painting_data(gdata, city)
     _test_mosaic_data(gdata, city)
+    _test_world_crafts_data(gdata, city)
 
     # The materials are craft ingredients, not consumption rules: no production bonus.
     for rule in gdata.consumption_rules:
@@ -264,6 +270,35 @@ func _test_mosaic_data(gdata: Node, city: Node) -> void:
     _check(city.can_craft_in("mosaic", "art_workshop"),
         "the mosaic craft is craftable in the art workshop")
 
+func _test_world_crafts_data(gdata: Node, city: Node) -> void:
+    _check_group(gdata, "shell_materials", ["oyster", "pearl", "coral"])
+    _check(gdata.products.has("lacquer"), "the lacquer product exists")
+    _check(gdata.raw_resources.has("toxicodendron_tree"), "the lacquer tree exists")
+
+    var resources_expected := {
+        "terra_cotta": ["clay"],
+        "featherwork": ["feathers", "glue"],
+        "shell_inlay": ["@shell_materials", "glue"],
+        "lacquerware": ["lacquer", "planks", "@pigments"],
+    }
+    for craft_id in resources_expected:
+        var c: Dictionary = {}
+        for rec in gdata.crafts:
+            if str(rec.get("id", "")) == craft_id:
+                c = rec
+                break
+        _check(not c.is_empty(), craft_id + " exists")
+        if c.is_empty():
+            continue
+        var keys: Array = []
+        for term in gdata.craft_alternatives(c):
+            for variant in term:
+                keys.append(str(variant.get("key", "")))
+        for expected_key in resources_expected[craft_id]:
+            _check(keys.has(expected_key), craft_id + " consumes " + expected_key)
+        _check(city.can_craft_in(craft_id, "art_workshop"),
+            craft_id + " is craftable in the art workshop")
+
 func _test_craft(gdata: Node, city: Node) -> void:
     var main_map = load("res://scenes/MainMap.tscn").instantiate()
     get_root().add_child(main_map)
@@ -333,6 +368,19 @@ func _test_craft(gdata: Node, city: Node) -> void:
         "mosaic spends tesserae")
     _check(city.get_storage_amount("plaster") < before_plaster2,
         "mosaic spends plaster")
+
+    _check(_set_slot(city, tm, "terra_cotta"), "a townsfolk must be assignable to terra cotta")
+    _clear_stone(city)
+    city.city_storage["clay"] = 1000
+    var before_clay: int = city.get_storage_amount("clay")
+    for i in range(30):
+        city.do_tick()
+    var terra_income: float = 0.0
+    for src in city.entertainment_buildings_income:
+        terra_income += float(city.entertainment_buildings_income[src])
+    _check(terra_income >= 3.0 - 0.001,
+        "the workshop must produce three entertainment from terra cotta")
+    _check(city.get_storage_amount("clay") < before_clay, "terra cotta spends clay")
 
     _check(_set_slot(city, tm, "sculpture"), "the sculpture slot must be reassignable")
     _clear_stone(city)

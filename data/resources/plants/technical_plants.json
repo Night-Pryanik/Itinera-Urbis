@@ -922,6 +922,28 @@
       "color": [ 100, 150, 90 ]
     },
     {
+      // The lacquer tree of the moist East Asian forests: the sap tapped from the living
+      // bark filters and thickens into the urushi lacquer without felling the tree.
+      "id": "toxicodendron_tree", "price": 14,
+      "name": "Lacquer Tree",
+      "type": "raw",
+      "category": "technical_plants",
+      "group": "technical_plants",
+      "subgroup": "lacquer_plants",
+      "allowed_terrain": [ "plain", "hill" ],
+      "allowed_cover": [
+        "none",
+        "temperate_rainforest_sparse",
+        "tropical_rainforest_sparse"
+      ],
+      "allowed_climate_zones": [ "prairie", "savanna_wet" ],
+      "improved_by": "lumberjack_hut",
+      "tech_required": "wood_processing",
+      "produces": { "lacquer": 10 },
+      "icon": "toxicodendron_tree.png",
+      "color": [ 90, 140, 110 ]
+    },
+    {
       // Sandalwood of the dry foothills: the heartwood is the incense wood.
       "id": "sandalwood_tree", "price": 14,
       "name": "Sandalwood",

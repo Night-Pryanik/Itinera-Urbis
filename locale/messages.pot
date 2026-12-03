@@ -4971,6 +4971,10 @@ msgid "Finishes hides into the city's renowned leather."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Fires clay figurines, adding to the city's entertainment."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Fires clay into building bricks."
 msgstr ""
 
@@ -5008,6 +5012,10 @@ msgstr ""
 
 msgctxt "crafts.description"
 msgid "Fuses roasted cobalt ore with quartz sand and potash and grinds the blue glass into smalt."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Glues feathers into pictures on a ground, adding to the city's entertainment."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -5056,6 +5064,14 @@ msgstr ""
 
 msgctxt "crafts.description"
 msgid "Inlays coloured tesserae into plaster on the city's walls, adding to the city's entertainment."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Inlays shell and pearl into a ground, adding to the city's entertainment."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Lacquers painted wood, adding to the city's entertainment."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -5919,6 +5935,10 @@ msgid "Entertainment"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Featherwork"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Fine Ceramics"
 msgstr ""
 
@@ -6116,6 +6136,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Kerosene"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Lacquerware"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -6403,6 +6427,10 @@ msgid "Shale Oil"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Shell Inlay"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Silk"
 msgstr ""
 
@@ -6536,6 +6564,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Tea"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Terra Cotta"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -7252,6 +7284,10 @@ msgstr ""
 
 msgctxt "product_groups.name"
 msgid "Sculpture Stone"
+msgstr ""
+
+msgctxt "product_groups.name"
+msgid "Shell Materials"
 msgstr ""
 
 msgctxt "product_groups.name"
@@ -8940,6 +8976,14 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Kerosene"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Lacquer"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Lacquer Tree"
 msgstr ""
 
 msgctxt "resources.name"

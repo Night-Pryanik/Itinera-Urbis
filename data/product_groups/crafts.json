@@ -275,6 +275,13 @@
         "smalt", "violet_glass", "copper_ruby_glass", "gold_ruby_glass",
         "nephrite", "porphyry", "obsidian", "alabaster"
       ]
+    },
+    {
+      // The shell and pearl of the inlayer: the mother-of-pearl of oyster shells, pearls
+      // and coral. Inlaid into a ground, they shine in the pictures of the inlayer.
+      "id": "shell_materials",
+      "name": "Shell Materials",
+      "products": [ "oyster", "pearl", "coral" ]
     }
   ]
 }

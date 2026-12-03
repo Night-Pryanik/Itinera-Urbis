@@ -166,6 +166,74 @@
       "time": 5.0,
       "unlock_tech": "glassmaking",
       "description": "Inlays coloured tesserae into plaster on the city's walls, adding to the city's entertainment."
+    },
+    {
+      // The fifth pass recipe of the art workshop: the fired clay figurine, a sculpture
+      // tradition of its own that needs no metal or stone. The kilns of the potter bake it.
+      "id": "terra_cotta",
+      "name": "Terra Cotta",
+      "produced_in": [ "art_workshop" ],
+      "resources": [
+        [ { "clay": 10 } ]
+      ],
+      "result": {  },
+      "display_result": { "entertainment": 2 },
+      "entertainment": true,
+      "time": 5.0,
+      "unlock_tech": "pottery",
+      "description": "Fires clay figurines, adding to the city's entertainment."
+    },
+    {
+      // The sixth pass recipe of the art workshop: featherwork, the picture glued of
+      // iridescent feathers — the feather mosaic of the Americas and Oceania.
+      "id": "featherwork",
+      "name": "Featherwork",
+      "produced_in": [ "art_workshop" ],
+      "resources": [
+        [ { "feathers": 10 } ],
+        [ { "glue": 5 } ]
+      ],
+      "result": {  },
+      "display_result": { "entertainment": 2 },
+      "entertainment": true,
+      "time": 5.0,
+      "unlock_tech": "art_patronage",
+      "description": "Glues feathers into pictures on a ground, adding to the city's entertainment."
+    },
+    {
+      // The seventh pass recipe of the art workshop: the inlay of shell and mother-of-pearl
+      // into a ground, the shining ornament of the islanders and the coastal peoples.
+      "id": "shell_inlay",
+      "name": "Shell Inlay",
+      "produced_in": [ "art_workshop" ],
+      "resources": [
+        [ { "@shell_materials": 5 } ],
+        [ { "glue": 5 } ]
+      ],
+      "result": {  },
+      "display_result": { "entertainment": 2 },
+      "entertainment": true,
+      "time": 5.0,
+      "unlock_tech": "art_patronage",
+      "description": "Inlays shell and pearl into a ground, adding to the city's entertainment."
+    },
+    {
+      // The eighth pass recipe of the art workshop: lacquerware, the painted-and-lacquered
+      // wood of the East Asian craft with its deep, glossy finish.
+      "id": "lacquerware",
+      "name": "Lacquerware",
+      "produced_in": [ "art_workshop" ],
+      "resources": [
+        [ { "lacquer": 5 } ],
+        [ { "planks": 5 } ],
+        [ { "@pigments": 5 } ]
+      ],
+      "result": {  },
+      "display_result": { "entertainment": 2 },
+      "entertainment": true,
+      "time": 5.0,
+      "unlock_tech": "wood_processing",
+      "description": "Lacquers painted wood, adding to the city's entertainment."
     }
   ]
 }
