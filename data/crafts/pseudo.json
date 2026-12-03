@@ -93,6 +93,7 @@
       "resources": {  },
       "result": {  },
       "display_result": { "entertainment": 1 },
+      "entertainment": true,
       "time": 5.0,
       "unlock_tech": "art_patronage",
       "description": "Performances, music and works of art that entertain the citizens."
@@ -108,6 +109,7 @@
       "resources": [ [ { "@sculpture_stone": 10 }, { "@sculpture_metal": 10 }, { "@precious_woods": 10 } ] ],
       "result": {  },
       "display_result": { "entertainment": 2 },
+      "entertainment": true,
       "time": 5.0,
       "unlock_tech": "art_patronage",
       "description": "Carves figures from stone, casts them in metal or carves precious wood, adding to the city's entertainment."
@@ -125,6 +127,7 @@
       ],
       "result": {  },
       "display_result": { "entertainment": 2 },
+      "entertainment": true,
       "time": 5.0,
       "unlock_tech": "art_patronage",
       "description": "Mixes pigments and paints pictures on canvas, panels or silk, adding to the city's entertainment."
@@ -142,6 +145,7 @@
       ],
       "result": {  },
       "display_result": { "entertainment": 2 },
+      "entertainment": true,
       "time": 5.0,
       "unlock_tech": "limestone_burning",
       "description": "Paints into wet lime plaster on the city's walls, adding to the city's entertainment."
@@ -158,6 +162,7 @@
       ],
       "result": {  },
       "display_result": { "entertainment": 2 },
+      "entertainment": true,
       "time": 5.0,
       "unlock_tech": "glassmaking",
       "description": "Inlays coloured tesserae into plaster on the city's walls, adding to the city's entertainment."

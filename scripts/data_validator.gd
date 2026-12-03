@@ -412,6 +412,8 @@ const CRAFT_FIELDS := {
     # The kinds of the additional ingredients the recipe accepts (data/craft_extras.json). The
     # concrete goods are chosen by the player, the result is generated — see GameData.
     "extra_kinds": LEAF,
+    # Marks a pass recipe whose output is entertainment (see _is_entertainment_recipe).
+    "entertainment": LEAF,
 }
 
 const CRAFT_EXTRA_FIELDS := {

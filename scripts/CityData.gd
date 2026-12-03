@@ -378,10 +378,8 @@ var science_breakdown: Dictionary = {}
 # amount (entertainment_amount); only its flows are recomputed per tick, as a breakdown by
 # source for the display. The base income is the city's own culture (game_balance.json).
 const ENTERTAINMENT_PRODUCT_ID := "entertainment"
-# The recipes whose pass output is entertainment. Most cultural buildings run "entertainment";
-# the art workshop runs "sculpture", "painting", "fresco" and "mosaic" — pass recipes that
-# spend materials — and all credit the same pool.
-const ENTERTAINMENT_RECIPE_IDS := [ "entertainment", "sculpture", "painting", "fresco", "mosaic" ]
+# A recipe declares itself an entertainment pass with the optional "entertainment" flag; the
+# value it produces is read from its display_result (see _entertainment_recipe_yield).
 # The base entertainment a cultural building yields even without a professional: the dwellers
 # use it as amateurs. Shared by the theater, the odeon and the art workshop.
 const ENTERTAINMENT_BASE_YIELD: float = 1.0
@@ -2152,7 +2150,7 @@ func do_tick():
             # The base entertainment of the building is already credited above; a working recipe
             # adds its own yield on top — two for the material crafts of the art workshop, one
             # for the costless performances of the theater and odeon.
-            if recipe_id in ENTERTAINMENT_RECIPE_IDS and tick_res.get("missing", []).is_empty():
+            if _is_entertainment_recipe(recipe_id) and tick_res.get("missing", []).is_empty():
                 var recipe_yield := _entertainment_recipe_yield(recipe_id)
                 entertainment_buildings_income[building_source] = \
                         entertainment_buildings_income.get(building_source, 0.0) \
@@ -3744,9 +3742,14 @@ func can_craft_in(craft_id: String, building_id: String) -> bool:
 # base entertainment of a cultural building that has no professional assigned.
 func _building_has_entertainment_recipe(slots: Array) -> bool:
     for slot in slots:
-        if str(slot) in ENTERTAINMENT_RECIPE_IDS:
+        if _is_entertainment_recipe(str(slot)):
             return true
     return false
+
+# Whether a recipe is an entertainment pass, as declared by the optional "entertainment" flag.
+func _is_entertainment_recipe(recipe_id: String) -> bool:
+    var recipe := GameData.get_craft(recipe_id)
+    return bool(recipe.get("entertainment", false))
 
 # The entertainment a working recipe yields, taken from its display_result. The material
 # recipes of the art workshop declare two, the costless "entertainment" one.
