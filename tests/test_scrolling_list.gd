@@ -10,6 +10,7 @@
 #   5. A click on a row gives the name of that row.
 #   6. The chosen row is marked, and the mark follows the choice.
 #   7. A name that does not fit into the row keeps the height of the row.
+#   8. The picture of a row stands before the name, at the left edge of the row.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -110,6 +111,12 @@ func _run() -> void:
 				"a long name keeps the width of the row (got %.1f)" % rows[0].size.x, state)
 		check(str(rows[0].tooltip_text) == str(rows[0].text),
 				"the whole name stands in the tooltip of the row", state)
+
+	# The picture of a row stands before the name, not in the middle of the row.
+	if not rows.is_empty():
+		check(rows[0].icon_alignment == HORIZONTAL_ALIGNMENT_LEFT,
+				"the picture of a row stands before the name (got %d)"
+						% rows[0].icon_alignment, state)
 
 	WATCHDOG.report_skipped()
 	if state["failed"]:

@@ -37,9 +37,9 @@ var row_height := 32.0
 var separation := 4.0
 # The size of the picture of a row.
 var icon_size := 32.0
-# The place of the picture of a row: a list of goods puts it to the left of the name,
-# a window of the debug menu leaves it in the middle of the row.
-var icon_alignment := HORIZONTAL_ALIGNMENT_CENTER
+# The place of the picture of a row. The picture stands at the left edge of the row,
+# before the name: the name is written after it and is shifted by its width.
+var icon_alignment := HORIZONTAL_ALIGNMENT_LEFT
 # A row of a list that remembers the chosen one is a switch that stays pressed.
 var toggle_rows := false
 
@@ -161,6 +161,8 @@ func _ensure_rows(count: int) -> void:
 			row.update_minimum_size()
 		if row.toggle_mode != toggle_rows:
 			row.toggle_mode = toggle_rows
+		if row.icon_alignment != icon_alignment:
+			row.icon_alignment = icon_alignment
 	while _rows.size() < count:
 		var row := Row.new()
 		row.fixed_height = row_height
