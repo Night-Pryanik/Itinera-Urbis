@@ -420,12 +420,13 @@ func apply_loaded_data():
     # city starts from zero (there is no migration of an old save).
     CityData.entertainment_amount = float(saved_data.get("entertainment_amount", 0.0))
     # The happiness of the city. A save before the mechanic starts from the base threshold; a
-    # celebration in progress is not carried over (it simply ends on load).
+    # celebration in progress is carried over, so the restored pool keeps running until its timer
+    # expires.
     CityData.happiness_amount = float(saved_data.get("happiness_amount", 0.0))
     CityData.happiness_next_threshold = float(saved_data.get("happiness_next_threshold",
             GameData.game_balance.get("happiness_base_threshold", 1000)))
-    CityData.celebration_active = false
-    CityData.celebration_timer = 0.0
+    CityData.celebration_active = bool(saved_data.get("celebration_active", false))
+    CityData.celebration_timer = float(saved_data.get("celebration_timer", 0.0))
     CityData.maintenance_warning_cooldown = 0.0
     # The specialization of the city. The branches are restored as they are: a branch the data no
     # longer declares simply gives nothing (CityData looks the bonuses up by the data), and the city
