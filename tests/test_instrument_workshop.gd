@@ -186,6 +186,10 @@ func _test_percussion_recipes(gd: Node, city: Node) -> void:
     _test_cycle(city, metal, {"iron": 5}, "percussion_instruments_metal (iron)", PERCUSSION_ID)
 
 func _test_consumption(gd: Node) -> void:
+    var icons = root.get_node("IconRegistry")
+    for product_id in [PRODUCT_ID, WIND_ID, PERCUSSION_ID]:
+        var icon := str(gd.products.get(product_id, {}).get("icon", ""))
+        _check(icons.get_texture(icon) != null, "the icon loads: " + product_id)
     for product_id in [PRODUCT_ID, WIND_ID, PERCUSSION_ID]:
         var found := false
         for rule in gd.consumption_rules:
