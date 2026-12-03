@@ -68,6 +68,7 @@ func _test_building(gd: Node) -> void:
 func _test_guts(gd: Node) -> void:
     var guts: Dictionary = gd.products.get(GUTS_ID, {})
     _check(not guts.is_empty() and str(guts.get("category", "")) == "material", "guts are a material")
+    _check(root.get_node("IconRegistry").get_texture(str(guts.get("icon", ""))) != null, "the guts icon loads")
     for recipe_id in ["beef", "mutton", "goat_meat", "horse_meat", "pork", "venison",
             "camel_meat", "llama_meat", "alpaca_meat"]:
         var recipe: Dictionary = gd.find_craft(recipe_id)
