@@ -243,6 +243,9 @@ msgstr "%d × %d чел."
 msgid "%d/%d (%.1f sec)"
 msgstr "%d/%d (%.1f сек)"
 
+msgid "%ds left"
+msgstr "осталось %d с"
+
 msgid "%s\nScience: %d%s"
 msgstr "%s\nНаука: %d%s"
 
@@ -378,6 +381,9 @@ msgstr "+%d%% к скорости строительства"
 msgid "+%d%% food variety"
 msgstr "+%d%% к разнообразию пищи"
 
+msgid "+50% production"
+msgstr "+50% к производству"
+
 msgid ", forest"
 msgstr ", лес"
 
@@ -422,6 +428,9 @@ msgstr "3,0 сек"
 
 msgid "300 px/s"
 msgstr "300 пикс/с"
+
+msgid ": %d / %d (%s/sec)"
+msgstr ": %d / %d (%s/сек)"
 
 msgid "A citizen has died of starvation. Population: %d"
 msgstr "Житель погиб от голода. Население: %d"
@@ -807,6 +816,15 @@ msgstr "Освоить нельзя: территория чужого горо�
 msgid "Carving rivers..."
 msgstr "Проведение рек..."
 
+msgid "Celebration"
+msgstr "Празднество"
+
+msgid "Celebration!"
+msgstr "Празднество!"
+
+msgid "Celebration! +50%% production — %ds left"
+msgstr "Празднество! +50%% к производству — осталось %d с"
+
 msgid "Challenge completed"
 msgstr "Испытание выполнено"
 
@@ -1143,9 +1161,6 @@ msgstr "Крафт «%s»: %s"
 msgid "Creating a new world..."
 msgstr "Создание нового мира..."
 
-msgid "Culture and Entertainment"
-msgstr "Культура и развлечения"
-
 msgid "Culture:"
 msgstr "Культура:"
 
@@ -1251,6 +1266,9 @@ msgstr "Края с морем"
 msgid "Edit the contract"
 msgstr "Изменить контракт"
 
+msgid "Effect: +50%% to all production for %ds."
+msgstr "Эффект: +50%% ко всему производству на %d с."
+
 msgid "Effects"
 msgstr "Эффекты"
 
@@ -1259,6 +1277,9 @@ msgstr "Включена"
 
 msgid "Encyclopedia"
 msgstr "Энциклопедия"
+
+msgid "Entertainment"
+msgstr "Развлечения"
 
 msgid "Era %d"
 msgstr "Эпоха %d"
@@ -1460,6 +1481,12 @@ msgstr "Индикаторы"
 
 msgid "HUD message display time"
 msgstr "Время показа сообщений в верхней панели карты"
+
+msgid "Happiness"
+msgstr "Счастье"
+
+msgid "Happiness and Entertainment"
+msgstr "Счастье и развлечения"
 
 msgid "Harbor"
 msgstr "Пристань"
@@ -2745,6 +2772,9 @@ msgstr "Среднее число притоков. Приток начинае�
 msgid "The belts the generator rolls are: polar, cold, mild, subtropical, tropical. A cover is asked for its belts literally, so a misspelled belt is a belt that never happens and the cover simply does not grow there. If EVERY belt of the list is misspelled, the cover never appears on the map at all. An empty list means no restriction, not \"nowhere\"."
 msgstr "Поясов, которые генератор задаёт, пять: polar, cold, mild, subtropical, tropical. Написание значения сравнивается буквально, поэтому пояс с ошибкой — это пояс, которого на карте не бывает, и покров там просто не вырастет. Если с ошибкой написаны ВСЕ пояса списка, покров не появится на карте вовсе. Пустой список означает «никаких ограничений», а не «нигде»."
 
+msgid "The celebration is over — the citizens return to their daily work."
+msgstr "Празднество окончено — жители возвращаются к повседневному труду."
+
 msgid "The challenge %s"
 msgstr "Испытание %s"
 
@@ -2762,6 +2792,12 @@ msgstr "Чанк не граничит с исследованной терри�
 
 msgid "The chunk overlaps another town's influence ring — purchase impossible"
 msgstr "Чанк пересекается с кольцом влияния чужого городка — покупка невозможна"
+
+msgid "The citizens are overjoyed and take to the streets. Festival fires and music fill the city, and everyone works with renewed spirit."
+msgstr "Жители в эйфории выходят на улицы. Праздничные огни и музыка наполняют город, и все работают с повышенной отдачей."
+
+msgid "The citizens celebrate! +50% production."
+msgstr "Жители празднуют! +50% к производству."
 
 msgid "The city does not have %d units of %s for a standing contract."
 msgstr "В городе нет %d ед. %s для постоянного контракта."

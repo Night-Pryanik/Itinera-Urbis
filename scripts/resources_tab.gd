@@ -92,7 +92,8 @@ var tamed_list: Node = null
 var culture_list: Node = null
 # The label of the current amount and the rows of the flows of the culture section, kept to
 # update their text in place on every value refresh (their composition is stable).
-var culture_amount_label: Label = null
+var culture_happiness_label: Label = null
+var culture_happiness_bar: ProgressBar = null
 var culture_income_row_labels: Dictionary = {}
 var culture_expense_row_labels: Dictionary = {}
 # The buttons of the section bar: [{ "button": Button, "id": section }].
@@ -108,7 +109,7 @@ func setup(panel: Control, helpers: Node):
     culture_section = panel.get_node_or_null("CultureSection")
     storage_list = panel.get_node_or_null("StorageSection/ScrollContainer/StorageList")
     tamed_list = panel.get_node_or_null("TamedSection/ScrollContainer/TamedList")
-    culture_list = panel.get_node_or_null("CultureSection/ScrollContainer/CultureList")
+    culture_list = panel.get_node_or_null("CultureSection/ScrollContainer/CultureMargin/CultureList")
     section_buttons = [
         {"button": panel.get_node_or_null("SectionsBar/StorageButton"), "id": SECTION_STORAGE},
         {"button": panel.get_node_or_null("SectionsBar/TamedButton"), "id": SECTION_TAMED},
@@ -303,7 +304,8 @@ func refresh():
     _clear_list(storage_list)
     _clear_list(tamed_list)
     _clear_list(culture_list)
-    culture_amount_label = null
+    culture_happiness_label = null
+    culture_happiness_bar = null
     culture_income_row_labels.clear()
     culture_expense_row_labels.clear()
     food_toggles.clear()
@@ -860,13 +862,48 @@ func get_consumption_rates() -> Dictionary:
 func _fill_culture_section() -> void:
     if culture_list == null or not is_instance_valid(culture_list):
         return
-    var amount := CityData.get_entertainment_amount()
-    var name := GameData.get_product_name(CityData.ENTERTAINMENT_PRODUCT_ID)
-    culture_amount_label = Label.new()
-    culture_amount_label.text = "%s: %d" % [name, int(round(amount))]
-    culture_amount_label.mouse_filter = Control.MOUSE_FILTER_PASS
-    culture_list.add_child(culture_amount_label)
+    # The happiness scale sits on top of the section: it is the headline of the city's mood,
+    # and the sources below (entertainment today, others later) feed it. The happiness icon
+    # stands for the word "happiness", so the row reads "<icon>: X/Y (+Z/sec)".
+    var happiness_row := HBoxContainer.new()
+    happiness_row.add_theme_constant_override("separation", 0)
+    happiness_row.add_child(_culture_icon(CULTURE_HAPPINESS_ICON, tr("Happiness")))
+    culture_happiness_label = Label.new()
+    culture_happiness_label.mouse_filter = Control.MOUSE_FILTER_PASS
+    happiness_row.add_child(culture_happiness_label)
+    culture_list.add_child(happiness_row)
+    culture_happiness_bar = ProgressBar.new()
+    culture_happiness_bar.custom_minimum_size = Vector2(0, 14)
+    culture_happiness_bar.show_percentage = false
+    culture_list.add_child(culture_happiness_bar)
+    _update_happiness_ui()
 
+    # The conversion note explains why the happiness pool moves the way it does: the rates
+    # below (in entertainment) convert to happiness at a fixed ratio. It reads
+    # "1 <icon> = 2 entertainment".
+    var ratio := float(GameData.game_balance.get("happiness_entertainment_ratio", 2.0))
+    var ratio_row := HBoxContainer.new()
+    ratio_row.add_theme_constant_override("separation", 0)
+    var count_label := Label.new()
+    count_label.text = _format_flow_rate(ratio) + " "
+    count_label.add_theme_color_override("font_color", UI_THEME.color("text_muted"))
+    count_label.mouse_filter = Control.MOUSE_FILTER_PASS
+    ratio_row.add_child(count_label)
+    ratio_row.add_child(_culture_icon(CULTURE_ENTERTAINMENT_ICON, tr("Entertainment")))
+    var equals_label := Label.new()
+    equals_label.text = " = "
+    equals_label.mouse_filter = Control.MOUSE_FILTER_PASS
+    ratio_row.add_child(equals_label)
+    var one_label := Label.new()
+    one_label.text = "1 "
+    one_label.mouse_filter = Control.MOUSE_FILTER_PASS
+    ratio_row.add_child(one_label)
+    ratio_row.add_child(_culture_icon(CULTURE_HAPPINESS_ICON, tr("Happiness")))
+    culture_list.add_child(ratio_row)
+
+    # The entertainment block: the income/expense rows below are the entertainment sources that
+    # feed the happiness pool, so they carry their own, visually distinct block header.
+    culture_list.add_child(_culture_group_header(tr("Entertainment"), true))
     var income_sources := CityData.get_entertainment_income_sources()
     if not income_sources.is_empty():
         culture_list.add_child(_culture_group_header(tr("Income")))
@@ -890,25 +927,52 @@ func _update_culture_values() -> void:
         _clear_list(culture_list)
         _fill_culture_section()
         return
-    if culture_amount_label != null and is_instance_valid(culture_amount_label):
-        var amount := CityData.get_entertainment_amount()
-        var name := GameData.get_product_name(CityData.ENTERTAINMENT_PRODUCT_ID)
-        culture_amount_label.text = "%s: %d" % [name, int(round(amount))]
+    _update_happiness_ui()
     for source in income_sources:
         var lbl: Label = culture_income_row_labels.get(str(source))
         if lbl != null and is_instance_valid(lbl):
-            lbl.text = "%s: +%s" % [_source_label(str(source)), _format_flow_rate(float(income_sources[source]))]
+            lbl.text = CULTURE_BULLET + "%s: +%s" % [_source_label(str(source)), _format_flow_rate(float(income_sources[source]))]
     for source in expense_sources:
         var lbl: Label = culture_expense_row_labels.get(str(source))
         if lbl != null and is_instance_valid(lbl):
-            lbl.text = "%s: -%s" % [_source_label(str(source)), _format_flow_rate(float(expense_sources[source]))]
+            lbl.text = CULTURE_BULLET + "%s: -%s" % [_source_label(str(source)), _format_flow_rate(float(expense_sources[source]))]
 
-# A group header of the culture section, styled like the group headers of the effects tab.
-func _culture_group_header(text: String) -> Label:
+# A header of the culture section. A block header (the "Entertainment" block) is drawn larger
+# and in the accent colour so it reads as a title; the sub-headers ("Income"/"Expense") stay
+# muted, like the group headers of the effects tab.
+func _culture_group_header(text: String, is_block := false) -> Label:
     var header := Label.new()
     header.text = text
-    header.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
+    if is_block:
+        header.add_theme_font_size_override("font_size",
+                header.get_theme_font_size("font_size") + 3)
+        header.add_theme_color_override("font_color", UI_THEME.color("accent"))
+    else:
+        header.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
     return header
+
+# Refreshes the happiness label and the progress bar. During a celebration the bar shows the
+# frozen pool against the threshold while the label reports the celebration and its countdown.
+func _update_happiness_ui() -> void:
+    if culture_happiness_label == null or not is_instance_valid(culture_happiness_label):
+        return
+    var amount := CityData.get_happiness_amount()
+    var threshold := CityData.get_happiness_next_threshold()
+    if CityData.is_celebration_active():
+        var left := int(ceil(CityData.get_celebration_timer()))
+        culture_happiness_label.text = tr("Celebration! +50%% production — %ds left") % left
+    else:
+        var rate := CityData.get_happiness_rate_per_sec()
+        var rate_text := "+0"
+        if rate > 0.0:
+            rate_text = "+%s" % _format_flow_rate(rate)
+        elif rate < 0.0:
+            rate_text = "-%s" % _format_flow_rate(-rate)
+        culture_happiness_label.text = tr(": %d / %d (%s/sec)") % [
+            int(round(amount)), int(round(threshold)), rate_text]
+    if culture_happiness_bar != null and is_instance_valid(culture_happiness_bar):
+        culture_happiness_bar.max_value = maxf(1.0, threshold)
+        culture_happiness_bar.value = clampf(amount, 0.0, threshold)
 
 # The display label of an entertainment source: the service rows carry a plain English key
 # (City, Citizens), while the entities carry a language-independent identifier (@bld:theater)
@@ -918,13 +982,36 @@ func _source_label(source: String) -> String:
         return GameData.get_source_display_name(source)
     return tr(source)
 
-# A row of one source of the flow: the source name and its signed rate. The label is kept in
-# culture_income_row_labels / culture_expense_row_labels for an in-place update.
+# The bullet of a source row: the income/expense sources read as a list.
+const CULTURE_BULLET := "• "
+# The icons that stand for the words "happiness" and "entertainment" in the culture section.
+const CULTURE_HAPPINESS_ICON := "happiness.png"
+const CULTURE_ENTERTAINMENT_ICON := "entertainment_product.png"
+# The inline size of these icons in the rows.
+const CULTURE_ICON_SIZE := 24
+
+# A small icon for an inline row: which icon, how large, and the hover tooltip.
+func _culture_icon(icon_name: String, tooltip_text: String, size := CULTURE_ICON_SIZE) -> TextureRect:
+    var tex := IconRegistry.get_texture(icon_name)
+    var rect := TextureRect.new()
+    if tex != null:
+        rect.texture = tex
+    rect.custom_minimum_size = Vector2(size, size)
+    rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    rect.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    if not tooltip_text.is_empty():
+        rect.tooltip_text = tooltip_text
+    return rect
+
+# A row of one source of the flow: the source name and its signed rate, bulleted as a list
+# item. The label is kept in culture_income_row_labels / culture_expense_row_labels for an
+# in-place update.
 func _culture_flow_row(source: String, amount: float, is_income: bool) -> void:
     var label := Label.new()
     var rate := _format_flow_rate(amount)
-    label.text = ("%s: +%s" % [_source_label(source), rate]) if is_income \
-            else ("%s: -%s" % [_source_label(source), rate])
+    label.text = (CULTURE_BULLET + "%s: +%s" % [_source_label(source), rate]) if is_income \
+            else (CULTURE_BULLET + "%s: -%s" % [_source_label(source), rate])
     label.add_theme_color_override("font_color",
             UI_THEME.color("income") if is_income else UI_THEME.color("expense"))
     label.mouse_filter = Control.MOUSE_FILTER_PASS

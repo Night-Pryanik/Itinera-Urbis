@@ -663,6 +663,10 @@ const GAME_BALANCE_BLOCKS := {
         "initial_treasury": LEAF,
         "internal_market_price_multiplier": LEAF,
         "entertainment_base_growth": LEAF,
+        "happiness_entertainment_ratio": LEAF,
+        "happiness_base_threshold": LEAF,
+        "happiness_growth_factor": LEAF,
+        "celebration_duration_sec": LEAF,
     },
     "craft": {
         "craft_extra_synergy": LEAF,

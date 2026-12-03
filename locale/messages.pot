@@ -246,6 +246,9 @@ msgstr ""
 msgid "%d/%d (%.1f sec)"
 msgstr ""
 
+msgid "%ds left"
+msgstr ""
+
 msgid "%s\nScience: %d%s"
 msgstr ""
 
@@ -381,6 +384,9 @@ msgstr ""
 msgid "+%d%% food variety"
 msgstr ""
 
+msgid "+50% production"
+msgstr ""
+
 msgid ", forest"
 msgstr ""
 
@@ -424,6 +430,9 @@ msgid "3.0 sec"
 msgstr ""
 
 msgid "300 px/s"
+msgstr ""
+
+msgid ": %d / %d (%s/sec)"
 msgstr ""
 
 msgid "A citizen has died of starvation. Population: %d"
@@ -810,6 +819,15 @@ msgstr ""
 msgid "Carving rivers..."
 msgstr ""
 
+msgid "Celebration"
+msgstr ""
+
+msgid "Celebration!"
+msgstr ""
+
+msgid "Celebration! +50%% production — %ds left"
+msgstr ""
+
 msgid "Challenge completed"
 msgstr ""
 
@@ -1146,9 +1164,6 @@ msgstr ""
 msgid "Creating a new world..."
 msgstr ""
 
-msgid "Culture and Entertainment"
-msgstr ""
-
 msgid "Culture:"
 msgstr ""
 
@@ -1254,6 +1269,9 @@ msgstr ""
 msgid "Edit the contract"
 msgstr ""
 
+msgid "Effect: +50%% to all production for %ds."
+msgstr ""
+
 msgid "Effects"
 msgstr ""
 
@@ -1261,6 +1279,9 @@ msgid "Enabled"
 msgstr ""
 
 msgid "Encyclopedia"
+msgstr ""
+
+msgid "Entertainment"
 msgstr ""
 
 msgid "Era %d"
@@ -1462,6 +1483,12 @@ msgid "HUD"
 msgstr ""
 
 msgid "HUD message display time"
+msgstr ""
+
+msgid "Happiness"
+msgstr ""
+
+msgid "Happiness and Entertainment"
 msgstr ""
 
 msgid "Harbor"
@@ -2748,6 +2775,9 @@ msgstr ""
 msgid "The belts the generator rolls are: polar, cold, mild, subtropical, tropical. A cover is asked for its belts literally, so a misspelled belt is a belt that never happens and the cover simply does not grow there. If EVERY belt of the list is misspelled, the cover never appears on the map at all. An empty list means no restriction, not \"nowhere\"."
 msgstr ""
 
+msgid "The celebration is over — the citizens return to their daily work."
+msgstr ""
+
 msgid "The challenge %s"
 msgstr ""
 
@@ -2764,6 +2794,12 @@ msgid "The chunk does not border explored territory — scout the neighbouring h
 msgstr ""
 
 msgid "The chunk overlaps another town's influence ring — purchase impossible"
+msgstr ""
+
+msgid "The citizens are overjoyed and take to the streets. Festival fires and music fill the city, and everyone works with renewed spirit."
+msgstr ""
+
+msgid "The citizens celebrate! +50% production."
 msgstr ""
 
 msgid "The city does not have %d units of %s for a standing contract."

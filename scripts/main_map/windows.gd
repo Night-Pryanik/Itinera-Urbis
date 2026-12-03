@@ -10,6 +10,10 @@ const CHALLENGE_NEWS_WIDTH := 660
 # The mark of a reward line, the same the tab of the challenges puts before what a task gives.
 const REWARD_MARK := "• "
 
+# The celebration dialog, created on first celebration. It is a pause source (see
+# apply_pause_state) and follows the same AcceptDialog pattern as the challenge news.
+var _celebration_dialog: AcceptDialog = null
+
 func open_city():
     city_ui.refresh()
     city_ui.show()
@@ -243,6 +247,52 @@ func _on_specialization_choice_offered() -> void:
         return
     specialization_popup.open()
 
+# The city reached a happiness threshold: announce it in the HUD (and the journal) and open the
+# congratulation dialog. The dialog stops the world (see apply_pause_state): the celebration is
+# a milestone the player should see, not a background bonus.
+func _on_celebration_started(threshold: float) -> void:
+    hud.show_message(
+            tr("The citizens celebrate! +50% production."),
+            GameData.HUD_MESSAGE_IMPORTANT)
+    if _celebration_dialog == null:
+        _celebration_dialog = AcceptDialog.new()
+        _celebration_dialog.name = "CelebrationDialog"
+        _celebration_dialog.ok_button_text = tr("Close")
+        _celebration_dialog.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+        _celebration_dialog.get_label().hide()
+        # A single body child, exactly like the challenge news dialog: the AcceptDialog content
+        # area lays direct children out; a nested container mis-sizes the window. The two lines
+        # (the paragraph and the effect) are joined in one RichTextLabel with BBCode.
+        var body := RichTextLabel.new()
+        body.bbcode_enabled = true
+        body.fit_content = true
+        body.scroll_active = false
+        body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        body.custom_minimum_size = Vector2(CHALLENGE_NEWS_WIDTH, 0)
+        body.append_text(tr("The citizens are overjoyed and take to the streets. Festival fires and music fill the city, and everyone works with renewed spirit."))
+        body.newline()
+        body.newline()
+        body.push_color(UI_THEME.color("income"))
+        body.append_text(tr("Effect: +50%% to all production for %ds.") \
+                % int(GameData.game_balance.get("celebration_duration_sec", 30)))
+        body.pop()
+        _celebration_dialog.add_child(body)
+        _celebration_dialog.visibility_changed.connect(_on_celebration_dialog_visibility_changed)
+        add_child(_celebration_dialog)
+    _celebration_dialog.title = tr("Celebration!")
+    _celebration_dialog.popup_centered()
+    apply_pause_state()
+
+func _on_celebration_dialog_visibility_changed() -> void:
+    if _celebration_dialog != null and _celebration_dialog.visible:
+        return
+    apply_pause_state()
+
+func _on_celebration_ended() -> void:
+    hud.show_message(
+            tr("The celebration is over — the citizens return to their daily work."),
+            GameData.HUD_MESSAGE_IMPORTANT)
+
 # The end of a task of the era stops the world only when the city has earned something: the reward
 # was not promised in advance, and it arrives with the era. A lost task is news, not an
 # interruption — the manager says it in the HUD and the journal, and the tab keeps the reason. The
@@ -349,7 +399,8 @@ func apply_pause_state():
             or (specialization_popup != null and specialization_popup.visible) \
             or (challenge_news_dialog != null and challenge_news_dialog.visible) \
             or (tech_popup != null and tech_popup.visible) \
-            or (era_dialog != null and era_dialog.visible)
+            or (era_dialog != null and era_dialog.visible) \
+            or (_celebration_dialog != null and _celebration_dialog.visible)
     # The tooltip of the breakdown of the treasury belongs to the interface of the map:
     # it must not hang over a stopped world (the pause, the menu, the journal).
     hide_map_treasury_tooltip()

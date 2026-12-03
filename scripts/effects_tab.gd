@@ -31,6 +31,8 @@ var diversity_list: Node = null
 # The buttons of the section bar: [{ "button": Button, "id": section }].
 var section_buttons: Array = []
 var active_section: String = SECTION_EFFECTS
+# Whether the last rebuild showed a celebration row; used to refresh the live countdown.
+var _had_celebration: bool = false
 
 func setup(panel: Control):
     if panel == null or not is_instance_valid(panel):
@@ -112,6 +114,17 @@ func refresh() -> void:
     # column re-asserts it together with the rows; on a change of the palette it is the only
     # thing that has to change there.
     _update_section_buttons()
+    _had_celebration = CityData.is_celebration_active()
+
+# Refreshes the list when a celebration is running (or has just ended), so the countdown of the
+# "Celebration" effect moves in real time. The rest of the effects do not change per tick, so
+# the rebuild is skipped otherwise.
+func update_celebration() -> void:
+    var celebrating := CityData.is_celebration_active()
+    if not celebrating and not _had_celebration:
+        return
+    refresh()
+    _had_celebration = celebrating
 
 # Empties the list of a section. The rows are recreated from scratch on every full refresh.
 func _clear_list(list: Node) -> void:
@@ -173,6 +186,8 @@ func _group_title(group: String) -> String:
             return tr("Specializations")
         "mastery":
             return tr("Production mastery")
+        "celebration":
+            return tr("Celebration")
     return group
 
 # A row: the icon and one flowing line — the effect and, right behind it in brackets, what the

@@ -471,6 +471,9 @@ func _refresh_light(force_resources := false):
     if active_tab == "technologies":
         tech_tree.update_progress()
         _update_start_research_button()
+    # The celebration countdown on the Effects tab moves in real time while it is open.
+    if active_tab == "effects":
+        effects_tab.update_celebration()
 
 func _needs_full_refresh() -> bool:
     # A full refresh is required only on structural changes:

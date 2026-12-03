@@ -69,7 +69,21 @@
       //                        The citizens consume one unit each (see CityData
       //                        .ENTERTAINMENT_PER_CITIZEN). Read every tick in
       //                        CityData._tick_entertainment.
-      "entertainment_base_growth": 10
+      "entertainment_base_growth": 10,
+
+      // happiness_entertainment_ratio — how many units of entertainment one unit of
+      //                        happiness costs (2:1 by default). The entertainment source
+      //                        is just one of several happiness sources; the frame for the
+      //                        others lives in CityData._happiness_source_rates.
+      // happiness_base_threshold — the happiness amount that first triggers a celebration.
+      // happiness_growth_factor — the geometric multiplier every next celebration threshold
+      //                        is multiplied by (1000 → 1500 → 2250 → …).
+      // celebration_duration_sec — how long one celebration lasts; the happiness scale is
+      //                        frozen for it and resets to zero after.
+      "happiness_entertainment_ratio": 2.0,
+      "happiness_base_threshold": 1000,
+      "happiness_growth_factor": 1.5,
+      "celebration_duration_sec": 30
     },
 
     // --- CRAFT: the price of a good with an additional ingredient ---

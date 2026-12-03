@@ -289,6 +289,10 @@ func _collect_data(main_map: Node) -> Dictionary:
         "treasury": CityData.treasury,
         "maintenance_source_accum": CityData.maintenance_source_accum,
         "entertainment_amount": CityData.entertainment_amount,
+        "happiness_amount": CityData.happiness_amount,
+        "happiness_next_threshold": CityData.happiness_next_threshold,
+        "celebration_active": CityData.celebration_active,
+        "celebration_timer": CityData.celebration_timer,
         "tile_data": _serialize_tile_data(main_map),
         "worker_assignments": main_map.worker_manager.serialize_assignments(),
         # The occupational consumption timers: for each worker with
@@ -402,6 +406,9 @@ func apply_loaded_data():
     CityData.current_era_index = saved_data.get("current_era_index", 0)
     CityData.total_population = saved_data.get("total_population", CityData.total_population)
     CityData.idle_population = saved_data.get("idle_population", CityData.idle_population)
+    # Before the first tick (the simulation may be paused right after a load) the display flow
+    # of the entertainment is seeded with the constant sources, so the section is not empty.
+    CityData._seed_entertainment_display_sources()
     CityData.food_for_new_settler = saved_data.get("food_for_new_settler", CityData.food_for_new_settler)
     CityData.food_per_citizen = saved_data.get("food_per_citizen", CityData.food_per_citizen)
     # The city treasury. If the field is absent, the starting
@@ -412,6 +419,13 @@ func apply_loaded_data():
     # The entertainment of the city. A save written before the mechanic carries no pool, and the
     # city starts from zero (there is no migration of an old save).
     CityData.entertainment_amount = float(saved_data.get("entertainment_amount", 0.0))
+    # The happiness of the city. A save before the mechanic starts from the base threshold; a
+    # celebration in progress is not carried over (it simply ends on load).
+    CityData.happiness_amount = float(saved_data.get("happiness_amount", 0.0))
+    CityData.happiness_next_threshold = float(saved_data.get("happiness_next_threshold",
+            GameData.game_balance.get("happiness_base_threshold", 1000)))
+    CityData.celebration_active = false
+    CityData.celebration_timer = 0.0
     CityData.maintenance_warning_cooldown = 0.0
     # The specialization of the city. The branches are restored as they are: a branch the data no
     # longer declares simply gives nothing (CityData looks the bonuses up by the data), and the city

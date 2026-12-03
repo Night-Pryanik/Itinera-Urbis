@@ -399,6 +399,24 @@ var entertainment_buildings_income: Dictionary = {}
 # and merged into entertainment_income_sources by _tick_entertainment(), which runs in the
 # do_tick() that follows.
 var entertainment_improvements_income: Dictionary = {}
+# The net entertainment balance of the last tick (income − expense). It is the raw material
+# the happiness of the city is converted from.
+var entertainment_balance: float = 0.0
+
+# --- THE HAPPINESS ---
+# The happiness of the city is an extensible pool fed by several sources (entertainment today,
+# health, diversity and random events later). Every source contributes a rate to
+# _happiness_source_rates(); the sum changes the pool each tick. The pool is NOT clamped: it
+# may go negative, and strongly negative values will carry penalties (a separate mechanic).
+# When the pool reaches the current positive threshold, a celebration starts: the pool freezes,
+# production gets +50%, and on its end the pool resets and the threshold grows geometrically.
+var happiness_amount: float = 0.0
+# The positive threshold that triggers the next celebration (base × growth_factor ^ n).
+var happiness_next_threshold: float = 0.0
+# Whether a celebration is running; while it is, the happiness pool is frozen.
+var celebration_active: bool = false
+# The seconds left of the running celebration.
+var celebration_timer: float = 0.0
 
 # The share of the poll tax added by staffed Tax Yards. One virtual unit of "coinage" of the
 # recipe "tax_collection" is +1% of the tax. It is recalculated from scratch in do_tick()
@@ -425,6 +443,10 @@ signal research_error(message: String, message_type: int)
 signal population_changed(new_population: int)
 # A citizen died of starvation in the famine block.
 signal famine_death(new_population: int)
+# The city reached the happiness threshold and a celebration began; threshold is the value hit.
+signal celebration_started(threshold: float)
+# The celebration ended and the happiness pool was reset for the next cycle.
+signal celebration_ended()
 # The treasury has changed: new_total is the current whole number of the coins.
 signal treasury_changed(new_total: int)
 # Some of the upkeep could not be paid this tick (no debt is created).
@@ -467,6 +489,11 @@ func setup():
     entertainment_expense_sources = {}
     entertainment_buildings_income = {}
     entertainment_improvements_income = {}
+    entertainment_balance = 0.0
+    happiness_amount = 0.0
+    happiness_next_threshold = float(GameData.game_balance.get("happiness_base_threshold", 1000))
+    celebration_active = false
+    celebration_timer = 0.0
     tax_collector_share = 0.0
     current_era_index = 0
     last_research_messages = []
@@ -489,6 +516,7 @@ func setup():
 
     total_population = 1
     idle_population = 1 # one citizen, while he is busy nowhere
+    _seed_entertainment_display_sources()
     # A new game starts without a branch and with no pick spent.
     chosen_specialization_ids.clear()
     specialization_claimed = 0
@@ -2224,6 +2252,9 @@ func do_tick():
     # The pool and the flows are updated here, after the food and before the taxes, so the
     # citizen count is the one of this tick (the growth/decline shows up from the next tick).
     _tick_entertainment()
+    # The happiness of the city, converted from its sources (entertainment today). It runs
+    # after the entertainment flows, so the balance of this tick feeds the pool.
+    _tick_happiness()
 
     # --- THE TAXES: every citizen pays the base tax into the treasury on every tick ---
     # The order matters: the collection goes AFTER the consumption of the food and BEFORE
@@ -2256,6 +2287,18 @@ func _planned_food_production_per_sec() -> int:
                 total += amount
     return int(round(total))
 
+# Seeds the display flow of the entertainment with the constant sources (the city and the
+# citizens). It is used before the first tick — right after a new game or a load, while the
+# simulation is paused — so the section "Happiness and entertainment" is never empty. The tick
+# overwrites it with the full breakdown (buildings, improvements) as soon as it runs.
+func _seed_entertainment_display_sources() -> void:
+    entertainment_income_sources = {
+        ENTERTAINMENT_SOURCE_CITY: float(GameData.game_balance.get("entertainment_base_growth", 10))
+    }
+    entertainment_expense_sources = {
+        ENTERTAINMENT_SOURCE_CITIZENS: float(total_population) * ENTERTAINMENT_PER_CITIZEN
+    }
+
 # The culture of the city: the base growth of the city itself + the entertainment the citizens
 # consume. The amount is a stored pool; the flows are rebuilt per tick so the breakdown on the
 # tab "Resources" (section "Culture and entertainment") always shows the current sources.
@@ -2275,11 +2318,16 @@ func _tick_entertainment() -> void:
     var total_income := 0.0
     for value in income_sources.values():
         total_income += float(value)
-    entertainment_amount = maxf(0.0, entertainment_amount + total_income - expense)
+    entertainment_balance = total_income - expense
+    entertainment_amount = maxf(0.0, entertainment_amount + entertainment_balance)
 
 # The current amount of the entertainment accumulated by the city.
 func get_entertainment_amount() -> float:
     return entertainment_amount
+
+# The net entertainment balance of the last tick (income − expense); may be negative.
+func get_entertainment_balance() -> float:
+    return entertainment_balance
 
 # The flow of the entertainment into the city per tick, by source (English label -> units/sec).
 func get_entertainment_income_sources() -> Dictionary:
@@ -2296,6 +2344,73 @@ func accumulate_improvement_entertainment(source: String, amount: float) -> void
     if amount > 0.0 and not source.is_empty():
         entertainment_improvements_income[source] = \
                 entertainment_improvements_income.get(source, 0.0) + amount
+
+# --- THE HAPPINESS: accumulation, celebrations and the production bonus ---
+
+# The happiness rates of all the sources of the current tick, by source id. This is the
+# extensible frame: every future source (health, diversity, random events) registers its own
+# entry here, and the pool just sums them.
+func _happiness_source_rates() -> Dictionary:
+    var rates := {}
+    # Entertainment is converted to happiness at a fixed ratio (2:1 by default).
+    rates["entertainment"] = entertainment_balance \
+            / float(GameData.game_balance.get("happiness_entertainment_ratio", 2.0))
+    return rates
+
+# Advances the happiness pool by one tick. During a celebration the pool is frozen; on the
+# end of the celebration it resets and the next threshold grows geometrically.
+func _tick_happiness() -> void:
+    if celebration_active:
+        celebration_timer -= SIMULATION_TICK
+        if celebration_timer <= 0.0:
+            _end_celebration()
+        return
+    var total := 0.0
+    for rate in _happiness_source_rates().values():
+        total += float(rate)
+    happiness_amount += total * SIMULATION_TICK
+    # A zero threshold means the pool is not initialized (setup() has not run — the headless
+    # tests that call do_tick without new_game); a celebration must not fire before that.
+    if happiness_next_threshold > 0.0 and happiness_amount >= happiness_next_threshold:
+        _start_celebration()
+
+func _start_celebration() -> void:
+    celebration_active = true
+    celebration_timer = float(GameData.game_balance.get("celebration_duration_sec", 30))
+    emit_signal("celebration_started", happiness_next_threshold)
+
+func _end_celebration() -> void:
+    celebration_active = false
+    happiness_amount = 0.0
+    happiness_next_threshold = round(happiness_next_threshold \
+            * float(GameData.game_balance.get("happiness_growth_factor", 1.5)))
+    emit_signal("celebration_ended")
+
+# The production bonus of a running celebration: 1.5 while active, 1.0 otherwise.
+func get_celebration_production_multiplier() -> float:
+    return 1.5 if celebration_active else 1.0
+
+# The current happiness pool (may be negative).
+func get_happiness_amount() -> float:
+    return happiness_amount
+
+# The current net happiness rate (units/sec) from all sources; may be negative.
+func get_happiness_rate_per_sec() -> float:
+    var total := 0.0
+    for rate in _happiness_source_rates().values():
+        total += float(rate)
+    return total
+
+# The positive threshold that triggers the next celebration.
+func get_happiness_next_threshold() -> float:
+    return happiness_next_threshold
+
+func is_celebration_active() -> bool:
+    return celebration_active
+
+# The seconds left of the running celebration.
+func get_celebration_timer() -> float:
+    return celebration_timer
 
 func _check_population_change():
     var available_food = 0
@@ -2855,6 +2970,16 @@ const ICON_PRODUCTION_SLOT := "production_slot.png"
 # Groups: "environment" — the hex of the city itself; "technologies" — the researched modifiers.
 func get_city_effects() -> Array:
     var effects: Array = []
+
+    # A running celebration is a city-wide effect: +50% production for its duration.
+    if celebration_active:
+        effects.append({
+            "group": "celebration",
+            "icon": "production_bonus.png",
+            "name": tr("Celebration"),
+            "value": tr("+50% production"),
+            "source": tr("%ds left") % int(ceil(celebration_timer)),
+        })
 
     # The hex of the city. The water access is derived on the fly by the common
     # helper, so the requirement of a building and the water bonuses below cannot
@@ -3845,7 +3970,8 @@ func get_improvement_production_multiplier(imp_id: String, has_fresh_water: bool
     var multiplier = 1.0
     for mod in get_improvement_production_modifiers(imp_id, has_fresh_water, terrain_id, resource_id):
         multiplier *= mod.get("multiplier", 1.0)
-    return multiplier
+    # A running celebration raises the output of every map improvement (+50%).
+    return multiplier * get_celebration_production_multiplier()
 
 # Returns the list of the active production modifiers for the improvement imp_id.
 # Each element: { "label": String, "multiplier": float }
@@ -3908,7 +4034,8 @@ func get_building_production_multiplier(building_id: String, has_fresh_water: bo
     var multiplier := 1.0
     for mod in get_building_production_modifiers(building_id, has_fresh_water):
         multiplier *= float(mod.get("multiplier", 1.0))
-    return multiplier
+    # A running celebration raises the output of every building (+50%).
+    return multiplier * get_celebration_production_multiplier()
 
 # The technology bonus to the work of the scholars. Their output is not a good
 # of the city, so the ordinary building_production_multiplier does not reach
