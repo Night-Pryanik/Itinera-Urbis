@@ -68,6 +68,7 @@ func _test_building(gd: Node) -> void:
 func _test_guts(gd: Node) -> void:
     var guts: Dictionary = gd.products.get(GUTS_ID, {})
     _check(not guts.is_empty() and str(guts.get("category", "")) == "material", "guts are a material")
+    _check(root.get_node("IconRegistry").get_texture(str(guts.get("icon", ""))) != null, "the guts icon loads")
     for recipe_id in ["beef", "mutton", "goat_meat", "horse_meat", "pork", "venison",
             "camel_meat", "llama_meat", "alpaca_meat"]:
         var recipe: Dictionary = gd.find_craft(recipe_id)
@@ -186,6 +187,10 @@ func _test_percussion_recipes(gd: Node, city: Node) -> void:
     _test_cycle(city, metal, {"iron": 5}, "percussion_instruments_metal (iron)", PERCUSSION_ID)
 
 func _test_consumption(gd: Node) -> void:
+    var icons = root.get_node("IconRegistry")
+    for product_id in [PRODUCT_ID, WIND_ID, PERCUSSION_ID]:
+        var icon := str(gd.products.get(product_id, {}).get("icon", ""))
+        _check(icons.get_texture(icon) != null, "the icon loads: " + product_id)
     for product_id in [PRODUCT_ID, WIND_ID, PERCUSSION_ID]:
         var found := false
         for rule in gd.consumption_rules:
