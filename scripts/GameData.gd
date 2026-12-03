@@ -520,6 +520,12 @@ func get_building_additional_yield(building_id: String) -> Dictionary:
             return building.get("additional_yield", {})
     return {}
 
+# The fixed output of an improvement per second (for example the entertainment of a resort).
+# An improvement with a non-empty result overrides the resource's "produces" in the production
+# tick (see main_map/production.gd).
+func get_improvement_additional_yield(improvement_id: String) -> Dictionary:
+    return improvements.get(improvement_id, {}).get("additional_yield", {})
+
 # Normalizes the additional_cost field into an array of dictionaries {resource: amount}.
 # It supports two forms:
 #   1) an object:         { "flour": 3.0, "wood": 10.0 }        → [ { "flour": 3.0, "wood": 10.0 } ]

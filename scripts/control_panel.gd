@@ -606,104 +606,60 @@ func _collect_actions(row: int, col: int, tile: Dictionary) -> Array:
         return actions
 
     # --- A HEX WITHOUT AN IMPROVEMENT ---
-    # 1. A natural resource with improved_by.
+    # The improvements this hex allows, gathered from every source:
+    #   · the resource — its improved_by (the main development);
+    #   · the cover — its improvement_options (a mineral spring: a resort);
+    #   · breeding on an empty hex — the improvement of each domesticated kind that fits.
+    # The player chooses one; a hex hosts only one improvement. Each candidate also offers its
+    # own variants (improvement.variants), so the choices and the future upgrades share one
+    # mechanism. Entries keep their kind so breeding actions stay "build_breeding".
+    var entries: Array = []
+    var seen := {}
     if tile.resource != null:
         var raw = GameData.raw_resources.get(tile.resource, {})
-        if "improved_by" in raw and raw.improved_by != null and raw.improved_by != "":
-            var imp_id = raw.improved_by
-            var imp_data = GameData.improvements.get(imp_id, {})
-            var imp_name = imp_data.get("name", imp_id)
-            var enabled = true
-            var tooltip = tr("Build %s") % imp_name
-            # The check: the resource is hidden by the tech_reveal gate. We do not show the action
-            # at all (neither the button nor the tooltip): the player must not know where
-            # a hidden resource is, until he learns the corresponding technology.
-            if not MapHelpers.is_resource_revealed(tile):
-                # A hidden resource: there are no actions and no hints on this hex.
-                pass
-            else:
-                # The buttons of the learning and of the construction of the improvement blocked by a
-                # technology, we show only if there are at most TECH_HOPS_MAX "hops" left
-                # to the unlocking technology of the improvement.
-                var imp_unlock_tech = CityData.get_improvement_unlock_tech(imp_id)
-                var imp_tech_blocked = not CityData.is_improvement_unlocked(imp_id)
-                if imp_tech_blocked and CityData.get_tech_hops(imp_unlock_tech) > CityData.TECH_HOPS_MAX:
-                    pass
-                else:
-                    # The "Learn ..." button offers the NEXT unlearned step of the
-                    # technological chain, which unlocks an IMPROVEMENT allowing
-                    # to exploit this resource. The chain is built by the technology of the
-                    # improvement (imp_unlock_tech), and NOT by the technology of the appearance
-                    # of the resource itself (tech_required): the visible resources are unlocked at
-                    # the start, but they can be extracted only by the corresponding
-                    # improvement. For example, the quartz sand is extracted by a quarry
-                    # (unlocked by "Stone masonry"), although the resource itself becomes
-                    # possible to process into glass only after the learning of "Glassmaking".
-                    var chain = CityData.get_tech_study_chain(imp_unlock_tech)
-                    if not chain.is_empty():
-                        actions.append(_make_research_action(chain[0], imp_name))
-                    # The tooltip of the CONSTRUCTION button always points to the IMMEDIATE
-                    # requirement for this construction (and not to the current step of the chain
-                    # of learning). The construction of an improvement is gated ONLY by the technology
-                    # of the improvement itself (imp_unlock_tech) and by the other conditions
-                    # (a harbor, the limit of the labour). The technology of the appearance of the resource
-                    # (raw.tech_required) does not affect the construction: since the resource is already
-                    # on the hex, its tech_required is met. For example, the quartz
-                    # sand is extracted by a quarry ("Stone masonry" is needed),
-                    # and not by "Glassmaking", which allows getting the glass from the sand.
-                    if not CityData.is_improvement_unlocked(imp_id):
-                        var tech_name = _get_tech_name(imp_unlock_tech)
-                        enabled = false
-                        tooltip = tr("%s — requires technology: %s") % [imp_name, tech_name]
-                    # The harbor_access scheme: the improvements with requires_harbor (the fishing boats)
-                    # are built only on the water body where there is a harbor. The BFS over the water from
-                    # this hex looks for the land with a water_body_harbor improvement.
-                    elif bool(imp_data.get("requires_harbor", false)) \
-                            and not MapHelpers.has_harbor_access(main_map.tile_data, row, col, main_map.map_rows, main_map.map_cols):
-                        enabled = false
-                        tooltip = tr("%s — requires a Dock on the shore of this water body") % imp_name
-    # The check: the limit of the builds.
-                    elif build_manager.get_total_active_builds() >= CityData.total_population:
-                        enabled = false
-                        tooltip = tr("No work available: construction limit (number of citizens) reached")
-                    actions.append({
-                        "type": "build_improvement",
-                        "label": tr("Build %s") % imp_name,
-                        "enabled": enabled,
-                        "tooltip": tooltip,
-                        "imp_id": imp_id,
-                        "target_res_id": tile.resource,
-                        "icon": GameData.improvements.get(imp_id, {}).get("icon", "")
-                    })
-
-    # 2. An empty hex: the breeding of the domesticated animals/plants.
+        var main_imp = raw.get("improved_by", null)
+        if main_imp != null and str(main_imp) != "":
+            var mid := str(main_imp)
+            entries.append({"imp_id": mid, "kind": "resource"})
+            seen[mid] = true
+    var cover_id: String = tile.get("cover", "none")
+    if GameData.covers.has(cover_id):
+        var cover_opts = GameData.covers[cover_id].get("improvement_options", [])
+        if cover_opts is Array:
+            for opt in cover_opts:
+                var opt_id := str(opt)
+                if opt_id != "" and not seen.has(opt_id):
+                    entries.append({"imp_id": opt_id, "kind": "cover"})
+                    seen[opt_id] = true
     if tile.resource == null:
-        var breeding_ids: Array = CityData.domesticated_resources.duplicate()
-        var suitable_breeding_improvements: Dictionary = {}
-        for resource_id in breeding_ids:
+        for resource_id in CityData.domesticated_resources:
             var improvement_id = MapHelpers.get_breeding_improvement(resource_id)
             if improvement_id == "" or not MapHelpers.can_breed_resource_on_tile(resource_id, tile):
                 continue
-            suitable_breeding_improvements[improvement_id] = true
-        for improvement_id in suitable_breeding_improvements:
-            var imp_name = GameData.improvements.get(improvement_id, {}).get("name", improvement_id)
-            var improvement_unlocked = CityData.is_improvement_unlocked(improvement_id)
-            var action_enabled = improvement_unlocked
-            var action_tooltip = tr("Build %s for breeding") % imp_name
-            if not improvement_unlocked:
-                var unlock_tech = CityData.get_improvement_unlock_tech(improvement_id)
-                action_tooltip = tr("%s — requires technology: %s") % [imp_name, _get_tech_name(unlock_tech)]
-            elif build_manager.get_total_active_builds() >= CityData.total_population:
-                action_enabled = false
-                action_tooltip = tr("No work available: construction limit (number of citizens) reached")
-            actions.append({
-                "type": "build_breeding",
-                "label": tr("Build %s") % imp_name,
-                "enabled": action_enabled,
-                "tooltip": action_tooltip,
-                "imp_id": improvement_id,
-                "icon": GameData.improvements.get(improvement_id, {}).get("icon", "")
-            })
+            if not seen.has(improvement_id):
+                entries.append({"imp_id": improvement_id, "kind": "breed"})
+                seen[improvement_id] = true
+    # Each candidate brings its variants (the same kind and spot). The loop runs until no new
+    # variant appears, so chains of alternatives (A → B → C) all surface.
+    var expanded := true
+    while expanded:
+        expanded = false
+        for e in entries:
+            var variants = GameData.improvements.get(e.imp_id, {}).get("variants", [])
+            if not (variants is Array):
+                continue
+            for v in variants:
+                var vid := str(v)
+                if vid != "" and not seen.has(vid):
+                    entries.append({"imp_id": vid, "kind": e.kind})
+                    seen[vid] = true
+                    expanded = true
+    for e in entries:
+        if e.kind == "breed":
+            _append_build_breeding_action(actions, row, col, e.imp_id)
+        else:
+            _append_build_improvement_action(actions, row, col, tile,
+                    e.imp_id, e.kind == "resource")
 
     # 3. A harbor (the harbor_access scheme): it opens the water resources of a specific
     #    water body. It is offered on an empty coastal hex (the land with a neighbour of lake/sea,
@@ -2429,3 +2385,68 @@ func _select_preview_culture(id: String):
         if t == "build_breeding":
             _preview_action["eff_res"] = id
     _refresh()
+
+# Adds one "build_improvement" action for an improvement the resource or the cover of a hex
+# allows. The player builds only one improvement per hex, so each allowed improvement becomes
+# its own button (a mineral spring: a catchment and a resort). from_resource selects whether
+# the hidden-resource reveal gate applies: the cover options are not tied to a hidden resource.
+func _append_build_improvement_action(actions: Array, row: int, col: int, tile: Dictionary,
+        imp_id: String, from_resource: bool) -> void:
+    var imp_data = GameData.improvements.get(imp_id, {})
+    var imp_name = imp_data.get("name", imp_id)
+    var enabled = true
+    var tooltip = tr("Build %s") % imp_name
+    # A hidden resource reveals no actions until its technology is learned.
+    if from_resource and not MapHelpers.is_resource_revealed(tile):
+        return
+    var imp_unlock_tech = CityData.get_improvement_unlock_tech(imp_id)
+    var imp_tech_blocked = not CityData.is_improvement_unlocked(imp_id)
+    if imp_tech_blocked and CityData.get_tech_hops(imp_unlock_tech) > CityData.TECH_HOPS_MAX:
+        return
+    # The "Learn ..." button offers the NEXT unlearned step of the chain that unlocks this
+    # improvement (see the full comment in the old inline block).
+    var chain = CityData.get_tech_study_chain(imp_unlock_tech)
+    if not chain.is_empty():
+        actions.append(_make_research_action(chain[0], imp_name))
+    if not CityData.is_improvement_unlocked(imp_id):
+        enabled = false
+        tooltip = tr("%s — requires technology: %s") % [imp_name, _get_tech_name(imp_unlock_tech)]
+    elif bool(imp_data.get("requires_harbor", false)) \
+            and not MapHelpers.has_harbor_access(main_map.tile_data, row, col, main_map.map_rows, main_map.map_cols):
+        enabled = false
+        tooltip = tr("%s — requires a Dock on the shore of this water body") % imp_name
+    elif build_manager.get_total_active_builds() >= CityData.total_population:
+        enabled = false
+        tooltip = tr("No work available: construction limit (number of citizens) reached")
+    actions.append({
+        "type": "build_improvement",
+        "label": tr("Build %s") % imp_name,
+        "enabled": enabled,
+        "tooltip": tooltip,
+        "imp_id": imp_id,
+        "target_res_id": tile.resource,
+        "icon": GameData.improvements.get(imp_id, {}).get("icon", "")
+    })
+
+# Adds one "build_breeding" action for an improvement a domesticated kind can be bred with on
+# this empty hex (a farm, a plantation, a vineyard). The kind is picked in the preview; the
+# action carries only the improvement, like the original breeding card.
+func _append_build_breeding_action(actions: Array, row: int, col: int, imp_id: String) -> void:
+    var imp_name = GameData.improvements.get(imp_id, {}).get("name", imp_id)
+    var improvement_unlocked = CityData.is_improvement_unlocked(imp_id)
+    var action_enabled = improvement_unlocked
+    var action_tooltip = tr("Build %s for breeding") % imp_name
+    if not improvement_unlocked:
+        var unlock_tech = CityData.get_improvement_unlock_tech(imp_id)
+        action_tooltip = tr("%s — requires technology: %s") % [imp_name, _get_tech_name(unlock_tech)]
+    elif build_manager.get_total_active_builds() >= CityData.total_population:
+        action_enabled = false
+        action_tooltip = tr("No work available: construction limit (number of citizens) reached")
+    actions.append({
+        "type": "build_breeding",
+        "label": tr("Build %s") % imp_name,
+        "enabled": action_enabled,
+        "tooltip": action_tooltip,
+        "imp_id": imp_id,
+        "icon": GameData.improvements.get(imp_id, {}).get("icon", "")
+    })

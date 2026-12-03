@@ -384,6 +384,15 @@ const IMPROVEMENT_FIELDS := {
     "conducts_water": LEAF,
     "water_body_harbor": LEAF,
     "requires_harbor": LEAF,
+    # The fixed output of an improvement per second (for example the entertainment of a
+    # resort). An improvement with a non-empty additional_yield overrides the resource's own
+    # "produces" in the production tick (see main_map/production.gd).
+    "additional_yield": RESOURCE_MAP,
+    # The improvements that can be built on the same spot instead of this one. The list is
+    # resolved on build time: any candidate (from a resource, a cover or breeding) also offers
+    # its variants. This is the single mechanism behind the alternative choices and the future
+    # upgrades (a catchment → a resort, a woodcutter's camp → a sawmill).
+    "variants": {"array": LEAF},
 }
 
 # The ingredients of a recipe allow the alternative forms (GameData.parse_craft_resources):
@@ -527,6 +536,10 @@ const COVER_FIELDS := {
     "clusters": LEAF,
     "terrain_families": LEAF,
     "spawn_chance": LEAF,
+    # The improvements that can be built on this cover (in addition to the main one the
+    # resource names via improved_by) — a mineral spring: a catchment and a resort. The player
+    # chooses at build time.
+    "improvement_options": {"array": LEAF},
 }
 
 # A climate zone is a pair of the climate axes plus what the relief of its region becomes. The two
@@ -1348,6 +1361,7 @@ func validate(gd: Object) -> Array:
     _validate_roads(gd.roads, technologies, problems)
     _validate_climate_zones(gd.climate_zones, terrains, _climate_families(terrains, gd.map_config), problems)
     _validate_cover_belts(gd.covers, problems)
+    _validate_cover_improvements(gd.covers, improvements, problems)
 
     _sort_problems(problems)
     return problems
@@ -1983,6 +1997,20 @@ func _validate_cover_belts(covers: Dictionary, problems: Array) -> void:
                         "temperature_belts")
 
 
+# Each named improvement of a cover must exist (a typo would silently disable a build choice).
+func _validate_cover_improvements(covers: Dictionary, improvements: Dictionary,
+        problems: Array) -> void:
+    for cover_id in covers.keys():
+        var cover: Variant = covers[cover_id]
+        if not (cover is Dictionary):
+            continue
+        var cover_name := _entity_name(cover, str(cover_id))
+        for imp_id in _as_string_list(cover.get("improvement_options", [])):
+            if not improvements.has(imp_id):
+                _add(problems, "improved_by", "improvement", imp_id,
+                        "cover", cover_name, str(cover_id), "improvement_options")
+
+
 # --- THE RECIPES ---------------------------------------------------------------
 # produced_in, result / display_result, the resources (including the @-groups), unlock_tech,
 # unlock_challenge.
@@ -2129,6 +2157,11 @@ func _validate_improvements(improvements: Dictionary, technologies: Dictionary,
                 "improvement", imp_name, imp_id, "unlock_tech")
         _check_profession_ref(improvement.get("profession", ""), professions, problems,
                 "improvement", imp_name, imp_id, "profession")
+        # The variants must exist as improvements; a typo silently removes a build choice.
+        for variant_id in _as_string_list(improvement.get("variants", [])):
+            if not improvements.has(variant_id):
+                _add(problems, "improved_by", "improvement", variant_id,
+                        "improvement", imp_name, imp_id, "variants")
 
 
         # resources → a resource or an @-group of products.

@@ -206,6 +206,9 @@
       "maintenance_cost": 46.8,
       "unlock_tech": "masonry",
       "profession": "water_drawer",
+      // The resort can be built on the same mineral spring instead of this catchment; the
+      // choice comes from the single variants mechanism (see control_panel.gd).
+      "variants": [ "resort" ],
       "flavor": "A spring is a small but dependable gift, easily muddied by people and animals. A catchment built around it guards the water and lets it be drawn in quantity. The masonry is simple, yet it is what turns a trickle into a supply the town can count on."
     },
     {
@@ -306,6 +309,26 @@
       "unlock_tech": "wood_processing",
       "profession": "lumberjack",
       "flavor": "A camp in the forest is among the first workshops of a settled community. Where a valuable tree grows, the camp takes that timber; where the forest is ordinary, it cuts wood by the density of the stand. It does not clear the land for good — it follows the forest as it regrows."
+    },
+    {
+      // A resort (spa) built on a mineral spring in place of a spring catchment (the
+      // catchment lists it in its "variants"). Unlike the catchment, which draws the water,
+      // the resort uses the spring for baths and rest and produces entertainment for the city
+      // (additional_yield.entertainment). The "additional_yield" field makes this improvement
+      // override the resource's own "produces" in the production tick.
+      "id": "resort",
+      "name": "Resort",
+      "icon": "resort.png",
+      "color": [ 63, 148, 145 ],
+      "work_cost": 50,
+      "maintenance_cost": 25.0,
+      "unlock_tech": "art_patronage",
+      "profession": "healer",
+      "additional_yield": { "entertainment": 1 },
+      // The catchment is the other way to use the same spring (the symmetric counterpart of
+      // this resort in spring_catchment.variants).
+      "variants": [ "spring_catchment" ],
+      "flavor": "Where a mineral spring rises, a town can either draw its water or build baths around it and make it a place of rest. The resort turns the spring into entertainment: guests bathe, rest and gather, and the healer tends the baths. It is the other way to use the spring, in place of a catchment."
     }
   ]
 }

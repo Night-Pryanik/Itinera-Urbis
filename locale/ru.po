@@ -6805,6 +6805,10 @@ msgid "The first mines followed veins visible at the surface; deeper workings wa
 msgstr "Первые шахты шли по жилам, видимым на поверхности; глубокие выработки ждали деревянной крепи, водоотвода и надёжного освещения. Знание породы и руды передавалось от мастера к ученику в каждом горнодобывающем краю — от Анд до Урала и холмов Восточной Азии. Шахта делает это знание постоянным источником металла."
 
 msgctxt "improvements.flavor"
+msgid "Where a mineral spring rises, a town can either draw its water or build baths around it and make it a place of rest. The resort turns the spring into entertainment: guests bathe, rest and gather, and the healer tends the baths. It is the other way to use the spring, in place of a catchment."
+msgstr "Где бьёт минеральный источник, город может либо черпать из него воду, либо построить вокруг него купальни и сделать местом отдыха. Курорт превращает источник в развлечение: гости купаются, отдыхают и собираются, а целитель ухаживает за купальнями. Это другой способ использовать источник, вместо каптажа."
+
+msgctxt "improvements.flavor"
 msgid "Where the sun is strong and the sea or a salt lake is near, a shallow pond makes salt by evaporation alone. No fire and no machinery are needed — only a basin, a season and patience. Salt preserves food, and a dependable pond frees the town from distant mines."
 msgstr "Там, где сильно солнце и рядом море или солёное озеро, неглубокий пруд даёт соль одним испарением. Не нужны ни огонь, ни машины — только бассейн, сезон и терпение. Соль сохраняет пищу, а надёжный пруд избавляет город от далёких шахт."
 
@@ -6863,6 +6867,10 @@ msgstr "Плантация"
 msgctxt "improvements.name"
 msgid "Quarry"
 msgstr "Каменоломня"
+
+msgctxt "improvements.name"
+msgid "Resort"
+msgstr "Курорт"
 
 msgctxt "improvements.name"
 msgid "Salt Pond"
@@ -7413,6 +7421,10 @@ msgid "Tans hides and sews leather goods."
 msgstr "Дубит шкуры и шьёт кожаные изделия."
 
 msgctxt "professions.description"
+msgid "Tends the baths of the resort, adding to the city's entertainment."
+msgstr "Ухаживает за купальнями курорта, пополняя развлечения города."
+
+msgctxt "professions.description"
 msgid "Tends the herd and keeps count of the livestock."
 msgstr "Присматривает за стадом, следит за поголовьем."
 
@@ -7559,6 +7571,10 @@ msgstr "Размалывать зерно между камнями — одна
 msgctxt "professions.flavor"
 msgid "Herding grew wherever grazing animals were domesticated: sheep and goats in West Asia, cattle in Africa and South Asia, yaks on the Tibetan plateau, llamas in the Andes, reindeer in northern Eurasia. Herders moved with their animals to pasture and water, protecting them and counting heads at the fold.\n\nSeasons shaped the work — summer uplands, winter lowlands, long treks between. Some communities stayed mobile, trading their products; others folded the flock into village life. The herd was a walking store of food, fibre and fuel, its size counted in an economy of living animals."
 msgstr "Выпас возник там, где люди одомашнили животных: овцы и козы в Западной Азии, крупный рогатый скот в Африке и Южной Азии, яки на Тибетском нагорье, ламы в Андах, олени в северной Евразии. Пастухи переходили с животными на пастбища и к воде, защищали их и считали головы в загоне.\n\nСезоны определяли работу — летом горы, зимой долины, перегоны между ними. Одни общины оставались кочевыми, торгуя своими продуктами; другие вписывали стадо в жизнь деревни. Стадо было ходячим запасом пищи, волокна и топлива, и его внимательно считали в экономике, где богатство измерялось живыми животными."
+
+msgctxt "professions.flavor"
+msgid "Hot springs have been visited for their waters in many regions — from the baths of the ancient world to the spas of East Asia. A healer tends the baths, advises the guests and keeps the resort running, so the spring becomes a place of rest and entertainment for the town."
+msgstr "К горячим источникам приходили ради их вод во многих землях — от купален древнего мира до курортов Восточной Азии. Целитель ухаживает за купальнями, советует гостям и поддерживает курорт в работе, так что источник становится для города местом отдыха и развлечений."
 
 msgctxt "professions.flavor"
 msgid "In waterlogged ground, dead plants build up as peat. Turf cutting for fuel is an old practice in the cool bogs of northern Eurasia and North America, though its earliest dates are uncertain — turf leaves little trace. Where wood was scarce, a bog could heat a household.\n\nCutters stripped the surface, sliced wet turf with a spade and stacked it in rows to dry. Dry peat burned slowly and evenly, but winning it took space and labour. Hand cutting later gave way to drainage, machines and briquettes — the fuel stayed the same; only gathering changed."
@@ -7767,6 +7783,10 @@ msgstr "Мебельщик"
 msgctxt "professions.name"
 msgid "Glassmaker"
 msgstr "Стеклодел"
+
+msgctxt "professions.name"
+msgid "Healer"
+msgstr "Целитель"
 
 msgctxt "professions.name"
 msgid "Herder"

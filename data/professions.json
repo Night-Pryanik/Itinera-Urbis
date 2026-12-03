@@ -465,6 +465,15 @@
       "name": "Artist",
       "icon": "profession_artist.png",
       "description": "Paints pictures and carves sculptures in the art workshop, adding to the city's entertainment."
+    },
+    {
+      // The spa attendant of a mineral spring: the baths and the care that make a resort a
+      // place of rest and entertainment, not just a source of water.
+      "id": "healer",
+      "flavor": "Hot springs have been visited for their waters in many regions — from the baths of the ancient world to the spas of East Asia. A healer tends the baths, advises the guests and keeps the resort running, so the spring becomes a place of rest and entertainment for the town.",
+      "name": "Healer",
+      "icon": "profession_healer.png",
+      "description": "Tends the baths of the resort, adding to the city's entertainment."
     }
   ]
 }

@@ -224,6 +224,11 @@ func _simulation_tick(delta: float) -> void:
             # feed_per_sec = feed_needed. If there is not enough feed, the production
             # is cut to 25% on this tick.
             var produces: Dictionary = res_data.get("produces", {})
+            # An improvement with its own additional_yield overrides the resource's output:
+            # a resort yields entertainment instead of the water of the spring.
+            var imp_yield: Dictionary = GameData.get_improvement_additional_yield(str(tile.improvement))
+            if not imp_yield.is_empty():
+                produces = imp_yield
             var feed_per_sec: float = float(feed_needed)
 
             if feed_needed > 0 and not herd_gone:
@@ -236,8 +241,12 @@ func _simulation_tick(delta: float) -> void:
             # The planned output/consumption: they are visible on EVERY tick, while
             # the worker is in place (they close the gaps between the ticks on the tab
             # "Resources" — the same "blind windows" as for the recipes of the buildings).
-            for planned_pid in GameData.raw_resources.get(eff_res, {}).get("produces", {}):
+            for planned_pid in produces:
                 if not CityData.is_product_available(planned_pid):
+                    continue
+                # The virtual outputs (for example the entertainment of a resort) do not enter
+                # the warehouse, so they have no planned row on the "Resources" tab.
+                if GameData.is_virtual_product(planned_pid):
                     continue
                 # The live_* heads are bred in batches by the cycle, they are not
                 # a per-second planned output.
@@ -470,9 +479,15 @@ func _emit_continuous_production(tile: Dictionary, produces: Dictionary, product
         var remainder: float = float(tile.get("production_fractional_remainder", 0.0)) + per_sec_amt * tick
         var floor_amount: int = int(floor(remainder))
         tile["production_fractional_remainder"] = remainder - float(floor_amount)
-        if floor_amount > 0:
-            _deliver_production(row, col, pid, floor_amount, tile_quality,
-                    improvement_source, route_avg_speed)
+        if floor_amount <= 0:
+            continue
+        if GameData.is_virtual_product(pid):
+            # A virtual product is not stored: the entertainment of a resort accumulates into
+            # the city's entertainment pool (CityData._tick_entertainment) instead of the warehouse.
+            CityData.accumulate_improvement_entertainment(improvement_source, float(floor_amount))
+            continue
+        _deliver_production(row, col, pid, floor_amount, tile_quality,
+                improvement_source, route_avg_speed)
 
 # Hands a unit of production to the city: through the route when the hex has one, and
 # straight into the storage when it does not.

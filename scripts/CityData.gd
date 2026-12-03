@@ -394,6 +394,11 @@ var entertainment_expense_sources: Dictionary = {}
 # building label -> units/sec). It is filled during the building loop of do_tick() and then
 # merged into entertainment_income_sources by _tick_entertainment().
 var entertainment_buildings_income: Dictionary = {}
+# The contribution of the entertainment improvements on the map (for example a resort) to the
+# income, by source (@imp:<id> -> units/sec). Filled by main_map/production.gd during its tick
+# and merged into entertainment_income_sources by _tick_entertainment(), which runs in the
+# do_tick() that follows.
+var entertainment_improvements_income: Dictionary = {}
 
 # The share of the poll tax added by staffed Tax Yards. One virtual unit of "coinage" of the
 # recipe "tax_collection" is +1% of the tax. It is recalculated from scratch in do_tick()
@@ -461,6 +466,7 @@ func setup():
     entertainment_income_sources = {}
     entertainment_expense_sources = {}
     entertainment_buildings_income = {}
+    entertainment_improvements_income = {}
     tax_collector_share = 0.0
     current_era_index = 0
     last_research_messages = []
@@ -2259,6 +2265,10 @@ func _tick_entertainment() -> void:
     }
     for source in entertainment_buildings_income:
         income_sources[source] = income_sources.get(source, 0.0) + entertainment_buildings_income[source]
+    for source in entertainment_improvements_income:
+        income_sources[source] = income_sources.get(source, 0.0) + entertainment_improvements_income[source]
+    # The improvement income is consumed here and reset, so the next tick starts clean.
+    entertainment_improvements_income.clear()
     entertainment_income_sources = income_sources
     var expense := float(total_population) * ENTERTAINMENT_PER_CITIZEN
     entertainment_expense_sources = { ENTERTAINMENT_SOURCE_CITIZENS: expense }
@@ -2278,6 +2288,14 @@ func get_entertainment_income_sources() -> Dictionary:
 # The flow of the entertainment the citizens consume per tick, by source (English label -> units/sec).
 func get_entertainment_expense_sources() -> Dictionary:
     return entertainment_expense_sources
+
+# Accumulates the entertainment of an improvement on the map (for example a resort) for the
+# current tick. Called by main_map/production.gd; the sum is merged into the pool by
+# _tick_entertainment() in the do_tick() that follows.
+func accumulate_improvement_entertainment(source: String, amount: float) -> void:
+    if amount > 0.0 and not source.is_empty():
+        entertainment_improvements_income[source] = \
+                entertainment_improvements_income.get(source, 0.0) + amount
 
 func _check_population_change():
     var available_food = 0

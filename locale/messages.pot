@@ -6807,6 +6807,10 @@ msgid "The first mines followed veins visible at the surface; deeper workings wa
 msgstr ""
 
 msgctxt "improvements.flavor"
+msgid "Where a mineral spring rises, a town can either draw its water or build baths around it and make it a place of rest. The resort turns the spring into entertainment: guests bathe, rest and gather, and the healer tends the baths. It is the other way to use the spring, in place of a catchment."
+msgstr ""
+
+msgctxt "improvements.flavor"
 msgid "Where the sun is strong and the sea or a salt lake is near, a shallow pond makes salt by evaporation alone. No fire and no machinery are needed — only a basin, a season and patience. Salt preserves food, and a dependable pond frees the town from distant mines."
 msgstr ""
 
@@ -6864,6 +6868,10 @@ msgstr ""
 
 msgctxt "improvements.name"
 msgid "Quarry"
+msgstr ""
+
+msgctxt "improvements.name"
+msgid "Resort"
 msgstr ""
 
 msgctxt "improvements.name"
@@ -7415,6 +7423,10 @@ msgid "Tans hides and sews leather goods."
 msgstr ""
 
 msgctxt "professions.description"
+msgid "Tends the baths of the resort, adding to the city's entertainment."
+msgstr ""
+
+msgctxt "professions.description"
 msgid "Tends the herd and keeps count of the livestock."
 msgstr ""
 
@@ -7560,6 +7572,10 @@ msgstr ""
 
 msgctxt "professions.flavor"
 msgid "Herding grew wherever grazing animals were domesticated: sheep and goats in West Asia, cattle in Africa and South Asia, yaks on the Tibetan plateau, llamas in the Andes, reindeer in northern Eurasia. Herders moved with their animals to pasture and water, protecting them and counting heads at the fold.\n\nSeasons shaped the work — summer uplands, winter lowlands, long treks between. Some communities stayed mobile, trading their products; others folded the flock into village life. The herd was a walking store of food, fibre and fuel, its size counted in an economy of living animals."
+msgstr ""
+
+msgctxt "professions.flavor"
+msgid "Hot springs have been visited for their waters in many regions — from the baths of the ancient world to the spas of East Asia. A healer tends the baths, advises the guests and keeps the resort running, so the spring becomes a place of rest and entertainment for the town."
 msgstr ""
 
 msgctxt "professions.flavor"
@@ -7768,6 +7784,10 @@ msgstr ""
 
 msgctxt "professions.name"
 msgid "Glassmaker"
+msgstr ""
+
+msgctxt "professions.name"
+msgid "Healer"
 msgstr ""
 
 msgctxt "professions.name"
