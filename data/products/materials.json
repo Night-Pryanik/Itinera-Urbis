@@ -585,6 +585,26 @@
       "icon": "lacquer.png"
     },
     {
+      // Vitreous enamel: the glassy coating fused onto metal. A flux and a metal oxide
+      // colour it, like the ceramic glaze, but the ground is a metal surface.
+      "id": "enamel", "price": 24,
+      "name": "Enamel",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "alchemy",
+      "icon": "stone_tableware.png"
+    },
+    {
+      // Enameled glass: a pane of glass clad in a vitreous enamel coating. The mosaicist
+      // sets it among the tesserae for its glossy, opaque colour.
+      "id": "stemalit", "price": 22,
+      "name": "Enameled Glass",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "alchemy",
+      "icon": "stone_tableware.png"
+    },
+    {
       // The tan barks of the "@tannins" group: the tanner's house spends a
       // group of them on every batch of hides.
       "id": "oak_bark", "price": 5,

@@ -4609,6 +4609,10 @@ msgid "Dyes"
 msgstr "Красители"
 
 msgctxt "craft_extra_kinds.name"
+msgid "Enamel"
+msgstr "Эмаль"
+
+msgctxt "craft_extra_kinds.name"
 msgid "Gemstones"
 msgstr "Самоцветы"
 
@@ -4977,6 +4981,10 @@ msgid "Fires clay into building bricks."
 msgstr "Обжигает глину в строительные кирпичи"
 
 msgctxt "crafts.description"
+msgid "Fires painted enamel onto a metal plaque, adding to the city's entertainment."
+msgstr "Обжигает расписную эмаль на металлической пластине, добавляя городу развлечений."
+
+msgctxt "crafts.description"
 msgid "Fires the clay of the city into the thin, ringing ware the towns pay a name for."
 msgstr "Глина города обжигается в тонкую звонкую посуду, за которую платят по имени."
 
@@ -5009,8 +5017,16 @@ msgid "Fuses quartz sand, a metal oxide and an alkaline or borax flux into ceram
 msgstr "Сплавляет кварцевый песок, окисел металла и щелочной или буровый флюс в керамическую глазурь."
 
 msgctxt "crafts.description"
+msgid "Fuses quartz sand, a metal oxide and an alkaline or borax flux into vitreous enamel."
+msgstr "Сплавляет кварцевый песок, окисел металла и щелочной или буровый флюс в стекловидную эмаль."
+
+msgctxt "crafts.description"
 msgid "Fuses roasted cobalt ore with quartz sand and potash and grinds the blue glass into smalt."
 msgstr "Сплавляет кобальтовую руду с кварцевым песком и поташом и размалывает синее стекло в смальту."
+
+msgctxt "crafts.description"
+msgid "Fuses vitreous enamel onto a pane of glass to make enameled glass."
+msgstr "Сплавляет стекловидную эмаль на стеклянной панели, получая эмалированное стекло."
 
 msgctxt "crafts.description"
 msgid "Glues feathers into pictures on a ground, adding to the city's entertainment."
@@ -5929,6 +5945,14 @@ msgid "Empty"
 msgstr "Пусто"
 
 msgctxt "crafts.name"
+msgid "Enamel Glass"
+msgstr "Эмалированное стекло"
+
+msgctxt "crafts.name"
+msgid "Enamel Painting"
+msgstr "Эмалевая живопись"
+
+msgctxt "crafts.name"
 msgid "Entertainment"
 msgstr "Развлечения"
 
@@ -6455,6 +6479,10 @@ msgstr "Серебряное зеркало"
 msgctxt "crafts.name"
 msgid "Smalt"
 msgstr "Смальта"
+
+msgctxt "crafts.name"
+msgid "Smelt Enamel"
+msgstr "Плавка эмали"
 
 msgctxt "crafts.name"
 msgid "Smoked Fish"
@@ -7171,6 +7199,18 @@ msgstr "Строительные смеси и связующие"
 msgctxt "product_groups.name"
 msgid "Consumer Goods"
 msgstr "Потребительские товары"
+
+msgctxt "product_groups.name"
+msgid "Enamel Metals"
+msgstr "Металлы для эмали"
+
+msgctxt "product_groups.name"
+msgid "Enamel Oxides"
+msgstr "Оксиды для эмали"
+
+msgctxt "product_groups.name"
+msgid "Fluxes"
+msgstr "Флюсы"
 
 msgctxt "product_groups.name"
 msgid "Fresco Pigments"
@@ -8691,6 +8731,14 @@ msgstr "Яйца"
 msgctxt "resources.name"
 msgid "Emery"
 msgstr "Наждак"
+
+msgctxt "resources.name"
+msgid "Enamel"
+msgstr "Эмаль"
+
+msgctxt "resources.name"
+msgid "Enameled Glass"
+msgstr "Эмалированное стекло"
 
 msgctxt "resources.name"
 msgid "Entertainment"

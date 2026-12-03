@@ -4611,6 +4611,10 @@ msgid "Dyes"
 msgstr ""
 
 msgctxt "craft_extra_kinds.name"
+msgid "Enamel"
+msgstr ""
+
+msgctxt "craft_extra_kinds.name"
 msgid "Gemstones"
 msgstr ""
 
@@ -4979,6 +4983,10 @@ msgid "Fires clay into building bricks."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Fires painted enamel onto a metal plaque, adding to the city's entertainment."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Fires the clay of the city into the thin, ringing ware the towns pay a name for."
 msgstr ""
 
@@ -5011,7 +5019,15 @@ msgid "Fuses quartz sand, a metal oxide and an alkaline or borax flux into ceram
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Fuses quartz sand, a metal oxide and an alkaline or borax flux into vitreous enamel."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Fuses roasted cobalt ore with quartz sand and potash and grinds the blue glass into smalt."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Fuses vitreous enamel onto a pane of glass to make enameled glass."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -5931,6 +5947,14 @@ msgid "Empty"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Enamel Glass"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Enamel Painting"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Entertainment"
 msgstr ""
 
@@ -6456,6 +6480,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Smalt"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Smelt Enamel"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -7172,6 +7200,18 @@ msgstr ""
 
 msgctxt "product_groups.name"
 msgid "Consumer Goods"
+msgstr ""
+
+msgctxt "product_groups.name"
+msgid "Enamel Metals"
+msgstr ""
+
+msgctxt "product_groups.name"
+msgid "Enamel Oxides"
+msgstr ""
+
+msgctxt "product_groups.name"
+msgid "Fluxes"
 msgstr ""
 
 msgctxt "product_groups.name"
@@ -8692,6 +8732,14 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Emery"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Enamel"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Enameled Glass"
 msgstr ""
 
 msgctxt "resources.name"

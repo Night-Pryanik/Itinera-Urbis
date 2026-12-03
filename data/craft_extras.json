@@ -30,7 +30,8 @@
   "craft_extra_kinds": [
     { "id": "gemstone", "name": "Gemstones" },
     { "id": "dye", "name": "Dyes" },
-    { "id": "ornamental_glass", "name": "Ornamental Glass" }
+    { "id": "ornamental_glass", "name": "Ornamental Glass" },
+    { "id": "enamel", "name": "Enamel" }
   ],
   "craft_extras": [
     { "id": "lazurite_ore", "name": "Lazurite", "kind": "gemstone", "amount": 10, "unlock_tech": "jewelry" },
@@ -66,6 +67,7 @@
     // ground coloured glass adorns, it does not dye cloth.
     { "id": "violet_glass", "kind": "ornamental_glass", "amount": 10, "unlock_tech": "glassblowing" },
     { "id": "copper_ruby_glass", "kind": "ornamental_glass", "amount": 10, "unlock_tech": "glassmaking" },
-    { "id": "gold_ruby_glass", "kind": "ornamental_glass", "amount": 10, "unlock_tech": "chemistry" }
+    { "id": "gold_ruby_glass", "kind": "ornamental_glass", "amount": 10, "unlock_tech": "chemistry" },
+    { "id": "enamel", "kind": "enamel", "amount": 10, "unlock_tech": "alchemy" }
   ]
 }

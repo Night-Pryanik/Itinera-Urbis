@@ -192,12 +192,41 @@
       "resources": [
         { "quartz_sand": 10 },
         [ { "lead": 10 }, { "tin": 10 }, { "zinc": 10 } ],
-        [ { "soda": 10 }, { "borax": 10 }, { "potash": 10 } ]
+        [ { "@fluxes": 10 } ]
       ],
       "result": { "ceramic_glaze": 10 },
       "time": 7.0,
       "unlock_tech": "alchemy",
       "description": "Fuses quartz sand, a metal oxide and an alkaline or borax flux into ceramic glaze."
+    },
+    {
+      // Vitreous enamel is the glassy coating of a metal surface: the same flux and colouring
+      // metal oxide as the glaze, but fired onto metal rather than clay. The glassmaker's
+      // kiln fuses the batch.
+      "id": "smelt_enamel",
+      "name": "Smelt Enamel",
+      "produced_in": [ "glassmaker_house", "lime_kilns" ],
+      "resources": [
+        { "quartz_sand": 10 },
+        [ { "@enamel_oxides": 10 } ],
+        [ { "@fluxes": 10 } ]
+      ],
+      "result": { "enamel": 10 },
+      "time": 7.0,
+      "unlock_tech": "alchemy",
+      "description": "Fuses quartz sand, a metal oxide and an alkaline or borax flux into vitreous enamel."
+    },
+    {
+      // Enameled glass: the glassmaker fuses a coat of vitreous enamel onto a pane of
+      // fine clear glass, yielding the glossy, opaque sheet the mosaicist sets.
+      "id": "stemalit",
+      "name": "Enamel Glass",
+      "produced_in": [ "glassmaker_house" ],
+      "resources": { "fine_clear_glass": 10, "enamel": 10 },
+      "result": { "stemalit": 10 },
+      "time": 6.0,
+      "unlock_tech": "alchemy",
+      "description": "Fuses vitreous enamel onto a pane of glass to make enameled glass."
     },
     {
       // Split into separate recipes like hydrochloric acid so removing green vitriol in a

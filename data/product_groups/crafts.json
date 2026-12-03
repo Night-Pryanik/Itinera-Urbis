@@ -236,6 +236,27 @@
       "products": [ "bronze", "brass", "copper", "cast_iron", "iron", "steel" ]
     },
     {
+      // The metal plaques the enamel painter fires on: any workable metal of the forge or
+      // the precious metals of the jeweler. Gold and silver take the finest enamels.
+      "id": "enamel_metals",
+      "name": "Enamel Metals",
+      "products": [ "copper", "bronze", "brass", "iron", "cast_iron", "steel", "gold", "silver" ]
+    },
+    {
+      // The alkaline and borax fluxes that melt sand and oxides into glass, glaze or enamel:
+      // soda, borax and potash stand for one another.
+      "id": "fluxes",
+      "name": "Fluxes",
+      "products": [ "soda", "borax", "potash" ]
+    },
+    {
+      // The metal oxides that colour fused glass, glaze and enamel: each gives its own hue,
+      // from copper green through cobalt blue to iron brown and white tin.
+      "id": "enamel_oxides",
+      "name": "Enamel Oxides",
+      "products": [ "copper", "cobalt_ore", "iron", "lead", "tin", "zinc" ]
+    },
+    {
       // The painter's palette: the colourants ground or prepared into pigments. The
       // organic dyes of the dyer are included too, for many of them are also lake
       // pigments ground into paint. The art workshop spends them while it paints.
@@ -267,12 +288,13 @@
       ]
     },
     {
-      // The coloured tesserae of a mosaic: opaque smalt and coloured glass beside the hard
-      // decorative stones. Inlaid into wet plaster, they make the wall pictures of the city.
+      // The coloured tesserae of a mosaic: opaque smalt, coloured glass and enameled glass
+      // beside the hard decorative stones. Inlaid into wet plaster, they make the wall
+      // pictures of the city.
       "id": "tesserae",
       "name": "Tesserae",
       "products": [
-        "smalt", "violet_glass", "copper_ruby_glass", "gold_ruby_glass",
+        "smalt", "violet_glass", "copper_ruby_glass", "gold_ruby_glass", "stemalit",
         "nephrite", "porphyry", "obsidian", "alabaster"
       ]
     },

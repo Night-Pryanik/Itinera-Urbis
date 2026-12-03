@@ -234,6 +234,24 @@
       "time": 5.0,
       "unlock_tech": "wood_processing",
       "description": "Lacquers painted wood, adding to the city's entertainment."
+    },
+    {
+      // The ninth pass recipe of the art workshop: painted enamel fired on a metal plaque,
+      // the goldsmith's technique turned into a picture (like the Limoges enamels).
+      "id": "enamel_painting",
+      "name": "Enamel Painting",
+      "produced_in": [ "art_workshop" ],
+      "resources": [
+        [ { "@enamel_metals": 5 } ],
+        [ { "enamel": 5 } ],
+        [ { "@pigments": 5 } ]
+      ],
+      "result": {  },
+      "display_result": { "entertainment": 2 },
+      "entertainment": true,
+      "time": 5.0,
+      "unlock_tech": "alchemy",
+      "description": "Fires painted enamel onto a metal plaque, adding to the city's entertainment."
     }
   ]
 }

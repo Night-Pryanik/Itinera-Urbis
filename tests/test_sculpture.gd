@@ -27,7 +27,7 @@ const FRESCO_PIGMENT_LIST := [
     "minium", "verdigris", "orpiment", "smalt",
 ]
 const TESSERAE_LIST := [
-    "smalt", "violet_glass", "copper_ruby_glass", "gold_ruby_glass",
+    "smalt", "violet_glass", "copper_ruby_glass", "gold_ruby_glass", "stemalit",
     "nephrite", "porphyry", "obsidian", "alabaster",
 ]
 
@@ -94,7 +94,7 @@ func _test_data(gdata: Node, city: Node) -> void:
     _check(int(workshop.get("additional_yield", {}).get("entertainment", 0)) == 1,
         "the art workshop yields the base entertainment like the other cultural buildings")
     for craft_id in ["sculpture", "painting", "fresco", "mosaic", "terra_cotta",
-            "featherwork", "shell_inlay", "lacquerware"]:
+            "featherwork", "shell_inlay", "lacquerware", "enamel_painting"]:
         var c: Dictionary = {}
         for rec in gdata.crafts:
             if str(rec.get("id", "")) == craft_id:
@@ -115,6 +115,7 @@ func _test_data(gdata: Node, city: Node) -> void:
         "featherwork": "art_patronage",
         "shell_inlay": "art_patronage",
         "lacquerware": "wood_processing",
+        "enamel_painting": "alchemy",
     }
     for craft_id in expected_tech:
         var c: Dictionary = {}
@@ -272,7 +273,11 @@ func _test_mosaic_data(gdata: Node, city: Node) -> void:
 
 func _test_world_crafts_data(gdata: Node, city: Node) -> void:
     _check_group(gdata, "shell_materials", ["oyster", "pearl", "coral"])
+    _check_group(gdata, "enamel_metals",
+        ["copper", "bronze", "brass", "iron", "cast_iron", "steel", "gold", "silver"])
     _check(gdata.products.has("lacquer"), "the lacquer product exists")
+    _check(gdata.products.has("enamel"), "the enamel product exists")
+    _check(gdata.products.has("stemalit"), "the enameled glass product exists")
     _check(gdata.raw_resources.has("toxicodendron_tree"), "the lacquer tree exists")
 
     var resources_expected := {
@@ -280,6 +285,7 @@ func _test_world_crafts_data(gdata: Node, city: Node) -> void:
         "featherwork": ["feathers", "glue"],
         "shell_inlay": ["@shell_materials", "glue"],
         "lacquerware": ["lacquer", "planks", "@pigments"],
+        "enamel_painting": ["@enamel_metals", "enamel", "@pigments"],
     }
     for craft_id in resources_expected:
         var c: Dictionary = {}
