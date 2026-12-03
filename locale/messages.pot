@@ -5055,6 +5055,10 @@ msgid "Infuses rectified spirit with herbs or spices and sweetens it into a cord
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Inlays coloured tesserae into plaster on the city's walls, adding to the city's entertainment."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Leaches nitrified lime earth with potash and crystallizes saltpeter."
 msgstr ""
 
@@ -6207,6 +6211,10 @@ msgid "Morocco Leather Clothes"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Mosaic"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Mutton"
 msgstr ""
 
@@ -7272,6 +7280,10 @@ msgstr ""
 
 msgctxt "product_groups.name"
 msgid "Tare"
+msgstr ""
+
+msgctxt "product_groups.name"
+msgid "Tesserae"
 msgstr ""
 
 msgctxt "product_groups.name"

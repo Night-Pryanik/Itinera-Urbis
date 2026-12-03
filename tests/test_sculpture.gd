@@ -26,6 +26,10 @@ const FRESCO_PIGMENT_LIST := [
     "ochre", "cinnabar", "ultramarine", "malachite", "lead_white",
     "minium", "verdigris", "orpiment", "smalt",
 ]
+const TESSERAE_LIST := [
+    "smalt", "violet_glass", "copper_ruby_glass", "gold_ruby_glass",
+    "nephrite", "porphyry", "obsidian", "alabaster",
+]
 
 var _failed := false
 
@@ -89,7 +93,7 @@ func _test_data(gdata: Node, city: Node) -> void:
             break
     _check(int(workshop.get("additional_yield", {}).get("entertainment", 0)) == 1,
         "the art workshop yields the base entertainment like the other cultural buildings")
-    for craft_id in ["sculpture", "painting", "fresco"]:
+    for craft_id in ["sculpture", "painting", "fresco", "mosaic"]:
         var c: Dictionary = {}
         for rec in gdata.crafts:
             if str(rec.get("id", "")) == craft_id:
@@ -97,6 +101,25 @@ func _test_data(gdata: Node, city: Node) -> void:
                 break
         _check(int(c.get("display_result", {}).get("entertainment", 0)) == 2,
             craft_id + " declares a yield of two entertainment")
+
+    # Each craft gates on the technology of its defining material, not on patronage alone:
+    # sculpture and painting need only the art workshop, while fresco needs lime plaster and
+    # mosaic needs the glass of its tesserae.
+    var expected_tech := {
+        "sculpture": "art_patronage",
+        "painting": "art_patronage",
+        "fresco": "limestone_burning",
+        "mosaic": "glassmaking",
+    }
+    for craft_id in expected_tech:
+        var c: Dictionary = {}
+        for rec in gdata.crafts:
+            if str(rec.get("id", "")) == craft_id:
+                c = rec
+                break
+        _check(str(c.get("unlock_tech", "")) == expected_tech[craft_id],
+            craft_id + " gates on the technology of its material (got \"%s\")"
+                % str(c.get("unlock_tech", "")))
 
     # The theater and the odeon share the same base and the costless recipe.
     for bld_id in ["theater", "odeon"]:
@@ -121,6 +144,7 @@ func _test_data(gdata: Node, city: Node) -> void:
         "the precious woods group exists")
 
     _test_painting_data(gdata, city)
+    _test_mosaic_data(gdata, city)
 
     # The materials are craft ingredients, not consumption rules: no production bonus.
     for rule in gdata.consumption_rules:
@@ -215,6 +239,31 @@ func _test_fresco_data(gdata: Node, city: Node) -> void:
     _check(city.can_craft_in("fresco", "art_workshop"),
         "the fresco craft is craftable in the art workshop")
 
+func _test_mosaic_data(gdata: Node, city: Node) -> void:
+    var craft: Dictionary = {}
+    for c in gdata.crafts:
+        if str(c.get("id", "")) == "mosaic":
+            craft = c
+            break
+    _check(not craft.is_empty(), "the mosaic craft exists")
+    if craft.is_empty():
+        return
+    _check(str(craft.get("produced_in", [])).find("art_workshop") != -1,
+        "the mosaic craft is produced in the art workshop")
+
+    var alternatives: Array = gdata.craft_alternatives(craft)
+    _check(alternatives.size() == 2, "mosaic needs tesserae and plaster")
+    var keys: Array = []
+    for term in alternatives:
+        for variant in term:
+            keys.append(str(variant.get("key", "")))
+    _check(keys.has("@tesserae"), "mosaic consumes the tesserae group")
+    _check(keys.has("plaster"), "mosaic consumes plaster")
+
+    _check_group(gdata, "tesserae", TESSERAE_LIST)
+    _check(city.can_craft_in("mosaic", "art_workshop"),
+        "the mosaic craft is craftable in the art workshop")
+
 func _test_craft(gdata: Node, city: Node) -> void:
     var main_map = load("res://scenes/MainMap.tscn").instantiate()
     get_root().add_child(main_map)
@@ -268,6 +317,23 @@ func _test_craft(gdata: Node, city: Node) -> void:
     _check(city.get_storage_amount("plaster") < before_plaster,
         "fresco spends plaster")
 
+    _check(_set_slot(city, tm, "mosaic"), "a townsfolk must be assignable to mosaic")
+    _clear_stone(city)
+    city.city_storage["smalt"] = 1000
+    city.city_storage["plaster"] = 1000
+    var before_mosaic_smalt: int = city.get_storage_amount("smalt")
+    var before_plaster2: int = city.get_storage_amount("plaster")
+    for i in range(30):
+        city.do_tick()
+    var mosaic_income: float = 0.0
+    for src in city.entertainment_buildings_income:
+        mosaic_income += float(city.entertainment_buildings_income[src])
+    _check(mosaic_income >= 3.0 - 0.001, "the workshop must produce three entertainment from mosaic")
+    _check(city.get_storage_amount("smalt") < before_mosaic_smalt,
+        "mosaic spends tesserae")
+    _check(city.get_storage_amount("plaster") < before_plaster2,
+        "mosaic spends plaster")
+
     _check(_set_slot(city, tm, "sculpture"), "the sculpture slot must be reassignable")
     _clear_stone(city)
     for i in range(20):
@@ -299,7 +365,10 @@ func _set_slot(city: Node, tm: Node, slot: String) -> bool:
     city.city_built_buildings = [
         {"id": "art_workshop", "slots": [slot], "quality_priority": "best"}
     ]
-    tm.assigned_buildings.clear()
+    # Release the previous assignment so the same townsfolk is reused and the idle pool
+    # is not drained by the repeated re-assignments of this test.
+    if tm.assigned_buildings.has("0"):
+        tm.remove_townsfolk(0)
     return tm.assign_townsfolk(0)
 
 func _run_material(city: Node, label: String, stock: Dictionary) -> void:

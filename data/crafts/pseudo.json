@@ -143,8 +143,24 @@
       "result": {  },
       "display_result": { "entertainment": 2 },
       "time": 5.0,
-      "unlock_tech": "art_patronage",
+      "unlock_tech": "limestone_burning",
       "description": "Paints into wet lime plaster on the city's walls, adding to the city's entertainment."
+    },
+    {
+      // The fourth pass recipe of the art workshop: a mosaic inlays coloured tesserae —
+      // smalt, glass and decorative stone — into wet plaster, adorning the city's walls.
+      "id": "mosaic",
+      "name": "Mosaic",
+      "produced_in": [ "art_workshop" ],
+      "resources": [
+        [ { "@tesserae": 5 } ],
+        [ { "plaster": 5 } ]
+      ],
+      "result": {  },
+      "display_result": { "entertainment": 2 },
+      "time": 5.0,
+      "unlock_tech": "glassmaking",
+      "description": "Inlays coloured tesserae into plaster on the city's walls, adding to the city's entertainment."
     }
   ]
 }

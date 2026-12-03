@@ -5053,6 +5053,10 @@ msgid "Infuses rectified spirit with herbs or spices and sweetens it into a cord
 msgstr "Настаивает спирт-ректификат на травах или пряностях и подслащивает в настойку."
 
 msgctxt "crafts.description"
+msgid "Inlays coloured tesserae into plaster on the city's walls, adding to the city's entertainment."
+msgstr "Выкладывает цветные тессеры на штукатурке на стенах города, добавляя городу развлечений."
+
+msgctxt "crafts.description"
 msgid "Leaches nitrified lime earth with potash and crystallizes saltpeter."
 msgstr "Выщелачивает селитряную известковую землю поташом и выпаривает селитру."
 
@@ -6205,6 +6209,10 @@ msgid "Morocco Leather Clothes"
 msgstr "Одежда из сафьяна"
 
 msgctxt "crafts.name"
+msgid "Mosaic"
+msgstr "Мозаика"
+
+msgctxt "crafts.name"
 msgid "Mutton"
 msgstr "Баранина"
 
@@ -7271,6 +7279,10 @@ msgstr "Дубильные вещества"
 msgctxt "product_groups.name"
 msgid "Tare"
 msgstr "Тара"
+
+msgctxt "product_groups.name"
+msgid "Tesserae"
+msgstr "Тессеры"
 
 msgctxt "product_groups.name"
 msgid "Textile Crops"

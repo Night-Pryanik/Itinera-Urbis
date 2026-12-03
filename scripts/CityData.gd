@@ -379,9 +379,9 @@ var science_breakdown: Dictionary = {}
 # source for the display. The base income is the city's own culture (game_balance.json).
 const ENTERTAINMENT_PRODUCT_ID := "entertainment"
 # The recipes whose pass output is entertainment. Most cultural buildings run "entertainment";
-# the art workshop runs "sculpture" and "painting", and "fresco" — pass recipes that spend
-# materials — and all credit the same pool.
-const ENTERTAINMENT_RECIPE_IDS := [ "entertainment", "sculpture", "painting", "fresco" ]
+# the art workshop runs "sculpture", "painting", "fresco" and "mosaic" — pass recipes that
+# spend materials — and all credit the same pool.
+const ENTERTAINMENT_RECIPE_IDS := [ "entertainment", "sculpture", "painting", "fresco", "mosaic" ]
 # The base entertainment a cultural building yields even without a professional: the dwellers
 # use it as amateurs. Shared by the theater, the odeon and the art workshop.
 const ENTERTAINMENT_BASE_YIELD: float = 1.0
