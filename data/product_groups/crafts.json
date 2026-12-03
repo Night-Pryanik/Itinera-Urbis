@@ -217,6 +217,54 @@
       "id": "smelting_fuel",
       "name": "Furnace Fuel",
       "products": [ "charcoal", "coke" ]
+    },
+    {
+      // The stones the sculptor carves: the fine statuary marble, the hard granite of
+      // monumental work, the soft soapstone of small carvings, and the common limestones
+      // and sandstones. Basalt and tuff stay building stone, not sculpture. The art
+      // workshop spends the stone while it carves its works.
+      "id": "sculpture_stone",
+      "name": "Sculpture Stone",
+      "products": [ "marble", "granite", "soapstone", "limestone", "sandstone" ]
+    },
+    {
+      // The metals cast into sculpture: bronze is the classic statuary metal, and the
+      // other workable metals of the forge stand beside it. The art workshop spends the
+      // metal while it casts its works.
+      "id": "sculpture_metal",
+      "name": "Sculpture Metal",
+      "products": [ "bronze", "brass", "copper", "cast_iron", "iron", "steel" ]
+    },
+    {
+      // The painter's palette: the colourants ground or prepared into pigments. The
+      // organic dyes of the dyer are included too, for many of them are also lake
+      // pigments ground into paint. The art workshop spends them while it paints.
+      "id": "pigments",
+      "name": "Pigments",
+      "products": [
+        "ochre", "indigo", "henna", "purple", "sepia", "rose_madder", "woad",
+        "campeche", "brazilwood_red", "carthamin", "carmine", "cinnabar",
+        "ultramarine", "malachite", "sumac_yellow", "quebracho_brown",
+        "lead_white", "minium", "verdigris", "orpiment", "smalt"
+      ]
+    },
+    {
+      // The ground a painting is made on: stretched canvas, a wooden panel, or the
+      // silk of the scroll painters. The art workshop spends one of them per picture.
+      "id": "painting_supports",
+      "name": "Painting Supports",
+      "products": [ "canvas", "planks", "silk" ]
+    },
+    {
+      // The alkali-fast palette of true fresco, painted into wet lime plaster: the lime
+      // eats organic colourants, so only the mineral grounds survive it. They are the
+      // painter's pigments, not the dyer's, and the fresco painter spends them.
+      "id": "fresco_pigments",
+      "name": "Fresco Pigments",
+      "products": [
+        "ochre", "cinnabar", "ultramarine", "malachite", "lead_white",
+        "minium", "verdigris", "orpiment", "smalt"
+      ]
     }
   ]
 }

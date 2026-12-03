@@ -96,6 +96,55 @@
       "time": 5.0,
       "unlock_tech": "art_patronage",
       "description": "Performances, music and works of art that entertain the citizens."
+    },
+    {
+      // The pass recipe of the art workshop, like "Entertainment": the building's fixed
+      // yield (additional_yield.entertainment) is the real output. Unlike performance,
+      // carving spends a material — the artist cuts stone down to the figure hidden in
+      // it, casts metal, or carves precious wood. Any one material feeds the craft.
+      "id": "sculpture",
+      "name": "Sculpture",
+      "produced_in": [ "art_workshop" ],
+      "resources": [ [ { "@sculpture_stone": 10 }, { "@sculpture_metal": 10 }, { "@precious_woods": 10 } ] ],
+      "result": {  },
+      "display_result": { "entertainment": 2 },
+      "time": 5.0,
+      "unlock_tech": "art_patronage",
+      "description": "Carves figures from stone, casts them in metal or carves precious wood, adding to the city's entertainment."
+    },
+    {
+      // The second pass recipe of the art workshop, like "Sculpture": the building's
+      // fixed yield is the real output, and a picture spends a pigment and a ground —
+      // canvas, a wooden panel or silk — while it is painted.
+      "id": "painting",
+      "name": "Painting",
+      "produced_in": [ "art_workshop" ],
+      "resources": [
+        [ { "@pigments": 5 } ],
+        [ { "@painting_supports": 5 } ]
+      ],
+      "result": {  },
+      "display_result": { "entertainment": 2 },
+      "time": 5.0,
+      "unlock_tech": "art_patronage",
+      "description": "Mixes pigments and paints pictures on canvas, panels or silk, adding to the city's entertainment."
+    },
+    {
+      // The third pass recipe of the art workshop: true fresco is painted into wet lime
+      // plaster, so only the alkali-fast mineral palette survives the lime. It adorns
+      // the walls of the city, and the fixed yield is the real output.
+      "id": "fresco",
+      "name": "Fresco",
+      "produced_in": [ "art_workshop" ],
+      "resources": [
+        [ { "@fresco_pigments": 5 } ],
+        [ { "plaster": 5 } ]
+      ],
+      "result": {  },
+      "display_result": { "entertainment": 2 },
+      "time": 5.0,
+      "unlock_tech": "art_patronage",
+      "description": "Paints into wet lime plaster on the city's walls, adding to the city's entertainment."
     }
   ]
 }

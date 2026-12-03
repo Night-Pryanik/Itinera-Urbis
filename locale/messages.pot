@@ -4759,6 +4759,10 @@ msgid "Carves clappers, slit drums and woodblocks out of wooden planks."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Carves figures from stone, casts them in metal or carves precious wood, adding to the city's entertainment."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Casts a bronze disc and polishes its face into a reflecting surface."
 msgstr ""
 
@@ -5311,11 +5315,19 @@ msgid "Mills saltpeter, sulfur and charcoal into black powder for blasting rock.
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Mixes pigments and paints pictures on canvas, panels or silk, adding to the city's entertainment."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Models and fires ocarinas and clay whistles."
 msgstr ""
 
 msgctxt "crafts.description"
 msgid "Moulds clean beeswax around braided wicks into bright, smokeless candles."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Paints into wet lime plaster on the city's walls, adding to the city's entertainment."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -5939,6 +5951,10 @@ msgid "Fragrant Spirit"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Fresco"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Fruit Brandy (from cider)"
 msgstr ""
 
@@ -6223,6 +6239,10 @@ msgid "Ostrich Meat"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Painting"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Paper"
 msgstr ""
 
@@ -6356,6 +6376,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Science"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Sculpture"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -7111,6 +7135,10 @@ msgid "Consumer Goods"
 msgstr ""
 
 msgctxt "product_groups.name"
+msgid "Fresco Pigments"
+msgstr ""
+
+msgctxt "product_groups.name"
 msgid "Fruits"
 msgstr ""
 
@@ -7175,11 +7203,19 @@ msgid "Optical Instruments"
 msgstr ""
 
 msgctxt "product_groups.name"
+msgid "Painting Supports"
+msgstr ""
+
+msgctxt "product_groups.name"
 msgid "Paper Fibers"
 msgstr ""
 
 msgctxt "product_groups.name"
 msgid "Perfumery"
+msgstr ""
+
+msgctxt "product_groups.name"
+msgid "Pigments"
 msgstr ""
 
 msgctxt "product_groups.name"
@@ -7200,6 +7236,14 @@ msgstr ""
 
 msgctxt "product_groups.name"
 msgid "Rope Fibers"
+msgstr ""
+
+msgctxt "product_groups.name"
+msgid "Sculpture Metal"
+msgstr ""
+
+msgctxt "product_groups.name"
+msgid "Sculpture Stone"
 msgstr ""
 
 msgctxt "product_groups.name"

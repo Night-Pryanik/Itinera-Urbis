@@ -153,7 +153,7 @@ func _run() -> void:
     var multipliers: Dictionary = city.get_production_product_multipliers()
 
     # The multiplier map may have been built before the dyed product was registered.
-    var variant: String = gd.make_generated_id("wool_clothes", "ochre")
+    var variant: String = gd.make_generated_id("wool_clothes", "woad")
     var before_registration: Dictionary = multipliers.duplicate()
     before_registration.erase(variant)
     _check(is_equal_approx(gd.product_output_multiplier(before_registration, variant), 1.4),
@@ -162,7 +162,7 @@ func _run() -> void:
     city.city_storage.clear()
     city.city_quality_detail.clear()
     city.add_to_storage("wool", 20, "common")
-    city.add_to_storage("ochre", 10, "common")
+    city.add_to_storage("woad", 10, "common")
     var container = load("res://scripts/craft_container.gd").new(dyed)
     var result: Dictionary = container.tick(float(dyed.get("time", 1)), true, "best", 1.0, multipliers)
     var output := 0
@@ -173,7 +173,7 @@ func _run() -> void:
 
     # The branded recipe is a real production chain and its generated result
     # inherits both specializations before the variant is materialised.
-    var brand_variant: String = gd.make_generated_id("branded_wool_clothes", "ochre")
+    var brand_variant: String = gd.make_generated_id("branded_wool_clothes", "woad")
     _check(is_equal_approx(gd.product_output_multiplier(multipliers, brand_variant), 1.4),
         "dyed branded clothes inherit both bonuses")
     var brand_recipe: Dictionary = gd.get_craft(brand_variant)
@@ -182,7 +182,7 @@ func _run() -> void:
     city.city_storage.clear()
     city.city_quality_detail.clear()
     city.add_to_storage("cashmere", 20, "common")
-    city.add_to_storage("ochre", 10, "common")
+    city.add_to_storage("woad", 10, "common")
     var brand_container = load("res://scripts/craft_container.gd").new(brand_recipe)
     var brand_result: Dictionary = brand_container.tick(float(brand_recipe.get("time", 1)), true, "best", 1.0, multipliers)
     var brand_output := 0

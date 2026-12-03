@@ -4757,6 +4757,10 @@ msgid "Carves clappers, slit drums and woodblocks out of wooden planks."
 msgstr "Вырезает трещотки, щелевые барабаны и деревянные коробочки из досок."
 
 msgctxt "crafts.description"
+msgid "Carves figures from stone, casts them in metal or carves precious wood, adding to the city's entertainment."
+msgstr "Высекает фигуры из камня, отливает их из металла или вырезает из ценной древесины, добавляя городу развлечений."
+
+msgctxt "crafts.description"
 msgid "Casts a bronze disc and polishes its face into a reflecting surface."
 msgstr "Отливает бронзовый диск и полирует его поверхность до зеркального блеска."
 
@@ -5309,12 +5313,20 @@ msgid "Mills saltpeter, sulfur and charcoal into black powder for blasting rock.
 msgstr "Растирает селитру, серу и древесный уголь в чёрный порох для подрыва породы."
 
 msgctxt "crafts.description"
+msgid "Mixes pigments and paints pictures on canvas, panels or silk, adding to the city's entertainment."
+msgstr "Растирает пигменты и пишет картины на холсте, панелях или шёлке, добавляя городу развлечений."
+
+msgctxt "crafts.description"
 msgid "Models and fires ocarinas and clay whistles."
 msgstr "Лепит и обжигает окарины и глиняные свистульки."
 
 msgctxt "crafts.description"
 msgid "Moulds clean beeswax around braided wicks into bright, smokeless candles."
 msgstr "Отливает чистый пчелиный воск вокруг плетёных фитилей в яркие бездымные свечи."
+
+msgctxt "crafts.description"
+msgid "Paints into wet lime plaster on the city's walls, adding to the city's entertainment."
+msgstr "Пишет по сырой известковой штукатурке на стенах города, добавляя городу развлечений."
 
 msgctxt "crafts.description"
 msgid "Performances, music and works of art that entertain the citizens."
@@ -5937,6 +5949,10 @@ msgid "Fragrant Spirit"
 msgstr "Душистая вода"
 
 msgctxt "crafts.name"
+msgid "Fresco"
+msgstr "Фреска"
+
+msgctxt "crafts.name"
 msgid "Fruit Brandy (from cider)"
 msgstr "Фруктовый дистиллят (из сидра)"
 
@@ -6221,6 +6237,10 @@ msgid "Ostrich Meat"
 msgstr "Мясо страуса"
 
 msgctxt "crafts.name"
+msgid "Painting"
+msgstr "Живопись"
+
+msgctxt "crafts.name"
 msgid "Paper"
 msgstr "Бумага"
 
@@ -6355,6 +6375,10 @@ msgstr "Сапфировые украшения"
 msgctxt "crafts.name"
 msgid "Science"
 msgstr "Наука"
+
+msgctxt "crafts.name"
+msgid "Sculpture"
+msgstr "Скульптура"
 
 msgctxt "crafts.name"
 msgid "Sea Silk Clothes"
@@ -7109,6 +7133,10 @@ msgid "Consumer Goods"
 msgstr "Потребительские товары"
 
 msgctxt "product_groups.name"
+msgid "Fresco Pigments"
+msgstr "Пигменты для фрески"
+
+msgctxt "product_groups.name"
 msgid "Fruits"
 msgstr "Фрукты"
 
@@ -7173,12 +7201,20 @@ msgid "Optical Instruments"
 msgstr "Оптические приборы"
 
 msgctxt "product_groups.name"
+msgid "Painting Supports"
+msgstr "Основы для живописи"
+
+msgctxt "product_groups.name"
 msgid "Paper Fibers"
 msgstr "Волокна для бумаги"
 
 msgctxt "product_groups.name"
 msgid "Perfumery"
 msgstr "Парфюмерия"
+
+msgctxt "product_groups.name"
+msgid "Pigments"
+msgstr "Пигменты"
 
 msgctxt "product_groups.name"
 msgid "Potash Hardwoods"
@@ -7199,6 +7235,14 @@ msgstr "Обработанные стройматериалы"
 msgctxt "product_groups.name"
 msgid "Rope Fibers"
 msgstr "Волокна для канатов"
+
+msgctxt "product_groups.name"
+msgid "Sculpture Metal"
+msgstr "Скульптурный металл"
+
+msgctxt "product_groups.name"
+msgid "Sculpture Stone"
+msgstr "Скульптурный камень"
 
 msgctxt "product_groups.name"
 msgid "Spices"

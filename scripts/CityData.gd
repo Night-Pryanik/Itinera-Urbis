@@ -378,6 +378,13 @@ var science_breakdown: Dictionary = {}
 # amount (entertainment_amount); only its flows are recomputed per tick, as a breakdown by
 # source for the display. The base income is the city's own culture (game_balance.json).
 const ENTERTAINMENT_PRODUCT_ID := "entertainment"
+# The recipes whose pass output is entertainment. Most cultural buildings run "entertainment";
+# the art workshop runs "sculpture" and "painting", and "fresco" — pass recipes that spend
+# materials — and all credit the same pool.
+const ENTERTAINMENT_RECIPE_IDS := [ "entertainment", "sculpture", "painting", "fresco" ]
+# The base entertainment a cultural building yields even without a professional: the dwellers
+# use it as amateurs. Shared by the theater, the odeon and the art workshop.
+const ENTERTAINMENT_BASE_YIELD: float = 1.0
 # The entertainment one citizen writes off per tick.
 const ENTERTAINMENT_PER_CITIZEN: float = 1.0
 # The source names are English and are translated where they are drawn (resources_tab.gd), like
@@ -1992,6 +1999,12 @@ func do_tick():
             has_worker = tm.has_townsfolk(i)
 
         if not has_worker:
+            # A cultural building still yields its base entertainment without a professional:
+            # the dwellers use it as amateurs. The base is shared by all three buildings.
+            if _building_has_entertainment_recipe(slots):
+                entertainment_buildings_income[building_source] = \
+                        entertainment_buildings_income.get(building_source, 0.0) \
+                        + ENTERTAINMENT_BASE_YIELD
             continue # the building does not work
 
         # --- THE PROFESSION OF THE CITIZEN (the field "profession" in data/buildings.json) ---
@@ -2014,6 +2027,13 @@ func do_tick():
         var output_multiplier := prof_multiplier \
                 * get_specialization_multiplier(SPEC_BUILDING_PRODUCTION) \
                 * get_building_production_multiplier(str(bld.get("id", "")), city_water)
+
+        # Every cultural building yields its base entertainment, even before its recipes run;
+        # a working recipe adds its own yield on top of it.
+        if _building_has_entertainment_recipe(slots):
+            entertainment_buildings_income[building_source] = \
+                    entertainment_buildings_income.get(building_source, 0.0) \
+                    + ENTERTAINMENT_BASE_YIELD
 
         # --- THE CONTINUOUS CRAFTING (CraftContainer) ---
         # The priority of the quality of the raw material: from the building or the default. It is passed into the container
@@ -2129,16 +2149,14 @@ func do_tick():
                 science_breakdown_buildings.append(science_bld_entry)
 
             # --- THE RECIPE "ENTERTAINMENT": the culture of the city ---
-            # A working cultural building adds its fixed yield (additional_yield.entertainment)
-            # to the city's entertainment income, like the science buildings add to research.
-            # The recipe is only a pass (see data/crafts/pseudo.json); the contributions are
-            # merged into the pool and the breakdown by _tick_entertainment().
-            if recipe_id == "entertainment":
-                var building_fixed := float(GameData.get_building_additional_yield(
-                        bld.get("id", "")).get("entertainment", 0))
+            # The base entertainment of the building is already credited above; a working recipe
+            # adds its own yield on top — two for the material crafts of the art workshop, one
+            # for the costless performances of the theater and odeon.
+            if recipe_id in ENTERTAINMENT_RECIPE_IDS and tick_res.get("missing", []).is_empty():
+                var recipe_yield := _entertainment_recipe_yield(recipe_id)
                 entertainment_buildings_income[building_source] = \
                         entertainment_buildings_income.get(building_source, 0.0) \
-                        + building_fixed * output_multiplier
+                        + recipe_yield * output_multiplier
 
             # --- THE VIRTUAL YIELDS OF THE RECIPE (data/crafts/pseudo.json) ---
             # Some recipes produce no good at all: their display_result holds a virtual product
@@ -3721,6 +3739,21 @@ func can_craft_in(craft_id: String, building_id: String) -> bool:
     if "*" in produced_in:
         return true
     return false
+
+# Whether any slot of a building carries one of the entertainment recipes. Used to credit the
+# base entertainment of a cultural building that has no professional assigned.
+func _building_has_entertainment_recipe(slots: Array) -> bool:
+    for slot in slots:
+        if str(slot) in ENTERTAINMENT_RECIPE_IDS:
+            return true
+    return false
+
+# The entertainment a working recipe yields, taken from its display_result. The material
+# recipes of the art workshop declare two, the costless "entertainment" one.
+func _entertainment_recipe_yield(recipe_id: String) -> float:
+    var recipe := GameData.get_craft(recipe_id)
+    var declared := float(recipe.get("display_result", {}).get("entertainment", 0))
+    return declared if declared > 0.0 else ENTERTAINMENT_BASE_YIELD
 
 func add_animal(animal_id: String):
     if Engine.is_editor_hint():
