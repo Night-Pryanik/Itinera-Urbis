@@ -9279,6 +9279,10 @@ msgid "Ochre"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Oil Palm"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Oil Shale"
 msgstr ""
 
@@ -9304,6 +9308,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Oysters"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Palm Fruits"
 msgstr ""
 
 msgctxt "resources.name"
