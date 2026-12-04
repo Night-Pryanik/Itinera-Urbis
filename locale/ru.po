@@ -9277,6 +9277,10 @@ msgid "Ochre"
 msgstr "Охра"
 
 msgctxt "resources.name"
+msgid "Oil Palm"
+msgstr "Масличная пальма"
+
+msgctxt "resources.name"
 msgid "Oil Shale"
 msgstr "Горючий сланец"
 
@@ -9303,6 +9307,10 @@ msgstr "Устрица"
 msgctxt "resources.name"
 msgid "Oysters"
 msgstr "Устрицы"
+
+msgctxt "resources.name"
+msgid "Palm Fruits"
+msgstr "Пальмовые плоды"
 
 msgctxt "resources.name"
 msgid "Palm Sap"
