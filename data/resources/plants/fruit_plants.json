@@ -95,23 +95,23 @@
     {
       // The oil palm of the humid interior: the plantation takes the fruit
       // bunches and taps the inflorescence without felling the tree (docs.md,
-      // "Improvement types are a convention"). The bunches are pressed with
-      // the other oil crops, the fresh fruit is eaten, and the sap joins the
-      // toddy and sugar of the coconut palm — the tropical counterpart of the
-      // palm of the shore.
+      // "Improvement types are a convention"). The fleshy pulp goes to the oil
+      // press alone, the hard inner kernels are eaten as nuts and pressed for
+      // oil alike, the sap joins the toddy and sugar of the coconut palm, and
+      // the spent residue feeds livestock.
       "id": "oil_palm",
       "price": 9,
       "name": "Oil Palm",
       "type": "raw",
       "category": "plants",
       "group": "extra_food_plants",
-      "subgroup": [ "fruits", "oil_plants" ],
+      "subgroup": [ "nuts", "oil_plants" ],
       "allowed_terrain": [ "plain", "hill" ],
       "allowed_cover": [ "none", "tropical_rainforest", "tropical_rainforest_sparse" ],
-      "allowed_climate_zones": ["savanna_wet", "tropical_dry", "tropical_wet"],
+      "allowed_climate_zones": [ "savanna_wet", "tropical_wet" ],
       "improved_by": "plantation",
       "tech_required": "plantations",
-      "produces": { "palm_fruits": 10, "palm_sap": 10 },
+      "produces": { "palm_pulp": 10, "palm_kernels": 10, "palm_sap": 10, "feed": 40 },
       "icon": "oil_palm.png",
       "color": [ 245, 170, 70 ]
     },

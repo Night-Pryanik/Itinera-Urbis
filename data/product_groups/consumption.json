@@ -37,7 +37,6 @@
         "figs",
         "dates",
         "coconuts",
-        "palm_fruits",
         "cactus_fruit",
         "agave",
         "pomegranates",
@@ -54,7 +53,7 @@
       // a tanning material at once, and the two demands compete for it.
       "id": "nuts",
       "name": "Nuts",
-      "products": [ "walnuts", "pistachio", "beech_nuts" ]
+      "products": [ "walnuts", "pistachio", "beech_nuts", "palm_kernels" ]
     },
     {
       // The fermented drinks the city empties. The recipes of vinegar and rectified spirit take

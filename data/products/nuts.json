@@ -20,6 +20,16 @@
       "category": "nuts",
       "unlock_tech": "wood_processing",
       "icon": "beech_nuts.png"
+    },
+    {
+      // The hard inner seed of the oil palm's drupe: eaten as a nut with the
+      // rest of @nuts and pressed with @oil_crops for the common vegetable oil.
+      "id": "palm_kernels", "price": 8,
+      "name": "Palm Kernels",
+      "type": "product",
+      "category": "nuts",
+      "unlock_tech": "plantations",
+      "icon": "palm_kernels.png"
     }
   ]
 }
