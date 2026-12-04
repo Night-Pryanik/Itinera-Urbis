@@ -20,16 +20,6 @@
       "category": "fruits",
       "icon": "coconuts.png"
     },
-    {
-      // The oily drupe of the oil palm: pressed with the oil crops for the
-      // common vegetable oil and eaten fresh like the rest of the fruits.
-      "id": "palm_fruits",
-      "price": 8,
-      "name": "Palm Fruits",
-      "type": "product",
-      "category": "fruits",
-      "icon": "palm_fruits.png"
-    },
     { "id": "agave", "price": 4, "name": "Agave", "type": "product", "category": "fruits", "icon": "agave.png" },
     {
       "id": "cactus_fruit",

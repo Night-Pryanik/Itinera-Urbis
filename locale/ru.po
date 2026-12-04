@@ -9309,8 +9309,12 @@ msgid "Oysters"
 msgstr "Устрицы"
 
 msgctxt "resources.name"
-msgid "Palm Fruits"
-msgstr "Пальмовые плоды"
+msgid "Palm Kernels"
+msgstr "Пальмовые ядра"
+
+msgctxt "resources.name"
+msgid "Palm Pulp"
+msgstr "Пальмовая мякоть"
 
 msgctxt "resources.name"
 msgid "Palm Sap"

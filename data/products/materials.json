@@ -624,6 +624,16 @@
     },
     { "id": "sunflower", "price": 5, "name": "Sunflower Seeds", "type": "product", "category": "material", "unlock_tech": "oil_making", "icon": "sunflower.png" },
     { "id": "rapeseed", "price": 5, "name": "Rapeseed", "type": "product", "category": "material", "unlock_tech": "oil_making", "icon": "rapeseed.png" },
+    {
+      // The oily outer pulp of the oil palm's drupe: a technical oil feedstock
+      // for the press alone, never eaten raw.
+      "id": "palm_pulp", "price": 5,
+      "name": "Palm Pulp",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "plantations",
+      "icon": "palm_pulp.png"
+    },
     { "id": "hops", "price": 6, "name": "Hops", "type": "product", "category": "material", "icon": "hops.png" },
     { "id": "tobacco_leaf", "price": 10, "name": "Tobacco Leaf", "type": "product", "category": "material", "icon": "tobacco_leaf.png" },
     { "id": "coca_leaf", "price": 10, "name": "Coca Leaf", "type": "product", "category": "coca", "icon": "coca_leaf.png" },

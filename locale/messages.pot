@@ -9311,7 +9311,11 @@ msgid "Oysters"
 msgstr ""
 
 msgctxt "resources.name"
-msgid "Palm Fruits"
+msgid "Palm Kernels"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Palm Pulp"
 msgstr ""
 
 msgctxt "resources.name"
