@@ -244,6 +244,24 @@ func start_build(row: int, col: int, imp_id: String, target_res_id = null,
                     % outpost_fee, 1)
             return false
 
+    # The placement rules of the improvement itself must hold at the moment the
+    # build is started, not only in the menu: most improvements stand anywhere
+    # their resource does, but some (a chinampa) need a specific empty hex. This
+    # guard keeps the rule unbypassable — the menu filtering is a convenience,
+    # the build is the point of enforcement.
+    if main_map_check != null and not is_road_action \
+            and not GameData.special_actions.has(imp_id) \
+            and row >= 0 and row < main_map_check.tile_data.size() \
+            and col >= 0 and col < main_map_check.tile_data[row].size():
+        var p_tile = main_map_check.tile_data[row][col]
+        if p_tile != null and not MapHelpers.is_improvement_placable(
+                imp_id, p_tile, row, col,
+                main_map_check.tile_data,
+                main_map_check.map_rows, main_map_check.map_cols):
+            emit_signal("build_message",
+                    tr("Cannot build %s here") % GameData.get_improvement_display_name(imp_id), 1)
+            return false
+
     # The breeding (an improvement with a chosen animal/plant on an EMPTY hex) of a species
     # with a live product needs a seed herd in the storage. The check stands before both
     # further paths — the ordinary build and the "road → improvement" project — so that an

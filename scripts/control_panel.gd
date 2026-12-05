@@ -617,6 +617,14 @@ func _collect_actions(row: int, col: int, tile: Dictionary) -> Array:
     var seen := {}
     if tile.resource != null:
         for imp_id in MapHelpers.get_improvements_for_resource(str(tile.resource)):
+            # Each improvement still has to pass its own placement rule (a
+            # chinampa, for example, needs an EMPTY hex next to a lake and cannot
+            # stand on a natural deposit). The breeding branch below filters the
+            # same way; a resource branch must not offer an improvement the hex
+            # cannot actually take.
+            if not MapHelpers.is_improvement_placable(imp_id, tile, row, col,
+                    main_map.tile_data, main_map.map_rows, main_map.map_cols):
+                continue
             if not seen.has(imp_id):
                 entries.append({"imp_id": imp_id, "kind": "resource"})
                 seen[imp_id] = true
