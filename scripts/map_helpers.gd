@@ -891,17 +891,74 @@ static func can_breed_resource_on_tile(res_id: String, tile: Dictionary) -> bool
             return true
     return false
 
-## Returns the improvement through which a resource can be bred on an empty hex.
-## It uses the same improvement as for its natural resource.
-static func get_breeding_improvement(res_id: String) -> String:
+## Returns the list of improvements that develop the resource — extract it where
+## it grows naturally or breed it on an empty hex. Empty for the one-off
+## resources (improved_by == null), which are gathered by a special action instead.
+static func get_improvements_for_resource(res_id: String) -> Array:
     var raw: Dictionary = GameData.raw_resources.get(res_id, {})
-    var improved_by = raw.get("improved_by", null)
-    if improved_by != null and improved_by != "":
-        return str(improved_by)
-    return ""
+    var v = raw.get("improved_by", null)
+    if v == null:
+        return []
+    if v is Array:
+        var out := []
+        for item in v:
+            if item != null and str(item) != "":
+                out.append(str(item))
+        return out
+    var s := str(v)
+    if s == "":
+        return []
+    return [s]
+
+## Whether improvement_id is among the improvements that develop the resource.
+static func resource_improved_by(res_id: String, improvement_id: String) -> bool:
+    return improvement_id in get_improvements_for_resource(res_id)
 
 static func can_breed_resource_by(res_id: String, improvement_id: String) -> bool:
-    return can_breed_resource(res_id) and get_breeding_improvement(res_id) == improvement_id
+    return can_breed_resource(res_id) and resource_improved_by(res_id, improvement_id)
+
+## The improvements on which the resource can be bred on this particular hex: the
+## ones listed in the resource's improved_by whose own placement rules the hex
+## satisfies, and only if the resource itself fits the hex.
+static func get_breeding_improvements_for_tile(res_id: String, tile: Dictionary,
+        row: int, col: int, tile_data: Array, map_rows: int, map_cols: int) -> Array:
+    var out := []
+    if not can_breed_resource_on_tile(res_id, tile):
+        return out
+    for imp_id in get_improvements_for_resource(res_id):
+        if is_improvement_placable(imp_id, tile, row, col, tile_data, map_rows, map_cols):
+            out.append(imp_id)
+    return out
+
+## Whether the improvement can stand on this hex given its own placement rules
+## (a farm stands anywhere the crop fits; a chinampa needs a freshwater shore).
+static func is_improvement_placable(imp_id: String, tile: Dictionary,
+        row: int, col: int, tile_data: Array, map_rows: int, map_cols: int) -> bool:
+    if imp_id == "chinampa":
+        return can_build_chinampa(tile_data, row, col, map_rows, map_cols, tile)
+    return true
+
+## Whether a chinampa can be built on the hex: dry land with a neighbouring
+## freshwater lake. Chinampas are raised on empty hexes next to fresh water, so
+## the hex must carry no resource, no bred crop and no improvement.
+static func can_build_chinampa(tile_data: Array, row: int, col: int,
+        map_rows: int, map_cols: int, tile: Dictionary) -> bool:
+    if tile == null:
+        return false
+    if tile.get("resource", null) != null or tile.get("crop_bred", null) != null:
+        return false
+    if tile.get("improvement", null) != null:
+        return false
+    if row < 0 or row >= map_rows or col < 0 or col >= map_cols:
+        return false
+    var terrain := str(tile.get("terrain", ""))
+    if is_mountain_terrain(terrain) or is_water_terrain(terrain):
+        return false
+    for n in HexUtils.get_neighbors_odd_r(row, col, map_rows, map_cols):
+        var nt = tile_data[n.row][n.col]
+        if nt != null and str(nt.get("terrain", "")) == "lake":
+            return true
+    return false
 
 ## --- The fullness of the livestock (time_to_mature) ---
 ## The resources with time_to_mature > 0 (the animals on the pastures) reach the
@@ -1039,11 +1096,13 @@ static func get_tech_reveal_conflict(tile: Dictionary) -> Dictionary:
     var reveal_tech: String = res_data.get("tech_reveal", "")
     if reveal_tech == "" or not CityData.is_tech_unlocked(reveal_tech):
         return {}
-    var expected_imp: String = res_data.get("improved_by", "")
-    if expected_imp == null or expected_imp == "":
+    var imps := get_improvements_for_resource(str(natural_res))
+    if imps.is_empty():
         return {}
-    if tile.get("improvement") == expected_imp:
+    var standing := str(tile.get("improvement", ""))
+    if standing in imps:
         return {}
+    var expected_imp: String = imps[0]
     var imp_name: String = GameData.improvements.get(expected_imp, {}).get("name", expected_imp)
     return {
         "res_id": natural_res,
@@ -1184,9 +1243,7 @@ static func get_buildable_improvement(tile: Dictionary) -> String:
         return ""
 
     if tile.resource != null:
-        var raw: Dictionary = GameData.raw_resources.get(tile.resource, {})
-        if "improved_by" in raw and raw.improved_by != null and raw.improved_by != "":
-            var imp_id: String = raw.improved_by
+        for imp_id in get_improvements_for_resource(str(tile.resource)):
             if CityData.is_improvement_unlocked(imp_id):
                 return imp_id
         return ""
@@ -1196,9 +1253,9 @@ static func get_buildable_improvement(tile: Dictionary) -> String:
     for res_id in domesticated_ids:
         if not can_breed_resource_on_tile(res_id, tile):
             continue
-        var improvement_id = get_breeding_improvement(res_id)
-        if improvement_id != "" and CityData.is_improvement_unlocked(improvement_id):
-            return improvement_id
+        for improvement_id in get_improvements_for_resource(res_id):
+            if CityData.is_improvement_unlocked(improvement_id):
+                return improvement_id
     return ""
 
 

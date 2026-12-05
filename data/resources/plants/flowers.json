@@ -11,7 +11,7 @@
       "allowed_terrain": [ "plain" ],
       "allowed_cover": [ "none" ],
       "allowed_climate_zones": ["boreal_dry", "boreal_wet", "prairie", "steppe"],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "produces": { "tulips": 10 },
       "icon": "tulips.png",
       "color": [ 255, 100, 100 ]
@@ -27,7 +27,7 @@
       "allowed_terrain": [ "plain" ],
       "allowed_cover": [ "none" ],
       "allowed_climate_zones": ["boreal_dry", "boreal_wet", "prairie", "steppe"],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "produces": { "roses": 10 },
       "icon": "roses.png",
       "color": [ 255, 50, 50 ]
@@ -43,7 +43,7 @@
       "allowed_terrain": [ "plain" ],
       "allowed_cover": [ "none" ],
       "allowed_climate_zones": ["boreal_dry", "boreal_wet", "prairie", "steppe"],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "produces": { "chamomile": 10 },
       "icon": "chamomile.png",
       "color": [ 255, 255, 200 ]

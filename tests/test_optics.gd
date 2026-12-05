@@ -122,7 +122,7 @@ func _test_emery(gd: Node, city: Node) -> void:
     _check(str(product.get("category", "")) == "minerals", "emery is a mineral")
     _check(int(product.get("price", 0)) > 0, "emery has a price")
     _check(str(deposit.get("type", "")) == "raw", "emery has a deposit")
-    _check(str(deposit.get("improved_by", "")) == "quarry", "a quarry extracts emery")
+    _check("quarry" in deposit.get("improved_by", []), "a quarry extracts emery")
     _check(int(deposit.get("produces", {}).get("emery", 0)) > 0, "the deposit yields emery")
     _check(not (deposit.get("allowed_terrain", []) as Array).is_empty(), "emery has suitable terrain")
     var gate := str(quarry.get("unlock_tech", ""))

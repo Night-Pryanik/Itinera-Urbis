@@ -75,7 +75,7 @@ func _test_by_product(gd: Node) -> void:
     for deposit_id in DEPOSITS:
         var deposit: Dictionary = gd.raw_resources.get(deposit_id, {})
         _check(not deposit.is_empty(), "the deposit exists: " + deposit_id)
-        _check(str(deposit.get("improved_by", "")) == "quarry",
+        _check("quarry" in deposit.get("improved_by", []),
             "the deposit is worked by a quarry: " + deposit_id)
         var produces: Dictionary = deposit.get("produces", {})
         _check(produces.has(PRODUCT), "the quarry yields pumice: " + deposit_id)

@@ -18,7 +18,7 @@ func _initialize() -> void:
     _check(not deposit.is_empty(), "the amber deposit is a map resource")
     _check(deposit.get("produces", {}).get(AMBER_ID, 0) > 0,
         "the map deposit yields amber")
-    _check(deposit.get("improved_by", "") == "mine",
+    _check("mine" in deposit.get("improved_by", []),
         "the amber deposit is worked by a mine")
 
     var tiles := [[{"terrain": "boreal_plain", "cover": "none"}]]

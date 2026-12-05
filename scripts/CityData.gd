@@ -3771,7 +3771,7 @@ func register_domesticated_resource(res_id: String) -> bool:
         return false
     if not MapHelpers.can_breed_resource(res_id):
         return false
-    if MapHelpers.get_breeding_improvement(res_id).is_empty():
+    if MapHelpers.get_improvements_for_resource(res_id).is_empty():
         return false
     if not (res_id in domesticated_resources):
         domesticated_resources.append(res_id)
@@ -4041,6 +4041,25 @@ func get_improvement_production_modifiers(imp_id: String, has_fresh_water: bool,
                     "label": "x%.1f (%s)" % [m, terrain_name],
                     "multiplier": m
                 })
+
+    # The modifiers by the improvement (improvement_modifiers). They are applied
+    # when the improvement imp_id stands on a hex — a bonus keyed by the
+    # improvement itself (a chinampa raises the yield of its crops). An optional
+    # resource_id narrows the bonus to one crop.
+    # See data/modifiers.json, the block "improvement_modifiers".
+    for im in GameData.modifiers.get("improvement_modifiers", []):
+        if im.get("improvement_id", "") != imp_id:
+            continue
+        var im_res_filter := str(im.get("resource_id", ""))
+        if im_res_filter != "" and im_res_filter != resource_id:
+            continue
+        var im_m = float(im.get("production_multiplier", 1.0))
+        if im_m != 1.0:
+            var imp_name: String = GameData.get_improvement_display_name(imp_id)
+            result.append({
+                "label": "x%.1f (%s)" % [im_m, imp_name],
+                "multiplier": im_m
+            })
 
     # The modifiers from the learned technologies (the same resolver a city
     # building uses, with the obsolete "<imp_id>_production" format included).

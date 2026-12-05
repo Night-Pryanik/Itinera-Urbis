@@ -226,10 +226,14 @@ func start_build(row: int, col: int, imp_id: String, target_res_id = null,
             return false
         var outpost_tile = main_map_check.tile_data[row][col]
         var outpost_res := str(MapHelpers.get_effective_resource(outpost_tile))
-        var outpost_improved_by := str(GameData.raw_resources.get(outpost_res, {}).get("improved_by", ""))
-        if imp_id != outpost_improved_by:
+        if not MapHelpers.resource_improved_by(outpost_res, imp_id):
+            var expected_names := PackedStringArray()
+            for expected_imp in MapHelpers.get_improvements_for_resource(outpost_res):
+                expected_names.append(GameData.get_improvement_display_name(expected_imp))
+            if expected_names.is_empty():
+                expected_names.append(tr("its improvement"))
             emit_signal("build_message", tr("Outside the Region this resource can only be improved with %s")
-                    % GameData.get_improvement_display_name(outpost_improved_by), 1)
+                    % ", ".join(expected_names), 1)
             return false
         is_outpost = true
         outpost_fee = int(main_map_check.get_outpost_fee(row, col))

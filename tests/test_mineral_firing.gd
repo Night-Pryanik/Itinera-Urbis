@@ -61,7 +61,7 @@ func _test_records(gd: Node, city: Node) -> void:
     var deposit: Dictionary = gd.raw_resources.get(DEPOSIT, {})
     _check(not deposit.is_empty(), "alunite_deposit exists in the raw-resource registry")
     _check(str(deposit.get("type", "")) == "raw", "the deposit is a raw resource")
-    _check(str(deposit.get("improved_by", "")) == "quarry", "the deposit is worked by quarry")
+    _check("quarry" in deposit.get("improved_by", []), "the deposit is worked by quarry")
     _check(not gd.improvements.get("quarry", {}).is_empty(), "the referenced quarry exists")
     _check(str(deposit.get("tech_required", "")) == "mining", "the deposit requires mining")
     _check(not _record(gd.technologies, "mining").is_empty(), "the referenced mining technology exists")

@@ -19,7 +19,7 @@ func _initialize() -> void:
     var produces: Dictionary = tree.get("produces", {})
     _check(produces.get(WOOD_ID, 0) > 0, "the pernambuco tree yields pernambuco wood")
     _check(produces.get("wood", 0) > 0, "the pernambuco tree yields common timber as well")
-    _check(tree.get("improved_by", "") == "lumberjack_hut", "the pernambuco tree is worked by a forest camp")
+    _check("lumberjack_hut" in tree.get("improved_by", []), "the pernambuco tree is worked by a forest camp")
     _check(tree.get("tech_required", "") == "dyeing", "the pernambuco tree needs dyeing")
 
     var generator = load("res://scripts/map_generator.gd").new()

@@ -48,7 +48,7 @@ func _run() -> void:
     # below would prove nothing.
     var crop_data: Dictionary = gdata.raw_resources.get(CROP, {})
     check(not crop_data.is_empty(), "resource %s must exist in the data" % CROP, state)
-    check(str(crop_data.get("improved_by", "")) == IMP,
+    check(IMP in crop_data.get("improved_by", []),
         "%s must be bred by the %s improvement" % [CROP, IMP], state)
 
     var main_map = load("res://scenes/MainMap.tscn").instantiate()

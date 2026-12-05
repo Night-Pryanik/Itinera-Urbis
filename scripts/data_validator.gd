@@ -626,6 +626,11 @@ const MODIFIER_FIELDS := {
         "resource_id": LEAF,
         "production_multiplier": LEAF,
     }},
+    "improvement_modifiers": {"array": {
+        "improvement_id": LEAF,
+        "resource_id": LEAF,
+        "production_multiplier": LEAF,
+    }},
 }
 
 # The climate block: the belts of the temperature, the moisture field and the cleanup of the zones
@@ -2191,10 +2196,10 @@ func _validate_resource(res_id, resource, categories: Dictionary, technologies: 
     var rname := _entity_name(resource, rid)
 
         # unlock_tech → a technology.
-    var improved_by := _as_id(resource.get("improved_by", ""))
-    if not improved_by.is_empty() and not improvements.has(improved_by):
-        _add(problems, "improved_by", "improvement", improved_by,
-                "product", rname, rid, "improved_by")
+    for improved_by in _as_string_list(resource.get("improved_by", null)):
+        if not improvements.has(improved_by):
+            _add(problems, "improved_by", "improvement", improved_by,
+                    "product", rname, rid, "improved_by")
 
     # --- THE BUILDINGS ---------------------------------------------------------------
     var unlock_improvement := _as_id(resource.get("unlock_improvement", ""))

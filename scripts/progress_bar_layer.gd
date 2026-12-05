@@ -107,8 +107,7 @@ func _draw_progress_bars(row: int, col: int):
     if research_tech != "" and eff_res_for_bar != "" and _is_resource_revealed(tile):
         var show_progress = false
         if _is_resource_locked(eff_res_for_bar):
-            var imp_id = GameData.raw_resources.get(eff_res_for_bar, {}).get("improved_by", "")
-            if imp_id != null and imp_id != "":
+            for imp_id in MapHelpers.get_improvements_for_resource(eff_res_for_bar):
                 var imp_unlock_tech = CityData.get_improvement_unlock_tech(imp_id)
                 # We show the progress bar while ANY not yet researched
                 # step of the chain leading to the technology that unlocks the
@@ -120,6 +119,7 @@ func _draw_progress_bars(row: int, col: int):
                 var chain = CityData.get_tech_study_chain(imp_unlock_tech)
                 if research_tech in chain:
                     show_progress = true
+                    break
         if show_progress:
             var bar_width = RESOURCE_ICON_SIZE
             var bar_height = 6
@@ -221,12 +221,12 @@ func _is_resource_revealed(tile: Dictionary) -> bool:
 func _is_resource_locked(resource_id: String) -> bool:
     if resource_id == null or resource_id == "":
         return false
-    var res_data = GameData.raw_resources.get(resource_id, {})
-    var imp_id = res_data.get("improved_by", "")
-    # For some resources (for example, foraged_food wild plants) improved_by is set
-    # as null — then .get() returns Nil, and not the default value.
-    if imp_id == null:
+    var imps := MapHelpers.get_improvements_for_resource(resource_id)
+    if imps.is_empty():
         return false
-    # A resource is considered locked if the improvement that
-    # extracts it (improved_by) has not yet been unlocked by its unlock_tech.
-    return not CityData.is_improvement_unlocked(imp_id)
+    for imp in imps:
+        if CityData.is_improvement_unlocked(imp):
+            return false
+    # A resource is considered locked if none of the improvements that
+    # extract it (improved_by) has been unlocked by its unlock_tech.
+    return true

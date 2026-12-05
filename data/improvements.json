@@ -41,6 +41,27 @@
       "flavor": "Wherever grains were first domesticated — in the river valleys of South Asia, in the Americas, in the Near East — the same operation appeared: break the soil and return seed to it. A farm does not change the land; it gives a settled community a dependable way to work the food plants already growing there."
     },
     {
+      // A chinampa: a plot of silt and reeds raised in the shallows of a fresh
+      // lake, wedged against its shore. It is a farm on water — the same scheme
+      // as a farm, but only on an EMPTY hex next to a lake (the placement gate is
+      // MapHelpers.can_build_chinampa). The crops grown on it are the domesticated
+      // plants whose improved_by lists the chinampa (see docs.md, "Breeding
+      // animals and plants (crop_bred scheme)").
+      "id": "chinampa",
+      "name": "Chinampa",
+      "icon": "chinampa.png",
+      "color": [ 60, 140, 80 ],
+      "work_cost": 24,
+      // The upkeep is deliberately higher than the farm's (0.2): the chinampa's
+      // yield bonus (improvement_modifiers) is paid for with a running cost, so
+      // a lake shore is a stronger but costlier place to grow food, not a free
+      // upgrade over a farm.
+      "maintenance_cost": 4.0,
+      "unlock_tech": "chinampas",
+      "profession": "farmer",
+      "flavor": "Chinampas turned the shallow edges of freshwater lakes into farmland: gardeners heaped mud and rotting vegetation on reed mats, anchored the plots with trees and worked them from small boats. The water kept the roots always moist, and the beds yielded crops several times a year without ever draining the lake."
+    },
+    {
       "id": "pasture",
       "name": "Pasture",
       "icon": "pasture.png",

@@ -96,7 +96,7 @@
         "none", "temperate_rainforest_sparse", "temperate_dry_forest_sparse",
         "temperate_rainforest", "temperate_dry_forest"
       ],
-      "improved_by": "mine",
+      "improved_by": ["mine"],
       "produces": { "iron_ore": 10 },
       "spawn_count": [ 1, 10 ],
       "icon": "iron.png",
@@ -117,7 +117,7 @@
       "allowed_cover": [
         "none", "reed"
       ],
-      "improved_by": "mine",
+      "improved_by": ["mine"],
       "produces": { "iron_ore": 10 },
       "spawn_count": [ 1, 10 ],
       "icon": "iron.png",
@@ -139,7 +139,7 @@
         "none", "temperate_rainforest_sparse", "temperate_dry_forest_sparse",
         "temperate_rainforest", "temperate_dry_forest"
       ],
-      "improved_by": "mine",
+      "improved_by": ["mine"],
       "produces": { "copper_ore": 10 },
       "spawn_count": [ 1, 10 ],
       "icon": "copper.png",
@@ -161,7 +161,7 @@
         "none", "temperate_rainforest_sparse", "temperate_dry_forest_sparse",
         "temperate_rainforest", "temperate_dry_forest"
       ],
-      "improved_by": "mine",
+      "improved_by": ["mine"],
       "produces": { "gold_ore": 10 },
       "spawn_count": [ 1, 10 ],
       "icon": "gold.png",
@@ -183,7 +183,7 @@
         "none", "temperate_rainforest_sparse", "temperate_dry_forest_sparse",
         "temperate_rainforest", "temperate_dry_forest"
       ],
-      "improved_by": "mine",
+      "improved_by": ["mine"],
       "produces": { "silver_ore": 10 },
       "spawn_count": [ 1, 10 ],
       "icon": "silver.png",
@@ -205,7 +205,7 @@
         "none", "temperate_rainforest_sparse", "temperate_dry_forest_sparse",
         "temperate_rainforest", "temperate_dry_forest"
       ],
-      "improved_by": "mine",
+      "improved_by": ["mine"],
       "produces": { "tin_ore": 10 },
       "spawn_count": [ 1, 10 ],
       "icon": "tin.png",
@@ -227,7 +227,7 @@
         "none", "temperate_rainforest_sparse", "temperate_dry_forest_sparse",
         "temperate_rainforest", "temperate_dry_forest"
       ],
-      "improved_by": "mine",
+      "improved_by": ["mine"],
       "produces": { "antimony_ore": 10 },
       "spawn_count": [ 1, 10 ],
       "icon": "antimony.png",
@@ -249,7 +249,7 @@
         "none", "temperate_rainforest_sparse", "temperate_dry_forest_sparse",
         "temperate_rainforest", "temperate_dry_forest"
       ],
-      "improved_by": "mine",
+      "improved_by": ["mine"],
       "produces": { "arsenic_ore": 10 },
       "spawn_count": [ 1, 10 ],
       "icon": "arsenic.png",
@@ -271,7 +271,7 @@
         "none", "temperate_rainforest_sparse", "temperate_dry_forest_sparse",
         "temperate_rainforest", "temperate_dry_forest"
       ],
-      "improved_by": "mine",
+      "improved_by": ["mine"],
       "produces": { "calamine_ore": 10 },
       "spawn_count": [ 1, 10 ],
       "icon": "calamine.png",
@@ -293,7 +293,7 @@
         "none", "temperate_rainforest_sparse", "temperate_dry_forest_sparse",
         "temperate_rainforest", "temperate_dry_forest"
       ],
-      "improved_by": "mine",
+      "improved_by": ["mine"],
       "produces": { "galena_ore": 10 },
       "spawn_count": [ 1, 10 ],
       "icon": "galena.png",

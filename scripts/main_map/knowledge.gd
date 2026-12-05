@@ -60,7 +60,10 @@ func is_outpost_build_target(row: int, col: int) -> bool:
     var improved_by = GameData.raw_resources.get(res_id, {}).get("improved_by", null)
     if improved_by == null:
         return false
-    return MapHelpers.improvement_needs_road(str(improved_by))
+    var imps := MapHelpers.get_improvements_for_resource(res_id)
+    if imps.is_empty():
+        return false
+    return MapHelpers.improvement_needs_road(str(imps[0]))
 
 # Is the hex supplied by sea instead of by a road. The water of the SAME body
 # (sea and shallow sea count as one; a lake is separate) must have a harbour

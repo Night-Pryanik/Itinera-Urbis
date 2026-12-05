@@ -91,7 +91,7 @@ func _test_mineral_water(game_data: Node, generator: Node, registry: Node) -> vo
     _check(tiles[0][2].get("resource") == null and tiles[0][3].get("resource") == "existing",
             "the source must not spawn off the cover or overwrite other resources")
     var outputs: Dictionary = source.get("produces", {})
-    _check(source.get("improved_by") == catchment_id and outputs.size() == 1
+    _check(catchment_id in source.get("improved_by", []) and outputs.size() == 1
             and int(outputs.get("mineral_water", 0)) > 0,
             "the catchment must produce finished mineral water directly")
     for craft in game_data.crafts:
@@ -131,7 +131,7 @@ func _test_salt_spring(game_data: Node, generator: Node, helpers) -> void:
     _check(helpers.get_hex_water_access(0, 0, tiles, 1, 4) == "",
             "a salt spring must not count as a freshwater source")
     var outputs: Dictionary = source.get("produces", {})
-    _check(source.get("improved_by") == "salt_pond" and outputs.size() == 1
+    _check("salt_pond" in source.get("improved_by", []) and outputs.size() == 1
             and int(outputs.get("salt", 0)) > 0,
             "a salt pond must evaporate this brine into ordinary salt")
     var city = get_root().get_node("CityData")

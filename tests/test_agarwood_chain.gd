@@ -17,7 +17,7 @@ func _initialize() -> void:
     var tree: Dictionary = gd.raw_resources.get(TREE_ID, {})
     _check(not tree.is_empty(), "the aquilaria is a map resource")
     _check(tree.get("produces", {}).get(AGARWOOD_ID, 0) > 0, "the aquilaria yields agarwood")
-    _check(tree.get("improved_by", "") == "lumberjack_hut", "the aquilaria is worked by a forest camp")
+    _check("lumberjack_hut" in tree.get("improved_by", []), "the aquilaria is worked by a forest camp")
     _check(tree.get("tech_required", "") == "wood_processing", "the aquilaria needs wood processing")
 
     var generator = load("res://scripts/map_generator.gd").new()

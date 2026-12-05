@@ -3345,6 +3345,9 @@ msgstr ""
 msgid "impassable"
 msgstr ""
 
+msgid "its improvement"
+msgstr ""
+
 msgid "next: %d"
 msgstr ""
 
@@ -6887,6 +6890,10 @@ msgid "Canals are among the oldest pieces of infrastructure: a dug channel carri
 msgstr ""
 
 msgctxt "improvements.flavor"
+msgid "Chinampas turned the shallow edges of freshwater lakes into farmland: gardeners heaped mud and rotting vegetation on reed mats, anchored the plots with trees and worked them from small boats. The water kept the roots always moist, and the beds yielded crops several times a year without ever draining the lake."
+msgstr ""
+
+msgctxt "improvements.flavor"
 msgid "Crops such as sugarcane, cotton and tea need a long season and a steady labour force. A plantation gathers them on one estate and processes them near the field, because the raw plants lose value quickly after harvest. Once irrigation is understood, the same estate can carry water to its neighbours."
 msgstr ""
 
@@ -6948,6 +6955,10 @@ msgstr ""
 
 msgctxt "improvements.name"
 msgid "Apiary"
+msgstr ""
+
+msgctxt "improvements.name"
+msgid "Chinampa"
 msgstr ""
 
 msgctxt "improvements.name"
@@ -10331,6 +10342,10 @@ msgid "Allows you to build canals to bring water to remote areas."
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Allows you to build chinampas — floating gardens on the shores of freshwater lakes.\nCrops raised on land can be bred on them."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Allows you to build farms."
 msgstr ""
 
@@ -10923,6 +10938,10 @@ msgid "Not every forest yields a strong lye: resinous pines leave a thin ash, so
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "On the lakes of the highlands, gardeners raised beds of mud and reeds in the shallows, anchoring them with trees. These floating fields fed the city year-round and turned open water into farmland."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "Parchment became an important carrier of information in the ancient world."
 msgstr ""
 
@@ -11180,6 +11199,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Chemistry"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Chinampas"
 msgstr ""
 
 msgctxt "technologies.name"

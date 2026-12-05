@@ -17,7 +17,7 @@ func _run() -> void:
 
     var grove: Dictionary = gd.raw_resources.get("bamboo_grove", {})
     _check(not grove.is_empty(), "bamboo grove exists")
-    _check(grove.get("improved_by", "") == "plantation", "plantations harvest bamboo")
+    _check("plantation" in grove.get("improved_by", []), "plantations harvest bamboo")
     _check(grove.get("tech_required", "") == "plantations", "cultivation requires plantations")
     _check(float(grove.get("produces", {}).get("bamboo", 0)) > 0, "the grove yields bamboo")
     _check(not gd.products.get("bamboo", {}).is_empty(), "bamboo is a product")

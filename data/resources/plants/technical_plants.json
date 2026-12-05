@@ -12,7 +12,7 @@
         "none"
       ],
       "allowed_climate_zones": [ "boreal_dry", "boreal_wet", "steppe", "prairie" ],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "flax": 10, "feed": 40 },
       "icon": "flax.png",
@@ -30,7 +30,7 @@
         "none"
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "cotton": 10, "feed": 40 },
       "icon": "cotton.png",
@@ -48,7 +48,7 @@
         "none"
       ],
       "allowed_climate_zones": [ "boreal_dry", "boreal_wet", "steppe", "prairie" ],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "hemp": 10, "feed": 40 },
       "icon": "hemp.png",
@@ -66,7 +66,7 @@
         "none"
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "jute": 10, "feed": 40 },
       "icon": "jute.png",
@@ -85,7 +85,7 @@
         "none"
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "ramie": 10, "feed": 40 },
       "icon": "ramie.png",
@@ -103,7 +103,7 @@
         "none"
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "kenaf": 10, "feed": 40 },
       "icon": "kenaf.png",
@@ -121,7 +121,7 @@
         "none"
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "yucca": 10, "yucca_fruit": 10, "feed": 40 },
       "icon": "yucca.png",
@@ -143,7 +143,7 @@
         "none", "oasis"
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "agave": 10, "sisal": 10, "feed": 40 },
       "icon": "agave.png",
@@ -161,7 +161,7 @@
         "none"
       ],
       "allowed_climate_zones": [ "steppe", "prairie", "savanna_dry", "savanna_wet" ],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "sericulture",
       // The plantation is the harvest point of the hex: the mulberry gives its
       // timber as well as the leaves and the bark (docs.md, "Improvement types
@@ -182,7 +182,7 @@
         "none"
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "sesame": 10, "feed": 40 },
       "icon": "sesame.png",
@@ -198,7 +198,7 @@
       "allowed_terrain": [ "plain", "hill" ],
       "allowed_cover": [ "none" ],
       "allowed_climate_zones": [ "prairie", "savanna_wet", "tropical_wet" ],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "bamboo": 10 },
       "icon": "bamboo.png",
@@ -219,7 +219,7 @@
         "none", "reeds"
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "papyrus_plant": 10, "feed": 40 },
       "icon": "papyrus_plant.png",
@@ -238,7 +238,7 @@
         "none"
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "produces": { "indigofera_leaves": 10 },
       "icon": "indigofera.png",
       "color": [ 200, 255, 200 ]
@@ -256,7 +256,7 @@
         "none"
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "produces": { "lawsonia_leaves": 10 },
       "icon": "lawsonia.png",
       "color": [ 200, 255, 200 ]
@@ -274,7 +274,7 @@
         "none"
       ],
       "allowed_climate_zones": [ "boreal_dry", "boreal_wet", "steppe", "prairie" ],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "produces": { "marena_roots": 10 },
       "icon": "marena.png",
       "color": [ 200, 255, 200 ]
@@ -292,7 +292,7 @@
         "none"
       ],
       "allowed_climate_zones": [ "boreal_dry", "boreal_wet", "steppe", "prairie" ],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "produces": { "woad_leaves": 10 },
       "icon": "woad.png",
       "color": [ 200, 255, 200 ]
@@ -310,7 +310,7 @@
         "none"
       ],
       "allowed_climate_zones": ["tropical_dry", "tropical_wet"],
-      "improved_by": "lumberjack_hut",
+      "improved_by": ["lumberjack_hut"],
       // The camp is the harvest point of the hex: the campeche tree gives its
       // timber as well as its dye wood (docs.md, "Improvement types are a
       // convention").
@@ -338,7 +338,7 @@
         "tropical_dry_forest", "tropical_dry_forest_sparse"
       ],
       "allowed_climate_zones": [ "savanna_wet", "tropical_dry", "tropical_wet" ],
-      "improved_by": "lumberjack_hut",
+      "improved_by": ["lumberjack_hut"],
       "produces": { "wood": 10, "pernambuco_wood": 10 },
       "icon": "pernambuco_tree.png",
       "color": [ 200, 90, 50 ]
@@ -356,7 +356,7 @@
         "none"
       ],
       "allowed_climate_zones": [ "steppe", "prairie", "savanna_dry", "savanna_wet" ],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "produces": { "safflower_leaves": 10 },
       "icon": "safflower.png",
       "color": [ 200, 255, 200 ]
@@ -373,7 +373,7 @@
         "none", "oasis"
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "cactus_fruit": 10, "cochineal": 10 },
       "icon": "opuntia.png",
@@ -396,7 +396,7 @@
       ],
       "allowed_climate_zones": [ "steppe", "prairie", "savanna_dry" ],
       "breeding": [ [ { "terrain": "sandy_desert" }, { "cover": "oasis" } ], [ { "terrain": "rocky_desert" }, { "cover": "oasis" } ] ],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "sumac": 10, "sumac_leaves": 10 },
       "icon": "sumac.png",
@@ -415,7 +415,7 @@
         "temperate_rainforest", "temperate_dry_forest",
         "temperate_rainforest_sparse", "temperate_dry_forest_sparse"
       ],
-      "improved_by": "lumberjack_hut",
+      "improved_by": ["lumberjack_hut"],
       // The camp is the harvest point of the hex: the oak gives its timber, its
       // bark and its galls without felling, and both the bark and the galls are
       // tannin (docs.md, "Improvement types are a convention").
@@ -442,7 +442,7 @@
         "temperate_dry_forest_sparse"
       ],
       "allowed_climate_zones": [ "savanna_dry", "tropical_dry" ],
-      "improved_by": "lumberjack_hut",
+      "improved_by": ["lumberjack_hut"],
       "produces": { "wood": 10, "quebracho_wood": 10 },
       "icon": "quebracho_tree.png",
       "color": [ 150, 70, 50 ]
@@ -463,7 +463,7 @@
         "temperate_rainforest", "temperate_dry_forest",
         "temperate_rainforest_sparse", "temperate_dry_forest_sparse"
       ],
-      "improved_by": "lumberjack_hut",
+      "improved_by": ["lumberjack_hut"],
       "produces": { "beech_nuts": 10, "wood": 10, "beech_wood": 10 },
       "icon": "beech_tree.png",
       "color": [ 200, 235, 170 ]
@@ -485,7 +485,7 @@
         "temperate_rainforest_sparse", "temperate_dry_forest_sparse"
       ],
       "allowed_climate_zones": [ "boreal_dry", "boreal_wet", "steppe", "prairie" ],
-      "improved_by": "lumberjack_hut",
+      "improved_by": ["lumberjack_hut"],
       "produces": { "resin": 10, "wood": 10, "pine_wood": 10 },
       "icon": "pine_tree.png",
       "color": [ 120, 200, 160 ]
@@ -508,7 +508,7 @@
         "temperate_dry_forest_sparse", "taiga_sparse"
       ],
       "allowed_climate_zones": [ "boreal_dry", "boreal_wet", "steppe", "prairie" ],
-      "improved_by": "lumberjack_hut",
+      "improved_by": ["lumberjack_hut"],
       "produces": { "maple_sap": 10, "wood": 10, "maple_wood": 10 },
       "icon": "maple_tree.png",
       "color": [ 210, 130, 90 ]
@@ -528,7 +528,7 @@
       "allowed_cover": [
         "temperate_dry_forest", "temperate_dry_forest_sparse"
       ],
-      "improved_by": "lumberjack_hut",
+      "improved_by": ["lumberjack_hut"],
       "produces": { "chestnut_bark": 10, "wood": 10, "chestnut_wood": 10 },
       "icon": "chestnut_tree.png",
       "color": [ 220, 200, 150 ]
@@ -551,7 +551,7 @@
         "temperate_dry_forest", "temperate_dry_forest_sparse"
       ],
       "breeding": [ [ { "terrain": "sandy_desert" }, { "cover": "oasis" } ], [ { "terrain": "rocky_desert" }, { "cover": "oasis" } ] ],
-      "improved_by": "lumberjack_hut",
+      "improved_by": ["lumberjack_hut"],
       "produces": { "walnuts": 10, "wood": 10, "walnut_wood": 10 },
       "icon": "walnut_tree.png",
       "color": [ 175, 200, 120 ]
@@ -572,7 +572,7 @@
         "tropical_dry_forest", "tropical_dry_forest_sparse"
       ],
       "allowed_climate_zones": [ "tropical_dry", "tropical_wet" ],
-      "improved_by": "lumberjack_hut",
+      "improved_by": ["lumberjack_hut"],
       "produces": { "wood": 10, "mahogany": 10 },
       "icon": "swietenia_tree.png",
       "color": [ 165, 75, 55 ]
@@ -594,7 +594,7 @@
         "temperate_rainforest", "temperate_rainforest_sparse"
       ],
       "allowed_climate_zones": [ "savanna_wet", "tropical_dry", "tropical_wet" ],
-      "improved_by": "lumberjack_hut",
+      "improved_by": ["lumberjack_hut"],
       "produces": { "wood": 10, "rosewood": 10 },
       "icon": "dalbergia_tree.png",
       "color": [ 120, 55, 75 ]
@@ -615,7 +615,7 @@
         "tropical_dry_forest", "tropical_dry_forest_sparse"
       ],
       "allowed_climate_zones": [ "tropical_dry", "tropical_wet" ],
-      "improved_by": "lumberjack_hut",
+      "improved_by": ["lumberjack_hut"],
       "produces": { "wood": 10, "ebony": 10 },
       "icon": "ebony_tree.png",
       "color": [ 65, 55, 55 ]
@@ -632,7 +632,7 @@
         "none"
       ],
       "allowed_climate_zones": [ "savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet" ],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "velvetleaf": 10, "feed": 40 },
       "icon": "velvetleaf_field.png",
@@ -650,7 +650,7 @@
         "none"
       ],
       "allowed_climate_zones": [ "steppe", "prairie", "savanna_dry" ],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "sunflower": 10, "feed": 40 },
       "icon": "sunflower.png",
@@ -668,7 +668,7 @@
         "none"
       ],
       "allowed_climate_zones": [ "boreal_dry", "boreal_wet", "steppe", "prairie" ],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "rapeseed": 10, "feed": 40 },
       "icon": "rapeseed.png",
@@ -686,7 +686,7 @@
         "none"
       ],
       "allowed_climate_zones": [ "steppe", "prairie", "savanna_dry" ],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "saffron": 5 },
       "icon": "saffron.png",
@@ -704,7 +704,7 @@
         "tropical_rainforest", "tropical_rainforest_sparse"
       ],
       "allowed_climate_zones": [ "tropical_dry", "tropical_wet" ],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "cinnamon": 10 },
       "icon": "cinnamon.png",
@@ -722,7 +722,7 @@
         "tropical_rainforest", "tropical_rainforest_sparse"
       ],
       "allowed_climate_zones": [ "tropical_wet" ],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "nutmeg": 8 },
       "icon": "nutmeg.png",
@@ -740,7 +740,7 @@
         "tropical_rainforest", "tropical_rainforest_sparse"
       ],
       "allowed_climate_zones": [ "tropical_wet" ],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "vanilla": 6 },
       "icon": "vanilla.png",
@@ -758,7 +758,7 @@
         "none"
       ],
       "allowed_climate_zones": [ "boreal_dry", "boreal_wet", "steppe", "prairie" ],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "hops": 10 },
       "icon": "hops.png",
@@ -776,7 +776,7 @@
         "none"
       ],
       "allowed_climate_zones": [ "savanna_dry", "savanna_wet", "tropical_dry" ],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "tobacco_leaf": 10 },
       "icon": "tobacco_leaf.png",
@@ -794,7 +794,7 @@
         "none"
       ],
       "allowed_climate_zones": [ "savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet" ],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "coca_leaf": 10 },
       "icon": "coca_leaf.png",
@@ -812,7 +812,7 @@
         "none"
       ],
       "allowed_climate_zones": [ "savanna_wet", "tropical_wet" ],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       // Cane tops and crushed stalks go to the cattle.
       "produces": { "sugar_cane": 10, "feed": 40 },
@@ -834,7 +834,7 @@
         "none", "tropical_dry_forest_sparse"
       ],
       "allowed_climate_zones": [ "savanna_dry", "tropical_dry" ],
-      "improved_by": "lumberjack_hut",
+      "improved_by": ["lumberjack_hut"],
       "tech_required": "wood_processing",
       "produces": { "frankincense": 10 },
       "icon": "boswellia_tree.png",
@@ -855,7 +855,7 @@
         "none", "temperate_dry_forest_sparse", "temperate_rainforest_sparse"
       ],
       "allowed_climate_zones": [ "savanna_dry", "savanna_wet" ],
-      "improved_by": "lumberjack_hut",
+      "improved_by": ["lumberjack_hut"],
       "tech_required": "wood_processing",
       "produces": { "myrrh": 10 },
       "icon": "commiphora_tree.png",
@@ -875,7 +875,7 @@
         "none", "tropical_rainforest_sparse"
       ],
       "allowed_climate_zones": [ "tropical_wet", "tropical_dry" ],
-      "improved_by": "lumberjack_hut",
+      "improved_by": ["lumberjack_hut"],
       "tech_required": "wood_processing",
       "produces": { "rubber": 10 },
       "icon": "hevea_tree.png",
@@ -895,7 +895,7 @@
         "none", "tropical_rainforest_sparse"
       ],
       "allowed_climate_zones": [ "tropical_wet", "tropical_dry" ],
-      "improved_by": "lumberjack_hut",
+      "improved_by": ["lumberjack_hut"],
       "tech_required": "wood_processing",
       "produces": { "rubber": 10 },
       "icon": "ficus_tree.png",
@@ -915,7 +915,7 @@
         "none", "tropical_rainforest_sparse"
       ],
       "allowed_climate_zones": [ "tropical_wet", "tropical_dry" ],
-      "improved_by": "lumberjack_hut",
+      "improved_by": ["lumberjack_hut"],
       "tech_required": "wood_processing",
       "produces": { "rubber": 10 },
       "icon": "castilla_tree.png",
@@ -937,7 +937,7 @@
         "tropical_rainforest_sparse"
       ],
       "allowed_climate_zones": [ "prairie", "savanna_wet" ],
-      "improved_by": "lumberjack_hut",
+      "improved_by": ["lumberjack_hut"],
       "tech_required": "wood_processing",
       "produces": { "lacquer": 10 },
       "icon": "toxicodendron_tree.png",
@@ -956,7 +956,7 @@
         "none", "tropical_dry_forest_sparse"
       ],
       "allowed_climate_zones": [ "savanna_dry", "tropical_dry" ],
-      "improved_by": "lumberjack_hut",
+      "improved_by": ["lumberjack_hut"],
       "tech_required": "wood_processing",
       "produces": { "sandalwood": 10 },
       "icon": "sandalwood_tree.png",
@@ -977,7 +977,7 @@
         "none", "temperate_rainforest", "temperate_rainforest_sparse"
       ],
       "allowed_climate_zones": [ "prairie", "savanna_wet" ],
-      "improved_by": "lumberjack_hut",
+      "improved_by": ["lumberjack_hut"],
       "tech_required": "wood_processing",
       "produces": { "storax": 10 },
       "icon": "liquidambar_tree.png",
@@ -999,7 +999,7 @@
         "temperate_rainforest_sparse"
       ],
       "allowed_climate_zones": [ "savanna_wet", "tropical_wet", "tropical_dry" ],
-      "improved_by": "lumberjack_hut",
+      "improved_by": ["lumberjack_hut"],
       "tech_required": "wood_processing",
       "produces": { "camphor": 10 },
       "icon": "camphor_laurel.png",
@@ -1021,7 +1021,7 @@
         "none", "tropical_rainforest", "tropical_rainforest_sparse"
       ],
       "allowed_climate_zones": [ "tropical_wet", "savanna_wet" ],
-      "improved_by": "lumberjack_hut",
+      "improved_by": ["lumberjack_hut"],
       "tech_required": "wood_processing",
       "produces": { "agarwood": 10 },
       "icon": "aquilaria_tree.png",
@@ -1039,7 +1039,7 @@
         "none"
       ],
       "allowed_climate_zones": [ "savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet" ],
-      "improved_by": "plantation",
+      "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "chili": 10 },
       "icon": "chili.png",

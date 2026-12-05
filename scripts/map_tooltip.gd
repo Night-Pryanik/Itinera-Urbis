@@ -861,7 +861,9 @@ func _build_text(row: int, col: int, tile_data: Array, _city_row: int = 0, _city
     if tile.improvement != null:
         prof_imp = str(tile.improvement)
     elif res_id != "":
-        prof_imp = str(GameData.raw_resources.get(res_id, {}).get("improved_by", ""))
+        var imps := MapHelpers.get_improvements_for_resource(res_id)
+        if not imps.is_empty():
+            prof_imp = imps[0]
     if prof_imp != "":
         prof_id = GameData.get_profession_for_improvement(prof_imp)
     if prof_id != "":
@@ -981,14 +983,16 @@ func _collect_extended_production(row: int, col: int, tile_data: Array, links: b
     var header_link_section := ""
     var header_link_id := ""
     if tile.improvement == null:
-        var improvement_id = res_data.get("improved_by", "")
-        var imp_name_display = GameData.improvements.get(improvement_id, {}).get("name", improvement_id)
-        header_text = tr("Once built, %s will produce:") % imp_name_display
-        if links:
-            header_text = tr("Once built, %s will produce:") % _link_bbcode(
-                    "improvements", improvement_id, imp_name_display)
-            header_link_section = "improvements"
-            header_link_id = improvement_id
+        var imps := MapHelpers.get_improvements_for_resource(eff_res)
+        if not imps.is_empty():
+            var improvement_id = imps[0]
+            var imp_name_display = GameData.improvements.get(improvement_id, {}).get("name", improvement_id)
+            header_text = tr("Once built, %s will produce:") % imp_name_display
+            if links:
+                header_text = tr("Once built, %s will produce:") % _link_bbcode(
+                        "improvements", improvement_id, imp_name_display)
+                header_link_section = "improvements"
+                header_link_id = improvement_id
     var header_item := {"type": "header", "text": header_text}
     if header_link_section != "":
         header_item["link_section"] = header_link_section

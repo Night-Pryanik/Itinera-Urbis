@@ -10,6 +10,16 @@
       "flavor": "The first farmers noticed that seeds thrown into the ground grew again. Thus began the age of settled life."
     },
     {
+      "id": "chinampas",
+      "name": "Chinampas",
+      "era": "ancient",
+      "science_cost": 3.0,
+      "icon": "chinampas.png",
+      "prerequisites": [ [ "farming" ] ],
+      "description": "Allows you to build chinampas — floating gardens on the shores of freshwater lakes.\nCrops raised on land can be bred on them.",
+      "flavor": "On the lakes of the highlands, gardeners raised beds of mud and reeds in the shallows, anchoring them with trees. These floating fields fed the city year-round and turned open water into farmland."
+    },
+    {
       "id": "mining",
       "name": "Mining",
       "era": "ancient",

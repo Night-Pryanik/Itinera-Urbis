@@ -17,7 +17,7 @@ func _run() -> void:
 
     var shell: Dictionary = gd.raw_resources.get("pen_shell", {})
     _check(not shell.is_empty(), "pen shell is a map resource")
-    _check(shell.get("improved_by", "") == "fishing_boats", "fishing boats collect sea silk")
+    _check("fishing_boats" in shell.get("improved_by", []), "fishing boats collect sea silk")
     _check(shell.get("tech_required", "") == "fishing", "collection requires fishing")
     _check(int(shell.get("produces", {}).get("sea_silk", 0)) == 5, "pen shell yields usable sea silk directly")
     _check(not shell.get("produces", {}).has("raw_byssus"), "there is no raw byssus stage")

@@ -3342,6 +3342,9 @@ msgstr "простаивает"
 msgid "impassable"
 msgstr "непроходимо"
 
+msgid "its improvement"
+msgstr "своим улучшением"
+
 msgid "next: %d"
 msgstr "далее: %d"
 
@@ -6885,6 +6888,10 @@ msgid "Canals are among the oldest pieces of infrastructure: a dug channel carri
 msgstr "Каналы — одно из древнейших сооружений: вырытая канава несёт воду дальше, чем человек может донести ведро. Когда сеть каналов есть, вода переходит от поля к полю, и каждая ферма вдоль неё выигрывает. Каналу не нужен свой работник — его работу делает сила тяжести."
 
 msgctxt "improvements.flavor"
+msgid "Chinampas turned the shallow edges of freshwater lakes into farmland: gardeners heaped mud and rotting vegetation on reed mats, anchored the plots with trees and worked them from small boats. The water kept the roots always moist, and the beds yielded crops several times a year without ever draining the lake."
+msgstr "Чинампы превращали мелководья пресноводных озёр в пашню: огородники насыпали грязь и перегнившие растения на тростниковые маты, укрепляли гряды деревьями и обрабатывали их с лодок. Вода постоянно увлажняла корни, и гряды давали урожай несколько раз в год, не осушая озеро."
+
+msgctxt "improvements.flavor"
 msgid "Crops such as sugarcane, cotton and tea need a long season and a steady labour force. A plantation gathers them on one estate and processes them near the field, because the raw plants lose value quickly after harvest. Once irrigation is understood, the same estate can carry water to its neighbours."
 msgstr "Такие культуры, как сахарный тростник, хлопок и чай, требуют долгого сезона и постоянной рабочей силы. Плантация собирает их в одном имении и перерабатывает рядом с полем, потому что сырые растения быстро теряют ценность после сбора. Когда осваивается орошение, то же имение может подвести воду к соседним полям."
 
@@ -6947,6 +6954,10 @@ msgstr "Там, где зерновые были одомашнены вперв
 msgctxt "improvements.name"
 msgid "Apiary"
 msgstr "Пасека"
+
+msgctxt "improvements.name"
+msgid "Chinampa"
+msgstr "Чинампа"
 
 msgctxt "improvements.name"
 msgid "Clay Pit"
@@ -10329,6 +10340,10 @@ msgid "Allows you to build canals to bring water to remote areas."
 msgstr "Позволяет строить каналы для обеспечения водой отдаленных областей."
 
 msgctxt "technologies.description"
+msgid "Allows you to build chinampas — floating gardens on the shores of freshwater lakes.\nCrops raised on land can be bred on them."
+msgstr "Позволяет строить чинампы — плавучие огороды на берегах пресноводных озёр.\nНа них можно выращивать культуры, которые изначально росли на земле."
+
+msgctxt "technologies.description"
 msgid "Allows you to build farms."
 msgstr "Позволяет строить фермы."
 
@@ -10921,6 +10936,10 @@ msgid "Not every forest yields a strong lye: resinous pines leave a thin ash, so
 msgstr "Не всякий лес даёт крепкий щёлок: смолистая хвоя оставляет бедную золу, поэтому зольщики выбирали бук, клён, дуб, каштан и орех, пережигали поленницы выдержанной древесины, выщелачивали золу водой и прокаливали настой в котлах до белого поташа. Он давался дольше и дороже корки содового озера, но избавил лесные мастерские от зависимости от привозного натрона и дал собственную щёлочь стеклоделам, красильщикам и селитроварам."
 
 msgctxt "technologies.flavor"
+msgid "On the lakes of the highlands, gardeners raised beds of mud and reeds in the shallows, anchoring them with trees. These floating fields fed the city year-round and turned open water into farmland."
+msgstr "На озёрах высокогорий огородники поднимали гряды из грязи и тростника на мелководьях, укрепляя их деревьями. Эти плавучие поля кормили город круглый год и превращали открытую воду в пашню."
+
+msgctxt "technologies.flavor"
 msgid "Parchment became an important carrier of information in the ancient world."
 msgstr "Пергамент стал важным носителем информации в древнем мире."
 
@@ -11179,6 +11198,10 @@ msgstr "Сыроварение"
 msgctxt "technologies.name"
 msgid "Chemistry"
 msgstr "Химия"
+
+msgctxt "technologies.name"
+msgid "Chinampas"
+msgstr "Чинампы"
 
 msgctxt "technologies.name"
 msgid "Clockwork"

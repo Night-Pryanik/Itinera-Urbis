@@ -1013,14 +1013,15 @@ func _draw_hex_overlays(row: int, col: int):
     # "Stone Masonry", and does not disappear after "Mining".
     var is_resource_locked_by_tech = false
     if eff_res != "" and is_resource_visible:
-        var res_data = GameData.raw_resources.get(eff_res, {})
-        var improved_by = res_data.get("improved_by", "")
-    # For a part of the resources (for example, the wild plants foraged_food) improved_by is set
-    # as null - then .get() returns Nil, and not the default value.
-        if improved_by == null:
-            improved_by = ""
-        if improved_by != "" and not CityData.is_improvement_unlocked(improved_by):
-            is_resource_locked_by_tech = true
+        var imps := MapHelpers.get_improvements_for_resource(eff_res)
+        if not imps.is_empty():
+            var any_unlocked := false
+            for imp in imps:
+                if CityData.is_improvement_unlocked(imp):
+                    any_unlocked = true
+                    break
+            if not any_unlocked:
+                is_resource_locked_by_tech = true
 
     if eff_res != "" and is_resource_visible:
         var res_data = GameData.raw_resources.get(eff_res, {})
@@ -1509,15 +1510,15 @@ func _draw_star_outline(cx: float, cy: float, r_outer: float, r_inner: float, co
 func _is_resource_locked(resource_id: String) -> bool:
     if resource_id == null or resource_id == "":
         return false
-    var res_data = GameData.raw_resources.get(resource_id, {})
-    var imp_id = res_data.get("improved_by", "")
-    # For a part of the resources (for example, the wild plants foraged_food) improved_by is set
-    # as null - then .get() returns Nil, and not the default value.
-    if imp_id == null:
+    var imps := MapHelpers.get_improvements_for_resource(resource_id)
+    if imps.is_empty():
         return false
-    # The resource is considered blocked if the improvement which
-    # extracts it (improved_by) is not yet unlocked by its unlock_tech.
-    return not CityData.is_improvement_unlocked(imp_id)
+    for imp in imps:
+        if CityData.is_improvement_unlocked(imp):
+            return false
+    # The resource is considered blocked if none of the improvements that
+    # extract it (improved_by) has been unlocked by its unlock_tech.
+    return true
 
 func is_resource_locked(resource_id: String) -> bool:
     return _is_resource_locked(resource_id)

@@ -616,12 +616,10 @@ func _collect_actions(row: int, col: int, tile: Dictionary) -> Array:
     var entries: Array = []
     var seen := {}
     if tile.resource != null:
-        var raw = GameData.raw_resources.get(tile.resource, {})
-        var main_imp = raw.get("improved_by", null)
-        if main_imp != null and str(main_imp) != "":
-            var mid := str(main_imp)
-            entries.append({"imp_id": mid, "kind": "resource"})
-            seen[mid] = true
+        for imp_id in MapHelpers.get_improvements_for_resource(str(tile.resource)):
+            if not seen.has(imp_id):
+                entries.append({"imp_id": imp_id, "kind": "resource"})
+                seen[imp_id] = true
     var cover_id: String = tile.get("cover", "none")
     if GameData.covers.has(cover_id):
         var cover_opts = GameData.covers[cover_id].get("improvement_options", [])
@@ -633,12 +631,12 @@ func _collect_actions(row: int, col: int, tile: Dictionary) -> Array:
                     seen[opt_id] = true
     if tile.resource == null:
         for resource_id in CityData.domesticated_resources:
-            var improvement_id = MapHelpers.get_breeding_improvement(resource_id)
-            if improvement_id == "" or not MapHelpers.can_breed_resource_on_tile(resource_id, tile):
-                continue
-            if not seen.has(improvement_id):
-                entries.append({"imp_id": improvement_id, "kind": "breed"})
-                seen[improvement_id] = true
+            var imps := MapHelpers.get_breeding_improvements_for_tile(
+                    resource_id, tile, row, col, main_map.tile_data, main_map.map_rows, main_map.map_cols)
+            for improvement_id in imps:
+                if not seen.has(improvement_id):
+                    entries.append({"imp_id": improvement_id, "kind": "breed"})
+                    seen[improvement_id] = true
     # Each candidate brings its variants (the same kind and spot). The loop runs until no new
     # variant appears, so chains of alternatives (A → B → C) all surface.
     var expanded := true
@@ -1078,7 +1076,8 @@ func _append_outpost_build_action(actions: Array, row: int, col: int, tile: Dict
         return
 
     var res_id := str(MapHelpers.get_effective_resource(tile))
-    var imp_id := str(GameData.raw_resources.get(res_id, {}).get("improved_by", ""))
+    var imps := MapHelpers.get_improvements_for_resource(res_id)
+    var imp_id: String = imps[0] if not imps.is_empty() else ""
     var imp_data: Dictionary = GameData.improvements.get(imp_id, {})
     var imp_name := str(imp_data.get("name", imp_id))
     var fee := int(main_map.get_outpost_fee(row, col))

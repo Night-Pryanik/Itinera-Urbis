@@ -371,7 +371,10 @@ func place_all_resources(tile_data: Array, raw_res: Dictionary, rows: int, cols:
     var regular_resources = {}
     for rid in raw_res.keys():
         var r = raw_res[rid]
-        if r.get("improved_by", null) == null or r.get("improved_by", "") == "":
+        var ib = r.get("improved_by", null)
+        if ib == null:
+            continue
+        if ib is Array and ib.is_empty():
             continue
         regular_resources[rid] = r
     _place_resources(tile_data, regular_resources, rows, cols, city_row, city_col, hex_index)

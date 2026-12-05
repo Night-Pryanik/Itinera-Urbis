@@ -1442,10 +1442,12 @@ func _place_decorative_town_improvements(tile_data: Array, rows: int, cols: int)
                 var crop = candidate.tile.get("crop_bred", null)
                 if crop == null or crop == "":
                     bare_farms.append(candidate.tile)
-            var imp_id := str(resource_data.get("improved_by", ""))
-            if imp_id != "" and GameData.improvements.has(imp_id) \
-                    and candidate.tile.get("improvement", null) == null:
-                _set_decorative_improvement(candidate.tile, imp_id)
+            if resource_id != null:
+                for imp_id in MapHelpers.get_improvements_for_resource(str(resource_id)):
+                    if GameData.improvements.has(imp_id) \
+                            and candidate.tile.get("improvement", null) == null:
+                        _set_decorative_improvement(candidate.tile, imp_id)
+                        break
 
         # If there are no food plants in the ring, we add 1-2
         # decorative farms on the free plains without a cover.

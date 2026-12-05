@@ -31,7 +31,7 @@ func _run() -> void:
     _check(float(produces.get(KERNEL_ID, 0)) > 0.0, "the oil palm yields palm kernels")
     _check(float(produces.get(SAP_ID, 0)) > 0.0, "the oil palm yields palm sap")
     _check(float(produces.get(FEED_ID, 0)) > 0.0, "the oil palm yields livestock fodder")
-    _check(palm.get("improved_by", "") == "plantation", "plantations harvest the oil palm")
+    _check("plantation" in palm.get("improved_by", []), "plantations harvest the oil palm")
     _check(palm.get("tech_required", "") == "plantations", "cultivation requires plantations")
     var subgroup: Variant = palm.get("subgroup", [])
     var subgroups: Array = subgroup if subgroup is Array else [subgroup]
