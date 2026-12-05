@@ -58,6 +58,9 @@
       // upgrade over a farm.
       "maintenance_cost": 4.0,
       "unlock_tech": "chinampas",
+      // A chinampa stands on lake water, so no road reaches it; its produce is
+      // delivered like any other no_road improvement (fishing boats).
+      "no_road": true,
       "profession": "farmer",
       "flavor": "Chinampas turned the shallow edges of freshwater lakes into farmland: gardeners heaped mud and rotting vegetation on reed mats, anchored the plots with trees and worked them from small boats. The water kept the roots always moist, and the beds yielded crops several times a year without ever draining the lake."
     },

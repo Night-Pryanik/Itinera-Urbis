@@ -1,11 +1,12 @@
 # Headless regression test for the chinampa placement rule at the UI seam:
 #   godot --headless --path . --script res://tests/test_chinampa_ui_menu.gd
 #
-# A chinampa may only be built on an EMPTY hex next to a freshwater lake. The
-# unified improved_by list must not offer it on a natural-resource cell (e.g. a
-# natural wheat field), and the build must refuse it there even if something
-# other than the menu tries to start it. These two guards are the point of
-# enforcement; the menu filtering is only a convenience.
+# A chinampa may only be built on a freshwater-LAKE hex standing at the shore
+# (adjacent to land), never on dry land and never in the middle of the lake. The
+# unified improved_by list must not offer it on a natural-resource land cell
+# (e.g. a natural wheat field), and the build must refuse it there even if
+# something other than the menu tries to start it. These two guards are the point
+# of enforcement; the menu filtering is only a convenience.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -28,7 +29,9 @@ func _run() -> void:
 
     var main_map = load("res://scenes/MainMap.tscn").instantiate()
     get_root().add_child(main_map)
-    for _i in range(4):
+    # Let the map and the panel settle before we touch tile_data; under a warm
+    # parallel run a short wait lets later generation passes overwrite our setup.
+    for _i in range(12):
         await process_frame
 
     var panel = main_map.find_child("ControlPanel", true, false)
@@ -38,23 +41,26 @@ func _run() -> void:
         _finish()
         return
 
-    var pos := _find_scenario_hex(main_map)
-    _check(not pos.is_empty(), "a plain hex in the influence ring is found", {})
+    var pos := _find_scenario_hexes(main_map)
+    _check(not pos.is_empty(), "a plain hex and a neighbouring shore are found", {})
     if pos.is_empty():
         main_map.free()
         _finish()
         return
-    var r: int = pos.row
-    var c: int = pos.col
-    var tile: Dictionary = main_map.tile_data[r][c]
+    var pr: int = pos.plain_row
+    var pc: int = pos.plain_col
+    var lr: int = pos.lake_row
+    var lc: int = pos.lake_col
+    var plain_tile: Dictionary = main_map.tile_data[pr][pc]
+    var lake_tile: Dictionary = main_map.tile_data[lr][lc]
 
-    # --- A natural wheat field next to the lake ---
-    tile["resource"] = "wheat_field"
-    tile["in_influence"] = true
-    tile["improvement"] = null
-    tile.erase("crop_bred")
+    # --- A natural wheat field on dry land ---
+    plain_tile["resource"] = "wheat_field"
+    plain_tile["in_influence"] = true
+    plain_tile["improvement"] = null
+    plain_tile.erase("crop_bred")
 
-    var acts: Array = panel._collect_actions(r, c, tile)
+    var acts: Array = panel._collect_actions(pr, pc, plain_tile)
     var has_farm := false
     var has_chinampa := false
     for a in acts:
@@ -66,31 +72,37 @@ func _run() -> void:
     _check(has_farm, "a natural wheat field offers the farm", {})
     _check(not has_chinampa, "a natural wheat field does NOT offer a chinampa", {})
 
-    # --- The build itself refuses the chinampa on the resource cell ---
+    # --- The build itself refuses the chinampa on dry land ---
     var bm = main_map.build_manager
-    var refused: bool = not bm.start_build(r, c, "chinampa")
-    _check(refused, "starting a chinampa build on a resource cell is refused", {})
+    var refused: bool = not bm.start_build(pr, pc, "chinampa")
+    _check(refused, "starting a chinampa build on dry land is refused", {})
 
-    # --- An empty lake-adjacent cell still offers the chinampa (breeding) ---
+    # --- An empty shore-lake hex still offers the chinampa (breeding) ---
     # The breeding menu only lists domesticated species; breed wheat right before
     # the menu is built, so the offer depends on the rule, not on session state.
+    # Re-force the lake tile state in case a later map pass touched it.
     if "wheat_field" not in city.domesticated_resources:
         city.domesticated_resources.append("wheat_field")
-    tile["resource"] = null
-    var acts2: Array = panel._collect_actions(r, c, tile)
+    lake_tile["in_influence"] = true
+    lake_tile["resource"] = null
+    lake_tile["improvement"] = null
+    lake_tile["terrain"] = "lake"
+    lake_tile["cover"] = "none"
+    lake_tile.erase("crop_bred")
+    var acts2: Array = panel._collect_actions(lr, lc, lake_tile)
     var has_chinampa2 := false
     for a in acts2:
         if str(a.get("imp_id", "")) == "chinampa":
             has_chinampa2 = true
-    _check(has_chinampa2, "an empty lake-adjacent hex offers a chinampa", {})
+    _check(has_chinampa2, "an empty shore-lake hex offers a chinampa", {})
 
     main_map.free()
     _finish()
 
 
-# Finds a bare plain hex inside the influence ring, marks it as influence and
-# turns one neighbour into a freshwater lake so the chinampa rule can be tested.
-func _find_scenario_hex(main_map) -> Dictionary:
+# Finds a bare plain hex inside the influence ring and turns one neighbour into a
+# freshwater lake; the lake neighbor is the shore where a chinampa may stand.
+func _find_scenario_hexes(main_map) -> Dictionary:
     var gdata = get_root().get_node("GameData")
     var tile_data = main_map.tile_data
     for r in range(main_map.region_start_row, main_map.region_end_row + 1):
@@ -123,7 +135,14 @@ func _find_scenario_hex(main_map) -> Dictionary:
                     continue
                 nt["terrain"] = "lake"
                 nt["cover"] = "none"
-                return {"row": r, "col": c}
+                nt["in_influence"] = true
+                nt["resource"] = null
+                nt["improvement"] = null
+                nt.erase("crop_bred")
+                return {
+                    "plain_row": r, "plain_col": c,
+                    "lake_row": n.row, "lake_col": n.col,
+                }
     return {}
 
 

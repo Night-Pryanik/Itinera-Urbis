@@ -2352,7 +2352,7 @@ func _get_suitable_crops(row: int, col: int, imp_kind: String) -> Array:
         # it takes into account the additional conditions of the field resource.breeding.
         if not MapHelpers.can_breed_resource_by(id, imp_kind):
             continue
-        if not MapHelpers.can_breed_resource_on_tile(id, tile):
+        if not MapHelpers.can_breed_resource_for_improvement(id, imp_kind, tile):
             continue
         out.append({"id": id, "name": data.get("name", id)})
     return out
@@ -2372,7 +2372,7 @@ func _is_suitable_culture(row: int, col: int, id, imp_kind: String) -> bool:
         return false
     if not (id in ids):
         return false
-    return MapHelpers.can_breed_resource_on_tile(id, tile)
+    return MapHelpers.can_breed_resource_for_improvement(id, imp_kind, tile)
 
 # Returns the id of the first domesticated kind that fits the hex, or null.
 func _first_suitable_culture(row: int, col: int, imp_kind: String):
