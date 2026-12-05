@@ -783,6 +783,9 @@ msgstr "Отмена: %s"
 msgid "Cancelled %d units of %s from %s: the goods are back in the warehouse of the town and %d coins are back in the treasury."
 msgstr "Отменено %d ед. %s из %s: товар вернулся на склад городка, а %d монет — в казну."
 
+msgid "Cannot build %s here"
+msgstr "Нельзя построить %s здесь"
+
 msgid "Cannot build a road"
 msgstr "Дорогу построить нельзя"
 
@@ -6864,6 +6867,10 @@ msgid "Textile Plants"
 msgstr "Текстильные растения"
 
 msgctxt "groups.name"
+msgid "Vegetables"
+msgstr "Овощи"
+
+msgctxt "groups.name"
 msgid "Wool Animals"
 msgstr "Шерстяные животные"
 
@@ -9470,6 +9477,10 @@ msgstr "Пульке"
 msgctxt "resources.name"
 msgid "Pumice"
 msgstr "Пемза"
+
+msgctxt "resources.name"
+msgid "Pumpkin"
+msgstr "Тыква"
 
 msgctxt "resources.name"
 msgid "Purple"

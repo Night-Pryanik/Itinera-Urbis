@@ -89,6 +89,27 @@ func _run() -> void:
     lake_tile["terrain"] = "lake"
     lake_tile["cover"] = "none"
     lake_tile.erase("crop_bred")
+    # Re-force the whole scenario right before the assertion: a late map pass may
+    # have reshaped the shoreline since we set it up, so pin the lake and every
+    # one of its neighbors to a definite state — the lake itself plus land all
+    # around it, guaranteeing a shore edge.
+    lake_tile["in_influence"] = true
+    lake_tile["terrain"] = "lake"
+    lake_tile["cover"] = "none"
+    for n in HexUtils.get_neighbors_odd_r(lr, lc, main_map.map_rows, main_map.map_cols):
+        var nt = main_map.tile_data[n.row][n.col]
+        if nt == null:
+            continue
+        if n.row == main_map.city_row and n.col == main_map.city_col:
+            continue
+        if bool(nt.get("has_town", false)):
+            continue
+        nt["terrain"] = "boreal_plain"
+        nt["cover"] = "none"
+        nt["in_influence"] = true
+        nt["resource"] = null
+        nt["improvement"] = null
+        nt.erase("crop_bred")
     var acts2: Array = panel._collect_actions(lr, lc, lake_tile)
     var has_chinampa2 := false
     for a in acts2:

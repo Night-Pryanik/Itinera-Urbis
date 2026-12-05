@@ -786,6 +786,9 @@ msgstr ""
 msgid "Cancelled %d units of %s from %s: the goods are back in the warehouse of the town and %d coins are back in the treasury."
 msgstr ""
 
+msgid "Cannot build %s here"
+msgstr ""
+
 msgid "Cannot build a road"
 msgstr ""
 
@@ -6866,6 +6869,10 @@ msgid "Textile Plants"
 msgstr ""
 
 msgctxt "groups.name"
+msgid "Vegetables"
+msgstr ""
+
+msgctxt "groups.name"
 msgid "Wool Animals"
 msgstr ""
 
@@ -9471,6 +9478,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Pumice"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Pumpkin"
 msgstr ""
 
 msgctxt "resources.name"

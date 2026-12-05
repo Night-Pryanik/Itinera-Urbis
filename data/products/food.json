@@ -87,6 +87,14 @@
       "icon": "chickpeas.png"
     },
     {
+      "id": "pumpkin",
+      "price": 3,
+      "name": "Pumpkin",
+      "type": "product",
+      "category": "food",
+      "icon": "pumpkin.png"
+    },
+    {
       "id": "cheese",
       "price": 14,
       "name": "Cheese",

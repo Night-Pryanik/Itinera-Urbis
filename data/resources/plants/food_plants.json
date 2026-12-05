@@ -499,6 +499,28 @@
       "color": [ 200, 170, 100 ]
     },
     {
+      // Pumpkin: one of the "three sisters" of Mesoamerican farming (with corn and
+      // beans), a staple squash grown on farms and chinampas. It feeds the city as
+      // a food plant, and its vines and fruit are fodder besides.
+      "id": "pumpkin_field", "price": 3,
+      "name": "Pumpkin",
+      "type": "raw",
+      "category": "plants",
+      "group": "food_plants",
+      "subgroup": "vegetables",
+      "tech_required": "farming",
+      "allowed_terrain": [ "plain", "hill" ],
+      "allowed_cover": [
+        "none"
+      ],
+      "allowed_climate_zones": [ "prairie", "savanna_dry", "savanna_wet",
+                                 "tropical_dry", "tropical_wet" ],
+      "improved_by": ["farm", "chinampa"],
+      "produces": { "pumpkin": 11, "feed": 40 },
+      "icon": "pumpkin.png",
+      "color": [ 230, 140, 40 ]
+    },
+    {
       "id": "pistachio_field", "price": 8,
       "name": "Pistachio",
       "type": "raw",
