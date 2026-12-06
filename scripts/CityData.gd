@@ -133,7 +133,6 @@ var world_seed: int = 0
 const DEFAULT_SEA := {
     "mode": "edge",
     "sides": [1, 2],
-    "beach": true,
     "max_sea_depth": 28,
     "coast_max_depth": 3,
     "edge_width_min": 0,

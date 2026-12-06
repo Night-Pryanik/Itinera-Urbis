@@ -630,9 +630,6 @@ msgstr "Бухты"
 msgid "Beach"
 msgstr "Пляж"
 
-msgid "Beaches"
-msgstr "Пляжи"
-
 msgid "Blacklist names a nonexistent entity"
 msgstr "Чёрный список называет несуществующую сущность"
 
@@ -1661,9 +1658,6 @@ msgstr "Озеро"
 
 msgid "Land around the city"
 msgstr "Земля вокруг города"
-
-msgid "Land next to the sea becomes a beach."
-msgstr "Земля рядом с морем становится пляжем."
 
 msgid "Language"
 msgstr "Язык"
@@ -4462,6 +4456,10 @@ msgid "A forest that grows on the flooded river lowlands and is regularly submer
 msgstr "Лес, растущий на затапливаемых речных низинах и регулярно уходящий под воду в половодье. Он не даёт древесины, и рубить его нельзя, но его можно расчистить, чтобы открыть землю под приподнятые поля."
 
 msgctxt "covers.description"
+msgid "A salt-tolerant forest that grows along the tropical and subtropical coasts."
+msgstr "Солеустойчивый лес, растущий вдоль тропических и субтропических побережий."
+
+msgctxt "covers.description"
 msgid "A sparse forest on the flooded river lowlands, regularly submerged at high water. It gives no timber and cannot be logged, but it can be cleared to open the ground for raised fields."
 msgstr "Редкий лес на затапливаемых речных низинах, регулярно уходящий под воду в половодье. Он не даёт древесины, и рубить его нельзя, но его можно расчистить, чтобы открыть землю под приподнятые поля."
 
@@ -4476,6 +4474,10 @@ msgstr "Затапливаемый лес"
 msgctxt "covers.name"
 msgid "Forest"
 msgstr "Лес"
+
+msgctxt "covers.name"
+msgid "Mangroves"
+msgstr "Мангровые леса"
 
 msgctxt "covers.name"
 msgid "Mineral Spring"
@@ -4568,6 +4570,10 @@ msgstr "затапливаемый лес"
 msgctxt "covers.name_in_list"
 msgid "Forest"
 msgstr "лес"
+
+msgctxt "covers.name_in_list"
+msgid "Mangroves"
+msgstr "мангровые леса"
 
 msgctxt "covers.name_in_list"
 msgid "Mineral Spring"

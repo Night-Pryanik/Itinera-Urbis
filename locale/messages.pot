@@ -633,9 +633,6 @@ msgstr ""
 msgid "Beach"
 msgstr ""
 
-msgid "Beaches"
-msgstr ""
-
 msgid "Blacklist names a nonexistent entity"
 msgstr ""
 
@@ -1663,9 +1660,6 @@ msgid "Lake"
 msgstr ""
 
 msgid "Land around the city"
-msgstr ""
-
-msgid "Land next to the sea becomes a beach."
 msgstr ""
 
 msgid "Language"
@@ -4464,6 +4458,10 @@ msgid "A forest that grows on the flooded river lowlands and is regularly submer
 msgstr ""
 
 msgctxt "covers.description"
+msgid "A salt-tolerant forest that grows along the tropical and subtropical coasts."
+msgstr ""
+
+msgctxt "covers.description"
 msgid "A sparse forest on the flooded river lowlands, regularly submerged at high water. It gives no timber and cannot be logged, but it can be cleared to open the ground for raised fields."
 msgstr ""
 
@@ -4477,6 +4475,10 @@ msgstr ""
 
 msgctxt "covers.name"
 msgid "Forest"
+msgstr ""
+
+msgctxt "covers.name"
+msgid "Mangroves"
 msgstr ""
 
 msgctxt "covers.name"
@@ -4569,6 +4571,10 @@ msgstr ""
 
 msgctxt "covers.name_in_list"
 msgid "Forest"
+msgstr ""
+
+msgctxt "covers.name_in_list"
+msgid "Mangroves"
 msgstr ""
 
 msgctxt "covers.name_in_list"

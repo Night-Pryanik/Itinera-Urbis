@@ -326,8 +326,12 @@
       "expansion_cost": 3,
       "work_cost_mult": 1.5,
       "icons": [ "warm_marsh_1.png", "warm_marsh_2.png", "warm_marsh_3.png" ],
-      // The warm marsh is a reedy shore.
-      "cover_chance": { "none": 50, "reeds": 50 }
+      // The warm marsh is a reedy shore; in the tropical and subtropical belts it also grows
+      // mangroves (the cover is belt-restricted, so the colder belts never roll them). The
+      // mangrove is a salt-tolerant coastal forest, like the coral reef of the warm shallows.
+      // The weights keep the mild-belt pool at half reeds, half bare, since the mangrove is
+      // filtered out there and only the two colder covers compete.
+      "cover_chance": { "none": 20, "reeds": 20, "mangrove": 60 }
     },
 
     // --- THE RIVER FLOODPLAINS: the floodplain of every belt ------------------

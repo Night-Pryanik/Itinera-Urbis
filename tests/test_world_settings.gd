@@ -512,16 +512,12 @@ func _run() -> void:
             "a town that falls on an island moves to the city's land", state)
     site_preview.free()
 
-    # The beach and the shallow band are two rims of the same coast, and both are settings of
-    # their own: each must be visible without the other.
+    # The shallow band is a rim of its own along the coast: changing its depth moves the picture.
+    # (Beaches themselves are no longer a setting — they always form.)
     var deep_shallows: Dictionary = coast.duplicate(true)
     deep_shallows["coast_max_depth"] = 1
     check(WorldPreview.build(60, deep_shallows)["cells"] != one_side["cells"],
             "the depth of the shallows changes the picture", state)
-    var no_beach: Dictionary = coast.duplicate(true)
-    no_beach["beach"] = false
-    check(WorldPreview.build(60, no_beach)["cells"] != one_side["cells"],
-            "the beaches change the picture", state)
 
     # The relief gives each family a height of its own, and the kinds that own a colour keep it
     # whatever the belt. The lake and the wetland are told apart by colour, not by the light.
@@ -596,8 +592,6 @@ func _run() -> void:
             "the island settings are available for the coasts", state)
     check(not menu.sea_controls["noise_strength"]["row"].visible,
             "the elevation field settings are hidden for the coasts", state)
-    check(menu.sea_controls["beach"]["row"].visible,
-            "the common settings are available for the coasts", state)
 
     menu.sea_mode_option.select(menu.SEA_MODES.find("noise"))
     menu._on_sea_mode_selected(menu.SEA_MODES.find("noise"))
@@ -615,7 +609,7 @@ func _run() -> void:
     menu._on_sea_mode_selected(menu.SEA_MODES.find("none"))
     check(menu._selected_sea_config()["mode"] == "none",
             "the mode without a sea is read back", state)
-    for key in ["beach", "max_sea_depth", "edge_island_size", "noise_strength"]:
+    for key in ["max_sea_depth", "edge_island_size", "noise_strength"]:
         check(not menu.sea_controls[key]["row"].visible,
                 "%s is hidden while there is no sea" % key, state)
 
