@@ -161,7 +161,7 @@
       "name": "Flooded Forest",
       "color": [ 46, 128, 72 ],
       "move_cost_bonus": 0,
-      "description": "A forest that grows on the flooded river lowlands and is regularly submerged at high water. Its wood is unusable for logging — the trees stand in the water and are cut as easily as the reeds.",
+      "description": "A forest that grows on the flooded river lowlands and is regularly submerged at high water. It gives no timber and cannot be logged, but it can be cleared to open the ground for raised fields.",
       "icons": [ "flooded_forest_1.png", "flooded_forest_2.png", "flooded_forest_3.png" ]
     },
     {
@@ -169,7 +169,7 @@
       "name": "Sparse Flooded Forest",
       "color": [ 66, 138, 82 ],
       "move_cost_bonus": 0,
-      "description": "A sparse forest on the flooded river lowlands, regularly submerged at high water. Its wood is unusable for logging — the trees stand in the water and are cut as easily as the reeds.",
+      "description": "A sparse forest on the flooded river lowlands, regularly submerged at high water. It gives no timber and cannot be logged, but it can be cleared to open the ground for raised fields.",
       "icons": [ "flooded_forest_sparse_1.png", "flooded_forest_sparse_2.png", "flooded_forest_sparse_3.png" ]
     },
     {

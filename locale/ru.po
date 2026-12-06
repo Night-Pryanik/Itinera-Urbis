@@ -4443,12 +4443,12 @@ msgstr[1] "здания"
 msgstr[2] "зданий"
 
 msgctxt "covers.description"
-msgid "A forest that grows on the flooded river lowlands and is regularly submerged at high water. Its wood is unusable for logging — the trees stand in the water and are cut as easily as the reeds."
-msgstr "Лес, растущий на затапливаемых речных низинах и регулярно уходящий под воду в половодье. Его древесина непригодна для лесозаготовки — деревья стоят в воде, и рубить их так же трудно, как тростник."
+msgid "A forest that grows on the flooded river lowlands and is regularly submerged at high water. It gives no timber and cannot be logged, but it can be cleared to open the ground for raised fields."
+msgstr "Лес, растущий на затапливаемых речных низинах и регулярно уходящий под воду в половодье. Он не даёт древесины, и рубить его нельзя, но его можно расчистить, чтобы открыть землю под приподнятые поля."
 
 msgctxt "covers.description"
-msgid "A sparse forest on the flooded river lowlands, regularly submerged at high water. Its wood is unusable for logging — the trees stand in the water and are cut as easily as the reeds."
-msgstr "Редкий лес на затапливаемых речных низинах, регулярно уходящий под воду в половодье. Его древесина непригодна для лесозаготовки — деревья стоят в воде, и рубить их так же трудно, как тростник."
+msgid "A sparse forest on the flooded river lowlands, regularly submerged at high water. It gives no timber and cannot be logged, but it can be cleared to open the ground for raised fields."
+msgstr "Редкий лес на затапливаемых речных низинах, регулярно уходящий под воду в половодье. Он не даёт древесины, и рубить его нельзя, но его можно расчистить, чтобы открыть землю под приподнятые поля."
 
 msgctxt "covers.name"
 msgid "Coral Reef"
@@ -10149,6 +10149,10 @@ msgstr "Построить акведук"
 msgctxt "special_actions.name"
 msgid "Build Road"
 msgstr "Построить дорогу"
+
+msgctxt "special_actions.name"
+msgid "Clear Flooded Forest"
+msgstr "Расчистить затапливаемый лес"
 
 msgctxt "special_actions.name"
 msgid "Clear Forest"

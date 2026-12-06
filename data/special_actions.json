@@ -17,6 +17,24 @@
       "unlock_tech": "wood_processing"
     },
     {
+      // Clearing a flooded forest (flooded_forest / flooded_forest_sparse) from
+      // a floodplain. Unlike clear_forest this is NOT a logging action: the
+      // flooded forest gives no timber, so it is never cleared for a lumberjack's
+      // camp. It is cleared to open the ground for the raised fields (the tech
+      // raised_fields), which is the only improvement that may stand on a
+      // floodplain. The cover is removed, the terrain (the floodplain) stays.
+      "id": "clear_flooded_forest",
+      "name": "Clear Flooded Forest",
+      "action_type": "cover",
+      "icon": "clear_forest.png",
+      "source_cover": [ "flooded_forest", "flooded_forest_sparse" ],
+      "result_cover": "none",
+      // Clearing a flooded forest is harder than felling an ordinary one: the
+      // workers stand in the water, so the cost is above clear_forest's 22.
+      "work_cost": 28,
+      "unlock_tech": "raised_fields"
+    },
+    {
       // The universal action "Gather resource" for ANY one-off resources
       // (foraged food, native metal nuggets, etc.). Applicability is determined
       // NOT by the target_resource field but by the "one-off" flag of the

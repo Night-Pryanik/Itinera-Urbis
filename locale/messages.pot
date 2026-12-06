@@ -4445,11 +4445,11 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgctxt "covers.description"
-msgid "A forest that grows on the flooded river lowlands and is regularly submerged at high water. Its wood is unusable for logging — the trees stand in the water and are cut as easily as the reeds."
+msgid "A forest that grows on the flooded river lowlands and is regularly submerged at high water. It gives no timber and cannot be logged, but it can be cleared to open the ground for raised fields."
 msgstr ""
 
 msgctxt "covers.description"
-msgid "A sparse forest on the flooded river lowlands, regularly submerged at high water. Its wood is unusable for logging — the trees stand in the water and are cut as easily as the reeds."
+msgid "A sparse forest on the flooded river lowlands, regularly submerged at high water. It gives no timber and cannot be logged, but it can be cleared to open the ground for raised fields."
 msgstr ""
 
 msgctxt "covers.name"
@@ -10150,6 +10150,10 @@ msgstr ""
 
 msgctxt "special_actions.name"
 msgid "Build Road"
+msgstr ""
+
+msgctxt "special_actions.name"
+msgid "Clear Flooded Forest"
 msgstr ""
 
 msgctxt "special_actions.name"
