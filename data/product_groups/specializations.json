@@ -39,6 +39,56 @@
       "products": [ "silk_clothes", "branded_silk_clothes" ]
     },
     {
+      "id": "glass_goods",
+      "name": "Glass",
+      "products": [ "glassware", "glass_bottle", "crystal_glassware", "glass_jewelry", "branded_glassware" ]
+    },
+    {
+      "id": "jewelry_goods",
+      "name": "Jewelry",
+      "products": [
+        "glass_jewelry",
+        "copper_jewelry",
+        "bronze_jewelry",
+        "brass_jewelry",
+        "iron_jewelry",
+        "steel_jewelry",
+        "silver_jewelry",
+        "gold_jewelry",
+        "lazurite_jewelry",
+        "malachite_jewelry",
+        "nephrite_jewelry",
+        "porphyry_jewelry",
+        "amber_jewelry",
+        "pearl_jewelry",
+        "coral_jewelry",
+        "amethyst_jewelry",
+        "ruby_jewelry",
+        "sapphire_jewelry",
+        "branded_jewelry"
+      ]
+    },
+    {
+      "id": "perfumery_goods",
+      "name": "Perfumery",
+      "products": [
+        "perfume",
+        "incense",
+        "attar",
+        "spirit_perfume",
+        "sandalwood_oil",
+        "agarwood_oil",
+        "floral_water",
+        "chamomile_oil",
+        "branded_perfume"
+      ]
+    },
+    {
+      "id": "wine_goods",
+      "name": "Wine",
+      "products": [ "wine", "fruit_wine", "carob_wine", "cider", "branded_champagne" ]
+    },
+    {
       "id": "cheese_goods",
       "name": "Cheese",
       "products": [ "cheese", "aged_cheese" ]

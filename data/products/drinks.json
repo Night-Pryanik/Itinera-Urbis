@@ -205,6 +205,17 @@
       "icon": "brandy.png"
     },
     {
+      // The brand good of the wine line — the brand the city earns by the fame of its
+      // wine (see the header comment of data/products/food.json).
+      "id": "branded_champagne",
+      "price": 60,
+      "name": "Champagne of <city_name>",
+      "type": "product",
+      "category": "drinks",
+      "brand_of": "wine",
+      "icon": "wine.png"
+    },
+    {
       // Consolidates spirits drawn from fruit wines, carob wine and apple cider.
       "id": "fruit_brandy",
       "price": 42,

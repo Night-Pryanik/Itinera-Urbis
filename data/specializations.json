@@ -219,6 +219,54 @@
       ]
     },
     {
+      "id": "glass_specialization",
+      "name": "Glass",
+      "full_name": "Specialization of glass",
+      "description": "The glass goods of the city are asked for by name. They bring more, and the glasshouses of the city make them faster.",
+      "icon": "glassware.png",
+      "unlock": { "type": "challenge", "id": "glass_challenge" },
+      "bonuses": [
+        { "type": "trade_sell_price", "value": 0.15, "products": ["@glass_goods"] },
+        { "type": "building_production", "value": 0.20, "products": ["@glass_goods"] }
+      ]
+    },
+    {
+      "id": "jewelry_specialization",
+      "name": "Jewelry",
+      "full_name": "Specialization of jewelry",
+      "description": "The metal jewelry of the city is asked for by name. It brings more, and the jewelers of the city make it faster.",
+      "icon": "silver_jewelry.png",
+      "unlock": { "type": "challenge", "id": "jewelry_challenge" },
+      "bonuses": [
+        { "type": "trade_sell_price", "value": 0.15, "products": ["@jewelry_goods"] },
+        { "type": "building_production", "value": 0.20, "products": ["@jewelry_goods"] }
+      ]
+    },
+    {
+      "id": "perfumery_specialization",
+      "name": "Perfumery",
+      "full_name": "Specialization of perfumery",
+      "description": "The city's perfume is asked for by name. It brings more, and the perfumers of the city make it faster.",
+      "icon": "perfume.png",
+      "unlock": { "type": "challenge", "id": "perfume_challenge" },
+      "bonuses": [
+        { "type": "trade_sell_price", "value": 0.15, "products": ["@perfumery_goods"] },
+        { "type": "building_production", "value": 0.20, "products": ["@perfumery_goods"] }
+      ]
+    },
+    {
+      "id": "wine_specialization",
+      "name": "Wine",
+      "full_name": "Specialization of wine",
+      "description": "The wine of the city is asked for by name. It brings more, and the winemakers of the city make it faster.",
+      "icon": "wine.png",
+      "unlock": { "type": "challenge", "id": "wine_challenge" },
+      "bonuses": [
+        { "type": "trade_sell_price", "value": 0.15, "products": ["@wine_goods"] },
+        { "type": "building_production", "value": 0.20, "products": ["@wine_goods"] }
+      ]
+    },
+    {
       // The branch of the smiths is a branch of blades, not of the bar: the fame that earns it is the
       // fame of the weapons the city sells, and its bonus reaches the weapons of every metal the
       // forge knows — the iron it learned first and the watered steel it learned last.

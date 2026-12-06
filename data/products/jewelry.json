@@ -163,6 +163,16 @@
       "icon": "sapphire_jewelry.png"
     },
     {
+      "id": "branded_jewelry",
+      "price": 240,
+      "name": "Filigree Jewelry \"<city_name>\"",
+      "type": "product",
+      "category": "luxury",
+      "brand_of": "silver_jewelry",
+      "unlock_tech": "jewelry",
+      "icon": "silver_jewelry.png"
+    },
+    {
       // The everyday watch: a simple brass-cased clock any citizen can aspire to.
       "id": "watch",
       "price": 40,

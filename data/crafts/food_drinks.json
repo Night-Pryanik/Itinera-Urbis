@@ -279,6 +279,16 @@
       "description": "Makes wine from grapes."
     },
     {
+      "id": "branded_champagne",
+      "name": "Branded Champagne",
+      "produced_in": [ "winemaker_house" ],
+      "resources": { "wine": 20 },
+      "result": { "branded_champagne": 10 },
+      "time": 8.0,
+      "unlock_tech": "winemaking",
+      "description": "Ripens the city's wine into the sparkling champagne it is known for."
+    },
+    {
       "id": "fruit_wine",
       "name": "Fruit Wine",
       "produced_in": [ "winemaker_house" ],

@@ -154,6 +154,123 @@
       }
     },
     {
+      "id": "glass",
+      "product_group": "glass_goods",
+      "icon": "glassware.png",
+      "reputation": {
+        "id": "glassware_challenge",
+        "threshold": 200,
+        "trigger": "sell",
+        "reward": { "type": "trade_price", "value": 0.10 }
+      },
+      "brand": {
+        "id": "glassware_challenge",
+        "threshold": 500,
+        "trigger": "sell",
+        "min_quality": "fine",
+        "reward": [
+          { "type": "brand_product", "product": "branded_glass" },
+          { "type": "brand_product", "product": "branded_glassware" }
+        ]
+      },
+      "challenge": {
+        "id": "glass_challenge",
+        "threshold": 1000,
+        "trigger": "sell",
+        "min_quality": "exceptional",
+        "name": "Glassware the Towns Ask for by Name",
+        "description": "A thousand units of exceptional glass goods, ordinary or branded, sold to the towns earn the city a name for its glass.",
+        "reward": { "type": "specialization", "id": "glass_specialization" }
+      }
+    },
+    {
+      "id": "jewelry",
+      "product_group": "jewelry_goods",
+      "icon": "silver_jewelry.png",
+      "reputation": {
+        "id": "jewelry_challenge",
+        "threshold": 200,
+        "trigger": "sell",
+        "reward": { "type": "trade_price", "value": 0.10 }
+      },
+      "brand": {
+        "id": "jewelry_challenge",
+        "threshold": 500,
+        "trigger": "sell",
+        "min_quality": "fine",
+        "reward": [
+          { "type": "brand_product", "product": "filigree" },
+          { "type": "brand_product", "product": "branded_jewelry" }
+        ]
+      },
+      "challenge": {
+        "id": "jewelry_challenge",
+        "threshold": 1000,
+        "trigger": "sell",
+        "min_quality": "exceptional",
+        "name": "Jewelry the Towns Ask for by Name",
+        "description": "A thousand units of exceptional jewelry, ordinary or branded, sold to the towns earn the city a name for its jewelers.",
+        "reward": { "type": "specialization", "id": "jewelry_specialization" }
+      }
+    },
+    {
+      "id": "perfumery",
+      "product_group": "perfumery_goods",
+      "icon": "perfume.png",
+      "reputation": {
+        "id": "perfume_challenge",
+        "threshold": 200,
+        "trigger": "sell",
+        "reward": { "type": "trade_price", "value": 0.10 }
+      },
+      "brand": {
+        "id": "perfume_challenge",
+        "threshold": 500,
+        "trigger": "sell",
+        "min_quality": "fine",
+        "reward": [
+          { "type": "brand_product", "product": "branded_essence" },
+          { "type": "brand_product", "product": "branded_perfume" }
+        ]
+      },
+      "challenge": {
+        "id": "perfume_challenge",
+        "threshold": 1000,
+        "trigger": "sell",
+        "min_quality": "exceptional",
+        "name": "The Scent of the City",
+        "description": "A thousand units of exceptional perfumery goods, ordinary or branded, sold to the towns — and the city's perfume begins to be asked by name.",
+        "reward": { "type": "specialization", "id": "perfumery_specialization" }
+      }
+    },
+    {
+      "id": "wine",
+      "product_group": "wine_goods",
+      "icon": "wine.png",
+      "reputation": {
+        "id": "wine_challenge",
+        "threshold": 200,
+        "trigger": "sell",
+        "reward": { "type": "trade_price", "value": 0.10 }
+      },
+      "brand": {
+        "id": "wine_challenge",
+        "threshold": 500,
+        "trigger": "sell",
+        "min_quality": "fine",
+        "reward": { "type": "brand_product", "product": "branded_champagne" }
+      },
+      "challenge": {
+        "id": "wine_challenge",
+        "threshold": 1000,
+        "trigger": "sell",
+        "min_quality": "exceptional",
+        "name": "Champagne, Bordeaux and Rioja",
+        "description": "A thousand units of exceptional wine of the line, ordinary or branded, sold to the towns — and the wine begins to be asked by the name of the town.",
+        "reward": { "type": "specialization", "id": "wine_specialization" }
+      }
+    },
+    {
       "id": "weapons",
       "product_group": "weapons_goods",
       "icon": "steel_weapons.png",

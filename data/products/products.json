@@ -263,6 +263,16 @@
       "icon": "glassware.png"
     },
     {
+      "id": "branded_glassware",
+      "price": 65,
+      "name": "Glassware of <city_name>",
+      "type": "product",
+      "category": "household_items",
+      "brand_of": "glassware",
+      "unlock_tech": "glassmaking",
+      "icon": "glassware.png"
+    },
+    {
       "id": "glass_bottle",
       "price": 15,
       "name": "Glass Bottle",

@@ -10,13 +10,15 @@
   // recipe without its building or feedstock cannot run, and a product with no recipe left
   // has no source (fruit_brandy stays because its cider recipe needs no winemaking):
   //   winemaker_house -> wine, fruit_wine, carob_wine -> brandy, fruit_brandy
+  //   and the wine prestige (champagne) worked from the same wine.
   //
-  // The brand of the brandy line goes with the chain it is worked from: the prestige good
-  // of the line is the work of the same recipes, and its recipe spends the same removed
-  // wine, so it is removed as a recipe and as a product.
+  // The brands of the brandy and wine lines go with the chains they are worked from: the
+  // prestige goods of the lines are the work of the same recipes, and their recipes spend
+  // the same removed wine, so they are removed as recipes and as products.
   "blacklist": {
     "buildings": [ "winemaker_house" ],
-    "crafts": [ "wine", "fruit_wine", "carob_wine", "brandy", "fruit_brandy", "city_brandy" ],
-    "resources": [ "wine", "fruit_wine", "carob_wine", "brandy", "city_brandy" ]
+    "crafts": [ "wine", "fruit_wine", "carob_wine", "brandy", "fruit_brandy", "city_brandy", "branded_champagne" ],
+    "resources": [ "wine", "fruit_wine", "carob_wine", "brandy", "city_brandy", "branded_champagne" ],
+    "fame_groups": [ "wine" ]
   }
 }

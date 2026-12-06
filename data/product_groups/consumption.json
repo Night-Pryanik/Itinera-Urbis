@@ -60,7 +60,7 @@
       // the same list, keeping distilled spirits apart.
       "id": "alcohol",
       "name": "Alcohol",
-      "products": [ "beer", "mead", "sake", "pulque", "toddy", "wine", "fruit_wine", "hopped_beer", "carob_wine", "cider" ]
+      "products": [ "beer", "mead", "sake", "pulque", "toddy", "wine", "fruit_wine", "hopped_beer", "carob_wine", "cider", "branded_champagne" ]
     },
     {
       // Distilled spirits stand apart from fermented "@alcohol" so they are never spent on
@@ -101,7 +101,8 @@
         "cast_iron_cookware",
         "metal_tableware",
         "crystal_glassware",
-        "silver_tableware"
+        "silver_tableware",
+        "branded_glassware"
       ]
     },
     {
@@ -122,7 +123,8 @@
         "glass_jewelry",
         "pearl_jewelry",
         "coral_jewelry",
-        "amber_jewelry"
+        "amber_jewelry",
+        "branded_jewelry"
       ]
     },
     {
@@ -190,7 +192,7 @@
       // goods in stock are written off together.
       "id": "perfumery",
       "name": "Perfumery",
-      "products": [ "floral_water", "perfume", "incense", "attar", "spirit_perfume" ]
+      "products": [ "floral_water", "perfume", "incense", "attar", "spirit_perfume", "branded_perfume" ]
     },
     {
       // Builders use binders or prepared concrete mixes, one kind at a time, strongest first.

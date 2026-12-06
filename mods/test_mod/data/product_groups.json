@@ -16,6 +16,10 @@
     {
       "id": "tare",
       "products": [ "amphora", "wooden_barrel" ]
+    },
+    {
+      "id": "glass_goods",
+      "products": [ "glassware", "crystal_glassware", "glass_jewelry", "branded_glassware" ]
     }
   ]
 }

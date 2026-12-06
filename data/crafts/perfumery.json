@@ -94,6 +94,26 @@
       "time": 10.0,
       "unlock_tech": "distillation",
       "description": "Dissolves distilled oils, fragrant balsams or rare spices in rectified spirit to make a lasting perfume."
+    },
+    {
+      "id": "branded_essence",
+      "name": "Branded Essence",
+      "produced_in": [ "perfumer_house", "perfumer_workshop" ],
+      "resources": { "agarwood_oil": 20 },
+      "result": { "branded_essence": 5 },
+      "time": 8.0,
+      "unlock_tech": "distillation",
+      "description": "Concentrates the city's finest oils into a lasting essence."
+    },
+    {
+      "id": "branded_perfume",
+      "name": "Branded Perfume",
+      "produced_in": [ "perfumer_house", "perfumer_workshop" ],
+      "resources": { "branded_essence": 20 },
+      "result": { "branded_perfume": 10 },
+      "time": 6.0,
+      "unlock_tech": "perfume_making",
+      "description": "Blends the city's signature essence into the perfume the world asks for by name."
     }
   ]
 }

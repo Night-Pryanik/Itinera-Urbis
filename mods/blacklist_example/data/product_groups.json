@@ -23,6 +23,12 @@
     {
       "id": "spirits_goods",
       "products": [ "@spirits" ]
+    },
+    {
+      // The wine line's group listed the removed wines and the champagne prestige; only
+      // the cider (brewed outside the winemaker's house) survives the blacklist.
+      "id": "wine_goods",
+      "products": [ "cider" ]
     }
   ]
 }

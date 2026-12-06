@@ -4708,6 +4708,10 @@ msgid "Binds sheets of parchment or paper with leather and glue into a book."
 msgstr "Связывает листы пергамента или бумаги кожей и клеем в книгу."
 
 msgctxt "crafts.description"
+msgid "Blends the city's signature essence into the perfume the world asks for by name."
+msgstr "Смешивает фирменную эссенцию города в духи, которые мир спрашивает по имени."
+
+msgctxt "crafts.description"
 msgid "Blows bottles from molten glass."
 msgstr "Выдувает бутылки из расплавленного стекла."
 
@@ -4836,12 +4840,20 @@ msgid "Casts molten iron into thick-walled cauldrons, kettles and skillets."
 msgstr "Отливает из расплавленного чугуна толстостенные котлы, котелки и сковороды."
 
 msgctxt "crafts.description"
+msgid "Chases fine wire into the city's filigree."
+msgstr "Вьёт тонкую проволоку в филигрань города."
+
+msgctxt "crafts.description"
 msgid "Combles and spins the fleece of the city into the softest cloth a town will ask for."
 msgstr "Руно города вычёсывают и прядут в самую мягкую ткань, какую только попросят в городках."
 
 msgctxt "crafts.description"
 msgid "Compounds concentrated nitric and hydrochloric acids into gold-dissolving aqua regia."
 msgstr "Соединяет концентрированные азотную и соляную кислоты в растворяющую золото царскую водку."
+
+msgctxt "crafts.description"
+msgid "Concentrates the city's finest oils into a lasting essence."
+msgstr "Концентрирует лучшие масла города в стойкую эссенцию."
 
 msgctxt "crafts.description"
 msgid "Copper heated and struck into small change, worth more as coin than as metal."
@@ -5452,8 +5464,16 @@ msgid "Reduces calamine ore in sealed retorts and condenses the vapour into meta
 msgstr "Восстанавливает каламиновую руду в закрытых ретортах и осаждает пары в металлический цинк."
 
 msgctxt "crafts.description"
+msgid "Refines clear glass into the city's finest glass."
+msgstr "Осветляет чистое стекло в лучшее стекло города."
+
+msgctxt "crafts.description"
 msgid "Refines high-carbon cast iron down to resilient steel in the finery forge."
 msgstr "Доводит высокоуглеродистый чугун до упругой стали в кричном горне."
+
+msgctxt "crafts.description"
+msgid "Ripens the city's wine into the sparkling champagne it is known for."
+msgstr "Выдерживает вино города в искристое шампанское, которым оно известно."
 
 msgctxt "crafts.description"
 msgid "Roasts cinnabar ore in a retort and condenses the vapor into liquid mercury."
@@ -5474,6 +5494,10 @@ msgstr "Распиливает древесину на доски для стр�
 msgctxt "crafts.description"
 msgid "Scribes and scholars turn written material into knowledge that speeds up technology research."
 msgstr "Переписчики и учёные превращают письменные материалы в знания, ускоряющие исследования технологий"
+
+msgctxt "crafts.description"
+msgid "Sets gems into the city's filigree jewelry."
+msgstr "Оправляет камни в филигранные украшения города."
 
 msgctxt "crafts.description"
 msgid "Sews branded clothes from the city's finest satin."
@@ -5506,6 +5530,10 @@ msgstr "Выколачивает и отливает из меди, бронзы
 msgctxt "crafts.description"
 msgid "Shapes rough stone into a form fit for building."
 msgstr "Обрабатывает дикий камень в форму, пригодную для строительства"
+
+msgctxt "crafts.description"
+msgid "Shapes the city's named glass into branded tableware."
+msgstr "Формует именное стекло города в именную столовую посуду."
 
 msgctxt "crafts.description"
 msgid "Silver struck into coin for the great payments of the city."
@@ -5748,8 +5776,28 @@ msgid "Book"
 msgstr "Книга"
 
 msgctxt "crafts.name"
+msgid "Branded Champagne"
+msgstr "Именное шампанское"
+
+msgctxt "crafts.name"
 msgid "Branded Cloth Clothes"
 msgstr "Брендовая тканевая одежда"
+
+msgctxt "crafts.name"
+msgid "Branded Essence"
+msgstr "Именная эссенция"
+
+msgctxt "crafts.name"
+msgid "Branded Glass"
+msgstr "Именное стекло"
+
+msgctxt "crafts.name"
+msgid "Branded Glassware"
+msgstr "Именная стеклянная посуда"
+
+msgctxt "crafts.name"
+msgid "Branded Jewelry"
+msgstr "Именные украшения"
 
 msgctxt "crafts.name"
 msgid "Branded Leather"
@@ -5758,6 +5806,10 @@ msgstr "Именная кожа"
 msgctxt "crafts.name"
 msgid "Branded Leather Clothes"
 msgstr "Именная кожаная одежда"
+
+msgctxt "crafts.name"
+msgid "Branded Perfume"
+msgstr "Именные духи"
 
 msgctxt "crafts.name"
 msgid "Branded Silk Clothes"
@@ -6026,6 +6078,10 @@ msgstr "Развлечения"
 msgctxt "crafts.name"
 msgid "Featherwork"
 msgstr "Перьевая мозаика"
+
+msgctxt "crafts.name"
+msgid "Filigree"
+msgstr "Филигрань"
 
 msgctxt "crafts.name"
 msgid "Fine Ceramics"
@@ -6816,12 +6872,28 @@ msgid "A thousand units of exceptional cloth clothes, ordinary or branded, sold 
 msgstr "Тысяча единиц обычной или брендированной тканевой одежды исключительного качества, проданных городкам, прославит ткани города."
 
 msgctxt "fame_groups.challenge.description"
+msgid "A thousand units of exceptional glass goods, ordinary or branded, sold to the towns earn the city a name for its glass."
+msgstr "Тысяча единиц исключительных стеклянных товаров, обычных или именных, проданных городкам, прославит стекло города."
+
+msgctxt "fame_groups.challenge.description"
+msgid "A thousand units of exceptional jewelry, ordinary or branded, sold to the towns earn the city a name for its jewelers."
+msgstr "Тысяча единиц исключительных ювелирных изделий, обычных или именных, проданных городкам, прославит ювелирное дело города."
+
+msgctxt "fame_groups.challenge.description"
 msgid "A thousand units of exceptional leather, morocco leather or branded leather clothes sold to the towns earn the city a name for its leatherwork."
 msgstr "Тысяча единиц кожаной одежды, одежды из сафьяна или именной кожаной одежды исключительного качества, проданных городкам, прославит кожевенное дело города."
 
 msgctxt "fame_groups.challenge.description"
+msgid "A thousand units of exceptional perfumery goods, ordinary or branded, sold to the towns — and the city's perfume begins to be asked by name."
+msgstr "Тысяча единиц исключительных парфюмерных товаров, обычных или именных, проданных городкам, — и духи города начинают спрашивать по имени."
+
+msgctxt "fame_groups.challenge.description"
 msgid "A thousand units of exceptional silk clothes, ordinary or branded, sold to the towns earn the city a name for its silks."
 msgstr "Тысяча единиц обычной или брендированной шёлковой одежды исключительного качества, проданных городкам, прославит шёлк города."
+
+msgctxt "fame_groups.challenge.description"
+msgid "A thousand units of exceptional wine of the line, ordinary or branded, sold to the towns — and the wine begins to be asked by the name of the town."
+msgstr "Тысяча единиц исключительного вина этой линии, обычного или именного, проданных городкам, — и вино начинают спрашивать по имени города."
 
 msgctxt "fame_groups.challenge.description"
 msgid "A thousand units of exceptional wool clothes, ordinary or branded, sold to the towns earn the city a name for its wool."
@@ -6840,8 +6912,20 @@ msgid "A Mark on Fired Clay"
 msgstr "Клеймо на обожженной глине"
 
 msgctxt "fame_groups.challenge.name"
+msgid "Champagne, Bordeaux and Rioja"
+msgstr "Шампанское, Бордо и Риоха"
+
+msgctxt "fame_groups.challenge.name"
 msgid "Cloth Clothes the Towns Ask for by Name"
 msgstr "Тканевая одежда, которую спрашивают по имени"
+
+msgctxt "fame_groups.challenge.name"
+msgid "Glassware the Towns Ask for by Name"
+msgstr "Стеклянная посуда, которую спрашивают по имени"
+
+msgctxt "fame_groups.challenge.name"
+msgid "Jewelry the Towns Ask for by Name"
+msgstr "Ювелирные изделия, которые спрашивают по имени"
 
 msgctxt "fame_groups.challenge.name"
 msgid "Leather Clothes the Towns Ask for by Name"
@@ -6850,6 +6934,10 @@ msgstr "Кожаная одежда, которую спрашивают по и
 msgctxt "fame_groups.challenge.name"
 msgid "Silk Clothes the Towns Ask for by Name"
 msgstr "Шёлковая одежда, которую спрашивают по имени"
+
+msgctxt "fame_groups.challenge.name"
+msgid "The Scent of the City"
+msgstr "Аромат города"
 
 msgctxt "fame_groups.challenge.name"
 msgid "Wool Clothes the Towns Ask for by Name"
@@ -7352,6 +7440,10 @@ msgid "Furniture"
 msgstr "Мебель"
 
 msgctxt "product_groups.name"
+msgid "Glass"
+msgstr "Стекло"
+
+msgctxt "product_groups.name"
 msgid "Grains and Pods"
 msgstr "Зерно и бобы"
 
@@ -7498,6 +7590,10 @@ msgstr "Часы"
 msgctxt "product_groups.name"
 msgid "Weapons"
 msgstr "Оружие"
+
+msgctxt "product_groups.name"
+msgid "Wine"
+msgstr "Вино"
 
 msgctxt "product_groups.name"
 msgid "Wood for Barrels"
@@ -8604,6 +8700,10 @@ msgid "Chamomile Oil"
 msgstr "Ромашковое масло"
 
 msgctxt "resources.name"
+msgid "Champagne of <city_name>"
+msgstr "Шампанское <города>"
+
+msgctxt "resources.name"
 msgid "Charcoal"
 msgstr "Древесный уголь"
 
@@ -8884,6 +8984,10 @@ msgid "Entertainment"
 msgstr "Развлечения"
 
 msgctxt "resources.name"
+msgid "Essence of <city_name>"
+msgstr "Эссенция <города>"
+
+msgctxt "resources.name"
 msgid "Feathers"
 msgstr "Перья"
 
@@ -8894,6 +8998,14 @@ msgstr "Фикус"
 msgctxt "resources.name"
 msgid "Figs"
 msgstr "Инжир"
+
+msgctxt "resources.name"
+msgid "Filigree \"<city_name>\""
+msgstr "Филигрань «<city_name>»"
+
+msgctxt "resources.name"
+msgid "Filigree Jewelry \"<city_name>\""
+msgstr "Филигранные украшения «<city_name>»"
 
 msgctxt "resources.name"
 msgid "Fine Ceramics"
@@ -8980,8 +9092,16 @@ msgid "Glass Mirror"
 msgstr "Стеклянное зеркало"
 
 msgctxt "resources.name"
+msgid "Glass of <city_name>"
+msgstr "Стекло <города>"
+
+msgctxt "resources.name"
 msgid "Glassware"
 msgstr "Стеклянная посуда"
+
+msgctxt "resources.name"
+msgid "Glassware of <city_name>"
+msgstr "Стеклянная посуда <города>"
 
 msgctxt "resources.name"
 msgid "Glue"
@@ -9502,6 +9622,10 @@ msgstr "Ударные инструменты"
 msgctxt "resources.name"
 msgid "Perfume"
 msgstr "Духи"
+
+msgctxt "resources.name"
+msgid "Perfume of <city_name>"
+msgstr "Духи <города>"
 
 msgctxt "resources.name"
 msgid "Pernambuco Tree"
@@ -10284,12 +10408,20 @@ msgid "The city lives off the land. Every improvement on the map — a farm, a m
 msgstr "Город живёт за счёт земли. Каждое улучшение на карте — ферма, шахта, карьер, хижина лесоруба — даёт больше."
 
 msgctxt "specializations.description"
+msgid "The city's perfume is asked for by name. It brings more, and the perfumers of the city make it faster."
+msgstr "Духи города спрашивают по имени. Они приносят больше, а парфюмеры города делают их быстрее."
+
+msgctxt "specializations.description"
 msgid "The cloth clothes of the city are asked for by name. All clothes bring more, and its workshops produce them faster."
 msgstr "Тканевую одежду города спрашивают по имени. Вся одежда приносит больше, а мастерские производят её быстрее."
 
 msgctxt "specializations.description"
 msgid "The forges of the city have a name among the smiths. Blades bring more, and the forges of the city strike them faster."
 msgstr "Кузницы города имеют имя среди кузнецов. Клинок приносит больше, а кузницы куют его быстрее."
+
+msgctxt "specializations.description"
+msgid "The glass goods of the city are asked for by name. They bring more, and the glasshouses of the city make them faster."
+msgstr "Стеклянные товары города спрашивают по имени. Они приносят больше, а стекольные мастерские города делают их быстрее."
 
 msgctxt "specializations.description"
 msgid "The kilns of the city are known beyond its walls. Ceramics brings more, and the workshops of the city fill it faster."
@@ -10304,8 +10436,16 @@ msgid "The leather, morocco leather and branded leather clothes of the city are 
 msgstr "Кожаную одежду, одежду из сафьяна и именную кожаную одежду города знают по имени. Они приносят больше в торговле, а мастерские производят их быстрее."
 
 msgctxt "specializations.description"
+msgid "The metal jewelry of the city is asked for by name. It brings more, and the jewelers of the city make it faster."
+msgstr "Металлические ювелирные изделия города спрашивают по имени. Они приносят больше, а ювелиры города делают их быстрее."
+
+msgctxt "specializations.description"
 msgid "The silk clothes of the city are asked for by name. All clothes bring more, and its workshops produce them faster."
 msgstr "Шёлковую одежду города спрашивают по имени. Вся одежда приносит больше, а мастерские производят её быстрее."
+
+msgctxt "specializations.description"
+msgid "The wine of the city is asked for by name. It brings more, and the winemakers of the city make it faster."
+msgstr "Вино города спрашивают по имени. Оно приносит больше, а виноделы города делают его быстрее."
 
 msgctxt "specializations.description"
 msgid "The wool clothes of the city are asked for by name. All clothes bring more, and its workshops produce them faster."
@@ -10336,8 +10476,20 @@ msgid "Specialization of foreign trade"
 msgstr "Специализация внешней торговли"
 
 msgctxt "specializations.full_name"
+msgid "Specialization of glass"
+msgstr "Специализация стекла"
+
+msgctxt "specializations.full_name"
+msgid "Specialization of jewelry"
+msgstr "Специализация ювелирного дела"
+
+msgctxt "specializations.full_name"
 msgid "Specialization of leather"
 msgstr "Специализация кожи"
+
+msgctxt "specializations.full_name"
+msgid "Specialization of perfumery"
+msgstr "Специализация парфюмерии"
 
 msgctxt "specializations.full_name"
 msgid "Specialization of silk"
@@ -10358,6 +10510,10 @@ msgstr "Специализация внутреннего рынка"
 msgctxt "specializations.full_name"
 msgid "Specialization of weapons"
 msgstr "Специализация оружия"
+
+msgctxt "specializations.full_name"
+msgid "Specialization of wine"
+msgstr "Специализация виноделия"
 
 msgctxt "specializations.full_name"
 msgid "Specialization of wool"
@@ -10384,8 +10540,16 @@ msgid "Foreign Trade"
 msgstr "Внешняя торговля"
 
 msgctxt "specializations.name"
+msgid "Glass"
+msgstr "Стекло"
+
+msgctxt "specializations.name"
 msgid "Industry"
 msgstr "Промышленная"
+
+msgctxt "specializations.name"
+msgid "Jewelry"
+msgstr "Ювелирные изделия"
 
 msgctxt "specializations.name"
 msgid "Leather"
@@ -10394,6 +10558,10 @@ msgstr "Кожа"
 msgctxt "specializations.name"
 msgid "Mining"
 msgstr "Горнодобывающая"
+
+msgctxt "specializations.name"
+msgid "Perfumery"
+msgstr "Парфюмерия"
 
 msgctxt "specializations.name"
 msgid "Raw Materials"
@@ -10418,6 +10586,10 @@ msgstr "Текстиль"
 msgctxt "specializations.name"
 msgid "Weapons"
 msgstr "Оружейная"
+
+msgctxt "specializations.name"
+msgid "Wine"
+msgstr "Вино"
 
 msgctxt "specializations.name"
 msgid "Wool"

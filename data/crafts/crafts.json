@@ -327,6 +327,26 @@
       "description": "Turns sand and soda into glassware."
     },
     {
+      "id": "branded_glass",
+      "name": "Branded Glass",
+      "produced_in": [ "glassmaker_house", "glass_workshop" ],
+      "resources": { "fine_clear_glass": 20 },
+      "result": { "branded_glass": 10 },
+      "time": 8.0,
+      "unlock_tech": "glassblowing",
+      "description": "Refines clear glass into the city's finest glass."
+    },
+    {
+      "id": "branded_glassware",
+      "name": "Branded Glassware",
+      "produced_in": [ "glassmaker_house", "glass_workshop" ],
+      "resources": { "branded_glass": 20 },
+      "result": { "branded_glassware": 10 },
+      "time": 6.0,
+      "unlock_tech": "glassmaking",
+      "description": "Shapes the city's named glass into branded tableware."
+    },
+    {
       "id": "glass_bottle",
       "name": "Glass Bottle",
       "produced_in": [ "glassmaker_house", "glass_workshop" ],
