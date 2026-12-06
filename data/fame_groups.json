@@ -124,6 +124,36 @@
       }
     },
     {
+      "id": "silk_clothing",
+      "product_group": "silk_clothing_goods",
+      "icon": "silk_clothes.png",
+      "reputation": {
+        "id": "silk_clothes_challenge",
+        "threshold": 200,
+        "trigger": "sell",
+        "reward": { "type": "trade_price", "value": 0.10 }
+      },
+      "brand": {
+        "id": "silk_clothes_challenge",
+        "threshold": 500,
+        "trigger": "sell",
+        "min_quality": "fine",
+        "reward": [
+          { "type": "brand_product", "product": "satin" },
+          { "type": "brand_product", "product": "branded_silk_clothes" }
+        ]
+      },
+      "challenge": {
+        "id": "silk_challenge",
+        "threshold": 1000,
+        "trigger": "sell",
+        "min_quality": "exceptional",
+        "name": "Silk Clothes the Towns Ask for by Name",
+        "description": "A thousand units of exceptional silk clothes, ordinary or branded, sold to the towns earn the city a name for its silks.",
+        "reward": { "type": "specialization", "id": "silk_specialization" }
+      }
+    },
+    {
       "id": "weapons",
       "product_group": "weapons_goods",
       "icon": "steel_weapons.png",

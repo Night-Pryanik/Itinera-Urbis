@@ -133,6 +133,16 @@
       "icon": "sea_silk_clothes.png"
     },
     {
+      "id": "branded_silk_clothes",
+      "price": 170,
+      "name": "Satin Clothes \"<city_name>\"",
+      "type": "product",
+      "category": "clothes",
+      "brand_of": "silk_clothes",
+      "unlock_tech": "sericulture",
+      "icon": "silk_clothes.png"
+    },
+    {
       "id": "vegetable_oil",
       "price": 10,
       "name": "Vegetable Oil",

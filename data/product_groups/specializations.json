@@ -34,6 +34,11 @@
       "products": [ "leather_clothes", "morocco_leather_clothes", "branded_leather_clothes" ]
     },
     {
+      "id": "silk_clothing_goods",
+      "name": "Silk Clothes",
+      "products": [ "silk_clothes", "branded_silk_clothes" ]
+    },
+    {
       "id": "cheese_goods",
       "name": "Cheese",
       "products": [ "cheese", "aged_cheese" ]

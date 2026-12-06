@@ -207,6 +207,18 @@
       ]
     },
     {
+      "id": "silk_specialization",
+      "name": "Silk",
+      "full_name": "Specialization of silk",
+      "description": "The silk clothes of the city are asked for by name. All clothes bring more, and its workshops produce them faster.",
+      "icon": "silk.png",
+      "unlock": { "type": "challenge", "id": "silk_challenge" },
+      "bonuses": [
+        { "type": "trade_sell_price", "value": 0.15, "products": ["@clothes"] },
+        { "type": "building_production", "value": 0.20, "products": ["@clothes"] }
+      ]
+    },
+    {
       // The branch of the smiths is a branch of blades, not of the bar: the fame that earns it is the
       // fame of the weapons the city sells, and its bonus reaches the weapons of every metal the
       // forge knows — the iron it learned first and the watered steel it learned last.

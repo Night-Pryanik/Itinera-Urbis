@@ -228,6 +228,17 @@
       "special_yield": { "science": 3 }
     },
     {
+      // The brand good of the silk line — see the comment at cashmere in
+      // data/products/materials.json.
+      "id": "satin",
+      "price": 120,
+      "name": "Satin \"<city_name>\"",
+      "type": "product",
+      "category": "material",
+      "brand_of": "silk_clothes",
+      "icon": "silk.png"
+    },
+    {
       "id": "alunite", "price": 5,
       "name": "Alunite",
       "type": "product",

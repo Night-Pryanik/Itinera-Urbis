@@ -266,6 +266,27 @@
       "description": "Makes delicate garments from lustrous sea silk."
     },
     {
+      "id": "satin",
+      "name": "Satin",
+      "produced_in": [ "silk_maker_house" ],
+      "resources": { "silk": 20 },
+      "result": { "satin": 10 },
+      "time": 6.0,
+      "unlock_tech": "sericulture",
+      "description": "Weaves fine silk into lustrous satin."
+    },
+    {
+      "id": "branded_silk_clothes",
+      "name": "Branded Silk Clothes",
+      "produced_in": [ "weaver_house", "weaver_workshop" ],
+      "resources": { "satin": 20 },
+      "result": { "branded_silk_clothes": 10 },
+      "extra_kinds": ["dye"],
+      "time": 5.0,
+      "unlock_tech": "sericulture",
+      "description": "Sews branded clothes from the city's finest satin."
+    },
+    {
       "id": "leather_clothes",
       "name": "Leather Clothes",
       "produced_in": [ "leatherworker_house", "leatherworker_workshop" ],

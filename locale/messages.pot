@@ -5478,6 +5478,10 @@ msgid "Scribes and scholars turn written material into knowledge that speeds up 
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Sews branded clothes from the city's finest satin."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Sews branded clothes from the city's renowned leather."
 msgstr ""
 
@@ -5662,6 +5666,10 @@ msgid "Weaves durable carpets from wool or plant fibers."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Weaves fine silk into lustrous satin."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Weaves heavy sailcloth from plant fibers on a hand loom."
 msgstr ""
 
@@ -5751,6 +5759,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Branded Leather Clothes"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Branded Silk Clothes"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -6486,6 +6498,10 @@ msgid "Sapphire Jewelry"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Satin"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Science"
 msgstr ""
 
@@ -6806,6 +6822,10 @@ msgid "A thousand units of exceptional leather, morocco leather or branded leath
 msgstr ""
 
 msgctxt "fame_groups.challenge.description"
+msgid "A thousand units of exceptional silk clothes, ordinary or branded, sold to the towns earn the city a name for its silks."
+msgstr ""
+
+msgctxt "fame_groups.challenge.description"
 msgid "A thousand units of exceptional wool clothes, ordinary or branded, sold to the towns earn the city a name for its wool."
 msgstr ""
 
@@ -6827,6 +6847,10 @@ msgstr ""
 
 msgctxt "fame_groups.challenge.name"
 msgid "Leather Clothes the Towns Ask for by Name"
+msgstr ""
+
+msgctxt "fame_groups.challenge.name"
+msgid "Silk Clothes the Towns Ask for by Name"
 msgstr ""
 
 msgctxt "fame_groups.challenge.name"
@@ -7423,6 +7447,10 @@ msgstr ""
 
 msgctxt "product_groups.name"
 msgid "Shell Materials"
+msgstr ""
+
+msgctxt "product_groups.name"
+msgid "Silk Clothes"
 msgstr ""
 
 msgctxt "product_groups.name"
@@ -9754,6 +9782,14 @@ msgid "Sapphire Jewelry"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Satin \"<city_name>\""
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Satin Clothes \"<city_name>\""
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Science"
 msgstr ""
 
@@ -10270,6 +10306,10 @@ msgid "The leather, morocco leather and branded leather clothes of the city are 
 msgstr ""
 
 msgctxt "specializations.description"
+msgid "The silk clothes of the city are asked for by name. All clothes bring more, and its workshops produce them faster."
+msgstr ""
+
+msgctxt "specializations.description"
 msgid "The wool clothes of the city are asked for by name. All clothes bring more, and its workshops produce them faster."
 msgstr ""
 
@@ -10299,6 +10339,10 @@ msgstr ""
 
 msgctxt "specializations.full_name"
 msgid "Specialization of leather"
+msgstr ""
+
+msgctxt "specializations.full_name"
+msgid "Specialization of silk"
 msgstr ""
 
 msgctxt "specializations.full_name"
@@ -10359,6 +10403,10 @@ msgstr ""
 
 msgctxt "specializations.name"
 msgid "Science"
+msgstr ""
+
+msgctxt "specializations.name"
+msgid "Silk"
 msgstr ""
 
 msgctxt "specializations.name"
