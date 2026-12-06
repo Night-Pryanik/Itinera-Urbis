@@ -148,6 +148,30 @@
       "wood_yield": 10,
       "icons": [ "swamp_forest_sparse_1.png", "swamp_forest_sparse_2.png", "swamp_forest_sparse_3.png" ]
     },
+
+    // --- THE FLOODED FORESTS -------------------------------------------------
+    // The forests of the river floodplains (data/terrains/terrains.json → the
+    // family "floodplain"). They survive the seasonal flood and grow in a
+    // waterlogged soil, so they give NO timber: a forest plot cannot be built on
+    // them (see MapHelpers.can_build_lumberjack_hut), and the description tells
+    // the player why. They carry no wood_yield on purpose — a yield would offer
+    // the lumberjack's camp, which has to be rejected with an explanation instead.
+    {
+      "id": "flooded_forest",
+      "name": "Flooded Forest",
+      "color": [ 46, 128, 72 ],
+      "move_cost_bonus": 0,
+      "description": "A forest that grows on the flooded river lowlands and is regularly submerged at high water. Its wood is unusable for logging — the trees stand in the water and are cut as easily as the reeds.",
+      "icons": [ "flooded_forest_1.png", "flooded_forest_2.png", "flooded_forest_3.png" ]
+    },
+    {
+      "id": "flooded_forest_sparse",
+      "name": "Sparse Flooded Forest",
+      "color": [ 66, 138, 82 ],
+      "move_cost_bonus": 0,
+      "description": "A sparse forest on the flooded river lowlands, regularly submerged at high water. Its wood is unusable for logging — the trees stand in the water and are cut as easily as the reeds.",
+      "icons": [ "flooded_forest_sparse_1.png", "flooded_forest_sparse_2.png", "flooded_forest_sparse_3.png" ]
+    },
     {
       "id": "oasis",
       "name": "Oasis",

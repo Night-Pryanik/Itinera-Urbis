@@ -235,8 +235,11 @@ const RELIEF_FAMILIES := ["plain", "hill", "mountain"]
 
 # The families that are not a relief: the wetlands. The climate divides them into varieties too
 # (a tundra bog, a taiga bog, a carr, a reed bed for the swamp; a frozen mudflat and a reedy
-# shore for the marsh), and every rule that names "swamp" or "marsh" reaches all of its varieties.
-const WETLAND_FAMILIES := ["swamp", "marsh"]
+# shore for the marsh; the river floodplains as well), and every rule that names "swamp" or
+# "marsh" reaches all of its varieties. A floodplain is a wetland too: it is flat lowland along
+# a river that the river floods at high water, so it is not arable land until it is raised
+# (the raised_fields improvement).
+const WETLAND_FAMILIES := ["swamp", "marsh", "floodplain"]
 
 # The family of a terrain ("plain", "hill", "mountain", "swamp"), or an empty string for the water,
 # the marsh and the deserts, which are no variety of a family.

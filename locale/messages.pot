@@ -4444,8 +4444,20 @@ msgid_plural "buildings"
 msgstr[0] ""
 msgstr[1] ""
 
+msgctxt "covers.description"
+msgid "A forest that grows on the flooded river lowlands and is regularly submerged at high water. Its wood is unusable for logging — the trees stand in the water and are cut as easily as the reeds."
+msgstr ""
+
+msgctxt "covers.description"
+msgid "A sparse forest on the flooded river lowlands, regularly submerged at high water. Its wood is unusable for logging — the trees stand in the water and are cut as easily as the reeds."
+msgstr ""
+
 msgctxt "covers.name"
 msgid "Coral Reef"
+msgstr ""
+
+msgctxt "covers.name"
+msgid "Flooded Forest"
 msgstr ""
 
 msgctxt "covers.name"
@@ -4478,6 +4490,10 @@ msgstr ""
 
 msgctxt "covers.name"
 msgid "Salt Spring"
+msgstr ""
+
+msgctxt "covers.name"
+msgid "Sparse Flooded Forest"
 msgstr ""
 
 msgctxt "covers.name"
@@ -4533,6 +4549,10 @@ msgid "Coral Reef"
 msgstr ""
 
 msgctxt "covers.name_in_list"
+msgid "Flooded Forest"
+msgstr ""
+
+msgctxt "covers.name_in_list"
 msgid "Forest"
 msgstr ""
 
@@ -4562,6 +4582,10 @@ msgstr ""
 
 msgctxt "covers.name_in_list"
 msgid "Salt Spring"
+msgstr ""
+
+msgctxt "covers.name_in_list"
+msgid "Sparse Flooded Forest"
 msgstr ""
 
 msgctxt "covers.name_in_list"
@@ -6960,6 +6984,10 @@ msgctxt "improvements.flavor"
 msgid "Wherever grains were first domesticated — in the river valleys of South Asia, in the Americas, in the Near East — the same operation appeared: break the soil and return seed to it. A farm does not change the land; it gives a settled community a dependable way to work the food plants already growing there."
 msgstr ""
 
+msgctxt "improvements.flavor"
+msgid "Wherever rivers flood flat lowlands, farmers have thrown the soil into long, low beds between canals: the Andean waru waru by Lake Titicaca, the raised fields of the Bolivian savannas, the drained plots of New Guinea. The canals drain the beds in the wet season and water them in the dry, turning a waterlogged waste into dependable farmland."
+msgstr ""
+
 msgctxt "improvements.name"
 msgid "Apiary"
 msgstr ""
@@ -7014,6 +7042,10 @@ msgstr ""
 
 msgctxt "improvements.name"
 msgid "Quarry"
+msgstr ""
+
+msgctxt "improvements.name"
+msgid "Raised Fields"
 msgstr ""
 
 msgctxt "improvements.name"
@@ -10389,6 +10421,10 @@ msgid "Allows you to build peat pits on swamp bogs to cut and dry peat for domes
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Allows you to build raised fields — beds of earth raised above the flood in the river floodplains.\nCrops raised on land can be bred on them."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Allows you to build scriptoriums."
 msgstr ""
 
@@ -11121,6 +11157,10 @@ msgid "Where the alchemist sought a secret in the smoke of one vessel, the chemi
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "Wherever rivers flood flat lowlands, farmers have thrown the soil into long, low beds between canals, draining the fields in the wet season and watering them in the dry. The same technique is known from the Andean highlands to the Bolivian savannas and New Guinea."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "Wine was made from grapes: it was a drink for feasts and rituals, and it also kept the perishable grapes from spoiling."
 msgstr ""
 
@@ -11429,6 +11469,10 @@ msgid "Printing"
 msgstr ""
 
 msgctxt "technologies.name"
+msgid "Raised Fields"
+msgstr ""
+
+msgctxt "technologies.name"
 msgid "Road Administration"
 msgstr ""
 
@@ -11642,6 +11686,10 @@ msgstr ""
 
 msgctxt "terrains.name"
 msgid "Boreal, Plain"
+msgstr ""
+
+msgctxt "terrains.name"
+msgid "Floodplain"
 msgstr ""
 
 msgctxt "terrains.name"

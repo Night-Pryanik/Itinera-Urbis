@@ -493,7 +493,10 @@ func update_tooltip_text(row: int, col: int, tile_data: Array, city_row: int = 0
         child.free()
 
     _tooltip_text_label.text = text
-    render_products(products, _tooltip_products_container, false, _route_encyclopedia_link)
+    # Word wrap on: the extended block carries long descriptions (a flooded
+    # forest, a unique terrain) that must wrap inside the panel instead of
+    # pushing it past the screen edge.
+    render_products(products, _tooltip_products_container, true, _route_encyclopedia_link)
     _last_products_key = products_key
 
 
@@ -646,6 +649,19 @@ func _collect_hex_properties(row: int, col: int, tile_data: Array) -> Array:
 
     # An unexplored hex: we do not disclose the properties. The basic tooltip for it is also
     # silent — there is only the terrain and a hint about the scouting.
+
+    # The descriptions of the terrain and the cover (e.g. why a flooded forest
+    # cannot be logged) belong to the extended tooltip, not to the basic one.
+    var terrain_desc: String = str(GameData.terrains.get(str(tile.get("terrain", "")), {}).get("description", ""))
+    if terrain_desc != "":
+        lines.append(terrain_desc)
+    var cover_id := str(tile.get("cover", "none"))
+    var cover_desc: String = ""
+    if cover_id != "" and cover_id != "none":
+        cover_desc = str(GameData.covers.get(cover_id, {}).get("description", ""))
+    if cover_desc != "":
+        lines.append(cover_desc)
+
     var tile_quality = tile.get("quality", "")
     if tile_quality != "" and tile.improvement != null:
         lines.append(tr("Quality: %s (%s)") % [
@@ -736,7 +752,9 @@ func clear_extended_tooltip():
 # "it has changed" and would rebuild the container in vain (and after it the key would still
 # become outdated — the comparison would go against what is not drawn).
 func _render_extra_products(products: Array):
-    render_products(products, _tooltip_products_container, false, _route_encyclopedia_link)
+    # Word wrap on, like in update_tooltip_text: the extended block holds long
+    # descriptions that must wrap inside the panel.
+    render_products(products, _tooltip_products_container, true, _route_encyclopedia_link)
     _last_products_key = var_to_str(products)
 
 
@@ -808,10 +826,6 @@ func _build_text(row: int, col: int, tile_data: Array, _city_row: int = 0, _city
         text += "\n" + "\n".join(terr)
     var resource_text = _format_resource_label_for_text(res_id, res_name)
     text += tr("\nResource: %s") % resource_text
-
-    var terrain_desc = terrain_data.get("description", "")
-    if terrain_desc != "":
-        text += "\n%s" % terrain_desc
 
     var in_town_influence = bool(tile.get("in_town_influence", false))
     var imp_status = ""

@@ -282,7 +282,8 @@
       // it; an optional resource_id narrows it to a single crop. Chinampas raise
       // the yield of every crop they grow: the constant moisture and the fertile
       // mud give several harvests a year, so the beds outproduce dryland farms.
-      { "improvement_id": "chinampa", "production_multiplier": 1.2 }
+      { "improvement_id": "chinampa", "production_multiplier": 1.2 },
+      { "improvement_id": "raised_fields", "production_multiplier": 1.15 }
     ]
   }
 }

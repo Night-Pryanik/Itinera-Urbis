@@ -529,6 +529,9 @@ const COVER_FIELDS := {
     "move_cost_bonus": LEAF,
     "wood_yield": LEAF,
     "fresh_water_source": LEAF,
+    # A short explanation shown in the hex tooltip (so the player can tell a
+    # flooded forest, unusable for logging, from an ordinary one).
+    "description": LEAF,
     # The temperature belts the cover grows in (the values of ZONE_TEMPERATURES). A cover of the
     # water has no climate zone to bind it to a latitude, so it names the belts itself; a belt the
     # generator never rolls would silently keep the cover off the map.

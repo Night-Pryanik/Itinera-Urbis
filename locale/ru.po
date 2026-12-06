@@ -4442,9 +4442,21 @@ msgstr[0] "здание"
 msgstr[1] "здания"
 msgstr[2] "зданий"
 
+msgctxt "covers.description"
+msgid "A forest that grows on the flooded river lowlands and is regularly submerged at high water. Its wood is unusable for logging — the trees stand in the water and are cut as easily as the reeds."
+msgstr "Лес, растущий на затапливаемых речных низинах и регулярно уходящий под воду в половодье. Его древесина непригодна для лесозаготовки — деревья стоят в воде, и рубить их так же трудно, как тростник."
+
+msgctxt "covers.description"
+msgid "A sparse forest on the flooded river lowlands, regularly submerged at high water. Its wood is unusable for logging — the trees stand in the water and are cut as easily as the reeds."
+msgstr "Редкий лес на затапливаемых речных низинах, регулярно уходящий под воду в половодье. Его древесина непригодна для лесозаготовки — деревья стоят в воде, и рубить их так же трудно, как тростник."
+
 msgctxt "covers.name"
 msgid "Coral Reef"
 msgstr "Коралловый риф"
+
+msgctxt "covers.name"
+msgid "Flooded Forest"
+msgstr "Затапливаемый лес"
 
 msgctxt "covers.name"
 msgid "Forest"
@@ -4477,6 +4489,10 @@ msgstr "Тростник"
 msgctxt "covers.name"
 msgid "Salt Spring"
 msgstr "Солёный источник"
+
+msgctxt "covers.name"
+msgid "Sparse Flooded Forest"
+msgstr "Затапливаемое редколесье"
 
 msgctxt "covers.name"
 msgid "Sparse Forest"
@@ -4531,6 +4547,10 @@ msgid "Coral Reef"
 msgstr "коралловый риф"
 
 msgctxt "covers.name_in_list"
+msgid "Flooded Forest"
+msgstr "затапливаемый лес"
+
+msgctxt "covers.name_in_list"
 msgid "Forest"
 msgstr "лес"
 
@@ -4561,6 +4581,10 @@ msgstr "тростник"
 msgctxt "covers.name_in_list"
 msgid "Salt Spring"
 msgstr "солёный источник"
+
+msgctxt "covers.name_in_list"
+msgid "Sparse Flooded Forest"
+msgstr "затапливаемое редколесье"
 
 msgctxt "covers.name_in_list"
 msgid "Sparse Forest"
@@ -6958,6 +6982,10 @@ msgctxt "improvements.flavor"
 msgid "Wherever grains were first domesticated — in the river valleys of South Asia, in the Americas, in the Near East — the same operation appeared: break the soil and return seed to it. A farm does not change the land; it gives a settled community a dependable way to work the food plants already growing there."
 msgstr "Там, где зерновые были одомашнены впервые — в долинах Южной Азии, в Америке, на Ближнем Востоке — появлялась одна и та же операция: рыхлить землю и возвращать ей семена. Ферма не меняет ландшафт; она даёт оседлому сообществу надёжный способ возделывать пищевые растения, которые уже растут вокруг."
 
+msgctxt "improvements.flavor"
+msgid "Wherever rivers flood flat lowlands, farmers have thrown the soil into long, low beds between canals: the Andean waru waru by Lake Titicaca, the raised fields of the Bolivian savannas, the drained plots of New Guinea. The canals drain the beds in the wet season and water them in the dry, turning a waterlogged waste into dependable farmland."
+msgstr "Где бы реки ни заливали плоские низины, земледельцы сгребали землю в длинные невысокие гряды с канавами между ними: андийские вару-вару у озера Титикака, приподнятые поля боливийских саванн, осушенные участки Новой Гвинеи. Каналы осушали гряды во влажный сезон и орошали их в сухой, превращая заболоченную пустошь в надёжную пашню."
+
 msgctxt "improvements.name"
 msgid "Apiary"
 msgstr "Пасека"
@@ -7013,6 +7041,10 @@ msgstr "Плантация"
 msgctxt "improvements.name"
 msgid "Quarry"
 msgstr "Каменоломня"
+
+msgctxt "improvements.name"
+msgid "Raised Fields"
+msgstr "Приподнятые поля"
 
 msgctxt "improvements.name"
 msgid "Resort"
@@ -10387,6 +10419,10 @@ msgid "Allows you to build peat pits on swamp bogs to cut and dry peat for domes
 msgstr "Позволяет строить торфяные карьеры на болотах для добычи и сушки торфа на отопление домов и топку печей в мастерских."
 
 msgctxt "technologies.description"
+msgid "Allows you to build raised fields — beds of earth raised above the flood in the river floodplains.\nCrops raised on land can be bred on them."
+msgstr "Позволяет строить приподнятые поля — гряды земли, поднятые над паводком на речных поймах.\nНа них можно выращивать культуры, которые изначально росли на земле."
+
+msgctxt "technologies.description"
 msgid "Allows you to build scriptoriums."
 msgstr "Даёт возможность строить скриптории."
 
@@ -11119,6 +11155,10 @@ msgid "Where the alchemist sought a secret in the smoke of one vessel, the chemi
 msgstr "Там, где алхимик искал тайну в дыму одной реторты, химик взвешивал то, что клал в сосуд, и то, что из него выходило. Сера, сожжённая под влажным колоколом, давала купоросное масло, серная кислота начисто вытесняла дымящие спирты соли и селитры из простых солей, глина отдавала квасцы без алунитового камня, а выверенные доли поташа и свинца обращали стекло в прозрачный хрусталь. Вещество перестало быть загадкой сродства и стало ремеслом точных пропорций."
 
 msgctxt "technologies.flavor"
+msgid "Wherever rivers flood flat lowlands, farmers have thrown the soil into long, low beds between canals, draining the fields in the wet season and watering them in the dry. The same technique is known from the Andean highlands to the Bolivian savannas and New Guinea."
+msgstr "Где бы реки ни заливали плоские низины, земледельцы сгребали землю в длинные невысокие гряды с канавами между ними, осушая поля во влажный сезон и орошая их в сухой. Тот же приём известен от андийских высокогорий до боливийских саванн и Новой Гвинеи."
+
+msgctxt "technologies.flavor"
 msgid "Wine was made from grapes: it was a drink for feasts and rituals, and it also kept the perishable grapes from spoiling."
 msgstr "Вино делали из винограда — оно было важным напитком для праздников и ритуалов, а также помогало сохранить скоропортящиещиеся сорта винограда от порчи."
 
@@ -11427,6 +11467,10 @@ msgid "Printing"
 msgstr "Книгопечатание"
 
 msgctxt "technologies.name"
+msgid "Raised Fields"
+msgstr "Приподнятые поля"
+
+msgctxt "technologies.name"
 msgid "Road Administration"
 msgstr "Дорожное хозяйство"
 
@@ -11641,6 +11685,10 @@ msgstr "Бореаль, холмы"
 msgctxt "terrains.name"
 msgid "Boreal, Plain"
 msgstr "Бореаль, равнина"
+
+msgctxt "terrains.name"
+msgid "Floodplain"
+msgstr "Пойма"
 
 msgctxt "terrains.name"
 msgid "Freshwater Lake"
