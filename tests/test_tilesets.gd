@@ -68,7 +68,7 @@ const VANILLA_TYPES := {
     "beach_1.png": "terrains",
     "farm.png": "improvements",
     "clear_forest.png": "special_actions",
-    "road.svg": "special_actions",
+    "road.png": "special_actions",
     "coin_stack.png": "misc",
     "dice.svg": "misc"
 }
