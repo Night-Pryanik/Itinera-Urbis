@@ -919,31 +919,69 @@ static func can_breed_resource_by(res_id: String, improvement_id: String) -> boo
 
 ## The improvements on which the resource can be bred on this particular hex: the
 ## ones listed in the resource's improved_by whose own placement rules the hex
-## satisfies, and only if the resource itself fits the hex.
+## satisfies. A chinampa carries land crops onto lake water, so its own placement
+## rule replaces the crop's terrain gate; every other improvement still requires
+## the crop to fit the hex terrain.
 static func get_breeding_improvements_for_tile(res_id: String, tile: Dictionary,
         row: int, col: int, tile_data: Array, map_rows: int, map_cols: int) -> Array:
     var out := []
-    if not can_breed_resource_on_tile(res_id, tile):
+    if not can_breed_resource(res_id):
         return out
     for imp_id in get_improvements_for_resource(res_id):
-        if is_improvement_placable(imp_id, tile, row, col, tile_data, map_rows, map_cols):
-            out.append(imp_id)
+        if not is_improvement_placable(imp_id, tile, row, col, tile_data, map_rows, map_cols):
+            continue
+        if imp_id != "chinampa" and imp_id != "raised_fields" \
+                and not can_breed_resource_on_tile(res_id, tile):
+            continue
+        out.append(imp_id)
     return out
 
+## Whether the crop can be bred through the given improvement on this hex: the
+## ordinary terrain gate applies, except for a chinampa, which grows land crops on
+## lake water and therefore is not bound by the crop's native terrain, and a
+## raised_fields, which grow them on wetlands.
+static func can_breed_resource_for_improvement(res_id: String, imp_id: String, tile: Dictionary) -> bool:
+    if not can_breed_resource(res_id):
+        return false
+    if imp_id == "chinampa" or imp_id == "raised_fields":
+        return true
+    return can_breed_resource_on_tile(res_id, tile)
+
 ## Whether the improvement can stand on this hex given its own placement rules
-## (a farm stands anywhere the crop fits; a chinampa needs a freshwater shore).
+## (a farm stands anywhere the crop fits; a chinampa needs a lake shore; a
+## raised_fields need a river floodplain; a dam needs a floodplain too). An
+## improvement also needs its layer's slot to be free: an ordinary improvement
+## needs the first slot, a second-layer one (a dam) the second slot.
 static func is_improvement_placable(imp_id: String, tile: Dictionary,
         row: int, col: int, tile_data: Array, map_rows: int, map_cols: int) -> bool:
+    if tile == null:
+        return false
+    var layer := int(GameData.improvements.get(imp_id, {}).get("layer", 1))
+    if layer == 2:
+        # The second layer is a single slot for a point improvement (a dam). An
+        # aqueduct is NOT stored here — it is a network of sections on its own
+        # flag, so it never occupies this slot and always coexists with a dam.
+        if tile.get("second_improvement", null) != null:
+            return false
+    else:
+        if tile.get("improvement", null) != null:
+            return false
     if imp_id == "chinampa":
         return can_build_chinampa(tile_data, row, col, map_rows, map_cols, tile)
+    if imp_id == "raised_fields":
+        return can_build_raised_fields(tile_data, row, col, map_rows, map_cols, tile)
+    if layer == 2:
+        return can_build_dam(tile_data, row, col, map_rows, map_cols, tile)
     return true
 
-## Whether a chinampa can be built on the hex: dry land with a neighbouring
-## freshwater lake. Chinampas are raised on empty hexes next to fresh water, so
-## the hex must carry no resource, no bred crop and no improvement.
+## Whether a chinampa can be built on the hex: a freshwater-lake hex standing at
+## the shore — that is, adjacent to land, not in the middle of the lake. It must
+## carry no resource, no bred crop and no improvement.
 static func can_build_chinampa(tile_data: Array, row: int, col: int,
         map_rows: int, map_cols: int, tile: Dictionary) -> bool:
     if tile == null:
+        return false
+    if str(tile.get("terrain", "")) != "lake":
         return false
     if tile.get("resource", null) != null or tile.get("crop_bred", null) != null:
         return false
@@ -951,14 +989,45 @@ static func can_build_chinampa(tile_data: Array, row: int, col: int,
         return false
     if row < 0 or row >= map_rows or col < 0 or col >= map_cols:
         return false
-    var terrain := str(tile.get("terrain", ""))
-    if is_mountain_terrain(terrain) or is_water_terrain(terrain):
-        return false
     for n in HexUtils.get_neighbors_odd_r(row, col, map_rows, map_cols):
         var nt = tile_data[n.row][n.col]
-        if nt != null and str(nt.get("terrain", "")) == "lake":
+        if nt != null and not is_water_terrain(str(nt.get("terrain", ""))):
             return true
     return false
+
+## Whether raised fields can be built on the hex: a river floodplain (a hex of
+## the family "floodplain" of any belt). Raised fields are beds thrown up in the
+## seasonally flooded lowland along a river — the floodplain itself is the only
+## place they exist on. They must carry no resource, no bred crop, no
+## improvement and no flooded forest: a stand of trees standing in the water
+## cannot be cleared for a field (it cannot be logged either), and the flooded
+## forest is the one cover the floodplain grows that blocks the ground.
+static func can_build_raised_fields(tile_data: Array, row: int, col: int,
+        map_rows: int, map_cols: int, tile: Dictionary) -> bool:
+    if tile == null:
+        return false
+    if GameData.terrain_family(str(tile.get("terrain", ""))) != "floodplain":
+        return false
+    if tile.get("resource", null) != null or tile.get("crop_bred", null) != null:
+        return false
+    if tile.get("improvement", null) != null:
+        return false
+    var cover_id := str(tile.get("cover", "none"))
+    if cover_id == "flooded_forest" or cover_id == "flooded_forest_sparse":
+        return false
+    return row >= 0 and row < map_rows and col >= 0 and col < map_cols
+
+## Whether a dam (a second-layer improvement) can be built on the hex: on a river
+## floodplain, which is the only kind of damp land a dam protects. The free-slot
+## check for the second layer lives in is_improvement_placable; here only the
+## terrain gate stands.
+static func can_build_dam(tile_data: Array, row: int, col: int,
+        map_rows: int, map_cols: int, tile: Dictionary) -> bool:
+    if tile == null:
+        return false
+    if GameData.terrain_family(str(tile.get("terrain", ""))) != "floodplain":
+        return false
+    return row >= 0 and row < map_rows and col >= 0 and col < map_cols
 
 ## --- The fullness of the livestock (time_to_mature) ---
 ## The resources with time_to_mature > 0 (the animals on the pastures) reach the

@@ -51,6 +51,9 @@ msgstr "\nСтроек: %d/%d (лимит = число жителей)"
 msgid "\nDemolish %s to build %s"
 msgstr "\nСнесите %s, чтобы построить %s"
 
+msgid "\nDike: %s"
+msgstr "\nДамба: %s"
+
 msgid "\nImprovement: %s%s"
 msgstr "\nУлучшение: %s%s"
 
@@ -627,9 +630,6 @@ msgstr "Бухты"
 msgid "Beach"
 msgstr "Пляж"
 
-msgid "Beaches"
-msgstr "Пляжи"
-
 msgid "Blacklist names a nonexistent entity"
 msgstr "Чёрный список называет несуществующую сущность"
 
@@ -782,6 +782,9 @@ msgstr "Отмена: %s"
 
 msgid "Cancelled %d units of %s from %s: the goods are back in the warehouse of the town and %d coins are back in the treasury."
 msgstr "Отменено %d ед. %s из %s: товар вернулся на склад городка, а %d монет — в казну."
+
+msgid "Cannot build %s here"
+msgstr "Нельзя построить %s здесь"
 
 msgid "Cannot build a road"
 msgstr "Дорогу построить нельзя"
@@ -1656,9 +1659,6 @@ msgstr "Озеро"
 msgid "Land around the city"
 msgstr "Земля вокруг города"
 
-msgid "Land next to the sea becomes a beach."
-msgstr "Земля рядом с морем становится пляжем."
-
 msgid "Language"
 msgstr "Язык"
 
@@ -2210,6 +2210,9 @@ msgstr "Действительно выйти из игры?\nНесохранё
 
 msgid "Really return to the main menu?\nUnsaved progress will be lost."
 msgstr "Действительно выйти в главное меню?\nНесохранённый прогресс будет потерян."
+
+msgid "Rebuild this improvement into its improved version"
+msgstr "Перестроить это улучшение в его улучшенную версию"
 
 msgid "Recall the scouts. No hex will be surveyed, paid coins will be refunded"
 msgstr "Отозвать разведчиков. Обследован не будет ни один гекс, оплаченные монеты вернутся"
@@ -3051,6 +3054,9 @@ msgstr "Улучшение этого здания уже идёт"
 msgid "This good already has a contract in the opposite direction. Close it first."
 msgstr "У этого товара уже есть контракт в обратном направлении. Сначала закройте его."
 
+msgid "This improvement has no available upgrade"
+msgstr "У этого улучшения нет доступного улучшения"
+
 msgid "This is a decorative town improvement — it cannot be modified"
 msgstr "Это декоративное улучшение городка — нельзя изменять"
 
@@ -3194,6 +3200,12 @@ msgstr "Улучшить дорогу от этого гекса до город
 
 msgid "Upgrade to"
 msgstr "Улучшить до"
+
+msgid "Upgrade to %s"
+msgstr "Улучшить до %s"
+
+msgid "Upgraded instantly to %s"
+msgstr "Мгновенно улучшено до %s"
 
 msgid "Upgraded: %s"
 msgstr "Улучшено: %s"
@@ -4439,13 +4451,33 @@ msgstr[0] "здание"
 msgstr[1] "здания"
 msgstr[2] "зданий"
 
+msgctxt "covers.description"
+msgid "A forest that grows on the flooded river lowlands and is regularly submerged at high water. It gives no timber and cannot be logged, but it can be cleared to open the ground for raised fields."
+msgstr "Лес, растущий на затапливаемых речных низинах и регулярно уходящий под воду в половодье. Он не даёт древесины, и рубить его нельзя, но его можно расчистить, чтобы открыть землю под приподнятые поля."
+
+msgctxt "covers.description"
+msgid "A salt-tolerant forest that grows along the tropical and subtropical coasts."
+msgstr "Солеустойчивый лес, растущий вдоль тропических и субтропических побережий."
+
+msgctxt "covers.description"
+msgid "A sparse forest on the flooded river lowlands, regularly submerged at high water. It gives no timber and cannot be logged, but it can be cleared to open the ground for raised fields."
+msgstr "Редкий лес на затапливаемых речных низинах, регулярно уходящий под воду в половодье. Он не даёт древесины, и рубить его нельзя, но его можно расчистить, чтобы открыть землю под приподнятые поля."
+
 msgctxt "covers.name"
 msgid "Coral Reef"
 msgstr "Коралловый риф"
 
 msgctxt "covers.name"
+msgid "Flooded Forest"
+msgstr "Затапливаемый лес"
+
+msgctxt "covers.name"
 msgid "Forest"
 msgstr "Лес"
+
+msgctxt "covers.name"
+msgid "Mangroves"
+msgstr "Мангровые леса"
 
 msgctxt "covers.name"
 msgid "Mineral Spring"
@@ -4474,6 +4506,10 @@ msgstr "Тростник"
 msgctxt "covers.name"
 msgid "Salt Spring"
 msgstr "Солёный источник"
+
+msgctxt "covers.name"
+msgid "Sparse Flooded Forest"
+msgstr "Затапливаемое редколесье"
 
 msgctxt "covers.name"
 msgid "Sparse Forest"
@@ -4528,8 +4564,16 @@ msgid "Coral Reef"
 msgstr "коралловый риф"
 
 msgctxt "covers.name_in_list"
+msgid "Flooded Forest"
+msgstr "затапливаемый лес"
+
+msgctxt "covers.name_in_list"
 msgid "Forest"
 msgstr "лес"
+
+msgctxt "covers.name_in_list"
+msgid "Mangroves"
+msgstr "мангровые леса"
 
 msgctxt "covers.name_in_list"
 msgid "Mineral Spring"
@@ -4558,6 +4602,10 @@ msgstr "тростник"
 msgctxt "covers.name_in_list"
 msgid "Salt Spring"
 msgstr "солёный источник"
+
+msgctxt "covers.name_in_list"
+msgid "Sparse Flooded Forest"
+msgstr "затапливаемое редколесье"
 
 msgctxt "covers.name_in_list"
 msgid "Sparse Forest"
@@ -6864,12 +6912,28 @@ msgid "Textile Plants"
 msgstr "Текстильные растения"
 
 msgctxt "groups.name"
+msgid "Vegetables"
+msgstr "Овощи"
+
+msgctxt "groups.name"
 msgid "Wool Animals"
 msgstr "Шерстяные животные"
 
 msgctxt "improvements.flavor"
+msgid "A bank of earth and sods piled across a floodplain holds back the river at high water. It is cheap to raise and easy to wash away, so it must be repaired often — a constant drain on the treasury while it stands."
+msgstr "Вал из земли и дёрна, насыпанный поперёк поймы, сдерживает реку в половодье. Его дёшево возвести и легко размывает, поэтому чинить его приходится часто — пока он стоит, это постоянная утечка из казны."
+
+msgctxt "improvements.flavor"
 msgid "A camp in the forest is among the first workshops of a settled community. Where a valuable tree grows, the camp takes that timber; where the forest is ordinary, it cuts wood by the density of the stand. It does not clear the land for good — it follows the forest as it regrows."
 msgstr "Стоянка в лесу — одна из первых мастерских оседлого сообщества. Там, где растёт ценное дерево, делянка берёт именно эту древесину; где лес обычный, она заготавливает лес по густоте насаждения. Она не расчищает землю навсегда — она следует за лесом, когда тот отрастает."
+
+msgctxt "improvements.flavor"
+msgid "A dam faced with dressed stone resists the flood far better than an earthen bank. It costs more to raise, but it needs repair far less often, easing the burden on the treasury."
+msgstr "Дамба, облицованная тёсаным камнем, держит паводок куда лучше земляного вала. Она дороже в возведении, но чинить её приходится гораздо реже, что облегчает бремя на казну."
+
+msgctxt "improvements.flavor"
+msgid "A dam of concrete is the firmest of the three: it holds the water back almost without upkeep, but raising it is a heavy work that asks for a late technology."
+msgstr "Бетонная дамба — самая прочная из трёх: она сдерживает воду почти без ухода, но её возведение — тяжёлый труд, требующий поздней технологии."
 
 msgctxt "improvements.flavor"
 msgid "A harbor is not a shelter for one ship but a claim on a whole body of water. Once the quay exists, every shoal and landing place on that lake or sea becomes reachable, and each body of water needs its own. The harbor itself needs no worker: it is the place from which other workers set out."
@@ -6951,6 +7015,10 @@ msgctxt "improvements.flavor"
 msgid "Wherever grains were first domesticated — in the river valleys of South Asia, in the Americas, in the Near East — the same operation appeared: break the soil and return seed to it. A farm does not change the land; it gives a settled community a dependable way to work the food plants already growing there."
 msgstr "Там, где зерновые были одомашнены впервые — в долинах Южной Азии, в Америке, на Ближнем Востоке — появлялась одна и та же операция: рыхлить землю и возвращать ей семена. Ферма не меняет ландшафт; она даёт оседлому сообществу надёжный способ возделывать пищевые растения, которые уже растут вокруг."
 
+msgctxt "improvements.flavor"
+msgid "Wherever rivers flood flat lowlands, farmers have thrown the soil into long, low beds between canals: the Andean waru waru by Lake Titicaca, the raised fields of the Bolivian savannas, the drained plots of New Guinea. The canals drain the beds in the wet season and water them in the dry, turning a waterlogged waste into dependable farmland."
+msgstr "Где бы реки ни заливали плоские низины, земледельцы сгребали землю в длинные невысокие гряды с канавами между ними: андийские вару-вару у озера Титикака, приподнятые поля боливийских саванн, осушенные участки Новой Гвинеи. Каналы осушали гряды во влажный сезон и орошали их в сухой, превращая заболоченную пустошь в надёжную пашню."
+
 msgctxt "improvements.name"
 msgid "Apiary"
 msgstr "Пасека"
@@ -6962,6 +7030,14 @@ msgstr "Чинампа"
 msgctxt "improvements.name"
 msgid "Clay Pit"
 msgstr "Глиняная яма"
+
+msgctxt "improvements.name"
+msgid "Concrete Dam"
+msgstr "Бетонная дамба"
+
+msgctxt "improvements.name"
+msgid "Earthen Dam"
+msgstr "Земляная дамба"
 
 msgctxt "improvements.name"
 msgid "Farm"
@@ -7008,6 +7084,10 @@ msgid "Quarry"
 msgstr "Каменоломня"
 
 msgctxt "improvements.name"
+msgid "Raised Fields"
+msgstr "Приподнятые поля"
+
+msgctxt "improvements.name"
 msgid "Resort"
 msgstr "Курорт"
 
@@ -7022,6 +7102,10 @@ msgstr "Содовый карьер"
 msgctxt "improvements.name"
 msgid "Spring Catchment"
 msgstr "Каптаж источника"
+
+msgctxt "improvements.name"
+msgid "Stone Dam"
+msgstr "Каменная дамба"
 
 msgctxt "improvements.name"
 msgid "Tar Pit"
@@ -9472,6 +9556,10 @@ msgid "Pumice"
 msgstr "Пемза"
 
 msgctxt "resources.name"
+msgid "Pumpkin"
+msgstr "Тыква"
+
+msgctxt "resources.name"
 msgid "Purple"
 msgstr "Пурпур"
 
@@ -10108,8 +10196,16 @@ msgid "Build Road"
 msgstr "Построить дорогу"
 
 msgctxt "special_actions.name"
+msgid "Clear Flooded Forest"
+msgstr "Расчистить затапливаемый лес"
+
+msgctxt "special_actions.name"
 msgid "Clear Forest"
 msgstr "Вырубка леса"
+
+msgctxt "special_actions.name"
+msgid "Demolish Dam"
+msgstr "Снести дамбу"
 
 msgctxt "special_actions.name"
 msgid "Demolish Improvement"
@@ -10374,6 +10470,10 @@ msgstr "Даёт возможность строить пастбища."
 msgctxt "technologies.description"
 msgid "Allows you to build peat pits on swamp bogs to cut and dry peat for domestic hearths and workshop kilns."
 msgstr "Позволяет строить торфяные карьеры на болотах для добычи и сушки торфа на отопление домов и топку печей в мастерских."
+
+msgctxt "technologies.description"
+msgid "Allows you to build raised fields — beds of earth raised above the flood in the river floodplains.\nCrops raised on land can be bred on them."
+msgstr "Позволяет строить приподнятые поля — гряды земли, поднятые над паводком на речных поймах.\nНа них можно выращивать культуры, которые изначально росли на земле."
 
 msgctxt "technologies.description"
 msgid "Allows you to build scriptoriums."
@@ -11108,6 +11208,10 @@ msgid "Where the alchemist sought a secret in the smoke of one vessel, the chemi
 msgstr "Там, где алхимик искал тайну в дыму одной реторты, химик взвешивал то, что клал в сосуд, и то, что из него выходило. Сера, сожжённая под влажным колоколом, давала купоросное масло, серная кислота начисто вытесняла дымящие спирты соли и селитры из простых солей, глина отдавала квасцы без алунитового камня, а выверенные доли поташа и свинца обращали стекло в прозрачный хрусталь. Вещество перестало быть загадкой сродства и стало ремеслом точных пропорций."
 
 msgctxt "technologies.flavor"
+msgid "Wherever rivers flood flat lowlands, farmers have thrown the soil into long, low beds between canals, draining the fields in the wet season and watering them in the dry. The same technique is known from the Andean highlands to the Bolivian savannas and New Guinea."
+msgstr "Где бы реки ни заливали плоские низины, земледельцы сгребали землю в длинные невысокие гряды с канавами между ними, осушая поля во влажный сезон и орошая их в сухой. Тот же приём известен от андийских высокогорий до боливийских саванн и Новой Гвинеи."
+
+msgctxt "technologies.flavor"
 msgid "Wine was made from grapes: it was a drink for feasts and rituals, and it also kept the perishable grapes from spoiling."
 msgstr "Вино делали из винограда — оно было важным напитком для праздников и ритуалов, а также помогало сохранить скоропортящиещиеся сорта винограда от порчи."
 
@@ -11416,6 +11520,10 @@ msgid "Printing"
 msgstr "Книгопечатание"
 
 msgctxt "technologies.name"
+msgid "Raised Fields"
+msgstr "Приподнятые поля"
+
+msgctxt "technologies.name"
 msgid "Road Administration"
 msgstr "Дорожное хозяйство"
 
@@ -11630,6 +11738,10 @@ msgstr "Бореаль, холмы"
 msgctxt "terrains.name"
 msgid "Boreal, Plain"
 msgstr "Бореаль, равнина"
+
+msgctxt "terrains.name"
+msgid "Floodplain"
+msgstr "Пойма"
 
 msgctxt "terrains.name"
 msgid "Freshwater Lake"

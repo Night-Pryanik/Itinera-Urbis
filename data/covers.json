@@ -133,6 +133,20 @@
       "icons": [ "reeds_1.png", "reeds_2.png", "reeds_3.png" ]
     },
     {
+      "id": "mangrove",
+      "name": "Mangroves",
+      "color": [ 46, 116, 74 ],
+      "move_cost_bonus": 0,
+      // The salt-tolerant forest of the warm coastal marsh (data/terrains/terrains.json → the
+      // pool of "warm_marsh"). Like the coral reef of the shallows it grows only in the warm
+      // belts; it clusters into stands along the shore instead of scattering into single hexes.
+      // The icons reuse the tropical-swamp art as a placeholder until mangrove art is supplied.
+      "description": "A salt-tolerant forest that grows along the tropical and subtropical coasts.",
+      "temperature_belts": [ "tropical", "subtropical" ],
+      "clusters": true,
+      "icons": [ "tropical_swamp_1.png", "tropical_swamp_2.png", "tropical_swamp_3.png" ]
+    },
+    {
       "id": "swamp_forest",
       "name": "Forest",
       "color": [ 34, 139, 34 ],
@@ -147,6 +161,30 @@
       "move_cost_bonus": 0,
       "wood_yield": 10,
       "icons": [ "swamp_forest_sparse_1.png", "swamp_forest_sparse_2.png", "swamp_forest_sparse_3.png" ]
+    },
+
+    // --- THE FLOODED FORESTS -------------------------------------------------
+    // The forests of the river floodplains (data/terrains/terrains.json → the
+    // family "floodplain"). They survive the seasonal flood and grow in a
+    // waterlogged soil, so they give NO timber: a forest plot cannot be built on
+    // them (see MapHelpers.can_build_lumberjack_hut), and the description tells
+    // the player why. They carry no wood_yield on purpose — a yield would offer
+    // the lumberjack's camp, which has to be rejected with an explanation instead.
+    {
+      "id": "flooded_forest",
+      "name": "Flooded Forest",
+      "color": [ 46, 128, 72 ],
+      "move_cost_bonus": 0,
+      "description": "A forest that grows on the flooded river lowlands and is regularly submerged at high water. It gives no timber and cannot be logged, but it can be cleared to open the ground for raised fields.",
+      "icons": [ "flooded_forest_1.png", "flooded_forest_2.png", "flooded_forest_3.png" ]
+    },
+    {
+      "id": "flooded_forest_sparse",
+      "name": "Sparse Flooded Forest",
+      "color": [ 66, 138, 82 ],
+      "move_cost_bonus": 0,
+      "description": "A sparse forest on the flooded river lowlands, regularly submerged at high water. It gives no timber and cannot be logged, but it can be cleared to open the ground for raised fields.",
+      "icons": [ "flooded_forest_sparse_1.png", "flooded_forest_sparse_2.png", "flooded_forest_sparse_3.png" ]
     },
     {
       "id": "oasis",

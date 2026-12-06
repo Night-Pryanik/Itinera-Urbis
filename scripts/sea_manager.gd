@@ -34,6 +34,29 @@ class_name SeaManager
 # from each other, and the chance can be changed globally with one point refactoring.
 const MARSH_CHANCE := 0.15
 
+# The shares of the coastline that keep their own relief instead of turning into a beach: a
+# mountain coast reads as a cliff, a hill as a rocky shore, a plain as a grassy shore and a
+# desert as a rocky one. Beaches stay the majority of every coast; these give the shore a
+# natural variety beyond sand and marsh.
+const MOUNTAIN_KEEP_CHANCE := 0.65
+const HILL_KEEP_CHANCE := 0.40
+const PLAIN_KEEP_CHANCE := 0.20
+const DESERT_KEEP_CHANCE := 0.55
+
+# Whether a coastal hex keeps the relief the Voronoi gave it instead of becoming a beach. Only
+# the dry, passable reliefs keep themselves; water and wetlands always fall back to a beach.
+static func _coast_keeps_relief(terrain_id: String) -> bool:
+    match terrain_id:
+        "mountain":
+            return randf() < MOUNTAIN_KEEP_CHANCE
+        "hill":
+            return randf() < HILL_KEEP_CHANCE
+        "plain":
+            return randf() < PLAIN_KEEP_CHANCE
+        "sandy_desert", "rocky_desert":
+            return randf() < DESERT_KEEP_CHANCE
+    return false
+
 
 # Returns the sea configuration chosen in the world settings of a new game
 # (CityData.world_sea; the fields are described in docs.md, "Seas and beaches").
@@ -110,9 +133,9 @@ static func apply_sea(tile_data: Array, rows: int, cols: int, city_row: int, cit
                 if shallow_mask[r][c]:
                     tile_data[r][c]["_is_shallow_sea"] = true
 
-    # The beach: land adjacent to the sea becomes a beach (beach).
-    if bool(cfg.get("beach", true)):
-        _apply_beach(tile_data, sea_mask, rows, cols)
+    # The beach: land adjacent to the sea becomes a beach. Beaches always form — the toggle was
+    # removed from the new-game settings, so no configuration turns them off.
+    _apply_beach(tile_data, sea_mask, rows, cols)
 
     return sea_mask
 
@@ -228,8 +251,15 @@ static func reapply_sea_mask(tile_data: Array) -> void:
                 tile["terrain"] = "shallow_sea" if tile.get("_is_shallow_sea", false) else "sea"
                 tile["cover"] = "none"
             elif tile.get("_is_beach", false):
-                tile["terrain"] = "beach"
-                tile["cover"] = "none"
+                # A beach is the default shore, but a solid relief may keep itself: mountains
+                # become cliffs, hills a rocky shore, a plain a grassy shore and a desert a
+                # rocky one. The kept relief keeps its climate variety, and its cover is rolled
+                # later like everywhere else (see _coast_keeps_relief).
+                if _coast_keeps_relief(str(tile.get("terrain", ""))):
+                    tile["_is_beach"] = false
+                else:
+                    tile["terrain"] = "beach"
+                    tile["cover"] = "none"
 
 
 # The bit mask of the water, as a flat array: the loops below read it for every sea hex and for

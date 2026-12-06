@@ -202,8 +202,13 @@ func init_tile_data(rows: int, cols: int) -> Array:
     # aqueduct — the second layer of improvements: the hex carries a section of
     # the aqueduct regardless of its ordinary improvement.
     # aqueduct_water — the city hex has been reached by the aqueduct.
+    # second_improvement — an improvement of the second layer (the data marks it
+    # with "layer": 2): a dam, for example. It stands on the hex alongside the
+    # ordinary improvement instead of replacing it.
     var empty_tile := {"terrain": "plain", "cover": "none", "resource": null,
-            "improvement": null, "fresh_water_spring": false,
+            "improvement": null, "second_improvement": null,
+            "pre_floodplain_terrain": "",
+            "fresh_water_spring": false,
             "aqueduct": false, "aqueduct_water": false}
     var tile_data := []
     tile_data.resize(rows)

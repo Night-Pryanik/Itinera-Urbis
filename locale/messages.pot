@@ -54,6 +54,9 @@ msgstr ""
 msgid "\nDemolish %s to build %s"
 msgstr ""
 
+msgid "\nDike: %s"
+msgstr ""
+
 msgid "\nImprovement: %s%s"
 msgstr ""
 
@@ -630,9 +633,6 @@ msgstr ""
 msgid "Beach"
 msgstr ""
 
-msgid "Beaches"
-msgstr ""
-
 msgid "Blacklist names a nonexistent entity"
 msgstr ""
 
@@ -784,6 +784,9 @@ msgid "Cancel: %s"
 msgstr ""
 
 msgid "Cancelled %d units of %s from %s: the goods are back in the warehouse of the town and %d coins are back in the treasury."
+msgstr ""
+
+msgid "Cannot build %s here"
 msgstr ""
 
 msgid "Cannot build a road"
@@ -1659,9 +1662,6 @@ msgstr ""
 msgid "Land around the city"
 msgstr ""
 
-msgid "Land next to the sea becomes a beach."
-msgstr ""
-
 msgid "Language"
 msgstr ""
 
@@ -2212,6 +2212,9 @@ msgid "Really exit the game?\nUnsaved progress will be lost."
 msgstr ""
 
 msgid "Really return to the main menu?\nUnsaved progress will be lost."
+msgstr ""
+
+msgid "Rebuild this improvement into its improved version"
 msgstr ""
 
 msgid "Recall the scouts. No hex will be surveyed, paid coins will be refunded"
@@ -3054,6 +3057,9 @@ msgstr ""
 msgid "This good already has a contract in the opposite direction. Close it first."
 msgstr ""
 
+msgid "This improvement has no available upgrade"
+msgstr ""
+
 msgid "This is a decorative town improvement — it cannot be modified"
 msgstr ""
 
@@ -3196,6 +3202,12 @@ msgid "Upgrade the road from this hex to the city to %s (%d units/sec per sectio
 msgstr ""
 
 msgid "Upgrade to"
+msgstr ""
+
+msgid "Upgrade to %s"
+msgstr ""
+
+msgid "Upgraded instantly to %s"
 msgstr ""
 
 msgid "Upgraded: %s"
@@ -4441,12 +4453,32 @@ msgid_plural "buildings"
 msgstr[0] ""
 msgstr[1] ""
 
+msgctxt "covers.description"
+msgid "A forest that grows on the flooded river lowlands and is regularly submerged at high water. It gives no timber and cannot be logged, but it can be cleared to open the ground for raised fields."
+msgstr ""
+
+msgctxt "covers.description"
+msgid "A salt-tolerant forest that grows along the tropical and subtropical coasts."
+msgstr ""
+
+msgctxt "covers.description"
+msgid "A sparse forest on the flooded river lowlands, regularly submerged at high water. It gives no timber and cannot be logged, but it can be cleared to open the ground for raised fields."
+msgstr ""
+
 msgctxt "covers.name"
 msgid "Coral Reef"
 msgstr ""
 
 msgctxt "covers.name"
+msgid "Flooded Forest"
+msgstr ""
+
+msgctxt "covers.name"
 msgid "Forest"
+msgstr ""
+
+msgctxt "covers.name"
+msgid "Mangroves"
 msgstr ""
 
 msgctxt "covers.name"
@@ -4475,6 +4507,10 @@ msgstr ""
 
 msgctxt "covers.name"
 msgid "Salt Spring"
+msgstr ""
+
+msgctxt "covers.name"
+msgid "Sparse Flooded Forest"
 msgstr ""
 
 msgctxt "covers.name"
@@ -4530,7 +4566,15 @@ msgid "Coral Reef"
 msgstr ""
 
 msgctxt "covers.name_in_list"
+msgid "Flooded Forest"
+msgstr ""
+
+msgctxt "covers.name_in_list"
 msgid "Forest"
+msgstr ""
+
+msgctxt "covers.name_in_list"
+msgid "Mangroves"
 msgstr ""
 
 msgctxt "covers.name_in_list"
@@ -4559,6 +4603,10 @@ msgstr ""
 
 msgctxt "covers.name_in_list"
 msgid "Salt Spring"
+msgstr ""
+
+msgctxt "covers.name_in_list"
+msgid "Sparse Flooded Forest"
 msgstr ""
 
 msgctxt "covers.name_in_list"
@@ -6866,11 +6914,27 @@ msgid "Textile Plants"
 msgstr ""
 
 msgctxt "groups.name"
+msgid "Vegetables"
+msgstr ""
+
+msgctxt "groups.name"
 msgid "Wool Animals"
 msgstr ""
 
 msgctxt "improvements.flavor"
+msgid "A bank of earth and sods piled across a floodplain holds back the river at high water. It is cheap to raise and easy to wash away, so it must be repaired often — a constant drain on the treasury while it stands."
+msgstr ""
+
+msgctxt "improvements.flavor"
 msgid "A camp in the forest is among the first workshops of a settled community. Where a valuable tree grows, the camp takes that timber; where the forest is ordinary, it cuts wood by the density of the stand. It does not clear the land for good — it follows the forest as it regrows."
+msgstr ""
+
+msgctxt "improvements.flavor"
+msgid "A dam faced with dressed stone resists the flood far better than an earthen bank. It costs more to raise, but it needs repair far less often, easing the burden on the treasury."
+msgstr ""
+
+msgctxt "improvements.flavor"
+msgid "A dam of concrete is the firmest of the three: it holds the water back almost without upkeep, but raising it is a heavy work that asks for a late technology."
 msgstr ""
 
 msgctxt "improvements.flavor"
@@ -6953,6 +7017,10 @@ msgctxt "improvements.flavor"
 msgid "Wherever grains were first domesticated — in the river valleys of South Asia, in the Americas, in the Near East — the same operation appeared: break the soil and return seed to it. A farm does not change the land; it gives a settled community a dependable way to work the food plants already growing there."
 msgstr ""
 
+msgctxt "improvements.flavor"
+msgid "Wherever rivers flood flat lowlands, farmers have thrown the soil into long, low beds between canals: the Andean waru waru by Lake Titicaca, the raised fields of the Bolivian savannas, the drained plots of New Guinea. The canals drain the beds in the wet season and water them in the dry, turning a waterlogged waste into dependable farmland."
+msgstr ""
+
 msgctxt "improvements.name"
 msgid "Apiary"
 msgstr ""
@@ -6963,6 +7031,14 @@ msgstr ""
 
 msgctxt "improvements.name"
 msgid "Clay Pit"
+msgstr ""
+
+msgctxt "improvements.name"
+msgid "Concrete Dam"
+msgstr ""
+
+msgctxt "improvements.name"
+msgid "Earthen Dam"
 msgstr ""
 
 msgctxt "improvements.name"
@@ -7010,6 +7086,10 @@ msgid "Quarry"
 msgstr ""
 
 msgctxt "improvements.name"
+msgid "Raised Fields"
+msgstr ""
+
+msgctxt "improvements.name"
 msgid "Resort"
 msgstr ""
 
@@ -7023,6 +7103,10 @@ msgstr ""
 
 msgctxt "improvements.name"
 msgid "Spring Catchment"
+msgstr ""
+
+msgctxt "improvements.name"
+msgid "Stone Dam"
 msgstr ""
 
 msgctxt "improvements.name"
@@ -9474,6 +9558,10 @@ msgid "Pumice"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Pumpkin"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Purple"
 msgstr ""
 
@@ -10110,7 +10198,15 @@ msgid "Build Road"
 msgstr ""
 
 msgctxt "special_actions.name"
+msgid "Clear Flooded Forest"
+msgstr ""
+
+msgctxt "special_actions.name"
 msgid "Clear Forest"
+msgstr ""
+
+msgctxt "special_actions.name"
+msgid "Demolish Dam"
 msgstr ""
 
 msgctxt "special_actions.name"
@@ -10375,6 +10471,10 @@ msgstr ""
 
 msgctxt "technologies.description"
 msgid "Allows you to build peat pits on swamp bogs to cut and dry peat for domestic hearths and workshop kilns."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Allows you to build raised fields — beds of earth raised above the flood in the river floodplains.\nCrops raised on land can be bred on them."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -11110,6 +11210,10 @@ msgid "Where the alchemist sought a secret in the smoke of one vessel, the chemi
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "Wherever rivers flood flat lowlands, farmers have thrown the soil into long, low beds between canals, draining the fields in the wet season and watering them in the dry. The same technique is known from the Andean highlands to the Bolivian savannas and New Guinea."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "Wine was made from grapes: it was a drink for feasts and rituals, and it also kept the perishable grapes from spoiling."
 msgstr ""
 
@@ -11418,6 +11522,10 @@ msgid "Printing"
 msgstr ""
 
 msgctxt "technologies.name"
+msgid "Raised Fields"
+msgstr ""
+
+msgctxt "technologies.name"
 msgid "Road Administration"
 msgstr ""
 
@@ -11631,6 +11739,10 @@ msgstr ""
 
 msgctxt "terrains.name"
 msgid "Boreal, Plain"
+msgstr ""
+
+msgctxt "terrains.name"
+msgid "Floodplain"
 msgstr ""
 
 msgctxt "terrains.name"

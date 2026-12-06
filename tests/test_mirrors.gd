@@ -70,6 +70,8 @@ func _test_recipe(gd: Node, city: Node, step: Dictionary) -> void:
     var expected_producers := [str(step["building"])]
     if rid == "silvered_mirror":
         expected_producers.append("chemical_workshop")
+    elif rid == "glass_mirror":
+        expected_producers.append("glass_workshop")
     _check(recipe.get("produced_in", []) == expected_producers, "the recipe keeps its buildings: " + rid)
     _check(str(recipe.get("unlock_tech", "")) == str(step["tech"]), "the recipe keeps its gate: " + rid)
     _check(int(recipe.get("result", {}).get(str(step["product"]), 0)) == 10,

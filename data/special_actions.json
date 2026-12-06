@@ -17,6 +17,24 @@
       "unlock_tech": "wood_processing"
     },
     {
+      // Clearing a flooded forest (flooded_forest / flooded_forest_sparse) from
+      // a floodplain. Unlike clear_forest this is NOT a logging action: the
+      // flooded forest gives no timber, so it is never cleared for a lumberjack's
+      // camp. It is cleared to open the ground for the raised fields (the tech
+      // raised_fields), which is the only improvement that may stand on a
+      // floodplain. The cover is removed, the terrain (the floodplain) stays.
+      "id": "clear_flooded_forest",
+      "name": "Clear Flooded Forest",
+      "action_type": "cover",
+      "icon": "clear_forest.png",
+      "source_cover": [ "flooded_forest", "flooded_forest_sparse" ],
+      "result_cover": "none",
+      // Clearing a flooded forest is harder than felling an ordinary one: the
+      // workers stand in the water, so the cost is above clear_forest's 22.
+      "work_cost": 28,
+      "unlock_tech": "raised_fields"
+    },
+    {
       // The universal action "Gather resource" for ANY one-off resources
       // (foraged food, native metal nuggets, etc.). Applicability is determined
       // NOT by the target_resource field but by the "one-off" flag of the
@@ -44,6 +62,19 @@
       "name": "Demolish Improvement",
       "action_type": "demolish",
       "icon": "demolish.svg",
+      "result_terrain": "dont_change",
+      "work_cost": 5
+    },
+    {
+      // Demolishing a SECOND-layer improvement (an improvement whose data record
+      // carries "layer": 2 — a dam, for example). It is a separate action from
+      // demolish_improvement so the player can remove a second-layer improvement
+      // without touching the ordinary one on the same hex.
+      "id": "demolish_second_improvement",
+      "name": "Demolish Dam",
+      "action_type": "demolish",
+      "icon": "demolish.svg",
+      "layer": 2,
       "result_terrain": "dont_change",
       "work_cost": 5
     },
@@ -132,13 +163,17 @@
       // segments are stored independently of the improvements of the hex.
       // The base is for ONE new section; the distance and the terrain of
       // the section are added by MapHelpers.get_improvement_work_cost.
+      // "layer": 2 marks it as a second-layer construction for the compatibility
+      // checks (it coexists with a dam on the same hex); it uses no slot — an
+      // aqueduct is a network of sections, not a single improvement on one hex.
       "id": "build_aqueduct",
       "name": "Build Aqueduct",
       "action_type": "aqueduct",
       "icon": "water_chain.png",
       "result_terrain": "dont_change",
       "work_cost": 14,
-      "unlock_tech": "concrete"
+      "unlock_tech": "concrete",
+      "layer": 2
     }
   ]
 }

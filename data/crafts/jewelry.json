@@ -89,7 +89,7 @@
     {
       "id": "glass_jewelry",
       "name": "Glass Jewelry",
-      "produced_in": [ "glassmaker_house" ],
+      "produced_in": [ "glassmaker_house", "glass_workshop" ],
       "resources": { "quartz_sand": 20, "soda": 10 },
       "result": { "glass_jewelry": 10 },
       "extra_kinds": ["ornamental_glass"],

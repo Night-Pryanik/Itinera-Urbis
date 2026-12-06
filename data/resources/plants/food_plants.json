@@ -44,7 +44,7 @@
       ],
       "allowed_climate_zones": [ "boreal_dry", "boreal_wet", "steppe", "prairie" ],
       "breeding": [ [ { "terrain": "sandy_desert" }, { "cover": "oasis" } ], [ { "terrain": "rocky_desert" }, { "cover": "oasis" } ] ],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "wheat": 11, "feed": 120 },
       "icon": "wheat.png",
       "color": [ 218, 165, 32 ]
@@ -62,7 +62,7 @@
         "none"
       ],
       "allowed_climate_zones": [ "boreal_dry", "boreal_wet", "steppe", "prairie" ],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "oats": 11, "feed": 120 },
       "icon": "oats.png",
       "color": [ 214, 210, 82 ]
@@ -82,7 +82,7 @@
       "allowed_climate_zones": [ "boreal_dry", "boreal_wet", "steppe", "prairie",
                                  "savanna_dry", "tropical_dry" ],
       "breeding": [ [ { "terrain": "sandy_desert" }, { "cover": "oasis" } ], [ { "terrain": "rocky_desert" }, { "cover": "oasis" } ] ],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "barley": 11, "feed": 120 },
       "icon": "barley.png",
       "color": [ 218, 184, 96 ]
@@ -102,7 +102,7 @@
       "allowed_climate_zones": [ "steppe", "savanna_dry", "savanna_wet",
                                  "tropical_dry", "tropical_wet" ],
       "breeding": [ [ { "terrain": "sandy_desert" }, { "cover": "oasis" } ], [ { "terrain": "rocky_desert" }, { "cover": "oasis" } ] ],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "millet": 11, "feed": 120 },
       "icon": "millet.png",
       "color": [ 240, 230, 140 ]
@@ -120,7 +120,7 @@
         "none"
       ],
       "allowed_climate_zones": [ "boreal_dry", "boreal_wet", "steppe", "prairie" ],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "rye": 11, "feed": 120 },
       "icon": "rye.png",
       "color": [ 160, 150, 100 ]
@@ -140,7 +140,7 @@
       "allowed_climate_zones": [ "prairie", "savanna_dry", "savanna_wet",
                                  "tropical_dry", "tropical_wet" ],
       "breeding": [ [ { "terrain": "sandy_desert" }, { "cover": "oasis" } ], [ { "terrain": "rocky_desert" }, { "cover": "oasis" } ] ],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "rice": 11, "feed": 120 },
       "icon": "rice.png",
       "color": [ 180, 220, 120 ],
@@ -160,7 +160,7 @@
       ],
       "allowed_climate_zones": [ "prairie", "savanna_dry", "savanna_wet",
                                  "tropical_dry", "tropical_wet" ],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "soybean": 11, "feed": 60 },
       "icon": "soybean.png",
       "color": [ 170, 190, 100 ]
@@ -178,7 +178,7 @@
         "none"
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "quinoa": 11, "feed": 80 },
       "icon": "quinoa.png",
       "color": [ 210, 150, 110 ]
@@ -196,7 +196,7 @@
         "none"
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "canihua": 11, "feed": 80 },
       "icon": "canihua.png",
       "color": [ 200, 140, 100 ]
@@ -214,7 +214,7 @@
         "none"
       ],
       "allowed_climate_zones": [ "boreal_dry", "boreal_wet", "steppe", "prairie" ],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "potato": 11, "feed": 40 },
       "icon": "potato.png",
       "color": [ 180, 160, 110 ]
@@ -232,7 +232,7 @@
         "none"
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "oca": 11, "feed": 40 },
       "icon": "oca.png",
       "color": [ 230, 160, 120 ]
@@ -252,7 +252,7 @@
       "allowed_climate_zones": [ "prairie", "savanna_dry", "savanna_wet",
                                  "tropical_dry", "tropical_wet" ],
       "breeding": [ [ { "terrain": "sandy_desert" }, { "cover": "oasis" } ], [ { "terrain": "rocky_desert" }, { "cover": "oasis" } ] ],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "corn": 11, "feed": 120 },
       "icon": "corn.png",
       "color": [ 240, 200, 50 ]
@@ -270,7 +270,7 @@
         "none"
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "yam": 11, "feed": 40 },
       "icon": "yam.png",
       "color": [ 160, 120, 80 ]
@@ -288,7 +288,7 @@
         "none"
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "cassava": 11, "feed": 40 },
       "icon": "cassava.png",
       "color": [ 180, 140, 100 ]
@@ -307,7 +307,7 @@
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
       "breeding": [ [ { "terrain": "sandy_desert" }, { "cover": "oasis" } ], [ { "terrain": "rocky_desert" }, { "cover": "oasis" } ] ],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "sorghum": 11, "feed": 120 },
       "icon": "sorghum.png",
       "color": [ 200, 130, 70 ]
@@ -326,7 +326,7 @@
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
       "breeding": [ [ { "terrain": "sandy_desert" }, { "cover": "oasis" } ], [ { "terrain": "rocky_desert" }, { "cover": "oasis" } ] ],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "amaranth": 11, "feed": 80 },
       "icon": "amaranth.png",
       "color": [ 180, 50, 50 ]
@@ -344,7 +344,7 @@
         "none"
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "teff": 11, "feed": 120 },
       "icon": "teff.png",
       "color": [ 150, 100, 50 ]
@@ -362,7 +362,7 @@
         "none"
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "taro": 11, "feed": 40 },
       "icon": "taro.png",
       "color": [ 140, 180, 140 ],
@@ -381,7 +381,7 @@
         "none"
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "maca": 11, "feed": 40 },
       "icon": "maca.png",
       "color": [ 200, 180, 100 ]
@@ -399,7 +399,7 @@
         "none"
       ],
       "allowed_climate_zones": [ "boreal_dry", "boreal_wet", "steppe", "prairie" ],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "buckwheat": 11, "feed": 120 },
       "icon": "buckwheat.png",
       "color": [ 160, 110, 70 ]
@@ -418,7 +418,7 @@
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
       "breeding": [ [ { "terrain": "sandy_desert" }, { "cover": "oasis" } ], [ { "terrain": "rocky_desert" }, { "cover": "oasis" } ] ],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "beans": 11, "feed": 60 },
       "icon": "beans.png",
       "color": [ 180, 100, 60 ]
@@ -437,7 +437,7 @@
       ],
       "allowed_climate_zones": ["savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet"],
       "breeding": [ [ { "terrain": "sandy_desert" }, { "cover": "oasis" } ], [ { "terrain": "rocky_desert" }, { "cover": "oasis" } ] ],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "cowpea": 11, "feed": 60 },
       "icon": "cowpea.png",
       "color": [ 170, 120, 80 ]
@@ -455,7 +455,7 @@
         "none"
       ],
       "allowed_climate_zones": [ "boreal_dry", "boreal_wet", "steppe", "prairie" ],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "peas": 11, "feed": 60 },
       "icon": "peas.png",
       "color": [ 120, 180, 80 ]
@@ -474,7 +474,7 @@
       ],
       "allowed_climate_zones": [ "steppe", "prairie", "savanna_dry" ],
       "breeding": [ [ { "terrain": "sandy_desert" }, { "cover": "oasis" } ], [ { "terrain": "rocky_desert" }, { "cover": "oasis" } ] ],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "lentils": 11, "feed": 60 },
       "icon": "lentils.png",
       "color": [ 160, 140, 80 ]
@@ -493,10 +493,32 @@
       ],
       "allowed_climate_zones": [ "steppe", "prairie", "savanna_dry" ],
       "breeding": [ [ { "terrain": "sandy_desert" }, { "cover": "oasis" } ], [ { "terrain": "rocky_desert" }, { "cover": "oasis" } ] ],
-      "improved_by": ["farm", "chinampa"],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
       "produces": { "chickpeas": 11, "feed": 60 },
       "icon": "chickpeas.png",
       "color": [ 200, 170, 100 ]
+    },
+    {
+      // Pumpkin: one of the "three sisters" of Mesoamerican farming (with corn and
+      // beans), a staple squash grown on farms and chinampas. It feeds the city as
+      // a food plant, and its vines and fruit are fodder besides.
+      "id": "pumpkin_field", "price": 3,
+      "name": "Pumpkin",
+      "type": "raw",
+      "category": "plants",
+      "group": "food_plants",
+      "subgroup": "vegetables",
+      "tech_required": "farming",
+      "allowed_terrain": [ "plain", "hill" ],
+      "allowed_cover": [
+        "none"
+      ],
+      "allowed_climate_zones": [ "prairie", "savanna_dry", "savanna_wet",
+                                 "tropical_dry", "tropical_wet" ],
+      "improved_by": ["farm", "chinampa", "raised_fields"],
+      "produces": { "pumpkin": 11, "feed": 40 },
+      "icon": "pumpkin.png",
+      "color": [ 230, 140, 40 ]
     },
     {
       "id": "pistachio_field", "price": 8,

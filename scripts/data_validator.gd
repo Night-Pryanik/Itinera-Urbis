@@ -384,6 +384,13 @@ const IMPROVEMENT_FIELDS := {
     "conducts_water": LEAF,
     "water_body_harbor": LEAF,
     "requires_harbor": LEAF,
+    # The layer of the improvement: 1 (the default) is the ordinary single slot;
+    # 2 is the second layer, an improvement that stands beside the ordinary one
+    # (a dam, for example).
+    "layer": LEAF,
+    # The improved version(s) this improvement upgrades into (an id or an array of
+    # ids — a dam, for example: earthen → stone → concrete).
+    "upgrades_into": LEAF,
     # The fixed output of an improvement per second (for example the entertainment of a
     # resort). An improvement with a non-empty additional_yield overrides the resource's own
     # "produces" in the production tick (see main_map/production.gd).
@@ -529,6 +536,9 @@ const COVER_FIELDS := {
     "move_cost_bonus": LEAF,
     "wood_yield": LEAF,
     "fresh_water_source": LEAF,
+    # A short explanation shown in the hex tooltip (so the player can tell a
+    # flooded forest, unusable for logging, from an ordinary one).
+    "description": LEAF,
     # The temperature belts the cover grows in (the values of ZONE_TEMPERATURES). A cover of the
     # water has no climate zone to bind it to a latitude, so it names the belts itself; a belt the
     # generator never rolls would silently keep the cover off the map.
@@ -573,6 +583,9 @@ const SPECIAL_ACTION_FIELDS := {
     "result_cover": LEAF,
     "work_cost": LEAF,
     "unlock_tech": LEAF,
+    # The layer of the improvement a special action works on (the demolition of a
+    # second-layer improvement targets "layer": 2, the ordinary one — 1).
+    "layer": LEAF,
 }
 
 const CONSUMPTION_MEMBER_FIELDS := {

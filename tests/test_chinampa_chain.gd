@@ -60,39 +60,42 @@ func _test_data(gd) -> void:
 
 
 func _test_placement(gd, mh) -> void:
-    # A tiny map: the centre is a plain, west is a freshwater lake, north is the sea.
+    # A tiny map: a lake strip runs down the middle; only its top hex touches the
+    # plain on the right, so that one is a shore, the lower ones are mid-lake.
     var tile_data := [
         [
             {"terrain": "sea", "cover": "none"},
-            {"terrain": "boreal_plain", "cover": "none"},
-            {"terrain": "boreal_plain", "cover": "none"},
-        ],
-        [
             {"terrain": "lake", "cover": "none"},
             {"terrain": "boreal_plain", "cover": "none"},
-            {"terrain": "boreal_plain", "cover": "none"},
         ],
         [
-            {"terrain": "boreal_plain", "cover": "none"},
-            {"terrain": "boreal_plain", "cover": "none"},
-            {"terrain": "boreal_plain", "cover": "none"},
+            {"terrain": "sea", "cover": "none"},
+            {"terrain": "lake", "cover": "none"},
+            {"terrain": "sea", "cover": "none"},
+        ],
+        [
+            {"terrain": "sea", "cover": "none"},
+            {"terrain": "lake", "cover": "none"},
+            {"terrain": "sea", "cover": "none"},
         ],
     ]
-    var plain: Dictionary = tile_data[1][1]
-    _check(mh.can_build_chinampa(tile_data, 1, 1, 3, 3, plain),
-            "a chinampa fits an empty plain next to a lake")
-    _check(not mh.can_build_chinampa(tile_data, 0, 0, 3, 3, tile_data[0][0]),
-            "the sea shore is not a place for a chinampa")
+    var shore_lake: Dictionary = tile_data[0][1]
+    _check(mh.can_build_chinampa(tile_data, 0, 1, 3, 3, shore_lake),
+            "a chinampa fits a lake hex at the shore")
+    _check(not mh.can_build_chinampa(tile_data, 2, 1, 3, 3, tile_data[2][1]),
+            "a mid-lake hex is not a place for a chinampa")
+    _check(not mh.can_build_chinampa(tile_data, 0, 2, 3, 3, tile_data[0][2]),
+            "dry land is not a place for a chinampa")
 
-    var with_resource: Dictionary = plain.duplicate()
+    var with_resource: Dictionary = shore_lake.duplicate()
     with_resource["resource"] = "wheat_field"
-    _check(not mh.can_build_chinampa(tile_data, 1, 1, 3, 3, with_resource),
+    _check(not mh.can_build_chinampa(tile_data, 0, 1, 3, 3, with_resource),
             "a chinampa needs an empty hex")
 
     var imps: Array = mh.get_breeding_improvements_for_tile(
-            "wheat_field", plain, 1, 1, tile_data, 3, 3)
-    _check("farm" in imps and "chinampa" in imps,
-            "wheat can be farmed or raised on a chinampa on a lake shore")
+            "wheat_field", shore_lake, 0, 1, tile_data, 3, 3)
+    _check("chinampa" in imps and not ("farm" in imps),
+            "on a lake shore wheat is raised on a chinampa, not a farm")
 
 
 func _test_modifier(city) -> void:

@@ -326,8 +326,73 @@
       "expansion_cost": 3,
       "work_cost_mult": 1.5,
       "icons": [ "warm_marsh_1.png", "warm_marsh_2.png", "warm_marsh_3.png" ],
-      // The warm marsh is a reedy shore.
-      "cover_chance": { "none": 50, "reeds": 50 }
+      // The warm marsh is a reedy shore; in the tropical and subtropical belts it also grows
+      // mangroves (the cover is belt-restricted, so the colder belts never roll them). The
+      // mangrove is a salt-tolerant coastal forest, like the coral reef of the warm shallows.
+      // The weights keep the mild-belt pool at half reeds, half bare, since the mangrove is
+      // filtered out there and only the two colder covers compete.
+      "cover_chance": { "none": 20, "reeds": 20, "mangrove": 60 }
+    },
+
+    // --- THE RIVER FLOODPLAINS: the floodplain of every belt ------------------
+    // A floodplain is a flat lowland along a river that the river floods at
+    // high water. Like the swamp and the marsh it is a family, not a relief
+    // placed by the Voronoi: it is created by the post-processing
+    // (_apply_floodplains) after the rivers are carved, so only the rivers
+    // that "flood" gain one. The climate turns the family into the variety of
+    // its belt, exactly as it does for the swamp.
+    // All the varieties are named "Floodplain" — like the swamps and the
+    // marshes, the name carries no zone.
+    {
+      "id": "tundra_floodplain",
+      "name": "Floodplain",
+      "family": "floodplain",
+      "color": [ 148, 158, 138 ],
+      "move_cost": 1,
+      "expansion_cost": 2,
+      "work_cost_mult": 1.0,
+      "icons": [ "tundra_floodplain_1.png", "tundra_floodplain_2.png", "tundra_floodplain_3.png" ],
+      // The frozen floodplain: bare, a little moss, no reed.
+      "cover_chance": { "none": 100 }
+    },
+    {
+      "id": "boreal_floodplain",
+      "name": "Floodplain",
+      "family": "floodplain",
+      "color": [ 138, 166, 118 ],
+      "move_cost": 1,
+      "expansion_cost": 2,
+      "work_cost_mult": 1.0,
+      "icons": [ "boreal_floodplain_1.png", "boreal_floodplain_2.png", "boreal_floodplain_3.png" ],
+      // The taiga floodplain: sedge meadows along the river, with a band of
+      // floodable taiga (the flooded forest) on the higher, drier banks.
+      "cover_chance": { "none": 70, "flooded_forest": 20, "flooded_forest_sparse": 10 }
+    },
+    {
+      "id": "temperate_floodplain",
+      "name": "Floodplain",
+      "family": "floodplain",
+      "color": [ 168, 186, 108 ],
+      "move_cost": 1,
+      "expansion_cost": 2,
+      "work_cost_mult": 1.0,
+      "icons": [ "temperate_floodplain_1.png", "temperate_floodplain_2.png", "temperate_floodplain_3.png" ],
+      // The mild-belt floodplain: rich grass over deep alluvial silt, gallery
+      // woods (the flooded forest) along the river.
+      "cover_chance": { "none": 60, "flooded_forest": 25, "flooded_forest_sparse": 15 }
+    },
+    {
+      "id": "tropical_floodplain",
+      "name": "Floodplain",
+      "family": "floodplain",
+      "color": [ 126, 176, 88 ],
+      "move_cost": 1,
+      "expansion_cost": 2,
+      "work_cost_mult": 1.0,
+      "icons": [ "tropical_floodplain_1.png", "tropical_floodplain_2.png", "tropical_floodplain_3.png" ],
+      // The warm floodplain: dense green with flooded forests, reed beds on the
+      // wetter edges.
+      "cover_chance": { "none": 45, "flooded_forest": 25, "flooded_forest_sparse": 15, "reeds": 15 }
     },
     {
       "id": "sea",

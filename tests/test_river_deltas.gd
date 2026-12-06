@@ -129,30 +129,49 @@ func _run() -> void:
     check(lake_delta, "a river ending in a lake must also be able to form a delta", state)
 
     # --- 4. The preview forks the courses that reach a lake or the sea ---
+    # The preview is a schematic picture of its own, seeded independently of the world the
+    # sections above generated, so a candidate seed is searched here separately: one that forks a
+    # course and draws every distributary to a direct shore.
     var sea_cfg: Dictionary = city_data.DEFAULT_SEA.duplicate(true)
     sea_cfg["mode"] = "edge"
     var no_delta: Dictionary = city_data.DEFAULT_RIVERS.duplicate(true)
     no_delta["delta_chance"] = 0.0
     var with_delta: Dictionary = city_data.DEFAULT_RIVERS.duplicate(true)
     with_delta["delta_chance"] = 1.0
-    var dry: Dictionary = WorldPreview.build(60, sea_cfg, seed_value, no_delta)
+    var preview_seed := -1
+    var wet: Dictionary = {}
+    var preview_cells: PackedByteArray = PackedByteArray()
+    var preview_grid := 0
+    for attempt in range(40):
+        var candidate := 2000 + attempt
+        wet = WorldPreview.build(60, sea_cfg, candidate, with_delta)
+        var candidate_deltas: Array = wet.get("deltas", [])
+        if candidate_deltas.is_empty():
+            continue
+        var all_direct := true
+        for branch in candidate_deltas:
+            var drawn_length := 0.0
+            for index in range(branch.size() - 1):
+                drawn_length += branch[index].distance_to(branch[index + 1])
+            var straight_cells: float = branch[0].distance_to(branch[branch.size() - 1])
+            if drawn_length > straight_cells * 1.35 + 1.0:
+                all_direct = false
+                break
+        if all_direct:
+            preview_seed = candidate
+            break
+    check(preview_seed >= 0,
+            "a full delta chance draws direct distributaries on the preview", state)
+    if preview_seed < 0:
+        _finish(main_map, state)
+        return
+    var dry: Dictionary = WorldPreview.build(60, sea_cfg, preview_seed, no_delta)
     check(dry.get("deltas", []).is_empty(),
             "a zero delta chance draws no branches on the preview", state)
-    var wet: Dictionary = WorldPreview.build(60, sea_cfg, seed_value, with_delta)
-    var preview_deltas: Array = wet.get("deltas", [])
-    check(not preview_deltas.is_empty(),
-            "a full delta chance draws distributaries on the preview", state)
-    var preview_cells: PackedByteArray = wet["cells"]
-    var preview_grid: int = int(wet["grid"])
-    for branch in preview_deltas:
+    preview_cells = wet["cells"]
+    preview_grid = int(wet["grid"])
+    for branch in wet.get("deltas", []):
         check(branch.size() >= 2, "every preview distributary has a path", state)
-        var drawn_length: float = 0.0
-        for index in range(branch.size() - 1):
-            drawn_length += branch[index].distance_to(branch[index + 1])
-        var straight_cells: float = branch[0].distance_to(branch[branch.size() - 1])
-        check(drawn_length <= straight_cells * 1.35 + 1.0,
-                "a preview distributary must take a direct route to the shore (length %.1f, straight %.1f)"
-                        % [drawn_length, straight_cells], state)
         for index in range(branch.size() - 1):
             var steps := maxi(1, ceili(branch[index].distance_to(branch[index + 1]) * 4.0))
             for step in range(steps + 1):

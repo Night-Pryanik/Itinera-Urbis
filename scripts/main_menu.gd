@@ -978,8 +978,6 @@ func _build_sea_settings(column: VBoxContainer):
     _add_sea_pair_row(column, "sides", tr("Edges with sea"),
             tr("How many map edges get a sea: from the minimum to the maximum. Zero leaves the map without a sea."),
             0, 4, both)
-    _add_sea_check_row(column, "beach", tr("Beaches"),
-            tr("Land next to the sea becomes a beach."), both)
     _add_sea_int_row(column, "max_sea_depth", tr("Maximum sea depth"),
             tr("How far the sea may reach from the map edge, in hexes, so that it does not eat the map."),
             1, 100, both)

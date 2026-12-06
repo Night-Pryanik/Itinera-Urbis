@@ -204,7 +204,7 @@
       // Smalt is specifically a potassium-cobalt silicate glass, tying the pigment to potash.
       "id": "smalt",
       "name": "Smalt",
-      "produced_in": [ "glassmaker_house", "dyer_house", "dyeing_workshop" ],
+      "produced_in": [ "glassmaker_house", "glass_workshop", "dyer_house", "dyeing_workshop" ],
       "resources": { "cobalt_ore": 10, "quartz_sand": 10, "potash": 10 },
       "result": { "smalt": 10 },
       "time": 7.0,

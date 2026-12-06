@@ -1,6 +1,6 @@
 {
   // IMPORTANT: the farm / pasture / farmstead / pigsty / beehive / vineyard /
-  // plantation improvements work in TWO modes (see docs.md, the section
+  // plantation / chinampa / raised_fields improvements work in TWO modes (see docs.md, the section
   // "Breeding animals and plants (crop_bred scheme)"):
   //   1) The hex ALREADY has a natural resource (the improved_by field points
   //      to this improvement in data/resources/*.json). The build keeps
@@ -58,8 +58,34 @@
       // upgrade over a farm.
       "maintenance_cost": 4.0,
       "unlock_tech": "chinampas",
+      // A chinampa stands on lake water, so no road reaches it; its produce is
+      // delivered like any other no_road improvement (fishing boats).
+      "no_road": true,
       "profession": "farmer",
       "flavor": "Chinampas turned the shallow edges of freshwater lakes into farmland: gardeners heaped mud and rotting vegetation on reed mats, anchored the plots with trees and worked them from small boats. The water kept the roots always moist, and the beds yielded crops several times a year without ever draining the lake."
+    },
+    {
+      // A raised field: a bed of earth and sods thrown up in a river floodplain,
+      // with a canal dug alongside it. It is a farm on a wetland — the same
+      // scheme as a chinampa, but only on an EMPTY floodplain hex (the placement
+      // gate is MapHelpers.can_build_raised_fields). The crops grown on it are
+      // the domesticated plants whose improved_by lists the raised_fields (see
+      // docs.md, "Breeding animals and plants (crop_bred scheme)"). The
+      // technique is known from many regions — the Andean waru waru, the raised
+      // fields of the Bolivian savannas, the drained plots of New Guinea.
+      "id": "raised_fields",
+      "name": "Raised Fields",
+      "icon": "raised_fields.png",
+      "color": [ 93, 130, 72 ],
+      "work_cost": 22,
+      // The upkeep is deliberately higher than the farm's (0.2): the raised
+      // fields' yield bonus (improvement_modifiers) is paid for with a running
+      // cost, so a drained wetland is a stronger but costlier place to grow
+      // food, not a free upgrade over a farm.
+      "maintenance_cost": 3.5,
+      "unlock_tech": "raised_fields",
+      "profession": "farmer",
+      "flavor": "Wherever rivers flood flat lowlands, farmers have thrown the soil into long, low beds between canals: the Andean waru waru by Lake Titicaca, the raised fields of the Bolivian savannas, the drained plots of New Guinea. The canals drain the beds in the wet season and water them in the dry, turning a waterlogged waste into dependable farmland."
     },
     {
       "id": "pasture",
@@ -350,6 +376,52 @@
       // this resort in spring_catchment.variants).
       "variants": [ "spring_catchment" ],
       "flavor": "Where a mineral spring rises, a town can either draw its water or build baths around it and make it a place of rest. The resort turns the spring into entertainment: guests bathe, rest and gather, and the healer tends the baths. It is the other way to use the spring, in place of a catchment."
+    },
+    {
+      // A dam is a SECOND-layer improvement (layer: 2): it stands on a floodplain
+      // beside the ordinary improvement instead of replacing it. It protects the
+      // hex from the river's flood, turning the floodplain back into the terrain
+      // it was before — a plain or a desert. Three tiers differ in how costly
+      // they are to keep: an earthen dam is washed out often, a stone one less,
+      // a concrete one almost never, so the high rate of the earthen dam
+      // simulates its frequent repair (see also the maintenance note in the
+      // header of this file).
+      "id": "earthen_dam",
+      "name": "Earthen Dam",
+      "icon": "earthen_dam.png",
+      "color": [ 130, 110, 80 ],
+      "layer": 2,
+      "work_cost": 30,
+      "maintenance_cost": 60.0,
+      "unlock_tech": "irrigation",
+      "no_worker": true,
+      "upgrades_into": "stone_dam",
+      "flavor": "A bank of earth and sods piled across a floodplain holds back the river at high water. It is cheap to raise and easy to wash away, so it must be repaired often — a constant drain on the treasury while it stands."
+    },
+    {
+      "id": "stone_dam",
+      "name": "Stone Dam",
+      "icon": "stone_dam.png",
+      "color": [ 110, 110, 118 ],
+      "layer": 2,
+      "work_cost": 50,
+      "maintenance_cost": 40.0,
+      "unlock_tech": "masonry",
+      "no_worker": true,
+      "upgrades_into": "concrete_dam",
+      "flavor": "A dam faced with dressed stone resists the flood far better than an earthen bank. It costs more to raise, but it needs repair far less often, easing the burden on the treasury."
+    },
+    {
+      "id": "concrete_dam",
+      "name": "Concrete Dam",
+      "icon": "concrete_dam.png",
+      "color": [ 120, 125, 132 ],
+      "layer": 2,
+      "work_cost": 70,
+      "maintenance_cost": 15.0,
+      "unlock_tech": "concrete",
+      "no_worker": true,
+      "flavor": "A dam of concrete is the firmest of the three: it holds the water back almost without upkeep, but raising it is a heavy work that asks for a late technology."
     }
   ]
 }

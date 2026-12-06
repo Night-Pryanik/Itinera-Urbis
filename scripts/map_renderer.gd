@@ -1116,6 +1116,14 @@ func _draw_hex_overlays(row: int, col: int):
         if _is_outpost_hex(row, col):
             _draw_outpost_flag(center)
 
+    # The second-layer improvement (a dam) is drawn in its own slot, below the
+    # ordinary one, so both can be seen on the same hex.
+    var second_imp = tile.get("second_improvement", null)
+    if second_imp != null and GameData.improvements.has(second_imp):
+        var second_icon: Dictionary = get_second_layer_improvement_icon_geometry(row, col)
+        if not second_icon.is_empty():
+            draw_improvement_icon(self, second_icon, true)
+
     # --- The icon of the town ---
     # It is drawn AFTER all the other overlays (the resource/the improvement/the drop of water),
     # in order to be over them - it is the "main" object on the hex, as is the city
@@ -1198,6 +1206,43 @@ func get_improvement_icon_geometry(row: int, col: int) -> Dictionary:
         icon_size = RESOURCE_ICON_SIZE
         fallback_radius = RESOURCE_ICON_SIZE / 3.0
     var imp_data: Dictionary = GameData.improvements.get(tile.improvement, {})
+    var texture: Texture2D = null
+    var icon_name: String = imp_data.get("icon", "")
+    if icon_name != "" and icon_textures.has(icon_name):
+        texture = icon_textures[icon_name]
+    var color := Color.WHITE
+    var has_color := false
+    if imp_data.has("color"):
+        var c = imp_data["color"]
+        color = Color(c[0] / 255.0, c[1] / 255.0, c[2] / 255.0)
+        has_color = true
+    return {
+        "center": center,
+        "pos": icon_pos,
+        "size": icon_size,
+        "radius": fallback_radius,
+        "texture": texture,
+        "color": color,
+        "has_color": has_color,
+    }
+
+# The geometry of the icon of a SECOND-layer improvement (a dam): it is drawn
+# below the ordinary improvement so both are visible on the same hex.
+func get_second_layer_improvement_icon_geometry(row: int, col: int) -> Dictionary:
+    var tile = tile_data[row][col]
+    var imp_id = tile.get("second_improvement", null)
+    if imp_id == null or not GameData.improvements.has(imp_id):
+        return {}
+    if row == main_map.city_row and col == main_map.city_col:
+        return {}
+    var in_influence: bool = tile.get("in_influence", false)
+    if not in_influence and not _is_outpost_hex(row, col):
+        return {}
+    var center = HexUtils.hex_center(row, col, main_map.HEX_RADIUS)
+    var icon_pos: Vector2 = center + Vector2(0, main_map.HEX_RADIUS * 0.45)
+    var icon_size: float = IMPROVEMENT_ICON_SIZE
+    var fallback_radius: float = IMPROVEMENT_ICON_SIZE / 2.5
+    var imp_data: Dictionary = GameData.improvements[imp_id]
     var texture: Texture2D = null
     var icon_name: String = imp_data.get("icon", "")
     if icon_name != "" and icon_textures.has(icon_name):

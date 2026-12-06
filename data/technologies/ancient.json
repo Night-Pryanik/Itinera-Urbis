@@ -20,6 +20,16 @@
       "flavor": "On the lakes of the highlands, gardeners raised beds of mud and reeds in the shallows, anchoring them with trees. These floating fields fed the city year-round and turned open water into farmland."
     },
     {
+      "id": "raised_fields",
+      "name": "Raised Fields",
+      "era": "ancient",
+      "science_cost": 3.0,
+      "icon": "raised_fields_tech.png",
+      "prerequisites": [ [ "farming" ] ],
+      "description": "Allows you to build raised fields — beds of earth raised above the flood in the river floodplains.\nCrops raised on land can be bred on them.",
+      "flavor": "Wherever rivers flood flat lowlands, farmers have thrown the soil into long, low beds between canals, draining the fields in the wet season and watering them in the dry. The same technique is known from the Andean highlands to the Bolivian savannas and New Guinea."
+    },
+    {
       "id": "mining",
       "name": "Mining",
       "era": "ancient",

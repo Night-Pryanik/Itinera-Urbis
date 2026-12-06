@@ -207,6 +207,13 @@ func _initialize_map():
     river_manager.generate_rivers(map_rows, map_cols, HEX_RADIUS, tile_data)
     river_manager.mark_river_edges(tile_data, map_rows, map_cols, HEX_RADIUS, river_manager.get_cached_graph())
 
+    # The floodplains along the rivers (the post-processing after the river
+    # system): every river turns the empty plains and deserts along its banks
+    # into floodplains. It runs after mark_river_edges, because it only has the
+    # river_edges to find the banks; it runs before the towns, so a town never
+    # sits on a floodplain.
+    _apply_floodplains()
+
     # --- The towns (the small settlements) ---
     # They are placed AFTER the rivers, so that river_edges have already been set and
     # are used as the points of attraction (priority 2). The number of the towns is chosen
@@ -270,6 +277,91 @@ func _mark_city_hex() -> void:
 
 func _ensure_city_valid_terrain() -> void:
     MapHelpers.ensure_city_valid_terrain(tile_data, city_row, city_col, map_rows, map_cols)
+
+# The post-processing that turns the empty plains and deserts along every river
+# into floodplains. A "system" is a set of river hexes connected by the water:
+# the rivers of the system share the river_edges, so a flood-fill over the river
+# hexes groups them. Every river floods — there is no roll, and the number of
+# floodplains is bounded only by how many suitable banks the rivers have.
+# Only the empty plain/desert hexes (no resource, no improvement) outside the
+# starting Influence Ring become floodplains, so the guaranteed starting farmland
+# and the towns are never touched.
+func _apply_floodplains() -> void:
+    var river_hexes := []
+    for r in range(map_rows):
+        for c in range(map_cols):
+            if tile_data[r][c].get("river_edges", []).size() > 0:
+                river_hexes.append({"row": r, "col": c})
+    if river_hexes.is_empty():
+        return
+
+    var seen := {}
+    for start in river_hexes:
+        var start_key := str(start.row) + "," + str(start.col)
+        if seen.has(start_key):
+            continue
+        # The flood-fill over the river hexes of one system.
+        var queue := [start]
+        seen[start_key] = true
+        var system: Array = []
+        while not queue.is_empty():
+            var cur = queue.pop_front()
+            system.append(cur)
+            for n in HexUtils.get_neighbors_odd_r(cur.row, cur.col, map_rows, map_cols):
+                var nkey := str(n.row) + "," + str(n.col)
+                if seen.has(nkey):
+                    continue
+                if tile_data[n.row][n.col].get("river_edges", []).size() == 0:
+                    continue
+                seen[nkey] = true
+                queue.append({"row": n.row, "col": n.col})
+        for river_hex in system:
+            for n in HexUtils.get_neighbors_odd_r(river_hex.row, river_hex.col, map_rows, map_cols):
+                _maybe_turn_to_floodplain(n.row, n.col)
+
+# Turns one hex into a floodplain of its climate zone if it is an empty plain
+# outside the starting Influence Ring. The floodplain keeps the zone's variety,
+# so it matches the belt the plain belonged to.
+func _maybe_turn_to_floodplain(row: int, col: int) -> void:
+    if row < 0 or row >= map_rows or col < 0 or col >= map_cols:
+        return
+    var tile = tile_data[row][col]
+    if tile == null:
+        return
+    if bool(tile.get("in_influence", false)):
+        return
+    var terrain_id := str(tile.get("terrain", ""))
+    var family := GameData.terrain_family(terrain_id)
+    # A plain (any belt) and a sandy or rocky desert may become a floodplain:
+    # the deserts are plains without vegetation, and a flood is as likely to
+    # cover them as it is a grass plain.
+    if family != "plain" and terrain_id != "sandy_desert" and terrain_id != "rocky_desert":
+        return
+    if tile.get("resource", null) != null or tile.get("crop_bred", null) != null:
+        return
+    if tile.get("improvement", null) != null:
+        return
+    if bool(tile.get("has_town", false)) or bool(tile.get("decorative", false)):
+        return
+    var zone_id := str(tile.get("climate", ""))
+    var floodplain_id := GameData.zone_terrain(zone_id, "floodplain")
+    if floodplain_id == "":
+        return
+    # Remember the terrain the floodplain replaced. A dam later restores it
+    # (a plain back to a plain, a desert back to a desert).
+    tile["pre_floodplain_terrain"] = terrain_id
+    tile["terrain"] = floodplain_id
+    # The cover is re-rolled for the new terrain: the plain's cover was chosen
+    # before the floodplain existed, and the floodplain has its own cover pool
+    # (flooded forests, reeds). Without the re-roll every floodplain would be a
+    # bare "none" cover.
+    var gen = load("res://scripts/map_generator.gd").new()
+    tile["cover"] = gen._roll_cover(tile)
+    gen.free()
+    # The landscape picture is baked into the hex (and the save), so it has to
+    # be re-picked for the new terrain — otherwise the floodplain is drawn as a
+    # flat coloured polygon instead of the texture of its belt.
+    _assign_terrain_icon(row, col)
 
 func _is_hex_irrigated(row: int, col: int) -> bool:
     return MapHelpers.is_hex_irrigated(row, col, tile_data, map_rows, map_cols)
