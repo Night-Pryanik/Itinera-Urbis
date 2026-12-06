@@ -121,7 +121,7 @@ func _ready():
                 # crop_bred — the id of a domesticated animal/plant which is bred
                 # on an empty hex (see docs.md, the section "Breeding of animals/plants").
                 # For the natural resources tile.resource remains.
-                var tile = {"terrain": "plain", "cover": "none", "climate": "", "resource": null, "crop_bred": null, "improvement": null, "decorative": false, "production_fractional_remainder": 0.0, "feed_fractional_remainder": 0.0, "herd_mature": false, "terrain_icon": "", "in_influence": false, "is_explored": false, "river_edges": [], "in_town_influence": false, "has_town": false, "road_built": false, "road_level": 1, "road_staged": false, "fresh_water_spring": false, "aqueduct": false, "aqueduct_water": false}
+                var tile = {"terrain": "plain", "cover": "none", "climate": "", "resource": null, "crop_bred": null, "improvement": null, "second_improvement": null, "pre_floodplain_terrain": "", "decorative": false, "production_fractional_remainder": 0.0, "feed_fractional_remainder": 0.0, "herd_mature": false, "terrain_icon": "", "in_influence": false, "is_explored": false, "river_edges": [], "in_town_influence": false, "has_town": false, "road_built": false, "road_level": 1, "road_staged": false, "fresh_water_spring": false, "aqueduct": false, "aqueduct_water": false}
                 if row < saved_tiles.size() and col < saved_tiles[row].size():
                     var saved = saved_tiles[row][col]
                     if not saved.is_empty():
@@ -146,6 +146,8 @@ func _ready():
                             tile["production_fractional_remainder"] = float(saved.get("production_fractional_remainder", 0.0))
                             tile["feed_fractional_remainder"] = float(saved.get("feed_fractional_remainder", 0.0))
                         tile["improvement"] = saved.get("improvement")
+                        tile["second_improvement"] = saved.get("second_improvement")
+                        tile["pre_floodplain_terrain"] = saved.get("pre_floodplain_terrain", "")
                         tile["decorative"] = bool(saved.get("decorative", false))
                         tile["quality"] = saved.get("quality", "")
                         tile["terrain_icon"] = saved.get("terrain_icon", "")

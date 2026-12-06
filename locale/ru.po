@@ -51,6 +51,9 @@ msgstr "\nСтроек: %d/%d (лимит = число жителей)"
 msgid "\nDemolish %s to build %s"
 msgstr "\nСнесите %s, чтобы построить %s"
 
+msgid "\nDike: %s"
+msgstr "\nДамба: %s"
+
 msgid "\nImprovement: %s%s"
 msgstr "\nУлучшение: %s%s"
 
@@ -2214,6 +2217,9 @@ msgstr "Действительно выйти из игры?\nНесохранё
 msgid "Really return to the main menu?\nUnsaved progress will be lost."
 msgstr "Действительно выйти в главное меню?\nНесохранённый прогресс будет потерян."
 
+msgid "Rebuild this improvement into its improved version"
+msgstr "Перестроить это улучшение в его улучшенную версию"
+
 msgid "Recall the scouts. No hex will be surveyed, paid coins will be refunded"
 msgstr "Отозвать разведчиков. Обследован не будет ни один гекс, оплаченные монеты вернутся"
 
@@ -3054,6 +3060,9 @@ msgstr "Улучшение этого здания уже идёт"
 msgid "This good already has a contract in the opposite direction. Close it first."
 msgstr "У этого товара уже есть контракт в обратном направлении. Сначала закройте его."
 
+msgid "This improvement has no available upgrade"
+msgstr "У этого улучшения нет доступного улучшения"
+
 msgid "This is a decorative town improvement — it cannot be modified"
 msgstr "Это декоративное улучшение городка — нельзя изменять"
 
@@ -3197,6 +3206,12 @@ msgstr "Улучшить дорогу от этого гекса до город
 
 msgid "Upgrade to"
 msgstr "Улучшить до"
+
+msgid "Upgrade to %s"
+msgstr "Улучшить до %s"
+
+msgid "Upgraded instantly to %s"
+msgstr "Мгновенно улучшено до %s"
 
 msgid "Upgraded: %s"
 msgstr "Улучшено: %s"
@@ -6899,8 +6914,20 @@ msgid "Wool Animals"
 msgstr "Шерстяные животные"
 
 msgctxt "improvements.flavor"
+msgid "A bank of earth and sods piled across a floodplain holds back the river at high water. It is cheap to raise and easy to wash away, so it must be repaired often — a constant drain on the treasury while it stands."
+msgstr "Вал из земли и дёрна, насыпанный поперёк поймы, сдерживает реку в половодье. Его дёшево возвести и легко размывает, поэтому чинить его приходится часто — пока он стоит, это постоянная утечка из казны."
+
+msgctxt "improvements.flavor"
 msgid "A camp in the forest is among the first workshops of a settled community. Where a valuable tree grows, the camp takes that timber; where the forest is ordinary, it cuts wood by the density of the stand. It does not clear the land for good — it follows the forest as it regrows."
 msgstr "Стоянка в лесу — одна из первых мастерских оседлого сообщества. Там, где растёт ценное дерево, делянка берёт именно эту древесину; где лес обычный, она заготавливает лес по густоте насаждения. Она не расчищает землю навсегда — она следует за лесом, когда тот отрастает."
+
+msgctxt "improvements.flavor"
+msgid "A dam faced with dressed stone resists the flood far better than an earthen bank. It costs more to raise, but it needs repair far less often, easing the burden on the treasury."
+msgstr "Дамба, облицованная тёсаным камнем, держит паводок куда лучше земляного вала. Она дороже в возведении, но чинить её приходится гораздо реже, что облегчает бремя на казну."
+
+msgctxt "improvements.flavor"
+msgid "A dam of concrete is the firmest of the three: it holds the water back almost without upkeep, but raising it is a heavy work that asks for a late technology."
+msgstr "Бетонная дамба — самая прочная из трёх: она сдерживает воду почти без ухода, но её возведение — тяжёлый труд, требующий поздней технологии."
 
 msgctxt "improvements.flavor"
 msgid "A harbor is not a shelter for one ship but a claim on a whole body of water. Once the quay exists, every shoal and landing place on that lake or sea becomes reachable, and each body of water needs its own. The harbor itself needs no worker: it is the place from which other workers set out."
@@ -6999,6 +7026,14 @@ msgid "Clay Pit"
 msgstr "Глиняная яма"
 
 msgctxt "improvements.name"
+msgid "Concrete Dam"
+msgstr "Бетонная дамба"
+
+msgctxt "improvements.name"
+msgid "Earthen Dam"
+msgstr "Земляная дамба"
+
+msgctxt "improvements.name"
 msgid "Farm"
 msgstr "Ферма"
 
@@ -7061,6 +7096,10 @@ msgstr "Содовый карьер"
 msgctxt "improvements.name"
 msgid "Spring Catchment"
 msgstr "Каптаж источника"
+
+msgctxt "improvements.name"
+msgid "Stone Dam"
+msgstr "Каменная дамба"
 
 msgctxt "improvements.name"
 msgid "Tar Pit"
@@ -10157,6 +10196,10 @@ msgstr "Расчистить затапливаемый лес"
 msgctxt "special_actions.name"
 msgid "Clear Forest"
 msgstr "Вырубка леса"
+
+msgctxt "special_actions.name"
+msgid "Demolish Dam"
+msgstr "Снести дамбу"
 
 msgctxt "special_actions.name"
 msgid "Demolish Improvement"

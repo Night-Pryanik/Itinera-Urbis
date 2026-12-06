@@ -347,6 +347,9 @@ func _maybe_turn_to_floodplain(row: int, col: int) -> void:
     var floodplain_id := GameData.zone_terrain(zone_id, "floodplain")
     if floodplain_id == "":
         return
+    # Remember the terrain the floodplain replaced. A dam later restores it
+    # (a plain back to a plain, a desert back to a desert).
+    tile["pre_floodplain_terrain"] = terrain_id
     tile["terrain"] = floodplain_id
     # The cover is re-rolled for the new terrain: the plain's cover was chosen
     # before the floodplain existed, and the floodplain has its own cover pool

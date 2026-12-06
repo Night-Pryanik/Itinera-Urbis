@@ -1609,6 +1609,38 @@ func is_no_worker_improvement(imp_id: String) -> bool:
         return false
     return improvements.get(imp_id, {}).get("no_worker", false)
 
+# Whether an improvement belongs to the SECOND layer of improvements: it stands on
+# a hex alongside the ordinary improvement instead of replacing it (the data marks
+# it with "layer": 2 — a dam, for example). A layer is any positive integer; the
+# first layer (the ordinary single-slot improvement) is the default.
+func is_second_layer_improvement(imp_id: String) -> bool:
+    if imp_id.is_empty() or imp_id == null:
+        return false
+    return int(improvements.get(imp_id, {}).get("layer", 1)) == 2
+
+# An improvement can be upgraded into a better version: the field
+# "upgrades_into" in data/improvements.json holds an id or an array of ids (a
+# dam: earthen → stone → concrete). The upgrade replaces the improvement on the
+# hex with the target version. Returns the declared targets that exist in the
+# data; the caller checks the technology.
+func get_improvement_upgrade_targets(imp_id: String) -> Array:
+    var field = improvements.get(imp_id, {}).get("upgrades_into", "")
+    var raw: Array = []
+    if field is Array:
+        for item in field:
+            var id := String(item)
+            if id != "" and not raw.has(id):
+                raw.append(id)
+    else:
+        var single := String(field)
+        if single != "":
+            raw.append(single)
+    var ids: Array = []
+    for id in raw:
+        if improvements.has(id) and not ids.has(id):
+            ids.append(id)
+    return ids
+
 # The human-readable name of the improvement by id (or the id itself, if the improvement is not
 # in the registry). The name is already translated by the data loader (data_loader.
 # _localize_display_fields), therefore an additional tr() is not needed here.

@@ -51,8 +51,21 @@ func _on_build_completed(row: int, col: int, imp_id: String, target_res_id = nul
             # the breeding lives exactly as long as the improvement costs.
             # Otherwise after the demolition the production cycle would start to "produce" a resource,
             # for which there is no improvement any more.
-            tile.improvement = null
-            tile.crop_bred = null
+            # The layer of the demolished improvement (the data names it in "layer",
+            # default 1) selects the slot: a second-layer improvement (a dam) is
+            # removed from its own slot, the ordinary one from tile.improvement.
+            var demolished_layer := int(sa.get("layer", 1))
+            if demolished_layer == 2:
+                tile.second_improvement = null
+                # The dam is gone: the river floods the lowland again, and the
+                # hex becomes a floodplain once more.
+                var floodplain_id := GameData.zone_terrain(str(tile.get("climate", "")), "floodplain")
+                if floodplain_id != "":
+                    tile.terrain = floodplain_id
+                    _assign_terrain_icon(row, col)
+            else:
+                tile.improvement = null
+                tile.crop_bred = null
             invalidate_improvement_index()
             # The herd disappears on the demolition — the accumulated occupancy is reset.
             tile["fill_time"] = 0.0
@@ -119,7 +132,21 @@ func _on_build_completed(row: int, col: int, imp_id: String, target_res_id = nul
 # "the road as a whole and for free".
 func _apply_improvement(row: int, col: int, imp_id: String, target_res_id = null) -> void:
     var tile = tile_data[row][col]
-    tile.improvement = imp_id
+    # An improvement of the second layer (the data marks it with "layer": 2 —
+    # a dam, for example) lives in its own slot alongside the ordinary one.
+    if GameData.is_second_layer_improvement(imp_id):
+        tile.second_improvement = imp_id
+        # A dam holds the river back and turns the floodplain back into the
+        # terrain it replaced (a plain back to a plain, a desert to a desert).
+        var original := str(tile.get("pre_floodplain_terrain", ""))
+        if original != "":
+            tile.terrain = original
+        else:
+            var plain := GameData.zone_terrain(str(tile.get("climate", "")), "plain")
+            tile.terrain = plain if plain != "" else "boreal_plain"
+        _assign_terrain_icon(row, col)
+    else:
+        tile.improvement = imp_id
     invalidate_improvement_index()
     tile["fill_time"] = 0.0
     tile["herd_mature"] = false

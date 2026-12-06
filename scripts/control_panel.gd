@@ -601,71 +601,82 @@ func _collect_actions(row: int, col: int, tile: Dictionary) -> Array:
     if bool(tile.get("decorative", false)):
         return actions
     # --- AN ALREADY BUILT IMPROVEMENT ---
+    # --- THE FIRST LAYER: the ordinary improvement ---
     if tile.improvement != null:
         _append_improvement_actions(actions, row, col, tile)
-        return actions
-
-    # --- A HEX WITHOUT AN IMPROVEMENT ---
-    # The improvements this hex allows, gathered from every source:
-    #   · the resource — its improved_by (the main development);
-    #   · the cover — its improvement_options (a mineral spring: a resort);
-    #   · breeding on an empty hex — the improvement of each domesticated kind that fits.
-    # The player chooses one; a hex hosts only one improvement. Each candidate also offers its
-    # own variants (improvement.variants), so the choices and the future upgrades share one
-    # mechanism. Entries keep their kind so breeding actions stay "build_breeding".
-    var entries: Array = []
-    var seen := {}
-    if tile.resource != null:
-        for imp_id in MapHelpers.get_improvements_for_resource(str(tile.resource)):
-            # Each improvement still has to pass its own placement rule (a
-            # chinampa, for example, needs an EMPTY hex next to a lake and cannot
-            # stand on a natural deposit). The breeding branch below filters the
-            # same way; a resource branch must not offer an improvement the hex
-            # cannot actually take.
-            if not MapHelpers.is_improvement_placable(imp_id, tile, row, col,
-                    main_map.tile_data, main_map.map_rows, main_map.map_cols):
-                continue
-            if not seen.has(imp_id):
-                entries.append({"imp_id": imp_id, "kind": "resource"})
-                seen[imp_id] = true
-    var cover_id: String = tile.get("cover", "none")
-    if GameData.covers.has(cover_id):
-        var cover_opts = GameData.covers[cover_id].get("improvement_options", [])
-        if cover_opts is Array:
-            for opt in cover_opts:
-                var opt_id := str(opt)
-                if opt_id != "" and not seen.has(opt_id):
-                    entries.append({"imp_id": opt_id, "kind": "cover"})
-                    seen[opt_id] = true
-    if tile.resource == null:
-        for resource_id in CityData.domesticated_resources:
-            var imps := MapHelpers.get_breeding_improvements_for_tile(
-                    resource_id, tile, row, col, main_map.tile_data, main_map.map_rows, main_map.map_cols)
-            for improvement_id in imps:
-                if not seen.has(improvement_id):
-                    entries.append({"imp_id": improvement_id, "kind": "breed"})
-                    seen[improvement_id] = true
-    # Each candidate brings its variants (the same kind and spot). The loop runs until no new
-    # variant appears, so chains of alternatives (A → B → C) all surface.
-    var expanded := true
-    while expanded:
-        expanded = false
+    else:
+        # The improvements this hex allows, gathered from every source:
+        #   · the resource — its improved_by (the main development);
+        #   · the cover — its improvement_options (a mineral spring: a resort);
+        #   · breeding on an empty hex — the improvement of each domesticated kind that fits.
+        # The player chooses one; a hex hosts only one improvement. Each candidate also offers its
+        # own variants (improvement.variants), so the choices and the future upgrades share one
+        # mechanism. Entries keep their kind so breeding actions stay "build_breeding".
+        var entries: Array = []
+        var seen := {}
+        if tile.resource != null:
+            for imp_id in MapHelpers.get_improvements_for_resource(str(tile.resource)):
+                # Each improvement still has to pass its own placement rule (a
+                # chinampa, for example, needs an EMPTY hex next to a lake and cannot
+                # stand on a natural deposit). The breeding branch below filters the
+                # same way; a resource branch must not offer an improvement the hex
+                # cannot actually take.
+                if not MapHelpers.is_improvement_placable(imp_id, tile, row, col,
+                        main_map.tile_data, main_map.map_rows, main_map.map_cols):
+                    continue
+                if not seen.has(imp_id):
+                    entries.append({"imp_id": imp_id, "kind": "resource"})
+                    seen[imp_id] = true
+        var cover_id: String = tile.get("cover", "none")
+        if GameData.covers.has(cover_id):
+            var cover_opts = GameData.covers[cover_id].get("improvement_options", [])
+            if cover_opts is Array:
+                for opt in cover_opts:
+                    var opt_id := str(opt)
+                    if opt_id != "" and not seen.has(opt_id):
+                        entries.append({"imp_id": opt_id, "kind": "cover"})
+                        seen[opt_id] = true
+        if tile.resource == null:
+            for resource_id in CityData.domesticated_resources:
+                var imps := MapHelpers.get_breeding_improvements_for_tile(
+                        resource_id, tile, row, col, main_map.tile_data, main_map.map_rows, main_map.map_cols)
+                for improvement_id in imps:
+                    if not seen.has(improvement_id):
+                        entries.append({"imp_id": improvement_id, "kind": "breed"})
+                        seen[improvement_id] = true
+        # Each candidate brings its variants (the same kind and spot). The loop runs until no new
+        # variant appears, so chains of alternatives (A → B → C) all surface.
+        var expanded := true
+        while expanded:
+            expanded = false
+            for e in entries:
+                var variants = GameData.improvements.get(e.imp_id, {}).get("variants", [])
+                if not (variants is Array):
+                    continue
+                for v in variants:
+                    var vid := str(v)
+                    if vid != "" and not seen.has(vid):
+                        entries.append({"imp_id": vid, "kind": e.kind})
+                        seen[vid] = true
+                        expanded = true
         for e in entries:
-            var variants = GameData.improvements.get(e.imp_id, {}).get("variants", [])
-            if not (variants is Array):
-                continue
-            for v in variants:
-                var vid := str(v)
-                if vid != "" and not seen.has(vid):
-                    entries.append({"imp_id": vid, "kind": e.kind})
-                    seen[vid] = true
-                    expanded = true
-    for e in entries:
-        if e.kind == "breed":
-            _append_build_breeding_action(actions, row, col, e.imp_id)
-        else:
+            if e.kind == "breed":
+                _append_build_breeding_action(actions, row, col, e.imp_id)
+            else:
+                _append_build_improvement_action(actions, row, col, tile,
+                        e.imp_id, e.kind == "resource")
+
+    # --- THE SECOND LAYER: an improvement that stands beside the ordinary one ---
+    # (the data marks it with "layer": 2 — a dam, for example). It is offered
+    # independently of whether the first layer is occupied, so a dam can be built
+    # on a hex that already has a farm.
+    var second_imp = tile.get("second_improvement", null)
+    if second_imp != null:
+        _append_second_layer_improvement_actions(actions, row, col, tile)
+    else:
+        for entry in _collect_second_layer_build_entries(row, col, tile):
             _append_build_improvement_action(actions, row, col, tile,
-                    e.imp_id, e.kind == "resource")
+                    str(entry["imp_id"]), false)
 
     # 3. A harbor (the harbor_access scheme): it opens the water resources of a specific
     #    water body. It is offered on an empty coastal hex (the land with a neighbour of lake/sea,
@@ -1184,10 +1195,66 @@ func _append_improvement_actions(actions: Array, row: int, col: int, tile: Dicti
     # to the city, not only on the hexes with an improvement. See _append_upgrade_road_action.
     _append_upgrade_road_action(actions, row, col)
 
+    # The upgrade of the improvement itself (a dam, for example): an improved
+    # version unlocked by a technology.
+    _append_improvement_upgrade_action(actions, row, col, str(tile.improvement))
+
     # The interruption of a build and/or a project. A road to a hex with an improvement can be
     # built (the "Build a road" action is offered when the improvement is not no_road), so the
     # started project must be interruptable right here.
     _append_cancel_actions(actions, row, col)
+
+# The actions on a hex with an already built SECOND-layer improvement (a dam).
+# It is a light counterpart of _append_improvement_actions: such improvements are
+# infrastructure (no worker), so neither the pause/resume buttons nor the road
+# upgrade apply; they only offer the special actions (their demolition) and the
+# cancellation of an in-progress build/project.
+func _append_second_layer_improvement_actions(actions: Array, row: int, col: int, tile: Dictionary) -> void:
+    _append_improvement_upgrade_action(actions, row, col, str(tile.get("second_improvement", "")))
+    _add_special_actions(actions, row, col, tile)
+    _append_cancel_actions(actions, row, col)
+
+# The "Upgrade" button for an improvement that has an improved version unlocked
+# (a dam, for example: earthen → stone → concrete). It replaces the improvement
+# on the hex with the target version; the upgrade runs as an ordinary build.
+func _append_improvement_upgrade_action(actions: Array, row: int, col: int, imp_id: String) -> void:
+    if imp_id == "":
+        return
+    var targets: Array = []
+    for t in GameData.get_improvement_upgrade_targets(imp_id):
+        if CityData.is_improvement_unlocked(str(t)):
+            targets.append(str(t))
+    if targets.is_empty():
+        return
+    var upgrade_to := str(targets[0])
+    var upgrade_name: String = GameData.improvements.get(upgrade_to, {}).get("name", upgrade_to)
+    actions.append({
+        "type": "upgrade_improvement",
+        "label": tr("Upgrade to %s") % upgrade_name,
+        "row": row,
+        "col": col,
+        "upgrade_to": upgrade_to,
+        "enabled": true,
+        "tooltip": tr("Rebuild this improvement into its improved version"),
+        "icon": "building_upgrade.png",
+    })
+
+# The second-layer improvements that may be built on this hex: every improvement
+# whose data record carries "layer": 2, is unlocked, and passes its own placement
+# rule (a dam, for example, only on a floodplain). They are independent of the
+# first layer — a dam can stand next to a farm.
+func _collect_second_layer_build_entries(row: int, col: int, tile: Dictionary) -> Array:
+    var entries: Array = []
+    for imp_id in GameData.improvements:
+        if not GameData.is_second_layer_improvement(str(imp_id)):
+            continue
+        if not CityData.is_improvement_unlocked(str(imp_id)):
+            continue
+        if not MapHelpers.is_improvement_placable(str(imp_id), tile, row, col,
+                main_map.tile_data, main_map.map_rows, main_map.map_cols):
+            continue
+        entries.append({"imp_id": str(imp_id)})
+    return entries
 
 # The button that starts the staged construction of the aqueduct from this
 # spring. It appears on the spring only after Concrete is known, and only while
@@ -1238,7 +1305,12 @@ func _add_special_actions(actions: Array, row: int, col: int, tile: Dictionary):
                     if not harvest_produces.is_empty():
                         applicable = true
         elif action_type == "demolish":
-            applicable = tile.improvement != null
+            # The demolition removes the improvement of the layer the action names
+            # (default 1): the ordinary slot, or the second-layer slot (a dam).
+            if int(sa.get("layer", 1)) == 2:
+                applicable = tile.get("second_improvement", null) != null
+            else:
+                applicable = tile.improvement != null
         elif action_type == "road":
             # The road, which the player builds. The button is shown on the hex to
             # to which there is still no road. The checks here are only the cheap ones (the panel
@@ -1399,6 +1471,14 @@ func _on_action_pressed(action: Dictionary):
     if type == "resume_improvement":
         if not worker_manager.assign_worker(_selected_hex.row, _selected_hex.col):
             main_map.hud.show_message(tr("No free workers!"), GameData.HUD_MESSAGE_IMPORTANT)
+        main_map.map_renderer.queue_redraw()
+        _refresh()
+        return
+    if type == "upgrade_improvement":
+        # The upgrade of a map improvement to its improved version (a dam, for
+        # example). It runs as an ordinary build in the labour pool.
+        main_map.build_manager.start_improvement_upgrade(
+                action.get("row", -1), action.get("col", -1), action.get("upgrade_to", ""))
         main_map.map_renderer.queue_redraw()
         _refresh()
         return

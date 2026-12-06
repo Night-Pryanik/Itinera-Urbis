@@ -949,13 +949,26 @@ static func can_breed_resource_for_improvement(res_id: String, imp_id: String, t
 
 ## Whether the improvement can stand on this hex given its own placement rules
 ## (a farm stands anywhere the crop fits; a chinampa needs a lake shore; a
-## raised_fields need a river floodplain).
+## raised_fields need a river floodplain; a dam needs a floodplain too). An
+## improvement also needs its layer's slot to be free: an ordinary improvement
+## needs the first slot, a second-layer one (a dam) the second slot.
 static func is_improvement_placable(imp_id: String, tile: Dictionary,
         row: int, col: int, tile_data: Array, map_rows: int, map_cols: int) -> bool:
+    if tile == null:
+        return false
+    var layer := int(GameData.improvements.get(imp_id, {}).get("layer", 1))
+    if layer == 2:
+        if tile.get("second_improvement", null) != null:
+            return false
+    else:
+        if tile.get("improvement", null) != null:
+            return false
     if imp_id == "chinampa":
         return can_build_chinampa(tile_data, row, col, map_rows, map_cols, tile)
     if imp_id == "raised_fields":
         return can_build_raised_fields(tile_data, row, col, map_rows, map_cols, tile)
+    if layer == 2:
+        return can_build_dam(tile_data, row, col, map_rows, map_cols, tile)
     return true
 
 ## Whether a chinampa can be built on the hex: a freshwater-lake hex standing at
@@ -998,6 +1011,18 @@ static func can_build_raised_fields(tile_data: Array, row: int, col: int,
         return false
     var cover_id := str(tile.get("cover", "none"))
     if cover_id == "flooded_forest" or cover_id == "flooded_forest_sparse":
+        return false
+    return row >= 0 and row < map_rows and col >= 0 and col < map_cols
+
+## Whether a dam (a second-layer improvement) can be built on the hex: on a river
+## floodplain, which is the only kind of damp land a dam protects. The free-slot
+## check for the second layer lives in is_improvement_placable; here only the
+## terrain gate stands.
+static func can_build_dam(tile_data: Array, row: int, col: int,
+        map_rows: int, map_cols: int, tile: Dictionary) -> bool:
+    if tile == null:
+        return false
+    if GameData.terrain_family(str(tile.get("terrain", ""))) != "floodplain":
         return false
     return row >= 0 and row < map_rows and col >= 0 and col < map_cols
 

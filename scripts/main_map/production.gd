@@ -22,7 +22,8 @@ func _rebuild_improvement_index() -> void:
     for row in range(map_rows):
         for col in range(map_cols):
             var tile = tile_data[row][col]
-            if tile != null and tile.improvement != null:
+            if tile != null and (tile.improvement != null \
+                    or tile.get("second_improvement", null) != null):
                 _improved_rows.append(row)
                 _improved_cols.append(col)
     _improved_hexes_dirty = false
@@ -36,8 +37,12 @@ func get_built_improvement_ids() -> Array:
     var ids: Array = []
     for i in range(_improved_rows.size()):
         var tile = tile_data[_improved_rows[i]][_improved_cols[i]]
-        if tile != null and tile.improvement != null and not bool(tile.get("decorative", false)):
+        if tile == null or bool(tile.get("decorative", false)):
+            continue
+        if tile.improvement != null:
             ids.append(str(tile.improvement))
+        if tile.get("second_improvement", null) != null:
+            ids.append(str(tile.second_improvement))
     return ids
 
 # The tick of the simulation of the city: the production of every improvement on the map, the

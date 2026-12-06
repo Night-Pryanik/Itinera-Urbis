@@ -867,6 +867,16 @@ func _build_text(row: int, col: int, tile_data: Array, _city_row: int = 0, _city
         imp_caption = _link_bbcode("improvements", tile.improvement, imp_name)
     text += tr("\nImprovement: %s%s") % [imp_caption, imp_status]
 
+    # The second-layer improvement (a dam) — a separate row, because it stands
+    # beside the ordinary one and is not part of its status.
+    var second_imp = tile.get("second_improvement", null)
+    if second_imp != null:
+        var second_name: String = GameData.improvements.get(second_imp, {}).get("name", str(second_imp))
+        var second_caption := second_name
+        if links:
+            second_caption = _link_bbcode("improvements", str(second_imp), second_name)
+        text += tr("\nDike: %s") % second_caption
+
     # The profession is a property of the improvement type and is shown whether or
     # not a worker is assigned to it. A hex with a resource but no built improvement
     # takes the profession of the improvement that would be built on it (improved_by).

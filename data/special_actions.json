@@ -66,6 +66,19 @@
       "work_cost": 5
     },
     {
+      // Demolishing a SECOND-layer improvement (an improvement whose data record
+      // carries "layer": 2 — a dam, for example). It is a separate action from
+      // demolish_improvement so the player can remove a second-layer improvement
+      // without touching the ordinary one on the same hex.
+      "id": "demolish_second_improvement",
+      "name": "Demolish Dam",
+      "action_type": "demolish",
+      "icon": "demolish.svg",
+      "layer": 2,
+      "result_terrain": "dont_change",
+      "work_cost": 5
+    },
+    {
       // Draining swamps and marshes: turns them into a plain (action_type "terrain").
       // source_terrains — the list of terrain types the action applies to. An entry may name a
       // FAMILY: "swamp" drains the bog of every climate belt at once.

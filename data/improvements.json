@@ -376,6 +376,52 @@
       // this resort in spring_catchment.variants).
       "variants": [ "spring_catchment" ],
       "flavor": "Where a mineral spring rises, a town can either draw its water or build baths around it and make it a place of rest. The resort turns the spring into entertainment: guests bathe, rest and gather, and the healer tends the baths. It is the other way to use the spring, in place of a catchment."
+    },
+    {
+      // A dam is a SECOND-layer improvement (layer: 2): it stands on a floodplain
+      // beside the ordinary improvement instead of replacing it. It protects the
+      // hex from the river's flood, turning the floodplain back into the terrain
+      // it was before — a plain or a desert. Three tiers differ in how costly
+      // they are to keep: an earthen dam is washed out often, a stone one less,
+      // a concrete one almost never, so the high rate of the earthen dam
+      // simulates its frequent repair (see also the maintenance note in the
+      // header of this file).
+      "id": "earthen_dam",
+      "name": "Earthen Dam",
+      "icon": "earthen_dam.png",
+      "color": [ 130, 110, 80 ],
+      "layer": 2,
+      "work_cost": 30,
+      "maintenance_cost": 60.0,
+      "unlock_tech": "irrigation",
+      "no_worker": true,
+      "upgrades_into": "stone_dam",
+      "flavor": "A bank of earth and sods piled across a floodplain holds back the river at high water. It is cheap to raise and easy to wash away, so it must be repaired often — a constant drain on the treasury while it stands."
+    },
+    {
+      "id": "stone_dam",
+      "name": "Stone Dam",
+      "icon": "stone_dam.png",
+      "color": [ 110, 110, 118 ],
+      "layer": 2,
+      "work_cost": 50,
+      "maintenance_cost": 40.0,
+      "unlock_tech": "masonry",
+      "no_worker": true,
+      "upgrades_into": "concrete_dam",
+      "flavor": "A dam faced with dressed stone resists the flood far better than an earthen bank. It costs more to raise, but it needs repair far less often, easing the burden on the treasury."
+    },
+    {
+      "id": "concrete_dam",
+      "name": "Concrete Dam",
+      "icon": "concrete_dam.png",
+      "color": [ 120, 125, 132 ],
+      "layer": 2,
+      "work_cost": 70,
+      "maintenance_cost": 15.0,
+      "unlock_tech": "concrete",
+      "no_worker": true,
+      "flavor": "A dam of concrete is the firmest of the three: it holds the water back almost without upkeep, but raising it is a heavy work that asks for a late technology."
     }
   ]
 }

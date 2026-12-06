@@ -523,6 +523,8 @@ func _serialize_tile_data(main_map: Node) -> Array:
                     "climate": tile.get("climate", ""),
                     "resource": tile.get("resource"),
                     "improvement": tile.get("improvement"),
+                    "second_improvement": tile.get("second_improvement"),
+                    "pre_floodplain_terrain": tile.get("pre_floodplain_terrain", ""),
                     "decorative": tile.get("decorative", false),
                     # crop_bred — the id of the animal/plant bred on an empty
                     # hex via building a pasture/farm. null if the hex

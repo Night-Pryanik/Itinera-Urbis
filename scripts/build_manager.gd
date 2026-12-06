@@ -627,6 +627,76 @@ func start_building_upgrade(idx: int, from_id: String, upgrade_to: String) -> St
     emit_signal("build_message", tr("Upgrade of %s started (%.0f work)") % [upgrade_name, work_cost], 0)
     return build_key
 
+# Starts the upgrade of a map improvement on the hex (row, col) to the target
+# version upgrade_to (a dam, for example: earthen → stone). The upgrade is an
+# ordinary build in the common labour pool: while it runs the improvement keeps
+# working, and on completion it is replaced by the target version in its own
+# slot (the first or the second layer, according to the target's "layer").
+# Returns true if the upgrade was started (or completed instantly).
+func start_improvement_upgrade(row: int, col: int, upgrade_to: String) -> bool:
+    var main_map_check = get_tree().root.find_child("MainMap", true, false)
+    if main_map_check == null or row < 0 or row >= main_map_check.tile_data.size() \
+            or col < 0 or col >= main_map_check.tile_data[row].size():
+        return false
+    var tile = main_map_check.tile_data[row][col]
+    if tile == null:
+        return false
+
+    # The current improvement in the slot the target belongs to.
+    var current_id := ""
+    if GameData.is_second_layer_improvement(upgrade_to):
+        current_id = str(tile.get("second_improvement", ""))
+    else:
+        current_id = str(tile.get("improvement", ""))
+    if current_id == "":
+        return false
+
+    # The target must be a declared, unlocked upgrade of the current improvement.
+    if upgrade_to not in GameData.get_improvement_upgrade_targets(current_id) \
+            or not CityData.is_improvement_unlocked(upgrade_to):
+        emit_signal("build_message", tr("This improvement has no available upgrade"), 1)
+        return false
+
+    var key = str(row) + "," + str(col)
+    if active_builds.has(key):
+        emit_signal("build_message", tr("Construction is already underway here"), 1)
+        return false
+    if active_pause != null and active_pause.has_pending_at(row, col):
+        emit_signal("build_message", tr("Construction is already underway here"), 1)
+        return false
+
+    var upgrade_data: Dictionary = GameData.improvements.get(upgrade_to, {})
+    var upgrade_name: String = str(upgrade_data.get("name", upgrade_to))
+    var work_cost = int(upgrade_data.get("work_cost", 0))
+    if work_cost > 0:
+        work_cost = int(ceil(float(work_cost) * MapHelpers.get_construction_cost_mult()))
+
+    if work_cost <= 0 or CityData.ignore_build_requirements:
+        emit_signal("build_message", tr("Upgraded instantly to %s") % upgrade_name, 0)
+        emit_signal("build_completed", row, col, upgrade_to, null)
+        return true
+
+    if get_total_active_builds() >= CityData.total_population:
+        emit_signal("build_message", tr("You can build or upgrade no more than %d buildings at once (limit = number of citizens)") % CityData.total_population, 1)
+        return false
+
+    active_builds[key] = {
+        "progress": 0.0,
+        "work_cost": work_cost,
+        "imp_id": upgrade_to,
+        "target_res_id": null,
+        "imp_name": upgrade_name,
+        "row": row,
+        "col": col,
+        "status": "active",
+        "allocated_labor": 0.0,
+        "livestock_res_id": "",
+        "outpost_fee": 0,
+    }
+    _active_build_count += 1
+    emit_signal("build_message", tr("Upgrade of %s started (%.0f work)") % [upgrade_name, work_cost], 0)
+    return true
+
 # Returns the data of the ongoing upgrade of a building by its index in the city
 # (an empty dictionary if the upgrade is not going). It is used by the building panel for
 # showing the progress of the improvement and by the "Upgrade" button to block a repeat.

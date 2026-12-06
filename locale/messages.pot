@@ -54,6 +54,9 @@ msgstr ""
 msgid "\nDemolish %s to build %s"
 msgstr ""
 
+msgid "\nDike: %s"
+msgstr ""
+
 msgid "\nImprovement: %s%s"
 msgstr ""
 
@@ -2217,6 +2220,9 @@ msgstr ""
 msgid "Really return to the main menu?\nUnsaved progress will be lost."
 msgstr ""
 
+msgid "Rebuild this improvement into its improved version"
+msgstr ""
+
 msgid "Recall the scouts. No hex will be surveyed, paid coins will be refunded"
 msgstr ""
 
@@ -3057,6 +3063,9 @@ msgstr ""
 msgid "This good already has a contract in the opposite direction. Close it first."
 msgstr ""
 
+msgid "This improvement has no available upgrade"
+msgstr ""
+
 msgid "This is a decorative town improvement — it cannot be modified"
 msgstr ""
 
@@ -3199,6 +3208,12 @@ msgid "Upgrade the road from this hex to the city to %s (%d units/sec per sectio
 msgstr ""
 
 msgid "Upgrade to"
+msgstr ""
+
+msgid "Upgrade to %s"
+msgstr ""
+
+msgid "Upgraded instantly to %s"
 msgstr ""
 
 msgid "Upgraded: %s"
@@ -6901,7 +6916,19 @@ msgid "Wool Animals"
 msgstr ""
 
 msgctxt "improvements.flavor"
+msgid "A bank of earth and sods piled across a floodplain holds back the river at high water. It is cheap to raise and easy to wash away, so it must be repaired often — a constant drain on the treasury while it stands."
+msgstr ""
+
+msgctxt "improvements.flavor"
 msgid "A camp in the forest is among the first workshops of a settled community. Where a valuable tree grows, the camp takes that timber; where the forest is ordinary, it cuts wood by the density of the stand. It does not clear the land for good — it follows the forest as it regrows."
+msgstr ""
+
+msgctxt "improvements.flavor"
+msgid "A dam faced with dressed stone resists the flood far better than an earthen bank. It costs more to raise, but it needs repair far less often, easing the burden on the treasury."
+msgstr ""
+
+msgctxt "improvements.flavor"
+msgid "A dam of concrete is the firmest of the three: it holds the water back almost without upkeep, but raising it is a heavy work that asks for a late technology."
 msgstr ""
 
 msgctxt "improvements.flavor"
@@ -7001,6 +7028,14 @@ msgid "Clay Pit"
 msgstr ""
 
 msgctxt "improvements.name"
+msgid "Concrete Dam"
+msgstr ""
+
+msgctxt "improvements.name"
+msgid "Earthen Dam"
+msgstr ""
+
+msgctxt "improvements.name"
 msgid "Farm"
 msgstr ""
 
@@ -7062,6 +7097,10 @@ msgstr ""
 
 msgctxt "improvements.name"
 msgid "Spring Catchment"
+msgstr ""
+
+msgctxt "improvements.name"
+msgid "Stone Dam"
 msgstr ""
 
 msgctxt "improvements.name"
@@ -10158,6 +10197,10 @@ msgstr ""
 
 msgctxt "special_actions.name"
 msgid "Clear Forest"
+msgstr ""
+
+msgctxt "special_actions.name"
+msgid "Demolish Dam"
 msgstr ""
 
 msgctxt "special_actions.name"
