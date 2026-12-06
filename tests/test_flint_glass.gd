@@ -58,8 +58,8 @@ func _test_flint_recipe(gd: Node, city: Node) -> void:
     _check(not recipe.is_empty(), "recipe exists: flint_glass")
     if recipe.is_empty():
         return
-    _check(recipe.get("produced_in", []) == ["glassmaker_house"],
-        "flint glass is fused in the glassmaker's house")
+    _check(recipe.get("produced_in", []) == ["glassmaker_house", "glass_workshop"],
+        "flint glass is fused in the glassmaker's house and the glass workshop")
     _check(str(recipe.get("unlock_tech", "")) == "chemistry", "the flint glass recipe keeps its gate")
     _check(int(recipe.get("result", {}).get("flint_glass", 0)) == 10,
         "the recipe yields ten blocks of flint glass")

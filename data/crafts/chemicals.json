@@ -205,7 +205,7 @@
       // kiln fuses the batch.
       "id": "smelt_enamel",
       "name": "Smelt Enamel",
-      "produced_in": [ "glassmaker_house", "lime_kilns" ],
+      "produced_in": [ "glassmaker_house", "glass_workshop", "lime_kilns" ],
       "resources": [
         { "quartz_sand": 10 },
         [ { "@enamel_oxides": 10 } ],
@@ -221,7 +221,7 @@
       // fine clear glass, yielding the glossy, opaque sheet the mosaicist sets.
       "id": "stemalit",
       "name": "Enamel Glass",
-      "produced_in": [ "glassmaker_house" ],
+      "produced_in": [ "glassmaker_house", "glass_workshop" ],
       "resources": { "fine_clear_glass": 10, "enamel": 10 },
       "result": { "stemalit": 10 },
       "time": 6.0,
