@@ -5986,6 +5986,10 @@ msgid "Damascus Steel"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Damascus Steel Tools"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Damascus Weapons"
 msgstr ""
 
@@ -6663,10 +6667,6 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Tofu"
-msgstr ""
-
-msgctxt "crafts.name"
-msgid "Tools of <city_name> Steel"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -8230,14 +8230,6 @@ msgid "Gouda, Cheddar and Camembert"
 msgstr ""
 
 msgctxt "resources.name"
-msgid "<city_name>-steel Precision Instruments"
-msgstr ""
-
-msgctxt "resources.name"
-msgid "<city_name>-steel Weapons"
-msgstr ""
-
-msgctxt "resources.name"
 msgid "Agarwood"
 msgstr ""
 
@@ -8542,6 +8534,14 @@ msgid "Carthamin"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Cashmere \"<city_name>\""
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Cashmere Clothes \"<city_name>\""
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Cassava"
 msgstr ""
 
@@ -8642,15 +8642,7 @@ msgid "Clay Tablets"
 msgstr ""
 
 msgctxt "resources.name"
-msgid "Cloth \"<city_name>\""
-msgstr ""
-
-msgctxt "resources.name"
 msgid "Cloth Clothes"
-msgstr ""
-
-msgctxt "resources.name"
-msgid "Cloth Clothes \"<city_name>\""
 msgstr ""
 
 msgctxt "resources.name"
@@ -8770,6 +8762,14 @@ msgid "Cordial"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Cordovan \"<city_name>\""
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Cordovan Clothes \"<city_name>\""
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Corn"
 msgstr ""
 
@@ -8795,6 +8795,22 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Dalbergia"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Damascus Steel Precision Instruments of <city_name>"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Damascus Steel Tools of <city_name>"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Damascus Steel Weapons of <city_name>"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Damascus Steel of <city_name>"
 msgstr ""
 
 msgctxt "resources.name"
@@ -9158,15 +9174,7 @@ msgid "Leather"
 msgstr ""
 
 msgctxt "resources.name"
-msgid "Leather \"<city_name>\""
-msgstr ""
-
-msgctxt "resources.name"
 msgid "Leather Clothes"
-msgstr ""
-
-msgctxt "resources.name"
-msgid "Leather Clothes \"<city_name>\""
 msgstr ""
 
 msgctxt "resources.name"
@@ -9319,6 +9327,14 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Murex"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Muslin \"<city_name>\""
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Muslin Clothes \"<city_name>\""
 msgstr ""
 
 msgctxt "resources.name"
@@ -9866,10 +9882,6 @@ msgid "Steel Weapons"
 msgstr ""
 
 msgctxt "resources.name"
-msgid "Steel of <city_name>"
-msgstr ""
-
-msgctxt "resources.name"
 msgid "Stone Tableware"
 msgstr ""
 
@@ -9975,10 +9987,6 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Tofu"
-msgstr ""
-
-msgctxt "resources.name"
-msgid "Tools of <city_name> Steel"
 msgstr ""
 
 msgctxt "resources.name"
@@ -10110,15 +10118,7 @@ msgid "Wool"
 msgstr ""
 
 msgctxt "resources.name"
-msgid "Wool \"<city_name>\""
-msgstr ""
-
-msgctxt "resources.name"
 msgid "Wool Clothes"
-msgstr ""
-
-msgctxt "resources.name"
-msgid "Wool Clothes \"<city_name>\""
 msgstr ""
 
 msgctxt "resources.name"

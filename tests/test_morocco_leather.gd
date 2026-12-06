@@ -115,8 +115,8 @@ func _run() -> void:
     var locale := TranslationServer.get_locale()
     TranslationServer.set_locale("ru")
     city.city_name = "Тестоград"
-    _check(gd.resolve_display_tags(str(TranslationServer.translate('Leather "<city_name>"', "resources.name"))) == 'Кожа «Тестоград»', "brand is localized with city name")
-    _check(gd.resolve_display_tags(str(TranslationServer.translate('Leather Clothes "<city_name>"', "resources.name"))) == 'Кожаная одежда «Тестоград»', "branded clothes are localized with city name")
+    _check(gd.resolve_display_tags(str(TranslationServer.translate('Cordovan "<city_name>"', "resources.name"))) == 'Кордован «Тестоград»', "brand is localized with city name")
+    _check(gd.resolve_display_tags(str(TranslationServer.translate('Cordovan Clothes "<city_name>"', "resources.name"))) == 'Одежда из кордована «Тестоград»', "branded clothes are localized with city name")
     TranslationServer.set_locale(locale)
     main_map.queue_free()
     WATCHDOG.report_skipped()

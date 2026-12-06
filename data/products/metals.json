@@ -26,10 +26,10 @@
     {
       // The brand good of the steel line — see the comment at cashmere in
       // data/products/materials.json. The watered bar of Damascus is the antique shape of the
-      // city's steel, so the name the player reads is the steel with the name of the city on it.
+      // city's steel, and the name carries both the material and the city that earned the brand.
       "id": "damascus_steel",
       "price": 102,
-      "name": "Steel of <city_name>",
+      "name": "Damascus Steel of <city_name>",
       "type": "product",
       "category": "metals",
       "brand_of": "steel",

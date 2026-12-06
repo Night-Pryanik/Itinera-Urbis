@@ -49,7 +49,7 @@
     },
     {
       "id": "damascus_tools", "price": 200,
-      "name": "Tools of <city_name> Steel",
+      "name": "Damascus Steel Tools of <city_name>",
       "type": "product",
       "category": "tools",
       "icon": "steel_tools.png"
@@ -84,10 +84,10 @@
     },
     {
       // The weapon of the brand bar: it is made of the good that carries the name of the city, so it
-      // stands above the steel one without a technology of its own. The blade is named by the steel
-      // it is forged from, and that steel is named by the city — hence the tag in front of it.
+      // stands above the steel one without a technology of its own. The blade is named by the damascus
+      // steel it is forged from, and the city that earned the brand.
       "id": "damascus_weapons", "price": 250,
-      "name": "<city_name>-steel Weapons",
+      "name": "Damascus Steel Weapons of <city_name>",
       "type": "product",
       "category": "weapons",
       "icon": "damascus_weapons.png"

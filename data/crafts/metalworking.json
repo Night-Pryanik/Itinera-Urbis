@@ -146,7 +146,7 @@
     },
     {
       "id": "damascus_tools",
-      "name": "Tools of <city_name> Steel",
+      "name": "Damascus Steel Tools",
       "produced_in": [ "forge", "smithing_workshop" ],
       "resources": { "damascus_steel": 20, "@smelting_fuel": 20 },
       "result": { "damascus_tools": 10 },

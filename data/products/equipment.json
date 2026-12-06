@@ -91,12 +91,12 @@
       "icon": "steel_precision_instruments.png"
     },
     {
-      // Precision instruments of the brand bar: made from the steel that carries the
+      // Precision instruments of the brand bar: made from the damascus steel that carries the
       // city's name, so the recipe stays closed until the brand rung of the steel line
       // grants damascus_steel — matching damascus_weapons without a separate tech gate.
       "id": "damascus_precision_instruments",
       "price": 260,
-      "name": "<city_name>-steel Precision Instruments",
+      "name": "Damascus Steel Precision Instruments of <city_name>",
       "type": "product",
       "category": "equipment",
       "unlock_tech": "precision_instruments",

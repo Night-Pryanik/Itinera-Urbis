@@ -60,7 +60,7 @@
     {
       "id": "branded_fabric_clothes",
       "price": 60,
-      "name": "Cloth Clothes \"<city_name>\"",
+      "name": "Muslin Clothes \"<city_name>\"",
       "type": "product",
       "category": "clothes",
       "brand_of": "fabric_clothes",
@@ -70,7 +70,7 @@
     {
       "id": "branded_wool_clothes",
       "price": 60,
-      "name": "Wool Clothes \"<city_name>\"",
+      "name": "Cashmere Clothes \"<city_name>\"",
       "type": "product",
       "category": "clothes",
       "brand_of": "wool_clothes",
@@ -107,7 +107,7 @@
     {
       "id": "branded_leather_clothes",
       "price": 84,
-      "name": "Leather Clothes \"<city_name>\"",
+      "name": "Cordovan Clothes \"<city_name>\"",
       "type": "product",
       "category": "clothes",
       "brand_of": "leather_clothes",

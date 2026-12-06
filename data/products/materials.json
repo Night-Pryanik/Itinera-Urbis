@@ -14,7 +14,7 @@
       // tag in it stands for the city that earned the brand.
       "id": "cashmere",
       "price": 24,
-      "name": "Wool \"<city_name>\"",
+      "name": "Cashmere \"<city_name>\"",
       "type": "product",
       "category": "material",
       "brand_of": "wool_clothes",
@@ -42,7 +42,7 @@
     },
     {
       "id": "branded_leather", "price": 42,
-      "name": "Leather \"<city_name>\"",
+      "name": "Cordovan \"<city_name>\"",
       "type": "product",
       "category": "material",
       "brand_of": "leather_clothes",
@@ -58,7 +58,7 @@
     },
     {
       "id": "linen_byssus", "price": 24,
-      "name": "Cloth \"<city_name>\"",
+      "name": "Muslin \"<city_name>\"",
       "type": "product",
       "category": "material",
       "brand_of": "fabric_clothes",

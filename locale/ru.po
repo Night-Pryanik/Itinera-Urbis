@@ -5984,6 +5984,10 @@ msgid "Damascus Steel"
 msgstr "Дамасская сталь"
 
 msgctxt "crafts.name"
+msgid "Damascus Steel Tools"
+msgstr "Орудия из булата"
+
+msgctxt "crafts.name"
 msgid "Damascus Weapons"
 msgstr "Дамасское оружие"
 
@@ -6662,10 +6666,6 @@ msgstr "Тодди"
 msgctxt "crafts.name"
 msgid "Tofu"
 msgstr "Тофу"
-
-msgctxt "crafts.name"
-msgid "Tools of <city_name> Steel"
-msgstr "Инструменты из стали «<city_name>»"
 
 msgctxt "crafts.name"
 msgid "Turkey"
@@ -8228,14 +8228,6 @@ msgid "Gouda, Cheddar and Camembert"
 msgstr "Гауда, Чеддер и Камамбер"
 
 msgctxt "resources.name"
-msgid "<city_name>-steel Precision Instruments"
-msgstr "Точные инструменты из стали «<city_name>»"
-
-msgctxt "resources.name"
-msgid "<city_name>-steel Weapons"
-msgstr "Оружие из стали «<city_name>»"
-
-msgctxt "resources.name"
 msgid "Agarwood"
 msgstr "Агаровое дерево"
 
@@ -8540,6 +8532,14 @@ msgid "Carthamin"
 msgstr "Картамин"
 
 msgctxt "resources.name"
+msgid "Cashmere \"<city_name>\""
+msgstr "Кашемир «<city_name>»"
+
+msgctxt "resources.name"
+msgid "Cashmere Clothes \"<city_name>\""
+msgstr "Одежда из кашемира «<city_name>»"
+
+msgctxt "resources.name"
 msgid "Cassava"
 msgstr "Кассава"
 
@@ -8640,16 +8640,8 @@ msgid "Clay Tablets"
 msgstr "Глиняные таблички"
 
 msgctxt "resources.name"
-msgid "Cloth \"<city_name>\""
-msgstr "Ткань «<city_name>»"
-
-msgctxt "resources.name"
 msgid "Cloth Clothes"
 msgstr "Тканевая одежда"
-
-msgctxt "resources.name"
-msgid "Cloth Clothes \"<city_name>\""
-msgstr "Одежда из ткани «<city_name>»"
 
 msgctxt "resources.name"
 msgid "Coal"
@@ -8768,6 +8760,14 @@ msgid "Cordial"
 msgstr "Настойка"
 
 msgctxt "resources.name"
+msgid "Cordovan \"<city_name>\""
+msgstr "Кордован «<city_name>»"
+
+msgctxt "resources.name"
+msgid "Cordovan Clothes \"<city_name>\""
+msgstr "Одежда из кордована «<city_name>»"
+
+msgctxt "resources.name"
 msgid "Corn"
 msgstr "Кукуруза"
 
@@ -8794,6 +8794,22 @@ msgstr "Каракатица"
 msgctxt "resources.name"
 msgid "Dalbergia"
 msgstr "Дальбергия"
+
+msgctxt "resources.name"
+msgid "Damascus Steel Precision Instruments of <city_name>"
+msgstr "Прецизионные инструменты из булата <города>"
+
+msgctxt "resources.name"
+msgid "Damascus Steel Tools of <city_name>"
+msgstr "Орудия из булата <города>"
+
+msgctxt "resources.name"
+msgid "Damascus Steel Weapons of <city_name>"
+msgstr "Оружие из булата <города>"
+
+msgctxt "resources.name"
+msgid "Damascus Steel of <city_name>"
+msgstr "Булат <города>"
 
 msgctxt "resources.name"
 msgid "Dates"
@@ -9156,16 +9172,8 @@ msgid "Leather"
 msgstr "Кожа"
 
 msgctxt "resources.name"
-msgid "Leather \"<city_name>\""
-msgstr "Кожа «<city_name>»"
-
-msgctxt "resources.name"
 msgid "Leather Clothes"
 msgstr "Кожаная одежда"
-
-msgctxt "resources.name"
-msgid "Leather Clothes \"<city_name>\""
-msgstr "Кожаная одежда «<city_name>»"
 
 msgctxt "resources.name"
 msgid "Lentils"
@@ -9318,6 +9326,14 @@ msgstr "Тутовое дерево"
 msgctxt "resources.name"
 msgid "Murex"
 msgstr "Мурекс"
+
+msgctxt "resources.name"
+msgid "Muslin \"<city_name>\""
+msgstr "Муслин «<city_name>»"
+
+msgctxt "resources.name"
+msgid "Muslin Clothes \"<city_name>\""
+msgstr "Одежда из муслина «<city_name>»"
 
 msgctxt "resources.name"
 msgid "Mutton"
@@ -9864,10 +9880,6 @@ msgid "Steel Weapons"
 msgstr "Стальное оружие"
 
 msgctxt "resources.name"
-msgid "Steel of <city_name>"
-msgstr "Сталь «<city_name>»"
-
-msgctxt "resources.name"
 msgid "Stone Tableware"
 msgstr "Каменная посуда"
 
@@ -9974,10 +9986,6 @@ msgstr "Тодди"
 msgctxt "resources.name"
 msgid "Tofu"
 msgstr "Тофу"
-
-msgctxt "resources.name"
-msgid "Tools of <city_name> Steel"
-msgstr "Инструменты из стали «<city_name>»"
 
 msgctxt "resources.name"
 msgid "Tuff"
@@ -10108,16 +10116,8 @@ msgid "Wool"
 msgstr "Шерсть"
 
 msgctxt "resources.name"
-msgid "Wool \"<city_name>\""
-msgstr "Шерсть «<city_name>»"
-
-msgctxt "resources.name"
 msgid "Wool Clothes"
 msgstr "Шерстяная одежда"
-
-msgctxt "resources.name"
-msgid "Wool Clothes \"<city_name>\""
-msgstr "Одежда из шерсти «<city_name>»"
 
 msgctxt "resources.name"
 msgid "Writing Set"
