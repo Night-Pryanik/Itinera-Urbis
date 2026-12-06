@@ -163,13 +163,17 @@
       // segments are stored independently of the improvements of the hex.
       // The base is for ONE new section; the distance and the terrain of
       // the section are added by MapHelpers.get_improvement_work_cost.
+      // "layer": 2 marks it as a second-layer construction for the compatibility
+      // checks (it coexists with a dam on the same hex); it uses no slot — an
+      // aqueduct is a network of sections, not a single improvement on one hex.
       "id": "build_aqueduct",
       "name": "Build Aqueduct",
       "action_type": "aqueduct",
       "icon": "water_chain.png",
       "result_terrain": "dont_change",
       "work_cost": 14,
-      "unlock_tech": "concrete"
+      "unlock_tech": "concrete",
+      "layer": 2
     }
   ]
 }

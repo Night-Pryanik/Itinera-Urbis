@@ -958,6 +958,9 @@ static func is_improvement_placable(imp_id: String, tile: Dictionary,
         return false
     var layer := int(GameData.improvements.get(imp_id, {}).get("layer", 1))
     if layer == 2:
+        # The second layer is a single slot for a point improvement (a dam). An
+        # aqueduct is NOT stored here — it is a network of sections on its own
+        # flag, so it never occupies this slot and always coexists with a dam.
         if tile.get("second_improvement", null) != null:
             return false
     else:

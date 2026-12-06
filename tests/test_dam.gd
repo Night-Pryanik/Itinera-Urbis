@@ -103,6 +103,10 @@ func _test_demolish_action(gd) -> void:
             "the action is a demolish action")
     _check(int(sa.get("layer", 1)) == 2,
             "the action targets layer 2")
+    # The aqueduct is also marked as a second-layer construction.
+    var aq: Dictionary = gd.special_actions.get("build_aqueduct", {})
+    _check(int(aq.get("layer", 1)) == 2,
+            "the aqueduct is marked as layer 2")
 
 
 func _test_upgrade_data(gd) -> void:
