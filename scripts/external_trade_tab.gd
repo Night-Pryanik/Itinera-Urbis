@@ -86,7 +86,7 @@ const ICON_SORT_PRICE := "sort_price.svg"
 const ICON_SORT_TYPE := "sort_type.svg"
 const ICON_SORT_DISTANCE := "sort_distance.svg"
 const ICON_GO_TO := "goto.svg"
-const ICON_ROAD := "road.svg"
+const ICON_ROAD := "road.png"
 # The actions of the inline editor of a deal (see _build_deal_editor) and the pencil that
 # unfolds it (see _make_deal_edit_button).
 const ICON_EDIT := "contract_edit.svg"

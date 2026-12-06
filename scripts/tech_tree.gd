@@ -1830,7 +1830,7 @@ func _get_unlock_items(tech_id: String) -> Array:
     # see how much more passable the road will become.
     for road in GameData.roads:
         if road is Dictionary and str(road.get("unlock_tech", "")) == tech_id:
-            _add_unlock_item(result, seen, "road.svg",
+            _add_unlock_item(result, seen, "road.png",
                     tr("%s: up to %d units/sec per section") % [str(road.get("name", "")),
                             int(road.get("max_speed", 0))])
 

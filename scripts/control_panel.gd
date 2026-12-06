@@ -1379,7 +1379,7 @@ func _append_upgrade_road_action(actions: Array, row: int, col: int) -> void:
         "tooltip": tr("Upgrade the road from this hex to the city to %s (%d units/sec per section)")
                 % [GameData.get_road_name(best_level),
                         GameData.get_road_max_speed(best_level)],
-        "icon": "road.svg"
+        "icon": "road.png"
     })
 
 # Assembles the button of a special action into the column of the actions: it takes into account the requirement
