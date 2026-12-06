@@ -30,7 +30,7 @@ static func route_shortfall_color() -> Color:
 # ("(route 10 units/sec)") was long: in the narrow left column of the panel the row ran past
 # its edge. The icon is compact and reads the same in every language, so the word does not
 # need a translation any more. It is the same icon as the "build road" special action.
-const ROAD_ICON_NAME := "road.svg"
+const ROAD_ICON_NAME := "road.png"
 # The size of that icon in the rows. It matches the height of the row text.
 const ROUTE_ICON_SIZE := 14.0
 
