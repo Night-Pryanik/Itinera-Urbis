@@ -185,7 +185,7 @@
       "id": "branded_carpet",
       "name": "Branded Carpet",
       "produced_in": [ "weaver_house", "weaver_workshop" ],
-      "resources": { "carpet": 20 },
+      "resources": [ [ { "wool": 20 }, { "@textile_crops": 20 }, { "silk": 20 } ] ],
       "result": { "branded_carpet": 10 },
       "time": 6.0,
       "unlock_tech": "weaving",
