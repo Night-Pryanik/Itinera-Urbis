@@ -5692,8 +5692,8 @@ msgid "Weaves clothes out of wool."
 msgstr "Ткёт одежду из шерсти"
 
 msgctxt "crafts.description"
-msgid "Weaves durable carpets from wool or plant fibers."
-msgstr "Ткёт долговечные ковры из шерсти или растительных волокон."
+msgid "Weaves durable carpets from wool, plant fibers, or silk."
+msgstr "Ткёт долговечные ковры из шерсти, растительных волокон или шёлка."
 
 msgctxt "crafts.description"
 msgid "Weaves fine silk into lustrous satin."
