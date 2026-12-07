@@ -186,8 +186,8 @@
     {
       // The goods of the perfumer's art as the citizens use them: floral water, oil
       // perfume, incense, attar and alcohol-based fragrant spirit. Raw resins, blossoms
-      // and intermediate essential oils (sandalwood oil, chamomile oil) are NOT in the
-      // group: citizens buy finished goods, not workshop feedstocks.
+      // and intermediate essential oils (sandalwood, agarwood, chamomile and rose oils) are
+      // NOT in the group: citizens buy finished goods, not workshop feedstocks.
       // The citizens wear the perfume and burn the incense, so all the finished
       // goods in stock are written off together.
       "id": "perfumery",

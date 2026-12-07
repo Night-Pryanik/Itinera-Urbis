@@ -103,11 +103,11 @@ func _test_normalization(gd, state: Dictionary) -> void:
                 "the essence slot resolves every fragrant material", state)
             var fragrant_materials: Array = essence_slot.get("members", [])
             var expected_materials := ["frankincense", "myrrh", "storax", "camphor",
-                "roses", "cinnamon", "nutmeg", "vanilla", "saffron",
-                "sandalwood_oil", "agarwood_oil", "chamomile_oil"]
+                "cinnamon", "nutmeg", "vanilla", "saffron", "sandalwood_oil",
+                "agarwood_oil", "chamomile_oil", "rose_oil"]
             check(fragrant_materials == expected_materials,
                 "the fragrant-materials group includes raw aromatics and separately distilled oils", state)
-            for refined_raw in ["agarwood", "sandalwood", "chamomile"]:
+            for refined_raw in ["agarwood", "sandalwood", "chamomile", "roses"]:
                 check(not fragrant_materials.has(refined_raw),
                     refined_raw + " is replaced by its separately distilled oil", state)
             for finished_scent in ["perfume", "incense", "attar", "spirit_perfume",
@@ -152,6 +152,27 @@ func _test_normalization(gd, state: Dictionary) -> void:
         "harvested sandalwood is available after wood processing", state)
     check(str(gd.products.get("sandalwood_oil", {}).get("unlock_tech", "")) == "distillation",
         "sandalwood oil is unavailable until distillation", state)
+
+    var rose_oil_recipes: Array = gd.crafts.filter(
+        func(c): return str(c.get("id", "")) == "rose_oil")
+    check(rose_oil_recipes.size() == 1, "rose oil has one distillation recipe", state)
+    if rose_oil_recipes.size() == 1:
+        var rose_oil_recipe: Dictionary = rose_oil_recipes[0]
+        var rose_oil_ingredients: Array = gd.craft_alternatives(rose_oil_recipe)
+        check(rose_oil_ingredients.size() == 1
+            and str(rose_oil_ingredients[0][0].get("key", "")) == "roses",
+            "rose oil is distilled from rose petals", state)
+        check(str(rose_oil_recipe.get("unlock_tech", "")) == "distillation",
+            "rose oil recipe requires distillation", state)
+    for recipe_id in ["perfume", "spirit_perfume"]:
+        var recipe_matches: Array = gd.crafts.filter(
+            func(c): return str(c.get("id", "")) == recipe_id)
+        var accepts_rose_oil := false
+        if recipe_matches.size() == 1:
+            for ingredient_group in gd.craft_alternatives(recipe_matches[0]):
+                if ingredient_group.any(func(variant): return str(variant.get("key", "")) == "rose_oil"):
+                    accepts_rose_oil = true
+        check(accepts_rose_oil, "%s accepts rose oil" % recipe_id, state)
 
     # A non-positive and a missing amount are dropped.
     var filtered = gd.parse_craft_resources({"iron": 0, "charcoal": 10})

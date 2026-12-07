@@ -130,6 +130,17 @@
       "icon": "chamomile_oil.png"
     },
     {
+      // The concentrated essential oil from rose petals, one of perfumery's
+      // signature distilled materials.
+      "id": "rose_oil",
+      "price": 90,
+      "name": "Rose Oil",
+      "type": "product",
+      "category": "perfumery",
+      "unlock_tech": "distillation",
+      "icon": "attar.png"
+    },
+    {
       // Alcohol-based luxury perfume made by dissolving essential oils or fine
       // spices in rectified spirit.
       "id": "spirit_perfume",
