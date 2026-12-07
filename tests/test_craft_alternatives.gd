@@ -97,10 +97,20 @@ func _test_normalization(gd, state: Dictionary) -> void:
         if essence_container.ingredient_slots.size() == 1:
             var essence_slot: Dictionary = essence_container.ingredient_slots[0]
             check(str(essence_slot.get("kind", "")) == "group"
-                and str(essence_slot.get("group_key", "")) == "perfumery",
-                "branded essence accepts the full perfumery group", state)
-            check(essence_slot.get("members", []) == gd.product_groups.get("perfumery", []),
-                "the essence slot resolves every perfumery product", state)
+                and str(essence_slot.get("group_key", "")) == "fragrant_materials",
+                "branded essence accepts the fragrant-materials group", state)
+            check(essence_slot.get("members", []) == gd.product_groups.get("fragrant_materials", []),
+                "the essence slot resolves every fragrant material", state)
+            var fragrant_materials: Array = essence_slot.get("members", [])
+            var expected_materials := ["frankincense", "myrrh", "storax", "camphor",
+                "agarwood", "sandalwood", "roses", "chamomile", "cinnamon", "nutmeg",
+                "vanilla", "saffron", "sandalwood_oil", "agarwood_oil", "chamomile_oil"]
+            check(fragrant_materials == expected_materials,
+                "the fragrant-materials group includes every raw aromatic and essential oil", state)
+            for finished_scent in ["perfume", "incense", "attar", "spirit_perfume",
+                    "floral_water", "branded_essence", "branded_perfume"]:
+                check(not fragrant_materials.has(finished_scent),
+                    finished_scent + " is not used as raw essence material", state)
 
     for recipe_id in ["perfume", "attar"]:
         var perfumery_recipe = gd.crafts.filter(

@@ -1,6 +1,6 @@
 {
-  // Most recipes use fragrant ingredients directly. The branded essence deliberately takes
-  // the finished "@perfumery" group as a base, letting the signature blend draw on any scent.
+  // The branded essence draws on the perfumer's raw aromatics and oils through
+  // "@fragrant_materials", rather than using already finished scents as ingredients.
   "crafts": [
     {
       "id": "perfume",
@@ -98,7 +98,7 @@
       "id": "branded_essence",
       "name": "Branded Essence",
       "produced_in": [ "perfumer_house", "perfumer_workshop" ],
-      "resources": { "@perfumery": 20 },
+      "resources": { "@fragrant_materials": 20 },
       "result": { "branded_essence": 5 },
       "time": 8.0,
       "unlock_tech": "distillation",

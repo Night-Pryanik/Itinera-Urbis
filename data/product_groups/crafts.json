@@ -130,6 +130,29 @@
       ]
     },
     {
+      // Fragrant inputs for the perfumer: raw aromatics, blossoms, spices and distilled oils,
+      // but not finished goods such as perfume, incense, attar or floral water.
+      "id": "fragrant_materials",
+      "name": "Fragrant Materials",
+      "products": [
+        "frankincense",
+        "myrrh",
+        "storax",
+        "camphor",
+        "agarwood",
+        "sandalwood",
+        "roses",
+        "chamomile",
+        "cinnamon",
+        "nutmeg",
+        "vanilla",
+        "saffron",
+        "sandalwood_oil",
+        "agarwood_oil",
+        "chamomile_oil"
+      ]
+    },
+    {
       "id": "textile_crops",
       "name": "Textile Crops",
       "products": [ "cotton", "flax", "hemp", "jute", "ramie", "kenaf", "yucca" ]
