@@ -159,6 +159,18 @@
       ]
     },
     {
+      "id": "sweets_specialization",
+      "name": "Sweets",
+      "full_name": "Specialization of sweets",
+      "description": "The sweets of the city are asked for by name. They bring more in trade, and the confectioners of the city make them faster.",
+      "icon": "sweets.png",
+      "unlock": { "type": "challenge", "id": "sweets_challenge" },
+      "bonuses": [
+        { "type": "trade_sell_price", "value": 0.15, "products": ["@sweets_goods"] },
+        { "type": "building_production", "value": 0.20, "products": ["@sweets_goods"] }
+      ]
+    },
+    {
       "id": "ceramics_specialization",
       "name": "Ceramics",
       "full_name": "Specialization of ceramics",

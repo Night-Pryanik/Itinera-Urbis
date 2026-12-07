@@ -137,6 +137,8 @@ Two optional pieces follow the language rather than the translation:
 | зерно | grain |
 | мука | flour |
 | подсластитель | sweetener |
+| марципан | marzipan |
+| специализация сладостей | specialization of sweets |
 | сладости | sweets |
 | сладкие фрукты | sweet fruits |
 | ткань | cloth |

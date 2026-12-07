@@ -5350,6 +5350,10 @@ msgid "Makes jewelry out of steel."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Makes marzipan from nuts and a sweetener."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Makes paper from various plant fibers."
 msgstr ""
 
@@ -6383,6 +6387,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Malt Syrup"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Marzipan"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -7622,6 +7630,10 @@ msgid "Sweeteners"
 msgstr ""
 
 msgctxt "product_groups.name"
+msgid "Sweets"
+msgstr ""
+
+msgctxt "product_groups.name"
 msgid "Tableware Stones"
 msgstr ""
 
@@ -8417,12 +8429,20 @@ msgctxt "resources.challenge.description"
 msgid "A thousand units of cheese of exceptional quality sold to the towns — and cheese begins to be asked by the name of the town."
 msgstr ""
 
+msgctxt "resources.challenge.description"
+msgid "A thousand units of exceptional sweets sold to the towns — and sweets begin to be asked for by the name of the city."
+msgstr ""
+
 msgctxt "resources.challenge.name"
 msgid "Cognac, Tequila and Sherry"
 msgstr ""
 
 msgctxt "resources.challenge.name"
 msgid "Gouda, Cheddar and Camembert"
+msgstr ""
+
+msgctxt "resources.challenge.name"
+msgid "Sweets the Towns Ask for by Name"
 msgstr ""
 
 msgctxt "resources.name"
@@ -9502,6 +9522,10 @@ msgid "Marble"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Marzipan of <city_name>"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Mate"
 msgstr ""
 
@@ -10546,6 +10570,10 @@ msgid "The silk clothes of the city are asked for by name. All clothes bring mor
 msgstr ""
 
 msgctxt "specializations.description"
+msgid "The sweets of the city are asked for by name. They bring more in trade, and the confectioners of the city make them faster."
+msgstr ""
+
+msgctxt "specializations.description"
 msgid "The wine of the city is asked for by name. It brings more, and the winemakers of the city make it faster."
 msgstr ""
 
@@ -10603,6 +10631,10 @@ msgstr ""
 
 msgctxt "specializations.full_name"
 msgid "Specialization of strong spirits"
+msgstr ""
+
+msgctxt "specializations.full_name"
+msgid "Specialization of sweets"
 msgstr ""
 
 msgctxt "specializations.full_name"
@@ -10687,6 +10719,10 @@ msgstr ""
 
 msgctxt "specializations.name"
 msgid "Strong Spirits"
+msgstr ""
+
+msgctxt "specializations.name"
+msgid "Sweets"
 msgstr ""
 
 msgctxt "specializations.name"
