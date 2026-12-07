@@ -435,6 +435,16 @@
       "flavor": "India first boiled cane juice down to crystals that kept well, and the craft travelled with Arab growers to the warm edges of the Mediterranean."
     },
     {
+      "id": "confectionery",
+      "name": "Confectionery",
+      "era": "ancient",
+      "science_cost": 3.0,
+      "icon": "confectionery.png",
+      "prerequisites": [ [ "farming" ] ],
+      "description": "Allows you to build the confectioner's house and make sweets from flour, fruit or nuts with a sweetener.",
+      "flavor": "Honey, fruit and nuts were mixed or simmered into sweets long before sugar was available; flour-based treats arose wherever grain and honey met. Cooks combined whatever was at hand into sweets for feasts and everyday tables."
+    },
+    {
       // Either feedstock opens the craft: a pastoral city dips tallow candles from its herds,
       // while a city with apiaries moulds clean beeswax tapers without needing livestock.
       "id": "candle_making",

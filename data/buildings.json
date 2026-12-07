@@ -76,6 +76,20 @@
       "default_recipes": [ "bread" ]
     },
     {
+      "id": "confectioner_house",
+      "name": "Confectioner's House",
+      "description": "Makes sweets from available flour, fruit or nuts, with a sweetener.",
+      "flavor": "A confectioner's hearth turns whichever flour, ripe fruit or nuts are on hand into sweets with honey, sugar or syrup. A dedicated house keeps its bowls, pans and oven in steady use; the bakery makes the same sweets at a slower pace.",
+      "work_cost": 30,
+      "maintenance_cost": 21.6,
+      "additional_cost": [ { "planks": 100 }, { "@processed_construction_materials": 50 } ],
+      "icon": "confectioner_house.png",
+      "profession": "confectioner",
+      "production_slots": 1.0,
+      "unlock_tech": "confectionery",
+      "default_recipes": [ "sweets_confectioner" ]
+    },
+    {
       "id": "slaughterhouse",
       "name": "Slaughterhouse",
       "description": "Butchers livestock for meat, hides and bones to feed the city's crafts.",

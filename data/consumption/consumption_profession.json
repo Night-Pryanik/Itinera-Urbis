@@ -648,6 +648,22 @@
       "amount": 5,
       "interval": 15,
       "production_bonus": 0.2
+    },
+    {
+      // Spices add optional flavour to the confectioner's work beyond the basic recipes.
+      "resource": "@spices",
+      "profession": [ "confectioner" ],
+      "amount": 10,
+      "interval": 15,
+      "production_bonus": 0.1
+    },
+    {
+      // Pottery bowls, cookware and metal trays wear through in the shop and are replaced from the city's tableware stock.
+      "resource": "@tableware",
+      "profession": [ "confectioner" ],
+      "amount": 10,
+      "interval": 20,
+      "production_bonus": 0.1
     }
   ]
 }

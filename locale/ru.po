@@ -3637,6 +3637,10 @@ msgid "Makes soap from vegetable oil and soda."
 msgstr "Производство мыла из растительного масла и соды."
 
 msgctxt "buildings.description"
+msgid "Makes sweets from available flour, fruit or nuts, with a sweetener."
+msgstr "Готовит сладости из муки, фруктов или орехов с добавлением подсластителя."
+
+msgctxt "buildings.description"
 msgid "Presses vegetable oil out of oil crops."
 msgstr "Отжим растительного масла из масличных культур."
 
@@ -3763,6 +3767,10 @@ msgstr "Свеча — это топливо, которому придали ф
 msgctxt "buildings.flavor"
 msgid "A coin is a piece of metal of a known weight and mark, which saves weighing it at every exchange. Striking coins needs a die, a hammer and a ruler whose mark is trusted. The mint gives the town's trade a measure that travels beyond it."
 msgstr "Монета — кусок металла с известным весом и знаком, что избавляет от взвешивания при каждом обмене. Для чеканки нужны штемпель, молот и доверие к знаку правителя. Монетный двор даёт торговле города меру, которая выходит за его пределы."
+
+msgctxt "buildings.flavor"
+msgid "A confectioner's hearth turns whichever flour, ripe fruit or nuts are on hand into sweets with honey, sugar or syrup. A dedicated house keeps its bowls, pans and oven in steady use; the bakery makes the same sweets at a slower pace."
+msgstr "Кондитерский очаг превращает имеющуюся муку, спелые фрукты или орехи в сладости с мёдом, сахаром или сиропом. В отдельном доме миски, сковороды и печь используются без перерывов; в пекарне те же сладости готовятся медленнее."
 
 msgctxt "buildings.flavor"
 msgid "A dye shop keeps separate vats for each step of a long process, so one batch can steep while another is fixed or rinsed. Several vats under one roof let different dyes and batches be worked at the same time."
@@ -4095,6 +4103,10 @@ msgstr "Химическая мастерская"
 msgctxt "buildings.name"
 msgid "Coke Oven"
 msgstr "Коксовая печь"
+
+msgctxt "buildings.name"
+msgid "Confectioner's House"
+msgstr "Дом кондитера"
 
 msgctxt "buildings.name"
 msgid "Cooper's House"
@@ -5780,6 +5792,10 @@ msgid "Attar"
 msgstr "Аттар"
 
 msgctxt "crafts.name"
+msgid "Bakery Sweets"
+msgstr "Сладости пекарни"
+
+msgctxt "crafts.name"
 msgid "Beef"
 msgstr "Говядина"
 
@@ -6010,6 +6026,10 @@ msgstr "Кокс"
 msgctxt "crafts.name"
 msgid "Coke Smelting"
 msgstr "Коксовая плавка"
+
+msgctxt "crafts.name"
+msgid "Confectioner's Sweets"
+msgstr "Сладости кондитера"
 
 msgctxt "crafts.name"
 msgid "Construction Work"
@@ -7592,6 +7612,10 @@ msgid "Strong Spirits"
 msgstr "Крепкий алкоголь"
 
 msgctxt "product_groups.name"
+msgid "Sweet Fruits"
+msgstr "Сладкие фрукты"
+
+msgctxt "product_groups.name"
 msgid "Sweeteners"
 msgstr "Подсластители"
 
@@ -7806,6 +7830,10 @@ msgstr "Пишет картины и ваяет скульптуры в худо
 msgctxt "professions.description"
 msgid "Performs on the stage of the theater, adding to the city's entertainment."
 msgstr "Выступает на сцене театра, пополняя развлечения города."
+
+msgctxt "professions.description"
+msgid "Makes sweets from flour, fruit or nuts and a sweetener."
+msgstr "Готовит сладости из муки, фруктов или орехов с подсластителем."
 
 msgctxt "professions.description"
 msgid "Reels silk from cocoons and makes silk cloth."
@@ -8084,6 +8112,10 @@ msgid "Stone dressing is prehistoric: hammerstones shaped rough blocks, and comm
 msgstr "Обработка камня доисторична: каменные молоты придавали грубые формы блокам, и общины от Нила до Анд возводили из них стены и гробницы. Раствор был не везде: сухая кладка во многих регионах требовала лишь умения и терпения, другие использовали глину, известь или гипс.\n\nКаменщики добывали, тесали и клали камни, подгоняя швы так, чтобы вес чисто переходил в стену. Инструменты менялись медленно: бронзовые и железные долота, клинья и рычаги делали основную работу веками. Их ремесло строило дома, мосты, акведуки и храмы, а пропорции часто считались священным знанием, передаваемым между мастерами."
 
 msgctxt "professions.flavor"
+msgid "Sweet foods appeared in many early societies: honey cakes, fruit simmered in syrup and nuts bound with honey. The confectioner measures ingredients and turns whichever flour, fruit or nuts are at hand into sweets with a sweetener."
+msgstr "Сладости готовили во многих древних обществах: медовые лепёшки, фрукты, уваренные в сиропе, орехи, скреплённые мёдом. Кондитер отмеряет ингредиенты и готовит из имеющейся муки, фруктов или орехов сладости с подсластителем."
+
+msgctxt "professions.flavor"
 msgid "Tar reaches the surface on its own: bitumen seeps in Mesopotamia, asphalt rises at Trinidad's Pitch Lake, conifers bleed resin across Eurasia and North America. People used it as glue and sealant long before kilns; Mesopotamian builders bonded bricks with natural bitumen.\n\nGathering seepage and resin was simple; boiling drove off water and thickened it into pitch for caulking boats. With growing demand, collectors turned to destructive distillation — heating wood in a closed pit to make tar and charcoal. The source shifted from a seep to a furnace, but the uses stayed the same."
 msgstr "Смола сама выходит на поверхность: битум сочится в Месопотамии, асфальт поднимается на Тринидадском озере, хвойные деревья выделяют смолу по всей Евразии и Северной Америке. Люди применяли её как клей и герметик задолго до печей; месопотамские строители скрепляли кирпичи природным битумом.\n\nСбор вытекающей смолы был простым делом; варка удаляла воду и сгущала её в смолу для конопатки лодок. С ростом спроса сборщики перешли к сухой перегонке — нагреву дерева в закрытой яме, чтобы получить смолу и уголь вместе. Источник сместился от трещины к печи, но способы применения остались прежними."
 
@@ -8178,6 +8210,10 @@ msgstr "Сыровар"
 msgctxt "professions.name"
 msgid "Clay Digger"
 msgstr "Глинокоп"
+
+msgctxt "professions.name"
+msgid "Confectioner"
+msgstr "Кондитер"
 
 msgctxt "professions.name"
 msgid "Cooper"
@@ -10144,6 +10180,10 @@ msgid "Sunflower Seeds"
 msgstr "Семена подсолнечника"
 
 msgctxt "resources.name"
+msgid "Sweets"
+msgstr "Сладости"
+
+msgctxt "resources.name"
 msgid "Swietenia"
 msgstr "Свитения"
 
@@ -10768,6 +10808,10 @@ msgid "Allows you to build scriptoriums."
 msgstr "Даёт возможность строить скриптории."
 
 msgctxt "technologies.description"
+msgid "Allows you to build the confectioner's house and make sweets from flour, fruit or nuts with a sweetener."
+msgstr "Позволяет построить дом кондитера и производить сладости из муки, фруктов или орехов с подсластителем."
+
+msgctxt "technologies.description"
 msgid "Allows you to build the Market city building."
 msgstr "Даёт возможность строить городское здание Рынок."
 
@@ -11276,6 +11320,10 @@ msgid "For centuries potters watched sand and alkali turn in their kilns into a 
 msgstr "Веками гончары наблюдали, как песок и щелочь в их печах превращаются в блестящую стеклянную корку. Однажды кому-то пришло в голову сделать это намеренно. Стеклоделие стало не просто случайностью, а осознанным ремеслом. Новый материал изменил мир: бусы, амулеты, а позже — посуда и окна. Прозрачность стала символом просвещения."
 
 msgctxt "technologies.flavor"
+msgid "Honey, fruit and nuts were mixed or simmered into sweets long before sugar was available; flour-based treats arose wherever grain and honey met. Cooks combined whatever was at hand into sweets for feasts and everyday tables."
+msgstr "Мёд, фрукты и орехи смешивали или уваривали в сладости задолго до появления сахара; мучные лакомства возникали там, где встречались зерно и мёд. Повара использовали всё, что было под рукой, для праздничного и повседневного стола."
+
+msgctxt "technologies.flavor"
 msgid "Hops made beer keep. Grain alone gave a drink that soured within days; a bittering charge of hops held it back, and beer became a good that could be stored and shipped."
 msgstr "Хмель научил пиво храниться. Зерновой напиток без горечи скисал за несколько дней; хмель отодвигал порчу, и пиво стало товаром, который можно хранить и вывозить."
 
@@ -11622,6 +11670,10 @@ msgstr "Компас"
 msgctxt "technologies.name"
 msgid "Concrete"
 msgstr "Бетон"
+
+msgctxt "technologies.name"
+msgid "Confectionery"
+msgstr "Кондитерское дело"
 
 msgctxt "technologies.name"
 msgid "Crop Rotation"
