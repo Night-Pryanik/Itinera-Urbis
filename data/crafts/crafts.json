@@ -176,6 +176,7 @@
       "produced_in": [ "weaver_house", "weaver_workshop" ],
       "resources": [ [ { "wool": 20 }, { "@textile_crops": 20 }, { "silk": 20 } ] ],
       "result": { "carpet": 10 },
+      "extra_kinds": [ "dye" ],
       "time": 8.0,
       "unlock_tech": "weaving",
       "description": "Weaves durable carpets from wool, plant fibers, or silk."
