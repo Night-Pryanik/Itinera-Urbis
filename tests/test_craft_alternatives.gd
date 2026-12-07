@@ -101,7 +101,6 @@ func _test_normalization(gd, state: Dictionary) -> void:
                 "branded essence accepts the full perfumery group", state)
             check(essence_slot.get("members", []) == gd.product_groups.get("perfumery", []),
                 "the essence slot resolves every perfumery product", state)
-        essence_container.free()
 
     for recipe_id in ["perfume", "attar"]:
         var perfumery_recipe = gd.crafts.filter(
