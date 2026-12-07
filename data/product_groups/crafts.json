@@ -130,8 +130,8 @@
       ]
     },
     {
-      // Fragrant inputs for the perfumer: raw aromatics, blossoms, spices and distilled oils,
-      // but not finished goods such as perfume, incense, attar or floral water.
+      // Fragrant inputs for the perfumer: raw aromatics with no separate oil product, plus
+      // essential oils where they exist. Finished scents and their already-refined feedstocks stay out.
       "id": "fragrant_materials",
       "name": "Fragrant Materials",
       "products": [
@@ -139,10 +139,7 @@
         "myrrh",
         "storax",
         "camphor",
-        "agarwood",
-        "sandalwood",
         "roses",
-        "chamomile",
         "cinnamon",
         "nutmeg",
         "vanilla",
