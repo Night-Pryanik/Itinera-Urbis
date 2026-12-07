@@ -130,6 +130,26 @@
       ]
     },
     {
+      // Fragrant inputs for the perfumer: raw aromatics with no separate oil product, plus
+      // essential oils where they exist. Finished scents and their already-refined feedstocks stay out.
+      "id": "fragrant_materials",
+      "name": "Fragrant Materials",
+      "products": [
+        "frankincense",
+        "myrrh",
+        "storax",
+        "camphor",
+        "roses",
+        "cinnamon",
+        "nutmeg",
+        "vanilla",
+        "saffron",
+        "sandalwood_oil",
+        "agarwood_oil",
+        "chamomile_oil"
+      ]
+    },
+    {
       "id": "textile_crops",
       "name": "Textile Crops",
       "products": [ "cotton", "flax", "hemp", "jute", "ramie", "kenaf", "yucca" ]

@@ -41,7 +41,23 @@ func _run() -> void:
         _check(fame.tier_counter(fame_group, fame_group["reputation"]) == before + 1,
             expected[1] + " sale advances its fame group")
 
-    for expected in [["ceramics", "pottery_challenge", "ceramics_challenge"],
+    var perfumery_goods := ["perfume", "incense", "attar", "spirit_perfume",
+        "sandalwood_oil", "agarwood_oil", "floral_water", "chamomile_oil",
+        "branded_essence", "branded_perfume"]
+    _check(gd.product_groups.get("perfumery_goods", []) == perfumery_goods,
+        "the perfumery fame group includes every finished and branded good")
+    var perfumery_fame_group: Dictionary = {}
+    for candidate in gd.fame_groups:
+        if str(candidate.get("id", "")) == "perfumery":
+            perfumery_fame_group = candidate
+            break
+    for pid in perfumery_goods:
+        var before: int = fame.tier_counter(perfumery_fame_group, perfumery_fame_group["reputation"])
+        fame.record_sale(pid, {"exceptional": 1})
+        _check(fame.tier_counter(perfumery_fame_group, perfumery_fame_group["reputation"]) == before + 1,
+            pid + " sale advances the perfumery challenge")
+
+    for expected in [["ceramics",  "pottery_challenge", "ceramics_challenge"],
             ["leather_clothing", "leather_clothes_challenge", "leather_challenge"],
             ["weapons", "steel_weapons_challenge", "steel_challenge"]]:
         for existing in gd.fame_groups:

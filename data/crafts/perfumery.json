@@ -1,7 +1,6 @@
 {
-  // The recipes of the perfumer's house. The materials are named directly and not through
-  // the "@perfumery" group: that group holds the ready goods of the perfumer's art, and
-  // a recipe that takes the group would make a perfume out of an attar.
+  // The branded essence draws on the perfumer's raw aromatics and oils through
+  // "@fragrant_materials", rather than using already finished scents as ingredients.
   "crafts": [
     {
       "id": "perfume",
@@ -99,7 +98,7 @@
       "id": "branded_essence",
       "name": "Branded Essence",
       "produced_in": [ "perfumer_house", "perfumer_workshop" ],
-      "resources": { "agarwood_oil": 20 },
+      "resources": { "@fragrant_materials": 20 },
       "result": { "branded_essence": 5 },
       "time": 8.0,
       "unlock_tech": "distillation",
