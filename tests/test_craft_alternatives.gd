@@ -86,6 +86,22 @@ func _test_normalization(gd, state: Dictionary) -> void:
     check(recipe.size() == 2, "iron_tools has two AND-terms", state)
     check(recipe[0].size() == 2, "the first term of iron_tools is an OR-group", state)
 
+    var carpet_recipe: Dictionary = gd.find_craft("carpet")
+    var carpet_alternatives: Array = gd.craft_alternatives(carpet_recipe)
+    check(carpet_alternatives.size() == 1, "carpet has one fiber OR-group", state)
+    if carpet_alternatives.size() == 1:
+        var carpet_variants: Array = carpet_alternatives[0]
+        var carpet_keys: Array = []
+        var silk_amount := 0
+        for variant in carpet_variants:
+            var key := str(variant.get("key", ""))
+            carpet_keys.append(key)
+            if key == "silk":
+                silk_amount = int(variant.get("amount", 0))
+        check(carpet_keys.has("wool") and carpet_keys.has("@textile_crops")
+            and carpet_keys.has("silk"), "carpet keeps wool, plant fiber, and silk alternatives", state)
+        check(silk_amount == 20, "carpet takes 20 silk per batch", state)
+
     var essence_recipes: Array = gd.crafts.filter(
         func(c): return str(c.get("id", "")) == "branded_essence")
     check(essence_recipes.size() == 1, "branded essence has one recipe", state)
@@ -286,6 +302,10 @@ func _test_recipe_completes_on_alternative(city, state: Dictionary) -> void:
 # --- 4. The trade pools of the towns ---
 func _test_town_economy_or_group(state: Dictionary) -> void:
     var te = load("res://scripts/town_economy.gd")
+    var gd = get_root().get_node("GameData")
+
+    check(te.is_recipe_ready(gd.find_craft("carpet"), {"silk": true}),
+        "silk alone closes the carpet's fiber OR-group", state)
 
     # A pool with one of the alternatives closes the OR-term.
     var craft := {

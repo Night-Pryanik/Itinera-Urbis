@@ -165,6 +165,37 @@ func _test_recipe_built(gd, city, state: Dictionary) -> void:
     check(not city.can_craft_in("gold_jewelry+lazurite_ore", "bakery"),
         "a recipe with an addition is not craftable in an unrelated building", state)
 
+    var carpet_base: Dictionary = gd.find_craft("carpet")
+    check("dye" in carpet_base.get("extra_kinds", []),
+        "carpets accept dyes as additional ingredients", state)
+    var carpet_dye_options: Array = gd.get_recipe_extra_options("carpet")
+    var carpet_dyes: Array = []
+    for option_group in carpet_dye_options:
+        if str(option_group.get("kind", "")) == "dye":
+            carpet_dyes = option_group.get("items", [])
+            break
+    var carpet_offers_woad := false
+    for item in carpet_dyes:
+        if str(item.get("product", "")) == "woad":
+            carpet_offers_woad = true
+            break
+    check(carpet_offers_woad, "carpets offer woad as a colorant", state)
+
+    var dyed_carpet: Dictionary = gd.get_craft("carpet+woad")
+    var carpet_terms: Array = gd.craft_alternatives(dyed_carpet)
+    check(carpet_terms.size() == 2, "a dyed carpet retains its fiber term and adds a dye term", state)
+    if carpet_terms.size() == 2:
+        var fiber_keys: Array = []
+        for variant in carpet_terms[0]:
+            fiber_keys.append(str(variant.get("key", "")))
+        check(fiber_keys.has("wool") and fiber_keys.has("@textile_crops")
+            and fiber_keys.has("silk"), "a dyed carpet retains every fiber alternative", state)
+        check(str(carpet_terms[1][0].get("key", "")) == "woad"
+            and int(carpet_terms[1][0].get("amount", 0)) == int(gd.craft_extras["woad"].get("amount", 0)),
+            "the generated carpet recipe includes the dye amount from the registry", state)
+    check(dyed_carpet.get("result", {}).has("carpet+woad"),
+        "the dyed carpet recipe produces the generated carpet", state)
+
 
 # --- 3. The generated good ---
 func _test_product_materialised(gd, state: Dictionary) -> void:

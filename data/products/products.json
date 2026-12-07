@@ -87,6 +87,16 @@
       "icon": "carpet.png"
     },
     {
+      "id": "branded_carpet",
+      "price": 90,
+      "name": "Carpet \"<city_name>\"",
+      "type": "product",
+      "category": "household_items",
+      "brand_of": "carpet",
+      "unlock_tech": "weaving",
+      "icon": "carpet.png"
+    },
+    {
       "id": "leather_clothes",
       "price": 28,
       "name": "Leather Clothes",
