@@ -41,7 +41,22 @@
     {
       "id": "glass_goods",
       "name": "Glass",
-      "products": [ "glassware", "glass_bottle", "crystal_glassware", "glass_jewelry", "branded_glassware" ]
+      "products": [
+        "glassware",
+        "glass_bottle",
+        "crystal_glassware",
+        "glass_jewelry",
+        "flint_glass",
+        "fine_clear_glass",
+        "violet_glass",
+        "copper_ruby_glass",
+        "gold_ruby_glass",
+        "glass_mirror",
+        "crown_glass",
+        "stemalit",
+        "branded_glass",
+        "branded_glassware"
+      ]
     },
     {
       "id": "jewelry_goods",
@@ -65,6 +80,7 @@
         "amethyst_jewelry",
         "ruby_jewelry",
         "sapphire_jewelry",
+        "filigree",
         "branded_jewelry"
       ]
     },
@@ -80,6 +96,7 @@
         "agarwood_oil",
         "floral_water",
         "chamomile_oil",
+        "branded_essence",
         "branded_perfume"
       ]
     },

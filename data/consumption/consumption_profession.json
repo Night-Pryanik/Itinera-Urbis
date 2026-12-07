@@ -265,7 +265,8 @@
         "cast_iron_cookware": { "production_bonus": 0.1 },
         "metal_tableware": { "production_bonus": 0.1 },
         "crystal_glassware": { "production_bonus": 0.1 },
-        "silver_tableware": { "production_bonus": 0.1 }
+        "silver_tableware": { "production_bonus": 0.1 },
+        "branded_glassware": { "production_bonus": 0.1 }
       }
     },
     {

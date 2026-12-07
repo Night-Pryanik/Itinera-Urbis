@@ -20,6 +20,27 @@ func _run() -> void:
         _check(not gd.products[pid].has("fame_group") and not gd.products[pid].has("challenge"),
             pid + " does not own a group ladder")
 
+    var glass_goods: Array = gd.product_groups.get("glass_goods", [])
+    for glass_product in ["flint_glass", "fine_clear_glass", "violet_glass",
+            "copper_ruby_glass", "gold_ruby_glass", "glass_mirror", "crown_glass",
+            "stemalit"]:
+        _check(glass_goods.has(glass_product), glass_product + " belongs to the glass goods group")
+
+    for expected in [["glass", "branded_glass"], ["jewelry", "filigree"],
+            ["perfumery", "branded_essence"]]:
+        var fame_group: Dictionary = {}
+        for candidate in gd.fame_groups:
+            if str(candidate.get("id", "")) == expected[0]:
+                fame_group = candidate
+                break
+        var product_group_id := str(fame_group.get("product_group", ""))
+        _check(gd.product_groups.get(product_group_id, []).has(expected[1]),
+            expected[1] + " belongs to its sale-counting product group")
+        var before: int = fame.tier_counter(fame_group, fame_group["reputation"])
+        fame.record_sale(expected[1], {"exceptional": 1})
+        _check(fame.tier_counter(fame_group, fame_group["reputation"]) == before + 1,
+            expected[1] + " sale advances its fame group")
+
     for expected in [["ceramics", "pottery_challenge", "ceramics_challenge"],
             ["leather_clothing", "leather_clothes_challenge", "leather_challenge"],
             ["weapons", "steel_weapons_challenge", "steel_challenge"]]:
