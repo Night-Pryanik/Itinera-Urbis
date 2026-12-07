@@ -3640,6 +3640,10 @@ msgid "Makes soap from vegetable oil and soda."
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "Makes sweets from available flour, fruit or nuts, with a sweetener."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "Presses vegetable oil out of oil crops."
 msgstr ""
 
@@ -3765,6 +3769,10 @@ msgstr ""
 
 msgctxt "buildings.flavor"
 msgid "A coin is a piece of metal of a known weight and mark, which saves weighing it at every exchange. Striking coins needs a die, a hammer and a ruler whose mark is trusted. The mint gives the town's trade a measure that travels beyond it."
+msgstr ""
+
+msgctxt "buildings.flavor"
+msgid "A confectioner's hearth turns whichever flour, ripe fruit or nuts are on hand into sweets with honey, sugar or syrup. A dedicated house keeps its bowls, pans and oven in steady use; the bakery makes the same sweets at a slower pace."
 msgstr ""
 
 msgctxt "buildings.flavor"
@@ -4097,6 +4105,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Coke Oven"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Confectioner's House"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -5782,6 +5794,10 @@ msgid "Attar"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Bakery Sweets"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Beef"
 msgstr ""
 
@@ -6011,6 +6027,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Coke Smelting"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Confectioner's Sweets"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -7594,6 +7614,10 @@ msgid "Strong Spirits"
 msgstr ""
 
 msgctxt "product_groups.name"
+msgid "Sweet Fruits"
+msgstr ""
+
+msgctxt "product_groups.name"
 msgid "Sweeteners"
 msgstr ""
 
@@ -7807,6 +7831,10 @@ msgstr ""
 
 msgctxt "professions.description"
 msgid "Performs on the stage of the theater, adding to the city's entertainment."
+msgstr ""
+
+msgctxt "professions.description"
+msgid "Makes sweets from flour, fruit or nuts and a sweetener."
 msgstr ""
 
 msgctxt "professions.description"
@@ -8086,6 +8114,10 @@ msgid "Stone dressing is prehistoric: hammerstones shaped rough blocks, and comm
 msgstr ""
 
 msgctxt "professions.flavor"
+msgid "Sweet foods appeared in many early societies: honey cakes, fruit simmered in syrup and nuts bound with honey. The confectioner measures ingredients and turns whichever flour, fruit or nuts are at hand into sweets with a sweetener."
+msgstr ""
+
+msgctxt "professions.flavor"
 msgid "Tar reaches the surface on its own: bitumen seeps in Mesopotamia, asphalt rises at Trinidad's Pitch Lake, conifers bleed resin across Eurasia and North America. People used it as glue and sealant long before kilns; Mesopotamian builders bonded bricks with natural bitumen.\n\nGathering seepage and resin was simple; boiling drove off water and thickened it into pitch for caulking boats. With growing demand, collectors turned to destructive distillation — heating wood in a closed pit to make tar and charcoal. The source shifted from a seep to a furnace, but the uses stayed the same."
 msgstr ""
 
@@ -8179,6 +8211,10 @@ msgstr ""
 
 msgctxt "professions.name"
 msgid "Clay Digger"
+msgstr ""
+
+msgctxt "professions.name"
+msgid "Confectioner"
 msgstr ""
 
 msgctxt "professions.name"
@@ -10146,6 +10182,10 @@ msgid "Sunflower Seeds"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Sweets"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Swietenia"
 msgstr ""
 
@@ -10770,6 +10810,10 @@ msgid "Allows you to build scriptoriums."
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Allows you to build the confectioner's house and make sweets from flour, fruit or nuts with a sweetener."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Allows you to build the Market city building."
 msgstr ""
 
@@ -11278,6 +11322,10 @@ msgid "For centuries potters watched sand and alkali turn in their kilns into a 
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "Honey, fruit and nuts were mixed or simmered into sweets long before sugar was available; flour-based treats arose wherever grain and honey met. Cooks combined whatever was at hand into sweets for feasts and everyday tables."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "Hops made beer keep. Grain alone gave a drink that soured within days; a bittering charge of hops held it back, and beer became a good that could be stored and shipped."
 msgstr ""
 
@@ -11623,6 +11671,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Concrete"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Confectionery"
 msgstr ""
 
 msgctxt "technologies.name"

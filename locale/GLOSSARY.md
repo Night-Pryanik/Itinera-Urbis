@@ -73,6 +73,8 @@ Two optional pieces follow the language rather than the translation:
 | рабочий | worker |
 | специалист | specialist |
 | профессия | profession |
+| кондитер | confectioner |
+| кондитерское дело | confectionery |
 | здание | building |
 | постройка, строительство | construction |
 | слоты для производства | production slots |
@@ -134,6 +136,9 @@ Two optional pieces follow the language rather than the translation:
 | слиток | ingot |
 | зерно | grain |
 | мука | flour |
+| подсластитель | sweetener |
+| сладости | sweets |
+| сладкие фрукты | sweet fruits |
 | ткань | cloth |
 | ковёр | carpet |
 | пряжа | yarn |

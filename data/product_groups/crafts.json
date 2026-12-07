@@ -166,6 +166,23 @@
       "products": [ "mulberry_bark", "hemp", "ramie", "sisal", "kenaf", "yucca", "velvetleaf", "bamboo" ]
     },
     {
+      // Fruits and pods suitable for sweets; olives and agave stay in savory and drink-making chains.
+      "id": "sweet_fruits",
+      "name": "Sweet Fruits",
+      "products": [
+        "grapes",
+        "mulberries",
+        "figs",
+        "dates",
+        "coconuts",
+        "cactus_fruit",
+        "pomegranates",
+        "yucca_fruit",
+        "carob_pods",
+        "apples"
+      ]
+    },
+    {
       // all sweet fruits that don't have their own specific fermentation drinks, like grape wine, pulque etc.
       "id": "wine_fruits",
       "name": "Fruits",

@@ -9,6 +9,31 @@
       "time": 5
     },
     {
+      // The same sweets can be made in either building with flour, sweet fruit or nuts on hand.
+      "id": "sweets_confectioner",
+      "name": "Confectioner's Sweets",
+      "produced_in": [ "confectioner_house" ],
+      "resources": [
+        [ { "flour": 10 }, { "@sweet_fruits": 10 }, { "@nuts": 10 } ],
+        { "@sweeteners": 10 }
+      ],
+      "result": { "sweets": 20 },
+      "time": 5.0,
+      "unlock_tech": "confectionery"
+    },
+    {
+      "id": "sweets_bakery",
+      "name": "Bakery Sweets",
+      "produced_in": [ "bakery" ],
+      "resources": [
+        [ { "flour": 10 }, { "@sweet_fruits": 10 }, { "@nuts": 10 } ],
+        { "@sweeteners": 10 }
+      ],
+      "result": { "sweets": 20 },
+      "time": 10.0,
+      "unlock_tech": "confectionery"
+    },
+    {
       // The slaughterhouse butchers the live herd into the meat of the
       // species and, where the animal bears a usable hide, into hides.
       // The meats are distinct products on purpose, so that the kinds stay
