@@ -86,6 +86,23 @@ func _test_normalization(gd, state: Dictionary) -> void:
     check(recipe.size() == 2, "iron_tools has two AND-terms", state)
     check(recipe[0].size() == 2, "the first term of iron_tools is an OR-group", state)
 
+    var essence_recipes: Array = gd.crafts.filter(
+        func(c): return str(c.get("id", "")) == "branded_essence")
+    check(essence_recipes.size() == 1, "branded essence has one recipe", state)
+    if essence_recipes.size() == 1:
+        var essence_recipe: Dictionary = essence_recipes[0]
+        var essence_container = load("res://scripts/craft_container.gd").new(essence_recipe)
+        check(essence_container.ingredient_slots.size() == 1,
+            "branded essence has one perfumery ingredient slot", state)
+        if essence_container.ingredient_slots.size() == 1:
+            var essence_slot: Dictionary = essence_container.ingredient_slots[0]
+            check(str(essence_slot.get("kind", "")) == "group"
+                and str(essence_slot.get("group_key", "")) == "perfumery",
+                "branded essence accepts the full perfumery group", state)
+            check(essence_slot.get("members", []) == gd.product_groups.get("perfumery", []),
+                "the essence slot resolves every perfumery product", state)
+        essence_container.free()
+
     for recipe_id in ["perfume", "attar"]:
         var perfumery_recipe = gd.crafts.filter(
             func(c): return str(c.get("id", "")) == recipe_id)[0]
