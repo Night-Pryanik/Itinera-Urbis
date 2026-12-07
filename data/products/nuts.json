@@ -12,6 +12,14 @@
       "unlock_tech": "wood_processing",
       "icon": "walnuts.png"
     },
+    {
+      "id": "almonds", "price": 9,
+      "name": "Almonds",
+      "type": "product",
+      "category": "nuts",
+      "unlock_tech": "wood_processing",
+      "icon": "almonds.png"
+    },
     { "id": "pistachio", "price": 12, "name": "Pistachio", "type": "product", "category": "nuts", "icon": "pistachio.png" },
     {
       "id": "beech_nuts", "price": 4,

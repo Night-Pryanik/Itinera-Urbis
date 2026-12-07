@@ -5438,6 +5438,10 @@ msgid "Pours molten cast iron into moulds to make large batches of plowshares, h
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Presses almonds into edible oil for cooking and perfumery."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Presses oil from the seeds and fruits of oil crops."
 msgstr ""
 
@@ -5719,6 +5723,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Aged Cheese"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Almond Oil"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -8395,6 +8403,18 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Alabaster"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Almond Oil"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Almond Tree"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Almonds"
 msgstr ""
 
 msgctxt "resources.name"

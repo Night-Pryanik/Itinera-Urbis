@@ -557,6 +557,22 @@
       "color": [ 175, 200, 120 ]
     },
     {
+      "id": "almond_tree", "price": 8,
+      "name": "Almond Tree",
+      "type": "raw",
+      "category": "technical_plants",
+      "group": "technical_plants",
+      "subgroup": [ "nuts", "oil_plants" ],
+      "tech_required": "wood_processing",
+      "allowed_terrain": [ "plain", "hill", "mountain" ],
+      "allowed_cover": [ "temperate_dry_forest", "temperate_dry_forest_sparse" ],
+      "breeding": [ [ { "terrain": "sandy_desert" }, { "cover": "oasis" } ], [ { "terrain": "rocky_desert" }, { "cover": "oasis" } ] ],
+      "improved_by": ["lumberjack_hut"],
+      "produces": { "almonds": 10, "wood": 10 },
+      "icon": "almond_tree.png",
+      "color": [ 205, 180, 130 ]
+    },
+    {
       // Swietenia of the tropical forests: yields common timber alongside
       // mahogany for fine furniture.
       "id": "swietenia_tree", "price": 11,
