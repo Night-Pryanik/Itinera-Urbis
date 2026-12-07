@@ -41,7 +41,7 @@
     {
       "id": "glass_goods",
       "name": "Glass",
-      "products": [ "glassware", "glass_bottle", "crystal_glassware", "glass_jewelry", "branded_glass", "branded_glassware" ]
+      "products": [ "glassware", "glass_bottle", "crystal_glassware", "glass_jewelry", "flint_glass", "fine_clear_glass", "branded_glass", "branded_glassware" ]
     },
     {
       "id": "jewelry_goods",

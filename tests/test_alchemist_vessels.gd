@@ -40,6 +40,7 @@ func _test_building(gd: Node) -> void:
 func _test_consumption(gd: Node) -> void:
     var group: Array = gd.product_groups.get("tableware", [])
     _check(not group.is_empty(), "the vessels group exists")
+    _check(group.has("branded_glassware"), "the vessels group includes branded glassware")
     if group.is_empty():
         return
 
