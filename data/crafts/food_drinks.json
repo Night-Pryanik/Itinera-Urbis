@@ -299,6 +299,16 @@
       "description": "Makes wine from fruit."
     },
     {
+      "id": "almond_oil",
+      "name": "Almond Oil",
+      "produced_in": [ "oilmaker_house", "oil_mill" ],
+      "resources": { "almonds": 20 },
+      "result": { "almond_oil": 10 },
+      "time": 5.0,
+      "unlock_tech": "oil_making",
+      "description": "Presses almonds into edible oil for cooking and perfumery."
+    },
+    {
       "id": "vegetable_oil",
       "name": "Vegetable Oil",
       "produced_in": [ "oilmaker_house", "oil_mill" ],

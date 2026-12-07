@@ -6,7 +6,10 @@
       "id": "perfume",
       "name": "Perfume",
       "produced_in": [ "perfumer_house", "perfumer_workshop" ],
-      "resources": [ [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "agarwood": 20 }, { "rose_oil": 20 }, { "roses": 20 }, { "cinnamon": 20 } ], { "vegetable_oil": 10 } ],
+      "resources": [
+        [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "agarwood": 20 }, { "rose_oil": 20 }, { "roses": 20 }, { "cinnamon": 20 } ],
+        [ { "vegetable_oil": 10 }, { "almond_oil": 10 } ]
+      ],
       "result": { "perfume": 10 },
       "time": 5.0,
       "unlock_tech": "perfume_making",

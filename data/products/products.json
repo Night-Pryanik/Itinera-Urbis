@@ -153,6 +153,15 @@
       "icon": "silk_clothes.png"
     },
     {
+      "id": "almond_oil",
+      "price": 18,
+      "name": "Almond Oil",
+      "type": "product",
+      "category": "aux_food",
+      "unlock_tech": "oil_making",
+      "icon": "almond_oil.png"
+    },
+    {
       "id": "vegetable_oil",
       "price": 10,
       "name": "Vegetable Oil",

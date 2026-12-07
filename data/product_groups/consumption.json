@@ -53,7 +53,7 @@
       // a tanning material at once, and the two demands compete for it.
       "id": "nuts",
       "name": "Nuts",
-      "products": [ "walnuts", "pistachio", "beech_nuts", "palm_kernels" ]
+      "products": [ "walnuts", "almonds", "pistachio", "beech_nuts", "palm_kernels" ]
     },
     {
       // The fermented drinks the city empties. The recipes of vinegar and rectified spirit take
@@ -166,7 +166,7 @@
     {
       "id": "aux_food",
       "name": "Additional Food",
-      "products": [ "eggs", "oyster" ]
+      "products": [ "eggs", "oyster", "almond_oil" ]
     },
     {
       // Everyday household supplies, consumed as a basket: the order of the

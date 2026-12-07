@@ -5436,6 +5436,10 @@ msgid "Pours molten cast iron into moulds to make large batches of plowshares, h
 msgstr "Отливает жидкий чугун в формы, массово выпуская лемехи, мотыги и тяжёлые инструменты."
 
 msgctxt "crafts.description"
+msgid "Presses almonds into edible oil for cooking and perfumery."
+msgstr "Выжимает из миндаля пищевое масло для кулинарии и парфюмерии."
+
+msgctxt "crafts.description"
 msgid "Presses oil from the seeds and fruits of oil crops."
 msgstr "Выжимает масло из семян и плодов масличных культур"
 
@@ -5718,6 +5722,10 @@ msgstr "Агаровое масло"
 msgctxt "crafts.name"
 msgid "Aged Cheese"
 msgstr "Выдержанный сыр"
+
+msgctxt "crafts.name"
+msgid "Almond Oil"
+msgstr "Миндальное масло"
 
 msgctxt "crafts.name"
 msgid "Alpaca Meat"
@@ -8394,6 +8402,18 @@ msgstr "Агава"
 msgctxt "resources.name"
 msgid "Alabaster"
 msgstr "Алебастр"
+
+msgctxt "resources.name"
+msgid "Almond Oil"
+msgstr "Миндальное масло"
+
+msgctxt "resources.name"
+msgid "Almond Tree"
+msgstr "Миндальное дерево"
+
+msgctxt "resources.name"
+msgid "Almonds"
+msgstr "Миндаль"
 
 msgctxt "resources.name"
 msgid "Alpaca Meat"
