@@ -30,7 +30,7 @@ func _run() -> void:
         var product_group_id := str(fame_group.get("product_group", ""))
         _check(gd.product_groups.get(product_group_id, []).has(expected[1]),
             expected[1] + " belongs to its sale-counting product group")
-        var before := fame.tier_counter(fame_group, fame_group["reputation"])
+        var before: int = fame.tier_counter(fame_group, fame_group["reputation"])
         fame.record_sale(expected[1], {"exceptional": 1})
         _check(fame.tier_counter(fame_group, fame_group["reputation"]) == before + 1,
             expected[1] + " sale advances its fame group")
