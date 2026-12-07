@@ -34,6 +34,17 @@
       "unlock_tech": "confectionery"
     },
     {
+      // The prestige recipe is available only after the sales of sweets earn its brand tier.
+      "id": "marzipan",
+      "name": "Marzipan",
+      "produced_in": [ "confectioner_house" ],
+      "resources": [ { "@nuts": 10 }, { "@sweeteners": 10 } ],
+      "result": { "marzipan": 10 },
+      "time": 10.0,
+      "unlock_tech": "confectionery",
+      "description": "Makes marzipan from nuts and a sweetener."
+    },
+    {
       // The slaughterhouse butchers the live herd into the meat of the
       // species and, where the animal bears a usable hide, into hides.
       // The meats are distinct products on purpose, so that the kinds stay

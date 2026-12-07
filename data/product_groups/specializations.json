@@ -117,6 +117,12 @@
       "products": [ "cheese", "aged_cheese" ]
     },
     {
+      // The sweets of the city and the marzipan that carries its name.
+      "id": "sweets_goods",
+      "name": "Sweets",
+      "products": [ "sweets", "marzipan" ]
+    },
+    {
       "id": "ceramics_goods",
       "name": "Ceramics",
       "products": [ "pottery", "bricks", "amphora", "porcelain", "fine_ceramics", "clay_tablets" ]

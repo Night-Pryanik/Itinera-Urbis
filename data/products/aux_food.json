@@ -9,6 +9,36 @@
       "type": "product",
       "category": "aux_food",
       "unlock_tech": "confectionery",
+      "icon": "sweets.png",
+      "reputation": {
+        "threshold": 200,
+        "trigger": "sell",
+        "reward": { "type": "trade_price", "value": 0.10 }
+      },
+      "brand": {
+        "threshold": 500,
+        "trigger": "sell",
+        "min_quality": "fine",
+        "reward": { "type": "brand_product", "product": "marzipan" }
+      },
+      "challenge": {
+        "id": "sweets_challenge",
+        "threshold": 1000,
+        "trigger": "sell",
+        "min_quality": "exceptional",
+        "name": "Sweets the Towns Ask for by Name",
+        "description": "A thousand units of exceptional sweets sold to the towns — and sweets begin to be asked for by the name of the city.",
+        "reward": { "type": "specialization", "id": "sweets_specialization" }
+      }
+    },
+    {
+      // The prestige good opened by the sweet-maker's brand tier.
+      "id": "marzipan",
+      "price": 42,
+      "name": "Marzipan of <city_name>",
+      "type": "product",
+      "category": "aux_food",
+      "brand_of": "sweets",
       "icon": "sweets.png"
     }
   ]
