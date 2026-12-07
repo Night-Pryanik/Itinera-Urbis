@@ -5598,6 +5598,10 @@ msgid "Steam-distils deep-blue essential oil from chamomile blossoms."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Steam-distils rose petals into concentrated essential oil."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Steam-distils rose petals or chamomile blossoms into fragrant floral water."
 msgstr ""
 
@@ -6523,6 +6527,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Rose Madder"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Rose Oil"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -9811,6 +9819,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Rose Madder"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Rose Oil"
 msgstr ""
 
 msgctxt "resources.name"

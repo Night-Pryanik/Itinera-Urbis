@@ -43,9 +43,9 @@ func _run() -> void:
 
     var perfumery_goods := ["perfume", "incense", "attar", "spirit_perfume",
         "sandalwood_oil", "agarwood_oil", "floral_water", "chamomile_oil",
-        "branded_essence", "branded_perfume"]
+        "rose_oil", "branded_essence", "branded_perfume"]
     _check(gd.product_groups.get("perfumery_goods", []) == perfumery_goods,
-        "the perfumery fame group includes every finished and branded good")
+        "the perfumery fame group includes the full product line")
     var perfumery_fame_group: Dictionary = {}
     for candidate in gd.fame_groups:
         if str(candidate.get("id", "")) == "perfumery":

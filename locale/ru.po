@@ -5596,6 +5596,10 @@ msgid "Steam-distils deep-blue essential oil from chamomile blossoms."
 msgstr "Перегоняет с паром густо-синее эфирное масло из соцветий ромашки."
 
 msgctxt "crafts.description"
+msgid "Steam-distils rose petals into concentrated essential oil."
+msgstr "Перегоняет с паром лепестки роз в концентрированное эфирное масло."
+
+msgctxt "crafts.description"
 msgid "Steam-distils rose petals or chamomile blossoms into fragrant floral water."
 msgstr "Перегоняет с паром лепестки роз или соцветия ромашки в душистую цветочную воду."
 
@@ -6522,6 +6526,10 @@ msgstr "Верёвки и канаты"
 msgctxt "crafts.name"
 msgid "Rose Madder"
 msgstr "Крапп"
+
+msgctxt "crafts.name"
+msgid "Rose Oil"
+msgstr "Розовое масло"
 
 msgctxt "crafts.name"
 msgid "Ruby Jewelry"
@@ -9810,6 +9818,10 @@ msgstr "Верёвки и канаты"
 msgctxt "resources.name"
 msgid "Rose Madder"
 msgstr "Крапп"
+
+msgctxt "resources.name"
+msgid "Rose Oil"
+msgstr "Розовое масло"
 
 msgctxt "resources.name"
 msgid "Rosella"
