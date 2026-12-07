@@ -219,6 +219,18 @@
       ]
     },
     {
+      "id": "carpet_specialization",
+      "name": "Carpets",
+      "full_name": "Specialization of carpets",
+      "description": "The carpets of the city are asked for by name. They bring more, and the weavers of the city produce them faster.",
+      "icon": "carpet.png",
+      "unlock": { "type": "challenge", "id": "carpet_challenge" },
+      "bonuses": [
+        { "type": "trade_sell_price", "value": 0.15, "products": ["@carpet_goods"] },
+        { "type": "building_production", "value": 0.20, "products": ["@carpet_goods"] }
+      ]
+    },
+    {
       "id": "glass_specialization",
       "name": "Glass",
       "full_name": "Specialization of glass",

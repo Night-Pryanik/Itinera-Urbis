@@ -5680,6 +5680,10 @@ msgid "Weaves and stitches heavy sailcloth from plant fibers."
 msgstr "Ткёт и сшивает плотную парусину из растительных волокон."
 
 msgctxt "crafts.description"
+msgid "Weaves carpets that carry the name of the city."
+msgstr "Ткёт ковры, носящие имя города."
+
+msgctxt "crafts.description"
 msgid "Weaves clothes out of cloth."
 msgstr "Ткёт одежду из ткани"
 
@@ -5778,6 +5782,10 @@ msgstr "Пиво"
 msgctxt "crafts.name"
 msgid "Book"
 msgstr "Книга"
+
+msgctxt "crafts.name"
+msgid "Branded Carpet"
+msgstr "Именный ковёр"
 
 msgctxt "crafts.name"
 msgid "Branded Champagne"
@@ -6876,6 +6884,10 @@ msgid "A thousand ceramic goods of exceptional quality sold to the towns — pot
 msgstr "Тысяча керамических товаров исключительного качества, проданных городкам, — посуды, кирпичей, амфор, фарфора, тонкой керамики или глиняных табличек — прославит печи города."
 
 msgctxt "fame_groups.challenge.description"
+msgid "A thousand units of exceptional carpets, ordinary or branded, sold to the towns earn the city a name for its weaving."
+msgstr "Тысяча ковров исключительного качества, обычных или именных, проданных городкам, прославит ткачество города."
+
+msgctxt "fame_groups.challenge.description"
 msgid "A thousand units of exceptional cloth clothes, ordinary or branded, sold to the towns earn the city a name for its textiles."
 msgstr "Тысяча единиц обычной или брендированной тканевой одежды исключительного качества, проданных городкам, прославит ткани города."
 
@@ -6918,6 +6930,10 @@ msgstr "Клинок с именем города"
 msgctxt "fame_groups.challenge.name"
 msgid "A Mark on Fired Clay"
 msgstr "Клеймо на обожженной глине"
+
+msgctxt "fame_groups.challenge.name"
+msgid "Carpets the Towns Ask for by Name"
+msgstr "Ковры, которые спрашивают по имени"
 
 msgctxt "fame_groups.challenge.name"
 msgid "Champagne, Bordeaux and Rioja"
@@ -7390,6 +7406,10 @@ msgstr "Строительный камень"
 msgctxt "product_groups.name"
 msgid "Candles"
 msgstr "Свечи"
+
+msgctxt "product_groups.name"
+msgid "Carpets"
+msgstr "Ковры"
 
 msgctxt "product_groups.name"
 msgid "Ceramics"
@@ -8658,6 +8678,10 @@ msgstr "Рожковое вино"
 msgctxt "resources.name"
 msgid "Carpet"
 msgstr "Ковёр"
+
+msgctxt "resources.name"
+msgid "Carpet \"<city_name>\""
+msgstr "Ковёр «<city_name>»"
 
 msgctxt "resources.name"
 msgid "Carthamin"
@@ -10400,6 +10424,10 @@ msgid "Requires: %s"
 msgstr "Требуется: %s"
 
 msgctxt "specializations.description"
+msgid "The carpets of the city are asked for by name. They bring more, and the weavers of the city produce them faster."
+msgstr "Ковры города спрашивают по имени. Они приносят больше, а ткачи города производят их быстрее."
+
+msgctxt "specializations.description"
 msgid "The city digs deeper. The mines, the quarries and the pits of the city yield far more than before."
 msgstr "Город копает глубже. Шахты, карьеры и ямы города дают значительно больше, чем прежде."
 
@@ -10476,6 +10504,10 @@ msgid "Workshops and mills of the city work faster. Every building that turns ra
 msgstr "Мастерские и мельницы города работают быстрее. Каждое здание, превращающее сырьё в товары, производит больше."
 
 msgctxt "specializations.full_name"
+msgid "Specialization of carpets"
+msgstr "Специализация ковров"
+
+msgctxt "specializations.full_name"
 msgid "Specialization of ceramics"
 msgstr "Специализация керамики"
 
@@ -10534,6 +10566,10 @@ msgstr "Специализация шерсти"
 msgctxt "specializations.name"
 msgid "Agrarian"
 msgstr "Аграрная"
+
+msgctxt "specializations.name"
+msgid "Carpets"
+msgstr "Ковры"
 
 msgctxt "specializations.name"
 msgid "Ceramics"

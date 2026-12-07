@@ -5682,6 +5682,10 @@ msgid "Weaves and stitches heavy sailcloth from plant fibers."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Weaves carpets that carry the name of the city."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Weaves clothes out of cloth."
 msgstr ""
 
@@ -5779,6 +5783,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Book"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Branded Carpet"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -6878,6 +6886,10 @@ msgid "A thousand ceramic goods of exceptional quality sold to the towns — pot
 msgstr ""
 
 msgctxt "fame_groups.challenge.description"
+msgid "A thousand units of exceptional carpets, ordinary or branded, sold to the towns earn the city a name for its weaving."
+msgstr ""
+
+msgctxt "fame_groups.challenge.description"
 msgid "A thousand units of exceptional cloth clothes, ordinary or branded, sold to the towns earn the city a name for its textiles."
 msgstr ""
 
@@ -6919,6 +6931,10 @@ msgstr ""
 
 msgctxt "fame_groups.challenge.name"
 msgid "A Mark on Fired Clay"
+msgstr ""
+
+msgctxt "fame_groups.challenge.name"
+msgid "Carpets the Towns Ask for by Name"
 msgstr ""
 
 msgctxt "fame_groups.challenge.name"
@@ -7391,6 +7407,10 @@ msgstr ""
 
 msgctxt "product_groups.name"
 msgid "Candles"
+msgstr ""
+
+msgctxt "product_groups.name"
+msgid "Carpets"
 msgstr ""
 
 msgctxt "product_groups.name"
@@ -8659,6 +8679,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Carpet"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Carpet \"<city_name>\""
 msgstr ""
 
 msgctxt "resources.name"
@@ -10402,6 +10426,10 @@ msgid "Requires: %s"
 msgstr ""
 
 msgctxt "specializations.description"
+msgid "The carpets of the city are asked for by name. They bring more, and the weavers of the city produce them faster."
+msgstr ""
+
+msgctxt "specializations.description"
 msgid "The city digs deeper. The mines, the quarries and the pits of the city yield far more than before."
 msgstr ""
 
@@ -10478,6 +10506,10 @@ msgid "Workshops and mills of the city work faster. Every building that turns ra
 msgstr ""
 
 msgctxt "specializations.full_name"
+msgid "Specialization of carpets"
+msgstr ""
+
+msgctxt "specializations.full_name"
 msgid "Specialization of ceramics"
 msgstr ""
 
@@ -10535,6 +10567,10 @@ msgstr ""
 
 msgctxt "specializations.name"
 msgid "Agrarian"
+msgstr ""
+
+msgctxt "specializations.name"
+msgid "Carpets"
 msgstr ""
 
 msgctxt "specializations.name"

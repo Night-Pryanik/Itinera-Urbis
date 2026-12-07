@@ -182,6 +182,16 @@
       "description": "Weaves durable carpets from wool, plant fibers, or silk."
     },
     {
+      "id": "branded_carpet",
+      "name": "Branded Carpet",
+      "produced_in": [ "weaver_house", "weaver_workshop" ],
+      "resources": { "carpet": 20 },
+      "result": { "branded_carpet": 10 },
+      "time": 6.0,
+      "unlock_tech": "weaving",
+      "description": "Weaves carpets that carry the name of the city."
+    },
+    {
       "id": "canvas_loom",
       "name": "Canvas",
       "produced_in": [ "weaver_house", "weaver_workshop" ],

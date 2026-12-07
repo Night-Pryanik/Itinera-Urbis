@@ -124,12 +124,13 @@
       "production_bonus": 0.0
     },
     {
-      // Carpets are durable furnishings, so citizens use them less often than clothes.
-      "resource": "carpet",
+      // A shared demand for plain, dyed and branded carpets; households use one kind at a time.
+      "resource": "@carpet_goods",
       "profession": [ "all" ],
       "amount": 10,
       "interval": 20,
-      "production_bonus": 0.0
+      "production_bonus": 0.0,
+      "consume_all": false
     },
     {
       "resource": "@spices",

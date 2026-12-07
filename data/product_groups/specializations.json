@@ -29,6 +29,11 @@
       "products": [ "wool_clothes", "branded_wool_clothes" ]
     },
     {
+      "id": "carpet_goods",
+      "name": "Carpets",
+      "products": [ "carpet", "branded_carpet" ]
+    },
+    {
       "id": "leather_clothing_goods",
       "name": "Leather Clothes",
       "products": [ "leather_clothes", "morocco_leather_clothes", "branded_leather_clothes" ]

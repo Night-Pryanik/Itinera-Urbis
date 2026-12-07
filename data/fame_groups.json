@@ -67,6 +67,33 @@
       }
     },
     {
+      "id": "carpet",
+      "product_group": "carpet_goods",
+      "icon": "carpet.png",
+      "reputation": {
+        "id": "carpet_challenge",
+        "threshold": 200,
+        "trigger": "sell",
+        "reward": { "type": "trade_price", "value": 0.10 }
+      },
+      "brand": {
+        "id": "carpet_challenge",
+        "threshold": 500,
+        "trigger": "sell",
+        "min_quality": "fine",
+        "reward": { "type": "brand_product", "product": "branded_carpet" }
+      },
+      "challenge": {
+        "id": "carpet_challenge",
+        "threshold": 1000,
+        "trigger": "sell",
+        "min_quality": "exceptional",
+        "name": "Carpets the Towns Ask for by Name",
+        "description": "A thousand units of exceptional carpets, ordinary or branded, sold to the towns earn the city a name for its weaving.",
+        "reward": { "type": "specialization", "id": "carpet_specialization" }
+      }
+    },
+    {
       "id": "ceramics",
       "product_group": "ceramics_goods",
       "icon": "pottery.png",
