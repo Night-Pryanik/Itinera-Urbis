@@ -20,6 +20,25 @@ When an agent adds new text to the project — a `tr()` call in GDScript, a `tex
 
 The check is the acceptance gate: a change that adds text but leaves the catalogs broken fails the pipeline.
 
+## Writing Tests
+
+Data-driven tests cover every new product, resource, recipe and group automatically:
+`tests/test_chain_consistency.gd` checks structural invariants (categories, prices,
+buildings, products, groups) across the whole data set, and
+`tests/test_craft_cycles.gd` runs a craft cycle for every recipe with plain inputs.
+A new resource therefore needs no new test of its own.
+
+Do not write per-resource chain tests or hardcoded lists of a group's members in a
+test (e.g. `group == ["a", "b"]` or `group.size() == N`). Such checks break on any
+legitimate addition to the data. Test an invariant or predicate instead: "every member
+is a valid product of category X", "no finished scent is used as raw material".
+
+The suite has two layers: `python tools/run_tests.py` runs the fast set (default,
+~145 tests) — everything not depending on whole-map generation or long simulation;
+`python tools/run_tests.py --all` runs the full set including the slow ones. New tests
+that generate the whole map or run long simulations must be added to the `SLOW` set in
+`tools/run_tests.py`.
+
 ## Purpose
 
 Comments in this project should explain the **current state of the project**, not its development history.
