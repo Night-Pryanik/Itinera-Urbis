@@ -1209,6 +1209,12 @@ msgstr "Доставка: %s"
 msgid "Delta chance"
 msgstr "Шанс дельты"
 
+msgid "Demolish %s"
+msgstr "Снос %s"
+
+msgid "Demolishing %s will flood this cell, and the improvement %s will be flooded and destroyed. Do you really want to demolish %s?"
+msgstr "Снос %s вызовет паводок на этой клетке, и улучшение %s будет затоплено и разрушено. Вы действительно хотите снести %s?"
+
 msgid "Descending"
 msgstr "По убыванию"
 

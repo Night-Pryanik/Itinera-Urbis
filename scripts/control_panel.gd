@@ -2405,13 +2405,54 @@ func _confirm_build():
     elif type == UPGRADE_ROAD_TYPE:
         main_map.start_road_upgrade_project(row, col, road_level)
     elif type == "special":
-        build_manager.start_build(row, col, action_id, null, road_level)
+        # Demolishing a dam on a hex that carries an ordinary improvement floods
+        # the cell and destroys that improvement: ask for confirmation before the
+        # player loses it.
+        if action_id == "demolish_second_improvement" \
+                and main_map.get_tile_data(row, col).get("improvement", null) != null:
+            _ask_dam_demolish_confirmation(row, col, road_level)
+        else:
+            build_manager.start_build(row, col, action_id, null, road_level)
 
     # After the confirmation we reset the preview, but we keep the selection.
     _preview_action = null
     main_map.map_renderer.queue_redraw()
     main_map.redraw_progress_layer()
     _refresh()
+
+# Before demolishing a dam on a hex that carries an ordinary improvement, warn
+# the player that the returning flood will destroy it. The demolition starts only
+# after the confirmation — the loss of the improvement is irreversible.
+func _ask_dam_demolish_confirmation(row: int, col: int, road_level: int) -> void:
+    var tile = main_map.get_tile_data(row, col)
+    var dam_name := GameData.get_improvement_display_name(str(tile.get("second_improvement", "")))
+    var imp_name := GameData.get_improvement_display_name(str(tile.get("improvement", "")))
+
+    var dialog = ConfirmationDialog.new()
+    dialog.title = tr("Demolish %s") % dam_name
+    dialog.dialog_text = tr("Demolishing %s will flood this cell, and the improvement %s will be flooded and destroyed. Do you really want to demolish %s?") % [dam_name, imp_name, dam_name]
+    dialog.get_ok_button().text = tr("Yes")
+    dialog.get_cancel_button().text = tr("No")
+    var was_paused = get_tree().paused
+    get_tree().paused = true
+    dialog.process_mode = Node.PROCESS_MODE_ALWAYS
+
+    dialog.confirmed.connect(func():
+        if not was_paused:
+            get_tree().paused = false
+        build_manager.start_build(row, col, "demolish_second_improvement", null, road_level)
+        main_map.map_renderer.queue_redraw()
+        main_map.redraw_progress_layer()
+        _refresh()
+    )
+    add_child(dialog)
+    dialog.popup_centered()
+    dialog.visibility_changed.connect(func():
+        if not dialog.visible:
+            if not was_paused:
+                get_tree().paused = false
+            dialog.queue_free()
+    )
 
 # --- The helpers ---
 # The name of the technology by id - the single source in CityData (see get_tech_name).

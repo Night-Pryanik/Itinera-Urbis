@@ -57,8 +57,12 @@ func _on_build_completed(row: int, col: int, imp_id: String, target_res_id = nul
             var demolished_layer := int(sa.get("layer", 1))
             if demolished_layer == 2:
                 tile.second_improvement = null
-                # The dam is gone: the river floods the lowland again, and the
-                # hex becomes a floodplain once more.
+                # The dam is gone: the river floods the lowland again. Any ordinary
+                # improvement standing on the drained land is flooded and destroyed
+                # along with its bred crop, and the hex becomes a floodplain once more.
+                if tile.get("improvement", null) != null:
+                    tile.improvement = null
+                    tile.crop_bred = null
                 var floodplain_id := GameData.zone_terrain(str(tile.get("climate", "")), "floodplain")
                 if floodplain_id != "":
                     tile.terrain = floodplain_id
@@ -144,6 +148,12 @@ func _apply_improvement(row: int, col: int, imp_id: String, target_res_id = null
         else:
             var plain := GameData.zone_terrain(str(tile.get("climate", "")), "plain")
             tile.terrain = plain if plain != "" else "boreal_plain"
+        # The dam drains the floodplain: the raised fields standing on the drained
+        # land become an ordinary farm. The raised-field yield bonus is paid for by
+        # a higher upkeep, and both belong to a wetland — on dry land there is no
+        # flood to raise the beds above, so the improvement degrades to a farm.
+        if tile.get("improvement", null) == "raised_fields":
+            tile.improvement = "farm"
         _assign_terrain_icon(row, col)
     else:
         tile.improvement = imp_id

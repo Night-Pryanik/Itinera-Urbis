@@ -1212,6 +1212,12 @@ msgstr ""
 msgid "Delta chance"
 msgstr ""
 
+msgid "Demolish %s"
+msgstr ""
+
+msgid "Demolishing %s will flood this cell, and the improvement %s will be flooded and destroyed. Do you really want to demolish %s?"
+msgstr ""
+
 msgid "Descending"
 msgstr ""
 
