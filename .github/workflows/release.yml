@@ -47,6 +47,10 @@ jobs:
           mkdir -p "$HOME/.local/share/godot/export_templates/4.7.stable"
           cp -r templates/templates/* "$HOME/.local/share/godot/export_templates/4.7.stable/"
 
+      - name: Create Windows export preset
+        run: |
+          cp .github/export_presets.windows.cfg export_presets.cfg
+
       - name: Import project
         run: '"$GODOT" --headless --path . --import'
 
