@@ -784,6 +784,27 @@
       "color": [ 110, 75, 55 ]
     },
     {
+      // The peppercorn vine of the wet tropics: it is trellised in a
+      // plantation and yields dried corns without felling its support trees
+      // (docs.md, "Improvement types are a convention").
+      "id": "pepper_vine", "price": 14,
+      "name": "Black Pepper",
+      "type": "raw",
+      "category": "technical_plants",
+      "group": "technical_plants",
+      "subgroup": "spice_plants",
+      "allowed_terrain": [ "plain", "hill" ],
+      "allowed_cover": [
+        "tropical_rainforest", "tropical_rainforest_sparse"
+      ],
+      "allowed_climate_zones": [ "tropical_wet", "tropical_dry" ],
+      "improved_by": ["plantation"],
+      "tech_required": "plantations",
+      "produces": { "black_pepper": 10 },
+      "icon": "black_pepper.png",
+      "color": [ 60, 50, 40 ]
+    },
+    {
       "id": "hops_field", "price": 6,
       "name": "Hops",
       "type": "raw",

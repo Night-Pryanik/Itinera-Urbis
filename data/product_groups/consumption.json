@@ -147,7 +147,7 @@
       "id": "spices",
       "name": "Spices",
       "products": [
-        //"black_pepper",
+        "black_pepper",
         "sesame",
         "cinnamon",
         "cloves",

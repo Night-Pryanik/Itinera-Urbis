@@ -8654,6 +8654,10 @@ msgid "Bitumen"
 msgstr "Битум"
 
 msgctxt "resources.name"
+msgid "Black Pepper"
+msgstr "Чёрный перец"
+
+msgctxt "resources.name"
 msgid "Book"
 msgstr "Книга"
 
