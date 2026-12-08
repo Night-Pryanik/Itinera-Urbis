@@ -284,10 +284,12 @@
     },
     {
       // The alkaline and borax fluxes that melt sand and oxides into glass, glaze or enamel:
-      // soda, borax and potash stand for one another.
+      // soda, borax, potash and fluorite stand for one another. Fluorite is the mineral flux
+      // that also opacifies glass into opal glass, so it appears in the @fluxes group and in
+      // the opal-glass recipe alike.
       "id": "fluxes",
       "name": "Fluxes",
-      "products": [ "soda", "borax", "potash" ]
+      "products": [ "soda", "borax", "potash", "fluorite" ]
     },
     {
       // The metal oxides that colour fused glass, glaze and enamel: each gives its own hue,
@@ -334,7 +336,7 @@
       "id": "tesserae",
       "name": "Tesserae",
       "products": [
-        "smalt", "violet_glass", "copper_ruby_glass", "gold_ruby_glass", "stemalit",
+        "smalt", "violet_glass", "copper_ruby_glass", "gold_ruby_glass", "stemalit", "opal_glass",
         "nephrite", "porphyry", "obsidian", "alabaster"
       ]
     },

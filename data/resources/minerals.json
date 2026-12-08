@@ -229,6 +229,27 @@
       "color": [ 75, 75, 90 ]
     },
     {
+      // Fluorite is a common vein mineral worked since antiquity: a flux that
+      // lowers the melting point of glass and enamel and opacifies it into the
+      // milky body of opal glass. It is a fourth member of the @fluxes group,
+      // standing beside soda, borax and potash rather than replacing any of them.
+      "id": "fluorite_deposit",
+      "price": 8,
+      "name": "Fluorite",
+      "type": "raw",
+      "category": "minerals",
+      "group": "minerals",
+      "subgroup": "",
+      "strategic": true,
+      "tech_required": "mining",
+      "allowed_terrain": [ "hill", "mountain", "rocky_desert" ],
+      "allowed_cover": [ "none", "temperate_rainforest_sparse", "temperate_dry_forest_sparse", "temperate_rainforest", "temperate_dry_forest" ],
+      "improved_by": ["quarry"],
+      "produces": { "fluorite": 10 },
+      "icon": "fluorite.png",
+      "color": [ 120, 60, 170 ]
+    },
+    {
       "id": "soda_deposit",
       "price": 8,
       "name": "Soda",

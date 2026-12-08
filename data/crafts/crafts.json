@@ -498,6 +498,24 @@
       "description": "Melts quartz sand with potash and colours it a deep ruby with colloidal gold."
     },
     {
+      // Fluorite opacifies the glass into a milky, pearlescent body: the opal melt needs
+      // the mineral flux on top of the ordinary alkali, so it is a distinct recipe and not
+      // an alternative flux for the existing clear glass.
+      "id": "opal_glass",
+      "name": "Opal Glass",
+      "produced_in": [ "glassmaker_house", "glass_workshop" ],
+      "resources": [
+        { "quartz_sand": 20 },
+        { "fluorite": 10 },
+        [ { "soda": 10 }, { "potash": 10 } ],
+        { "@smelting_fuel": 10 }
+      ],
+      "result": { "opal_glass": 10 },
+      "time": 8.0,
+      "unlock_tech": "glassmaking",
+      "description": "Melts quartz sand with an alkali and opacifies it with fluorite into milky, pearlescent opal glass."
+    },
+    {
       "id": "bronze_mirror",
       "name": "Bronze Mirror",
       "produced_in": [ "jeweler_house" ],

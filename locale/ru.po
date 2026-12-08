@@ -5406,6 +5406,10 @@ msgid "Melts quartz sand with an alkali and fines the melt with pyrolusite into 
 msgstr "Плавит кварцевый песок со щёлочью и осветляет расплав пиролюзитом в чистое бесцветное стекло."
 
 msgctxt "crafts.description"
+msgid "Melts quartz sand with an alkali and opacifies it with fluorite into milky, pearlescent opal glass."
+msgstr "Плавит кварцевый песок со щёлочью и глушит его флюоритом в молочно-перламутровое опаловое стекло."
+
+msgctxt "crafts.description"
 msgid "Melts quartz sand with an alkali and stains it ruby red with copper."
 msgstr "Плавит кварцевый песок со щёлочью и окрашивает его в рубиново-красный медью."
 
@@ -6468,6 +6472,10 @@ msgstr "Азотная кислота (из серной кислоты)"
 msgctxt "crafts.name"
 msgid "Ochre"
 msgstr "Охра"
+
+msgctxt "crafts.name"
+msgid "Opal Glass"
+msgstr "Опаловое стекло"
 
 msgctxt "crafts.name"
 msgid "Orpiment"
@@ -9174,6 +9182,10 @@ msgid "Flour"
 msgstr "Мука"
 
 msgctxt "resources.name"
+msgid "Fluorite"
+msgstr "Флюорит"
+
+msgctxt "resources.name"
 msgid "Fodder"
 msgstr "Корм"
 
@@ -9692,6 +9704,10 @@ msgstr "Оливки"
 msgctxt "resources.name"
 msgid "Oolong \"<city_name>\""
 msgstr "Улун «<city_name>»"
+
+msgctxt "resources.name"
+msgid "Opal Glass"
+msgstr "Опаловое стекло"
 
 msgctxt "resources.name"
 msgid "Orpiment"

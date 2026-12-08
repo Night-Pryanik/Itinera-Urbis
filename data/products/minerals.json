@@ -26,6 +26,15 @@
       "unlock_tech": "glassblowing",
       "icon": "pyrolusite.png"
     },
+    {
+      "id": "fluorite",
+      "price": 8,
+      "name": "Fluorite",
+      "type": "product",
+      "category": "minerals",
+      "unlock_tech": "mining",
+      "icon": "fluorite.png"
+    },
     { "id": "soda", "price": 8, "name": "Soda", "type": "product", "category": "minerals", "icon": "soda.png" },
     {
       "id": "bitumen",

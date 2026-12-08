@@ -5408,6 +5408,10 @@ msgid "Melts quartz sand with an alkali and fines the melt with pyrolusite into 
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Melts quartz sand with an alkali and opacifies it with fluorite into milky, pearlescent opal glass."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Melts quartz sand with an alkali and stains it ruby red with copper."
 msgstr ""
 
@@ -6469,6 +6473,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Ochre"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Opal Glass"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -9176,6 +9184,10 @@ msgid "Flour"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Fluorite"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Fodder"
 msgstr ""
 
@@ -9693,6 +9705,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Oolong \"<city_name>\""
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Opal Glass"
 msgstr ""
 
 msgctxt "resources.name"
