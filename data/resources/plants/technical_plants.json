@@ -805,6 +805,27 @@
       "color": [ 60, 50, 40 ]
     },
     {
+      // The rhizome of the warm lowlands is a field crop dug up like any root:
+      // the plantation is its harvest point (docs.md, "Improvement types are
+      // a convention").
+      "id": "ginger_field", "price": 10,
+      "name": "Ginger",
+      "type": "raw",
+      "category": "technical_plants",
+      "group": "technical_plants",
+      "subgroup": "spice_plants",
+      "allowed_terrain": [ "plain" ],
+      "allowed_cover": [
+        "none"
+      ],
+      "allowed_climate_zones": [ "savanna_wet", "tropical_dry", "tropical_wet" ],
+      "improved_by": ["plantation"],
+      "tech_required": "plantations",
+      "produces": { "ginger": 10 },
+      "icon": "ginger.png",
+      "color": [ 200, 180, 120 ]
+    },
+    {
       "id": "hops_field", "price": 6,
       "name": "Hops",
       "type": "raw",

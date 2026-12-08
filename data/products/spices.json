@@ -7,6 +7,7 @@
     { "id": "cloves", "price": 16, "name": "Cloves", "type": "product", "category": "spices", "icon": "cloves.png" },
     { "id": "vanilla", "price": 25, "name": "Vanilla", "type": "product", "category": "spices", "icon": "vanilla.png" },
     { "id": "black_pepper", "price": 14, "name": "Black Pepper", "type": "product", "category": "spices", "icon": "black_pepper.png" },
+    { "id": "ginger", "price": 10, "name": "Ginger", "type": "product", "category": "spices", "icon": "ginger.png" },
     { "id": "chili", "price": 10, "name": "Chili", "type": "product", "category": "spices", "icon": "chili.png" },
     { "id": "sumac", "price": 12, "name": "Sumac", "type": "product", "category": "spices", "icon": "sumac.png" }
   ]

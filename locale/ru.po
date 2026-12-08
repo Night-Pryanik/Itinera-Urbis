@@ -9250,6 +9250,10 @@ msgid "Geese"
 msgstr "Гуси"
 
 msgctxt "resources.name"
+msgid "Ginger"
+msgstr "Имбирь"
+
+msgctxt "resources.name"
 msgid "Glass Bottle"
 msgstr "Стеклянная бутылка"
 

@@ -9252,6 +9252,10 @@ msgid "Geese"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Ginger"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Glass Bottle"
 msgstr ""
 
