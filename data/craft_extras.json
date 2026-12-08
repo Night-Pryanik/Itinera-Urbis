@@ -45,6 +45,7 @@
     { "id": "amethyst", "kind": "gemstone", "amount": 10, "unlock_tech": "jewelry" },
     { "id": "ruby", "kind": "gemstone", "amount": 10, "unlock_tech": "jewelry" },
     { "id": "sapphire", "kind": "gemstone", "amount": 10, "unlock_tech": "jewelry" },
+    { "id": "opal", "kind": "gemstone", "amount": 10, "unlock_tech": "jewelry" },
 
     // Real textile dyeing used plant and animal colourants, not ground minerals. The
     // mineral pigments of the painter — ochre, cinnabar, orpiment, lead white, minium,

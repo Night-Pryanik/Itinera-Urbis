@@ -163,6 +163,15 @@
       "icon": "sapphire_jewelry.png"
     },
     {
+      "id": "opal_jewelry",
+      "price": 170,
+      "name": "Opal Jewelry",
+      "type": "product",
+      "category": "luxury",
+      "unlock_tech": "jewelry",
+      "icon": "opal_jewelry.png"
+    },
+    {
       "id": "branded_jewelry",
       "price": 240,
       "name": "Filigree Jewelry \"<city_name>\"",

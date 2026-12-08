@@ -120,6 +120,23 @@
       "color": [ 120, 110, 100 ]
     },
     {
+      "id": "labradorite_deposit",
+      "price": 12,
+      "name": "Labradorite",
+      "type": "raw",
+      "category": "minerals",
+      "group": "minerals",
+      "subgroup": "construction_materials",
+      "strategic": true,
+      "tech_required": "mining",
+      "allowed_terrain": [ "hill", "mountain" ],
+      "allowed_cover": [ "none", "temperate_rainforest_sparse", "temperate_dry_forest_sparse", "temperate_rainforest", "temperate_dry_forest" ],
+      "improved_by": ["quarry"],
+      "produces": { "labradorite": 10 },
+      "icon": "labradorite.png",
+      "color": [ 110, 115, 145 ]
+    },
+    {
       "id": "limestone_deposit",
       "price": 4,
       "name": "Limestone",
@@ -564,6 +581,26 @@
       "produces": { "sapphire": 10 },
       "icon": "sapphire.png",
       "color": [ 0, 60, 220 ]
+    },
+    {
+      // Opal is a mineraloid like pearl and coral: hydrated silica that sets hard
+      // in the cracks and hollows of weathered stone. Its play of colour made it a
+      // prized gem of the ancient jeweler, so it is a gemstone of mine and quarry.
+      "id": "opal_deposit",
+      "price": 30,
+      "name": "Opal",
+      "type": "raw",
+      "category": "minerals",
+      "group": "minerals",
+      "subgroup": [ "jewelry_minerals" ],
+      "strategic": true,
+      "tech_required": "mining",
+      "allowed_terrain": [ "plain", "hill", "rocky_desert" ],
+      "allowed_cover": [ "none", "temperate_rainforest_sparse", "temperate_dry_forest_sparse", "temperate_rainforest", "temperate_dry_forest" ],
+      "improved_by": ["quarry"],
+      "produces": { "opal": 10 },
+      "icon": "opal.png",
+      "color": [ 120, 180, 210 ]
     },
     {
       "id": "pyrite_deposit",

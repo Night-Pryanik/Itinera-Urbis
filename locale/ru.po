@@ -5330,6 +5330,10 @@ msgid "Makes jewelry out of nephrite."
 msgstr "Изготовление украшений из нефрита"
 
 msgctxt "crafts.description"
+msgid "Makes jewelry out of opal."
+msgstr "Создаёт украшения из опала"
+
+msgctxt "crafts.description"
 msgid "Makes jewelry out of pearls."
 msgstr "Изготовление украшений из жемчуга"
 
@@ -6476,6 +6480,10 @@ msgstr "Охра"
 msgctxt "crafts.name"
 msgid "Opal Glass"
 msgstr "Опаловое стекло"
+
+msgctxt "crafts.name"
+msgid "Opal Jewelry"
+msgstr "Опаловая ювелирка"
 
 msgctxt "crafts.name"
 msgid "Orpiment"
@@ -9434,6 +9442,10 @@ msgid "Kerosene"
 msgstr "Керосин"
 
 msgctxt "resources.name"
+msgid "Labradorite"
+msgstr "Лабрадорит"
+
+msgctxt "resources.name"
 msgid "Lacquer"
 msgstr "Лак"
 
@@ -9706,8 +9718,16 @@ msgid "Oolong \"<city_name>\""
 msgstr "Улун «<city_name>»"
 
 msgctxt "resources.name"
+msgid "Opal"
+msgstr "Опал"
+
+msgctxt "resources.name"
 msgid "Opal Glass"
 msgstr "Опаловое стекло"
+
+msgctxt "resources.name"
+msgid "Opal Jewelry"
+msgstr "Опаловая ювелирка"
 
 msgctxt "resources.name"
 msgid "Orpiment"

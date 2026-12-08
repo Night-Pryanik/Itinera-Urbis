@@ -5332,6 +5332,10 @@ msgid "Makes jewelry out of nephrite."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Makes jewelry out of opal."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Makes jewelry out of pearls."
 msgstr ""
 
@@ -6477,6 +6481,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Opal Glass"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Opal Jewelry"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -9436,6 +9444,10 @@ msgid "Kerosene"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Labradorite"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Lacquer"
 msgstr ""
 
@@ -9708,7 +9720,15 @@ msgid "Oolong \"<city_name>\""
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Opal"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Opal Glass"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Opal Jewelry"
 msgstr ""
 
 msgctxt "resources.name"

@@ -179,6 +179,14 @@
       "type": "product",
       "category": "minerals",
       "icon": "sapphire.png"
+    },
+    {
+      "id": "opal",
+      "price": 30,
+      "name": "Opal",
+      "type": "product",
+      "category": "minerals",
+      "icon": "opal.png"
     }
   ]
 }

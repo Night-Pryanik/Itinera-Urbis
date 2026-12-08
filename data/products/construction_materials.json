@@ -30,6 +30,13 @@
       "icon": "granite.png"
     },
     {
+      "id": "labradorite", "price": 12,
+      "name": "Labradorite",
+      "type": "product",
+      "category": "construction_material",
+      "icon": "labradorite.png"
+    },
+    {
       "id": "limestone", "price": 4,
       "name": "Limestone",
       "type": "product",
