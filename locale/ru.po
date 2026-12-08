@@ -8781,7 +8781,7 @@ msgstr "Ковёр «<city_name>»"
 
 msgctxt "resources.name"
 msgid "Tea \"<city_name>\""
-msgstr "Чай «<city_name>»"
+msgstr "Улун «<city_name>»"
 
 msgctxt "resources.name"
 msgid "Carthamin"

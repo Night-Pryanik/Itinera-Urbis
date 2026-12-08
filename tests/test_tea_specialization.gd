@@ -80,10 +80,10 @@ func _run() -> void:
     var translated_name := str(TranslationServer.translate(
         str(brand_product.get("name", "")), "resources.name"))
     city.city_name = "Тестоград"
-    _check(gd.resolve_display_tags(translated_name) == "Чай «Тестоград»",
+    _check(gd.resolve_display_tags(translated_name) == "Улун «Тестоград»",
         "the prestige tea carries the city name in Russian")
     city.city_name = ""
-    _check(gd.resolve_display_tags(translated_name) == "Чай",
+    _check(gd.resolve_display_tags(translated_name) == "Улун",
         "an unnamed city does not leave empty quotation marks")
     city.city_name = original_city_name
     TranslationServer.set_locale(original_locale)
