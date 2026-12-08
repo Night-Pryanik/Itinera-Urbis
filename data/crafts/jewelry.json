@@ -34,11 +34,11 @@
       "description": "Makes jewelry out of silver."
     },
     {
-      "id": "filigree",
+      "id": "branded_silver",
       "name": "Filigree",
       "produced_in": [ "jeweler_house" ],
       "resources": { "silver": 10, "@smelting_fuel": 10 },
-      "result": { "filigree": 10 },
+      "result": { "branded_silver": 10 },
       "extra_kinds": ["gemstone", "enamel"],
       "time": 18,
       "unlock_tech": "jewelry",
@@ -48,7 +48,7 @@
       "id": "branded_jewelry",
       "name": "Branded Jewelry",
       "produced_in": [ "jeweler_house" ],
-      "resources": { "filigree": 20 },
+      "resources": { "branded_silver": 20 },
       "result": { "branded_jewelry": 10 },
       "extra_kinds": ["gemstone", "enamel"],
       "time": 18,

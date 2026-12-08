@@ -191,7 +191,7 @@
         "threshold": 500,
         "trigger": "sell",
         "min_quality": "fine",
-        "reward": { "type": "brand_product", "product": "city_brandy" }
+        "reward": { "type": "brand_product", "product": "branded_brandy" }
       },
       "challenge": {
         "id": "brandy_challenge",
@@ -206,7 +206,7 @@
     {
       // The brand good of the brandy line — the brand the city earns by the fame of its brandy
       // (see the header comment of data/products/food.json).
-      "id": "city_brandy",
+      "id": "branded_brandy",
       "price": 110,
       "name": "Brandy of <city_name>",
       "type": "product",

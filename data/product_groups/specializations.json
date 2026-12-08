@@ -85,7 +85,7 @@
         "amethyst_jewelry",
         "ruby_jewelry",
         "sapphire_jewelry",
-        "filigree",
+        "branded_silver",
         "branded_jewelry"
       ]
     },
@@ -114,18 +114,18 @@
     {
       "id": "cheese_goods",
       "name": "Cheese",
-      "products": [ "cheese", "aged_cheese" ]
+      "products": [ "cheese", "branded_cheese" ]
     },
     {
       // The sweets of the city and the marzipan that carries its name.
       "id": "sweets_goods",
       "name": "Sweets",
-      "products": [ "sweets", "marzipan" ]
+      "products": [ "sweets", "branded_sweets" ]
     },
     {
       "id": "ceramics_goods",
       "name": "Ceramics",
-      "products": [ "pottery", "bricks", "amphora", "porcelain", "fine_ceramics", "clay_tablets" ]
+      "products": [ "pottery", "bricks", "amphora", "branded_pottery", "fine_ceramics", "clay_tablets" ]
     },
     {
       // The branch of the smiths is a branch of blades of every metal the forge knows, not of the bar,
@@ -149,7 +149,7 @@
       "name": "Strong Spirits",
       "products": [
         "@spirits",
-        "city_brandy"
+        "branded_brandy"
       ]
     },
     {

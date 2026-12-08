@@ -83,11 +83,11 @@
     {
       // The prestige good of the steel line (see the header comment of
       // data/products/food.json).
-      "id": "damascus_steel",
+      "id": "branded_steel",
       "name": "Damascus Steel",
       "produced_in": [ "forge", "smithing_workshop" ],
       "resources": { "steel": 20, "@smelting_fuel": 10 },
-      "result": { "damascus_steel": 10 },
+      "result": { "branded_steel": 10 },
       "time": 15,
       "unlock_tech": "steel_making",
       "description": "Foldes the bloom of the city into the watered bar the smiths of other towns ask for."
@@ -148,7 +148,7 @@
       "id": "damascus_tools",
       "name": "Damascus Steel Tools",
       "produced_in": [ "forge", "smithing_workshop" ],
-      "resources": { "damascus_steel": 20, "@smelting_fuel": 20 },
+      "resources": { "branded_steel": 20, "@smelting_fuel": 20 },
       "result": { "damascus_tools": 10 },
       "time": 5.0,
       "unlock_tech": "steel_making",
@@ -180,7 +180,7 @@
       "id": "damascus_weapons",
       "name": "Damascus Weapons",
       "produced_in": [ "forge", "smithing_workshop" ],
-      "resources": { "damascus_steel": 20, "@smelting_fuel": 20 },
+      "resources": { "branded_steel": 20, "@smelting_fuel": 20 },
       "result": { "damascus_weapons": 10 },
       "time": 8.0,
       "unlock_tech": "steel_making",
@@ -315,7 +315,7 @@
       "id": "damascus_precision_instruments",
       "name": "Damascus Precision Instruments",
       "produced_in": [ "forge", "smithing_workshop" ],
-      "resources": { "damascus_steel": 20, "@smelting_fuel": 20 },
+      "resources": { "branded_steel": 20, "@smelting_fuel": 20 },
       "result": { "damascus_precision_instruments": 10 },
       "time": 12.0,
       "unlock_tech": "precision_instruments",

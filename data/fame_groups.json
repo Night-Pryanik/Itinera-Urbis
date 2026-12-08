@@ -22,7 +22,7 @@
         "trigger": "sell",
         "min_quality": "fine",
         "reward": [
-          { "type": "brand_product", "product": "linen_byssus" },
+          { "type": "brand_product", "product": "branded_fabric" },
           { "type": "brand_product", "product": "branded_fabric_clothes" }
         ]
       },
@@ -52,7 +52,7 @@
         "trigger": "sell",
         "min_quality": "fine",
         "reward": [
-          { "type": "brand_product", "product": "cashmere" },
+          { "type": "brand_product", "product": "branded_wool" },
           { "type": "brand_product", "product": "branded_wool_clothes" }
         ]
       },
@@ -108,7 +108,7 @@
         "threshold": 500,
         "trigger": "sell",
         "min_quality": "fine",
-        "reward": { "type": "brand_product", "product": "porcelain" }
+        "reward": { "type": "brand_product", "product": "branded_pottery" }
       },
       "challenge": {
         "id": "ceramics_challenge",
@@ -166,7 +166,7 @@
         "trigger": "sell",
         "min_quality": "fine",
         "reward": [
-          { "type": "brand_product", "product": "satin" },
+          { "type": "brand_product", "product": "branded_silk" },
           { "type": "brand_product", "product": "branded_silk_clothes" }
         ]
       },
@@ -226,7 +226,7 @@
         "trigger": "sell",
         "min_quality": "fine",
         "reward": [
-          { "type": "brand_product", "product": "filigree" },
+          { "type": "brand_product", "product": "branded_silver" },
           { "type": "brand_product", "product": "branded_jewelry" }
         ]
       },
@@ -312,7 +312,7 @@
         "threshold": 500,
         "trigger": "sell",
         "min_quality": "fine",
-        "reward": { "type": "brand_product", "product": "damascus_steel" }
+        "reward": { "type": "brand_product", "product": "branded_steel" }
       },
       "challenge": {
         "id": "steel_challenge",

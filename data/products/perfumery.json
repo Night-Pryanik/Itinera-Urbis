@@ -154,7 +154,7 @@
     {
       // The brand goods of the perfume line: the city earns them by the fame of its perfume,
       // and they carry the name of the city rather than a region of origin (see the comment
-      // at aged_cheese in data/products/food.json).
+      // at the cheese brand good in data/products/food.json).
       "id": "branded_essence",
       "price": 95,
       "name": "Essence of <city_name>",

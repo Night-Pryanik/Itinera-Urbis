@@ -5014,6 +5014,10 @@ msgid "Distils unhopped beer or rice sake into a strong grain spirit."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Dries and ferments tea leaves into tea that carries the name of the city."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Dries and roasts coffee beans."
 msgstr ""
 
@@ -5534,6 +5538,10 @@ msgid "Sews clothes from supple morocco leather."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Sews clothes out of cloth."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Sews clothes out of leather."
 msgstr ""
 
@@ -5706,14 +5714,6 @@ msgid "Weaves carpets that carry the name of the city."
 msgstr ""
 
 msgctxt "crafts.description"
-msgid "Dries and ferments tea leaves into tea that carries the name of the city."
-msgstr ""
-
-msgctxt "crafts.description"
-msgid "Weaves clothes out of cloth."
-msgstr ""
-
-msgctxt "crafts.description"
 msgid "Weaves clothes out of silk."
 msgstr ""
 
@@ -5734,7 +5734,11 @@ msgid "Weaves heavy sailcloth from plant fibers on a hand loom."
 msgstr ""
 
 msgctxt "crafts.description"
-msgid "Weaves the city's finest plant fibers into cloth known by its name."
+msgid "Weaves plant fibers into cloth."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Weaves the city's finest cloth into cloth known by its name."
 msgstr ""
 
 msgctxt "crafts.name"
@@ -5822,10 +5826,6 @@ msgid "Branded Carpet"
 msgstr ""
 
 msgctxt "crafts.name"
-msgid "Branded Tea"
-msgstr ""
-
-msgctxt "crafts.name"
 msgid "Branded Champagne"
 msgstr ""
 
@@ -5863,6 +5863,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Branded Silk Clothes"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Branded Tea"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -6127,6 +6131,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Entertainment"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Fabric"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -6934,10 +6942,6 @@ msgid "A thousand units of exceptional carpets, ordinary or branded, sold to the
 msgstr ""
 
 msgctxt "fame_groups.challenge.description"
-msgid "A thousand units of exceptional tea, ordinary or branded, sold to the towns earn the city a name for its tea."
-msgstr ""
-
-msgctxt "fame_groups.challenge.description"
 msgid "A thousand units of exceptional cloth clothes, ordinary or branded, sold to the towns earn the city a name for its textiles."
 msgstr ""
 
@@ -6959,6 +6963,10 @@ msgstr ""
 
 msgctxt "fame_groups.challenge.description"
 msgid "A thousand units of exceptional silk clothes, ordinary or branded, sold to the towns earn the city a name for its silks."
+msgstr ""
+
+msgctxt "fame_groups.challenge.description"
+msgid "A thousand units of exceptional tea, ordinary or branded, sold to the towns earn the city a name for its tea."
 msgstr ""
 
 msgctxt "fame_groups.challenge.description"
@@ -6986,10 +6994,6 @@ msgid "Carpets the Towns Ask for by Name"
 msgstr ""
 
 msgctxt "fame_groups.challenge.name"
-msgid "Tea the Towns Ask for by Name"
-msgstr ""
-
-msgctxt "fame_groups.challenge.name"
 msgid "Champagne, Bordeaux and Rioja"
 msgstr ""
 
@@ -7011,6 +7015,10 @@ msgstr ""
 
 msgctxt "fame_groups.challenge.name"
 msgid "Silk Clothes the Towns Ask for by Name"
+msgstr ""
+
+msgctxt "fame_groups.challenge.name"
+msgid "Tea the Towns Ask for by Name"
 msgstr ""
 
 msgctxt "fame_groups.challenge.name"
@@ -7466,10 +7474,6 @@ msgid "Carpets"
 msgstr ""
 
 msgctxt "product_groups.name"
-msgid "Tea"
-msgstr ""
-
-msgctxt "product_groups.name"
 msgid "Ceramics"
 msgstr ""
 
@@ -7503,6 +7507,10 @@ msgstr ""
 
 msgctxt "product_groups.name"
 msgid "Fluxes"
+msgstr ""
+
+msgctxt "product_groups.name"
+msgid "Fragrant Materials"
 msgstr ""
 
 msgctxt "product_groups.name"
@@ -7663,6 +7671,10 @@ msgstr ""
 
 msgctxt "product_groups.name"
 msgid "Tare"
+msgstr ""
+
+msgctxt "product_groups.name"
+msgid "Tea"
 msgstr ""
 
 msgctxt "product_groups.name"
@@ -7858,15 +7870,15 @@ msgid "Makes dyes from natural materials."
 msgstr ""
 
 msgctxt "professions.description"
+msgid "Makes sweets from flour, fruit or nuts and a sweetener."
+msgstr ""
+
+msgctxt "professions.description"
 msgid "Paints pictures and carves sculptures in the art workshop, adding to the city's entertainment."
 msgstr ""
 
 msgctxt "professions.description"
 msgid "Performs on the stage of the theater, adding to the city's entertainment."
-msgstr ""
-
-msgctxt "professions.description"
-msgid "Makes sweets from flour, fruit or nuts and a sweetener."
 msgstr ""
 
 msgctxt "professions.description"
@@ -8782,10 +8794,6 @@ msgid "Carpet \"<city_name>\""
 msgstr ""
 
 msgctxt "resources.name"
-msgid "Oolong \"<city_name>\""
-msgstr ""
-
-msgctxt "resources.name"
 msgid "Carthamin"
 msgstr ""
 
@@ -9119,6 +9127,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Essence of <city_name>"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Fabric"
 msgstr ""
 
 msgctxt "resources.name"
@@ -9683,6 +9695,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Olives"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Oolong \"<city_name>\""
 msgstr ""
 
 msgctxt "resources.name"
@@ -10538,10 +10554,6 @@ msgid "The carpets of the city are asked for by name. They bring more, and the w
 msgstr ""
 
 msgctxt "specializations.description"
-msgid "The tea of the city is asked for by name. It brings more, and the dryers of the city make it faster."
-msgstr ""
-
-msgctxt "specializations.description"
 msgid "The city digs deeper. The mines, the quarries and the pits of the city yield far more than before."
 msgstr ""
 
@@ -10602,6 +10614,10 @@ msgid "The sweets of the city are asked for by name. They bring more in trade, a
 msgstr ""
 
 msgctxt "specializations.description"
+msgid "The tea of the city is asked for by name. It brings more, and the dryers of the city make it faster."
+msgstr ""
+
+msgctxt "specializations.description"
 msgid "The wine of the city is asked for by name. It brings more, and the winemakers of the city make it faster."
 msgstr ""
 
@@ -10623,10 +10639,6 @@ msgstr ""
 
 msgctxt "specializations.full_name"
 msgid "Specialization of carpets"
-msgstr ""
-
-msgctxt "specializations.full_name"
-msgid "Specialization of tea"
 msgstr ""
 
 msgctxt "specializations.full_name"
@@ -10670,6 +10682,10 @@ msgid "Specialization of sweets"
 msgstr ""
 
 msgctxt "specializations.full_name"
+msgid "Specialization of tea"
+msgstr ""
+
+msgctxt "specializations.full_name"
 msgid "Specialization of textiles"
 msgstr ""
 
@@ -10695,10 +10711,6 @@ msgstr ""
 
 msgctxt "specializations.name"
 msgid "Carpets"
-msgstr ""
-
-msgctxt "specializations.name"
-msgid "Tea"
 msgstr ""
 
 msgctxt "specializations.name"
@@ -10759,6 +10771,10 @@ msgstr ""
 
 msgctxt "specializations.name"
 msgid "Sweets"
+msgstr ""
+
+msgctxt "specializations.name"
+msgid "Tea"
 msgstr ""
 
 msgctxt "specializations.name"
@@ -10882,10 +10898,6 @@ msgid "Allows you to build scriptoriums."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the confectioner's house and make sweets from flour, fruit or nuts with a sweetener."
-msgstr ""
-
-msgctxt "technologies.description"
 msgid "Allows you to build the Market city building."
 msgstr ""
 
@@ -10927,6 +10939,10 @@ msgstr ""
 
 msgctxt "technologies.description"
 msgid "Allows you to build the coke oven to bake coal into metallurgical coke, substituting for charcoal across smelters, forges and glassworks and unlocking heavier coke smelting in the blast furnace."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Allows you to build the confectioner's house and make sweets from flour, fruit or nuts with a sweetener."
 msgstr ""
 
 msgctxt "technologies.description"

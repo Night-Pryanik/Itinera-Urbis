@@ -261,7 +261,7 @@
         "stone_tableware": { "production_bonus": 0.1 },
         "glassware": { "production_bonus": 0.1 },
         "fine_ceramics": { "production_bonus": 0.1 },
-        "porcelain": { "production_bonus": 0.1 },
+        "branded_pottery": { "production_bonus": 0.1 },
         "cast_iron_cookware": { "production_bonus": 0.1 },
         "metal_tableware": { "production_bonus": 0.1 },
         "crystal_glassware": { "production_bonus": 0.1 },

@@ -19,7 +19,7 @@
         "threshold": 500,
         "trigger": "sell",
         "min_quality": "fine",
-        "reward": { "type": "brand_product", "product": "marzipan" }
+        "reward": { "type": "brand_product", "product": "branded_sweets" }
       },
       "challenge": {
         "id": "sweets_challenge",
@@ -33,7 +33,7 @@
     },
     {
       // The prestige good opened by the sweet-maker's brand tier.
-      "id": "marzipan",
+      "id": "branded_sweets",
       "price": 42,
       "name": "Marzipan of <city_name>",
       "type": "product",

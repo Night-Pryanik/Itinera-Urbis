@@ -110,7 +110,7 @@
         "threshold": 500,
         "trigger": "sell",
         "min_quality": "fine",
-        "reward": { "type": "brand_product", "product": "aged_cheese" }
+        "reward": { "type": "brand_product", "product": "branded_cheese" }
       },
       "challenge": {
         "id": "cheese_challenge",
@@ -124,9 +124,9 @@
     },
     { "id": "bread", "price": 6, "name": "Bread", "type": "product", "category": "food", "icon": "bread.png" },
     {
-      // The brand good of the cheese line — see the comment at cashmere in
+      // The brand good of the cheese line — see the comment on the wool line's brand good in
       // data/products/materials.json.
-      "id": "aged_cheese",
+      "id": "branded_cheese",
       "price": 42,
       "name": "Cheese of <city_name>",
       "type": "product",

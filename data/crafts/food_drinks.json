@@ -35,11 +35,11 @@
     },
     {
       // The prestige recipe is available only after the sales of sweets earn its brand tier.
-      "id": "marzipan",
+      "id": "branded_sweets",
       "name": "Marzipan",
       "produced_in": [ "confectioner_house" ],
       "resources": [ { "@nuts": 10 }, { "@sweeteners": 10 } ],
-      "result": { "marzipan": 10 },
+      "result": { "branded_sweets": 10 },
       "time": 10.0,
       "unlock_tech": "confectionery",
       "description": "Makes marzipan from nuts and a sweetener."
@@ -208,11 +208,11 @@
       // The prestige good of the cheese line: the brand the city earns by the fame of its cheese
       // (see the header comment of data/products/food.json). The dairy of the city must already know
       // how to make cheese at all — the brand is a way of making it, not another building.
-      "id": "aged_cheese",
+      "id": "branded_cheese",
       "name": "Aged Cheese",
       "produced_in": [ "dairy" ],
       "resources": { "raw_milk": 10 },
-      "result": { "aged_cheese": 10 },
+      "result": { "branded_cheese": 10 },
       "time": 15,
       "unlock_tech": "cheese_making",
       "description": "Awards the milk of the city to the cheese the world asks for by the name of the city."
@@ -521,11 +521,11 @@
       // The prestige good of the brandy line (see the header comment of
       // data/products/food.json). The distillery of the city must already know how to distil
       // at all — the brand is a way of making it, not another building.
-      "id": "city_brandy",
+      "id": "branded_brandy",
       "name": "City Brandy",
       "produced_in": [ "distillery" ],
       "resources": { "wine": 20 },
-      "result": { "city_brandy": 10 },
+      "result": { "branded_brandy": 10 },
       "time": 12.0,
       "unlock_tech": "distillation",
       "description": "Awards the wine of the city to the brandy the world asks for by the name of the city."

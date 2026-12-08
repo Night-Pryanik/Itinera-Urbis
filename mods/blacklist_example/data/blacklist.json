@@ -17,8 +17,8 @@
   // the same removed wine, so they are removed as recipes and as products.
   "blacklist": {
     "buildings": [ "winemaker_house" ],
-    "crafts": [ "wine", "fruit_wine", "carob_wine", "brandy", "fruit_brandy", "city_brandy", "branded_champagne" ],
-    "resources": [ "wine", "fruit_wine", "carob_wine", "brandy", "city_brandy", "branded_champagne" ],
+    "crafts": [ "wine", "fruit_wine", "carob_wine", "brandy", "fruit_brandy", "branded_brandy", "branded_champagne" ],
+    "resources": [ "wine", "fruit_wine", "carob_wine", "brandy", "branded_brandy", "branded_champagne" ],
     "fame_groups": [ "wine" ]
   }
 }
