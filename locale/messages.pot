@@ -8782,7 +8782,7 @@ msgid "Carpet \"<city_name>\""
 msgstr ""
 
 msgctxt "resources.name"
-msgid "Tea \"<city_name>\""
+msgid "Oolong \"<city_name>\""
 msgstr ""
 
 msgctxt "resources.name"
