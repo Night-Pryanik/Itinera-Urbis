@@ -226,7 +226,6 @@
         "trigger": "sell",
         "min_quality": "fine",
         "reward": [
-          { "type": "brand_product", "product": "branded_silver" },
           { "type": "brand_product", "product": "branded_jewelry" }
         ]
       },

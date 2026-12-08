@@ -4852,10 +4852,6 @@ msgid "Casts molten iron into thick-walled cauldrons, kettles and skillets."
 msgstr "Отливает из расплавленного чугуна толстостенные котлы, котелки и сковороды."
 
 msgctxt "crafts.description"
-msgid "Chases fine wire into the city's filigree."
-msgstr "Вьёт тонкую проволоку в филигрань города."
-
-msgctxt "crafts.description"
 msgid "Combles and spins the fleece of the city into the softest cloth a town will ask for."
 msgstr "Руно города вычёсывают и прядут в самую мягкую ткань, какую только попросят в городках."
 
@@ -6138,10 +6134,6 @@ msgstr "Ткань"
 msgctxt "crafts.name"
 msgid "Featherwork"
 msgstr "Перьевая мозаика"
-
-msgctxt "crafts.name"
-msgid "Filigree"
-msgstr "Филигрань"
 
 msgctxt "crafts.name"
 msgid "Fine Ceramics"
@@ -9142,10 +9134,6 @@ msgstr "Фикус"
 msgctxt "resources.name"
 msgid "Figs"
 msgstr "Инжир"
-
-msgctxt "resources.name"
-msgid "Filigree \"<city_name>\""
-msgstr "Филигрань «<city_name>»"
 
 msgctxt "resources.name"
 msgid "Filigree Jewelry \"<city_name>\""

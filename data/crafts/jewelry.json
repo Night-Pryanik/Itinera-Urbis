@@ -34,21 +34,10 @@
       "description": "Makes jewelry out of silver."
     },
     {
-      "id": "branded_silver",
-      "name": "Filigree",
-      "produced_in": [ "jeweler_house" ],
-      "resources": { "silver": 10, "@smelting_fuel": 10 },
-      "result": { "branded_silver": 10 },
-      "extra_kinds": ["gemstone", "enamel"],
-      "time": 18,
-      "unlock_tech": "jewelry",
-      "description": "Chases fine wire into the city's filigree."
-    },
-    {
       "id": "branded_jewelry",
       "name": "Branded Jewelry",
       "produced_in": [ "jeweler_house" ],
-      "resources": { "branded_silver": 20 },
+      "resources": [ [ { "silver": 20 }, { "gold": 20 }, { "copper": 20 }, { "brass": 20 } ], { "@smelting_fuel": 10 } ],
       "result": { "branded_jewelry": 10 },
       "extra_kinds": ["gemstone", "enamel"],
       "time": 18,

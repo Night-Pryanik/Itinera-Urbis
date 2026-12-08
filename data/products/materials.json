@@ -262,18 +262,6 @@
       "icon": "crystal_glassware.png"
     },
     {
-      // The brand good of the jewelry line — see the comment on the wool line's brand good in
-      // data/products/materials.json. Filigree is the city-claimed technique name of
-      // its finest metalwork; the tag carries the city that earned the brand.
-      "id": "branded_silver",
-      "price": 110,
-      "name": "Filigree \"<city_name>\"",
-      "type": "product",
-      "category": "material",
-      "brand_of": "silver",
-      "icon": "silver.png"
-    },
-    {
       "id": "alunite", "price": 5,
       "name": "Alunite",
       "type": "product",
