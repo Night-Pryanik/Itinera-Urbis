@@ -96,7 +96,7 @@ func _run() -> void:
 # The picture of the new game window is the world the player gets: the seed it shows is handed
 # over, and the same stages run from it again. The terrain of the guaranteed food plant is repaired
 # after the picture is drawn. Outside the ring, the spring guarantee may raise a single mountain
-# if no suitable natural mountain was found.
+# if no suitable natural mountain was found, and the rivers turn their banks into floodplains.
 func _check_picture_is_the_world(state: Dictionary, map, preview_seed: int, sea: Dictionary,
         climate: String) -> void:
     var city_data = get_root().get_node("CityData")
@@ -113,6 +113,9 @@ func _check_picture_is_the_world(state: Dictionary, map, preview_seed: int, sea:
         for col in range(map.map_cols):
             if str(map.tile_data[row][col].get("terrain", "")) \
                     == str(pictured[row][col].get("terrain", "")):
+                continue
+            # The picture draws no rivers, so it cannot show the floodplains laid along them.
+            if _is_pictured_floodplain(game_data, map.tile_data[row][col], pictured[row][col]):
                 continue
             if row >= map.start_influence_start_row and row <= map.start_influence_end_row \
                     and col >= map.start_influence_start_col \
@@ -134,6 +137,14 @@ func _check_picture_is_the_world(state: Dictionary, map, preview_seed: int, sea:
     check(inside <= plant_hexes,
             "only the terrain of the guaranteed food plant differs inside the starting ring "
                     + "(%d hexes)" % inside, state)
+
+# A floodplain is a post-processing stage of the world, not of the picture: it is laid on the banks
+# of the carved rivers, which the picture does not draw. It is accepted when it replaced exactly
+# the terrain the picture shows.
+func _is_pictured_floodplain(game_data, tile: Dictionary, pictured_tile: Dictionary) -> bool:
+    if game_data.terrain_family(str(tile.get("terrain", ""))) != "floodplain":
+        return false
+    return str(tile.get("pre_floodplain_terrain", "")) == str(pictured_tile.get("terrain", ""))
 
 func _finish(state: Dictionary) -> void:
     WATCHDOG.report_skipped()

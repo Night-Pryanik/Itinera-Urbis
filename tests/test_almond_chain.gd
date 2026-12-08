@@ -85,7 +85,6 @@ func _run() -> void:
     _check(_released_quantity(oil_result, ALMOND_OIL_ID)
         == int(oil_recipe.get("result", {}).get(ALMOND_OIL_ID, 0)),
         "the almond-oil recipe releases its product")
-    oil_container.free()
 
     var perfume: Dictionary = gd.find_craft("perfume")
     var perfume_ingredients: Array = gd.craft_alternatives(perfume)
@@ -122,7 +121,6 @@ func _run() -> void:
     _check(_released_quantity(perfume_result, "perfume")
         == int(perfume.get("result", {}).get("perfume", 0)),
         "the perfume recipe still releases perfume")
-    perfume_container.free()
 
     _check(icons.get_texture("almond_oil.png") != null, "the almond-oil icon loads")
 

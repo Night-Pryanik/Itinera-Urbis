@@ -71,9 +71,11 @@ func _run() -> void:
         "the prestige product is a city-named carpet of the ordinary carpet")
     _check(carpet_recipe.get("extra_kinds", []).has("dye"),
         "the ordinary carpet recipe still accepts dye")
-    _check(brand_recipe.get("resources", {}) == {"carpet": 20}
-        and brand_recipe.get("result", {}) == {"branded_carpet": 10},
-        "the branded carpet recipe turns ordinary carpets into the prestige good")
+    _check(int(brand_recipe.get("result", {}).get("branded_carpet", 0)) == 10,
+        "the branded carpet recipe makes the prestige good")
+    var brand_resources := JSON.stringify(brand_recipe.get("resources", {}))
+    _check(brand_resources.contains("wool") and brand_resources.contains("silk"),
+        "the branded carpet recipe is woven from wool, plant fibres or silk")
     _check(not brand_recipe.is_empty() and not city.is_craft_available(brand_recipe),
         "the city-named carpet recipe starts locked")
     _check(not specialization.is_empty()
@@ -119,7 +121,7 @@ func _run() -> void:
         "production does not count toward the sale challenge")
     _sell(city, trade, "carpet", 250, "exceptional")
     _sell(city, trade, "branded_carpet", 250, "exceptional")
-    var dyed_carpet := gd.make_generated_id("carpet", "woad")
+    var dyed_carpet: String = gd.make_generated_id("carpet", "woad")
     gd.materialise_generated(dyed_carpet)
     _sell(city, trade, dyed_carpet, 499, gd.make_quality_key("exceptional", "common"))
     _check(fame.tier_counter(group, challenge) == 999,
@@ -163,7 +165,7 @@ func _run() -> void:
 
     city.city_storage.clear()
     city.city_quality_detail.clear()
-    city.add_to_storage("carpet", 20, "common")
+    city.add_to_storage("wool", 20, "common")
     var branded_container = load("res://scripts/craft_container.gd").new(brand_recipe)
     var branded_result: Dictionary = branded_container.tick(
         float(brand_recipe.get("time", 1)), true, "best", 1.0, multipliers)

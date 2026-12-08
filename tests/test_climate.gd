@@ -409,7 +409,8 @@ func _test_tooltip_terrain(state: Dictionary) -> void:
     container.queue_free()
 
 # The name of a variety carries its climate zone — "Boreal, Plain", "Tropical, Hills" — and the
-# mountains and the swamps are the same in every zone, so they are just "Mountains" and "Swamps".
+# mountains, the swamps, the marshes and the floodplains are the same in every zone, so they are
+# just "Mountains", "Swamps", "Marsh" and "Floodplain".
 func _test_terrain_names(state: Dictionary) -> void:
     for terrain_id in _gdata.terrains.keys():
         var family: String = _gdata.terrain_family(terrain_id)
@@ -425,6 +426,9 @@ func _test_terrain_names(state: Dictionary) -> void:
         elif family == "marsh":
             check(terrain_name == "Marsh",
                     "the marsh %s is named %s, not Marsh" % [terrain_id, terrain_name], state)
+        elif family == "floodplain":
+            check(terrain_name == "Floodplain",
+                    "the floodplain %s is named %s, not Floodplain" % [terrain_id, terrain_name], state)
         else:
             check(terrain_name.contains(", "),
                     "the name of %s (%s) carries no climate zone" % [terrain_id, terrain_name], state)
