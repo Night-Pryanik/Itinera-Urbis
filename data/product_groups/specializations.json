@@ -151,6 +151,12 @@
         "@spirits",
         "city_brandy"
       ]
+    },
+    {
+      // The tea of the city and the tea that carries its name.
+      "id": "tea_goods",
+      "name": "Tea",
+      "products": [ "tea", "branded_tea" ]
     }
   ]
 }

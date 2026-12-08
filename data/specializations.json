@@ -319,6 +319,18 @@
         { "type": "trade_sell_price", "value": 0.15, "products": ["@spirits_goods"] },
         { "type": "building_production", "value": 0.20, "products": ["@spirits_goods"] }
       ]
+    },
+    {
+      "id": "tea_specialization",
+      "name": "Tea",
+      "full_name": "Specialization of tea",
+      "description": "The tea of the city is asked for by name. It brings more, and the dryers of the city make it faster.",
+      "icon": "tea.png",
+      "unlock": { "type": "challenge", "id": "tea_challenge" },
+      "bonuses": [
+        { "type": "trade_sell_price", "value": 0.15, "products": ["@tea_goods"] },
+        { "type": "building_production", "value": 0.20, "products": ["@tea_goods"] }
+      ]
     }
   ]
 }
