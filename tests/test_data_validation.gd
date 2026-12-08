@@ -315,9 +315,9 @@ func _test_no_false_positives_on_synthetic(state: Dictionary):
     check(_find(problems, "fame_reward", "wool_branch", "wool").is_empty(),
         "a reward that names an existing branch must not be considered a breakage", state)
     # The same reference read from a recipe, and a prestige good the rung of the brand does grant.
-    check(_find(problems, "recipe_challenge", "wool_challenge", "cashmere_loom").is_empty(),
+    check(_find(problems, "recipe_challenge", "wool_challenge", "branded_wool_loom").is_empty(),
         "a recipe may wait for the derived id of a ladder, exactly as a branch does", state)
-    check(_find(problems, "brand_ungranted", "cashmere", "cashmere").is_empty(),
+    check(_find(problems, "brand_ungranted", "branded_wool", "branded_wool").is_empty(),
         "the good that the rung of the brand grants is not an unattached brand", state)
 
     # Explicitly empty fields (null) are not references. None of these entities
@@ -1071,10 +1071,10 @@ func _make_data() -> Node:
                 # reference of the good and the reward of the rung must agree — here they do, and the
                 # validator stays silent about both.
                 "brand": {"trigger": "sell", "threshold": 20,
-                        "reward": {"type": "brand_product", "product": "cashmere"}},
+                        "reward": {"type": "brand_product", "product": "branded_wool"}},
                 "challenge": {"trigger": "produce", "threshold": 50,
                         "reward": {"type": "specialization", "id": "wool_branch"}}},
-        "cashmere": {"id": "cashmere", "name": "Cashmere", "category": "other",
+        "branded_wool": {"id": "branded_wool", "name": "Cashmere", "category": "other",
                 "brand_of": "wool"},
     }
     gd.raw_resources = {
@@ -1164,8 +1164,8 @@ func _make_data() -> Node:
         # A work of the brand, gated by the ladder of the good it comes from. The id is the derived
         # one — the block of "wool" writes none — and the reference is right, so the validator says
         # nothing about it.
-        {"id": "cashmere_loom", "name": "Cashmere Cloth", "produced_in": ["bakery"],
-                "resources": {"wool": 2}, "result": {"cashmere": 1},
+        {"id": "branded_wool_loom", "name": "Cashmere Cloth", "produced_in": ["bakery"],
+                "resources": {"wool": 2}, "result": {"branded_wool": 1},
                 "unlock_challenge": "wool_challenge"},
         # Pseudo-output: result is empty, the goods item "appears" only in
         # display_result — like "Science" in data/crafts/pseudo.json.
@@ -1200,7 +1200,7 @@ func _make_data() -> Node:
                 "resources": {}, "result": {
                     "bad_unlock_improvement": 1, "bad_product_tech": 1,
                     "bad_category": 1, "null_product": 1,
-                    "cheese": 1, "wool": 1, "cashmere": 1, "ungranted_brand": 1,
+                    "cheese": 1, "wool": 1, "branded_wool": 1, "ungranted_brand": 1,
                     "сoal_typo": 1, "сarmine": 1, "carmine": 1}},
         # A recipe that waits for a task of the fame no era declares and no good carries: the gate is
         # never paid, and the row stands in the building forever.

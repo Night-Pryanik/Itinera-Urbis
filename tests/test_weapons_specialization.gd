@@ -29,7 +29,7 @@ func _run() -> void:
         "treasury": 1000000, "buy_pool": WEAPONS.duplicate()})
     var product: Dictionary = _fame_group(gd, "weapons")
     var challenge: Dictionary = product["challenge"]
-    var brand: Dictionary = gd.find_craft("damascus_steel")
+    var brand: Dictionary = gd.find_craft("branded_steel")
     var branded_weapons: Dictionary = gd.find_craft("damascus_weapons")
     _check(gd.product_groups.get("weapons_goods", []) == WEAPONS, "group includes all weapon types")
     for pid in gd.products:
@@ -86,13 +86,13 @@ func _run() -> void:
     for pid in WEAPONS:
         _check(is_equal_approx(city.get_specialization_product_share("trade_sell_price", pid), 0.15), pid + " gets specialization sale bonus")
         _check(is_equal_approx(gd.product_output_multiplier(multipliers, pid), 1.20), pid + " gets specialization production bonus")
-    for pid in ["copper", "steel", "damascus_steel", "damascus_tools"]:
+    for pid in ["copper", "steel", "branded_steel", "damascus_tools"]:
         _check(is_zero_approx(fame.get_fame_trade_price_share(pid)), pid + " has no weapon reputation bonus")
         _check(is_zero_approx(city.get_specialization_product_share("trade_sell_price", pid)), pid + " has no weapon sale bonus")
         _check(is_equal_approx(gd.product_output_multiplier(multipliers, pid), 1.0), pid + " has no weapon production bonus")
     city.city_storage.clear()
     city.city_quality_detail.clear()
-    city.add_to_storage("damascus_steel", 20, "common")
+    city.add_to_storage("branded_steel", 20, "common")
     city.add_to_storage("charcoal", 20, "common")
     var container = load("res://scripts/craft_container.gd").new(branded_weapons)
     var result: Dictionary = container.tick(float(branded_weapons.get("time", 1)), true, "best", 1.0, multipliers)

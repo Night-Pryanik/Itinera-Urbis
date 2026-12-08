@@ -55,31 +55,32 @@ func _run() -> void:
     _check(not pools["buy_pool"].has("wool"), "no fixed wool import")
     _check(local["sell_pool"].has("wool_clothes") and local["buy_pool"].has("wool_clothes"),
         "residents buy wool clothes even where they are produced")
-    var byssus_recipe: Dictionary = gd.find_craft("linen_byssus")
+    var fabric_recipe: Dictionary = gd.find_craft("fabric")
+    var fabric_inputs: Dictionary = fabric_recipe.get("resources", {})
+    _check(fabric_inputs.size() == 1 and int(fabric_inputs.get("@textile_crops", 0)) == 20,
+        "fabric uses textile crops")
+    var byssus_recipe: Dictionary = gd.find_craft("branded_fabric")
     var byssus_inputs: Dictionary = byssus_recipe.get("resources", {})
-    _check(byssus_inputs.size() == 1 and int(byssus_inputs.get("@textile_crops", 0)) == 20,
-        "byssus uses only textile crops")
-    for fiber in gd.product_groups.get("textile_crops", []):
-        _check(_town_economy.is_recipe_ready(byssus_recipe, {fiber: true}), "byssus accepts " + str(fiber))
-    # These rope fibers are not textile crops; overlapping fibers such as hemp
-    # remain valid because they are explicitly part of the textile group.
-    for fiber in ["sisal", "papyrus", "velvetleaf", "coir"]:
-        _check(not _town_economy.is_recipe_ready(byssus_recipe, {fiber: true}), "byssus rejects rope-only fiber " + fiber)
-    var cashmere_inputs: Dictionary = gd.find_craft("cashmere").get("resources", {})
-    _check(cashmere_inputs.size() == 1 and int(cashmere_inputs.get("wool", 0)) == 20,
-        "cashmere uses wool directly")
+    _check(byssus_inputs.size() == 1 and int(byssus_inputs.get("fabric", 0)) == 20,
+        "byssus uses only fabric")
+    _check(not _town_economy.is_recipe_ready(byssus_recipe, {"flax": true}),
+        "byssus rejects raw fiber")
+    var branded_wool_inputs: Dictionary = gd.find_craft("branded_wool").get("resources", {})
+    _check(branded_wool_inputs.size() == 1 and int(branded_wool_inputs.get("wool", 0)) == 20,
+        "branded_wool uses wool directly")
 
     var town := {"id": "textile_test", "name": "Testville", "treasury": 1000000,
         "buy_pool": pools.get("buy_pool", [])}
     main_map.town_manager.towns.append(town)
-    for line in [["fabric_clothes", "linen_byssus", "fabric_specialization", "branded_fabric_clothes", "fabric_clothing"],
-                 ["wool_clothes", "cashmere", "wool_specialization", "branded_wool_clothes", "wool_clothing"]]:
+    for line in [["fabric_clothes", "fabric", "branded_fabric", "fabric_specialization", "branded_fabric_clothes", "fabric_clothing"],
+                 ["wool_clothes", "wool", "branded_wool", "wool_specialization", "branded_wool_clothes", "wool_clothing"]]:
         var pid: String = line[0]
-        var prestige: String = line[1]
-        var spec_id: String = line[2]
-        var branded: String = line[3]
+        var base: String = line[1]
+        var prestige: String = line[2]
+        var spec_id: String = line[3]
+        var branded: String = line[4]
         var garment_recipe: Dictionary = gd.find_craft(branded)
-        var product: Dictionary = _fame_group(gd, line[4])
+        var product: Dictionary = _fame_group(gd, line[5])
         _check(gd.product_groups.get(str(product.get("product_group", "")), []) == [pid, branded],
             pid + " group includes only the ordinary and branded garment")
         _check(not gd.products[pid].has("challenge"), pid + " does not own the group ladder")
@@ -89,7 +90,7 @@ func _run() -> void:
         var brand_threshold := int(product["brand"]["threshold"])
         var challenge_threshold := int(product["challenge"]["threshold"])
         _check(not recipe.is_empty(), prestige + " recipe exists")
-        _check(str(gd.products[prestige].get("brand_of", "")) == pid, prestige + " belongs to its own ladder")
+        _check(str(gd.products[prestige].get("brand_of", "")) == base, prestige + " belongs to its own ladder")
         _check(not city.is_craft_available(recipe), prestige + " starts locked")
         _check(not city.is_craft_available(garment_recipe), branded + " starts locked")
         _check(garment_recipe.get("resources", {}).has(prestige), branded + " uses the prestige material")
@@ -181,7 +182,7 @@ func _run() -> void:
         "dyed branded clothing receives both sale bonuses")
     city.city_storage.clear()
     city.city_quality_detail.clear()
-    city.add_to_storage("cashmere", 20, "common")
+    city.add_to_storage("branded_wool", 20, "common")
     city.add_to_storage("woad", 10, "common")
     var brand_container = load("res://scripts/craft_container.gd").new(brand_recipe)
     var brand_result: Dictionary = brand_container.tick(float(brand_recipe.get("time", 1)), true, "best", 1.0, multipliers)
@@ -190,7 +191,7 @@ func _run() -> void:
         if str(release.get("pid", "")) == brand_variant:
             brand_output += int(release.get("amount", 0))
     _check(bool(brand_result.get("completed", false)) and brand_output == 14,
-        "branded dyed clothes consume cashmere and produce 40 percent more")
+        "branded dyed clothes consume branded_wool and produce 40 percent more")
 
     var locale := TranslationServer.get_locale()
     TranslationServer.set_locale("ru")
@@ -219,7 +220,7 @@ func _check_textile_bonuses(city: Node, gd: Node, production: float, price: floa
             str(pid) + " receives the clothing production bonus")
         _check(is_equal_approx(city.get_specialization_product_share("trade_sell_price", str(pid)), price),
             str(pid) + " receives the clothing sale bonus")
-    for pid in ["flax", "linen_byssus", "wool", "cashmere", "carpet"]:
+    for pid in ["flax", "fabric", "branded_fabric", "wool", "branded_wool", "carpet"]:
         _check(is_equal_approx(float(multipliers.get(pid, 1.0)), 1.0), str(pid) + " has no clothing production bonus")
         _check(is_equal_approx(city.get_specialization_product_share("trade_sell_price", pid), 0.0),
             str(pid) + " has no clothing sale bonus")

@@ -26,7 +26,7 @@ func _run() -> void:
             "stemalit"]:
         _check(glass_goods.has(glass_product), glass_product + " belongs to the glass goods group")
 
-    for expected in [["glass", "branded_glass"], ["jewelry", "filigree"],
+    for expected in [["glass", "branded_glass"], ["jewelry", "branded_silver"],
             ["perfumery", "branded_essence"]]:
         var fame_group: Dictionary = {}
         for candidate in gd.fame_groups:

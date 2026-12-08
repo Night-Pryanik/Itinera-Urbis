@@ -290,7 +290,7 @@ func _test_ladder(state: Dictionary) -> void:
             "the last rung is the challenge the data addresses", state)
     # The recipe of the prestige good waits for the technology of the base one as well; the test
     # learns it so that the rung of the ladder is the only thing left to prove.
-    var ladder_recipe := _craft_of("aged_cheese")
+    var ladder_recipe := _craft_of("branded_cheese")
     var ladder_tech := str(ladder_recipe.get("unlock_tech", ""))
     if not _cdata.is_tech_unlocked(ladder_tech):
         _cdata.unlocked_technologies.append(ladder_tech)
@@ -346,7 +346,7 @@ func _test_gates(state: Dictionary) -> void:
     var spec: Dictionary = _cdata.get_specialization(spec_id)
     check(not spec.is_empty(), "the challenge of %s rewards a specialization" % LADDER_GOOD, state)
 
-    var recipe := _craft_of("aged_cheese")
+    var recipe := _craft_of("branded_cheese")
     # The technology alone is not enough: the recipe waits for the fame of the good.
     if not _cdata.is_tech_unlocked(str(recipe.get("unlock_tech", ""))):
         _cdata.unlocked_technologies.append(str(recipe.get("unlock_tech", "")))
@@ -758,7 +758,7 @@ func _test_tab(state: Dictionary) -> void:
             float(_mgr.reward_at(_gdata.products[LADDER_GOOD][_mgr.TIER_REPUTATION])
                     .get("value", 0.0))))) >= 0,
             "the tab says what the rung of the reputation gives", state)
-    check(text.find("aged_cheese") < 0,
+    check(text.find("branded_cheese") < 0,
             "the prestige good of the ladder is named, not its identifier", state)
 
     # The fold is remembered over a redraw: the list is rebuilt whenever the city changes, and the

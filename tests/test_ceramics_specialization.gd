@@ -1,7 +1,7 @@
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
-const GOODS := ["pottery", "bricks", "amphora", "porcelain", "fine_ceramics", "clay_tablets"]
+const GOODS := ["pottery", "bricks", "amphora", "branded_pottery", "fine_ceramics", "clay_tablets"]
 var _failed := false
 
 func _initialize() -> void:
@@ -37,10 +37,10 @@ func _run() -> void:
                 "fame conditions name the ceramics group")
     var reputation_text: String = fame.reward_text(product["reputation"]["reward"], "@ceramics_goods")
     _check(reputation_text.contains(gd.get_product_group_name("ceramics_goods")), "reputation reward names the ceramics group")
-    _check(not city.is_craft_available(gd.find_craft("porcelain")), "porcelain starts locked")
+    _check(not city.is_craft_available(gd.find_craft("branded_pottery")), "branded_pottery starts locked")
     _sell(city, trade, "bricks", 1000, "exceptional")
     _check(fame.is_challenge_completed("ceramics_challenge"), "brick sales alone complete the challenge")
-    _check(city.is_craft_available(gd.find_craft("porcelain")), "brick sales alone also unlock porcelain")
+    _check(city.is_craft_available(gd.find_craft("branded_pottery")), "brick sales alone also unlock branded_pottery")
     fame.deserialize({"sold": {}})
     city.specialization_challenge_picks = 0
     fame.record_production("bricks", 1000, "exceptional")
@@ -54,15 +54,15 @@ func _run() -> void:
     _sell(city, trade, "clay_tablets", 249, "fine")
     _check(fame.tier_counter(product, challenge) == 0, "production and below-exceptional sales do not count for challenge")
     _check(fame.tier_counter(product, product["brand"]) == 499, "brand counts fine sales of different ceramics")
-    _check(not city.is_craft_available(gd.find_craft("porcelain")), "brand waits for 500 fine sales")
+    _check(not city.is_craft_available(gd.find_craft("branded_pottery")), "brand waits for 500 fine sales")
     var dyed: String = gd.make_generated_id("fine_ceramics", "woad")
     gd.materialise_generated(dyed)
     _sell(city, trade, dyed, 1, gd.make_quality_key("fine", "common"))
     _check(fame.tier_counter(product, product["brand"]) == 500, "dyed ceramics count once for the brand")
-    _check(city.is_craft_available(gd.find_craft("porcelain")), "mixed ceramics sales unlock porcelain")
+    _check(city.is_craft_available(gd.find_craft("branded_pottery")), "mixed ceramics sales unlock branded_pottery")
     var brand_saved: Dictionary = fame.serialize()
     fame.deserialize(brand_saved)
-    _check(city.is_craft_available(gd.find_craft("porcelain")), "brand unlock survives save")
+    _check(city.is_craft_available(gd.find_craft("branded_pottery")), "brand unlock survives save")
     for pid in GOODS + [dyed]:
         _check(is_equal_approx(fame.get_fame_trade_price_share(pid), 0.10), pid + " keeps the reputation bonus after save")
     var expected := 0
