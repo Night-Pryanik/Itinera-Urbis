@@ -156,29 +156,33 @@ func _run() -> void:
     # such clusters yielded [] == [] — the signal was not emitted, and the renderer
     # kept showing the highlight of the previous cursor position. Now
     # detection works on the highlight set.
-    var signal_events: Array = []
-    var handler = func(chunk: Array): signal_events.append(chunk.duplicate(true))
-    em.chunk_hovered.connect(handler)
-    # Hovering the first hex of the cluster → 1 emit with a cluster of 2 hexes.
-    em.update_hovered_chunk(explored_fog.row, explored_fog.col)
-    check(signal_events.size() == 1 and signal_events[0].size() == 2,
-        "hovering a cluster emits a signal with 2 hexes", state)
-    # Moving to the second hex of the SAME cluster → 0 emits (the set did not change).
-    em.update_hovered_chunk(neighbor.row, neighbor.col)
-    check(signal_events.size() == 1,
-        "moving within a cluster does not emit the signal again", state)
-    # Moving to the isolated hex → 1 emit with a set of 1 hex.
-    em.update_hovered_chunk(isolated.row, isolated.col)
-    check(signal_events.size() == 2 and signal_events[1].size() == 1,
-        "moving to another cluster emits a signal with a new set", state)
-    check(_contains_hex(signal_events[1], isolated.row, isolated.col)
-        and not _contains_hex(signal_events[1], explored_fog.row, explored_fog.col),
-        "the new highlight is on the new cluster, not on the previous one", state)
-    # The cursor leaving the map → 1 emit with an empty set.
-    em.clear_hovered_chunk()
-    check(signal_events.size() == 3 and signal_events[2].is_empty(),
-        "the cursor leaving emits a signal with an empty set", state)
-    em.chunk_hovered.disconnect(handler)
+    # The signal regression needs the neighbor and the isolated hex from the scenario
+    # above; when they were not found the assertions already reported it, and this
+    # dependent block is skipped rather than dereferencing a null hex.
+    if neighbor != null and isolated != null:
+        var signal_events: Array = []
+        var handler = func(chunk: Array): signal_events.append(chunk.duplicate(true))
+        em.chunk_hovered.connect(handler)
+        # Hovering the first hex of the cluster → 1 emit with a cluster of 2 hexes.
+        em.update_hovered_chunk(explored_fog.row, explored_fog.col)
+        check(signal_events.size() == 1 and signal_events[0].size() == 2,
+            "hovering a cluster emits a signal with 2 hexes", state)
+        # Moving to the second hex of the SAME cluster → 0 emits (the set did not change).
+        em.update_hovered_chunk(neighbor.row, neighbor.col)
+        check(signal_events.size() == 1,
+            "moving within a cluster does not emit the signal again", state)
+        # Moving to the isolated hex → 1 emit with a set of 1 hex.
+        em.update_hovered_chunk(isolated.row, isolated.col)
+        check(signal_events.size() == 2 and signal_events[1].size() == 1,
+            "moving to another cluster emits a signal with a new set", state)
+        check(_contains_hex(signal_events[1], isolated.row, isolated.col)
+            and not _contains_hex(signal_events[1], explored_fog.row, explored_fog.col),
+            "the new highlight is on the new cluster, not on the previous one", state)
+        # The cursor leaving the map → 1 emit with an empty set.
+        em.clear_hovered_chunk()
+        check(signal_events.size() == 3 and signal_events[2].is_empty(),
+            "the cursor leaving emits a signal with an empty set", state)
+        em.chunk_hovered.disconnect(handler)
 
     # --- 6. Hex in a foreign town's influence ring: also the hex itself ---
     var town_ring = _find_town_ring_hex(main_map)
@@ -225,7 +229,8 @@ func _find_unexplored_region_hex(main_map):
     return null
 
 # First unexplored fog-of-war hex (outside the Region, outside the Influence Ring and
-# outside a foreign town's ring).
+# outside a foreign town's ring) that has a neighbor the scouts can move into — the
+# highlight scenario later builds its cluster from exactly such neighbors.
 func _find_fog_hex(main_map):
     for row in range(main_map.map_rows):
         for col in range(main_map.map_cols):
@@ -238,8 +243,24 @@ func _find_fog_hex(main_map):
                 continue
             if bool(tile.get("in_town_influence", false)):
                 continue
-            return {"row": row, "col": col}
+            if _has_eligible_neighbor(main_map, row, col):
+                return {"row": row, "col": col}
     return null
+
+
+# Whether a hex has a neighbor that qualifies as part of the scouting frontier:
+# on the map, present, and neither influence, town ring, nor an explored area.
+func _has_eligible_neighbor(main_map, row: int, col: int) -> bool:
+    for n in HexUtils.get_neighbors_odd_r(row, col, main_map.map_rows, main_map.map_cols):
+        var nt = main_map.tile_data[n.row][n.col]
+        if nt == null:
+            continue
+        if bool(nt.get("in_influence", false)) or bool(nt.get("in_town_influence", false)):
+            continue
+        if main_map.is_valid_hex(n.row, n.col):
+            continue
+        return true
+    return false
 
 # First hex in a foreign town's influence ring (outside the player's Influence Ring and outside
 # the Region — there get_chunk_hexes is guaranteed to be empty).
