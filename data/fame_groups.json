@@ -323,6 +323,33 @@
         "description": "A thousand units of weapons of exceptional quality sold to the towns — and weapons begin to be asked by the name of the town.",
         "reward": { "type": "specialization", "id": "weaponsmith_specialization" }
       }
+    },
+    {
+      "id": "tea",
+      "product_group": "tea_goods",
+      "icon": "tea.png",
+      "reputation": {
+        "id": "tea_challenge",
+        "threshold": 200,
+        "trigger": "sell",
+        "reward": { "type": "trade_price", "value": 0.10 }
+      },
+      "brand": {
+        "id": "tea_challenge",
+        "threshold": 500,
+        "trigger": "sell",
+        "min_quality": "fine",
+        "reward": { "type": "brand_product", "product": "branded_tea" }
+      },
+      "challenge": {
+        "id": "tea_challenge",
+        "threshold": 1000,
+        "trigger": "sell",
+        "min_quality": "exceptional",
+        "name": "Tea the Towns Ask for by Name",
+        "description": "A thousand units of exceptional tea, ordinary or branded, sold to the towns earn the city a name for its tea.",
+        "reward": { "type": "specialization", "id": "tea_specialization" }
+      }
     }
   ]
 }

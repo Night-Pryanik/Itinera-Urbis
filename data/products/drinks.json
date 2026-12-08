@@ -82,6 +82,16 @@
       "icon": "tea.png"
     },
     {
+      // The prestige good of the tea line, granted by the brand tier of the tea fame group.
+      "id": "branded_tea",
+      "price": 45,
+      "name": "Oolong \"<city_name>\"",
+      "type": "product",
+      "category": "drinks",
+      "brand_of": "tea",
+      "icon": "tea.png"
+    },
+    {
       "id": "coffee",
       "price": 18,
       "name": "Coffee",

@@ -139,6 +139,8 @@ Two optional pieces follow the language rather than the translation:
 | подсластитель | sweetener |
 | марципан | marzipan |
 | специализация сладостей | specialization of sweets |
+| чай | tea |
+| специализация чая | specialization of tea |
 | сладости | sweets |
 | сладкие фрукты | sweet fruits |
 | ткань | cloth |

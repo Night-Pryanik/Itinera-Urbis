@@ -375,6 +375,18 @@
       "description": "Dries, rolls, withers and ferments tea leaves."
     },
     {
+      // The prestige good of the tea line. The dryer's house of the city must already know how to
+      // make tea at all: the brand is a way of making it, not another building.
+      "id": "branded_tea",
+      "name": "Branded Tea",
+      "produced_in": [ "dryer_house" ],
+      "resources": { "tea_leaves": 20 },
+      "result": { "branded_tea": 10 },
+      "time": 10.0,
+      "unlock_tech": "fermentation",
+      "description": "Dries and ferments tea leaves into tea that carries the name of the city."
+    },
+    {
       "id": "coffee",
       "name": "Coffee",
       "produced_in": [ "dryer_house" ],
