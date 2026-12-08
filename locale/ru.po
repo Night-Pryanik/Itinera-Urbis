@@ -8782,6 +8782,10 @@ msgid "Canvas"
 msgstr "Парусина"
 
 msgctxt "resources.name"
+msgid "Cardamom"
+msgstr "Кардамон"
+
+msgctxt "resources.name"
 msgid "Carmine"
 msgstr "Кармин"
 

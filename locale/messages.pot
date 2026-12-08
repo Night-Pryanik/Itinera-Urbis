@@ -8784,6 +8784,10 @@ msgid "Canvas"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Cardamom"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Carmine"
 msgstr ""
 
