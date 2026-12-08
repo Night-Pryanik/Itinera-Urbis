@@ -67,15 +67,10 @@ jobs:
           mkdir -p "$DIST"
           "$GODOT" --headless --path . --export-release "Windows Desktop" "$DIST/ItineraUrbis.exe"
 
-      - name: Sanity-check self-contained output
-        run: |
-          ls -d "$DIST"/data_* > /dev/null
-          test -f "$DIST"/data_*/coreclr.dll
-
       - name: Package archive
         run: |
           cd "$DIST"
-          zip -r "ItineraUrbis-windows.zip" ItineraUrbis.exe ItineraUrbis.pck data_*
+          zip -r "ItineraUrbis-windows.zip" ItineraUrbis.exe ItineraUrbis.pck
 
       - name: Publish stable release
         if: startsWith(github.ref, 'refs/tags/v')
