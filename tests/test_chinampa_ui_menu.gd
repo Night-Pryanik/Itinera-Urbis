@@ -31,7 +31,7 @@ func _run() -> void:
     get_root().add_child(main_map)
     # Let the map and the panel settle before we touch tile_data; under a warm
     # parallel run a short wait lets later generation passes overwrite our setup.
-    for _i in range(12):
+    for _i in range(24):
         await process_frame
 
     var panel = main_map.find_child("ControlPanel", true, false)
@@ -80,36 +80,17 @@ func _run() -> void:
     # --- An empty shore-lake hex still offers the chinampa (breeding) ---
     # The breeding menu only lists domesticated species; breed wheat right before
     # the menu is built, so the offer depends on the rule, not on session state.
-    # Re-force the lake tile state in case a later map pass touched it.
     if "wheat_field" not in city.domesticated_resources:
         city.domesticated_resources.append("wheat_field")
-    lake_tile["in_influence"] = true
-    lake_tile["resource"] = null
-    lake_tile["improvement"] = null
-    lake_tile["terrain"] = "lake"
-    lake_tile["cover"] = "none"
-    lake_tile.erase("crop_bred")
-    # Re-force the whole scenario right before the assertion: a late map pass may
-    # have reshaped the shoreline since we set it up, so pin the lake and every
-    # one of its neighbors to a definite state — the lake itself plus land all
-    # around it, guaranteeing a shore edge.
-    lake_tile["in_influence"] = true
-    lake_tile["terrain"] = "lake"
-    lake_tile["cover"] = "none"
-    for n in HexUtils.get_neighbors_odd_r(lr, lc, main_map.map_rows, main_map.map_cols):
-        var nt = main_map.tile_data[n.row][n.col]
-        if nt == null:
-            continue
-        if n.row == main_map.city_row and n.col == main_map.city_col:
-            continue
-        if bool(nt.get("has_town", false)):
-            continue
-        nt["terrain"] = "boreal_plain"
-        nt["cover"] = "none"
-        nt["in_influence"] = true
-        nt["resource"] = null
-        nt["improvement"] = null
-        nt.erase("crop_bred")
+
+    # A late map pass may reshape the shoreline after we set it up, so pin the
+    # lake and every neighbour to a definite state, let any pending pass finish,
+    # and pin again right before the assertion.
+    _pin_lake_scenario(main_map, lr, lc, lake_tile)
+    for _i in range(8):
+        await process_frame
+    _pin_lake_scenario(main_map, lr, lc, lake_tile)
+
     var acts2: Array = panel._collect_actions(lr, lc, lake_tile)
     var has_chinampa2 := false
     for a in acts2:
@@ -165,6 +146,31 @@ func _find_scenario_hexes(main_map) -> Dictionary:
                     "lake_row": n.row, "lake_col": n.col,
                 }
     return {}
+
+
+# Pins the shore-lake scenario to a definite state: the lake itself plus land
+# all around it, so the shore edge holds no matter what a late map pass did.
+func _pin_lake_scenario(main_map, row: int, col: int, lake_tile: Dictionary) -> void:
+    lake_tile["in_influence"] = true
+    lake_tile["terrain"] = "lake"
+    lake_tile["cover"] = "none"
+    lake_tile["resource"] = null
+    lake_tile["improvement"] = null
+    lake_tile.erase("crop_bred")
+    for n in HexUtils.get_neighbors_odd_r(row, col, main_map.map_rows, main_map.map_cols):
+        var nt = main_map.tile_data[n.row][n.col]
+        if nt == null:
+            continue
+        if n.row == main_map.city_row and n.col == main_map.city_col:
+            continue
+        if bool(nt.get("has_town", false)):
+            continue
+        nt["terrain"] = "boreal_plain"
+        nt["cover"] = "none"
+        nt["in_influence"] = true
+        nt["resource"] = null
+        nt["improvement"] = null
+        nt.erase("crop_bred")
 
 
 func _check(condition: bool, message: String, _state: Dictionary) -> void:
