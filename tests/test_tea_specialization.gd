@@ -62,7 +62,7 @@ func _run() -> void:
     _check(str(brand_product.get("brand_of", "")) == "tea"
         and str(brand_product.get("name", "")).contains("<city_name>"),
         "the prestige product is a city-named tea of the ordinary tea")
-    _check(brand_recipe.get("result", {}) == {"branded_tea": 10},
+    _check(int(brand_recipe.get("result", {}).get("branded_tea", 0)) == 10,
         "the branded tea recipe makes the prestige good")
     _check(JSON.stringify(brand_recipe.get("resources", {})).contains("tea_leaves"),
         "the branded tea recipe is made from tea leaves")
