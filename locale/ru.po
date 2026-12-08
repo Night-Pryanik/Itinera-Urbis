@@ -8926,6 +8926,14 @@ msgid "Cloth Clothes"
 msgstr "Тканевая одежда"
 
 msgctxt "resources.name"
+msgid "Clove Tree"
+msgstr "Гвоздичное дерево"
+
+msgctxt "resources.name"
+msgid "Cloves"
+msgstr "Гвоздика"
+
+msgctxt "resources.name"
 msgid "Coal"
 msgstr "Каменный уголь"
 

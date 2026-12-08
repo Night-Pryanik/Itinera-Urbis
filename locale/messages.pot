@@ -8928,6 +8928,14 @@ msgid "Cloth Clothes"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Clove Tree"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Cloves"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Coal"
 msgstr ""
 
