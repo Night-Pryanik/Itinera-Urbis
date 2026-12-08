@@ -119,7 +119,7 @@ func _test_normalization(gd, state: Dictionary) -> void:
                 "the essence slot resolves every fragrant material", state)
             var fragrant_materials: Array = essence_slot.get("members", [])
             var expected_materials := ["frankincense", "myrrh", "storax", "camphor",
-                "cinnamon", "nutmeg", "vanilla", "saffron", "sandalwood_oil",
+                "cinnamon", "nutmeg", "cloves", "vanilla", "saffron", "sandalwood_oil",
                 "agarwood_oil", "chamomile_oil", "rose_oil"]
             check(fragrant_materials == expected_materials,
                 "the fragrant-materials group includes raw aromatics and separately distilled oils", state)

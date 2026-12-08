@@ -29,9 +29,11 @@ func _run() -> void:
 
     var main_map = load("res://scenes/MainMap.tscn").instantiate()
     get_root().add_child(main_map)
-    # Let the map and the panel settle before we touch tile_data; under a warm
-    # parallel run a short wait lets later generation passes overwrite our setup.
-    for _i in range(12):
+    for _i in range(6):
+        await process_frame
+    # Wait for the world generation to finish before we touch tile_data: a later
+    # generation pass would otherwise overwrite our floodplain setup.
+    while bool(main_map.world_generating):
         await process_frame
 
     var panel = main_map.find_child("ControlPanel", true, false)
