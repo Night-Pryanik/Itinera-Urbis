@@ -151,6 +151,16 @@
       "description": "Makes a dye (sumac yellow) from sumac leaves."
     },
     {
+      "id": "turmeric_yellow",
+      "name": "Turmeric Yellow",
+      "produced_in": [ "dyer_house", "dyeing_workshop" ],
+      "resources": { "turmeric_roots": 20 },
+      "result": { "turmeric_yellow": 10 },
+      "time": 5.0,
+      "unlock_tech": "dyeing",
+      "description": "Makes a yellow dye (turmeric yellow) from turmeric roots."
+    },
+    {
       "id": "quebracho_brown",
       "name": "Quebracho Brown",
       "produced_in": [ "dyer_house", "dyeing_workshop" ],

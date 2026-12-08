@@ -137,6 +137,15 @@
       "icon": "sumac_yellow.png"
     },
     {
+      "id": "turmeric_yellow",
+      "price": 12,
+      "name": "Turmeric Yellow",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "dyeing",
+      "icon": "turmeric_yellow.png"
+    },
+    {
       "id": "quebracho_brown",
       "price": 10,
       "name": "Quebracho Brown",

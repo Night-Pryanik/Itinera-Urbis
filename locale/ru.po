@@ -5258,6 +5258,10 @@ msgid "Makes a writing set from writing instruments and ink."
 msgstr "Изготавливает набор для письма из письменных принадлежностей и чернил."
 
 msgctxt "crafts.description"
+msgid "Makes a yellow dye (turmeric yellow) from turmeric roots."
+msgstr "Создает краситель (куркумовый жёлтый) из корней куркумы"
+
+msgctxt "crafts.description"
 msgid "Makes branded clothes from the city's finest cloth."
 msgstr "Изготавливает брендовую одежду из лучшей ткани города."
 
@@ -6824,6 +6828,10 @@ msgstr "Тофу"
 msgctxt "crafts.name"
 msgid "Turkey"
 msgstr "Индейка"
+
+msgctxt "crafts.name"
+msgid "Turmeric Yellow"
+msgstr "Куркумовый жёлтый"
 
 msgctxt "crafts.name"
 msgid "Turpentine and Rosin"
@@ -9670,6 +9678,10 @@ msgid "Muslin Clothes \"<city_name>\""
 msgstr "Одежда из муслина «<city_name>»"
 
 msgctxt "resources.name"
+msgid "Mustard"
+msgstr "Горчица"
+
+msgctxt "resources.name"
 msgid "Mutton"
 msgstr "Баранина"
 
@@ -10372,6 +10384,18 @@ msgstr "Индейка"
 msgctxt "resources.name"
 msgid "Turkeys"
 msgstr "Индейки"
+
+msgctxt "resources.name"
+msgid "Turmeric"
+msgstr "Куркума"
+
+msgctxt "resources.name"
+msgid "Turmeric Roots"
+msgstr "Корни куркумы"
+
+msgctxt "resources.name"
+msgid "Turmeric Yellow"
+msgstr "Куркумовый жёлтый"
 
 msgctxt "resources.name"
 msgid "Turpentine"

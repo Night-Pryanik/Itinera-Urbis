@@ -847,6 +847,47 @@
       "color": [ 110, 160, 90 ]
     },
     {
+      // The seed crop of the cold and temperate belts is the one spice a
+      // northern town can grow for itself: it gives the temperate cities a
+      // spice of their own instead of depending on tropical trade.
+      "id": "mustard_field", "price": 8,
+      "name": "Mustard",
+      "type": "raw",
+      "category": "technical_plants",
+      "group": "technical_plants",
+      "subgroup": "spice_plants",
+      "allowed_terrain": [ "plain" ],
+      "allowed_cover": [
+        "none"
+      ],
+      "allowed_climate_zones": [ "boreal_dry", "boreal_wet", "steppe", "prairie" ],
+      "improved_by": ["plantation"],
+      "tech_required": "plantations",
+      "produces": { "mustard": 10 },
+      "icon": "mustard.png",
+      "color": [ 220, 200, 90 ]
+    },
+    {
+      // The rhizome is both the spice turmeric and the dyer's root; like
+      // sumac, one plant feeds the two crafts from the same harvest.
+      "id": "turmeric_field", "price": 10,
+      "name": "Turmeric",
+      "type": "raw",
+      "category": "technical_plants",
+      "group": "technical_plants",
+      "subgroup": [ "spice_plants", "dye_plants" ],
+      "allowed_terrain": [ "plain" ],
+      "allowed_cover": [
+        "none"
+      ],
+      "allowed_climate_zones": [ "savanna_wet", "tropical_dry", "tropical_wet" ],
+      "improved_by": ["plantation"],
+      "tech_required": "plantations",
+      "produces": { "turmeric": 10, "turmeric_roots": 10 },
+      "icon": "turmeric.png",
+      "color": [ 200, 150, 60 ]
+    },
+    {
       "id": "hops_field", "price": 6,
       "name": "Hops",
       "type": "raw",

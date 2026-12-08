@@ -9,6 +9,8 @@
     { "id": "black_pepper", "price": 14, "name": "Black Pepper", "type": "product", "category": "spices", "icon": "black_pepper.png" },
     { "id": "ginger", "price": 10, "name": "Ginger", "type": "product", "category": "spices", "icon": "ginger.png" },
     { "id": "cardamom", "price": 18, "name": "Cardamom", "type": "product", "category": "spices", "icon": "cardamom.png" },
+    { "id": "mustard", "price": 8, "name": "Mustard", "type": "product", "category": "spices", "icon": "mustard.png" },
+    { "id": "turmeric", "price": 10, "name": "Turmeric", "type": "product", "category": "spices", "icon": "turmeric.png" },
     { "id": "chili", "price": 10, "name": "Chili", "type": "product", "category": "spices", "icon": "chili.png" },
     { "id": "sumac", "price": 12, "name": "Sumac", "type": "product", "category": "spices", "icon": "sumac.png" }
   ]

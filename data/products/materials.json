@@ -498,6 +498,16 @@
       "icon": "sumac_leaves.png"
     },
     {
+      // The rhizome of the same plant that yields the spice turmeric: the dyer's
+      // root is the material of the dye, not the spice itself.
+      "id": "turmeric_roots", "price": 6,
+      "name": "Turmeric Roots",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "dyeing",
+      "icon": "turmeric_roots.png"
+    },
+    {
       "id": "cochineal", "price": 12,
       "name": "Cochineal",
       "type": "product",

@@ -5260,6 +5260,10 @@ msgid "Makes a writing set from writing instruments and ink."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Makes a yellow dye (turmeric yellow) from turmeric roots."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Makes branded clothes from the city's finest cloth."
 msgstr ""
 
@@ -6825,6 +6829,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Turkey"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Turmeric Yellow"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -9672,6 +9680,10 @@ msgid "Muslin Clothes \"<city_name>\""
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Mustard"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Mutton"
 msgstr ""
 
@@ -10373,6 +10385,18 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Turkeys"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Turmeric"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Turmeric Roots"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Turmeric Yellow"
 msgstr ""
 
 msgctxt "resources.name"
