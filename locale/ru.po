@@ -10945,8 +10945,8 @@ msgid "Adds one production slot to the [ref:buildings:animal_mill] and the [ref:
 msgstr "Добавляет один производственный слот [ref:buildings:animal_mill|мельнице с тягой животных] и [ref:buildings:water_mill|водяной мельнице].\n+10% к производству [ref:improvements:lumberjack_hut|лесного лагеря]."
 
 msgctxt "technologies.description"
-msgid "Adds one production slot to the [ref:buildings:bookbinder_workshop] and unlocks type metal in the [ref:buildings:smelter]."
-msgstr "Добавляет один производственный слот [ref:buildings:bookbinder_workshop|мастерской переплётчика] и открывает типографский металл в [ref:buildings:smelter|плавильне]."
+msgid "Adds one production slot to the [ref:buildings:bookbinder_workshop] and unlocks [ref:products:type_metal] in the [ref:buildings:smelter]."
+msgstr "Добавляет один производственный слот [ref:buildings:bookbinder_workshop|мастерской переплётчика] и открывает [ref:products:type_metal|типографский металл] в [ref:buildings:smelter|плавильне]."
 
 msgctxt "technologies.description"
 msgid "Adds one production slot to the [ref:buildings:winemaker_house], the [ref:buildings:oilmaker_house], the [ref:buildings:dairy], the [ref:buildings:paper_workshop] and the [ref:buildings:jeweler_house]."
@@ -10981,8 +10981,8 @@ msgid "Allows you to build [ref:improvements:irrigation_canal|canals] to bring w
 msgstr "Позволяет строить [ref:improvements:irrigation_canal|оросительные каналы], чтобы подводить воду к отдалённым участкам."
 
 msgctxt "technologies.description"
-msgid "Allows you to build [ref:improvements:lumberjack_hut|forest plots] (logging) and the [ref:buildings:carpenter_house] (timber → planks)."
-msgstr "Позволяет строить [ref:improvements:lumberjack_hut|лесные участки] (заготовку леса) и [ref:buildings:carpenter_house|дом плотника] (брёвна → доски)."
+msgid "Allows you to build [ref:improvements:lumberjack_hut|forest plots] (logging) and the [ref:buildings:carpenter_house] ([ref:products:wood|timber] → [ref:products:planks])."
+msgstr "Позволяет строить [ref:improvements:lumberjack_hut|лесные участки] (заготовку леса) и [ref:buildings:carpenter_house|дом плотника] ([ref:products:wood|брёвна] → [ref:products:planks|доски])."
 
 msgctxt "technologies.description"
 msgid "Allows you to build [ref:improvements:mine|mines]."
@@ -10993,8 +10993,8 @@ msgid "Allows you to build [ref:improvements:pasture|pastures]."
 msgstr "Позволяет строить [ref:improvements:pasture|пастбища]."
 
 msgctxt "technologies.description"
-msgid "Allows you to build [ref:improvements:peat_pit|peat pits] on swamp bogs to cut and dry peat for domestic hearths and workshop kilns."
-msgstr "Позволяет строить [ref:improvements:peat_pit|торфяные карьеры] на болотах, чтобы добывать и сушить торф для домашних очагов и ремесленных печей."
+msgid "Allows you to build [ref:improvements:peat_pit|peat pits] on swamp bogs to cut and dry [ref:products:peat] for domestic hearths and workshop kilns."
+msgstr "Позволяет строить [ref:improvements:peat_pit|торфяные карьеры] на болотах, чтобы добывать и сушить [ref:products:peat|торф] для домашних очагов и ремесленных печей."
 
 msgctxt "technologies.description"
 msgid "Allows you to build [ref:improvements:raised_fields|raised fields] — beds of earth raised above the flood in the river floodplains.\nCrops raised on land can be bred on them."
@@ -11009,64 +11009,64 @@ msgid "Allows you to build improvements on explored resource hexes outside the R
 msgstr "Позволяет строить улучшения на разведанных гексах с ресурсами вне Региона. Такая фактория требует дороги до города и стоит монет в дополнение к труду; чем дальше от города, тем дороже."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:alchemist_house], opens saltpeter, borax and sal ammoniac deposits, and unlocks green vitriol, iron-gall ink and ceramic glaze."
-msgstr "Позволяет строить [ref:buildings:alchemist_house|дом алхимика], открывает залежи селитры, буры и нашатыря, а также производство железного купороса, железо-галловых чернил и керамической глазури."
+msgid "Allows you to build the [ref:buildings:alchemist_house], opens [ref:products:saltpeter], [ref:products:borax] and [ref:products:sal_ammoniac] deposits, and unlocks [ref:products:green_vitriol], iron-gall ink and [ref:products:ceramic_glaze]."
+msgstr "Позволяет строить [ref:buildings:alchemist_house|дом алхимика], открывает залежи [ref:products:saltpeter|селитры], [ref:products:borax|буры] и [ref:products:sal_ammoniac|нашатыря], а также производство [ref:products:green_vitriol|железного купороса], железо-галловых чернил и [ref:products:ceramic_glaze|керамической глазури]."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:blast_furnace] and upgrade [ref:buildings:bloomery|bloomeries] into it, smelting iron ore with limestone or lime flux into cast iron.\nUnlocks finery iron and steel refined from cast iron, along with cast-iron tools and cast-iron cookware."
-msgstr "Позволяет строить [ref:buildings:blast_furnace|доменную печь] и улучшать [ref:buildings:bloomery|сыродутные печи] в неё, выплавляя из железной руды с известняком или известковым флюсом чугун.\nОткрывает кричное железо и сталь, очищенные из чугуна, а также чугунные инструменты и чугунную посуду."
+msgid "Allows you to build the [ref:buildings:blast_furnace] and upgrade [ref:buildings:bloomery|bloomeries] into it, smelting [ref:products:iron_ore] with [ref:products:limestone] or [ref:products:lime] flux into [ref:products:cast_iron].\nUnlocks finery iron and [ref:products:steel] refined from cast iron, along with [ref:products:cast_iron_tools] and [ref:products:cast_iron_cookware]."
+msgstr "Позволяет строить [ref:buildings:blast_furnace|доменную печь] и улучшать [ref:buildings:bloomery|сыродутные печи] в неё, выплавляя из [ref:products:iron_ore|железной руды] с [ref:products:limestone|известняком] или [ref:products:lime|известковым флюсом] [ref:products:cast_iron|чугун].\nОткрывает кричное железо и [ref:products:steel|сталь], очищенные из чугуна, а также [ref:products:cast_iron_tools|чугунные инструменты] и [ref:products:cast_iron_cookware|чугунную посуду]."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:bookbinder_workshop].\nAllows you to bind sheets of parchment or paper into books with leather and glue."
-msgstr "Позволяет строить [ref:buildings:bookbinder_workshop|мастерскую переплётчика].\nПозволяет переплетать листы пергамента или бумаги в книги с помощью кожи и клея."
+msgid "Allows you to build the [ref:buildings:bookbinder_workshop].\nAllows you to bind sheets of [ref:products:parchment] or [ref:products:paper] into [ref:products:book|books] with [ref:products:leather] and glue."
+msgstr "Позволяет строить [ref:buildings:bookbinder_workshop|мастерскую переплётчика].\nПозволяет переплетать листы [ref:products:parchment|пергамента] или [ref:products:paper|бумаги] в [ref:products:book|книги] с помощью [ref:products:leather|кожи] и клея."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:brewer_house]. Unlocks recipes for brewing beer, pulque, sake and toddy."
-msgstr "Позволяет строить [ref:buildings:brewer_house|дом пивовара]. Открывает рецепты приготовления пива, пульке, сакэ и тодди."
+msgid "Allows you to build the [ref:buildings:brewer_house]. Unlocks recipes for brewing [ref:products:beer], [ref:products:pulque], [ref:products:sake] and [ref:products:toddy]."
+msgstr "Позволяет строить [ref:buildings:brewer_house|дом пивовара]. Открывает рецепты приготовления [ref:products:beer|пива], [ref:products:pulque|пульке], [ref:products:sake|сакэ] и [ref:products:toddy|тодди]."
 
 msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:carpenter_workshop] (2 production slots) and upgrade [ref:buildings:carpenter_house|carpenter's houses] into it."
 msgstr "Позволяет строить [ref:buildings:carpenter_workshop|столярную мастерскую] (2 слота производства) и улучшать [ref:buildings:carpenter_house|дома плотника] в неё."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:chandler_house]: tallow → tallow candles, wax → wax candles."
-msgstr "Позволяет строить [ref:buildings:chandler_house|дом свечника]: сало → сальные свечи, воск → восковые свечи."
+msgid "Allows you to build the [ref:buildings:chandler_house]: [ref:products:tallow] → [ref:products:tallow_candles], [ref:products:wax] → [ref:products:wax_candles]."
+msgstr "Позволяет строить [ref:buildings:chandler_house|дом свечника]: [ref:products:tallow|сало] → [ref:products:tallow_candles|сальные свечи], [ref:products:wax|воск] → [ref:products:wax_candles|восковые свечи]."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:coke_oven] to bake coal into metallurgical coke, substituting for charcoal across smelters, forges and glassworks and unlocking heavier coke smelting in the blast furnace."
-msgstr "Позволяет строить [ref:buildings:coke_oven|коксовую печь], чтобы прокаливать уголь в металлургический кокс, заменяющий древесный уголь на плавильнях, в кузницах и стекольных производствах и открывающий более тяжёлую выплавку на коксе в доменной печи."
+msgid "Allows you to build the [ref:buildings:coke_oven] to bake [ref:products:coal] into metallurgical [ref:products:coke], substituting for charcoal across smelters, forges and glassworks and unlocking heavier coke smelting in the blast furnace."
+msgstr "Позволяет строить [ref:buildings:coke_oven|коксовую печь], чтобы прокаливать [ref:products:coal|уголь] в металлургический [ref:products:coke|кокс], заменяющий древесный уголь на плавильнях, в кузницах и стекольных производствах и открывающий более тяжёлую выплавку на коксе в доменной печи."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:confectioner_house] and make sweets from flour, fruit or nuts with a sweetener."
-msgstr "Позволяет строить [ref:buildings:confectioner_house|дом кондитера] и готовить сладости из муки, фруктов или орехов с подсластителем."
+msgid "Allows you to build the [ref:buildings:confectioner_house] and make [ref:products:sweets] from [ref:products:flour], fruit or nuts with a sweetener."
+msgstr "Позволяет строить [ref:buildings:confectioner_house|дом кондитера] и готовить [ref:products:sweets|сладости] из [ref:products:flour|муки], фруктов или орехов с подсластителем."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:dairy]: raw milk → cheese."
-msgstr "Позволяет строить [ref:buildings:dairy|молочную ферму]: сырое молоко → сыр."
+msgid "Allows you to build the [ref:buildings:dairy]: [ref:products:raw_milk] → [ref:products:cheese]."
+msgstr "Позволяет строить [ref:buildings:dairy|молочную ферму]: [ref:products:raw_milk|сырое молоко] → [ref:products:cheese|сыр]."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:distillery] and unlocks distillation across the workshops: strong spirits, rectified spirit, floral water, fragrant oils, turpentine, rosin, varnish, white naphtha, mercury, zinc, sublimed sal ammoniac, sulfuric, hydrochloric and nitric acids, and aqua regia."
-msgstr "Позволяет строить [ref:buildings:distillery|винокурню] и открывает перегонку в мастерских: крепкие спирты, ректификованный спирт, цветочную воду, ароматические масла, скипидар, канифоль, лак, белый нафталин, ртуть, цинк, возогнанный нашатырь, серную, соляную и азотную кислоты и царскую водку."
+msgid "Allows you to build the [ref:buildings:distillery] and unlocks distillation across the workshops: strong spirits, [ref:products:rectified_spirit], [ref:products:floral_water], fragrant oils, [ref:products:turpentine], [ref:products:rosin], [ref:products:spirit_varnish|varnish], [ref:products:white_naphtha], [ref:products:mercury], [ref:products:zinc], sublimed [ref:products:sal_ammoniac], [ref:products:sulfuric_acid|sulfuric], [ref:products:hydrochloric_acid|hydrochloric] and [ref:products:nitric_acid|nitric acids], and [ref:products:aqua_regia]."
+msgstr "Позволяет строить [ref:buildings:distillery|винокурню] и открывает перегонку в мастерских: крепкие спирты, [ref:products:rectified_spirit|ректификованный спирт], [ref:products:floral_water|цветочную воду], ароматические масла, [ref:products:turpentine|скипидар], [ref:products:rosin|канифоль], [ref:products:spirit_varnish|лак], [ref:products:white_naphtha|белый нафталин], [ref:products:mercury|ртуть], [ref:products:zinc|цинк], возогнанный [ref:products:sal_ammoniac|нашатырь], [ref:products:sulfuric_acid|серную], [ref:products:hydrochloric_acid|соляную] и [ref:products:nitric_acid|азотную кислоты] и [ref:products:aqua_regia|царскую водку]."
 
 msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:dyeing_workshop] (2 production slots) and upgrade [ref:buildings:dyer_house|dyer's houses] into it."
 msgstr "Позволяет строить [ref:buildings:dyeing_workshop|красильную мастерскую] (2 слота производства) и улучшать [ref:buildings:dyer_house|дома красильщика] в неё."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:glass_workshop] (2 production slots) and upgrade the [ref:buildings:glassmaker_house] into it. Unlocks crown glass: large flat window panes spun from a molten crown."
-msgstr "Позволяет строить [ref:buildings:glass_workshop|стекольную мастерскую] (2 слота производства) и улучшать [ref:buildings:glassmaker_house|дом стеклодува] в неё. Открывает коронное стекло: большие плоские оконные стёкла, выпряденные из расплавленной коронки."
+msgid "Allows you to build the [ref:buildings:glass_workshop] (2 production slots) and upgrade the [ref:buildings:glassmaker_house] into it. Unlocks [ref:products:crown_glass]: large flat window panes spun from a molten crown."
+msgstr "Позволяет строить [ref:buildings:glass_workshop|стекольную мастерскую] (2 слота производства) и улучшать [ref:buildings:glassmaker_house|дом стеклодува] в неё. Открывает [ref:products:crown_glass|коронное стекло]: большие плоские оконные стёкла, выпряденные из расплавленной коронки."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:glassmaker_house]: sand with soda or potash → glass."
-msgstr "Позволяет строить [ref:buildings:glassmaker_house|дом стеклодува]: песок с содой или поташом → стекло."
+msgid "Allows you to build the [ref:buildings:glassmaker_house]: [ref:products:quartz_sand|sand] with [ref:products:soda] or [ref:products:potash] → [ref:products:glassware|glass]."
+msgstr "Позволяет строить [ref:buildings:glassmaker_house|дом стеклодува]: [ref:products:quartz_sand|песок] с [ref:products:soda|содой] или [ref:products:potash|поташом] → [ref:products:glassware|стекло]."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:leatherworker_house]: hides → leather."
-msgstr "Позволяет строить [ref:buildings:leatherworker_house|дом кожевника]: шкуры → кожа."
+msgid "Allows you to build the [ref:buildings:leatherworker_house]: [ref:products:hide|hides] → [ref:products:leather]."
+msgstr "Позволяет строить [ref:buildings:leatherworker_house|дом кожевника]: [ref:products:hide|шкуры] → [ref:products:leather|кожа]."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:lime_kilns]: limestone → lime, alunite → alum."
-msgstr "Позволяет строить [ref:buildings:lime_kilns|известковые печи]: известняк → известь, алунит → квасцы."
+msgid "Allows you to build the [ref:buildings:lime_kilns]: [ref:products:limestone] → [ref:products:lime], [ref:products:alunite] → [ref:products:alum]."
+msgstr "Позволяет строить [ref:buildings:lime_kilns|известковые печи]: [ref:products:limestone|известняк] → [ref:products:lime|известь], [ref:products:alunite|алунит] → [ref:products:alum|квасцы]."
 
 msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:market] city building."
@@ -11077,16 +11077,16 @@ msgid "Allows you to build the [ref:buildings:mint], which strikes coins for the
 msgstr "Позволяет строить [ref:buildings:mint|монетный двор], который чеканит монеты для города.\nКаждая партия монет приносит в казну сеньораж: чем больше металла берёт чеканка, тем больше монет остаётся в казне."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:oilmaker_house]: seeds, fruits and other parts of oil crops → vegetable oil."
-msgstr "Позволяет строить [ref:buildings:oilmaker_house|дом маслодела]: семена, плоды и другие части масличных культур → растительное масло."
+msgid "Allows you to build the [ref:buildings:oilmaker_house]: seeds, fruits and other parts of oil crops → [ref:products:vegetable_oil]."
+msgstr "Позволяет строить [ref:buildings:oilmaker_house|дом маслодела]: семена, плоды и другие части масличных культур → [ref:products:vegetable_oil|растительное масло]."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:paper_workshop].\nAllows you to produce paper from mulberry, hemp and ramie with the help of lime."
-msgstr "Позволяет строить [ref:buildings:paper_workshop|бумажную мастерскую].\nПозволяет производить бумагу из шелковицы, конопли и рами с помощью извести."
+msgid "Allows you to build the [ref:buildings:paper_workshop].\nAllows you to produce [ref:products:paper] from [ref:products:mulberry_bark|mulberry], [ref:products:hemp] and [ref:products:ramie] with the help of [ref:products:lime]."
+msgstr "Позволяет строить [ref:buildings:paper_workshop|бумажную мастерскую].\nПозволяет производить [ref:products:paper|бумагу] из [ref:products:mulberry_bark|шелковицы], [ref:products:hemp|конопли] и [ref:products:ramie|рами] с помощью [ref:products:lime|извести]."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:perfumer_house]: fragrant resins and oil → perfume."
-msgstr "Позволяет строить [ref:buildings:perfumer_house|дом парфюмера]: ароматические смолы и масло → духи."
+msgid "Allows you to build the [ref:buildings:perfumer_house]: fragrant [ref:products:resin|resins] and oil → [ref:products:perfume]."
+msgstr "Позволяет строить [ref:buildings:perfumer_house|дом парфюмера]: ароматические [ref:products:resin|смолы] и масло → [ref:products:perfume|духи]."
 
 msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:perfumer_workshop] (2 production slots) and upgrade [ref:buildings:perfumer_house|perfumer's houses] into it."
@@ -11097,40 +11097,40 @@ msgid "Allows you to build the [ref:buildings:pottery_workshop] (2 production sl
 msgstr "Позволяет строить [ref:buildings:pottery_workshop|гончарную мастерскую] (2 слота производства) и улучшать [ref:buildings:potter_house|дома гончара] в неё."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:ropemaker_house]: fibers → ropes."
-msgstr "Позволяет строить [ref:buildings:ropemaker_house|дом канатчика]: волокна → верёвки."
+msgid "Allows you to build the [ref:buildings:ropemaker_house]: fibers → [ref:products:ropes]."
+msgstr "Позволяет строить [ref:buildings:ropemaker_house|дом канатчика]: волокна → [ref:products:ropes|верёвки]."
 
 msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:sailmaker_house] and the [ref:buildings:boatyard].\nUnlocks fast sailcloth production and wooden boats rigged with cloth sails."
 msgstr "Позволяет строить [ref:buildings:sailmaker_house|дом парусного мастера] и [ref:buildings:boatyard|судостроительную верфь].\nОткрывает быстрое производство парусины и деревянных лодок с тканевыми парусами."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:silk_maker_house]: cocoons → silk."
-msgstr "Позволяет строить [ref:buildings:silk_maker_house|дом шелковода]: коконы → шёлк."
+msgid "Allows you to build the [ref:buildings:silk_maker_house]: [ref:products:silk_cocoon|cocoons] → [ref:products:silk]."
+msgstr "Позволяет строить [ref:buildings:silk_maker_house|дом шелковода]: [ref:products:silk_cocoon|коконы] → [ref:products:silk|шёлк]."
 
 msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:smelter] and smelt metal out of ore."
 msgstr "Позволяет строить [ref:buildings:smelter|плавильню] и выплавлять металл из руды."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:soap_maker_house]: vegetable oil or tallow with soda or potash → soap."
-msgstr "Позволяет строить [ref:buildings:soap_maker_house|дом мыловара]: растительное масло или сало с содой или поташом → мыло."
+msgid "Allows you to build the [ref:buildings:soap_maker_house]: [ref:products:vegetable_oil] or [ref:products:tallow] with [ref:products:soda] or [ref:products:potash] → [ref:products:soap]."
+msgstr "Позволяет строить [ref:buildings:soap_maker_house|дом мыловара]: [ref:products:vegetable_oil|растительное масло] или [ref:products:tallow|сало] с [ref:products:soda|содой] или [ref:products:potash|поташом] → [ref:products:soap|мыло]."
 
 msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:soap_workshop] (2 production slots) and upgrade [ref:buildings:soap_maker_house|soapmaker's houses] into it."
 msgstr "Позволяет строить [ref:buildings:soap_workshop|мыловаренную мастерскую] (2 слота производства) и улучшать [ref:buildings:soap_maker_house|дома мыловара] в неё."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:sugar_boiler]: sweet juice → sugar."
-msgstr "Позволяет строить [ref:buildings:sugar_boiler|сахароварню]: сладкий сок → сахар."
+msgid "Allows you to build the [ref:buildings:sugar_boiler]: sweet juice → [ref:products:sugar]."
+msgstr "Позволяет строить [ref:buildings:sugar_boiler|сахароварню]: сладкий сок → [ref:products:sugar|сахар]."
 
 msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:theater], the [ref:buildings:odeon] and the [ref:buildings:art_workshop], which produce entertainment, and the [ref:buildings:instrument_workshop]."
 msgstr "Позволяет строить [ref:buildings:theater|театр], [ref:buildings:odeon|одеон] и [ref:buildings:art_workshop|художественную мастерскую], которые производят развлечения, а также [ref:buildings:instrument_workshop|мастерскую музыкальных инструментов]."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:tobacco_workshop]: tobacco leaf → tobacco."
-msgstr "Позволяет строить [ref:buildings:tobacco_workshop|табачную мастерскую]: табачный лист → табак."
+msgid "Allows you to build the [ref:buildings:tobacco_workshop]: [ref:products:tobacco_leaf] → [ref:products:tobacco]."
+msgstr "Позволяет строить [ref:buildings:tobacco_workshop|табачную мастерскую]: [ref:products:tobacco_leaf|табачный лист] → [ref:products:tobacco|табак]."
 
 msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:weaver_house] and weave clothes and carpets from fibers."
@@ -11141,8 +11141,8 @@ msgid "Allows you to build the [ref:buildings:windmill] (2 production slots): wi
 msgstr "Позволяет строить [ref:buildings:windmill|ветряную мельницу] (2 слота производства): ветряные холщовые крылья вращают жернова без пресной воды и корма для животных."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:winemaker_house]: grapes → wine."
-msgstr "Позволяет строить [ref:buildings:winemaker_house|дом винодела]: виноград → вино."
+msgid "Allows you to build the [ref:buildings:winemaker_house]: [ref:products:grapes] → [ref:products:wine]."
+msgstr "Позволяет строить [ref:buildings:winemaker_house|дом винодела]: [ref:products:grapes|виноград] → [ref:products:wine|вино]."
 
 msgctxt "technologies.description"
 msgid "Allows you to build the [ref:improvements:beehive]."
@@ -11157,12 +11157,12 @@ msgid "Allows you to build the [ref:improvements:quarry], the [ref:buildings:mas
 msgstr "Позволяет строить [ref:improvements:quarry|каменоломню], [ref:buildings:mason_workshop|мастерскую каменщика] и [ref:buildings:builders_yard|двор строителей]."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:improvements:soda_quarry] for soda extraction."
-msgstr "Позволяет строить [ref:improvements:soda_quarry|содовый карьер] для добычи соды."
+msgid "Allows you to build the [ref:improvements:soda_quarry] for [ref:products:soda] extraction."
+msgstr "Позволяет строить [ref:improvements:soda_quarry|содовый карьер] для добычи [ref:products:soda|соды]."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:improvements:tar_pit] and the [ref:buildings:tar_distillery]: resin or bitumen → tar."
-msgstr "Позволяет строить [ref:improvements:tar_pit|смоляную яму] и [ref:buildings:tar_distillery|смолокурню]: смола или битум → дёготь."
+msgid "Allows you to build the [ref:improvements:tar_pit] and the [ref:buildings:tar_distillery]: [ref:products:resin] or [ref:products:bitumen] → [ref:products:tar]."
+msgstr "Позволяет строить [ref:improvements:tar_pit|смоляную яму] и [ref:buildings:tar_distillery|смолокурню]: [ref:products:resin|смола] или [ref:products:bitumen|битум] → [ref:products:tar|дёготь]."
 
 msgctxt "technologies.description"
 msgid "Allows you to build the [ref:improvements:vineyard]."
@@ -11197,8 +11197,8 @@ msgid "Reduces the effect of distance from the city on the work cost of building
 msgstr "Снижает вклад расстояния от города в стоимость труда при строительстве улучшений на 30%.\nОткрывает тележную дорогу (уровень дороги 2): до 30 ед./сек на участок вместо 10."
 
 msgctxt "technologies.description"
-msgid "Reveals coal seams in hills and mountains and allows [ref:improvements:mine|mines] to extract coal for domestic fuel, kilns and boilers."
-msgstr "Открывает угольные пласты в холмах и горах и позволяет [ref:improvements:mine|шахтам] добывать уголь для домашнего топлива, печей и котлов."
+msgid "Reveals coal seams in hills and mountains and allows [ref:improvements:mine|mines] to extract [ref:products:coal] for domestic fuel, kilns and boilers."
+msgstr "Открывает угольные пласты в холмах и горах и позволяет [ref:improvements:mine|шахтам] добывать [ref:products:coal|уголь] для домашнего топлива, печей и котлов."
 
 msgctxt "technologies.description"
 msgid "Specialized farming: growing cash crops. Allows you to build [ref:improvements:plantation|plantations]."
@@ -11225,76 +11225,76 @@ msgid "Unlocks Paved Roads (road level 3): up to 50 units/sec per section."
 msgstr "Открывает мощеные дороги (дорога 3-го уровня): до 50 ед./с на участок."
 
 msgctxt "technologies.description"
-msgid "Unlocks calamine mining and the cementation of copper with calamine into brass, along with brass tools and brass jewelry."
-msgstr "Открывает добычу каламина и выплавку латуни из меди с каламином, а также латунные инструменты и латунные украшения."
+msgid "Unlocks [ref:products:calamine_ore|calamine] mining and the cementation of [ref:products:copper] with calamine into [ref:products:brass], along with [ref:products:brass_tools] and [ref:products:brass_jewelry]."
+msgstr "Открывает добычу [ref:products:calamine_ore|каламина] и цементацию [ref:products:copper|меди] с каламином в [ref:products:brass|латунь], а также [ref:products:brass_tools|латунные инструменты] и [ref:products:brass_jewelry|латунные украшения]."
 
 msgctxt "technologies.description"
-msgid "Unlocks direct synthesis of sulfuric acid from sulfur, higher-yield hydrochloric and nitric acids displaced by sulfuric acid, compounded aqua regia, synthetic potash alum from clay, and lead crystal glassware."
-msgstr "Открывает прямой синтез серной кислоты из серы, высоковыходное получение соляной и азотной кислот вытеснением серной кислотой, составление царской водки из чистых кислот, синтез поташных квасцов из глины и выдувание хрустальной посуды."
+msgid "Unlocks [ref:products:glass_mirror|glass mirrors] backed with a [ref:products:mercury]-[ref:products:tin] amalgam."
+msgstr "Открывает [ref:products:glass_mirror|стеклянные зеркала] на амальгаме из [ref:products:mercury|ртути] и [ref:products:tin|олова]."
 
 msgctxt "technologies.description"
-msgid "Unlocks glass mirrors backed with a mercury-tin amalgam."
-msgstr "Открывает стеклянные зеркала с амальгамной подложкой из ртути и олова."
+msgid "Unlocks [ref:products:glass_mirror|mirrors] made by depositing a film of [ref:products:silver] on glass."
+msgstr "Открывает [ref:products:glass_mirror|зеркала], изготовленные осаждением плёнки [ref:products:silver|серебра] на стекло."
 
 msgctxt "technologies.description"
-msgid "Unlocks gunpowder in the [ref:buildings:alchemist_house], boosting ore and stone extraction in [ref:improvements:mine|mines] and [ref:improvements:quarry|quarries], and nitrary saltpeter leached from lime and potash."
-msgstr "Открывает порох в [ref:buildings:alchemist_house|доме алхимика], ускоряя добычу руды и камня в [ref:improvements:mine|шахтах] и [ref:improvements:quarry|каменоломнях], а также селитру из натронного известняка и поташа."
+msgid "Unlocks [ref:products:gunpowder] in the [ref:buildings:alchemist_house], boosting ore and stone extraction in [ref:improvements:mine|mines] and [ref:improvements:quarry|quarries], and nitrary [ref:products:saltpeter] leached from [ref:products:lime] and [ref:products:potash]."
+msgstr "Открывает [ref:products:gunpowder|порох] в [ref:buildings:alchemist_house|доме алхимика], ускоряя добычу руды и камня в [ref:improvements:mine|шахтах] и [ref:improvements:quarry|каменоломнях], а также [ref:products:saltpeter|селитру] из [ref:products:lime|извести] и [ref:products:potash|поташа]."
 
 msgctxt "technologies.description"
-msgid "Unlocks mirrors made by depositing a film of silver on glass."
-msgstr "Открывает зеркала с плёнкой серебра, нанесённой на стекло."
+msgid "Unlocks [ref:products:potash] leached from broadleaf hardwood ashes in the kiln, potash-based forest glass and salted-out [ref:products:soap], and [ref:products:smalt]."
+msgstr "Открывает [ref:products:potash|поташ], выщелоченный из золы широколиственных деревьев в печи, поташное лесное стекло и высаленное [ref:products:soap|мыло], а также [ref:products:smalt|кобальтовую смальту]."
+
+msgctxt "technologies.description"
+msgid "Unlocks [ref:products:pozzolanic_concrete] in the [ref:buildings:lime_kilns|kiln yard]. Reveals mountain springs and allows you to build aqueducts to bring fresh water to the city."
+msgstr "Открывает [ref:products:pozzolanic_concrete|пуццолановый бетон] в [ref:buildings:lime_kilns|печном дворе]. Показывает горные источники и позволяет строить акведуки для подачи пресной воды в город."
+
+msgctxt "technologies.description"
+msgid "Unlocks [ref:products:salt] extraction from [ref:improvements:mine|mines] and salt lakes, and [ref:improvements:salt_pond|salt ponds] that evaporate brine from seawater or salt springs."
+msgstr "Открывает добычу [ref:products:salt|соли] в [ref:improvements:mine|шахтах] и солёных озёрах, а также [ref:improvements:salt_pond|солеварни], выпаривающие рассол из морской воды или соляных источников."
+
+msgctxt "technologies.description"
+msgid "Unlocks [ref:products:steel] in the [ref:buildings:forge] and the goods forged of it."
+msgstr "Открывает [ref:products:steel|сталь] в [ref:buildings:forge|кузнице] и изделия, выкованные из неё."
+
+msgctxt "technologies.description"
+msgid "Unlocks direct synthesis of [ref:products:sulfuric_acid] from [ref:products:sulfur], higher-yield [ref:products:hydrochloric_acid] and [ref:products:nitric_acid] displaced by sulfuric acid, compounded [ref:products:aqua_regia], synthetic [ref:products:potash] [ref:products:alum] from [ref:products:clay], and lead crystal glassware."
+msgstr "Открывает прямой синтез [ref:products:sulfuric_acid|серной кислоты] из [ref:products:sulfur|серы], более эффективные [ref:products:hydrochloric_acid|соляную] и [ref:products:nitric_acid|азотную кислоты], вытесняемые серной, составную [ref:products:aqua_regia|царскую водку], синтетические [ref:products:potash|поташ] и [ref:products:alum|квасцы] из [ref:products:clay|глины], а также свинцовое хрустальное стекло."
 
 msgctxt "technologies.description"
 msgid "Unlocks parchment and allows you to create written material."
 msgstr "Открывает пергамент и позволяет создавать письменные материалы."
 
 msgctxt "technologies.description"
-msgid "Unlocks potash leached from broadleaf hardwood ashes in the kiln, potash-based forest glass and salted-out soap, and cobalt smalt."
-msgstr "Открывает выварку поташа из золы лиственных пород в печи для обжига, лесное стекло и высаливаемое мыло на поташе, а также кобальтовую смальту."
+msgid "Unlocks precision instruments crafted from [ref:products:copper], [ref:products:bronze], [ref:products:brass], [ref:products:iron] or [ref:products:steel] in the [ref:buildings:forge] and the [ref:buildings:jeweler_house]."
+msgstr "Открывает точные инструменты из [ref:products:copper|меди], [ref:products:bronze|бронзы], [ref:products:brass|латуни], [ref:products:iron|железа] или [ref:products:steel|стали] в [ref:buildings:forge|кузнице] и [ref:buildings:jeweler_house|доме ювелира]."
 
 msgctxt "technologies.description"
-msgid "Unlocks pozzolanic concrete in the [ref:buildings:lime_kilns|kiln yard]. Reveals mountain springs and allows you to build aqueducts to bring fresh water to the city."
-msgstr "Открывает пуццолановый бетон в [ref:buildings:lime_kilns|печном дворе]. Показывает горные источники и позволяет строить акведуки для подачи пресной воды в город."
+msgid "Unlocks recipe for [ref:products:glass_bottle|glass bottles]."
+msgstr "Открывает рецепт [ref:products:glass_bottle|стеклянных бутылок]."
 
 msgctxt "technologies.description"
-msgid "Unlocks precision instruments crafted from copper, bronze, brass, iron or steel in the [ref:buildings:forge] and the [ref:buildings:jeweler_house]."
-msgstr "Открывает точные инструменты из меди, бронзы, латуни, железа или стали в [ref:buildings:forge|кузнице] и [ref:buildings:jeweler_house|доме ювелира]."
+msgid "Unlocks recipes for [ref:products:bronze] and bronze goods."
+msgstr "Открывает рецепты [ref:products:bronze|бронзы] и бронзовых изделий."
 
 msgctxt "technologies.description"
-msgid "Unlocks recipe for glass bottles."
-msgstr "Открывает рецепты выдувания стеклянных бутылок."
+msgid "Unlocks recipes for [ref:products:iron] and iron goods.\nUnlocks the [ref:buildings:bloomery]."
+msgstr "Открывает рецепты [ref:products:iron|железа] и железных изделий.\nОткрывает [ref:buildings:bloomery|сыродутную печь]."
 
 msgctxt "technologies.description"
-msgid "Unlocks recipes for brewing mead."
-msgstr "Открывает рецепты варки медового напитка."
-
-msgctxt "technologies.description"
-msgid "Unlocks recipes for bronze and bronze goods."
-msgstr "Открывает рецепты изготовления бронзы и бронзовых изделий."
-
-msgctxt "technologies.description"
-msgid "Unlocks recipes for iron and iron goods.\nUnlocks the [ref:buildings:bloomery]."
-msgstr "Открывает рецепты железа и железных изделий.\nОткрывает [ref:buildings:bloomery|сыродутную печь]."
+msgid "Unlocks recipes for brewing [ref:products:mead]."
+msgstr "Открывает рецепты приготовления [ref:products:mead|мёда]."
 
 msgctxt "technologies.description"
 msgid "Unlocks recipes for making jewelry out of metals."
 msgstr "Открывает рецепты изготовления ювелирных изделий из металлов."
 
 msgctxt "technologies.description"
-msgid "Unlocks salt extraction from [ref:improvements:mine|mines] and salt lakes, and [ref:improvements:salt_pond|salt ponds] that evaporate brine from seawater or salt springs."
-msgstr "Открывает добычу соли в [ref:improvements:mine|шахтах] и солёных озёрах, а также [ref:improvements:salt_pond|солеварни], выпаривающие рассол из морской воды или соляных источников."
-
-msgctxt "technologies.description"
-msgid "Unlocks steel in the [ref:buildings:forge] and the goods forged of it."
-msgstr "Открывает сталь в [ref:buildings:forge|кузнице] и изделия, выкованные из неё."
-
-msgctxt "technologies.description"
 msgid "Unlocks the [ref:buildings:fermentation_workshop]."
 msgstr "Открывает [ref:buildings:fermentation_workshop|мастерскую ферментации]."
 
 msgctxt "technologies.description"
-msgid "Unlocks the [ref:buildings:leatherworker_workshop], morocco leather and morocco leather clothes."
-msgstr "Открывает [ref:buildings:leatherworker_workshop|мастерскую кожевника], марокканскую кожу и одежду из марокканской кожи."
+msgid "Unlocks the [ref:buildings:leatherworker_workshop], [ref:products:morocco_leather] and [ref:products:morocco_leather_clothes]."
+msgstr "Открывает [ref:buildings:leatherworker_workshop|мастерскую кожевника], [ref:products:morocco_leather|марокканскую кожу] и [ref:products:morocco_leather_clothes|одежду из марокканской кожи]."
 
 msgctxt "technologies.description"
 msgid "Unlocks the [ref:buildings:oil_mill]."
@@ -11309,8 +11309,8 @@ msgid "Unlocks the [ref:buildings:ropewalk]."
 msgstr "Открывает [ref:buildings:ropewalk|канатный цех]."
 
 msgctxt "technologies.description"
-msgid "Unlocks the [ref:buildings:watchmaker_house] and pocket watches driven by wound springs and gears."
-msgstr "Открывает [ref:buildings:watchmaker_house|дом часовщика] и карманные часы на заводных пружинах и шестернях."
+msgid "Unlocks the [ref:buildings:watchmaker_house] and [ref:products:watch|pocket watches] driven by wound springs and gears."
+msgstr "Открывает [ref:buildings:watchmaker_house|дом часовщика] и [ref:products:watch|карманные часы] на заводных пружинах и шестернях."
 
 msgctxt "technologies.description"
 msgid "Unlocks the [ref:buildings:water_mill]: the running water sets the millstones in motion."
@@ -11321,16 +11321,16 @@ msgid "Unlocks the [ref:buildings:weaver_workshop]."
 msgstr "Открывает [ref:buildings:weaver_workshop|ткацкую мастерскую]."
 
 msgctxt "technologies.description"
-msgid "Unlocks the ability to find and gather native metals.\nUnlocks metal ores (gold, silver, copper) and metalloids (antimony and arsenic).\nAllows you to build the [ref:buildings:forge]."
-msgstr "Открывает умение находить и собирать самородные металлы.\nОткрывает металлические руды (золото, серебро, медь) и металлоиды (сурьму и мышьяк).\nПозволяет строить [ref:buildings:forge|кузницу]."
+msgid "Unlocks the ability to find and gather native metals.\nUnlocks metal ores ([ref:products:gold], [ref:products:silver], [ref:products:copper]) and metalloids ([ref:products:antimony] and [ref:products:arsenic]).\nAllows you to build the [ref:buildings:forge]."
+msgstr "Открывает умение находить и собирать самородные металлы.\nОткрывает металлические руды ([ref:products:gold|золото], [ref:products:silver|серебро], [ref:products:copper|медь]) и металлоиды ([ref:products:antimony|сурьму] и [ref:products:arsenic|мышьяк]).\nПозволяет строить [ref:buildings:forge|кузницу]."
 
 msgctxt "technologies.description"
 msgid "Unlocks the ability to grow water-loving crops: rice and taro.\nAllows [ref:improvements:farm|farms] and [ref:improvements:plantation|plantations] to pass fresh water along a chain (up to 3 hexes).\nAllows you to drain marshes."
 msgstr "Открывает умение выращивать влаголюбивые культуры: рис и таро.\nПозволяет [ref:improvements:farm|фермам] и [ref:improvements:plantation|плантациям] передавать пресную воду по цепочке (до 3 гексов).\nПозволяет осушать болота."
 
 msgctxt "technologies.description"
-msgid "Unlocks the recipe for hopped beer."
-msgstr "Открывает рецепт хмелевого пива."
+msgid "Unlocks the recipe for [ref:products:hopped_beer]."
+msgstr "Открывает рецепт [ref:products:hopped_beer|охмелённого пива]."
 
 msgctxt "technologies.description"
 msgid "Unlocks the toothed wheel: the gears that pass a rotation on to the working tool.\n+25% to the production of [ref:improvements:mine|mines], [ref:improvements:quarry|quarries], [ref:buildings:animal_mill|animal mills], [ref:buildings:water_mill|water mills] and [ref:buildings:windmill|wind mills], [ref:buildings:oil_mill|oil mills], [ref:buildings:oilmaker_house|oilmaker's houses], [ref:buildings:weaver_house|weaver's houses] and [ref:buildings:silk_maker_house|silkmaker's houses] and [ref:buildings:weaver_workshop|weaver's workshops], [ref:buildings:mason_workshop|mason's workshops] and [ref:buildings:carpenter_workshop|carpenter's workshops]."

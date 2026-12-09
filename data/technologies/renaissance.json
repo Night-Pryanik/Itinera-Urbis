@@ -11,7 +11,7 @@
       "science_cost": 7.0,
       "icon": "chemistry.png",
       "prerequisites": [ [ "distillation" ] ],
-      "description": "Unlocks direct synthesis of sulfuric acid from sulfur, higher-yield hydrochloric and nitric acids displaced by sulfuric acid, compounded aqua regia, synthetic potash alum from clay, and lead crystal glassware.",
+      "description": "Unlocks direct synthesis of [ref:products:sulfuric_acid] from [ref:products:sulfur], higher-yield [ref:products:hydrochloric_acid] and [ref:products:nitric_acid] displaced by sulfuric acid, compounded [ref:products:aqua_regia], synthetic [ref:products:potash] [ref:products:alum] from [ref:products:clay], and lead crystal glassware.",
       "flavor": "Where the alchemist sought a secret in the smoke of one vessel, the chemist weighed what went in and weighed what came out. Sulfur burned under moist bells into oil of vitriol, sulfuric acid drove fuming spirits of salt and nitre cleanly from common salts, clay yielded alum without alunite stone, and measured charges of potash and lead cleared glass into crystal. Matter ceased to be a riddle of sympathies and became a craft of proportions."
     },
     {
@@ -21,7 +21,7 @@
       "science_cost": 8.0,
       "icon": "silvered_glass.png",
       "prerequisites": [ [ "chemistry", "mirror_making" ] ],
-      "description": "Unlocks mirrors made by depositing a film of silver on glass.",
+      "description": "Unlocks [ref:products:glass_mirror|mirrors] made by depositing a film of [ref:products:silver] on glass.",
       "flavor": "The amalgam mirror was bright, but its vapour sickened the room that made it and its film darkened with age. Chemistry offered a cleaner answer: silver dissolved in acid and laid down as a thin, even layer on clear glass. The reflection was truer, and it lasted."
     },
     {
@@ -35,7 +35,7 @@
       "science_cost": 8.0,
       "icon": "clockwork.png",
       "prerequisites": [ [ "precision_instruments", "optics" ] ],
-      "description": "Unlocks the [ref:buildings:watchmaker_house] and pocket watches driven by wound springs and gears.",
+      "description": "Unlocks the [ref:buildings:watchmaker_house] and [ref:products:watch|pocket watches] driven by wound springs and gears.",
       "flavor": "A spring stores work by winding; gears let it out slowly and evenly; a balance wheel turns the escaping force into a steady tick. The result is a clock small enough to carry — the same mechanism that marked the tower now marks a pocket. It measures no new truth about time; it carries the art of dividing it into a hand and a dial."
     }
   ]

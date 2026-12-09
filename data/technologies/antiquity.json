@@ -121,7 +121,7 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "mechanics", "metallurgy" ] ],
       "icon": "precision_instruments.png",
-      "description": "Unlocks precision instruments crafted from copper, bronze, brass, iron or steel in the [ref:buildings:forge] and the [ref:buildings:jeweler_house].",
+      "description": "Unlocks precision instruments crafted from [ref:products:copper], [ref:products:bronze], [ref:products:brass], [ref:products:iron] or [ref:products:steel] in the [ref:buildings:forge] and the [ref:buildings:jeweler_house].",
       "flavor": "Between the smith's hammer and the scholar's theorem lies a quiet threshold: the moment a hand learns to divide a circle evenly, balance a beam to a grain and file a pivot that does not wobble. Once geometry, gearing and clean metalwork met at one bench — in Han bronze calipers and armillary rings, in Hellenistic dioptras and geared spheres, in the assay balances of al-Khazini and the astrolabe-makers' workshops — any sound metal could be turned into an instrument that measured rather than guessed."
     },
     {
@@ -147,7 +147,7 @@
       "science_cost": 3.0,
       "icon": "paper_tech.png",
       "prerequisites": [ [ "limestone_burning", "writing" ] ],
-      "description": "Allows you to build the [ref:buildings:paper_workshop].\nAllows you to produce paper from mulberry, hemp and ramie with the help of lime.",
+      "description": "Allows you to build the [ref:buildings:paper_workshop].\nAllows you to produce [ref:products:paper] from [ref:products:mulberry_bark|mulberry], [ref:products:hemp] and [ref:products:ramie] with the help of [ref:products:lime].",
       "flavor": "This revolutionary invention made it possible to create an affordable, practical material for writing."
     },
     {
@@ -169,7 +169,7 @@
       "science_cost": 3.0,
       "icon": "bookbinding.png",
       "prerequisites": [ [ "parchment" ], [ "paper" ] ],
-      "description": "Allows you to build the [ref:buildings:bookbinder_workshop].\nAllows you to bind sheets of parchment or paper into books with leather and glue.",
+      "description": "Allows you to build the [ref:buildings:bookbinder_workshop].\nAllows you to bind sheets of [ref:products:parchment] or [ref:products:paper] into [ref:products:book|books] with [ref:products:leather] and glue.",
       "flavor": "The codex did not need to be unrolled: it opened at any page the reader chose and held the whole work between two covers. Sewing the sheets through the fold and gluing a tanned hide into a cover turned a sheaf of writing into a thing that could be shelved, carried and sold."
     },
     {
@@ -201,7 +201,7 @@
       "science_cost": 3.0,
       "icon": "alchemy.png",
       "prerequisites": [ [ "metallurgy", "writing" ] ],
-      "description": "Allows you to build the [ref:buildings:alchemist_house], opens saltpeter, borax and sal ammoniac deposits, and unlocks green vitriol, iron-gall ink and ceramic glaze.",
+      "description": "Allows you to build the [ref:buildings:alchemist_house], opens [ref:products:saltpeter], [ref:products:borax] and [ref:products:sal_ammoniac] deposits, and unlocks [ref:products:green_vitriol], iron-gall ink and [ref:products:ceramic_glaze].",
       "flavor": "A protoscience of attempts to turn base metals into gold."
     },
     {
@@ -211,7 +211,7 @@
       "science_cost": 4.0,
       "icon": "steel_making.png",
       "prerequisites": [ [ "iron_processing", "alchemy" ] ],
-      "description": "Unlocks steel in the [ref:buildings:forge] and the goods forged of it.",
+      "description": "Unlocks [ref:products:steel] in the [ref:buildings:forge] and the goods forged of it.",
       "flavor": "Iron with a little carbon is another metal. Charcoal driven into a hot bloom and a flux that keeps the melt clean give a smith an edge that holds and a blade that does not bend."
     },
     {
@@ -221,7 +221,7 @@
       "science_cost": 3.0,
       "icon": "glassblowing.png",
       "prerequisites": [ [ "glassmaking" ] ],
-      "description": "Unlocks recipe for glass bottles.",
+      "description": "Unlocks recipe for [ref:products:glass_bottle|glass bottles].",
       "flavor": "The first step towards the modern glass industry."
     },
     {
@@ -234,7 +234,7 @@
       "science_cost": 4.0,
       "icon": "concrete.png",
       "prerequisites": [ [ "limestone_burning" ] ],
-      "description": "Unlocks pozzolanic concrete in the [ref:buildings:lime_kilns|kiln yard]. Reveals mountain springs and allows you to build aqueducts to bring fresh water to the city.",
+      "description": "Unlocks [ref:products:pozzolanic_concrete] in the [ref:buildings:lime_kilns|kiln yard]. Reveals mountain springs and allows you to build aqueducts to bring fresh water to the city.",
       "flavor": "Lime mixed with reactive volcanic ash or ground tuff forms a binder that can set in water. Stone aggregate turns it into a concrete mass for walls, vaults and waterworks. A watertight channel can carry mountain water to a city without a river of its own. The same idea arose independently elsewhere: Greek and Minoan builders worked volcanic ash and crushed pottery into their mortar, Maya masons burned limestone into a lime concrete for pyramids and roads, and Indus Valley and later Indian builders used ground brick, surkhi, as a pozzolan.",
       "unlock_effects": [ { "icon": "water_chain.png", "name": "Reveals mountain springs and allows you to build aqueducts to the city." } ]
     },
