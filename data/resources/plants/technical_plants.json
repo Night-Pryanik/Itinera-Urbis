@@ -780,7 +780,7 @@
       "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "cloves": 8 },
-      "icon": "cloves.png",
+      "icon": "clove_tree.png",
       "color": [ 110, 75, 55 ]
     },
     {
