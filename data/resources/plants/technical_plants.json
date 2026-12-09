@@ -961,6 +961,29 @@
       "color": [ 150, 200, 100 ]
     },
     {
+      // The temperate belt's sugar feedstock: a root boiled like the cane and the
+      // saps, grown where the tropical cane cannot. A cool town gets a second
+      // source of sweetening alongside the maple (docs.md, "Improvement types
+      // are a convention").
+      "id": "sugar_beet_field", "price": 6,
+      "name": "Sugar Beet",
+      "type": "raw",
+      "category": "technical_plants",
+      "group": "technical_plants",
+      "subgroup": "sugar_plants",
+      "allowed_terrain": [ "plain" ],
+      "allowed_cover": [
+        "none"
+      ],
+      "allowed_climate_zones": [ "boreal_dry", "boreal_wet", "steppe", "prairie" ],
+      "improved_by": ["plantation"],
+      "tech_required": "plantations",
+      // Beet tops go to the cattle.
+      "produces": { "sugar_beet": 10, "feed": 40 },
+      "icon": "sugar_beet.png",
+      "color": [ 140, 40, 80 ]
+    },
+    {
       // The boswellia of the dry mountains: the frankincense resin is tapped from the
       // bark of a living tree, so the camp takes the resin without felling the
       // tree (docs.md, "Improvement types are a convention").

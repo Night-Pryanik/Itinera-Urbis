@@ -10283,6 +10283,10 @@ msgid "Sugar"
 msgstr "Сахар"
 
 msgctxt "resources.name"
+msgid "Sugar Beet"
+msgstr "Сахарная свёкла"
+
+msgctxt "resources.name"
 msgid "Sugar Cane"
 msgstr "Сахарный тростник"
 

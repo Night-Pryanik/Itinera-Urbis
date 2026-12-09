@@ -10285,6 +10285,10 @@ msgid "Sugar"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Sugar Beet"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Sugar Cane"
 msgstr ""
 

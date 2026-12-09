@@ -469,7 +469,7 @@
       "id": "sugar",
       "name": "Sugar",
       "produced_in": [ "sugar_boiler" ],
-      "resources": [ [ { "sugar_cane": 20 }, { "maple_sap": 20 }, { "palm_sap": 20 } ] ],
+      "resources": [ [ { "sugar_cane": 20 }, { "maple_sap": 20 }, { "palm_sap": 20 }, { "sugar_beet": 20 } ] ],
       "result": { "sugar": 10 },
       "time": 5.0,
       "unlock_tech": "sugar_making",

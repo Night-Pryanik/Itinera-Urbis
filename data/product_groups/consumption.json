@@ -170,7 +170,7 @@
     {
       "id": "aux_food",
       "name": "Additional Food",
-      "products": [ "eggs", "oyster", "almond_oil" ]
+      "products": [ "eggs", "oyster", "almond_oil", "sugar_beet" ]
     },
     {
       // Everyday household supplies, consumed as a basket: the order of the

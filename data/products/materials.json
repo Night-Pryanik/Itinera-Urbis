@@ -693,6 +693,7 @@
     { "id": "tobacco_leaf", "price": 10, "name": "Tobacco Leaf", "type": "product", "category": "material", "icon": "tobacco_leaf.png" },
     { "id": "coca_leaf", "price": 10, "name": "Coca Leaf", "type": "product", "category": "coca", "icon": "coca_leaf.png" },
     { "id": "sugar_cane", "price": 7, "name": "Sugar Cane", "type": "product", "category": "material", "icon": "sugar_cane.png" },
+    { "id": "sugar_beet", "price": 6, "name": "Sugar Beet", "type": "product", "category": "aux_food", "icon": "sugar_beet.png" },
     {
       // The cold belt's sugar feedstock. A batch of sugar asks the same amount
       // of sap as of cane, so the saps are the cheaper route to sugar; climate,
