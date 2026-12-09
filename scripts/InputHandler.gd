@@ -286,14 +286,18 @@ func handle_process(delta: float):
         expansion_manager.clear_hovered_chunk()
         return
 
-    # The same for the panel of the pause button and the menu button: the corner is
-    # at the very edge of the screen, where the edge scrolling would run through them.
+    # The status bar spans the whole top edge of the screen. A panel that covers an
+    # entire screen edge must not gate the scrolling in that direction — otherwise the
+    # upward scroll would be unreachable. The edge scroll therefore runs before the
+    # bar's block; the bar still suppresses the tooltip and the chunk highlight.
+    _process_edge_scrolling(delta)
+
+    # The bar hangs over the map, and without this the hex tooltip pops up through it.
+    # The edge scroll above is already done, so this block does not gate the scroll.
     if not _long_tap_pending() and _is_mouse_over_top_right(mouse_pos_ui):
         _hide_tooltip()
         expansion_manager.clear_hovered_chunk()
         return
-
-    _process_edge_scrolling(delta)
 
     # We hide the tooltip when the cursor is over the control panel
     # (interaction with the map through it is forbidden). The edge scrolling ABOVE is
@@ -366,8 +370,8 @@ func handle_process(delta: float):
 
 # The scrolling of the map by the cursor standing at the edge of the screen.
 # A UI element anchored to the edge must not gate this (see the call site): the
-# control panel covers the whole bottom edge of the screen, so the downward
-# direction would be unreachable.
+# control panel covers the whole bottom edge and the status bar the whole top
+# edge, so gating either would make that direction unreachable.
 func _process_edge_scrolling(delta: float):
     if is_dragging or _pinching or _long_tap_pending() or not main_map.use_edge_scrolling:
         return
