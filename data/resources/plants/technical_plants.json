@@ -801,7 +801,7 @@
       "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "black_pepper": 10 },
-      "icon": "black_pepper.png",
+      "icon": "pepper_vine.png",
       "color": [ 60, 50, 40 ]
     },
     {
