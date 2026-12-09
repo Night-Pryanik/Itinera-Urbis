@@ -53,9 +53,9 @@
       // The wind instruments of the instrument maker: a bored tube or vessel the player
       // blows through. All four recipes give the same instruments from different
       // materials: wood is there from the start, the reed tubes of bamboo or papyrus
-      // after Plantations, fired clay after Pottery and hammered metal after Metallurgy.
-      // The reed and the clay need little shaping, so they are the quickest; a metal horn
-      // must be hammered, bent and soldered, so it is the slowest.
+      // after Plantations, fired clay or kaolin after Pottery and hammered metal after
+      // Metallurgy. The reed and the clay need little shaping, so they are the quickest;
+      // a metal horn must be hammered, bent and soldered, so it is the slowest.
       "id": "wind_instruments",
       "name": "Wind Instruments (wood)",
       "produced_in": [ "instrument_workshop" ],
@@ -79,15 +79,15 @@
       "id": "wind_instruments_ceramic",
       "name": "Wind Instruments (ceramic)",
       "produced_in": [ "instrument_workshop" ],
-      "resources": { "clay": 20 },
+      "resources": [ [ { "kaolin": 20 }, { "clay": 20 } ] ],
       "result": { "wind_instruments": 10 },
       "time": 8.0,
       "unlock_tech": "pottery",
       "description": "Models and fires ocarinas and clay whistles."
     },
     {
-      // Horns and trumpets are hammered from soft, workable sheet metal: copper,
-      // bronze and brass, or the silver and gold of ceremonial trumpets.
+      // Horns and trumpets are hammered from sheet metal: copper, bronze and brass,
+      // iron and steel, or the silver and gold of ceremonial trumpets.
       "id": "wind_instruments_metal",
       "name": "Wind Instruments (metal)",
       "produced_in": [ "instrument_workshop" ],
@@ -96,6 +96,8 @@
           { "copper": 5 },
           { "bronze": 5 },
           { "brass": 5 },
+          { "iron": 5 },
+          { "steel": 5 },
           { "silver": 5 },
           { "gold": 5 }
         ]
@@ -131,7 +133,8 @@
     },
     {
       // Gongs, cymbals and bells ring from the hard metals: copper and the bronze and brass
-      // of the bell founders, and iron and steel for the cowbell and the triangle.
+      // of the bell founders, iron and steel for the cowbell and the triangle, and cast iron
+      // for the great cast bells.
       "id": "percussion_instruments_metal",
       "name": "Percussion Instruments (metal)",
       "produced_in": [ "instrument_workshop" ],
@@ -140,6 +143,7 @@
           { "copper": 5 },
           { "bronze": 5 },
           { "brass": 5 },
+          { "cast_iron": 5 },
           { "iron": 5 },
           { "steel": 5 }
         ]

@@ -8,7 +8,8 @@
 #      strings after Sericulture and metal strings of any drawn metal after Wire Drawing.
 #   4. Every recipe completes a cycle in the workshop from its own string material.
 #   5. Four recipes make the same wind instruments: wood from the start, bamboo or papyrus
-#      reed after Plantations, fired clay after Pottery and sheet metal after Metallurgy.
+#      reed after Plantations, fired clay or kaolin after Pottery and sheet metal after
+#      Metallurgy.
 #   6. Three recipes make the same percussion instruments: wood from the start, leather
 #      drumheads after Leatherworking and metal gongs and cymbals after Metallurgy.
 #   7. The musicians of the odeon wear out all three kinds of instruments, and each kind
@@ -19,9 +20,9 @@ const WATCHDOG = preload("res://tests/watchdog.gd")
 const BUILDING_ID := "instrument_workshop"
 const PRODUCT_ID := "string_instruments"
 const WIND_ID := "wind_instruments"
-const WIND_METALS := ["copper", "bronze", "brass", "silver", "gold"]
+const HARD_METALS := ["copper", "bronze", "brass", "iron", "steel"]
+const WIND_METALS := ["copper", "bronze", "brass", "iron", "steel", "silver", "gold"]
 const PERCUSSION_ID := "percussion_instruments"
-const PERCUSSION_METALS := ["copper", "bronze", "brass", "iron", "steel"]
 const GUTS_ID := "guts"
 const STRING_METALS := ["copper", "bronze", "brass", "iron", "steel", "silver", "gold"]
 
@@ -145,11 +146,15 @@ func _test_wind_recipes(gd: Node, city: Node) -> void:
     _check(reeds.has("bamboo") and reeds.has("papyrus_plant"), "the reed is bamboo or papyrus")
     _test_cycle(city, reed, {"papyrus_plant": 20}, "wind_instruments_reed (papyrus)", WIND_ID)
 
+    var ceramic: Dictionary = gd.find_craft("wind_instruments_ceramic")
+    _test_cycle(city, ceramic, {"kaolin": 20}, "wind_instruments_ceramic (kaolin)", WIND_ID)
+
     var metal: Dictionary = gd.find_craft("wind_instruments_metal")
     var metals: Array = _ingredient_ids(metal.get("resources", {}))
     for metal_id in WIND_METALS:
         _check(metals.has(metal_id), "horns can be hammered from " + metal_id)
         _check(not gd.products.get(metal_id, {}).is_empty(), "the horn metal is a product: " + metal_id)
+    _test_cycle(city, metal, {"steel": 5}, "wind_instruments_metal (steel)", WIND_ID)
 
 func _test_percussion_recipes(gd: Node, city: Node) -> void:
     var product: Dictionary = gd.products.get(PERCUSSION_ID, {})
@@ -181,9 +186,10 @@ func _test_percussion_recipes(gd: Node, city: Node) -> void:
 
     var metal: Dictionary = gd.find_craft("percussion_instruments_metal")
     var metals: Array = _ingredient_ids(metal.get("resources", {}))
-    for metal_id in PERCUSSION_METALS:
+    for metal_id in HARD_METALS:
         _check(metals.has(metal_id), "gongs and cymbals can be made from " + metal_id)
         _check(not gd.products.get(metal_id, {}).is_empty(), "the gong metal is a product: " + metal_id)
+    _check(metals.has("cast_iron"), "the great bells can be cast from cast iron")
     _test_cycle(city, metal, {"iron": 5}, "percussion_instruments_metal (iron)", PERCUSSION_ID)
 
 func _test_consumption(gd: Node) -> void:
