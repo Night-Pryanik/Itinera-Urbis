@@ -884,7 +884,7 @@
       "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "turmeric": 10, "turmeric_roots": 10 },
-      "icon": "turmeric.png",
+      "icon": "turmeric_plant.png",
       "color": [ 200, 150, 60 ]
     },
     {
