@@ -20,6 +20,28 @@ When an agent adds new text to the project — a `tr()` call in GDScript, a `tex
 
 The check is the acceptance gate: a change that adds text but leaves the catalogs broken fails the pipeline.
 
+## Entity Links in Authored Text
+
+The descriptions and flavors of entities (technologies, buildings, improvements, professions, resources, products) may carry clickable links to other entities. When you add or edit an entity with a `description` or `flavor` field, **link every entity the text mentions** — a building it lets the player build, a good it produces, a material it spends, a profession it employs.
+
+### Syntax
+
+A reference is `[ref:<collection>:<id>]`, for example `[ref:buildings:hand_mill]` or `[ref:products:cheese]`. It renders as a link whose label is the entity's name from the data (always in the current language). The collections are the sections of the encyclopedia: `resources`, `products`, `technologies`, `buildings`, `improvements`, `professions`.
+
+When the sentence needs a non-nominative form — a plural, a case, a lowercase word — add an override label after a pipe: `[ref:buildings:hand_mill|ручную мельницу]` or `[ref:improvements:farm|farms]`. The override is shown verbatim; it is part of the authored sentence.
+
+### Rules of thumb
+
+- Link buildings and improvements that the technology/entity unlocks or builds, and products/resources it produces or consumes.
+- Do not link generic words without a concrete entity (`"craft"`, `"tools"` as a class), pseudo-resources (`science`, `entertainment`), roads, or special actions (`drain marshes`).
+- A reference must resolve to an existing id of its collection. An unknown id is reported by the data validator as `entity_link`. A link to an entity a mod's blacklist removed is dormant and forgiven, not an error.
+- Derive the label from the data, not from the prose. Use an override only where the exact form matters.
+- Only the `description` and `flavor` fields carry markup; do not put `[ref:...]` in names, tooltips, or anywhere the text is not rendered as rich text.
+
+### Localization
+
+The English text is the translation key, so the markup lives inside the key. A translator must **preserve the `[ref:...]` tags** in the translated string, including any overrides (written in the target language). The link labels are localized automatically from the data; overrides are not translated separately.
+
 ## Writing Tests
 
 Data-driven tests cover every new product, resource, recipe and group automatically:
