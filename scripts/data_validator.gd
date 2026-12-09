@@ -57,6 +57,8 @@
 #   zone_axes          — a climate zone has an unknown temperature or humidity value
 #   zone_terrain       — a climate zone maps a family to a terrain that is not of that family
 #   cover_belt         — a cover names a temperature belt the generator never rolls
+#   entity_link         — an authored text (a description or a flavor) names an entity that
+#                       does not exist
 #
 # A record of a problem:
 #     "kind":        String,  # the machine name of the check, e.g. "produced_in"
@@ -83,6 +85,20 @@ extends RefCounted
 # It is handled in CityData.can_craft_in, therefore this is NOT a broken reference —
 # we skip it, otherwise the validator would complain about the pseudo-recipe "empty".
 const ANY_BUILDING_MARKER := "*"
+
+# The collection names of the entity references of the authored texts ([ref:...] markup, see
+# scripts/entity_refs.gd) → the kind of the entity they name, for the message of the check
+# entity_link. The collections are the same as the sections of the encyclopedia.
+const LINK_TARGET_KIND := {
+    "resources": "product",
+    "products": "product",
+    "technologies": "technology",
+    "buildings": "building",
+    "improvements": "improvement",
+    "professions": "profession",
+}
+
+const EntityRefs = preload("res://scripts/entity_refs.gd")
 
 # --- THE FOREST PLOT: the source of wood that is NOT in produces ---
 #
@@ -1202,6 +1218,8 @@ static func check_title(kind: String) -> String:
             return TranslationServer.translate("Climate zone: the family is not mapped to a terrain of that family")
         "cover_belt":
             return TranslationServer.translate("Terrain cover: unknown temperature belt")
+        "entity_link":
+            return TranslationServer.translate("Link in an authored text names a nonexistent entity")
         _:
             # An unknown kind of the check: we show the machine name — by it one can see
             # what is missing in CHECK_ORDER, and it survives any language.
@@ -1305,6 +1323,7 @@ const CHECK_ORDER := [
     "zone_axes",
     "zone_terrain",
     "cover_belt",
+    "entity_link",
 ]
 
 
@@ -1378,6 +1397,14 @@ func validate(gd: Object) -> Array:
             buildings, blacklisted_buildings, blacklisted_resources, problems)
     _validate_technologies(technologies, problems)
     _validate_tech_modifiers(gd.modifiers, technologies, problems)
+    _validate_authored_links({
+        "resources": raw_resources,
+        "products": products,
+        "technologies": technologies,
+        "buildings": buildings,
+        "improvements": improvements,
+        "professions": professions,
+    }, problems)
     _validate_specializations(gd.specializations, improvements, all_resources, product_groups,
             challenge_ids, removed_challenge_ids, problems)
     _validate_fame(all_resources, _quality_levels(gd), _index_by_id(gd.specializations),
@@ -2514,6 +2541,63 @@ func _validate_tech_modifiers(modifiers: Dictionary, technologies: Dictionary,
         _check_tech_ref(tech_id, technologies, problems,
                 "modifier", str(mod.get("name", tech_id)), tech_id,
                 "tech_modifiers.tech_id")
+
+
+# An authored text (a description or a flavor) may carry entity references in the form
+# "[ref:<collection>:<id>]" (see scripts/entity_refs.gd). A reference to an entity that
+# does not exist is a broken link: the encyclopedia shows it as plain text, so the author
+# must be told about it here.
+func _validate_authored_links(collections: Dictionary, problems: Array) -> void:
+    var parser := EntityRefs.new()
+    var owners: Array = []
+    for collection in collections:
+        var entries = collections[collection]
+        var kind := str(collection)
+        if entries is Array:
+            for entry in entries:
+                if not (entry is Dictionary):
+                    continue
+                var id := str(entry.get("id", ""))
+                if not id.is_empty():
+                    owners.append({"kind": kind, "id": id, "data": entry})
+        elif entries is Dictionary:
+            for id in entries:
+                var entry = entries[id]
+                if entry is Dictionary:
+                    owners.append({"kind": kind, "id": str(id), "data": entry})
+    for owner in owners:
+        var kind := str(owner["kind"])
+        var source_kind := _source_kind_of(kind)
+        var source_id := str(owner["id"])
+        var source_name := _entity_name(owner["data"], source_id)
+        for field in ["description", "flavor"]:
+            var value = owner["data"].get(field, "")
+            if not (value is String) or value.is_empty():
+                continue
+            for ref in parser.parse_refs(value):
+                var collection := str(ref["collection"])
+                var target_kind := str(LINK_TARGET_KIND.get(collection, "product"))
+                if not collections.has(collection) \
+                        or not collections[collection].has(str(ref["id"])):
+                    _add(problems, "entity_link", target_kind, str(ref["id"]),
+                            source_kind, source_name, source_id, field)
+
+
+# The kind of the owner of a problem → the kind of its record in SOURCE_COLLECTIONS (the same
+# kind data_loader uses to find the declaration of the record). The authored texts live on the
+# records of the collections of the entities, so the owner kinds are the same as their data
+# collections.
+func _source_kind_of(collection: String) -> String:
+    match collection:
+        "technologies":
+            return "technology"
+        "buildings":
+            return "building"
+        "improvements":
+            return "improvement"
+        "professions":
+            return "profession"
+    return "product"
 
 
 # --- THE SPECIALIZATIONS OF THE CITY ----------------------------------------------

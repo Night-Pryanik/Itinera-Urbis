@@ -18,6 +18,7 @@ extends Node
 
 const UiHelpers = preload("res://scripts/ui_helpers.gd")
 const UI_THEME = preload("res://scripts/ui_theme.gd")
+const EntityRefs = preload("res://scripts/entity_refs.gd")
 
 const ICON_SIZE := 32
 const DETAIL_FALLBACK_ICON := "encyclopedia.svg"
@@ -60,6 +61,8 @@ var _entries: Dictionary = {}
 # Each entry is a snapshot of the three fields that define an open page. The module
 # survives the rebuilds of the lists, so the history survives them as well.
 var history: Array = []
+# The parser of the entity references of the authored texts; built on first use.
+var _entity_refs: EntityRefs = null
 
 # The tab to return to with "Back" when the encyclopedia was opened from a
 # building link (the details tooltip or the building panel). Empty — "Back"
@@ -443,6 +446,9 @@ func _build_description(entry: Dictionary) -> void:
         if section == "concepts":
             _build_concept_description(id)
             return
+        if section == "technologies":
+            _build_technology_description(id)
+            return
 
 # A concept takes its text from a locale/game_concepts_<code>.json file. Blank lines divide the
 # text into blocks; the article itself decides what goes into them (a list, a paragraph, headings).
@@ -460,6 +466,43 @@ func _build_concept_description(concept_id: String) -> void:
             _add_separator()
         _add_rich_block(_bbcode_escape(str(paragraphs[i])))
 
+# A technology page reads its numbers from the record; the description and the historical
+# note are authored text. The cost is counted in science points and the era comes from the
+# eras list, so the value is a plain word rather than a link.
+func _build_technology_description(tech_id: String) -> void:
+    var record: Dictionary = {}
+    for candidate in GameData.technologies:
+        if candidate is Dictionary and str(candidate.get("id", "")) == tech_id:
+            record = candidate
+            break
+    if record.is_empty():
+        return
+
+    _add_separator()
+    _add_labeled_block(tr("Cost:"),
+            _bbcode_escape(tr("%d science") % int(record.get("science_cost", 0))))
+
+    _add_separator()
+    var era_value := "—"
+    var era_name := _era_name(str(record.get("era", "")))
+    if era_name != "":
+        era_value = _bbcode_escape(era_name)
+    _add_labeled_block(tr("Era:"), era_value)
+
+    _add_separator()
+    _add_labeled_block(tr("Description:"),
+            _authored_text(str(record.get("description", ""))))
+
+    _add_separator()
+    var flavor := str(record.get("flavor", ""))
+    var history_text := tr("Historical essay:")
+    if flavor == "":
+        history_text += " —"
+    else:
+        history_text += "\n[color=%s]%s[/color]" % [
+                UI_THEME.color("text_muted").to_html(false), _authored_text(flavor)]
+    _add_rich_block(history_text)
+
 # A building page reads its numbers from the record; only the historical note is authored
 # text. The additional cost is skipped when the building needs no materials, and the upgrade
 # row is skipped when it has no improved version.
@@ -469,7 +512,7 @@ func _build_building_description(building_id: String) -> void:
         return
 
     _add_separator()
-    _add_labeled_block(tr("Description:"), _bbcode_escape(str(record.get("description", ""))))
+    _add_labeled_block(tr("Description:"), _authored_text(str(record.get("description", ""))))
 
     _add_separator()
     _add_labeled_block(tr("Base cost:"),
@@ -524,7 +567,7 @@ func _build_building_description(building_id: String) -> void:
         history_text += " —"
     else:
         history_text += "\n[color=%s]%s[/color]" % [
-                UI_THEME.color("text_muted").to_html(false), _bbcode_escape(flavor)]
+                UI_THEME.color("text_muted").to_html(false), _authored_text(flavor)]
     _add_rich_block(history_text)
 
 # An improvement has no separate description field: the costs, the unlock, the worker and
@@ -571,7 +614,7 @@ func _build_improvement_description(imp_id: String) -> void:
         history_text += " —"
     else:
         history_text += "\n[color=%s]%s[/color]" % [
-                UI_THEME.color("text_muted").to_html(false), _bbcode_escape(flavor)]
+                UI_THEME.color("text_muted").to_html(false), _authored_text(flavor)]
     _add_rich_block(history_text)
 
 func _build_profession_description(prof_id: String) -> void:
@@ -596,7 +639,7 @@ func _build_profession_description(prof_id: String) -> void:
 
     _add_separator()
     var description := str(record.get("description", ""))
-    _add_text_block(description if description != "" else "—", "text")
+    _add_rich_block(_authored_text(description if description != "" else "—"))
 
     _add_separator()
     var flavor := str(record.get("flavor", ""))
@@ -605,7 +648,7 @@ func _build_profession_description(prof_id: String) -> void:
         history_text += " —"
     else:
         history_text += "\n[color=%s]%s[/color]" % [
-                UI_THEME.color("text_muted").to_html(false), _bbcode_escape(flavor)]
+                UI_THEME.color("text_muted").to_html(false), _authored_text(flavor)]
     _add_rich_block(history_text)
 
 # The technologies are kept as an array, so the name is looked up by id. An unknown id has
@@ -614,6 +657,14 @@ func _technology_name(tech_id: String) -> String:
     for record in GameData.technologies:
         if str(record.get("id", "")) == tech_id:
             return str(record.get("name", ""))
+    return ""
+
+# The eras are kept as an array, so the name is looked up by id. An unknown id yields an
+# empty string and the page shows a dash instead.
+func _era_name(era_id: String) -> String:
+    for era in GameData.eras:
+        if str(era.get("id", "")) == era_id:
+            return str(era.get("name", ""))
     return ""
 
 func _improvement_properties(record: Dictionary) -> Array:
@@ -688,15 +739,6 @@ func _additional_cost_goods(record: Dictionary) -> Array:
 func _add_separator() -> void:
     if description_box != null and is_instance_valid(description_box):
         description_box.add_child(UiHelpers.build_separator())
-
-func _add_text_block(text: String, color_token: String) -> void:
-    var label := Label.new()
-    label.text = text
-    label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    label.add_theme_color_override("font_color", UI_THEME.color(color_token))
-    label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    description_box.add_child(label)
 
 func _add_consumption_block(goods: Array) -> void:
     _add_goods_block(tr("Consumes:"), goods, "ConsumesRow", false)
@@ -785,6 +827,55 @@ func _make_rich_text(text: String) -> RichTextLabel:
 func _link(text: String, meta: String) -> String:
     return "[url=%s][color=%s][u]%s[/u][/color][/url]" % [
             meta, UI_THEME.color("info").to_html(false), _bbcode_escape(text)]
+
+# An authored text (a description or a flavor) may carry entity references in the form
+# "[ref:<collection>:<id>]". Each reference becomes a clickable link to that entity's page in
+# its own section; the surrounding prose stays escaped, so a link the data does not know is
+# shown as the literal text it was written in. A reference may carry a label of its own —
+# "[ref:<collection>:<id>|<text>]" — which is shown instead of the entity's name, so an
+# author can write a noun in the case the sentence requires (see scripts/entity_refs.gd).
+func _authored_text(value: String) -> String:
+    if value.is_empty():
+        return ""
+    if _entity_refs == null:
+        _entity_refs = EntityRefs.new()
+    var out := ""
+    var cursor := 0
+    for ref in _entity_refs.parse_refs(value):
+        var start: int = ref["start"]
+        var end: int = ref["end"]
+        out += _bbcode_escape(value.substr(cursor, start - cursor))
+        var resolved := _entity_ref_name(str(ref["collection"]), str(ref["id"]))
+        if resolved != "":
+            var label := str(ref.get("label", ""))
+            var text := label if label != "" else resolved
+            out += _link(text, "%s:%s" % [str(ref["collection"]), str(ref["id"])])
+        else:
+            out += _bbcode_escape(value.substr(start, end - start))
+        cursor = end
+    out += _bbcode_escape(value.substr(cursor))
+    return out
+
+# The display name of the entity a reference names, or an empty string when the reference does
+# not resolve. Names are looked up in the data, so the label of a link is always in the
+# current language.
+func _entity_ref_name(collection: String, id: String) -> String:
+    match collection:
+        "resources":
+            return GameData.get_product_name(id) if GameData.raw_resources.has(id) else ""
+        "products":
+            return GameData.get_product_name(id) if GameData.products.has(id) else ""
+        "technologies":
+            return _technology_name(id)
+        "buildings":
+            return GameData.get_building_display_name(id) \
+                    if not GameData.get_building_data(id).is_empty() else ""
+        "improvements":
+            return GameData.get_improvement_display_name(id) \
+                    if GameData.improvements.has(id) else ""
+        "professions":
+            return GameData.get_profession_name(id) if GameData.professions.has(id) else ""
+    return ""
 
 func _bbcode_escape(text: String) -> String:
     return text.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")

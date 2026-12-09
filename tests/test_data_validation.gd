@@ -155,6 +155,8 @@ func _test_detector(state: Dictionary):
         "id_lookalike": [["carmine", "сarmine"]],
         # cover_belt: ref_id is the belt as the data spells it, source_id is the cover that lists it.
         "cover_belt": [["troppical", "bad_belt_cover"]],
+        # An authored text (a description or a flavor) with a link to a non-existent entity.
+        "entity_link": [["ghost_mill", "bad_building_link"]],
     }
 
     var problems: Array = DataValidator.new().validate(gd)
@@ -240,6 +242,12 @@ func _test_no_false_positives_on_synthetic(state: Dictionary):
     # A lone id without a "Cyrillic twin" is not a pair but an ordinary declaration.
     check(_find(problems, "id_lookalike", "wheat", "wheat").is_empty(),
         "a lone id without a homoglyph pair must not produce problems", state)
+
+    # --- False positives of the authored-text link checks ---
+    #
+    # A reference to an existing entity — with or without a label override — must stay silent.
+    check(_find(problems, "entity_link", "bakery", "bakery").is_empty(),
+        "a reference to an existing entity must not be a breakage", state)
 
     # --- False positives of the consumption rule checks ---
     #
@@ -1095,7 +1103,8 @@ func _make_data() -> Node:
         "jewelry": "Jewelry",
     }
     gd.buildings = [
-        {"id": "bakery", "name": "Bakery"},
+        {"id": "bakery", "name": "Bakery",
+                "description": "Uses [ref:buildings:bakery|the bakery]."},
     ]
 
     # --- breakages ---
@@ -1121,6 +1130,9 @@ func _make_data() -> Node:
     # profession on a building
     gd.buildings.append({"id": "bad_building_prof", "name": "Workshop",
             "profession": "ghost_prof"})
+    # an authored text with a link to a non-existent building
+    gd.buildings.append({"id": "bad_building_link", "name": "House with a link",
+            "description": "Uses [ref:buildings:ghost_mill]."})
     # unlock_tech on an improvement
     gd.improvements["bad_improvement_tech"] = {"id": "bad_improvement_tech",
             "name": "Bad Pit", "unlock_tech": "ghost_tech"}

@@ -231,6 +231,9 @@ msgstr ""
 msgid "%d s"
 msgstr ""
 
+msgid "%d science"
+msgstr ""
+
 msgid "%d sec"
 msgstr ""
 
@@ -1311,6 +1314,9 @@ msgstr ""
 msgid "Era %d"
 msgstr ""
 
+msgid "Era:"
+msgstr ""
+
 msgid "Era: %s"
 msgstr ""
 
@@ -1708,6 +1714,9 @@ msgid "Left-click on a hex to place: %s"
 msgstr ""
 
 msgid "Licenses"
+msgstr ""
+
+msgid "Link in an authored text names a nonexistent entity"
 msgstr ""
 
 msgid "Load"

@@ -228,6 +228,9 @@ msgstr "%d пикс/с"
 msgid "%d s"
 msgstr "%d с"
 
+msgid "%d science"
+msgstr "%d науки"
+
 msgid "%d sec"
 msgstr "%d сек"
 
@@ -1308,6 +1311,9 @@ msgstr "Развлечения"
 msgid "Era %d"
 msgstr "Эпоха %d"
 
+msgid "Era:"
+msgstr "Эпоха:"
+
 msgid "Era: %s"
 msgstr "Эпоха: %s"
 
@@ -1706,6 +1712,9 @@ msgstr "Кликните левой кнопкой по гексу, чтобы �
 
 msgid "Licenses"
 msgstr "Лицензии"
+
+msgid "Link in an authored text names a nonexistent entity"
+msgstr "Ссылка в авторском тексте называет несуществующую сущность"
 
 msgid "Load"
 msgstr "Загрузить"

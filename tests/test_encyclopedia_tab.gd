@@ -168,6 +168,9 @@ func _run() -> void:
     column.get_child(4).pressed.emit()
     _check_farm_description(state, panel, list, gdata)
 
+    column.get_child(2).pressed.emit()
+    _check_technology_description(state, panel, list, gdata)
+
     column.get_child(5).pressed.emit()
     _check_butcher(state, panel, list, gdata, city_ui)
     var profession := _row_with_text(list, str(gdata.get_profession_name("miller")))
@@ -275,6 +278,8 @@ func _run() -> void:
             "the caption returns to the section when the query is cleared", state)
     check(int(content.item_count()) == raw_names.size(),
             "clearing the query restores the list of the section", state)
+
+    _check_authored_links(state, city_ui, gdata)
 
     city_ui.hide()
     main_map.queue_free()
@@ -470,6 +475,82 @@ func _check_farm_description(state: Dictionary, panel: Control, list: VBoxContai
                 "the profession link opens the professions section", state)
         check(name_label != null and str(name_label.text) == str(gdata.get_profession_name("farmer")),
                 "the profession link opens the farmer page", state)
+
+func _check_technology_description(state: Dictionary, panel: Control, list: VBoxContainer, gdata) -> void:
+    var title := panel.get_node_or_null("Body/EntitiesColumn/TitleLabel") as Label
+    check(title != null and str(title.text) == tr("Technologies"),
+            "the caption names the technologies section", state)
+    var tech_record: Dictionary = {}
+    for record in gdata.technologies:
+        if record is Dictionary and str(record.get("id", "")) == "farming":
+            tech_record = record
+            break
+    check(not tech_record.is_empty(), "the data holds the farming technology", state)
+    if tech_record.is_empty():
+        return
+    var tech_name := str(tech_record.get("name", ""))
+    var row := _row_with_text(list, tech_name)
+    check(row != null, "the technologies section lists farming", state)
+    if row == null:
+        return
+    row.pressed.emit()
+    var box := panel.get_node_or_null(
+            "Body/DetailColumn/DescriptionScroll/Description") as VBoxContainer
+    check(box != null, "the technology has a description", state)
+    if box == null:
+        return
+    check(box.get_child_count() == 8,
+            "four blocks of the technology are divided by hairlines (got %d)"
+                    % box.get_child_count(), state)
+    var separators := 0
+    for child in box.get_children():
+        if child is ColorRect:
+            separators += 1
+    check(separators == 4, "a hairline stands before every subsection (got %d)"
+            % separators, state)
+    var labels := _rich_labels(box)
+    check(labels.size() == 4, "the technology page has four titled blocks (got %d)"
+            % labels.size(), state)
+    if labels.size() < 4:
+        return
+    var era_name := ""
+    for era in gdata.eras:
+        if str(era.get("id", "")) == str(tech_record.get("era", "")):
+            era_name = str(era.get("name", ""))
+            break
+    check(str(labels[0].text).contains(tr("Cost:"))
+            and str(labels[0].text).contains(tr("%d science") % int(tech_record.get("science_cost", 0))),
+            "the cost comes from the technology data", state)
+    check(str(labels[1].text).contains(tr("Era:"))
+            and str(labels[1].text).contains(era_name),
+            "the era comes from the eras data", state)
+    check(str(labels[2].text).contains(tr("Description:"))
+            and str(labels[2].text).contains(str(tech_record.get("description", ""))),
+            "the description comes from the technology data", state)
+    check(str(labels[3].text).contains(tr("Historical essay:"))
+            and str(labels[3].text).contains(str(tech_record.get("flavor", ""))),
+            "the historical note comes from the technology data", state)
+
+func _check_authored_links(state: Dictionary, city_ui, gdata) -> void:
+    var tab = city_ui.encyclopedia_tab
+    var name := str(gdata.get_building_display_name("hand_mill"))
+    var text: String = tab._authored_text("Use the [ref:buildings:hand_mill] mill.")
+    check(str(text).contains("[url=buildings:hand_mill]"),
+            "a known reference becomes a link", state)
+    check(str(text).contains(name), "the link carries the entity's name", state)
+    check(not str(text).contains("[ref:"), "no markup is left in the rendered text", state)
+
+    var broken: String = tab._authored_text("See [ref:professions:ghost_prof].")
+    check(not str(broken).contains("[url="), "an unknown reference is not a link", state)
+    check(str(broken).contains("ghost_prof"), "an unknown reference stays visible", state)
+
+    var overridden: String = tab._authored_text("Build [ref:buildings:hand_mill|ручную мельницу] now.")
+    check(str(overridden).contains("[url=buildings:hand_mill]"),
+            "an override keeps the link", state)
+    check(str(overridden).contains("ручную мельницу"),
+            "the override replaces the label", state)
+    check(not str(overridden).contains(name),
+            "the nominal name is not used when overridden", state)
 
 func _check_butcher(state: Dictionary, panel: Control, list: VBoxContainer, gdata, city_ui) -> void:
     check(str(gdata.get_profession_for_building("slaughterhouse")) == "butcher",
