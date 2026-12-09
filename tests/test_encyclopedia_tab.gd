@@ -170,6 +170,7 @@ func _run() -> void:
 
     column.get_child(2).pressed.emit()
     _check_technology_description(state, panel, list, gdata)
+    _check_alembic_links(state, panel, list, gdata)
 
     column.get_child(5).pressed.emit()
     _check_butcher(state, panel, list, gdata, city_ui)
@@ -525,7 +526,8 @@ func _check_technology_description(state: Dictionary, panel: Control, list: VBox
             and str(labels[1].text).contains(era_name),
             "the era comes from the eras data", state)
     check(str(labels[2].text).contains(tr("Description:"))
-            and str(labels[2].text).contains(str(tech_record.get("description", ""))),
+            and str(labels[2].text).contains("[url=improvements:farm]")
+            and str(labels[2].text).contains("farms"),
             "the description comes from the technology data", state)
     check(str(labels[3].text).contains(tr("Historical essay:"))
             and str(labels[3].text).contains(str(tech_record.get("flavor", ""))),
@@ -551,6 +553,28 @@ func _check_authored_links(state: Dictionary, city_ui, gdata) -> void:
             "the override replaces the label", state)
     check(not str(overridden).contains(name),
             "the nominal name is not used when overridden", state)
+
+func _check_alembic_links(state: Dictionary, panel: Control, list: VBoxContainer, gdata) -> void:
+    var alembic_name := ""
+    for record in gdata.technologies:
+        if record is Dictionary and str(record.get("id", "")) == "alembic":
+            alembic_name = str(record.get("name", ""))
+            break
+    check(alembic_name != "", "the data holds the alembic technology", state)
+    var row := _row_with_text(list, alembic_name)
+    check(row != null, "the alembic row is present", state)
+    if row == null:
+        return
+    row.pressed.emit()
+    var box := panel.get_node_or_null(
+            "Body/DetailColumn/DescriptionScroll/Description") as VBoxContainer
+    check(box != null, "the alembic has a description", state)
+    if box == null:
+        return
+    check(_find_rich(box, "[url=buildings:perfumer_workshop]") != null,
+            "the workshop link appears in the alembic description", state)
+    check(_find_rich(box, "[url=buildings:perfumer_house]") != null,
+            "the houses link appears in the alembic description", state)
 
 func _check_butcher(state: Dictionary, panel: Control, list: VBoxContainer, gdata, city_ui) -> void:
     check(str(gdata.get_profession_for_building("slaughterhouse")) == "butcher",

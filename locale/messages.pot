@@ -10915,27 +10915,27 @@ msgid "+10% production to the blacksmith and the jeweler."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "+10% to the production of mines, quarries and the Builder's Yard."
+msgid "+10% to the production of [ref:improvements:mine|mines], [ref:improvements:quarry|quarries] and the [ref:buildings:builders_yard]."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "+20% to resource production on farms and animal mills.\nReduces the effect of distance from the city on the work cost of building improvements by 20%."
+msgid "+20% to resource production on [ref:improvements:farm|farms] and [ref:buildings:animal_mill|animal mills].\nReduces the effect of distance from the city on the work cost of building improvements by 20%."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "+20% to the production of the woodcutter's camp only where fresh water is available."
+msgid "+20% to the production of the [ref:improvements:lumberjack_hut] only where fresh water is available."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "+25% to resource production on farms and plantations."
+msgid "+25% to resource production on [ref:improvements:farm|farms] and [ref:improvements:plantation|plantations]."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "+30% to resource production on plantations."
+msgid "+30% to resource production on [ref:improvements:plantation|plantations]."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "+50% to resource production on farms."
+msgid "+50% to resource production on [ref:improvements:farm|farms]."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -10943,15 +10943,15 @@ msgid "-10% to the work cost of construction."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Adds one production slot to the animal mill and the water mill.\n+10% to the production of the woodcutter's camp."
+msgid "Adds one production slot to the [ref:buildings:animal_mill] and the [ref:buildings:water_mill].\n+10% to the production of the [ref:improvements:lumberjack_hut]."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Adds one production slot to the bookbinder's workshop and unlocks type metal in the smelter."
+msgid "Adds one production slot to the [ref:buildings:bookbinder_workshop] and unlocks type metal in the [ref:buildings:smelter]."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Adds one production slot to the winemaker's house, the oilmaker's house, the dairy, the paper workshop and the jeweler's house."
+msgid "Adds one production slot to the [ref:buildings:winemaker_house], the [ref:buildings:oilmaker_house], the [ref:buildings:dairy], the [ref:buildings:paper_workshop] and the [ref:buildings:jeweler_house]."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -10963,23 +10963,47 @@ msgid "Allows scouts to explore areas in the fog of war."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build a dock and fishing boats."
+msgid "Allows you to build [ref:buildings:library|libraries]."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build canals to bring water to remote areas."
+msgid "Allows you to build [ref:buildings:scriptorium|scriptoriums]."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build chinampas — floating gardens on the shores of freshwater lakes.\nCrops raised on land can be bred on them."
+msgid "Allows you to build [ref:improvements:chinampa|chinampas] — floating gardens on the shores of freshwater lakes.\nCrops raised on land can be bred on them."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build farms."
+msgid "Allows you to build [ref:improvements:farm|farms]."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build forest plots (logging) and the carpenter's house (timber → planks)."
+msgid "Allows you to build [ref:improvements:irrigation_canal|canals] to bring water to remote areas."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Allows you to build [ref:improvements:lumberjack_hut|forest plots] (logging) and the [ref:buildings:carpenter_house] (timber → planks)."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Allows you to build [ref:improvements:mine|mines]."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Allows you to build [ref:improvements:pasture|pastures]."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Allows you to build [ref:improvements:peat_pit|peat pits] on swamp bogs to cut and dry peat for domestic hearths and workshop kilns."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Allows you to build [ref:improvements:raised_fields|raised fields] — beds of earth raised above the flood in the river floodplains.\nCrops raised on land can be bred on them."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Allows you to build a [ref:improvements:harbor] and [ref:improvements:fishing_boats|fishing boats]."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -10987,191 +11011,167 @@ msgid "Allows you to build improvements on explored resource hexes outside the R
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build kilns: limestone → lime, alunite → alum."
+msgid "Allows you to build the [ref:buildings:alchemist_house], opens saltpeter, borax and sal ammoniac deposits, and unlocks green vitriol, iron-gall ink and ceramic glaze."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build libraries."
+msgid "Allows you to build the [ref:buildings:blast_furnace] and upgrade [ref:buildings:bloomery|bloomeries] into it, smelting iron ore with limestone or lime flux into cast iron.\nUnlocks finery iron and steel refined from cast iron, along with cast-iron tools and cast-iron cookware."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build mines."
+msgid "Allows you to build the [ref:buildings:bookbinder_workshop].\nAllows you to bind sheets of parchment or paper into books with leather and glue."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build pastures."
+msgid "Allows you to build the [ref:buildings:brewer_house]. Unlocks recipes for brewing beer, pulque, sake and toddy."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build peat pits on swamp bogs to cut and dry peat for domestic hearths and workshop kilns."
+msgid "Allows you to build the [ref:buildings:carpenter_workshop] (2 production slots) and upgrade [ref:buildings:carpenter_house|carpenter's houses] into it."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build raised fields — beds of earth raised above the flood in the river floodplains.\nCrops raised on land can be bred on them."
+msgid "Allows you to build the [ref:buildings:chandler_house]: tallow → tallow candles, wax → wax candles."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build scriptoriums."
+msgid "Allows you to build the [ref:buildings:coke_oven] to bake coal into metallurgical coke, substituting for charcoal across smelters, forges and glassworks and unlocking heavier coke smelting in the blast furnace."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the Market city building."
+msgid "Allows you to build the [ref:buildings:confectioner_house] and make sweets from flour, fruit or nuts with a sweetener."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the Mint, which strikes coins for the city.\nEach batch of coin leaves a seigniorage in the treasury: the more metal a strike takes, the more coin the treasury keeps."
+msgid "Allows you to build the [ref:buildings:dairy]: raw milk → cheese."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the alchemist's house, opens saltpeter, borax and sal ammoniac deposits, and unlocks green vitriol, iron-gall ink and ceramic glaze."
+msgid "Allows you to build the [ref:buildings:distillery] and unlocks distillation across the workshops: strong spirits, rectified spirit, floral water, fragrant oils, turpentine, rosin, varnish, white naphtha, mercury, zinc, sublimed sal ammoniac, sulfuric, hydrochloric and nitric acids, and aqua regia."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the apiary."
+msgid "Allows you to build the [ref:buildings:dyeing_workshop] (2 production slots) and upgrade [ref:buildings:dyer_house|dyer's houses] into it."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the blast furnace and upgrade bloomeries into it, smelting iron ore with limestone or lime flux into cast iron.\nUnlocks finery iron and steel refined from cast iron, along with cast-iron tools and cast-iron cookware."
+msgid "Allows you to build the [ref:buildings:glass_workshop] (2 production slots) and upgrade the [ref:buildings:glassmaker_house] into it. Unlocks crown glass: large flat window panes spun from a molten crown."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the bookbinder's workshop.\nAllows you to bind sheets of parchment or paper into books with leather and glue."
+msgid "Allows you to build the [ref:buildings:glassmaker_house]: sand with soda or potash → glass."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the brewer's house. Unlocks recipes for brewing beer, pulque, sake and toddy."
+msgid "Allows you to build the [ref:buildings:leatherworker_house]: hides → leather."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the carpenter's workshop (2 production slots) and upgrade carpenter's houses into it."
+msgid "Allows you to build the [ref:buildings:lime_kilns]: limestone → lime, alunite → alum."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the chandler's house: tallow → tallow candles, wax → wax candles."
+msgid "Allows you to build the [ref:buildings:market] city building."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the clay pit and the potter's house."
+msgid "Allows you to build the [ref:buildings:mint], which strikes coins for the city.\nEach batch of coin leaves a seigniorage in the treasury: the more metal a strike takes, the more coin the treasury keeps."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the coke oven to bake coal into metallurgical coke, substituting for charcoal across smelters, forges and glassworks and unlocking heavier coke smelting in the blast furnace."
+msgid "Allows you to build the [ref:buildings:oilmaker_house]: seeds, fruits and other parts of oil crops → vegetable oil."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the confectioner's house and make sweets from flour, fruit or nuts with a sweetener."
+msgid "Allows you to build the [ref:buildings:paper_workshop].\nAllows you to produce paper from mulberry, hemp and ramie with the help of lime."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the dairy: raw milk → cheese."
+msgid "Allows you to build the [ref:buildings:perfumer_house]: fragrant resins and oil → perfume."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the distillery and unlocks distillation across the workshops: strong spirits, rectified spirit, floral water, fragrant oils, turpentine, rosin, varnish, white naphtha, mercury, zinc, sublimed sal ammoniac, sulfuric, hydrochloric and nitric acids, and aqua regia."
+msgid "Allows you to build the [ref:buildings:perfumer_workshop] (2 production slots) and upgrade [ref:buildings:perfumer_house|perfumer's houses] into it."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the dyeing workshop (2 production slots) and upgrade dyer's houses into it."
+msgid "Allows you to build the [ref:buildings:pottery_workshop] (2 production slots) and upgrade [ref:buildings:potter_house|potter's houses] into it."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the glass workshop (2 production slots) and upgrade the glassmaker's house into it. Unlocks crown glass: large flat window panes spun from a molten crown."
+msgid "Allows you to build the [ref:buildings:ropemaker_house]: fibers → ropes."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the glassmaker's house: sand with soda or potash → glass."
+msgid "Allows you to build the [ref:buildings:sailmaker_house] and the [ref:buildings:boatyard].\nUnlocks fast sailcloth production and wooden boats rigged with cloth sails."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the oilmaker's house: seeds, fruits and other parts of oil crops → vegetable oil."
+msgid "Allows you to build the [ref:buildings:silk_maker_house]: cocoons → silk."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the paper workshop.\nAllows you to produce paper from mulberry, hemp and ramie with the help of lime."
+msgid "Allows you to build the [ref:buildings:smelter] and smelt metal out of ore."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the perfumer's house: fragrant resins and oil → perfume."
+msgid "Allows you to build the [ref:buildings:soap_maker_house]: vegetable oil or tallow with soda or potash → soap."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the perfumer's workshop (2 production slots) and upgrade perfumer's houses into it."
+msgid "Allows you to build the [ref:buildings:soap_workshop] (2 production slots) and upgrade [ref:buildings:soap_maker_house|soapmaker's houses] into it."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the pottery workshop (2 production slots) and upgrade potter's houses into it."
+msgid "Allows you to build the [ref:buildings:sugar_boiler]: sweet juice → sugar."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the quarry for soda extraction."
+msgid "Allows you to build the [ref:buildings:theater], the [ref:buildings:odeon] and the [ref:buildings:art_workshop], which produce entertainment, and the [ref:buildings:instrument_workshop]."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the quarry, the mason's workshop and the builder's yard."
+msgid "Allows you to build the [ref:buildings:tobacco_workshop]: tobacco leaf → tobacco."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the ropemaker's house: fibers → ropes."
+msgid "Allows you to build the [ref:buildings:weaver_house] and weave clothes and carpets from fibers."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the sailmaker's workshop and the boatyard.\nUnlocks fast sailcloth production and wooden boats rigged with cloth sails."
+msgid "Allows you to build the [ref:buildings:windmill] (2 production slots): wind-driven canvas sails turn the millstones without needing fresh water or animal feed."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the silkmaker's house: cocoons → silk."
+msgid "Allows you to build the [ref:buildings:winemaker_house]: grapes → wine."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the smelter and smelt metal out of ore."
+msgid "Allows you to build the [ref:improvements:beehive]."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the soap workshop (2 production slots) and upgrade soapmaker's houses into it."
+msgid "Allows you to build the [ref:improvements:clay_pit] and the [ref:buildings:potter_house]."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the soapmaker's house: vegetable oil or tallow with soda or potash → soap."
+msgid "Allows you to build the [ref:improvements:quarry], the [ref:buildings:mason_workshop] and the [ref:buildings:builders_yard]."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the sugar boiler: sweet juice → sugar."
+msgid "Allows you to build the [ref:improvements:soda_quarry] for soda extraction."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the tanner's house: hides → leather."
+msgid "Allows you to build the [ref:improvements:tar_pit] and the [ref:buildings:tar_distillery]: resin or bitumen → tar."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the tar pit and the tar distillery: resin or bitumen → tar."
+msgid "Allows you to build the [ref:improvements:vineyard]."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the theater, the odeon and the art workshop, which produce entertainment, and the musical instrument workshop."
-msgstr ""
-
-msgctxt "technologies.description"
-msgid "Allows you to build the tobacco workshop: tobacco leaf → tobacco."
-msgstr ""
-
-msgctxt "technologies.description"
-msgid "Allows you to build the vineyard."
-msgstr ""
-
-msgctxt "technologies.description"
-msgid "Allows you to build the weaver's house and weave clothes and carpets from fibers."
-msgstr ""
-
-msgctxt "technologies.description"
-msgid "Allows you to build the windmill (2 production slots): wind-driven canvas sails turn the millstones without needing fresh water or animal feed."
-msgstr ""
-
-msgctxt "technologies.description"
-msgid "Allows you to build the winemaker's house: grapes → wine."
-msgstr ""
-
-msgctxt "technologies.description"
-msgid "Allows you to collect taxes from the citizens and to build the tax yard.\nA staffed tax yard adds +5% to the poll tax."
+msgid "Allows you to collect taxes from the citizens and to build the [ref:buildings:tax_yard].\nA staffed tax yard adds +5% to the poll tax."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -11179,15 +11179,11 @@ msgid "Allows you to extract various dyes from organic and inorganic materials."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to upgrade scriptoriums into universities."
+msgid "Allows you to upgrade [ref:buildings:scriptorium|scriptoriums] into [ref:buildings:university|universities]."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Enables water-powered upgrades for the paper workshop and forge. +25% production for mines, quarries, bloomeries and smelters only where fresh water is available."
-msgstr ""
-
-msgctxt "technologies.description"
-msgid "Fishing boats: +25% production.\nScouting: up to 7 tiles per area, up to 2 simultaneous expeditions, -30% distance surcharge on scouting cost, and +25% maximum map scroll distance from the city.\nAllows sea trade with coastal towns through harbors without a road."
+msgid "Enables water-powered upgrades for the [ref:buildings:paper_workshop] and [ref:buildings:forge]. +25% production for [ref:improvements:mine|mines], [ref:improvements:quarry|quarries], [ref:buildings:bloomery|bloomeries] and [ref:buildings:smelter|smelters] only where fresh water is available."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -11203,11 +11199,11 @@ msgid "Reduces the effect of distance from the city on the work cost of building
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Reveals coal seams in hills and mountains and allows mines to extract coal for domestic fuel, kilns and boilers."
+msgid "Reveals coal seams in hills and mountains and allows [ref:improvements:mine|mines] to extract coal for domestic fuel, kilns and boilers."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Specialized farming: growing cash crops. Allows you to build plantations."
+msgid "Specialized farming: growing cash crops. Allows you to build [ref:improvements:plantation|plantations]."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -11219,7 +11215,7 @@ msgid "The knowledge that opens the way to markets beyond the known world."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "The master of the Mint now tests the metal as well as strikes it: +50% to the seigniorage of the coins.\nConsumes precision instruments."
+msgid "The master of the [ref:buildings:mint] now tests the metal as well as strikes it: +50% to the seigniorage of the coins.\nConsumes precision instruments."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -11243,7 +11239,7 @@ msgid "Unlocks glass mirrors backed with a mercury-tin amalgam."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks gunpowder in the alchemist's house, boosting ore and stone extraction in mines and quarries, and nitrary saltpeter leached from lime and potash."
+msgid "Unlocks gunpowder in the [ref:buildings:alchemist_house], boosting ore and stone extraction in [ref:improvements:mine|mines] and [ref:improvements:quarry|quarries], and nitrary saltpeter leached from lime and potash."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -11259,11 +11255,11 @@ msgid "Unlocks potash leached from broadleaf hardwood ashes in the kiln, potash-
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks pozzolanic concrete in the kiln yard. Reveals mountain springs and allows you to build aqueducts to bring fresh water to the city."
+msgid "Unlocks pozzolanic concrete in the [ref:buildings:lime_kilns|kiln yard]. Reveals mountain springs and allows you to build aqueducts to bring fresh water to the city."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks precision instruments crafted from copper, bronze, brass, iron or steel in the forge and the jeweler's house."
+msgid "Unlocks precision instruments crafted from copper, bronze, brass, iron or steel in the [ref:buildings:forge] and the [ref:buildings:jeweler_house]."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -11279,7 +11275,7 @@ msgid "Unlocks recipes for bronze and bronze goods."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks recipes for iron and iron goods.\nUnlocks the bloomery."
+msgid "Unlocks recipes for iron and iron goods.\nUnlocks the [ref:buildings:bloomery]."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -11287,31 +11283,51 @@ msgid "Unlocks recipes for making jewelry out of metals."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks salt extraction from mines and salt lakes, and salt ponds that evaporate brine from seawater or salt springs."
+msgid "Unlocks salt extraction from [ref:improvements:mine|mines] and salt lakes, and [ref:improvements:salt_pond|salt ponds] that evaporate brine from seawater or salt springs."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks steel in the forge and the goods forged of it."
+msgid "Unlocks steel in the [ref:buildings:forge] and the goods forged of it."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks the ability to find and gather native metals.\nUnlocks metal ores (gold, silver, copper) and metalloids (antimony and arsenic).\nAllows you to build the forge."
+msgid "Unlocks the [ref:buildings:fermentation_workshop]."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks the ability to grow water-loving crops: rice and taro.\nAllows farms and plantations to pass fresh water along a chain (up to 3 hexes).\nAllows you to drain marshes."
+msgid "Unlocks the [ref:buildings:leatherworker_workshop], morocco leather and morocco leather clothes."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks the fermentation workshop."
+msgid "Unlocks the [ref:buildings:oil_mill]."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks the oil mill."
+msgid "Unlocks the [ref:buildings:optical_workshop]: ground lenses, magnifying glasses and spectacles for the scholar's work. The later chemistry of flint glass adds the prism, the scholar's finest optical aid."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks the optical workshop: ground lenses, magnifying glasses and spectacles for the scholar's work. The later chemistry of flint glass adds the prism, the scholar's finest optical aid."
+msgid "Unlocks the [ref:buildings:ropewalk]."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Unlocks the [ref:buildings:watchmaker_house] and pocket watches driven by wound springs and gears."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Unlocks the [ref:buildings:water_mill]: the running water sets the millstones in motion."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Unlocks the [ref:buildings:weaver_workshop]."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Unlocks the ability to find and gather native metals.\nUnlocks metal ores (gold, silver, copper) and metalloids (antimony and arsenic).\nAllows you to build the [ref:buildings:forge]."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Unlocks the ability to grow water-loving crops: rice and taro.\nAllows [ref:improvements:farm|farms] and [ref:improvements:plantation|plantations] to pass fresh water along a chain (up to 3 hexes).\nAllows you to drain marshes."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -11319,15 +11335,7 @@ msgid "Unlocks the recipe for hopped beer."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks the ropewalk."
-msgstr ""
-
-msgctxt "technologies.description"
-msgid "Unlocks the tanner's workshop, morocco leather and morocco leather clothes."
-msgstr ""
-
-msgctxt "technologies.description"
-msgid "Unlocks the toothed wheel: the gears that pass a rotation on to the working tool.\n+25% to the production of mines, quarries, animal, water and wind mills, oil mills, oilmaker's, weaver's and silkmaker's houses and weaver's, mason's, carpenter's and jeweler's workshops."
+msgid "Unlocks the toothed wheel: the gears that pass a rotation on to the working tool.\n+25% to the production of [ref:improvements:mine|mines], [ref:improvements:quarry|quarries], [ref:buildings:animal_mill|animal mills], [ref:buildings:water_mill|water mills] and [ref:buildings:windmill|wind mills], [ref:buildings:oil_mill|oil mills], [ref:buildings:oilmaker_house|oilmaker's houses], [ref:buildings:weaver_house|weaver's houses] and [ref:buildings:silk_maker_house|silkmaker's houses] and [ref:buildings:weaver_workshop|weaver's workshops], [ref:buildings:mason_workshop|mason's workshops] and [ref:buildings:carpenter_workshop|carpenter's workshops]."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -11335,15 +11343,7 @@ msgid "Unlocks the use of draft animals to turn millstones."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks the watchmaker's house and pocket watches driven by wound springs and gears."
-msgstr ""
-
-msgctxt "technologies.description"
-msgid "Unlocks the water mill: the running water sets the millstones in motion."
-msgstr ""
-
-msgctxt "technologies.description"
-msgid "Unlocks the weaver's workshop."
+msgid "[ref:improvements:fishing_boats|Fishing boats]: +25% production.\nScouting: up to 7 tiles per area, up to 2 simultaneous expeditions, -30% distance surcharge on scouting cost, and +25% maximum map scroll distance from the city.\nAllows sea trade with coastal towns through [ref:improvements:harbor|harbors] without a road."
 msgstr ""
 
 msgctxt "technologies.flavor"

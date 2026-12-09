@@ -27,7 +27,7 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "mathematics", "plantations" ] ],
       "icon": "calendar.png",
-      "description": "+30% to resource production on plantations.",
+      "description": "+30% to resource production on [ref:improvements:plantation|plantations].",
       "flavor": "People have tracked the turning of the seasons since the earliest times, but only now has the calendar become a standard tool of management: precise planning of sowing, pruning and harvest let plantations reach their full potential."
     },
     {
@@ -57,7 +57,7 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "irrigation", "wheel" ] ],
       "icon": "water_wheel.png",
-      "description": "Unlocks the water mill: the running water sets the millstones in motion.",
+      "description": "Unlocks the [ref:buildings:water_mill]: the running water sets the millstones in motion.",
       "flavor": "The water wheel became an important source of power in the ancient world, automating the processing of grain and other materials."
     },
     {
@@ -67,7 +67,7 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "wheel", "mathematics" ] ],
       "icon": "cogwheel.png",
-      "description": "Unlocks the toothed wheel: the gears that pass a rotation on to the working tool.\n+25% to the production of mines, quarries, animal, water and wind mills, oil mills, oilmaker's, weaver's and silkmaker's houses and weaver's, mason's, carpenter's and jeweler's workshops.",
+      "description": "Unlocks the toothed wheel: the gears that pass a rotation on to the working tool.\n+25% to the production of [ref:improvements:mine|mines], [ref:improvements:quarry|quarries], [ref:buildings:animal_mill|animal mills], [ref:buildings:water_mill|water mills] and [ref:buildings:windmill|wind mills], [ref:buildings:oil_mill|oil mills], [ref:buildings:oilmaker_house|oilmaker's houses], [ref:buildings:weaver_house|weaver's houses] and [ref:buildings:silk_maker_house|silkmaker's houses] and [ref:buildings:weaver_workshop|weaver's workshops], [ref:buildings:mason_workshop|mason's workshops] and [ref:buildings:carpenter_workshop|carpenter's workshops].",
       "flavor": "A wheel that rolls is not yet a machine; the teeth are. They turn one turn of the axle into a turn of the millstone, a pull of the press or a lift of the winch, and they hold the load instead of letting it fall back. Vitruvius described a mill whose upright wheel drove a horizontal one through a row of teeth, and a marble saw driven the same way is known from a sarcophagus in Hierapolis."
     },
     {
@@ -77,7 +77,7 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "wheel", "mathematics" ] ],
       "icon": "screw_press.png",
-      "description": "Adds one production slot to the winemaker's house, the oilmaker's house, the dairy, the paper workshop and the jeweler's house.",
+      "description": "Adds one production slot to the [ref:buildings:winemaker_house], the [ref:buildings:oilmaker_house], the [ref:buildings:dairy], the [ref:buildings:paper_workshop] and the [ref:buildings:jeweler_house].",
       "flavor": "A threaded spindle turns many easy turns of a long handle into one slow, enormous squeeze. The press no longer waits on the weight of a beam, and a second batch can be worked beside the first."
     },
     {
@@ -87,7 +87,7 @@
       "science_cost": 4.0,
       "prerequisites": [ [ "rope_making", "wheel" ] ],
       "icon": "hoisting_mechanisms.png",
-      "description": "+10% to the production of mines, quarries and the Builder's Yard.",
+      "description": "+10% to the production of [ref:improvements:mine|mines], [ref:improvements:quarry|quarries] and the [ref:buildings:builders_yard].",
       "flavor": "A shaft is only as deep as the rope that serves it. A drum on a windlass, a rope over a pulley, a capstan walked round by men or oxen — and in the Chinese mines a treadwheel the size of a house, turning all day like the water wheel it resembles. What the hoist brings up is what the mine is worth: the ore that cannot be lifted stays in the rock."
     },
     {
@@ -97,7 +97,7 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "screw_press" ], [ "cogwheel" ], [ "hoisting_mechanisms" ] ],
       "icon": "mechanics.png",
-      "description": "Adds one production slot to the animal mill and the water mill.\n+10% to the production of the woodcutter's camp.",
+      "description": "Adds one production slot to the [ref:buildings:animal_mill] and the [ref:buildings:water_mill].\n+10% to the production of the [ref:improvements:lumberjack_hut].",
       "flavor": "The workshops knew the lever and the pulley long before anyone wrote them down. Heron of Alexandria set the pieces in order in his Mechanics, and later al-Khazini weighed the same pieces of rope and iron in the Book of the Balance of Wisdom. A machine, they wrote, is what moves a load we could not lift: a wheel on an axle, a crank, a connecting rod, a frame to hold it all. From this the hoist, the press and the mill stop being clever tricks and become craft — they can be built again, and then improved."
     },
     {
@@ -109,7 +109,7 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "water_wheel", "mechanics" ] ],
       "icon": "water_power.png",
-      "description": "Enables water-powered upgrades for the paper workshop and forge. +25% production for mines, quarries, bloomeries and smelters only where fresh water is available.",
+      "description": "Enables water-powered upgrades for the [ref:buildings:paper_workshop] and [ref:buildings:forge]. +25% production for [ref:improvements:mine|mines], [ref:improvements:quarry|quarries], [ref:buildings:bloomery|bloomeries] and [ref:buildings:smelter|smelters] only where fresh water is available.",
       "flavor": "Turning a millstone was only the first errand given to a river. Once cams and levers were fitted to the axle of the wheel, steady rotation became a measured stroke: Han ironmasters led streams to push the bellows of their furnaces day and night, ore stamps pounded vein-rock beside mountain sluices, and heavy trip hammers beat glowing blooms on the anvil without tiring."
     },
     {
@@ -121,7 +121,7 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "mechanics", "metallurgy" ] ],
       "icon": "precision_instruments.png",
-      "description": "Unlocks precision instruments crafted from copper, bronze, brass, iron or steel in the forge and the jeweler's house.",
+      "description": "Unlocks precision instruments crafted from copper, bronze, brass, iron or steel in the [ref:buildings:forge] and the [ref:buildings:jeweler_house].",
       "flavor": "Between the smith's hammer and the scholar's theorem lies a quiet threshold: the moment a hand learns to divide a circle evenly, balance a beam to a grain and file a pivot that does not wobble. Once geometry, gearing and clean metalwork met at one bench — in Han bronze calipers and armillary rings, in Hellenistic dioptras and geared spheres, in the assay balances of al-Khazini and the astrolabe-makers' workshops — any sound metal could be turned into an instrument that measured rather than guessed."
     },
     {
@@ -137,7 +137,7 @@
       "science_cost": 5.0,
       "icon": "optics.png",
       "prerequisites": [ [ "glassmaking", "precision_instruments", "glassblowing" ] ],
-      "description": "Unlocks the optical workshop: ground lenses, magnifying glasses and spectacles for the scholar's work. The later chemistry of flint glass adds the prism, the scholar's finest optical aid.",
+      "description": "Unlocks the [ref:buildings:optical_workshop]: ground lenses, magnifying glasses and spectacles for the scholar's work. The later chemistry of flint glass adds the prism, the scholar's finest optical aid.",
       "flavor": "A drop of glass bends a ray as surely as a lever lifts a stone. Grinders working crystal and the clear bath of a glass furnace learned to curve a surface until distant letters swam into focus; two such curves set in a frame gave a scholar back the years his eyes had lost. The instrument was small, but the boundary it moved — between what could be read and what could only be guessed — was enormous."
     },
     {
@@ -147,7 +147,7 @@
       "science_cost": 3.0,
       "icon": "paper_tech.png",
       "prerequisites": [ [ "limestone_burning", "writing" ] ],
-      "description": "Allows you to build the paper workshop.\nAllows you to produce paper from mulberry, hemp and ramie with the help of lime.",
+      "description": "Allows you to build the [ref:buildings:paper_workshop].\nAllows you to produce paper from mulberry, hemp and ramie with the help of lime.",
       "flavor": "This revolutionary invention made it possible to create an affordable, practical material for writing."
     },
     {
@@ -157,7 +157,7 @@
       "science_cost": 3.0,
       "icon": "scriptoriums.png",
       "prerequisites": [ [ "writing" ] ],
-      "description": "Allows you to build scriptoriums.",
+      "description": "Allows you to build [ref:buildings:scriptorium|scriptoriums].",
       "flavor": "In scriptoriums scribes copied, translated, rewrote and recensioned texts on administration, the worship of the gods, magic and the curing of disease."
     },
     {
@@ -169,7 +169,7 @@
       "science_cost": 3.0,
       "icon": "bookbinding.png",
       "prerequisites": [ [ "parchment" ], [ "paper" ] ],
-      "description": "Allows you to build the bookbinder's workshop.\nAllows you to bind sheets of parchment or paper into books with leather and glue.",
+      "description": "Allows you to build the [ref:buildings:bookbinder_workshop].\nAllows you to bind sheets of parchment or paper into books with leather and glue.",
       "flavor": "The codex did not need to be unrolled: it opened at any page the reader chose and held the whole work between two covers. Sewing the sheets through the fold and gluing a tanned hide into a cover turned a sheaf of writing into a thing that could be shelved, carried and sold."
     },
     {
@@ -201,7 +201,7 @@
       "science_cost": 3.0,
       "icon": "alchemy.png",
       "prerequisites": [ [ "metallurgy", "writing" ] ],
-      "description": "Allows you to build the alchemist's house, opens saltpeter, borax and sal ammoniac deposits, and unlocks green vitriol, iron-gall ink and ceramic glaze.",
+      "description": "Allows you to build the [ref:buildings:alchemist_house], opens saltpeter, borax and sal ammoniac deposits, and unlocks green vitriol, iron-gall ink and ceramic glaze.",
       "flavor": "A protoscience of attempts to turn base metals into gold."
     },
     {
@@ -211,7 +211,7 @@
       "science_cost": 4.0,
       "icon": "steel_making.png",
       "prerequisites": [ [ "iron_processing", "alchemy" ] ],
-      "description": "Unlocks steel in the forge and the goods forged of it.",
+      "description": "Unlocks steel in the [ref:buildings:forge] and the goods forged of it.",
       "flavor": "Iron with a little carbon is another metal. Charcoal driven into a hot bloom and a flux that keeps the melt clean give a smith an edge that holds and a blade that does not bend."
     },
     {
@@ -234,7 +234,7 @@
       "science_cost": 4.0,
       "icon": "concrete.png",
       "prerequisites": [ [ "limestone_burning" ] ],
-      "description": "Unlocks pozzolanic concrete in the kiln yard. Reveals mountain springs and allows you to build aqueducts to bring fresh water to the city.",
+      "description": "Unlocks pozzolanic concrete in the [ref:buildings:lime_kilns|kiln yard]. Reveals mountain springs and allows you to build aqueducts to bring fresh water to the city.",
       "flavor": "Lime mixed with reactive volcanic ash or ground tuff forms a binder that can set in water. Stone aggregate turns it into a concrete mass for walls, vaults and waterworks. A watertight channel can carry mountain water to a city without a river of its own. The same idea arose independently elsewhere: Greek and Minoan builders worked volcanic ash and crushed pottery into their mortar, Maya masons burned limestone into a lime concrete for pyramids and roads, and Indus Valley and later Indian builders used ground brick, surkhi, as a pozzolan.",
       "unlock_effects": [ { "icon": "water_chain.png", "name": "Reveals mountain springs and allows you to build aqueducts to the city." } ]
     },
@@ -245,7 +245,7 @@
       "science_cost": 4.0,
       "icon": "shipbuilding.png",
       "prerequisites": [ [ "fishing", "wood_processing", "rope_making" ] ],
-      "description": "Allows you to build the sailmaker's workshop and the boatyard.\nUnlocks fast sailcloth production and wooden boats rigged with cloth sails.",
+      "description": "Allows you to build the [ref:buildings:sailmaker_house] and the [ref:buildings:boatyard].\nUnlocks fast sailcloth production and wooden boats rigged with cloth sails.",
       "flavor": "A bundle of reeds floats only until it swells with water; a planked hull keeps the water outside. Sawn boards joined edge to edge over curved ribs, stayed with twisted cordage and driven by a square of heavy canvas let boatmen leave the shallows behind, work deeper fishing grounds in rough weather and carry timber and grain along every river and coast."
     },
     {
@@ -255,7 +255,7 @@
       "science_cost": 5.0,
       "icon": "coinage.png",
       "prerequisites": [ [ "currency", "metallurgy" ] ],
-      "description": "Allows you to build the Mint, which strikes coins for the city.\nEach batch of coin leaves a seigniorage in the treasury: the more metal a strike takes, the more coin the treasury keeps.",
+      "description": "Allows you to build the [ref:buildings:mint], which strikes coins for the city.\nEach batch of coin leaves a seigniorage in the treasury: the more metal a strike takes, the more coin the treasury keeps.",
       "flavor": "A weighed piece of metal bearing a ruler's mark turned a bargain into a debt that could be counted. Stamped ingots appeared in Lydia and in the Zhou lands; the stamp made the coin a promise the next town would accept.",
       "unlock_effects": [ { "icon": "coin_stack.png", "name": "Mint: coins struck from copper, silver or gold pay a seigniorage" } ]
     },
@@ -276,7 +276,7 @@
       "science_cost": 8.0,
       "icon": "assaying.png",
       "prerequisites": [ [ "coinage", "precision_instruments" ] ],
-      "description": "The master of the Mint now tests the metal as well as strikes it: +50% to the seigniorage of the coins.\nConsumes precision instruments.",
+      "description": "The master of the [ref:buildings:mint] now tests the metal as well as strikes it: +50% to the seigniorage of the coins.\nConsumes precision instruments.",
       "flavor": "Weighing is only the first answer. Before the die falls, the metal must be cupelled with lead, parted and read for fineness. In the assay houses of Serica, in the Hellenistic mints and in the workshops where al-Khazini set his balances true, this craft taught men to promise a coin a stranger could trust. The Mint takes the assayer's bench into its own hall.",
       "unlock_effects": [ { "icon": "coin_stack.png", "name": "Assaying: +50% to the Mint's seigniorage" } ]
     },

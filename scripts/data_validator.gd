@@ -1404,7 +1404,7 @@ func validate(gd: Object) -> Array:
         "buildings": buildings,
         "improvements": improvements,
         "professions": professions,
-    }, problems)
+    }, blacklisted, problems)
     _validate_specializations(gd.specializations, improvements, all_resources, product_groups,
             challenge_ids, removed_challenge_ids, problems)
     _validate_fame(all_resources, _quality_levels(gd), _index_by_id(gd.specializations),
@@ -2546,8 +2546,10 @@ func _validate_tech_modifiers(modifiers: Dictionary, technologies: Dictionary,
 # An authored text (a description or a flavor) may carry entity references in the form
 # "[ref:<collection>:<id>]" (see scripts/entity_refs.gd). A reference to an entity that
 # does not exist is a broken link: the encyclopedia shows it as plain text, so the author
-# must be told about it here.
-func _validate_authored_links(collections: Dictionary, problems: Array) -> void:
+# must be told about it here. A reference to an entity a mod's blacklist removed stands
+# dormant, not broken — the same forgiveness the other reference checks give a blacklisted
+# building.
+func _validate_authored_links(collections: Dictionary, blacklisted: Dictionary, problems: Array) -> void:
     var parser := EntityRefs.new()
     var owners: Array = []
     for collection in collections:
@@ -2577,10 +2579,23 @@ func _validate_authored_links(collections: Dictionary, problems: Array) -> void:
             for ref in parser.parse_refs(value):
                 var collection := str(ref["collection"])
                 var target_kind := str(LINK_TARGET_KIND.get(collection, "product"))
+                if _is_blacklisted_link(collection, str(ref["id"]), blacklisted):
+                    continue
                 if not collections.has(collection) \
                         or not collections[collection].has(str(ref["id"])):
                     _add(problems, "entity_link", target_kind, str(ref["id"]),
                             source_kind, source_name, source_id, field)
+
+
+# Whether a link target belongs to a collection a mod's blacklist removed. The blacklist keys
+# are the collections of the data ("buildings", "improvements", "technologies", "professions",
+# "resources" — the products and the raw resources share it).
+func _is_blacklisted_link(collection: String, id: String, blacklisted: Dictionary) -> bool:
+    var key: String = collection
+    if key == "products":
+        key = "resources"
+    var removed = blacklisted.get(key, {})
+    return removed is Dictionary and removed.has(id)
 
 
 # The kind of the owner of a problem → the kind of its record in SOURCE_COLLECTIONS (the same

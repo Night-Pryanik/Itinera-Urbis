@@ -7,7 +7,7 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "leatherworking" ] ],
       "icon": "morocco_leather_tech.png",
-      "description": "Unlocks the tanner's workshop, morocco leather and morocco leather clothes.",
+      "description": "Unlocks the [ref:buildings:leatherworker_workshop], morocco leather and morocco leather clothes.",
       "flavor": "Careful tanning, softening and finishing turn hides into supple, fine-grained leather. Dyed in rich colors, it serves garments, bindings and other prized goods."
     },
     {
@@ -27,7 +27,7 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "draft_animals", "plow" ] ],
       "icon": "horse_collar.png",
-      "description": "+20% to resource production on farms and animal mills.\nReduces the effect of distance from the city on the work cost of building improvements by 20%.",
+      "description": "+20% to resource production on [ref:improvements:farm|farms] and [ref:buildings:animal_mill|animal mills].\nReduces the effect of distance from the city on the work cost of building improvements by 20%.",
       "flavor": "An ancient throat-and-girth strap pressed against a horse's windpipe the moment it leaned into a heavy load; the harder the animal pulled, the less it could breathe. Developed along the northern frontiers of China from earlier breast-strap harness and carried west across the steppe to medieval farms and roads, the padded rigid collar shifted the pull onto the shoulders, turning the horse into a fast, tireless draft partner for plow, mill and wagon alike."
     },
     {
@@ -47,7 +47,7 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "plow", "calendar" ] ],
       "icon": "crop_rotation.png",
-      "description": "+25% to resource production on farms and plantations.",
+      "description": "+25% to resource production on [ref:improvements:farm|farms] and [ref:improvements:plantation|plantations].",
       "flavor": "A field sown with the same grain year after year gives less with every harvest until the earth lies spent. Alternating winter and spring cereals with pulses, fodder and rested fallow — practiced across Chinese bean-and-millet fields, the irrigated gardens of the Islamic world and the three-field manors of medieval Europe — returned strength to the soil and raised more from the same land."
     },
     {
@@ -57,7 +57,7 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "mechanics", "rope_making" ] ],
       "icon": "windmill_tech.png",
-      "description": "Allows you to build the windmill (2 production slots): wind-driven canvas sails turn the millstones without needing fresh water or animal feed.",
+      "description": "Allows you to build the [ref:buildings:windmill] (2 production slots): wind-driven canvas sails turn the millstones without needing fresh water or animal feed.",
       "flavor": "Where rivers ran dry in summer or never crossed the plain at all, millers looked up instead of down. First on vertical axles behind wind-catching walls in Sistan and Khorasan, then on pivoting timber posts and stone towers whose cloth sails could be turned to face any breeze, the windmill brought tireless grinding to dry uplands and open coasts alike."
     },
     {
@@ -67,7 +67,7 @@
       "science_cost": 6.0,
       "prerequisites": [ [ "steel_making", "water_power", "limestone_burning" ] ],
       "icon": "blast_furnace_tech.png",
-      "description": "Allows you to build the blast furnace and upgrade bloomeries into it, smelting iron ore with limestone or lime flux into cast iron.\nUnlocks finery iron and steel refined from cast iron, along with cast-iron tools and cast-iron cookware.",
+      "description": "Allows you to build the [ref:buildings:blast_furnace] and upgrade [ref:buildings:bloomery|bloomeries] into it, smelting iron ore with limestone or lime flux into cast iron.\nUnlocks finery iron and steel refined from cast iron, along with cast-iron tools and cast-iron cookware.",
       "flavor": "A bloomery never truly melted its iron: it coaxed a spongy lump from the ore one batch at a time and halted to pull it from the hearth. Raise the shaft, feed it limestone to run the stony gangue off as liquid slag and drive the bellows without pause, and the metal pours from the tap-hole like bright water — brittle under the hammer, yet matchless in the mould and ready to be fined in bulk into bar iron and steel. Cast in China since antiquity and towering beside the millstreams of medieval Europe, the blast furnace turned iron from a smith's batch into an industry."
     },
     {
@@ -77,7 +77,7 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "hoisting_mechanisms", "iron_processing" ] ],
       "icon": "coal_mining.png",
-      "description": "Reveals coal seams in hills and mountains and allows mines to extract coal for domestic fuel, kilns and boilers.",
+      "description": "Reveals coal seams in hills and mountains and allows [ref:improvements:mine|mines] to extract coal for domestic fuel, kilns and boilers.",
       "flavor": "Black stone that burns hotter and longer than firewood cropped out along hillsides and river cuts from northern China to Britain and the Meuse valley. Once miners drove deeper galleries with iron picks and windlasses, mineral coal fed city hearths, glasshouses, brew-kettles, stills, dye-vats and pottery kilns — though its biting, sulfurous smoke still spoiled bare iron in the furnace.",
       "unlock_effects": [ { "icon": "new_resource.png", "name": "Reveals coal seams and allows you to mine coal." } ]
     },
@@ -88,7 +88,7 @@
       "science_cost": 6.0,
       "prerequisites": [ [ "coal_mining", "blast_furnace" ] ],
       "icon": "coking.png",
-      "description": "Allows you to build the coke oven to bake coal into metallurgical coke, substituting for charcoal across smelters, forges and glassworks and unlocking heavier coke smelting in the blast furnace.",
+      "description": "Allows you to build the [ref:buildings:coke_oven] to bake coal into metallurgical coke, substituting for charcoal across smelters, forges and glassworks and unlocking heavier coke smelting in the blast furnace.",
       "flavor": "Raw coal ruins hot iron with sulfur and chokes a furnace with thick tarry smoke, yet the remedy lay in the charcoal burner's own craft. Baked slowly with little air until its volatile fumes burned off, stone coal turned into hard, porous grey coke — first charged into the iron furnaces of Song China when the surrounding hills ran short of timber, bearing heavier ore burdens than fragile wood charcoal ever could."
     },
     {
@@ -108,7 +108,7 @@
       "science_cost": 5.0,
       "icon": "distillation.png",
       "prerequisites": [ [ "fermentation", "alchemy" ] ],
-      "description": "Allows you to build the distillery and unlocks distillation across the workshops: strong spirits, rectified spirit, floral water, fragrant oils, turpentine, rosin, varnish, white naphtha, mercury, zinc, sublimed sal ammoniac, sulfuric, hydrochloric and nitric acids, and aqua regia.",
+      "description": "Allows you to build the [ref:buildings:distillery] and unlocks distillation across the workshops: strong spirits, rectified spirit, floral water, fragrant oils, turpentine, rosin, varnish, white naphtha, mercury, zinc, sublimed sal ammoniac, sulfuric, hydrochloric and nitric acids, and aqua regia.",
       "flavor": "To boil a liquid and to catch its breath in a cold vessel is to take the spirit of a thing and leave the thing behind. The still stood in the workshops of Alexandria and in the courts of the caliphate, and the physicians of Song China distilled the liquor of the millet. What came out of the alembic was worth more than what was poured into it."
     },
     {
@@ -118,7 +118,7 @@
       "science_cost": 5.0,
       "icon": "alembic.png",
       "prerequisites": [ [ "perfume_making", "distillation" ] ],
-      "description": "Allows you to build the perfumer's workshop (2 production slots) and upgrade perfumer's houses into it.",
+      "description": "Allows you to build the [ref:buildings:perfumer_workshop] (2 production slots) and upgrade [ref:buildings:perfumer_house|perfumer's houses] into it.",
       "flavor": "An alembic — a still of a retort and a cooled receiver — draws a fragrant essence from a heated mash or a steeped herb by boiling and condensing it. It stood in the workshops of Alexandria and in the courts of the caliphate, and perfumers everywhere learned to pass the same vapour through twice to make it purer. Where the scattered house mingled scents by hand, the workshop boils and condenses them, drawing more scent from less material."
     },
     {
@@ -128,7 +128,7 @@
       "science_cost": 5.0,
       "icon": "soap_salting_out.png",
       "prerequisites": [ [ "soap_making", "alchemy" ] ],
-      "description": "Allows you to build the soap workshop (2 production slots) and upgrade soapmaker's houses into it.",
+      "description": "Allows you to build the [ref:buildings:soap_workshop] (2 production slots) and upgrade [ref:buildings:soap_maker_house|soapmaker's houses] into it.",
       "flavor": "Salt does not make soap; it separates it. A batch of boiled fats and lye, once salted out with brine, breaks into a firm curd of soap floating above the spent lye, so a maker can lift out hard, dry bars instead of a soft paste. The trick turns a wash-day chore into a storable trade good wherever fats and alkali meet, and it asks nothing more than the boiling vat already at hand."
     },
     {
@@ -148,7 +148,7 @@
       "science_cost": 5.0,
       "icon": "crown_glass_tech.png",
       "prerequisites": [ [ "optics", "glassmaking" ] ],
-      "description": "Allows you to build the glass workshop (2 production slots) and upgrade the glassmaker's house into it. Unlocks crown glass: large flat window panes spun from a molten crown.",
+      "description": "Allows you to build the [ref:buildings:glass_workshop] (2 production slots) and upgrade the [ref:buildings:glassmaker_house] into it. Unlocks crown glass: large flat window panes spun from a molten crown.",
       "flavor": "A blown globe, reheated and set spinning on the end of a rod, flings itself open into a flat disc under its own weight. Cut radially from the centre outward, the disc yields a stack of large, clear panes — crown glass, the great window glass of the age. Before it, a window was a mosaic of small leaded quarries or a few thick, greenish sheets; the crown let a wall become a sheet of light, and the craft spread wherever a glasshouse could keep a furnace hot."
     },
     {
@@ -160,7 +160,7 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "paper", "bookbinding", "screw_press" ] ],
       "icon": "printing.png",
-      "description": "Adds one production slot to the bookbinder's workshop and unlocks type metal in the smelter.",
+      "description": "Adds one production slot to the [ref:buildings:bookbinder_workshop] and unlocks type metal in the [ref:buildings:smelter].",
       "flavor": "A page cut in wood or cast in metal gives as many copies as the press can pull, and no copy argues with another. The woodblock came first in China, movable type followed there and in Korea, where the letters were cast in bronze; Gutenberg set the same idea in lead and gave it the screw press and paper. A scribe copies a book in a year, a workshop prints it in a season."
     },
     {
@@ -170,7 +170,7 @@
       "science_cost": 6.0,
       "icon": "gunpowder.png",
       "prerequisites": [ [ "distillation" ] ],
-      "description": "Unlocks gunpowder in the alchemist's house, boosting ore and stone extraction in mines and quarries, and nitrary saltpeter leached from lime and potash.",
+      "description": "Unlocks gunpowder in the [ref:buildings:alchemist_house], boosting ore and stone extraction in [ref:improvements:mine|mines] and [ref:improvements:quarry|quarries], and nitrary saltpeter leached from lime and potash.",
       "flavor": "Alchemists searching for elixirs in Tang and Song China ground saltpeter with sulfur and charcoal and named the sudden roar fire-medicine. Carried west along the trade roads through Persian, Arab and European workshops, the black grain did more than reshape battlefields: tamped into a drilled hole, it split in a breath the granite and vein-rock that picks and wedges had worried for weeks."
     },
     {
@@ -180,7 +180,7 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "oil_making", "screw_press" ] ],
       "icon": "wedge_oil_press.png",
-      "description": "Unlocks the oil mill."
+      "description": "Unlocks the [ref:buildings:oil_mill]."
     },
     {
       "id": "vat_fermentation",
@@ -189,7 +189,7 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "fermentation" ] ],
       "icon": "vat_fermentation.png",
-      "description": "Unlocks the fermentation workshop."
+      "description": "Unlocks the [ref:buildings:fermentation_workshop]."
     },
     {
       "id": "treadle_loom",
@@ -198,7 +198,7 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "weaving" ] ],
       "icon": "treadle_loom.png",
-      "description": "Unlocks the weaver's workshop.",
+      "description": "Unlocks the [ref:buildings:weaver_workshop].",
       "flavor": "The weaver works the shuttle with both hands while the feet raise and lower the heddles. Treadle looms were long established in East Asia and reached Europe in the eleventh to thirteenth centuries, probably through the Islamic world."
     },
     {
@@ -208,7 +208,7 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "dyeing", "alchemy" ] ],
       "icon": "vat_dyeing.png",
-      "description": "Allows you to build the dyeing workshop (2 production slots) and upgrade dyer's houses into it.",
+      "description": "Allows you to build the [ref:buildings:dyeing_workshop] (2 production slots) and upgrade [ref:buildings:dyer_house|dyer's houses] into it.",
       "flavor": "In the Middle Ages dyeing grew into a trade with dedicated works and steady, dependable routines. Several vats let different batches and stages of the process run side by side, without waiting out one long cycle."
     },
     {
@@ -218,7 +218,7 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "rope_making" ] ],
       "icon": "rope_twisting.png",
-      "description": "Unlocks the ropewalk.",
+      "description": "Unlocks the [ref:buildings:ropewalk].",
       "flavor": "Yarns were spun up into strands and then laid together with a counter-twist. A long covered lane let a ropery stretch the strands from end to end and walk back as they combined, making ropes far longer and thicker than a household shed could twist. Ropewalks became a familiar part of medieval shipbuilding and dockyard work."
     },
     {
@@ -228,7 +228,7 @@
       "science_cost": 6.0,
       "prerequisites": [ [ "cartography", "precision_instruments", "steel_making" ] ],
       "icon": "compass.png",
-      "description": "Fishing boats: +25% production.\nScouting: up to 7 tiles per area, up to 2 simultaneous expeditions, -30% distance surcharge on scouting cost, and +25% maximum map scroll distance from the city.\nAllows sea trade with coastal towns through harbors without a road.",
+      "description": "[ref:improvements:fishing_boats|Fishing boats]: +25% production.\nScouting: up to 7 tiles per area, up to 2 simultaneous expeditions, -30% distance surcharge on scouting cost, and +25% maximum map scroll distance from the city.\nAllows sea trade with coastal towns through [ref:improvements:harbor|harbors] without a road.",
       "flavor": "A magnetized steel needle balanced in a graduated bowl keeps a steady bearing under fog, clouds, and forest canopy alike. Described in Song-dynasty Chinese manuals for both land surveyors and mariners and carried across the Indian Ocean and Mediterranean, the magnetic compass turned open water and trackless wilderness into charted routes.",
       "unlock_effects": [
         {
@@ -254,7 +254,7 @@
       "science_cost": 6.0,
       "prerequisites": [ [ "mathematics", "scriptoriums" ] ],
       "icon": "education.png",
-      "description": "Allows you to upgrade scriptoriums into universities.",
+      "description": "Allows you to upgrade [ref:buildings:scriptorium|scriptoriums] into [ref:buildings:university|universities].",
       "flavor": "Knowledge kept on one shelf dies with the man who read it. Teaching makes it survive: a master reads aloud, pupils copy, question and correct, and the next generation begins where the last one stopped. Academies in China, madrasas, monastery schools and houses of learning in Africa and India kept that same cycle in their own way. A university is what a scriptorium becomes when copying gives way to teaching."
     },
     {
@@ -264,7 +264,7 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "pottery", "alchemy" ] ],
       "icon": "high_temperature_firing.png",
-      "description": "Allows you to build the pottery workshop (2 production slots) and upgrade potter's houses into it.",
+      "description": "Allows you to build the [ref:buildings:pottery_workshop] (2 production slots) and upgrade [ref:buildings:potter_house|potter's houses] into it.",
       "flavor": "A hotter fire changes the clay itself: the body vitrifies and mineral glazes melt into a skin that holds water. Potters reached such heat in East Asia and in the workshops of the Islamic world long before it became common elsewhere, reading the flame and mixing fluxes from ash and metal oxides. With a kiln that holds the heat through a whole firing, a workshop turns a household craft into a daily trade."
     },
     {
@@ -274,7 +274,7 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "wood_processing", "mechanics" ] ],
       "icon": "treadle_lathe.png",
-      "description": "Allows you to build the carpenter's workshop (2 production slots) and upgrade carpenter's houses into it.",
+      "description": "Allows you to build the [ref:buildings:carpenter_workshop] (2 production slots) and upgrade [ref:buildings:carpenter_house|carpenter's houses] into it.",
       "flavor": "A bow lathe is worked with one hand on the cord and the other on the chisel. A treadle takes the cord's motion to the foot and leaves both hands on the tool, so the cut is steadier and the piece can be longer. Wood turners in Asia and in the workshops of the Islamic world used foot-driven lathes long before they became common elsewhere; the mechanism turns a carpenter's bench into a workshop trade."
     },
     {
@@ -284,7 +284,7 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "wood_processing", "water_power" ] ],
       "icon": "water_sawmill.png",
-      "description": "+20% to the production of the woodcutter's camp only where fresh water is available.",
+      "description": "+20% to the production of the [ref:improvements:lumberjack_hut] only where fresh water is available.",
       "flavor": "A stream turns the wheel, the crank drives a frame of saws, and the log creeps forward on its own carriage: one millrace does the work of a pit of sawyers. Water-driven saws were already at work in the Roman world, and medieval millwrights set the same linkage beside timber streams from East Asia to the Islamic world and Europe. Where the forest met a running wheel, wood could be cut without tiring a single arm."
     }
   ]

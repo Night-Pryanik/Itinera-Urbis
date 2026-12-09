@@ -6,7 +6,7 @@
       "era": "ancient",
       "science_cost": 0.0,
       "icon": "farming.png",
-      "description": "Allows you to build farms.",
+      "description": "Allows you to build [ref:improvements:farm|farms].",
       "flavor": "The first farmers noticed that seeds thrown into the ground grew again. Thus began the age of settled life."
     },
     {
@@ -16,7 +16,7 @@
       "science_cost": 3.0,
       "icon": "chinampas.png",
       "prerequisites": [ [ "farming" ] ],
-      "description": "Allows you to build chinampas — floating gardens on the shores of freshwater lakes.\nCrops raised on land can be bred on them.",
+      "description": "Allows you to build [ref:improvements:chinampa|chinampas] — floating gardens on the shores of freshwater lakes.\nCrops raised on land can be bred on them.",
       "flavor": "On the lakes of the highlands, gardeners raised beds of mud and reeds in the shallows, anchoring them with trees. These floating fields fed the city year-round and turned open water into farmland."
     },
     {
@@ -26,7 +26,7 @@
       "science_cost": 3.0,
       "icon": "raised_fields_tech.png",
       "prerequisites": [ [ "farming" ] ],
-      "description": "Allows you to build raised fields — beds of earth raised above the flood in the river floodplains.\nCrops raised on land can be bred on them.",
+      "description": "Allows you to build [ref:improvements:raised_fields|raised fields] — beds of earth raised above the flood in the river floodplains.\nCrops raised on land can be bred on them.",
       "flavor": "Wherever rivers flood flat lowlands, farmers have thrown the soil into long, low beds between canals, draining the fields in the wet season and watering them in the dry. The same technique is known from the Andean highlands to the Bolivian savannas and New Guinea."
     },
     {
@@ -35,7 +35,7 @@
       "era": "ancient",
       "science_cost": 30.0,
       "icon": "mining.png",
-      "description": "Allows you to build mines.",
+      "description": "Allows you to build [ref:improvements:mine|mines].",
       "flavor": "People learned to draw stone and ore from the depths of the earth, opening a new era in tools."
     },
     {
@@ -45,7 +45,7 @@
       "science_cost": 3.0,
       "icon": "native_metals.png",
       "prerequisites": [ [ "mining" ] ],
-      "description": "Unlocks the ability to find and gather native metals.\nUnlocks metal ores (gold, silver, copper) and metalloids (antimony and arsenic).\nAllows you to build the forge.",
+      "description": "Unlocks the ability to find and gather native metals.\nUnlocks metal ores (gold, silver, copper) and metalloids (antimony and arsenic).\nAllows you to build the [ref:buildings:forge].",
       "flavor": "People learned to find and use native metals, which occur in nature in pure form, with no need to smelt them out of ore.",
       "unlock_effects": [ { "icon": "new_resource.png", "name": "Unlocks the ability to find and gather native metals." } ]
     },
@@ -56,7 +56,7 @@
       "science_cost": 3.0,
       "icon": "metallurgy.png",
       "prerequisites": [ [ "native_metals" ] ],
-      "description": "Allows you to build the smelter and smelt metal out of ore.",
+      "description": "Allows you to build the [ref:buildings:smelter] and smelt metal out of ore.",
       "flavor": "Mastering metals revolutionized the crafts: copper tools were tougher than stone."
     },
     {
@@ -76,7 +76,7 @@
       "science_cost": 3.0,
       "icon": "iron_processing.png",
       "prerequisites": [ [ "metallurgy" ] ],
-      "description": "Unlocks recipes for iron and iron goods.\nUnlocks the bloomery.",
+      "description": "Unlocks recipes for iron and iron goods.\nUnlocks the [ref:buildings:bloomery].",
       "flavor": "People learned to alloy copper with tin to make bronze, a hard metal for tools and weapons. Bronze became a key material for crafts and warfare."
     },
     {
@@ -85,7 +85,7 @@
       "era": "ancient",
       "science_cost": 3.0,
       "icon": "animal_husbandry.png",
-      "description": "Allows you to build pastures.",
+      "description": "Allows you to build [ref:improvements:pasture|pastures].",
       "flavor": "Taming animals gave people a steady source of meat, milk and hides."
     },
     {
@@ -94,7 +94,7 @@
       "era": "ancient",
       "science_cost": 3.0,
       "icon": "pottery_tech.png",
-      "description": "Allows you to build the clay pit and the potter's house.",
+      "description": "Allows you to build the [ref:improvements:clay_pit] and the [ref:buildings:potter_house].",
       "flavor": "Fired clay became humanity's first artificial material, letting people store grain and water."
     },
     {
@@ -103,7 +103,7 @@
       "era": "ancient",
       "science_cost": 3.0,
       "icon": "beekeeping.png",
-      "description": "Allows you to build the apiary.",
+      "description": "Allows you to build the [ref:improvements:beehive].",
       "flavor": "People learned to tame bees for honey and wax, the only natural sweeteners and the stuff of candles."
     },
     {
@@ -112,7 +112,7 @@
       "era": "ancient",
       "science_cost": 3.0,
       "icon": "fishing.png",
-      "description": "Allows you to build a dock and fishing boats.",
+      "description": "Allows you to build a [ref:improvements:harbor] and [ref:improvements:fishing_boats|fishing boats].",
       "flavor": "Fishing is one of humanity's oldest trades, and the first way to take food from the water."
     },
     {
@@ -121,7 +121,7 @@
       "era": "ancient",
       "science_cost": 3.0,
       "icon": "wood_processing.png",
-      "description": "Allows you to build forest plots (logging) and the carpenter's house (timber → planks).",
+      "description": "Allows you to build [ref:improvements:lumberjack_hut|forest plots] (logging) and the [ref:buildings:carpenter_house] (timber → planks).",
       "flavor": "Wood is the oldest building material, and with the first axes people learned to fell trees and saw the trunks into planks."
     },
     {
@@ -131,7 +131,7 @@
       "science_cost": 3.0,
       "icon": "irrigation.png",
       "prerequisites": [ [ "farming" ] ],
-      "description": "Unlocks the ability to grow water-loving crops: rice and taro.\nAllows farms and plantations to pass fresh water along a chain (up to 3 hexes).\nAllows you to drain marshes.",
+      "description": "Unlocks the ability to grow water-loving crops: rice and taro.\nAllows [ref:improvements:farm|farms] and [ref:improvements:plantation|plantations] to pass fresh water along a chain (up to 3 hexes).\nAllows you to drain marshes.",
       "flavor": "Managing water flows became the key to claiming new lands: irrigation did more than water the fields, it drained waterlogged ground and turned marshes into fertile plains.",
       "unlock_effects": [ { "icon": "new_resource.png", "name": "Unlocks the ability to grow water-loving crops: rice and taro." } ]
     },
@@ -152,7 +152,7 @@
       "science_cost": 3.0,
       "icon": "plow.png",
       "prerequisites": [ [ "animal_husbandry" ] ],
-      "description": "+50% to resource production on farms.",
+      "description": "+50% to resource production on [ref:improvements:farm|farms].",
       "flavor": "A plow yoked to oxen made it possible to work heavy soils and raised yields."
     },
     {
@@ -162,7 +162,7 @@
       "science_cost": 3.0,
       "icon": "masonry.png",
       "prerequisites": [ [ "mining" ] ],
-      "description": "Allows you to build the quarry, the mason's workshop and the builder's yard.",
+      "description": "Allows you to build the [ref:improvements:quarry], the [ref:buildings:mason_workshop] and the [ref:buildings:builders_yard].",
       "flavor": "The skill of laying stone made it possible to build sturdy buildings that outlived centuries.",
       "unlock_effects": [ { "icon": "spring_catchment.png", "name": "Unlocks spring catchments for collecting mineral spring water." } ]
     },
@@ -173,7 +173,7 @@
       "science_cost": 3.0,
       "icon": "cheese_making.png",
       "prerequisites": [ [ "animal_husbandry", "fermentation" ] ],
-      "description": "Allows you to build the dairy: raw milk → cheese.",
+      "description": "Allows you to build the [ref:buildings:dairy]: raw milk → cheese.",
       "flavor": "Cheese kept milk for months, becoming an important winter supply."
     },
     {
@@ -183,7 +183,7 @@
       "science_cost": 3.0,
       "icon": "leatherworking.png",
       "prerequisites": [ [ "animal_husbandry" ] ],
-      "description": "Allows you to build the tanner's house: hides → leather.",
+      "description": "Allows you to build the [ref:buildings:leatherworker_house]: hides → leather.",
       "flavor": "Tanning gave people a tough, flexible material for clothing, footwear and gear."
     },
     {
@@ -192,7 +192,7 @@
       "era": "ancient",
       "science_cost": 3.0,
       "icon": "writing.png",
-      "description": "Allows you to build libraries.",
+      "description": "Allows you to build [ref:buildings:library|libraries].",
       "flavor": "Clay tablets became the first carrier of information, letting people pass knowledge across the centuries."
     },
     {
@@ -202,7 +202,7 @@
       "science_cost": 3.0,
       "icon": "weaving.png",
       "prerequisites": [ [ "animal_husbandry" ] ],
-      "description": "Allows you to build the weaver's house and weave clothes and carpets from fibers.",
+      "description": "Allows you to build the [ref:buildings:weaver_house] and weave clothes and carpets from fibers.",
       "flavor": "The loom turned animal and plant fibers into cloth for garments and carpets."
     },
     {
@@ -212,7 +212,7 @@
       "science_cost": 3.0,
       "icon": "oil_making.png",
       "prerequisites": [ [ "farming" ] ],
-      "description": "Allows you to build the oilmaker's house: seeds, fruits and other parts of oil crops → vegetable oil.",
+      "description": "Allows you to build the [ref:buildings:oilmaker_house]: seeds, fruits and other parts of oil crops → vegetable oil.",
       "flavor": "Vegetable oil became an important food and a source of light."
     },
     {
@@ -225,7 +225,7 @@
       "science_cost": 3.0,
       "icon": "soap_making.png",
       "prerequisites": [ [ "oil_making", "soda_extraction" ], [ "oil_making", "potash_making" ] ],
-      "description": "Allows you to build the soapmaker's house: vegetable oil or tallow with soda or potash → soap.",
+      "description": "Allows you to build the [ref:buildings:soap_maker_house]: vegetable oil or tallow with soda or potash → soap.",
       "flavor": "By mixing fat with lye, people got soap, the first step toward hygiene and medicine."
     },
     {
@@ -235,7 +235,7 @@
       "science_cost": 3.0,
       "icon": "fermentation.png",
       "prerequisites": [ [ "farming" ] ],
-      "description": "Allows you to build the brewer's house. Unlocks recipes for brewing beer, pulque, sake and toddy.",
+      "description": "Allows you to build the [ref:buildings:brewer_house]. Unlocks recipes for brewing beer, pulque, sake and toddy.",
       "flavor": "Fermentation let people turn grain and fruit into alcohol, drunk in rituals and in daily life."
     },
     {
@@ -265,7 +265,7 @@
       "science_cost": 3.0,
       "icon": "winegrowing.png",
       "prerequisites": [ [ "farming" ] ],
-      "description": "Allows you to build the vineyard.",
+      "description": "Allows you to build the [ref:improvements:vineyard].",
       "flavor": "The grape is one of the oldest crops, from which people learned to make wine, a drink for feasts and rituals."
     },
     {
@@ -275,7 +275,7 @@
       "science_cost": 3.0,
       "icon": "winemaking.png",
       "prerequisites": [ [ "winegrowing", "fermentation" ] ],
-      "description": "Allows you to build the winemaker's house: grapes → wine.",
+      "description": "Allows you to build the [ref:buildings:winemaker_house]: grapes → wine.",
       "flavor": "Wine was made from grapes: it was a drink for feasts and rituals, and it also kept the perishable grapes from spoiling."
     },
     {
@@ -285,7 +285,7 @@
       "science_cost": 3.0,
       "icon": "plantations.png",
       "prerequisites": [ [ "irrigation" ] ],
-      "description": "Specialized farming: growing cash crops. Allows you to build plantations.",
+      "description": "Specialized farming: growing cash crops. Allows you to build [ref:improvements:plantation|plantations].",
       "flavor": "Plantations made it possible to grow olives and citrus in bulk, providing valuable goods and oils."
     },
     {
@@ -295,7 +295,7 @@
       "science_cost": 3.0,
       "icon": "tobacco_curing.png",
       "prerequisites": [ [ "plantations" ] ],
-      "description": "Allows you to build the tobacco workshop: tobacco leaf → tobacco.",
+      "description": "Allows you to build the [ref:buildings:tobacco_workshop]: tobacco leaf → tobacco.",
       "flavor": "Raw leaf is harsh and spoils quickly. Cured and cut, it keeps for years, so curing is what turned a harvested leaf into a stored good."
     },
     {
@@ -305,7 +305,7 @@
       "science_cost": 3.0,
       "icon": "soda.png",
       "prerequisites": [ [ "mining" ] ],
-      "description": "Allows you to build the quarry for soda extraction.",
+      "description": "Allows you to build the [ref:improvements:soda_quarry] for soda extraction.",
       "flavor": "People noticed that the white crust on the shores of salt lakes cleanses and bleaches wonderfully. So began the extraction of soda, a valuable mineral without which neither glassmaking nor soapmaking is possible."
     },
     {
@@ -318,7 +318,7 @@
       "science_cost": 3.0,
       "icon": "glass_making.png",
       "prerequisites": [ [ "soda_extraction", "pottery" ], [ "potash_making" ] ],
-      "description": "Allows you to build the glassmaker's house: sand with soda or potash → glass.",
+      "description": "Allows you to build the [ref:buildings:glassmaker_house]: sand with soda or potash → glass.",
       "flavor": "For centuries potters watched sand and alkali turn in their kilns into a shining crust of glass. Then one day someone had the idea of doing it on purpose. Glassmaking became more than an accident: it became a deliberate craft. The new material changed the world: beads, amulets, and later tableware and windows. Transparency became a symbol of enlightenment."
     },
     {
@@ -328,7 +328,7 @@
       "science_cost": 3.0,
       "icon": "rope_making.png",
       "prerequisites": [ [ "weaving" ] ],
-      "description": "Allows you to build the ropemaker's house: fibers → ropes.",
+      "description": "Allows you to build the [ref:buildings:ropemaker_house]: fibers → ropes.",
       "flavor": "Ropes became an important material for building, sailing and farming, letting people bind, haul and hoist loads."
     },
     {
@@ -341,7 +341,7 @@
       "science_cost": 3.0,
       "icon": "tar_burning.png",
       "prerequisites": [ [ "wood_processing" ], [ "mining" ] ],
-      "description": "Allows you to build the tar pit and the tar distillery: resin or bitumen → tar.",
+      "description": "Allows you to build the [ref:improvements:tar_pit] and the [ref:buildings:tar_distillery]: resin or bitumen → tar.",
       "flavor": "Tar sealed ships, ropes and leather, and it came both from a burning pine heap and from the bituminous ground."
     },
     {
@@ -351,7 +351,7 @@
       "science_cost": 3.0,
       "icon": "salt_extraction.png",
       "prerequisites": [ [ "mining" ] ],
-      "description": "Unlocks salt extraction from mines and salt lakes, and salt ponds that evaporate brine from seawater or salt springs.",
+      "description": "Unlocks salt extraction from [ref:improvements:mine|mines] and salt lakes, and [ref:improvements:salt_pond|salt ponds] that evaporate brine from seawater or salt springs.",
       "flavor": "Salt became an important product for preserving food."
     },
     {
@@ -361,7 +361,7 @@
       "science_cost": 3.0,
       "icon": "sericulture.png",
       "prerequisites": [ [ "plantations" ] ],
-      "description": "Allows you to build the silkmaker's house: cocoons → silk.",
+      "description": "Allows you to build the [ref:buildings:silk_maker_house]: cocoons → silk.",
       "flavor": "Silk became a valuable material for clothing and trade, opening new possibilities for crafts and the economy."
     },
     {
@@ -371,7 +371,7 @@
       "science_cost": 3.0,
       "icon": "limestone_burning.png",
       "prerequisites": [ [ "pottery", "masonry" ] ],
-      "description": "Allows you to build kilns: limestone → lime, alunite → alum.",
+      "description": "Allows you to build the [ref:buildings:lime_kilns]: limestone → lime, alunite → alum.",
       "flavor": "Roasting minerals opens new possibilities for crafts: limestone yields lime, while roasted alunite is leached and crystallized to obtain alum for treating hides and fixing dyes."
     },
     {
@@ -381,7 +381,7 @@
       "science_cost": 4.0,
       "icon": "currency.png",
       "prerequisites": [ [ "writing" ] ],
-      "description": "Allows you to build the Market city building.",
+      "description": "Allows you to build the [ref:buildings:market] city building.",
       "flavor": "The idea of value and exchange led to money, the basis of trade and city growth."
     },
     {
@@ -391,7 +391,7 @@
       "science_cost": 5.0,
       "icon": "art_patronage.png",
       "prerequisites": [ [ "currency" ] ],
-      "description": "Allows you to build the theater, the odeon and the art workshop, which produce entertainment, and the musical instrument workshop.",
+      "description": "Allows you to build the [ref:buildings:theater], the [ref:buildings:odeon] and the [ref:buildings:art_workshop], which produce entertainment, and the [ref:buildings:instrument_workshop].",
       "flavor": "Patrons who support artists and performers turn crafts into public entertainment. Where money has a standard measure, a wealthy city can keep theaters, odeons and artists' workshops running, letting the arts flourish."
     },
     {
@@ -401,7 +401,7 @@
       "science_cost": 4.0,
       "icon": "canals.png",
       "prerequisites": [ [ "irrigation", "masonry" ] ],
-      "description": "Allows you to build canals to bring water to remote areas.",
+      "description": "Allows you to build [ref:improvements:irrigation_canal|canals] to bring water to remote areas.",
       "flavor": "Canals let people manage water flows, improving irrigation and opening new routes for trade."
     },
     {
@@ -421,7 +421,7 @@
       "science_cost": 3.0,
       "icon": "perfume_making.png",
       "prerequisites": [ [ "oil_making", "dyeing" ] ],
-      "description": "Allows you to build the perfumer's house: fragrant resins and oil → perfume.",
+      "description": "Allows you to build the [ref:buildings:perfumer_house]: fragrant resins and oil → perfume.",
       "flavor": "The perfumer's workshop held both goods at once: the resin ground with charcoal for the temple, and the resin dissolved in oil for the body. The people of the warm south had mixed the tears of the boswellia tree with oil long before anyone thought of distilling them."
     },
     {
@@ -431,7 +431,7 @@
       "science_cost": 3.0,
       "icon": "sugar_making.png",
       "prerequisites": [ [ "plantations" ] ],
-      "description": "Allows you to build the sugar boiler: sweet juice → sugar.",
+      "description": "Allows you to build the [ref:buildings:sugar_boiler]: sweet juice → sugar.",
       "flavor": "India first boiled cane juice down to crystals that kept well, and the craft travelled with Arab growers to the warm edges of the Mediterranean."
     },
     {
@@ -441,7 +441,7 @@
       "science_cost": 3.0,
       "icon": "confectionery.png",
       "prerequisites": [ [ "farming" ] ],
-      "description": "Allows you to build the confectioner's house and make sweets from flour, fruit or nuts with a sweetener.",
+      "description": "Allows you to build the [ref:buildings:confectioner_house] and make sweets from flour, fruit or nuts with a sweetener.",
       "flavor": "Honey, fruit and nuts were mixed or simmered into sweets long before sugar was available; flour-based treats arose wherever grain and honey met. Cooks combined whatever was at hand into sweets for feasts and everyday tables."
     },
     {
@@ -453,7 +453,7 @@
       "science_cost": 3.0,
       "icon": "candle_making.png",
       "prerequisites": [ [ "animal_husbandry" ], [ "beekeeping" ] ],
-      "description": "Allows you to build the chandler's house: tallow → tallow candles, wax → wax candles.",
+      "description": "Allows you to build the [ref:buildings:chandler_house]: tallow → tallow candles, wax → wax candles.",
       "flavor": "An oil lamp spills when carried into a gallery or held beside a ledger. A wick drawn repeatedly through melted tallow or rolled in warm beeswax carries its own fuel in solid form: tallow burns cheaply down in the mine shafts, while clear beeswax lights scriptoriums, temples and benches without stinging smoke."
     },
     {
@@ -490,7 +490,7 @@
       "science_cost": 3.0,
       "icon": "taxation.png",
       "prerequisites": [ [ "farming" ], [ "animal_husbandry" ] ],
-      "description": "Allows you to collect taxes from the citizens and to build the tax yard.\nA staffed tax yard adds +5% to the poll tax.",
+      "description": "Allows you to collect taxes from the citizens and to build the [ref:buildings:tax_yard].\nA staffed tax yard adds +5% to the poll tax.",
       "flavor": "A granary means a surplus, and a surplus means an argument about whose it is. The tally of the fields and the herd turned a shared store into a due: a share set aside before the grain is divided, kept by those who count it and defended by those who no longer plough. Every settled people found the same answer — the levy in grain, in heads, in days of work — and with it the first office of the city.",
       "unlock_effects": [ { "icon": "coin_stack.png", "name": "Tax Yard: +5% to the poll tax per yard" } ]
     },
@@ -501,7 +501,7 @@
       "science_cost": 3.0,
       "icon": "peat_cutting.png",
       "prerequisites": [ [ "mining" ], [ "irrigation" ] ],
-      "description": "Allows you to build peat pits on swamp bogs to cut and dry peat for domestic hearths and workshop kilns.",
+      "description": "Allows you to build [ref:improvements:peat_pit|peat pits] on swamp bogs to cut and dry peat for domestic hearths and workshop kilns.",
       "flavor": "Where cold water stands year after year, fallen moss and sedge do not rot away: they pack layer upon layer into dark, fibrous earth. Cut into wet bricks with a flat spade and stacked in the wind through summer, bog turf kept northern hearths warm and fired pots, brew-kettles and smokehouses wherever timber grew sparse."
     }
   ]

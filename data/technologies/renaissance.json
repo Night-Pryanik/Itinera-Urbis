@@ -35,7 +35,7 @@
       "science_cost": 8.0,
       "icon": "clockwork.png",
       "prerequisites": [ [ "precision_instruments", "optics" ] ],
-      "description": "Unlocks the watchmaker's house and pocket watches driven by wound springs and gears.",
+      "description": "Unlocks the [ref:buildings:watchmaker_house] and pocket watches driven by wound springs and gears.",
       "flavor": "A spring stores work by winding; gears let it out slowly and evenly; a balance wheel turns the escaping force into a steady tick. The result is a clock small enough to carry — the same mechanism that marked the tower now marks a pocket. It measures no new truth about time; it carries the art of dividing it into a hand and a dial."
     }
   ]
