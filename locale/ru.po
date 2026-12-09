@@ -399,6 +399,9 @@ msgstr ", на латинице «%s»"
 msgid ", technology ×%.2f"
 msgstr ", технологии ×%.2f"
 
+msgid "-%d%% production"
+msgstr "-%d%% производства"
+
 msgid ". Already built sections (%d) will remain"
 msgstr ". Уже построенные участки (%d) останутся"
 
@@ -1392,6 +1395,9 @@ msgstr "Потребление еды отключено: жители пере�
 msgid "Food consumption is enabled: the citizens are eating again."
 msgstr "Потребление еды включено: жители снова едят."
 
+msgid "Food is not affected"
+msgstr "Еда не затронута"
+
 msgid "Food: %d [+%d%s / -%d%s]"
 msgstr "Еда: %d [+%d%s / -%d%s]"
 
@@ -1793,6 +1799,9 @@ msgstr "Переместить модификацию вверх"
 
 msgid "Narrowest coast"
 msgstr "Минимальная ширина берега"
+
+msgid "Negative entertainment dynamics"
+msgstr "Отрицательная динамика развлечений"
 
 msgid "New era"
 msgstr "Новая эпоха"

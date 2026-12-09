@@ -1384,6 +1384,8 @@ func get_building_planned_production() -> Dictionary:
                 # the same output of that good only.
                 var good_multiplier := prof_multiplier * water_multiplier \
                         * GameData.product_output_multiplier(production_multipliers, str(res))
+                if not is_food_product(str(res)):
+                    good_multiplier *= get_entertainment_production_multiplier()
                 if good_multiplier != 1.0:
                     amount = int(round(float(amount) * good_multiplier))
                     if amount <= 0:
@@ -2203,6 +2205,11 @@ func do_tick():
                 var rel_quality: String = str(rel.get("quality", "common"))
                 if rel_amount <= 0 or rel_pid.is_empty():
                     continue
+                # The entertainment penalty cuts the output of everything but food.
+                if not is_food_product(rel_pid):
+                    var penalty := get_entertainment_production_multiplier()
+                    if penalty != 1.0:
+                        rel_amount = maxi(1, int(round(float(rel_amount) * penalty)))
                 var mastery_pid: String = mastery.mastery_product_id(rel_pid) \
                         if mastery != null else rel_pid
                 rel_quality = apply_mastery_to_quality(mastery_pid, rel_quality)
@@ -2404,6 +2411,26 @@ func _end_celebration() -> void:
 # The production bonus of a running celebration: 1.5 while active, 1.0 otherwise.
 func get_celebration_production_multiplier() -> float:
     return 1.5 if celebration_active else 1.0
+
+# The production penalty of a discontented city. The entertainment dynamics is the net balance
+# of the last tick (income − expense, see _tick_entertainment); when it goes negative, the
+# citizens are distracted and the workshops slow down. Food is exempt: people still have to eat.
+# The tiers follow the depth of the deficit: −1..−5 → −10%, −6..−10 → −25%, below −10 → −50%.
+# At a boundary the deeper tier wins (−5 sits in the middle band, −10 in the worst).
+func get_entertainment_production_multiplier() -> float:
+    var balance := entertainment_balance
+    if balance < -10.0:
+        return 0.5
+    if balance < -5.0:
+        return 0.75
+    if balance <= -1.0:
+        return 0.9
+    return 1.0
+
+# Whether a product is a food good (category "food" in data/products/*.json), the only category
+# exempt from the entertainment production penalty.
+func is_food_product(pid: String) -> bool:
+    return str(GameData.products.get(pid, {}).get("category", "")) == "food"
 
 # The current happiness pool (may be negative).
 func get_happiness_amount() -> float:
@@ -2994,6 +3021,18 @@ func get_city_effects() -> Array:
             "name": tr("Celebration"),
             "value": tr("+50% production"),
             "source": tr("%ds left") % int(ceil(celebration_timer)),
+        })
+
+    # A deficit in the entertainment dynamics slows every workshop; food is not affected.
+    var entertainment_penalty := get_entertainment_production_multiplier()
+    if entertainment_penalty < 1.0:
+        var penalty_pct := int(round((1.0 - entertainment_penalty) * 100.0))
+        effects.append({
+            "group": "entertainment",
+            "icon": "entertainment.png",
+            "name": tr("Negative entertainment dynamics"),
+            "value": tr("-%d%% production") % penalty_pct,
+            "source": tr("Food is not affected"),
         })
 
     # The hex of the city. The water access is derived on the fly by the common

@@ -188,6 +188,8 @@ func _group_title(group: String) -> String:
             return tr("Production mastery")
         "celebration":
             return tr("Celebration")
+        "entertainment":
+            return tr("Entertainment")
     return group
 
 # A row: the icon and one flowing line — the effect and, right behind it in brackets, what the

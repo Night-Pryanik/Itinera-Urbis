@@ -262,6 +262,9 @@ func _simulation_tick(delta: float) -> void:
                     planned_amount = int(ceil(float(RangeUtils.get_min_value(res_data["produces"][planned_pid], 1)) * 0.25))
                 else:
                     planned_amount = int(ceil(float(RangeUtils.get_min_value(res_data["produces"][planned_pid], 1)) * production_multiplier))
+                if not CityData.is_food_product(planned_pid):
+                    planned_amount = maxi(1, int(ceil(float(planned_amount) \
+                            * CityData.get_entertainment_production_multiplier())))
                 CityData.record_planned_improvement_production(planned_pid, improvement_source, planned_amount)
             if feed_needed > 0 and not herd_gone:
                 CityData.record_planned_improvement_consumption("feed", improvement_source, feed_needed)
@@ -481,6 +484,11 @@ func _emit_continuous_production(tile: Dictionary, produces: Dictionary, product
         if str(GameData.products.get(pid, {}).get("category", "")) == "livestock":
             continue
         var per_sec_amt := float(RangeUtils.get_min_value(produces[pid], 1)) * production_multiplier
+        # The entertainment penalty cuts the output of everything but food. Virtual pools
+        # (entertainment) are not goods and are exempt: penalizing them would feed back
+        # into the very deficit that triggers the penalty.
+        if not GameData.is_virtual_product(pid) and not CityData.is_food_product(pid):
+            per_sec_amt *= CityData.get_entertainment_production_multiplier()
         var remainder: float = float(tile.get("production_fractional_remainder", 0.0)) + per_sec_amt * tick
         var floor_amount: int = int(floor(remainder))
         tile["production_fractional_remainder"] = remainder - float(floor_amount)

@@ -402,6 +402,9 @@ msgstr ""
 msgid ", technology ×%.2f"
 msgstr ""
 
+msgid "-%d%% production"
+msgstr ""
+
 msgid ". Already built sections (%d) will remain"
 msgstr ""
 
@@ -1395,6 +1398,9 @@ msgstr ""
 msgid "Food consumption is enabled: the citizens are eating again."
 msgstr ""
 
+msgid "Food is not affected"
+msgstr ""
+
 msgid "Food: %d [+%d%s / -%d%s]"
 msgstr ""
 
@@ -1795,6 +1801,9 @@ msgid "Move the mod up"
 msgstr ""
 
 msgid "Narrowest coast"
+msgstr ""
+
+msgid "Negative entertainment dynamics"
 msgstr ""
 
 msgid "New era"
