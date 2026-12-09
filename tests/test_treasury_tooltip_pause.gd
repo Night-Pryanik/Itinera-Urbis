@@ -17,13 +17,14 @@ extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
 
-# The stand-in for the map: the active pause forwards the polling of the tooltip to it,
-# and the mock counts the calls. The real map is a node of the scene — it cannot be
-# replaced in the test, therefore the forwarding is checked through the mock.
+# The stand-in for the map: the active pause forwards the polling of the tooltips
+# to it, and the mock counts the calls. The real map is a node of the scene — it
+# cannot be replaced in the test, therefore the forwarding is checked through the
+# mock.
 class MockMap:
     extends Node
     var treasury_polls: int = 0
-    func _process_treasury_tooltip(_delta: float) -> void:
+    func _process_tooltips(_delta: float) -> void:
         treasury_polls += 1
 
 var _failed := false
@@ -52,7 +53,7 @@ func _run() -> void:
     cdata.treasury_expense_snapshot = {"Test expense": 5}
 
     var panel: Panel = main_map._map_ui_helpers.treasury_tooltip_panel
-    var label = main_map.hud.get_node("VBoxContainer/TreasuryLabel")
+    var label = main_map.top_right_panel.get_node("StatusBarBox/SegmentsBox/SegmentTreasury")
     var label_center: Vector2 = label.get_global_rect().get_center()
 
     _test_state_machine(main_map, panel, label_center)

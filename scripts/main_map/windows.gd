@@ -19,10 +19,21 @@ func open_city():
     city_ui.show()
     city_ui.show_resources_tab()
     hud.hide()
-    # The tooltip of the breakdown of the treasury hangs over the interface of the city
-    # otherwise: the HUD with its label is hidden, and the panel has no place here.
-    hide_map_treasury_tooltip()
+    _hide_status_bar_tooltips()
+    # The status bar belongs to the map screen: the city window has its own top bar.
+    top_right_panel.hide()
     # The control panel of the hex is not needed while the interface of the city is open.
+    control_panel.hide()
+
+# Opens the city interface on the Resources tab. The status-bar segments of
+# happiness and health jump here on a click.
+func open_city_resources():
+    city_ui.refresh()
+    city_ui.show_resources_tab()
+    city_ui.show()
+    hud.hide()
+    _hide_status_bar_tooltips()
+    top_right_panel.hide()
     control_panel.hide()
 
 # Opens the city interface on a page of the encyclopedia. It is called from the
@@ -40,6 +51,7 @@ func open_encyclopedia_page(section: String, id: String):
     hud.hide()
     control_panel.hide()
     hide_map_treasury_tooltip()
+    top_right_panel.hide()
 
 func _on_city_button_pressed():
     if pause_menu.visible:
@@ -50,7 +62,10 @@ func _on_city_button_pressed():
 func _on_city_ui_close():
     city_ui.hide()
     hud.show()
-    # We return the control panel of the hex on the exit from the interface of the city.
+    # We return the status bar and the control panel of the hex on the exit from the
+    # interface of the city.
+    if top_right_panel != null and is_instance_valid(top_right_panel):
+        top_right_panel.show()
     control_panel.show()
     _update_research_progress()
 
@@ -363,6 +378,8 @@ func _on_tech_popup_go_to_techs():
     city_ui.show_technologies_tab()
     city_ui.show()
     hud.hide()
+    _hide_status_bar_tooltips()
+    top_right_panel.hide()
     # The control panel of the hex is not needed while the interface of the city is open.
     control_panel.hide()
     apply_pause_state()
@@ -401,9 +418,9 @@ func apply_pause_state():
             or (tech_popup != null and tech_popup.visible) \
             or (era_dialog != null and era_dialog.visible) \
             or (_celebration_dialog != null and _celebration_dialog.visible)
-    # The tooltip of the breakdown of the treasury belongs to the interface of the map:
-    # it must not hang over a stopped world (the pause, the menu, the journal).
-    hide_map_treasury_tooltip()
+    # The breakdown tooltips of the status bar belong to the interface of the map:
+    # they must not hang over a stopped world (the pause, the menu, the journal).
+    _hide_status_bar_tooltips()
 
 # The journal is a window over the map: opening it stops the simulation, because the
 # player is reading, not playing. The pause flag itself is recomputed, not written: the

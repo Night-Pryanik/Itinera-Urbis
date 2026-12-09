@@ -71,19 +71,16 @@ func _run() -> void:
         "main_map._load_settings() read show_fps = false (got: %s)" % main_map.show_fps, state)
     check(main_map.fps_label != null and not main_map.fps_label.visible,
         "the FPS label is hidden at the map start", state)
-    var hidden_panel_width: float = main_map.top_right_panel.size.x
-
     seed_cfg = ConfigFile.new()
     seed_cfg.set_value("interface", "show_fps", true)
     check(seed_cfg.save("user://settings.cfg") == OK, "FPS settings fixture saved", state)
     main_map.apply_settings()
     check(main_map.show_fps and main_map.fps_label.visible,
         "apply_settings() shows the FPS label again", state)
-    # Showing a child queues a container layout update.
     await process_frame
-    check(main_map.top_right_panel.size.x > hidden_panel_width,
-        "the panel grows to make room for the counter (%.1f -> %.1f)"
-            % [hidden_panel_width, main_map.top_right_panel.size.x], state)
+    var bar_rect: Rect2 = main_map.top_right_panel.get_global_rect()
+    check(bar_rect.has_point(main_map.fps_label.get_global_rect().get_center()),
+        "the FPS label lies inside the status bar", state)
 
     # --- 3. The counter, the Menu button and the panel ---
     main_map.fps_label._refresh()
@@ -97,9 +94,9 @@ func _run() -> void:
 
     var view_width: float = get_root().get_visible_rect().size.x
     var panel_rect: Rect2 = main_map.top_right_panel.get_global_rect()
-    check(absf(panel_rect.end.x - (view_width - main_map.TOP_RIGHT_MARGIN)) < 1.0,
-        "the top right panel hugs the right edge (end: %.1f, expected: %.1f)"
-            % [panel_rect.end.x, view_width - main_map.TOP_RIGHT_MARGIN], state)
+    check(absf(panel_rect.position.x) < 1.0 and absf(panel_rect.size.x - view_width) < 1.0,
+        "the status bar spans the whole top (x: %.1f, width: %.1f of %.1f)"
+            % [panel_rect.position.x, panel_rect.size.x, view_width], state)
 
     _finish(main_map, state)
 

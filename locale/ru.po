@@ -192,6 +192,12 @@ msgstr "%.1f сек"
 msgid "%.2f sec"
 msgstr "%.2f сек"
 
+msgid "%d  +%s/s"
+msgstr "%d  +%s/сек"
+
+msgid "%d  -%s/s"
+msgstr "%d  -%s/сек"
+
 msgid "%d / %.1f sec"
 msgstr "%d / %.1f сек"
 
@@ -218,6 +224,9 @@ msgstr "%d из %d ед. ещё в пути: они вернутся на скл
 
 msgid "%d px/s"
 msgstr "%d пикс/с"
+
+msgid "%d s"
+msgstr "%d с"
 
 msgid "%d sec"
 msgstr "%d сек"
@@ -1290,6 +1299,9 @@ msgstr "Включена"
 msgid "Encyclopedia"
 msgstr "Энциклопедия"
 
+msgid "Enough food for a new citizen (%d)"
+msgstr "Хватает еды для нового жителя (%d)"
+
 msgid "Entertainment"
 msgstr "Развлечения"
 
@@ -1398,6 +1410,9 @@ msgstr "Потребление еды включено: жители снова 
 msgid "Food is not affected"
 msgstr "Еда не затронута"
 
+msgid "Food: %d [+%.1f%s / -%.1f%s]"
+msgstr "Еда: %d [+%.1f%s / -%.1f%s]"
+
 msgid "Food: %d [+%d%s / -%d%s]"
 msgstr "Еда: %d [+%d%s / -%d%s]"
 
@@ -1415,6 +1430,9 @@ msgstr "Основание городов..."
 
 msgid "Frame rate limit"
 msgstr "Ограничение частоты кадров"
+
+msgid "Free citizens: %d"
+msgstr "Свободные граждане: %d"
 
 msgid "Fresh water"
 msgstr "Пресная вода"
@@ -1502,6 +1520,9 @@ msgstr "Счастье"
 
 msgid "Happiness and Entertainment"
 msgstr "Счастье и развлечения"
+
+msgid "Happiness: %d / %d"
+msgstr "Счастье: %d / %d"
 
 msgid "Harbor"
 msgstr "Пристань"
@@ -1944,6 +1965,9 @@ msgstr "Не хватает монет на содержание (%d не опл
 msgid "Not enough coins in the treasury! Need %d, treasury has %d"
 msgstr "Недостаточно монет в казне! Нужно %d, в казне %d"
 
+msgid "Not enough food for a new citizen (%d)"
+msgstr "Не хватает еды для нового жителя (%d)"
+
 msgid "Not enough livestock: %d heads of %s are needed to start a herd"
 msgstr "Недостаточно скота: для закладки стада нужно %d голов — %s"
 
@@ -2096,9 +2120,6 @@ msgstr "Население: %d. Выберите специализацию — 
 
 msgid "Population: 1"
 msgstr "Население: 1"
-
-msgid "Population: 50"
-msgstr "Население: 50"
 
 msgid "Postpone"
 msgstr "Отложить выбор"

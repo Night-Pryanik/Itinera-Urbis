@@ -320,11 +320,12 @@ func _run() -> void:
     var flow_text: String = city.get_treasury_flow_text()
     check(flow_text.contains("[+") and flow_text.contains("≈]"),
             "the treasury dynamics must look like [+X≈ / -Y≈], got \"%s\"" % flow_text, state)
-    var hud_label = main_map.hud.get_node_or_null("VBoxContainer/TreasuryLabel")
-    check(hud_label != null, "the treasury label in the HUD was not found", state)
+    var hud_label = main_map.top_right_panel.get_node_or_null(
+            "StatusBarBox/SegmentsBox/SegmentTreasury/Value")
+    check(hud_label != null, "the treasury segment in the status bar was not found", state)
     if hud_label != null:
-        check(hud_label.text == "Treasury: %s %s" % [_money(str(city.treasury)), flow_text],
-                "the HUD must show \"Treasury: N %s\", got \"%s\"" % [flow_text, hud_label.text], state)
+        check(hud_label.text == "%d  %s" % [city.treasury, flow_text],
+                "the status bar must show \"N %s\", got \"%s\"" % [flow_text, hud_label.text], state)
     # The city top bar is updated from city_ui._update_food_label — we call it
     # directly (in the test the city interface is not open, the tick path will not fire).
     main_map.city_ui._update_food_label()
@@ -334,11 +335,12 @@ func _run() -> void:
         check(city_treasury_label.text == "Treasury: %s %s" % [_money(str(city.treasury)), flow_text],
                 "the top bar must show \"Treasury: N %s\", got \"%s\""
                         % [flow_text, city_treasury_label.text], state)
-    # Fitting the HUD size to a long row: the panel must not be narrower than the label,
-    # otherwise the text will spill onto the map, and hovering the "tail" of the row will not work.
-    check(main_map.hud.size.x >= hud_label.get_combined_minimum_size().x,
-            "the HUD width (%d) must cover the treasury label (%d)"
-                    % [main_map.hud.size.x, hud_label.get_combined_minimum_size().x], state)
+    # The treasury segment of the status bar keeps a width of its own; the strip spans
+    # the whole top of the screen, so a long row does not spill onto the map.
+    var treasury_segment = main_map.top_right_panel.get_node_or_null(
+            "StatusBarBox/SegmentsBox/SegmentTreasury")
+    check(treasury_segment != null and treasury_segment.get_global_rect().size.x > 0.0,
+            "the treasury segment of the status bar lays out", state)
     # The tax income must reach the dynamics: in this tick
     # base_tax × 3 was collected, window 3 sec → base_tax / sec.
     check(float(flow.get("income", 0.0)) > 0.0,

@@ -270,11 +270,6 @@ var show_clock: bool = true
 # interface/show_fps in user://settings.cfg, on by default).
 var show_fps: bool = true
 
-# The top right panel is anchored to the right edge of the screen with this margin.
-const TOP_RIGHT_MARGIN := 40.0
-# The panel is never lower than the buttons of the scene.
-const TOP_RIGHT_PANEL_MIN_HEIGHT := 31.0
-
 # The last "era" of the display on which the HUD label of the treasury has been updated.
 # The tick path (city_updated → _on_city_data_updated) redraws the label
 # only when the era has changed — synchronously with the other places which
@@ -328,12 +323,11 @@ const MAP_TOOLTIP_LEAVE_GRACE: float = 0.35
 @onready var city_button = $HUD/VBoxContainer/CityButton
 @onready var expansion_button = $HUD/VBoxContainer/ExpansionButton
 @onready var journal_button = $HUD/VBoxContainer/JournalButton
-@onready var menu_button = $TopRightLayer/TopRightPanel/TopRightBox/MenuButton
-@onready var pause_button = $TopRightLayer/TopRightPanel/TopRightBox/PauseButton
-@onready var clock_label = $TopRightLayer/TopRightPanel/TopRightBox/ClockLabel
-@onready var fps_label = $TopRightLayer/TopRightPanel/TopRightBox/FpsLabel
+@onready var menu_button = $TopRightLayer/TopRightPanel/StatusBarBox/TopRightBox/MenuButton
+@onready var pause_button = $TopRightLayer/TopRightPanel/StatusBarBox/TopRightBox/PauseButton
+@onready var clock_label = $TopRightLayer/TopRightPanel/StatusBarBox/TopRightBox/ClockLabel
+@onready var fps_label = $TopRightLayer/TopRightPanel/StatusBarBox/TopRightBox/FpsLabel
 @onready var top_right_panel = $TopRightLayer/TopRightPanel
-@onready var top_right_box = $TopRightLayer/TopRightPanel/TopRightBox
 @onready var pause_menu = $PauseMenu
 @onready var build_manager = $BuildManager
 @onready var map_renderer = $MapRenderer

@@ -220,6 +220,8 @@ func _on_research_hud_button_pressed():
     city_ui.show_technologies_tab()
     city_ui.show()
     hud.hide()
+    _hide_status_bar_tooltips()
+    top_right_panel.hide()
     # The control panel of the hex is not needed while the interface of the city is open.
     control_panel.hide()
 
@@ -321,6 +323,7 @@ func _on_locale_changed(_locale: String) -> void:
     _update_research_progress()
     _update_population_hud()
     _update_treasury_hud()
+    _update_happiness_hud()
     _update_era_label()
     map_renderer.queue_redraw()
 
@@ -336,9 +339,32 @@ func _on_maintenance_shortfall(missed: int) -> void:
         hud.show_message(tr("Not enough coins for the upkeep (%d unpaid)! Grow the population or demolish a building/improvement.") % missed, GameData.HUD_MESSAGE_IMPORTANT)
 
 func _update_population_hud():
-    var pop_label = hud.get_node_or_null("VBoxContainer/PopulationLabel")
-    if pop_label:
-        pop_label.text = tr("Population: %d") % CityData.total_population
+    if top_right_panel != null and is_instance_valid(top_right_panel) \
+            and top_right_panel.has_method("update_population"):
+        top_right_panel.update_population(CityData.total_population, CityData.idle_population)
+
+func _update_happiness_hud():
+    if top_right_panel != null and is_instance_valid(top_right_panel) \
+            and top_right_panel.has_method("update_happiness"):
+        top_right_panel.update_happiness()
+
+# The city window is open: the status bar and its readouts are not part of the
+# window, and the map tooltips must not hover over it.
+func is_city_ui_visible() -> bool:
+    return city_ui != null and is_instance_valid(city_ui) and city_ui.visible
+
+# The hover delay of the breakdown tooltips of the status bar: the same rhythm as
+# the treasury tooltip of the HUD.
+func get_hover_delay() -> float:
+    return building_detail_delay
+
+func _hide_status_bar_tooltips():
+    # The breakdown tooltips belong to the interface of the map: they must not hang
+    # over the city window, the pause or the journal.
+    hide_map_treasury_tooltip()
+    if top_right_panel != null and is_instance_valid(top_right_panel) \
+            and top_right_panel.has_method("hide_all_tooltips"):
+        top_right_panel.hide_all_tooltips()
 
 # Updates the label of the treasury in the HUD (below the block of the game time). It is called
 # from _ready (the start/loading), from apply_settings (a change of the interval) and from
@@ -348,21 +374,11 @@ func _update_population_hud():
 # the label and the tooltip show one value, without "running ahead" by 1+ ticks.
 func _update_treasury_hud():
     _displayed_treasury = CityData.treasury
-    var treasury_label = hud.get_node_or_null("VBoxContainer/TreasuryLabel")
-    if treasury_label:
-        # The dynamics of the profit/expense — the same fact as in the tooltip of the breakdown
-        # (CityData.get_treasury_flow_text), but per second. It is counted at the same
-        # rate of the update as the balance, — the numbers do not flicker every tick.
-        treasury_label.text = tr("Treasury: %s %s") % [
-            UiHelpers.money(str(_displayed_treasury)), CityData.get_treasury_flow_text()
-        ]
-        # The panel of the HUD in the scene is of a fixed width, and the row grows together with
-        # balance — we recalculate the width under the new text, otherwise a long row
-        # would crawl out onto the map and the hover on the "tail" would stop working.
-        if hud.has_method("refresh_size"):
-            hud.refresh_size()
+    if top_right_panel != null and is_instance_valid(top_right_panel) \
+            and top_right_panel.has_method("update_treasury"):
+        top_right_panel.update_treasury(_displayed_treasury)
 
-# The wall clock in the top right corner of the HUD: the real local time, HH:MM.
+# The wall clock in the right cluster of the status bar: the real local time, HH:MM.
 # The visibility follows the setting "Interface → Show clock"; the text is set by the
 # timer created in _setup_clock (it keeps ticking while the tree is paused).
 func _setup_clock() -> void:
@@ -384,30 +400,12 @@ func _apply_clock_visibility() -> void:
             # The label comes back with the text of the scene ("00:00"): the timer would
             # fix it within a second, but the player should see the real time at once.
             _update_clock()
-    _fit_top_right_panel()
 
 # The visibility of the frame rate counter follows the setting
 # "Interface → Show FPS counter".
 func _apply_fps_visibility() -> void:
     if fps_label:
         fps_label.visible = show_fps
-    _fit_top_right_panel()
-
-# The top right panel is anchored to the right edge and takes the size of its
-# contents. A fixed width would either leave an empty strip over the map (the
-# panel blocks the map hover under it) or cut the buttons off, as the font is a
-# setting of the player.
-func _fit_top_right_panel() -> void:
-    if not top_right_box or not top_right_panel:
-        return
-    var content: Vector2 = top_right_box.get_combined_minimum_size()
-    var panel_size := Vector2(
-        ceilf(content.x), maxf(content.y, TOP_RIGHT_PANEL_MIN_HEIGHT))
-    # The offsets are set directly: both anchors of the panel sit on the right edge,
-    # and position is measured from the left of the viewport, not from the anchor.
-    top_right_panel.offset_left = -TOP_RIGHT_MARGIN - panel_size.x
-    top_right_panel.offset_right = -TOP_RIGHT_MARGIN
-    top_right_panel.offset_bottom = panel_size.y
 
 func _update_clock() -> void:
     if not clock_label or not clock_label.visible:
@@ -441,16 +439,19 @@ func _setup_hud_tooltip_layer():
     _map_ui_helpers.setup(host, null)
     layer.add_child(_map_ui_helpers)
 
-# The cursor is now over the label of the treasury of the HUD — exactly and only this starts
-# the hover timer of "sticking" the tooltip of the breakdown. If the HUD is hidden (the interface of the
-# city is open), the label is not considered hovered, even if its rectangle coincided with
-# the position of the cursor.
+# The cursor is now over the treasury segment of the status bar — exactly and only this
+# starts the hover timer of "sticking" the tooltip of the breakdown. If the bar is hidden or
+# the city window is open (the window has its own treasury), the segment is not considered
+# hovered, even if its rectangle coincided with the position of the cursor.
 func _is_treasury_label_hovered(mouse_pos: Vector2) -> bool:
-    if not (hud and is_instance_valid(hud)) or not hud.visible:
+    if is_city_ui_visible():
         return false
-    var treasury_label = hud.get_node_or_null("VBoxContainer/TreasuryLabel")
-    return is_instance_valid(treasury_label) \
-        and treasury_label.get_global_rect().has_point(mouse_pos)
+    if top_right_panel == null or not is_instance_valid(top_right_panel) \
+            or not top_right_panel.visible:
+        return false
+    if top_right_panel.has_method("segment_global_rect"):
+        return top_right_panel.segment_global_rect("treasury").has_point(mouse_pos)
+    return false
 
 # Returns true, if the cursor is now over the label of the treasury or over the active
 # (including "stuck") tooltip of the breakdown (this is needed, so that on the transition of the
@@ -516,15 +517,24 @@ func _show_treasury_tooltip(mouse_pos: Vector2, keep_position: bool = false) -> 
 func _process_treasury_tooltip(delta: float) -> void:
     _update_treasury_tooltip(delta, get_viewport().get_mouse_position())
 
+# The per-frame polling of the breakdown tooltips of the status bar. It is called
+# from main_map._process and from the active pause (world stands still, the
+# interface lives) — the same forwarding as the treasury tooltip.
+func _process_tooltips(delta: float) -> void:
+    if top_right_panel != null and is_instance_valid(top_right_panel) \
+            and top_right_panel.has_method("_process_tooltips"):
+        top_right_panel._process_tooltips(delta, get_viewport().get_mouse_position())
+
 # The state machine of the tooltip of the breakdown of the treasury. The position of the
 # cursor is a parameter and is not read from the viewport here: the test must be able to
 # put the cursor where it needs it.
 func _update_treasury_tooltip(delta: float, mouse_pos: Vector2) -> void:
-    # The HUD is hidden while the interface of the city is open, and the menu of the pause
-    # covers the screen: the tooltip of the label has no place over them, and it must not
+    # The city window has its own treasury and its own tooltip, and the menu of the pause
+    # covers the screen: the tooltip of the segment has no place over them, and it must not
     # hang there.
-    if not (hud and is_instance_valid(hud)) or not hud.visible \
-            or (pause_menu != null and pause_menu.visible):
+    if not (top_right_panel and is_instance_valid(top_right_panel)) or not top_right_panel.visible \
+            or (pause_menu != null and pause_menu.visible) \
+            or is_city_ui_visible():
         hide_map_treasury_tooltip()
         return
     var hovered_treasury := _is_treasury_hovered(mouse_pos)
@@ -566,6 +576,7 @@ func _on_city_data_updated():
     if CityData.resource_display_due(_treasury_display_epoch):
         _treasury_display_epoch = CityData.resource_display_epoch
         _update_treasury_hud()
+        _update_happiness_hud()
         # On a change of the era we update the open tooltip of the breakdown of the treasury with the fresh
         # data (the planned income is recalculated, the snapshot of the expenses is updated). This is
         # a "live" update — the player sees the actual numbers while the cursor is on the

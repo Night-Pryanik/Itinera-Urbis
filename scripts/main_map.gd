@@ -371,7 +371,7 @@ func _ready():
     city_ui.set_building_detail_delay(building_detail_delay)
     hud.set_message_duration(hud_message_duration)
     _setup_clock()
-    top_right_box.minimum_size_changed.connect(_fit_top_right_panel)
+    top_right_panel.setup(self)
     _apply_fps_visibility()
     CityData.set_resource_display_interval(resource_display_interval)
     # The planned consumption on the tab "Resources" (the tooltip and the dynamics "≈") is counted
@@ -404,6 +404,7 @@ func _ready():
 
     _update_population_hud()
     _update_treasury_hud()
+    _update_happiness_hud()
 
     city_ui.closed.connect(_on_city_ui_close)
     # The "Trade partners" column asked to show a town: the city window is closed and the map is
@@ -626,10 +627,10 @@ func _process(delta):
     # not go — the interval is counted in the game time (see CityData).
     CityData.tick_resource_display(delta)
 
-    # The tooltip of the breakdown of the treasury by the sources of income/expense: polling + the sticking
-    # (the logic repeats city_ui.gd — there the same thing for the tooltip over
-    # TopFoodLabel; a single rhythm, a single delay building_detail_delay).
-    _process_treasury_tooltip(delta)
+    # The breakdown tooltips of the status bar: the treasury (by the sources of
+    # income/expense) and the segments of population and happiness. Polling + the
+    # sticking; a single rhythm, a single delay building_detail_delay.
+    _process_tooltips(delta)
 
     # The tick of the simulation of the towns: every discovered town adds its per-tick
     # rate to its warehouse. It runs on its OWN clock, several times slower than the

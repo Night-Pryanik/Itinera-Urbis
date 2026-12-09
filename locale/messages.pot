@@ -195,6 +195,12 @@ msgstr ""
 msgid "%.2f sec"
 msgstr ""
 
+msgid "%d  +%s/s"
+msgstr ""
+
+msgid "%d  -%s/s"
+msgstr ""
+
 msgid "%d / %.1f sec"
 msgstr ""
 
@@ -220,6 +226,9 @@ msgid "%d of the %d units are still on the way: they go back into the warehouse 
 msgstr ""
 
 msgid "%d px/s"
+msgstr ""
+
+msgid "%d s"
 msgstr ""
 
 msgid "%d sec"
@@ -1293,6 +1302,9 @@ msgstr ""
 msgid "Encyclopedia"
 msgstr ""
 
+msgid "Enough food for a new citizen (%d)"
+msgstr ""
+
 msgid "Entertainment"
 msgstr ""
 
@@ -1401,6 +1413,9 @@ msgstr ""
 msgid "Food is not affected"
 msgstr ""
 
+msgid "Food: %d [+%.1f%s / -%.1f%s]"
+msgstr ""
+
 msgid "Food: %d [+%d%s / -%d%s]"
 msgstr ""
 
@@ -1417,6 +1432,9 @@ msgid "Founding towns..."
 msgstr ""
 
 msgid "Frame rate limit"
+msgstr ""
+
+msgid "Free citizens: %d"
 msgstr ""
 
 msgid "Fresh water"
@@ -1504,6 +1522,9 @@ msgid "Happiness"
 msgstr ""
 
 msgid "Happiness and Entertainment"
+msgstr ""
+
+msgid "Happiness: %d / %d"
 msgstr ""
 
 msgid "Harbor"
@@ -1947,6 +1968,9 @@ msgstr ""
 msgid "Not enough coins in the treasury! Need %d, treasury has %d"
 msgstr ""
 
+msgid "Not enough food for a new citizen (%d)"
+msgstr ""
+
 msgid "Not enough livestock: %d heads of %s are needed to start a herd"
 msgstr ""
 
@@ -2098,9 +2122,6 @@ msgid "Population: %d. Choose a specialization — the choice is permanent."
 msgstr ""
 
 msgid "Population: 1"
-msgstr ""
-
-msgid "Population: 50"
 msgstr ""
 
 msgid "Postpone"

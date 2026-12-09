@@ -22,6 +22,7 @@
 [ext_resource type="Script" path="res://scripts/fps_counter.gd" id="19_fpscnt"]
 [ext_resource type="Script" path="res://scripts/map_highlight_layer.gd" id="20_hilayer"]
 [ext_resource type="Script" path="res://scripts/improvement_state_layer.gd" id="21_implayer"]
+[ext_resource type="Script" path="res://scripts/main_map/status_bar.gd" id="22_statusbar"]
 
 [node name="MainMap" type="Node2D" unique_id=1469125025]
 script = ExtResource("1_5hgy3")
@@ -45,6 +46,7 @@ visible = false
 visible = false
 
 [node name="HUD" type="Panel" parent="." unique_id=1988910692]
+offset_top = 36.0
 offset_right = 184.0
 offset_bottom = 165.0
 theme_type_variation = &"SurfaceVeil"
@@ -60,21 +62,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 4
 
-[node name="PopulationLabel" type="Label" parent="HUD/VBoxContainer" unique_id=448761200]
-layout_mode = 2
-text = "Population: 50"
-
 [node name="YearLabel" type="Label" parent="HUD/VBoxContainer" unique_id=1082760423]
 layout_mode = 2
-
-[node name="TreasuryLabel" type="RichTextLabel" parent="HUD/VBoxContainer" unique_id=448771777]
-layout_mode = 2
-mouse_filter = 2
-bbcode_enabled = true
-text = "Treasury: 0"
-fit_content = true
-scroll_active = false
-autowrap_mode = 0
 
 [node name="CityButton" type="Button" parent="HUD/VBoxContainer" unique_id=964408477]
 layout_mode = 2
@@ -115,42 +104,55 @@ autowrap_mode = 2
 [node name="TopRightLayer" type="CanvasLayer" parent="." unique_id=2000000002]
 layer = 0
 
-[node name="TopRightPanel" type="Control" parent="TopRightLayer" unique_id=2000000003]
-self_modulate = Color(1, 1, 1, 0)
-anchors_preset = 1
-anchor_left = 1.0
+[node name="TopRightPanel" type="Panel" parent="TopRightLayer" unique_id=2000000003]
 anchor_right = 1.0
-offset_left = -252.0
-offset_right = -40.0
-offset_bottom = 31.0
-grow_horizontal = 0
+offset_bottom = 36.0
 mouse_filter = 2
+script = ExtResource("22_statusbar")
 
-[node name="TopRightBox" type="HBoxContainer" parent="TopRightLayer/TopRightPanel" unique_id=2000000005]
+[node name="StatusBarBox" type="HBoxContainer" parent="TopRightLayer/TopRightPanel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = 1.0
+offset_left = 6.0
+offset_top = 2.0
+offset_right = -6.0
+offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 8
+mouse_filter = 2
+
+[node name="SegmentsBox" type="HBoxContainer" parent="TopRightLayer/TopRightPanel/StatusBarBox"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Spacer" type="Control" parent="TopRightLayer/TopRightPanel/StatusBarBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="TopRightBox" type="HBoxContainer" parent="TopRightLayer/TopRightPanel/StatusBarBox"]
+layout_mode = 2
+size_flags_vertical = 4
 theme_override_constants/separation = 4
 
-[node name="ClockLabel" type="Label" parent="TopRightLayer/TopRightPanel/TopRightBox" unique_id=2000000007]
+[node name="ClockLabel" type="Label" parent="TopRightLayer/TopRightPanel/StatusBarBox/TopRightBox" unique_id=2000000007]
 custom_minimum_size = Vector2(48, 0)
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
 text = "00:00"
 
-[node name="PauseButton" type="Button" parent="TopRightLayer/TopRightPanel/TopRightBox" unique_id=2000000006]
+[node name="PauseButton" type="Button" parent="TopRightLayer/TopRightPanel/StatusBarBox/TopRightBox" unique_id=2000000006]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 size_flags_vertical = 4
 tooltip_text = "Stop the simulation. Your actions are queued until you resume it (SPACE)"
 expand_icon = true
 
-[node name="FpsLabel" type="Label" parent="TopRightLayer/TopRightPanel/TopRightBox"]
+[node name="FpsLabel" type="Label" parent="TopRightLayer/TopRightPanel/StatusBarBox/TopRightBox"]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -158,7 +160,7 @@ theme_override_constants/outline_size = 5
 text = "FPS: 60"
 script = ExtResource("19_fpscnt")
 
-[node name="MenuButton" type="Button" parent="TopRightLayer/TopRightPanel/TopRightBox" unique_id=2000000004]
+[node name="MenuButton" type="Button" parent="TopRightLayer/TopRightPanel/StatusBarBox/TopRightBox" unique_id=2000000004]
 layout_mode = 2
 text = "Menu"
 
