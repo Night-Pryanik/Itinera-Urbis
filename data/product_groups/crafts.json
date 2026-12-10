@@ -332,13 +332,14 @@
     },
     {
       // The coloured tesserae of a mosaic: opaque smalt, coloured glass and enameled glass
-      // beside the hard decorative stones. Inlaid into wet plaster, they make the wall
-      // pictures of the city.
+      // beside the stones, gems and shell. The lazurite is the game's lapis lazuli. Inlaid
+      // into wet plaster, they make the wall pictures of the city.
       "id": "tesserae",
       "name": "Tesserae",
       "products": [
         "smalt", "violet_glass", "copper_ruby_glass", "gold_ruby_glass", "stemalit", "opal_glass",
-        "nephrite", "porphyry", "obsidian", "alabaster"
+        "marble", "granite", "porphyry", "basalt", "alabaster", "soapstone", "obsidian",
+        "nephrite", "labradorite", "lazurite_ore", "amethyst", "opal", "pearl", "coral"
       ]
     },
     {
