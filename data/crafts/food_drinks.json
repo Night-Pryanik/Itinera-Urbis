@@ -61,11 +61,13 @@
     {
       // The prestige good of the chocolate line. The confectioner's house of the city must already
       // know how to make chocolate at all: the brand is a way of making it, not another building.
+      // The additions of the base recipe are open to it as well.
       "id": "branded_chocolate",
       "name": "Branded Chocolate",
       "produced_in": [ "confectioner_house" ],
       "resources": [ { "cocoa": 20 }, { "@sweeteners": 10 } ],
       "result": { "branded_chocolate": 10 },
+      "extra_kinds": [ "milk", "fruit", "nut" ],
       "time": 10.0,
       "unlock_tech": "confectionery",
       "description": "Makes chocolate that carries the name of the city."
