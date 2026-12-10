@@ -133,6 +133,8 @@ func _run() -> void:
                 "the variants of \"%s\" share one row (got %d)"
                         % [name, _rows_with_text(list, name).size()], state)
 
+    _check_resource_descriptions(state, panel, list, gdata)
+
     column.get_child(1).pressed.emit()
     check(str(title.text) == tr("Products"),
             "the caption follows the chosen section (got \"%s\")" % str(title.text), state)
@@ -532,6 +534,138 @@ func _check_technology_description(state: Dictionary, panel: Control, list: VBox
     check(str(labels[3].text).contains(tr("Historical essay:"))
             and str(labels[3].text).contains(str(tech_record.get("flavor", ""))),
             "the historical note comes from the technology data", state)
+
+# A resource page reads its numbers from the record of the deposit. The common blocks are the
+# price, the reveal and extraction technologies, the developing improvement, the produced goods
+# and the appearing terrains. Animals and plants add the breeding terrains; animals also add the
+# feed consumption and the time to maturity.
+func _check_resource_descriptions(state: Dictionary, panel: Control, list: VBoxContainer, gdata) -> void:
+    # An animal (Cattle): every common block plus breeding terrains, feed and maturity.
+    var cattle_name := str(gdata.get_product_name("cows"))
+    var cattle := _row_with_text(list, cattle_name)
+    check(cattle != null, "the resources section lists the cattle", state)
+    if cattle == null:
+        return
+    cattle.pressed.emit()
+    var box := panel.get_node_or_null(
+            "Body/DetailColumn/DescriptionScroll/Description") as VBoxContainer
+    if box == null:
+        return
+    check(box.get_child_count() == 18,
+            "nine blocks of the animal are divided by hairlines (got %d)"
+                    % box.get_child_count(), state)
+    var separators := 0
+    for child in box.get_children():
+        if child is ColorRect:
+            separators += 1
+    check(separators == 9, "a hairline stands before every block of the animal (got %d)"
+            % separators, state)
+    var labels := _rich_labels(box)
+    check(labels.size() == 8, "the animal page has eight titled blocks (got %d)"
+            % labels.size(), state)
+    if labels.size() < 8:
+        return
+    check(str(labels[0].text).contains(tr("Price:")),
+            "the price is titled", state)
+    check(str(labels[1].text).contains("—"),
+            "an animal with no reveal technology is shown with a dash", state)
+    check(str(labels[2].text).contains("[url=technologies:animal_husbandry]"),
+            "the extraction technology of the animal is a link", state)
+    check(str(labels[3].text).contains("[url=improvements:pasture]"),
+            "the developing improvement of the animal is a link", state)
+    check(box.get_node_or_null("ProducesRow") != null,
+            "the produced goods stand in a wrapping row", state)
+    check(_find_rich(box, "[url=products:raw_milk]") != null,
+            "a produced good is a link to the products section", state)
+    check(str(labels[4].text).contains(tr("Appears on terrain:")),
+            "the appearing terrains are titled", state)
+    check(str(labels[5].text).contains(tr("Can be raised on terrain:")),
+            "the breeding terrains are titled", state)
+    check(str(labels[6].text).contains(tr("Feed consumption:")),
+            "the feed consumption is titled", state)
+    check(str(labels[7].text).contains(tr("Time to maturity:")),
+            "the time to maturity is titled", state)
+
+    # A mineral (Coal): the common blocks only, with the reveal technology.
+    var coal_name := str(gdata.get_product_name("coal_deposit"))
+    var coal := _row_with_text(list, coal_name)
+    check(coal != null, "the resources section lists the coal", state)
+    if coal == null:
+        return
+    coal.pressed.emit()
+    check(box.get_child_count() == 12,
+            "six blocks of the mineral are divided by hairlines (got %d)"
+                    % box.get_child_count(), state)
+    labels = _rich_labels(box)
+    check(labels.size() == 5, "the mineral page has five titled blocks (got %d)"
+            % labels.size(), state)
+    if labels.size() < 5:
+        return
+    check(str(labels[1].text).contains("[url=technologies:coal_mining]"),
+            "the reveal technology of the mineral is a link", state)
+    check(str(labels[3].text).contains("[url=improvements:mine]"),
+            "the developing improvement of the mineral is a link", state)
+    check(_find_rich(box, "[url=products:coal]") != null,
+            "the produced good of the mineral is a link", state)
+    var all_text := ""
+    for label in labels:
+        all_text += str(label.text)
+    check(not all_text.contains(tr("Can be raised on terrain:")),
+            "a mineral has no breeding terrains", state)
+    check(not all_text.contains(tr("Feed consumption:")),
+            "a mineral has no feed consumption", state)
+
+    # A plant (Wheat): the common blocks plus the breeding terrains, no feed or maturity.
+    var wheat_name := str(gdata.get_product_name("wheat_field"))
+    var wheat := _row_with_text(list, wheat_name)
+    check(wheat != null, "the resources section lists the wheat", state)
+    if wheat == null:
+        return
+    wheat.pressed.emit()
+    check(box.get_child_count() == 14,
+            "seven blocks of the plant are divided by hairlines (got %d)"
+                    % box.get_child_count(), state)
+    labels = _rich_labels(box)
+    check(labels.size() == 6, "the plant page has six titled blocks (got %d)"
+            % labels.size(), state)
+    if labels.size() < 6:
+        return
+    check(str(labels[5].text).contains(tr("Can be raised on terrain:")),
+            "the breeding terrains of the plant are titled", state)
+    all_text = ""
+    for label in labels:
+        all_text += str(label.text)
+    check(not all_text.contains(tr("Feed consumption:")),
+            "a plant has no feed consumption", state)
+
+    # A non-breedable animal (Fish) cannot be raised: its breeding block is a dash.
+    var fish_name := str(gdata.get_product_name("freshwater_fish"))
+    var fish := _row_with_text(list, fish_name)
+    if fish != null:
+        fish.pressed.emit()
+        labels = _rich_labels(box)
+        var breed_label: RichTextLabel = null
+        for label in labels:
+            if str(label.text).contains(tr("Can be raised on terrain:")):
+                breed_label = label
+                break
+        check(breed_label != null and str(breed_label.text).contains("—"),
+                "a non-breedable animal shows a dash for the breeding terrains", state)
+
+    # A breeding site that needs a terrain and a cover is shown as the pair (grapes:
+    # sandy/rocky desert + oasis).
+    var grapes_name := str(gdata.get_product_name("grapes_plant"))
+    var grapes := _row_with_text(list, grapes_name)
+    if grapes != null:
+        grapes.pressed.emit()
+        labels = _rich_labels(box)
+        var grapes_breed: RichTextLabel = null
+        for label in labels:
+            if str(label.text).contains(tr("Can be raised on terrain:")):
+                grapes_breed = label
+                break
+        check(grapes_breed != null and str(grapes_breed.text).contains(" + "),
+                "a breeding site of terrain and cover is shown as a combination", state)
 
 func _check_authored_links(state: Dictionary, city_ui, gdata) -> void:
     var tab = city_ui.encyclopedia_tab

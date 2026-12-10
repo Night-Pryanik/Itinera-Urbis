@@ -189,6 +189,9 @@ msgstr ""
 msgid "\"%s\" requires \"%s\", so it cannot be loaded before it."
 msgstr ""
 
+msgid "%.0f sec"
+msgstr ""
+
 msgid "%.1f sec"
 msgstr ""
 
@@ -570,6 +573,9 @@ msgstr ""
 msgid "Appearance"
 msgstr ""
 
+msgid "Appears on terrain:"
+msgstr ""
+
 msgid "Applying climate..."
 msgstr ""
 
@@ -760,6 +766,9 @@ msgid "By resource price"
 msgstr ""
 
 msgid "By town name"
+msgstr ""
+
+msgid "Can be raised on terrain:"
 msgstr ""
 
 msgid "Can be upgraded into:"
@@ -1251,6 +1260,9 @@ msgstr ""
 msgid "Destination: to the town \"%s\" itself, at the chosen level"
 msgstr ""
 
+msgid "Developed by improvement:"
+msgstr ""
+
 msgid "Disabled"
 msgstr ""
 
@@ -1362,6 +1374,9 @@ msgstr ""
 msgid "Extra production slots:"
 msgstr ""
 
+msgid "Extraction unlocked by technology:"
+msgstr ""
+
 msgid "Extremely high"
 msgstr ""
 
@@ -1386,6 +1401,9 @@ msgstr ""
 msgid "Fame group references a nonexistent goods group"
 msgstr ""
 
+msgid "Feed consumption:"
+msgstr ""
+
 msgid "Feed consumption: %d per sec"
 msgstr ""
 
@@ -1402,6 +1420,9 @@ msgid "Fill time: %.0f sec"
 msgstr ""
 
 msgid "Finalizing terrain..."
+msgstr ""
+
+msgid "Floodplain"
 msgstr ""
 
 msgid "Font"
@@ -1567,6 +1588,9 @@ msgid "Hide the editor"
 msgstr ""
 
 msgid "High"
+msgstr ""
+
+msgid "Hills"
 msgstr ""
 
 msgid "Historical background:"
@@ -1779,6 +1803,9 @@ msgstr ""
 msgid "Market ("
 msgstr ""
 
+msgid "Marsh"
+msgstr ""
+
 msgid "Matches the frames to the refresh rate of the monitor. Adaptive and mailbox modes depend on the driver and fall back when unsupported."
 msgstr ""
 
@@ -1822,6 +1849,9 @@ msgid "Mods: %s"
 msgstr ""
 
 msgid "Monitor native"
+msgstr ""
+
+msgid "Mountains"
 msgstr ""
 
 msgid "Move the mod down"
@@ -2107,6 +2137,9 @@ msgid "Pick a specialization to continue."
 msgstr ""
 
 msgid "Placing resources..."
+msgstr ""
+
+msgid "Plain"
 msgstr ""
 
 msgid "Plan: demand %s units/sec × price %s = %s coins/sec"
@@ -2430,6 +2463,9 @@ msgstr ""
 msgid "Return to main menu"
 msgstr ""
 
+msgid "Revealed on the map by technology:"
+msgstr ""
+
 msgid "Rivers"
 msgstr ""
 
@@ -2713,6 +2749,9 @@ msgid "Suggest another name"
 msgstr ""
 
 msgid "Supplies, dynamics and resource tooltips update at this interval (from 1 to 5 seconds). Simulation calculations run as usual, once per second."
+msgstr ""
+
+msgid "Swamps"
 msgstr ""
 
 msgid "System Language"
@@ -3121,6 +3160,9 @@ msgid "This spring is already connected to the city"
 msgstr ""
 
 msgid "Tile borders"
+msgstr ""
+
+msgid "Time to maturity:"
 msgstr ""
 
 msgid "Toggle using this product as food"

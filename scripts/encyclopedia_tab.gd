@@ -449,6 +449,9 @@ func _build_description(entry: Dictionary) -> void:
         if section == "technologies":
             _build_technology_description(id)
             return
+        if section == "resources":
+            _build_resource_description(id)
+            return
 
 # A concept takes its text from a locale/game_concepts_<code>.json file. Blank lines divide the
 # text into blocks; the article itself decides what goes into them (a list, a paragraph, headings).
@@ -502,6 +505,224 @@ func _build_technology_description(tech_id: String) -> void:
         history_text += "\n[color=%s]%s[/color]" % [
                 UI_THEME.color("text_muted").to_html(false), _authored_text(flavor)]
     _add_rich_block(history_text)
+
+# A resource page reads its numbers from the record of the deposit. The first six blocks are
+# common to every resource: the price, the technology that reveals the deposit on the map, the
+# technology that unlocks its extraction, the improvement that develops it, the products it
+# yields and the terrains it can appear on. Animals and plants add a block of the terrains they
+# can be raised on; animals add their feed consumption and their time to maturity as well.
+func _build_resource_description(res_id: String) -> void:
+    var record: Dictionary = GameData.raw_resources.get(res_id, {})
+    if record.is_empty():
+        return
+
+    _add_separator()
+    var price: Variant = record.get("price", null)
+    var price_value := "—"
+    if price != null:
+        price_value = UiHelpers.money(str(int(price)))
+    _add_labeled_block(tr("Price:"), price_value)
+
+    _add_separator()
+    _add_labeled_block(tr("Revealed on the map by technology:"),
+            _resource_tech_link(str(record.get("tech_reveal", ""))))
+
+    _add_separator()
+    _add_labeled_block(tr("Extraction unlocked by technology:"),
+            _resource_tech_link(str(record.get("tech_required", ""))))
+
+    _add_separator()
+    _add_labeled_block(tr("Developed by improvement:"), _resource_improvement_links(res_id))
+
+    _add_separator()
+    _add_produces_block(record)
+
+    _add_separator()
+    _add_labeled_block(tr("Appears on terrain:"),
+            ", ".join(_resource_terrain_names(record.get("allowed_terrain", []))))
+
+    var category := str(record.get("category", ""))
+    var is_animal := category == "animals"
+    var is_plant := category == "plants" or category == "aux_plants" \
+            or category == "technical_plants"
+
+    if is_animal or is_plant:
+        _add_separator()
+        var breeding_value := "—"
+        if bool(record.get("breedable", true)):
+            breeding_value = ", ".join(_resource_breeding_sites(record))
+        _add_labeled_block(tr("Can be raised on terrain:"), breeding_value)
+
+    if is_animal:
+        _add_separator()
+        _add_labeled_block(tr("Feed consumption:"), str(int(record.get("feed_consumption", 0))))
+        _add_separator()
+        _add_labeled_block(tr("Time to maturity:"),
+                tr("%.0f sec") % float(record.get("time_to_mature", 0.0)))
+
+# A technology the resource names is a link to its own page; an empty or unknown id has no page
+# and is shown as a dash instead.
+func _resource_tech_link(tech_id: String) -> String:
+    var name := _technology_name(tech_id)
+    if name == "":
+        return "—"
+    return _link(name, "technologies:" + tech_id)
+
+# The improvements that develop the resource (extract it or breed it). A one-off resource gathered
+# by a special action has none and is shown with a dash.
+func _resource_improvement_links(res_id: String) -> String:
+    var improved_by: Variant = GameData.raw_resources.get(res_id, {}).get("improved_by", null)
+    var ids: Array = []
+    if improved_by is Array:
+        for item in improved_by:
+            var imp_id := str(item)
+            if imp_id != "":
+                ids.append(imp_id)
+    elif improved_by != null:
+        var single := str(improved_by)
+        if single != "":
+            ids.append(single)
+    var links: Array = []
+    for imp_id in ids:
+        if GameData.improvements.has(imp_id):
+            links.append(_link(GameData.get_improvement_display_name(imp_id),
+                    "improvements:" + imp_id))
+    if links.is_empty():
+        return "—"
+    return ", ".join(links)
+
+# A reference of the data names a relief family ("plain" is every variety of the plain) or a
+# concrete terrain. A family has a label of its own; a concrete terrain takes the name the player
+# sees on the map.
+func _terrain_family_name(terrain_id: String) -> String:
+    match terrain_id:
+        "plain":
+            return tr("Plain")
+        "hill":
+            return tr("Hills")
+        "mountain":
+            return tr("Mountains")
+        "swamp":
+            return tr("Swamps")
+        "marsh":
+            return tr("Marsh")
+        "floodplain":
+            return tr("Floodplain")
+    return ""
+
+func _terrain_ref_name(ref) -> String:
+    var id := str(ref)
+    var name := _terrain_family_name(id)
+    if name == "":
+        name = GameData.terrain_display_name(id)
+    return name
+
+func _resource_terrain_names(refs) -> Array:
+    var out: Array = []
+    for ref in refs:
+        var name := _terrain_ref_name(ref)
+        if name != "" and not out.has(name):
+            out.append(name)
+    return out
+
+# The display name of a cover as the player reads it (the "oasis" of a desert site).
+func _cover_name(cover_id: String) -> String:
+    return str(GameData.covers.get(cover_id, {}).get("name", cover_id))
+
+# The sites the species can be raised on: the base terrains (allowed_terrain) plus the extra
+# sites the breeding field adds. The breeding field is an array of groups; a group is a set of
+# conditions of a hex, combined with AND. A site that needs both a terrain and a cover is shown
+# as the pair ("Sandy Desert + Oasis"), because raising there works only through the combination.
+func _resource_breeding_sites(record: Dictionary) -> Array:
+    var sites: Array = []
+    var base: Variant = record.get("allowed_terrain", [])
+    if base is Array:
+        for ref in base:
+            var name := _terrain_ref_name(ref)
+            if name != "" and not sites.has(name):
+                sites.append(name)
+    var breeding: Variant = record.get("breeding", [])
+    if breeding is Array:
+        for group in breeding:
+            if not (group is Array):
+                continue
+            var terrains: Array = []
+            var covers: Array = []
+            for condition in group:
+                if not (condition is Dictionary):
+                    continue
+                if condition.has("terrain"):
+                    var terrain: Variant = condition.get("terrain")
+                    var terrain_values: Array = []
+                    if terrain is Array:
+                        terrain_values = terrain
+                    else:
+                        terrain_values = [terrain]
+                    for item in terrain_values:
+                        var n := _terrain_ref_name(item)
+                        if n != "" and not terrains.has(n):
+                            terrains.append(n)
+                if condition.has("cover"):
+                    var cover: Variant = condition.get("cover")
+                    var cover_values: Array = []
+                    if cover is Array:
+                        cover_values = cover
+                    else:
+                        cover_values = [cover]
+                    for item in cover_values:
+                        var n := _cover_name(str(item))
+                        if n != "" and not covers.has(n):
+                            covers.append(n)
+            var combos: Array = []
+            if not terrains.is_empty() and not covers.is_empty():
+                for t in terrains:
+                    for c in covers:
+                        combos.append("%s + %s" % [t, c])
+            elif not terrains.is_empty():
+                combos = terrains
+            else:
+                combos = covers
+            for combo in combos:
+                if not sites.has(combo):
+                    sites.append(combo)
+    return sites
+
+# The products the resource yields when its improvement is built. The produced amount of a
+# product is a fixed number or a range (an array of two); a range is shown without an amount.
+func _add_produces_block(record: Dictionary) -> void:
+    var produces: Variant = record.get("produces", {})
+    var title := tr("Produces:")
+    if not (produces is Dictionary) or produces.is_empty():
+        _add_rich_block("[color=%s]%s[/color] —" % [
+                UI_THEME.color("text_secondary").to_html(false), _bbcode_escape(title)])
+        return
+    var row := HFlowContainer.new()
+    row.name = "ProducesRow"
+    row.add_theme_constant_override("h_separation", 0)
+    row.add_theme_constant_override("v_separation", 2)
+    var title_label := Label.new()
+    title_label.text = title + " "
+    title_label.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
+    title_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    row.add_child(title_label)
+    var index := 0
+    for pid in produces:
+        if index > 0:
+            var comma := Label.new()
+            comma.text = ", "
+            comma.mouse_filter = Control.MOUSE_FILTER_IGNORE
+            row.add_child(comma)
+        index += 1
+        var amount: Variant = produces[pid]
+        var scalar := amount is int or amount is float
+        var text := _link(GameData.get_product_name(str(pid)), "products:%s" % str(pid))
+        if scalar and int(amount) > 0:
+            text += _bbcode_escape(tr(" x%d") % int(amount))
+        var link := _make_rich_text(text)
+        link.autowrap_mode = TextServer.AUTOWRAP_OFF
+        link.size_flags_horizontal = 0
+        row.add_child(link)
+    description_box.add_child(row)
 
 # A building page reads its numbers from the record; only the historical note is authored
 # text. The additional cost is skipped when the building needs no materials, and the upgrade

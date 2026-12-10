@@ -186,6 +186,9 @@ msgstr "«%s» требуется модификации «%s», поэтому 
 msgid "\"%s\" requires \"%s\", so it cannot be loaded before it."
 msgstr "«%s» требует «%s», поэтому не может загружаться раньше неё."
 
+msgid "%.0f sec"
+msgstr "%.0f сек"
+
 msgid "%.1f sec"
 msgstr "%.1f сек"
 
@@ -567,6 +570,9 @@ msgstr "Любой может использовать графику и дан�
 msgid "Appearance"
 msgstr "Внешний вид"
 
+msgid "Appears on terrain:"
+msgstr "Появляется на местности:"
+
 msgid "Applying climate..."
 msgstr "Применение климата..."
 
@@ -758,6 +764,9 @@ msgstr "По стоимости ресурса"
 
 msgid "By town name"
 msgstr "По названию городка"
+
+msgid "Can be raised on terrain:"
+msgstr "Можно разводить на местности:"
 
 msgid "Can be upgraded into:"
 msgstr "Можно улучшить в:"
@@ -1248,6 +1257,9 @@ msgstr "Направление: от горного источника к гор
 msgid "Destination: to the town \"%s\" itself, at the chosen level"
 msgstr "Куда: до самого городка «%s», на выбранном уровне"
 
+msgid "Developed by improvement:"
+msgstr "Разрабатывается улучшением:"
+
 msgid "Disabled"
 msgstr "Отключена"
 
@@ -1359,6 +1371,9 @@ msgstr "Дополнительный выход:"
 msgid "Extra production slots:"
 msgstr "Дополнительные слоты производства:"
 
+msgid "Extraction unlocked by technology:"
+msgstr "Добыча открывается технологией:"
+
 msgid "Extremely high"
 msgstr "Крайне высокая"
 
@@ -1383,6 +1398,9 @@ msgstr "Дорогу построить не удалось: %s"
 msgid "Fame group references a nonexistent goods group"
 msgstr "Группа известности ссылается на несуществующую группу товаров"
 
+msgid "Feed consumption:"
+msgstr "Потребление корма:"
+
 msgid "Feed consumption: %d per sec"
 msgstr "Потребляет корма: %d в секунду"
 
@@ -1400,6 +1418,9 @@ msgstr "Время заполнения: %.0f сек"
 
 msgid "Finalizing terrain..."
 msgstr "Завершение рельефа..."
+
+msgid "Floodplain"
+msgstr "Пойма"
 
 msgid "Font"
 msgstr "Шрифт"
@@ -1565,6 +1586,9 @@ msgstr "Скрыть редактор"
 
 msgid "High"
 msgstr "Высокая"
+
+msgid "Hills"
+msgstr "Холмы"
 
 msgid "Historical background:"
 msgstr "Историческая справка:"
@@ -1776,6 +1800,9 @@ msgstr "Пометить как прочитанное"
 msgid "Market ("
 msgstr "Рынок ("
 
+msgid "Marsh"
+msgstr "Марши"
+
 msgid "Matches the frames to the refresh rate of the monitor. Adaptive and mailbox modes depend on the driver and fall back when unsupported."
 msgstr "Синхронизирует кадры с частотой обновления монитора. Адаптивный режим и mailbox зависят от драйвера и откатываются, если он их не поддерживает."
 
@@ -1820,6 +1847,9 @@ msgstr "Модификации: %s"
 
 msgid "Monitor native"
 msgstr "Как монитор"
+
+msgid "Mountains"
+msgstr "Горы"
 
 msgid "Move the mod down"
 msgstr "Переместить модификацию вниз"
@@ -2105,6 +2135,9 @@ msgstr "Выберите специализацию, чтобы продолжи
 
 msgid "Placing resources..."
 msgstr "Размещение ресурсов..."
+
+msgid "Plain"
+msgstr "Равнина"
 
 msgid "Plan: demand %s units/sec × price %s = %s coins/sec"
 msgstr "План: спрос %s ед./сек × цена %s = %s монет/сек"
@@ -2427,6 +2460,9 @@ msgstr "Вернуться в игру"
 msgid "Return to main menu"
 msgstr "Перейти в главное меню"
 
+msgid "Revealed on the map by technology:"
+msgstr "Открывается на карте технологией:"
+
 msgid "Rivers"
 msgstr "Реки"
 
@@ -2711,6 +2747,9 @@ msgstr "Предложить другое название"
 
 msgid "Supplies, dynamics and resource tooltips update at this interval (from 1 to 5 seconds). Simulation calculations run as usual, once per second."
 msgstr "Запасы, динамика и тултипы с ресурсами обновляются с этим интервалом (от 1 до 5 секунд). Расчёты симуляции идут как обычно, раз в секунду."
+
+msgid "Swamps"
+msgstr "Болота"
 
 msgid "System Language"
 msgstr "Язык системы"
@@ -3119,6 +3158,9 @@ msgstr "Этот источник уже соединён с городом"
 
 msgid "Tile borders"
 msgstr "Границы клеток"
+
+msgid "Time to maturity:"
+msgstr "Время до взросления:"
 
 msgid "Toggle using this product as food"
 msgstr "Вкл/выкл использование этого продукта как еды"
