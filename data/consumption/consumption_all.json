@@ -154,7 +154,7 @@
       "production_bonus": 0.0
     },
     {
-      "resource": "sweets",
+      "resource": "@sweets",
       "profession": [ "all" ],
       "amount": 10,
       "interval": 10,

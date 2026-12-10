@@ -29,7 +29,8 @@ const FRESCO_PIGMENT_LIST := [
 const TESSERAE_LIST := [
     "smalt", "violet_glass", "copper_ruby_glass", "gold_ruby_glass", "stemalit",
     "opal_glass",
-    "nephrite", "porphyry", "obsidian", "alabaster",
+    "marble", "granite", "porphyry", "basalt", "alabaster", "soapstone", "obsidian",
+    "nephrite", "labradorite", "lazurite_ore", "amethyst", "opal", "pearl", "coral",
 ]
 
 var _failed := false

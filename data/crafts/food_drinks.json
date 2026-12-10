@@ -45,6 +45,34 @@
       "description": "Makes marzipan from nuts and a sweetener."
     },
     {
+      // The chocolate of the confectioner: the cocoa of the dryer house and a sweetener.
+      // The milk, the fruit and the nuts are additions of the player's pick, one per batch
+      // (data/craft_extras.json).
+      "id": "chocolate",
+      "name": "Chocolate",
+      "produced_in": [ "confectioner_house" ],
+      "resources": [ { "cocoa": 20 }, { "@sweeteners": 10 } ],
+      "result": { "chocolate": 10 },
+      "extra_kinds": [ "milk", "fruit", "nut" ],
+      "time": 5.0,
+      "unlock_tech": "confectionery",
+      "description": "Makes chocolate from cocoa and a sweetener."
+    },
+    {
+      // The prestige good of the chocolate line. The confectioner's house of the city must already
+      // know how to make chocolate at all: the brand is a way of making it, not another building.
+      // The additions of the base recipe are open to it as well.
+      "id": "branded_chocolate",
+      "name": "Branded Chocolate",
+      "produced_in": [ "confectioner_house" ],
+      "resources": [ { "cocoa": 20 }, { "@sweeteners": 10 } ],
+      "result": { "branded_chocolate": 10 },
+      "extra_kinds": [ "milk", "fruit", "nut" ],
+      "time": 10.0,
+      "unlock_tech": "confectionery",
+      "description": "Makes chocolate that carries the name of the city."
+    },
+    {
       // The slaughterhouse butchers the live herd into the meat of the
       // species and, where the animal bears a usable hide, into hides.
       // The meats are distinct products on purpose, so that the kinds stay

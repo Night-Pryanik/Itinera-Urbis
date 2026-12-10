@@ -3715,6 +3715,10 @@ msgid "Large wooden vats hold separate batches of fermenting drink or vinegar."
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "Makes [ref:products:sweets] from available [ref:products:flour], fruit or nuts and [ref:products:chocolate] from [ref:products:cocoa], with a sweetener."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "Makes clay pots, bricks and tablets on the potter's wheel."
 msgstr ""
 
@@ -3724,10 +3728,6 @@ msgstr ""
 
 msgctxt "buildings.description"
 msgid "Makes soap from vegetable oil and soda."
-msgstr ""
-
-msgctxt "buildings.description"
-msgid "Makes sweets from available flour, fruit or nuts, with a sweetener."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -4765,7 +4765,19 @@ msgid "Enamel"
 msgstr ""
 
 msgctxt "craft_extra_kinds.name"
+msgid "Fruit"
+msgstr ""
+
+msgctxt "craft_extra_kinds.name"
 msgid "Gemstones"
+msgstr ""
+
+msgctxt "craft_extra_kinds.name"
+msgid "Milk"
+msgstr ""
+
+msgctxt "craft_extra_kinds.name"
+msgid "Nuts"
 msgstr ""
 
 msgctxt "craft_extra_kinds.name"
@@ -4778,6 +4790,10 @@ msgstr ""
 
 msgctxt "craft_extras.name"
 msgid "Malachite"
+msgstr ""
+
+msgctxt "craft_extras.name"
+msgid "Milk"
 msgstr ""
 
 msgctxt "crafts.description"
@@ -5353,6 +5369,14 @@ msgid "Makes branded clothes from the city's finest wool."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Makes chocolate from cocoa and a sweetener."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Makes chocolate that carries the name of the city."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Makes delicate garments from lustrous sea silk."
 msgstr ""
 
@@ -5925,6 +5949,10 @@ msgid "Branded Champagne"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Branded Chocolate"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Branded Cloth Clothes"
 msgstr ""
 
@@ -6102,6 +6130,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Chicken"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Chocolate"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -7585,6 +7617,10 @@ msgid "Cheese"
 msgstr ""
 
 msgctxt "product_groups.name"
+msgid "Chocolate"
+msgstr ""
+
+msgctxt "product_groups.name"
 msgid "Cloth Clothes"
 msgstr ""
 
@@ -8565,7 +8601,15 @@ msgid "A thousand units of cheese of exceptional quality sold to the towns — a
 msgstr ""
 
 msgctxt "resources.challenge.description"
+msgid "A thousand units of exceptional chocolate sold to the towns — and chocolate begins to be asked for by the name of the city."
+msgstr ""
+
+msgctxt "resources.challenge.description"
 msgid "A thousand units of exceptional sweets sold to the towns — and sweets begin to be asked for by the name of the city."
+msgstr ""
+
+msgctxt "resources.challenge.name"
+msgid "Chocolate the Towns Ask for by Name"
 msgstr ""
 
 msgctxt "resources.challenge.name"
@@ -9717,6 +9761,10 @@ msgid "The chickpea of the dry plains, the garbanzo of the stew."
 msgstr ""
 
 msgctxt "resources.description"
+msgid "The chocolate of the city, signed with its name."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "The clay goods of the potter."
 msgstr ""
 
@@ -10162,6 +10210,10 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "The grooved pen shell of the shallows; its byssus spins the sea silk."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The ground beans of the cacao in a sweet confection."
 msgstr ""
 
 msgctxt "resources.description"
@@ -11646,6 +11698,14 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Chili"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Chocolate"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Chocolate of <city_name>"
 msgstr ""
 
 msgctxt "resources.name"
@@ -13365,6 +13425,10 @@ msgid "The carpets of the city are asked for by name. They bring more, and the w
 msgstr ""
 
 msgctxt "specializations.description"
+msgid "The chocolate of the city is asked for by name. It brings more in trade, and the confectioners of the city make it faster."
+msgstr ""
+
+msgctxt "specializations.description"
 msgid "The city digs deeper. The mines, the quarries and the pits of the city yield far more than before."
 msgstr ""
 
@@ -13461,6 +13525,10 @@ msgid "Specialization of cheese"
 msgstr ""
 
 msgctxt "specializations.full_name"
+msgid "Specialization of chocolate"
+msgstr ""
+
+msgctxt "specializations.full_name"
 msgid "Specialization of foreign trade"
 msgstr ""
 
@@ -13530,6 +13598,10 @@ msgstr ""
 
 msgctxt "specializations.name"
 msgid "Cheese"
+msgstr ""
+
+msgctxt "specializations.name"
+msgid "Chocolate"
 msgstr ""
 
 msgctxt "specializations.name"
@@ -13733,7 +13805,7 @@ msgid "Allows you to build the [ref:buildings:coke_oven] to bake [ref:products:c
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:confectioner_house] and make [ref:products:sweets] from [ref:products:flour], fruit or nuts with a sweetener."
+msgid "Allows you to build the [ref:buildings:confectioner_house] and make [ref:products:sweets] from [ref:products:flour], fruit or nuts, or [ref:products:chocolate] from [ref:products:cocoa], always with a sweetener."
 msgstr ""
 
 msgctxt "technologies.description"
