@@ -10649,6 +10649,10 @@ msgid "The pale precious metal of coin and fine tableware."
 msgstr ""
 
 msgctxt "resources.description"
+msgid "The palm of the wet lowlands, whose pith is pounded and washed for [ref:products:sago]."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "The palm spirit of the warm countries."
 msgstr ""
 
@@ -10966,6 +10970,10 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "The staple grain of the paddy."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The starch of the [ref:resources:sago_palm|sago palm], a staple of the wet lowlands."
 msgstr ""
 
 msgctxt "resources.description"
@@ -12874,6 +12882,14 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Saffron"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Sago"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Sago Palm"
 msgstr ""
 
 msgctxt "resources.name"

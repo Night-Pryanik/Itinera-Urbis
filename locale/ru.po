@@ -10647,6 +10647,10 @@ msgid "The pale precious metal of coin and fine tableware."
 msgstr "Бледный драгоценный металл монеты и тонкой посуды."
 
 msgctxt "resources.description"
+msgid "The palm of the wet lowlands, whose pith is pounded and washed for [ref:products:sago]."
+msgstr "Пальма влажных низменностей, сердцевина которой размалывается и промывается для получения [ref:products:sago]."
+
+msgctxt "resources.description"
 msgid "The palm spirit of the warm countries."
 msgstr "Пальмовый спирт тёплых стран."
 
@@ -10965,6 +10969,10 @@ msgstr "Хлеб насущный, размалываемый в муку."
 msgctxt "resources.description"
 msgid "The staple grain of the paddy."
 msgstr "Главное зерно заливных полей."
+
+msgctxt "resources.description"
+msgid "The starch of the [ref:resources:sago_palm|sago palm], a staple of the wet lowlands."
+msgstr "Крахмал [ref:resources:sago_palm|саговой пальмы], главный продукт влажных низменностей."
 
 msgctxt "resources.description"
 msgid "The starchy corm of the wet lowlands."
@@ -12873,6 +12881,14 @@ msgstr "Листья сафлора"
 msgctxt "resources.name"
 msgid "Saffron"
 msgstr "Шафран"
+
+msgctxt "resources.name"
+msgid "Sago"
+msgstr "Саго"
+
+msgctxt "resources.name"
+msgid "Sago Palm"
+msgstr "Саговая пальма"
 
 msgctxt "resources.name"
 msgid "Sake"

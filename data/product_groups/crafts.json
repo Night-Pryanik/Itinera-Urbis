@@ -74,7 +74,7 @@
       // are not listed here — the recipe asks for the two sides at once.
       // Rice, corn, millet and sorghum are the classic adjuncts of the
       // malt: starchy grains the amylase of the sprout works on like the
-      // starch of the flour.
+      // starch of the flour. The starch of the sago palm mashes the same way.
       "id": "starch_sources",
       "name": "Starch Sources",
       "products": [
@@ -82,7 +82,8 @@
         "rice",
         "corn",
         "millet",
-        "sorghum"
+        "sorghum",
+        "sago"
       ]
     },
     {

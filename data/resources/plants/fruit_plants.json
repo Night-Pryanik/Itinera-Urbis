@@ -122,6 +122,27 @@
       "color": [ 245, 170, 70 ]
     },
     {
+      // The starch palm of the wet lowlands: unlike the field crops, it is a tree
+      // worked by a plantation, and the harvest takes the pith of the felled trunk
+      // rather than a fruit. The pith is pounded, washed and dried into sago.
+      "id": "sago_palm",
+      "price": 8,
+      "name": "Sago Palm",
+      "description": "The palm of the wet lowlands, whose pith is pounded and washed for [ref:products:sago].",
+      "type": "raw",
+      "category": "plants",
+      "group": "extra_food_plants",
+      "subgroup": "other",
+      "allowed_terrain": [ "plain", "swamp" ],
+      "allowed_cover": [ "none", "swamp_forest", "swamp_forest_sparse" ],
+      "allowed_climate_zones": [ "savanna_wet", "tropical_wet" ],
+      "improved_by": ["plantation"],
+      "tech_required": "plantations",
+      "produces": { "sago": 11, "feed": 40 },
+      "icon": "sago_palm.png",
+      "color": [ 120, 160, 90 ]
+    },
+    {
       // The tree of the dry warm coast: it stands on a stony slope and needs
       // no water beyond the rain, so it takes the dry zones and the rocky
       // oases of the desert alike. The plantation harvests the pods without

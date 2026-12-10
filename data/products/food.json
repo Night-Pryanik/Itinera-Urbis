@@ -66,6 +66,15 @@
     },
     { "id": "teff", "price": 3, "name": "Teff", "description": "The fine grain of the highland flatbread.", "type": "product", "category": "food", "icon": "teff.png" },
     { "id": "taro", "price": 4, "name": "Taro", "description": "The starchy corm of the wet lowlands.", "type": "product", "category": "food", "icon": "taro.png" },
+    {
+      "id": "sago",
+      "price": 4,
+      "name": "Sago",
+      "description": "The starch of the [ref:resources:sago_palm|sago palm], a staple of the wet lowlands.",
+      "type": "product",
+      "category": "food",
+      "icon": "sago.png"
+    },
     { "id": "maca", "price": 5, "name": "Maca", "description": "The hardy root of the cold highlands.", "type": "product", "category": "food", "icon": "maca.png" },
     {
       "id": "buckwheat",
