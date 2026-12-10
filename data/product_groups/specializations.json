@@ -124,11 +124,6 @@
       "products": [ "sweets", "branded_sweets" ]
     },
     {
-      "id": "chocolate_goods",
-      "name": "Chocolate",
-      "products": [ "chocolate" ]
-    },
-    {
       "id": "ceramics_goods",
       "name": "Ceramics",
       "products": [ "pottery", "bricks", "amphora", "branded_pottery", "fine_ceramics", "clay_tablets" ]

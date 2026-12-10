@@ -7609,10 +7609,6 @@ msgid "Cheese"
 msgstr ""
 
 msgctxt "product_groups.name"
-msgid "Chocolate"
-msgstr ""
-
-msgctxt "product_groups.name"
 msgid "Cloth Clothes"
 msgstr ""
 

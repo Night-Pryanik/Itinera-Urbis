@@ -7607,10 +7607,6 @@ msgid "Cheese"
 msgstr "Сыр"
 
 msgctxt "product_groups.name"
-msgid "Chocolate"
-msgstr "Шоколад"
-
-msgctxt "product_groups.name"
 msgid "Cloth Clothes"
 msgstr "Тканевая одежда"
 

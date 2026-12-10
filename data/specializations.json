@@ -178,8 +178,8 @@
       "icon": "chocolate.png",
       "unlock": { "type": "challenge", "id": "chocolate_challenge" },
       "bonuses": [
-        { "type": "trade_sell_price", "value": 0.15, "products": ["@chocolate_goods"] },
-        { "type": "building_production", "value": 0.20, "products": ["@chocolate_goods"] }
+        { "type": "trade_sell_price", "value": 0.15, "products": ["chocolate"] },
+        { "type": "building_production", "value": 0.20, "products": ["chocolate"] }
       ]
     },
     {
