@@ -843,7 +843,7 @@
       "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "cardamom": 8 },
-      "icon": "cardamom.png",
+      "icon": "cardamom_plant.png",
       "color": [ 110, 160, 90 ]
     },
     {
