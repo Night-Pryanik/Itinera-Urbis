@@ -864,7 +864,7 @@
       "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "ginger": 10 },
-      "icon": "ginger.png",
+      "icon": "ginger_plant.png",
       "color": [ 200, 180, 120 ]
     },
     {
@@ -908,7 +908,7 @@
       "improved_by": ["plantation"],
       "tech_required": "plantations",
       "produces": { "mustard": 10 },
-      "icon": "mustard.png",
+      "icon": "mustard_plant.png",
       "color": [ 220, 200, 90 ]
     },
     {
