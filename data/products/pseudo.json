@@ -5,6 +5,7 @@
       // it goes directly into research.
       "id": "science",
       "name": "Science",
+      "description": "The knowledge the city gathers, a virtual yield of scholars and books.",
       "type": "product",
       "category": "other",
       "unlock_tech": "writing",
@@ -16,6 +17,7 @@
       // of the yard's coinage share means +1% of the poll tax.
       "id": "coinage",
       "name": "Coinage",
+      "description": "The coins struck by the city, a virtual good of the mint.",
       "type": "product",
       "category": "other",
       "unlock_tech": "taxation",
@@ -30,6 +32,7 @@
       // is one coin per craft cycle.
       "id": "seigniorage",
       "name": "Seigniorage",
+      "description": "The profit of minting, a virtual yield of the mint.",
       "type": "product",
       "category": "other",
       "unlock_tech": "coinage",
@@ -41,6 +44,7 @@
       // of the yard's work means +1% to the speed of every build (see CityData.do_tick).
       "id": "construction_work",
       "name": "Construction Work",
+      "description": "The labour of building, a virtual measure of construction.",
       "type": "product",
       "category": "other",
       "icon": "bricks.png",
@@ -54,6 +58,7 @@
       // storage lists.
       "id": "entertainment",
       "name": "Entertainment",
+      "description": "The amusement the city offers, a virtual yield of its festivals.",
       "type": "product",
       "category": "other",
       "icon": "entertainment.png",

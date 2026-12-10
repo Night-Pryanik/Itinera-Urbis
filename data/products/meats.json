@@ -6,22 +6,22 @@
   // The meat is directly edible; the slaughterhouse (data/crafts/food_drinks.json)
   // is the only processing step between the live animal and the table.
   "resources": [
-    { "id": "beef", "price": 9, "name": "Beef", "type": "product", "category": "food", "icon": "beef.png" },
-    { "id": "mutton", "price": 9, "name": "Mutton", "type": "product", "category": "food", "icon": "mutton.png" },
-    { "id": "goat_meat", "price": 9, "name": "Goat Meat", "type": "product", "category": "food", "icon": "goat_meat.png" },
-    { "id": "horse_meat", "price": 9, "name": "Horsemeat", "type": "product", "category": "food", "icon": "horse_meat.png" },
-    { "id": "pork", "price": 9, "name": "Pork", "type": "product", "category": "food", "icon": "pork.png" },
-    { "id": "venison", "price": 9, "name": "Venison", "type": "product", "category": "food", "icon": "venison.png" },
-    { "id": "camel_meat", "price": 9, "name": "Camel Meat", "type": "product", "category": "food", "icon": "camel_meat.png" },
-    { "id": "llama_meat", "price": 9, "name": "Llama Meat", "type": "product", "category": "food", "icon": "llama_meat.png" },
-    { "id": "alpaca_meat", "price": 9, "name": "Alpaca Meat", "type": "product", "category": "food", "icon": "alpaca_meat.png" },
-    { "id": "chicken_meat", "price": 9, "name": "Chicken", "type": "product", "category": "food", "icon": "chicken_meat.png" },
-    { "id": "turkey_meat", "price": 9, "name": "Turkey", "type": "product", "category": "food", "icon": "turkey_meat.png" },
-    { "id": "duck_meat", "price": 9, "name": "Duck", "type": "product", "category": "food", "icon": "duck_meat.png" },
-    { "id": "goose_meat", "price": 9, "name": "Goose", "type": "product", "category": "food", "icon": "goose_meat.png" },
-    { "id": "guineafowl_meat", "price": 9, "name": "Guineafowl", "type": "product", "category": "food", "icon": "guineafowl_meat.png" },
-    { "id": "ostrich_meat", "price": 9, "name": "Ostrich Meat", "type": "product", "category": "food", "icon": "ostrich_meat.png" },
-    { "id": "rabbit_meat", "price": 9, "name": "Rabbit Meat", "type": "product", "category": "food", "icon": "rabbit_meat.png" },
-    { "id": "pigeon_meat", "price": 9, "name": "Pigeon", "type": "product", "category": "food", "icon": "pigeon_meat.png" }
+    { "id": "beef", "price": 9, "name": "Beef", "description": "The meat of the cattle.", "type": "product", "category": "food", "icon": "beef.png" },
+    { "id": "mutton", "price": 9, "name": "Mutton", "description": "The meat of the sheep.", "type": "product", "category": "food", "icon": "mutton.png" },
+    { "id": "goat_meat", "price": 9, "name": "Goat Meat", "description": "The meat of the goats.", "type": "product", "category": "food", "icon": "goat_meat.png" },
+    { "id": "horse_meat", "price": 9, "name": "Horsemeat", "description": "The meat of the horses.", "type": "product", "category": "food", "icon": "horse_meat.png" },
+    { "id": "pork", "price": 9, "name": "Pork", "description": "The meat of the pigs.", "type": "product", "category": "food", "icon": "pork.png" },
+    { "id": "venison", "price": 9, "name": "Venison", "description": "The meat of the deer.", "type": "product", "category": "food", "icon": "venison.png" },
+    { "id": "camel_meat", "price": 9, "name": "Camel Meat", "description": "The meat of the camels.", "type": "product", "category": "food", "icon": "camel_meat.png" },
+    { "id": "llama_meat", "price": 9, "name": "Llama Meat", "description": "The meat of the llamas.", "type": "product", "category": "food", "icon": "llama_meat.png" },
+    { "id": "alpaca_meat", "price": 9, "name": "Alpaca Meat", "description": "The meat of the alpacas.", "type": "product", "category": "food", "icon": "alpaca_meat.png" },
+    { "id": "chicken_meat", "price": 9, "name": "Chicken", "description": "The meat of the chickens.", "type": "product", "category": "food", "icon": "chicken_meat.png" },
+    { "id": "turkey_meat", "price": 9, "name": "Turkey", "description": "The meat of the turkeys.", "type": "product", "category": "food", "icon": "turkey_meat.png" },
+    { "id": "duck_meat", "price": 9, "name": "Duck", "description": "The meat of the ducks.", "type": "product", "category": "food", "icon": "duck_meat.png" },
+    { "id": "goose_meat", "price": 9, "name": "Goose", "description": "The meat of the geese.", "type": "product", "category": "food", "icon": "goose_meat.png" },
+    { "id": "guineafowl_meat", "price": 9, "name": "Guineafowl", "description": "The meat of the guineafowl.", "type": "product", "category": "food", "icon": "guineafowl_meat.png" },
+    { "id": "ostrich_meat", "price": 9, "name": "Ostrich Meat", "description": "The meat of the ostriches.", "type": "product", "category": "food", "icon": "ostrich_meat.png" },
+    { "id": "rabbit_meat", "price": 9, "name": "Rabbit Meat", "description": "The meat of the rabbits.", "type": "product", "category": "food", "icon": "rabbit_meat.png" },
+    { "id": "pigeon_meat", "price": 9, "name": "Pigeon", "description": "The meat of the pigeons.", "type": "product", "category": "food", "icon": "pigeon_meat.png" }
   ]
 }

@@ -4,6 +4,7 @@
       "id": "raw_milk",
       "price": 3,
       "name": "Raw Milk",
+      "description": "Fresh milk of the herd.",
       "type": "product",
       "category": "material",
       "icon": "raw_milk.png"
@@ -12,6 +13,7 @@
       "id": "raw_fish",
       "price": 5,
       "name": "Raw Fish",
+      "description": "Fresh-caught fish.",
       "type": "product",
       "category": "material",
       "icon": "raw_fish.png"
@@ -20,6 +22,7 @@
       "id": "raw_murex",
       "price": 40,
       "name": "Murex",
+      "description": "The murex snail gathered for its dye.",
       "type": "product",
       "category": "material",
       "icon": "murex.png"
@@ -28,6 +31,7 @@
       "id": "raw_cuttlefish",
       "price": 10,
       "name": "Cuttlefish",
+      "description": "The cuttlefish gathered from the shallows.",
       "type": "product",
       "category": "material",
       "icon": "cuttlefish.png"
@@ -36,6 +40,7 @@
       "id": "feed",
       "price": 1,
       "name": "Fodder",
+      "description": "Fodder for the livestock, grown beside the food crops.",
       "type": "product",
       "category": "material",
       "unlock_tech": "animal_husbandry",
@@ -46,15 +51,17 @@
       "id": "tulips",
       "price": 10,
       "name": "Tulips",
+      "description": "The bright blooms of the field.",
       "type": "product",
       "category": "other",
       "icon": "tulips.png"
     },
-    { "id": "roses", "price": 15, "name": "Roses", "type": "product", "category": "other", "icon": "roses.png" },
+    { "id": "roses", "price": 15, "name": "Roses", "description": "The fragrant blooms of the field.", "type": "product", "category": "other", "icon": "roses.png" },
     {
       "id": "chamomile",
       "price": 8,
       "name": "Chamomile",
+      "description": "The gentle herb of the apothecary.",
       "type": "product",
       "category": "other",
       "icon": "chamomile.png"

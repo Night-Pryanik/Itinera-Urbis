@@ -4,14 +4,15 @@
   // sweetener keeps its own shelf and is consumed through the @sweeteners rule
   // (data/consumption/consumption_all.json).
   "resources": [
-    { "id": "honey", "price": 16, "name": "Honey", "type": "product", "category": "sweeteners", "icon": "honey.png" },
-    { "id": "sugar", "price": 14, "name": "Sugar", "type": "product", "category": "sweeteners", "icon": "sugar.png" },
+    { "id": "honey", "price": 16, "name": "Honey", "description": "The sweet golden gift of the bees.", "type": "product", "category": "sweeteners", "icon": "honey.png" },
+    { "id": "sugar", "price": 14, "name": "Sugar", "description": "Crystalline sweetness boiled from cane or beet.", "type": "product", "category": "sweeteners", "icon": "sugar.png" },
     {
       // The syrup of the boiled pods, not a crystallised sugar: the pod is
       // boiled in water and the sweet pulp is strained out of it.
       "id": "carob_syrup",
       "price": 12,
       "name": "Carob Syrup",
+      "description": "The sweet syrup boiled from carob pods.",
       "type": "product",
       "category": "sweeteners",
       "icon": "carob_syrup.png"
@@ -25,6 +26,7 @@
       "id": "malt_syrup",
       "price": 12,
       "name": "Malt Syrup",
+      "description": "The sweet syrup of sprouted grain.",
       "type": "product",
       "category": "sweeteners",
       "icon": "malt_syrup.png"

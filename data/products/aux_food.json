@@ -1,11 +1,12 @@
 {
   "resources": [
-    { "id": "eggs", "price": 5, "name": "Eggs", "type": "product", "category": "aux_food", "icon": "eggs.png" },
-    { "id": "oyster", "price": 15, "name": "Oyster", "type": "product", "category": "aux_food", "icon": "oyster.png" },
+    { "id": "eggs", "price": 5, "name": "Eggs", "description": "The eggs of the poultry.", "type": "product", "category": "aux_food", "icon": "eggs.png" },
+    { "id": "oyster", "price": 15, "name": "Oyster", "description": "The edible oyster of the shallows.", "type": "product", "category": "aux_food", "icon": "oyster.png" },
     {
       "id": "sweets",
       "price": 14,
       "name": "Sweets",
+      "description": "The confectioner's sweetmeats.",
       "type": "product",
       "category": "aux_food",
       "unlock_tech": "confectionery",
@@ -36,6 +37,7 @@
       "id": "branded_sweets",
       "price": 42,
       "name": "Marzipan of <city_name>",
+      "description": "The marzipan of the city, signed with its name.",
       "type": "product",
       "category": "aux_food",
       "brand_of": "sweets",

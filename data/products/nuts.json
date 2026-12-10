@@ -7,6 +7,7 @@
     {
       "id": "walnuts", "price": 10,
       "name": "Walnuts",
+      "description": "The nut of the walnut tree.",
       "type": "product",
       "category": "nuts",
       "unlock_tech": "wood_processing",
@@ -15,15 +16,17 @@
     {
       "id": "almonds", "price": 9,
       "name": "Almonds",
+      "description": "The nut of the almond tree.",
       "type": "product",
       "category": "nuts",
       "unlock_tech": "wood_processing",
       "icon": "almonds.png"
     },
-    { "id": "pistachio", "price": 12, "name": "Pistachio", "type": "product", "category": "nuts", "icon": "pistachio.png" },
+    { "id": "pistachio", "price": 12, "name": "Pistachio", "description": "The green nut of the dry hills.", "type": "product", "category": "nuts", "icon": "pistachio.png" },
     {
       "id": "beech_nuts", "price": 4,
       "name": "Beech Nuts",
+      "description": "The mast of the beech, a small oily nut.",
       "type": "product",
       "category": "nuts",
       "unlock_tech": "wood_processing",
@@ -34,6 +37,7 @@
       // rest of @nuts and pressed with @oil_crops for the common vegetable oil.
       "id": "palm_kernels", "price": 8,
       "name": "Palm Kernels",
+      "description": "The hard kernels inside the oil palm's fruit.",
       "type": "product",
       "category": "nuts",
       "unlock_tech": "plantations",

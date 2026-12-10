@@ -1,30 +1,33 @@
 {
   "resources": [
-    { "id": "grapes", "price": 6, "name": "Grapes", "type": "product", "category": "fruits", "icon": "grapes.png" },
-    { "id": "olives", "price": 7, "name": "Olives", "type": "product", "category": "fruits", "icon": "olives.png" },
+    { "id": "grapes", "price": 6, "name": "Grapes", "description": "The fruit of the vine.", "type": "product", "category": "fruits", "icon": "grapes.png" },
+    { "id": "olives", "price": 7, "name": "Olives", "description": "The oily fruit of the warm hills.", "type": "product", "category": "fruits", "icon": "olives.png" },
     {
       "id": "mulberries",
       "price": 5,
       "name": "Mulberries",
+      "description": "The sweet berries of the mulberry tree.",
       "type": "product",
       "category": "fruits",
       "icon": "mulberries.png"
     },
-    { "id": "figs", "price": 8, "name": "Figs", "type": "product", "category": "fruits", "icon": "figs.png" },
-    { "id": "dates", "price": 10, "name": "Dates", "type": "product", "category": "fruits", "icon": "dates.png" },
+    { "id": "figs", "price": 8, "name": "Figs", "description": "The sweet fruit of the warm hills.", "type": "product", "category": "fruits", "icon": "figs.png" },
+    { "id": "dates", "price": 10, "name": "Dates", "description": "The fruit of the desert palm.", "type": "product", "category": "fruits", "icon": "dates.png" },
     {
       "id": "coconuts",
       "price": 8,
       "name": "Coconuts",
+      "description": "The nut of the coconut palm.",
       "type": "product",
       "category": "fruits",
       "icon": "coconuts.png"
     },
-    { "id": "agave", "price": 4, "name": "Agave", "type": "product", "category": "fruits", "icon": "agave.png" },
+    { "id": "agave", "price": 4, "name": "Agave", "description": "The sweet fruit of the agave.", "type": "product", "category": "fruits", "icon": "agave.png" },
     {
       "id": "cactus_fruit",
       "price": 6,
       "name": "Prickly Pear",
+      "description": "The sweet fruit of the prickly pear.",
       "type": "product",
       "category": "fruits",
       "icon": "cactus_fruit.png"
@@ -33,6 +36,7 @@
       "id": "pomegranates",
       "price": 9,
       "name": "Pomegranates",
+      "description": "The jewel-like fruit of the orchard.",
       "type": "product",
       "category": "fruits",
       "icon": "pomegranates.png"
@@ -41,6 +45,7 @@
       "id": "yucca_fruit",
       "price": 5,
       "name": "Yucca Fruit",
+      "description": "The edible fruit of the yucca.",
       "type": "product",
       "category": "fruits",
       "icon": "yucca_fruit.png"
@@ -51,6 +56,7 @@
       "id": "carob_pods",
       "price": 6,
       "name": "Carob Pods",
+      "description": "The sweet pods of the carob tree.",
       "type": "product",
       "category": "fruits",
       "icon": "carob_pods.png"
@@ -59,6 +65,7 @@
       "id": "apples",
       "price": 6,
       "name": "Apples",
+      "description": "The orchard fruit of the cool highlands.",
       "type": "product",
       "category": "fruits",
       "icon": "apples.png"

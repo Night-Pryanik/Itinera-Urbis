@@ -1,17 +1,17 @@
 {
   "resources": [
-    { "id": "sesame", "price": 12, "name": "Sesame", "type": "product", "category": "spices", "icon": "sesame.png" },
-    { "id": "saffron", "price": 60, "name": "Saffron", "type": "product", "category": "spices", "icon": "saffron.png" },
-    { "id": "cinnamon", "price": 14, "name": "Cinnamon", "type": "product", "category": "spices", "icon": "cinnamon.png" },
-    { "id": "nutmeg", "price": 18, "name": "Nutmeg", "type": "product", "category": "spices", "icon": "nutmeg.png" },
-    { "id": "cloves", "price": 16, "name": "Cloves", "type": "product", "category": "spices", "icon": "cloves.png" },
-    { "id": "vanilla", "price": 25, "name": "Vanilla", "type": "product", "category": "spices", "icon": "vanilla.png" },
-    { "id": "black_pepper", "price": 14, "name": "Black Pepper", "type": "product", "category": "spices", "icon": "black_pepper.png" },
-    { "id": "ginger", "price": 10, "name": "Ginger", "type": "product", "category": "spices", "icon": "ginger.png" },
-    { "id": "cardamom", "price": 18, "name": "Cardamom", "type": "product", "category": "spices", "icon": "cardamom.png" },
-    { "id": "mustard", "price": 8, "name": "Mustard", "type": "product", "category": "spices", "icon": "mustard.png" },
-    { "id": "turmeric", "price": 10, "name": "Turmeric", "type": "product", "category": "spices", "icon": "turmeric.png" },
-    { "id": "chili", "price": 10, "name": "Chili", "type": "product", "category": "spices", "icon": "chili.png" },
-    { "id": "sumac", "price": 12, "name": "Sumac", "type": "product", "category": "spices", "icon": "sumac.png" }
+    { "id": "sesame", "price": 12, "name": "Sesame", "description": "The oily seed of the warm plains.", "type": "product", "category": "spices", "icon": "sesame.png" },
+    { "id": "saffron", "price": 60, "name": "Saffron", "description": "The hand-picked crimson stigmas of the crocus.", "type": "product", "category": "spices", "icon": "saffron.png" },
+    { "id": "cinnamon", "price": 14, "name": "Cinnamon", "description": "The rolled bark of the cinnamon tree.", "type": "product", "category": "spices", "icon": "cinnamon.png" },
+    { "id": "nutmeg", "price": 18, "name": "Nutmeg", "description": "The aromatic seed of the wet tropics.", "type": "product", "category": "spices", "icon": "nutmeg.png" },
+    { "id": "cloves", "price": 16, "name": "Cloves", "description": "The dried flower buds of the clove tree.", "type": "product", "category": "spices", "icon": "cloves.png" },
+    { "id": "vanilla", "price": 25, "name": "Vanilla", "description": "The cured pod of the tropical orchid.", "type": "product", "category": "spices", "icon": "vanilla.png" },
+    { "id": "black_pepper", "price": 14, "name": "Black Pepper", "description": "The sharp dried corns of the pepper vine.", "type": "product", "category": "spices", "icon": "black_pepper.png" },
+    { "id": "ginger", "price": 10, "name": "Ginger", "description": "The pungent rhizome of the warm lowlands.", "type": "product", "category": "spices", "icon": "ginger.png" },
+    { "id": "cardamom", "price": 18, "name": "Cardamom", "description": "The aromatic pod of the wet forest.", "type": "product", "category": "spices", "icon": "cardamom.png" },
+    { "id": "mustard", "price": 8, "name": "Mustard", "description": "The sharp seed of the northern field.", "type": "product", "category": "spices", "icon": "mustard.png" },
+    { "id": "turmeric", "price": 10, "name": "Turmeric", "description": "The golden root of the warm lowlands.", "type": "product", "category": "spices", "icon": "turmeric.png" },
+    { "id": "chili", "price": 10, "name": "Chili", "description": "The fiery pod of the chili plant.", "type": "product", "category": "spices", "icon": "chili.png" },
+    { "id": "sumac", "price": 12, "name": "Sumac", "description": "The sour dried berries of the sumac bush.", "type": "product", "category": "spices", "icon": "sumac.png" }
   ]
 }

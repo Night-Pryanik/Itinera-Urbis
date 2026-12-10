@@ -3,6 +3,7 @@
     {
       "id": "copper_tools", "price": 40,
       "name": "Copper Tools",
+      "description": "Tools of the first metal.",
       "type": "product",
       "category": "tools",
       "icon": "copper_tools.png"
@@ -10,6 +11,7 @@
     {
       "id": "bronze_tools", "price": 60,
       "name": "Bronze Tools",
+      "description": "Hard tools of bronze.",
       "type": "product",
       "category": "tools",
       "icon": "bronze_tools.png"
@@ -17,6 +19,7 @@
     {
       "id": "brass_tools", "price": 65,
       "name": "Brass Tools",
+      "description": "Bright tools of brass.",
       "type": "product",
       "category": "tools",
       "unlock_tech": "brass_working",
@@ -28,6 +31,7 @@
       // farms, mines and quarries supplied.
       "id": "cast_iron_tools", "price": 45,
       "name": "Cast-Iron Tools",
+      "description": "Heavy tools of cast iron.",
       "type": "product",
       "category": "tools",
       "unlock_tech": "blast_furnace",
@@ -36,6 +40,7 @@
     {
       "id": "iron_tools", "price": 90,
       "name": "Iron Tools",
+      "description": "Tools of wrought iron.",
       "type": "product",
       "category": "tools",
       "icon": "iron_tools.png"
@@ -43,6 +48,7 @@
     {
       "id": "steel_tools", "price": 135,
       "name": "Steel Tools",
+      "description": "Tools of hardened steel.",
       "type": "product",
       "category": "tools",
       "icon": "steel_tools.png"
@@ -50,6 +56,7 @@
     {
       "id": "damascus_tools", "price": 200,
       "name": "Damascus Steel Tools of <city_name>",
+      "description": "The famous steel tools of the city.",
       "type": "product",
       "category": "tools",
       "icon": "steel_tools.png"
@@ -57,6 +64,7 @@
     {
       "id": "copper_weapons", "price": 45,
       "name": "Copper Weapons",
+      "description": "Weapons of the first metal.",
       "type": "product",
       "category": "weapons",
       "icon": "copper_weapons.png"
@@ -64,6 +72,7 @@
     {
       "id": "bronze_weapons", "price": 70,
       "name": "Bronze Weapons",
+      "description": "Blades and spears of bronze.",
       "type": "product",
       "category": "weapons",
       "icon": "bronze_weapons.png"
@@ -71,6 +80,7 @@
     {
       "id": "iron_weapons", "price": 110,
       "name": "Iron Weapons",
+      "description": "Weapons of wrought iron.",
       "type": "product",
       "category": "weapons",
       "icon": "iron_weapons.png"
@@ -78,6 +88,7 @@
     {
       "id": "steel_weapons", "price": 165,
       "name": "Steel Weapons",
+      "description": "Weapons of hardened steel.",
       "type": "product",
       "category": "weapons",
       "icon": "steel_weapons.png"
@@ -88,6 +99,7 @@
       // steel it is forged from, and the city that earned the brand.
       "id": "damascus_weapons", "price": 250,
       "name": "Damascus Steel Weapons of <city_name>",
+      "description": "The famous steel weapons of the city.",
       "type": "product",
       "category": "weapons",
       "icon": "damascus_weapons.png"

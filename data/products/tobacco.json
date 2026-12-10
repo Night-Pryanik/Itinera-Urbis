@@ -4,6 +4,6 @@
   // cured and cut leaf, not a device or a habit.
   // The harvested leaf never reaches this family: curing is what makes it keep.
   "resources": [
-    { "id": "tobacco", "price": 24, "name": "Tobacco", "type": "product", "category": "tobacco", "icon": "tobacco.png" }
+    { "id": "tobacco", "price": 24, "name": "Tobacco", "description": "Cured tobacco leaf for the pipe.", "type": "product", "category": "tobacco", "icon": "tobacco.png" }
   ]
 }
