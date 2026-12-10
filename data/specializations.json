@@ -171,6 +171,18 @@
       ]
     },
     {
+      "id": "chocolate_specialization",
+      "name": "Chocolate",
+      "full_name": "Specialization of chocolate",
+      "description": "The chocolate of the city is asked for by name. It brings more in trade, and the confectioners of the city make it faster.",
+      "icon": "chocolate.png",
+      "unlock": { "type": "challenge", "id": "chocolate_challenge" },
+      "bonuses": [
+        { "type": "trade_sell_price", "value": 0.15, "products": ["@chocolate_goods"] },
+        { "type": "building_production", "value": 0.20, "products": ["@chocolate_goods"] }
+      ]
+    },
+    {
       "id": "ceramics_specialization",
       "name": "Ceramics",
       "full_name": "Specialization of ceramics",

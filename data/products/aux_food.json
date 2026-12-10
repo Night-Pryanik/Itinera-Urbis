@@ -42,6 +42,28 @@
       "category": "aux_food",
       "brand_of": "sweets",
       "icon": "sweets.png"
+    },
+    {
+      // The chocolate of the cocoa and a sweetener (see the recipe in data/crafts/food_drinks.json).
+      // The fame of the line is judged by its challenge alone: no reputation or brand tier stands
+      // between the good and its specialization.
+      "id": "chocolate",
+      "price": 25,
+      "name": "Chocolate",
+      "description": "The ground beans of the cacao in a sweet confection.",
+      "type": "product",
+      "category": "aux_food",
+      "unlock_tech": "confectionery",
+      "icon": "chocolate.png",
+      "challenge": {
+        "id": "chocolate_challenge",
+        "threshold": 1000,
+        "trigger": "sell",
+        "min_quality": "exceptional",
+        "name": "Chocolate the Towns Ask for by Name",
+        "description": "A thousand units of exceptional chocolate sold to the towns — and chocolate begins to be asked for by the name of the city.",
+        "reward": { "type": "specialization", "id": "chocolate_specialization" }
+      }
     }
   ]
 }

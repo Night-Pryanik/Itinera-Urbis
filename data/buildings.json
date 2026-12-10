@@ -78,7 +78,7 @@
     {
       "id": "confectioner_house",
       "name": "Confectioner's House",
-      "description": "Makes sweets from available flour, fruit or nuts, with a sweetener.",
+      "description": "Makes [ref:products:sweets] from available [ref:products:flour], fruit or nuts and [ref:products:chocolate] from [ref:products:cocoa], with a sweetener.",
       "flavor": "A confectioner's hearth turns whichever flour, ripe fruit or nuts are on hand into sweets with honey, sugar or syrup. A dedicated house keeps its bowls, pans and oven in steady use; the bakery makes the same sweets at a slower pace.",
       "work_cost": 30,
       "maintenance_cost": 21.6,

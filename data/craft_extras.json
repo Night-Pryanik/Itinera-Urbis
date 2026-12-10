@@ -31,7 +31,10 @@
     { "id": "gemstone", "name": "Gemstones" },
     { "id": "dye", "name": "Dyes" },
     { "id": "ornamental_glass", "name": "Ornamental Glass" },
-    { "id": "enamel", "name": "Enamel" }
+    { "id": "enamel", "name": "Enamel" },
+    { "id": "milk", "name": "Milk" },
+    { "id": "fruit", "name": "Fruit" },
+    { "id": "nut", "name": "Nuts" }
   ],
   "craft_extras": [
     { "id": "lazurite_ore", "name": "Lazurite", "kind": "gemstone", "amount": 10, "unlock_tech": "jewelry" },
@@ -69,6 +72,26 @@
     { "id": "violet_glass", "kind": "ornamental_glass", "amount": 10, "unlock_tech": "glassblowing" },
     { "id": "copper_ruby_glass", "kind": "ornamental_glass", "amount": 10, "unlock_tech": "glassmaking" },
     { "id": "gold_ruby_glass", "kind": "ornamental_glass", "amount": 10, "unlock_tech": "chemistry" },
-    { "id": "enamel", "kind": "enamel", "amount": 10, "unlock_tech": "alchemy" }
+    { "id": "enamel", "kind": "enamel", "amount": 10, "unlock_tech": "alchemy" },
+
+    // The additions of the confectioner's chocolate (data/crafts/food_drinks.json): the milk of
+    // the herd and the same fruit and nuts the sweets are made of. The kinds stand for the ways
+    // the confection is varied, and a batch carries one pick of them.
+    { "id": "raw_milk", "name": "Milk", "kind": "milk", "amount": 10 },
+    { "id": "grapes", "kind": "fruit", "amount": 10 },
+    { "id": "mulberries", "kind": "fruit", "amount": 10 },
+    { "id": "figs", "kind": "fruit", "amount": 10 },
+    { "id": "dates", "kind": "fruit", "amount": 10 },
+    { "id": "coconuts", "kind": "fruit", "amount": 10 },
+    { "id": "cactus_fruit", "kind": "fruit", "amount": 10 },
+    { "id": "pomegranates", "kind": "fruit", "amount": 10 },
+    { "id": "yucca_fruit", "kind": "fruit", "amount": 10 },
+    { "id": "carob_pods", "kind": "fruit", "amount": 10 },
+    { "id": "apples", "kind": "fruit", "amount": 10 },
+    { "id": "walnuts", "kind": "nut", "amount": 10 },
+    { "id": "almonds", "kind": "nut", "amount": 10 },
+    { "id": "pistachio", "kind": "nut", "amount": 10 },
+    { "id": "beech_nuts", "kind": "nut", "amount": 10 },
+    { "id": "palm_kernels", "kind": "nut", "amount": 10 }
   ]
 }

@@ -161,6 +161,13 @@
       "production_bonus": 0.0
     },
     {
+      "resource": "chocolate",
+      "profession": [ "all" ],
+      "amount": 10,
+      "interval": 10,
+      "production_bonus": 0.0
+    },
+    {
       "resource": "@consumer_goods",
       "profession": [ "all" ],
       "amount": 10,

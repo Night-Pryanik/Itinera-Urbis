@@ -45,6 +45,20 @@
       "description": "Makes marzipan from nuts and a sweetener."
     },
     {
+      // The chocolate of the confectioner: the cocoa of the dryer house and a sweetener.
+      // The milk, the fruit and the nuts are additions of the player's pick, one per batch
+      // (data/craft_extras.json).
+      "id": "chocolate",
+      "name": "Chocolate",
+      "produced_in": [ "confectioner_house" ],
+      "resources": [ { "cocoa": 10 }, { "@sweeteners": 10 } ],
+      "result": { "chocolate": 20 },
+      "extra_kinds": [ "milk", "fruit", "nut" ],
+      "time": 5.0,
+      "unlock_tech": "confectionery",
+      "description": "Makes chocolate from cocoa and a sweetener."
+    },
+    {
       // The slaughterhouse butchers the live herd into the meat of the
       // species and, where the animal bears a usable hide, into hides.
       // The meats are distinct products on purpose, so that the kinds stay
