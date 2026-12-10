@@ -173,6 +173,13 @@
       "products": [ "eggs", "oyster", "almond_oil", "sugar_beet" ]
     },
     {
+      // The confections pay one shared demand out of whatever is in storage:
+      // the everyday sweets are written off first, the costlier chocolate last.
+      "id": "sweets",
+      "name": "Sweets",
+      "products": [ "sweets", "chocolate" ]
+    },
+    {
       // Everyday household supplies, consumed as a basket: the order of the
       // members does not decide the draw. Glue and the lamp oils are taken
       // together with the common goods and compete with the workshops that use them.

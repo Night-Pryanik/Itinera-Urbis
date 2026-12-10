@@ -55,6 +55,11 @@
       "category": "aux_food",
       "unlock_tech": "confectionery",
       "icon": "chocolate.png",
+      "reputation": {
+        "threshold": 200,
+        "trigger": "sell",
+        "reward": { "type": "trade_price", "value": 0.10 }
+      },
       "brand": {
         "threshold": 500,
         "trigger": "sell",
