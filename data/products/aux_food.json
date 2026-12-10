@@ -45,8 +45,10 @@
     },
     {
       // The chocolate of the cocoa and a sweetener (see the recipe in data/crafts/food_drinks.json).
+      // The price clears the material of the batch: 20 cocoa and the dearest sweetener cost 520
+      // coins, and the batch is ten units — the confection is worth more than what it is made of.
       "id": "chocolate",
-      "price": 25,
+      "price": 55,
       "name": "Chocolate",
       "description": "The ground beans of the cacao in a sweet confection.",
       "type": "product",
