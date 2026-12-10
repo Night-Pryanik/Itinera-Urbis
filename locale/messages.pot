@@ -387,6 +387,12 @@ msgstr ""
 msgid "(%s x %s + %s x %s) x %s ≈ %d"
 msgstr ""
 
+msgid "+%.1f happiness per second"
+msgstr ""
+
+msgid "+%.1f/s"
+msgstr ""
+
 msgid "+%d (Ctrl: +10, Shift: +100)"
 msgstr ""
 
@@ -3445,12 +3451,6 @@ msgid "impassable"
 msgstr ""
 
 msgid "its improvement"
-msgstr ""
-
-msgid "next: %d"
-msgstr ""
-
-msgid "no bonus"
 msgstr ""
 
 msgid "no path"

@@ -384,6 +384,12 @@ msgstr "%s: до %d ед./сек на участок, база %d труда з�
 msgid "(%s x %s + %s x %s) x %s ≈ %d"
 msgstr "(%s x %s + %s x %s) x %s ≈ %d"
 
+msgid "+%.1f happiness per second"
+msgstr "+%.1f счастья в секунду"
+
+msgid "+%.1f/s"
+msgstr "+%.1f/с"
+
 msgid "+%d (Ctrl: +10, Shift: +100)"
 msgstr "+%d (Ctrl: +10, Shift: +100)"
 
@@ -3443,12 +3449,6 @@ msgstr "непроходимо"
 
 msgid "its improvement"
 msgstr "своим улучшением"
-
-msgid "next: %d"
-msgstr "далее: %d"
-
-msgid "no bonus"
-msgstr "бонус не активен"
 
 msgid "no path"
 msgstr "нет пути"

@@ -32,6 +32,19 @@
         { "min_varieties": 3, "value": 0.10 },
         { "min_varieties": 5, "value": 0.20 }
       ]
+    },
+    {
+      // A well-stocked pantry of household goods makes the citizens more content.
+      // The value is a happiness rate (units per second) added to the city's
+      // happiness pool, not a percentage. It is deliberately small: each reachable
+      // consumption group could earn its own happiness bonus, and the rates sum.
+      "group_id": "consumer_goods",
+      "bonus_type": "happiness",
+      "tiers": [
+        { "min_varieties": 2, "value": 0.5 },
+        { "min_varieties": 3, "value": 1.0 },
+        { "min_varieties": 5, "value": 2.0 }
+      ]
     }
   ]
 }

@@ -2377,6 +2377,8 @@ func _happiness_source_rates() -> Dictionary:
     # Entertainment is converted to happiness at a fixed ratio (2:1 by default).
     rates["entertainment"] = entertainment_balance \
             / float(GameData.game_balance.get("happiness_entertainment_ratio", 2.0))
+    # A well-stocked variety of household goods adds its own, smaller rate.
+    rates["diversity"] = get_diversity_happiness_rate()
     return rates
 
 # Advances the happiness pool by one tick. During a celebration the pool is frozen; on the
@@ -2947,6 +2949,7 @@ func check_building_additional_req(building_id: String) -> Dictionary:
 
 # --- DIVERSITY BONUSES (data/bonuses.json) ---
 const BONUS_CONSTRUCTION_SPEED := "construction_speed"
+const BONUS_HAPPINESS := "happiness"
 
 # The diversity bonuses and the tiers the city has reached at the moment. Each row:
 # { "group_id": String, "name": String, "bonus_type": String, "varieties": int,
@@ -2974,11 +2977,13 @@ func get_diversity_bonuses() -> Array:
         var value := 0.0
         var next_min := 0
         var next_value := 0.0
+        var tiers_data: Array = []
         for tier in bonus.get("tiers", []):
             if not (tier is Dictionary):
                 continue
             var need := int(tier.get("min_varieties", 0))
             var gain := float(tier.get("value", 0.0))
+            tiers_data.append({"min_varieties": need, "value": gain})
             if varieties >= need:
                 value = maxf(value, gain)
             elif next_min == 0 or need < next_min:
@@ -2992,6 +2997,7 @@ func get_diversity_bonuses() -> Array:
             "value": value,
             "next_min": next_min,
             "next_value": next_value,
+            "tiers": tiers_data,
         })
     return result
 
@@ -3003,6 +3009,16 @@ func get_construction_speed_multiplier() -> float:
         if str(row.get("bonus_type", "")) == BONUS_CONSTRUCTION_SPEED:
             sum += float(row.get("value", 0.0))
     return 1.0 + sum + builder_construction_share
+
+# The happiness rate the reached diversity tiers add to the pool of the city. The
+# value of a happiness tier is a rate in units per second, and only the reached
+# tiers count; construction and display-only bonuses do not feed happiness.
+func get_diversity_happiness_rate() -> float:
+    var sum := 0.0
+    for row in get_diversity_bonuses():
+        if str(row.get("bonus_type", "")) == BONUS_HAPPINESS:
+            sum += float(row.get("value", 0.0))
+    return sum
 
 # The badge of a production slot a technology grants (the tree and the Effects tab).
 const ICON_PRODUCTION_SLOT := "production_slot.png"

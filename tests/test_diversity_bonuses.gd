@@ -30,8 +30,8 @@ func _run() -> void:
     city.city_quality_detail.clear()
     city.reset_counters()
 
-    check(gdata.diversity_bonuses.size() == 2,
-        "both diversity bonuses must be loaded from data/bonuses.json", state)
+    check(gdata.diversity_bonuses.size() == 3,
+        "all three diversity bonuses must be loaded from data/bonuses.json", state)
     var members: Array = gdata.product_groups.get("building_stone", [])
     check(members.size() >= 5,
         "the building stone group must hold at least five kinds", state)
@@ -96,6 +96,35 @@ func _run() -> void:
     city.reset_counters()
     check(is_equal_approx(city.get_construction_speed_multiplier(), 1.0),
         "an empty storage at the start of a tick must drop the bonus", state)
+
+    # --- The consumer goods bonus feeds happiness at a small rate ---
+    var goods: Array = gdata.product_groups.get("consumer_goods", [])
+    check(goods.size() >= 5, "the consumer goods group must hold at least five kinds", state)
+    if goods.size() < 5:
+        _finish(state)
+        return
+    city.city_storage.clear()
+    city.city_quality_detail.clear()
+    city.reset_counters()
+    for i in range(2):
+        city.add_to_storage(str(goods[i]), 20)
+    var goods_row: Dictionary = _row(city, "consumer_goods")
+    check(str(goods_row.get("bonus_type", "")) == "happiness",
+        "the consumer goods bonus must be declared as happiness", state)
+    check(is_equal_approx(float(goods_row.get("value", 0.0)), 0.5) \
+            and is_equal_approx(city.get_diversity_happiness_rate(), 0.5),
+        "two kinds of consumer goods must give +0.5 happiness/sec", state)
+    check(is_equal_approx(city.get_construction_speed_multiplier(), 1.0),
+        "a happiness bonus must not change the construction speed", state)
+    city.add_to_storage(str(goods[2]), 20)
+    city.reset_counters()
+    check(is_equal_approx(city.get_diversity_happiness_rate(), 1.0),
+        "three kinds must give +1.0 happiness/sec", state)
+    city.add_to_storage(str(goods[3]), 20)
+    city.add_to_storage(str(goods[4]), 20)
+    city.reset_counters()
+    check(is_equal_approx(city.get_diversity_happiness_rate(), 2.0),
+        "five kinds must give +2.0 happiness/sec", state)
 
     # --- The meat bonus counts the opportunity to eat a variety, not the ration ---
     var meat: Array = gdata.product_groups.get("meat", [])

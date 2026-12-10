@@ -258,7 +258,8 @@ func _build_empty_label(text: String) -> Label:
 # --- The section "Diversity" ---
 
 # One row per declared diversity bonus: which group it watches, how many kinds
-# are available now, what the city gets and what is still missing for the next tier.
+# are available now, and every tier of the bonus with what it grants — the reached
+# one stands out, the rest are listed so the player can weigh the thresholds.
 func _fill_diversity_section() -> void:
     if diversity_list == null or not is_instance_valid(diversity_list):
         return
@@ -283,28 +284,96 @@ func _build_diversity_row(bonus: Dictionary) -> Control:
         icon_rect.size_flags_vertical = Control.SIZE_SHRINK_CENTER
         row.add_child(icon_rect)
 
-    var text := RichTextLabel.new()
-    text.bbcode_enabled = false
-    text.fit_content = true
-    text.scroll_active = false
-    text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    text.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-    text.mouse_filter = Control.MOUSE_FILTER_PASS
-    text.add_text(tr(str(bonus.get("name", ""))))
-    text.push_color(UI_THEME.color("text_muted"))
-    var parts: Array = [tr("Varieties: %d") % int(bonus.get("varieties", 0))]
-    var value := float(bonus.get("value", 0.0))
-    if value > 0.0:
-        parts.append(_bonus_text(value, str(bonus.get("bonus_type", ""))))
-    else:
-        parts.append(tr("no bonus"))
-    if int(bonus.get("next_min", 0)) > 0:
-        parts.append(tr("next: %d") % int(bonus.get("next_min", 0)))
-    text.add_text(" (%s)" % ", ".join(parts))
-    text.pop()
-    row.add_child(text)
+    var body := HBoxContainer.new()
+    body.add_theme_constant_override("separation", 2)
+    body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    body.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+    var name_label := Label.new()
+    name_label.text = tr(str(bonus.get("name", "")))
+    name_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    body.add_child(name_label)
+
+    var variety_count := int(bonus.get("varieties", 0))
+    var prefix := Label.new()
+    prefix.text = " (%s" % tr("Varieties: %d") % variety_count
+    prefix.add_theme_color_override("font_color", UI_THEME.color("text_muted"))
+    prefix.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    body.add_child(prefix)
+
+    # Every tier of the bonus is listed with what it grants; the reached one stands
+    # out so the player can weigh the thresholds without reaching them first. A tier
+    # with an icon shows a compact value beside it; hovering the icon explains it.
+    var bonus_type := str(bonus.get("bonus_type", ""))
+    for tier in bonus.get("tiers", []):
+        if not (tier is Dictionary):
+            continue
+        var need := int(tier.get("min_varieties", 0))
+        var gain := float(tier.get("value", 0.0))
+        var reached := variety_count >= need
+        var color: Color = UI_THEME.color("income") if reached \
+                else UI_THEME.color("text_muted")
+        var sep := Label.new()
+        sep.text = ","
+        sep.add_theme_color_override("font_color", UI_THEME.color("text_muted"))
+        sep.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+        body.add_child(sep)
+        var threshold := Label.new()
+        threshold.text = " %d:" % need
+        threshold.add_theme_color_override("font_color", UI_THEME.color("text_muted"))
+        threshold.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+        body.add_child(threshold)
+        var icon_name := _bonus_icon(bonus_type)
+        if icon_name == "":
+            # A type without an icon keeps its full text (a display-only bonus).
+            var plain := Label.new()
+            plain.text = _bonus_text(gain, bonus_type)
+            plain.add_theme_color_override("font_color", color)
+            plain.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+            body.add_child(plain)
+            continue
+        var value_label := Label.new()
+        value_label.text = _bonus_value_label(gain, bonus_type)
+        value_label.add_theme_color_override("font_color", color)
+        value_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+        body.add_child(value_label)
+        var tier_tex := IconRegistry.get_texture(icon_name)
+        if tier_tex != null:
+            var tier_icon := TextureRect.new()
+            tier_icon.texture = tier_tex
+            tier_icon.custom_minimum_size = Vector2(16, 16)
+            tier_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+            tier_icon.stretch_mode = TextureRect.STRETCH_SCALE
+            tier_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+            tier_icon.tooltip_text = _bonus_text(gain, bonus_type)
+            body.add_child(tier_icon)
+
+    var close := Label.new()
+    close.text = ")"
+    close.add_theme_color_override("font_color", UI_THEME.color("text_muted"))
+    close.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    body.add_child(close)
+
+    row.add_child(body)
     return row
+
+# The icon of a bonus type, shown beside its compact value in a diversity row; ""
+# when the type has no icon of its own and keeps its full text.
+func _bonus_icon(bonus_type: String) -> String:
+    match bonus_type:
+        "construction_speed":
+            return "time_bonus.png"
+        "happiness":
+            return "happiness.png"
+    return ""
+
+# The compact value of a reached tier for a row with an icon; the tooltip of the
+# icon carries the full description (_bonus_text).
+func _bonus_value_label(value: float, bonus_type: String) -> String:
+    match bonus_type:
+        "happiness":
+            return tr("+%.1f/s") % value
+    return "+%d%%" % int(round(value * 100.0))
 
 # The effect a reached tier grants. A type without its own implementation is
 # still shown (a display-only bonus), so the player can see what is being tracked.
@@ -315,4 +384,6 @@ func _bonus_text(value: float, bonus_type: String) -> String:
             return tr("+%d%% construction speed") % pct
         "food_variety":
             return tr("+%d%% food variety") % pct
+        "happiness":
+            return tr("+%.1f happiness per second") % value
     return tr("Bonus: +%d%% (%s)") % [pct, bonus_type]
