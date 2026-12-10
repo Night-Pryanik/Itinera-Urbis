@@ -82,6 +82,10 @@
 #      warehouse drains the faster, the bigger the order. The ceiling of a town is the
 #      average starting stock of a good read as a rate, and a demand of zero is covered by
 #      nothing.
+#  30. OWN PRODUCTION IS NOT A PURCHASE. A good the town makes from its ring (clay
+#      -> pottery) drops out of the buy pool, while the other members of the same
+#      consumption basket stay. A rotating group leaves the pool when one of its
+#      members is made locally.
 extends SceneTree
 
 # Watchdog against hangs: without it, a broken _run() coroutine looks like
@@ -182,6 +186,8 @@ func _run() -> void:
         await _test_town_ui_categories()
     if WATCHDOG.wants_case("contract_supply"):
         _test_contract_supply()
+    if WATCHDOG.wants_case("own_production_not_bought"):
+        _test_own_production_not_bought()
 
     WATCHDOG.report_skipped()
     if _failed:
@@ -297,7 +303,7 @@ func _test_import_isolated_from_sell() -> void:
         var sell: Array = pools["sell_pool"]
         var buy: Array = pools["buy_pool"]
         for pid in buy:
-            _check(not sell.has(pid) or _resident_demand(str(pid)),
+            _check(not sell.has(pid),
                 "imported good \"%s\" must not land in the sell pool" % pid)
 
 
@@ -781,9 +787,10 @@ func _test_live_map() -> void:
         _check(not sell.is_empty(),
             "the sell pool of town %s is empty — the town has nothing to sell"
                 % str(town.get("id", "")))
-        # Import must not leak into the sale.
+        # Neither an import nor a resident demand may duplicate the sale: what
+        # the town makes itself is not a purchase.
         for pid in town.get("buy_pool", []):
-            _check(not sell.has(pid) or _resident_demand(str(pid)),
+            _check(not sell.has(pid),
                 "in town %s the bought good \"%s\" landed in the sale"
                     % [str(town.get("id", "")), pid])
         first[str(town.get("id", ""))] = [sell.duplicate(), town.get("buy_pool", []).duplicate()]
@@ -814,7 +821,7 @@ func _test_live_map() -> void:
                     % [key, pid])
         # Bought goods are not put into storage: what is bought is raw material, not a good.
         for pid in town.get("buy_pool", []):
-            _check(not storage.has(str(pid)) or _resident_demand(str(pid)),
+            _check(not storage.has(str(pid)),
                 "in town %s the bought good \"%s\" landed in storage" % [key, pid])
         # The storage mirrors the sell pool one-to-one: it has nothing extra and
         # nothing missing. The pool is computed TWICE on a new game, and between
@@ -1420,13 +1427,35 @@ func _assert_pool_grouped(container, ui, pool: Array) -> void:
         "there must be as many rows as goods in the pool (%d, got %d)"
             % [expected.size(), row_count])
 
-# Resident consumption is independent of the production import cascade.
-func _resident_demand(key: String) -> bool:
+
+# 30. OWN PRODUCTION IS NOT A PURCHASE. Clay from the ring closes pottery, so
+# pottery leaves the purchase column while the rest of the tableware basket stays.
+# A rotating group leaves as a whole once one of its members is made locally.
+func _test_own_production_not_bought() -> void:
     var gd = get_root().get_node("GameData")
-    for entry in gd.get_profession_consumption("all"):
-        if bool(entry.get("is_group", false)) and bool(entry.get("consume_all", false)):
-            if key in entry.get("group_members", []):
-                return true
-        elif key == str(entry.get("display_key", "")):
-            return true
-    return false
+    var tableware: Array = gd.product_groups.get("tableware", [])
+    _check(tableware.has("pottery"), "the tableware basket must hold pottery")
+    var bare: Dictionary = _te.build_pools("own_prod_bare", [])
+    var clay: Dictionary = _te.build_pools("own_prod_clay", ["clay"])
+    _check(bare["buy_pool"].has("pottery"),
+        "without clay the town must buy pottery")
+    _check(not bare["sell_pool"].has("pottery"),
+        "without clay the town must not make pottery")
+    _check(clay["sell_pool"].has("pottery"),
+        "clay from the ring must close the pottery recipe")
+    _check(not clay["buy_pool"].has("pottery"),
+        "the town must not buy the pottery it makes itself")
+    for member in tableware:
+        if str(member) == "pottery" or clay["sell_pool"].has(str(member)):
+            continue
+        _check(clay["buy_pool"].has(str(member)),
+            "the town still needs \"%s\" from the tableware basket" % member)
+    # A rotating basket is one group row; a locally made member covers the whole row.
+    var fuel: Array = gd.product_groups.get("fuel", [])
+    _check(fuel.has("coal"), "the fuel basket must hold coal")
+    var no_fuel: Dictionary = _te.build_pools("own_prod_no_fuel", [])
+    var coal: Dictionary = _te.build_pools("own_prod_coal", ["coal"])
+    _check(no_fuel["buy_pool"].has("@fuel"),
+        "without local fuel the town must buy @fuel")
+    _check(coal["sell_pool"].has("coal") and not coal["buy_pool"].has("@fuel"),
+        "a locally made fuel member removes the rotating basket")

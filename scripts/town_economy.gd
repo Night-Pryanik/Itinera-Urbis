@@ -40,8 +40,11 @@
 #   5. What is imported does NOT go into the SALE pool (a design requirement): the town
 #      buys in order to organize production, and not in order to resell
 #      the raw material. Only what it produced itself goes on sale.
-#   6. Residents also buy all goods in the city-wide consumption rules, independently
-#      of local production. These purchases do not expand the production closure.
+#   6. Residents add the goods of the city-wide consumption rules to the purchase
+#      column. A good the town already produces — from its ring or by crafting — is
+#      not a purchase: its own output covers the demand. For a rotating "@" group
+#      one locally made member is enough, since any member satisfies the basket.
+#      These purchases do not expand the production closure.
 #
 # --- WHAT IS DELIBERATELY NOT CHECKED ---
 #   - the unlock_tech of the recipe. The town has no tech tree of its own, and a gate by
@@ -1029,10 +1032,11 @@ static func build_pools(town_id: String, base_ids: Array,
     var sell_ids: Array = sell.keys()
     sell_ids.sort()
     var buy_ids: Array = _buy_keys_without_covered(wanted)
-    # Citizens buy for consumption even when their town makes the same good.
-    # A basket consumed member-by-member gets a separate row for each base good;
-    # a rotating basket remains a single group row. Generated variants are already
-    # included by the trade manager when a base-good row is fulfilled.
+    # Citizens add their consumption goods to the purchase column. A basket consumed
+    # member-by-member gets a separate row for each base good; a rotating basket
+    # remains a single group row. Generated variants are already included by the
+    # trade manager when a base-good row is fulfilled. What the town makes itself
+    # is filtered out below.
     for entry in GameData.get_profession_consumption("all"):
         if float(entry.get("interval", 0.0)) <= 0.0:
             continue
@@ -1050,6 +1054,15 @@ static func build_pools(town_id: String, base_ids: Array,
                 continue
             if not buy_ids.has(key):
                 buy_ids.append(key)
+    # Own production covers the demand, so the town does not buy what it already
+    # sells. is_available reads the sale pool the same way the closure does: an
+    # "@" group is covered by any one of its members, which is enough for a
+    # rotating basket because the citizens take whichever member is in storage.
+    var remaining_buy: Array = []
+    for key in buy_ids:
+        if not is_available(str(key), sell):
+            remaining_buy.append(str(key))
+    buy_ids = remaining_buy
     buy_ids.sort()
     # The quality of the CRAFTED goods on sale: an imported raw material is consumed by
     # the town and is never put on the stock, so only the made ids are read here. The

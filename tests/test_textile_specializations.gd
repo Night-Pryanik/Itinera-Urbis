@@ -35,8 +35,9 @@ func _run() -> void:
     if not city.is_tech_unlocked("weaving"):
         city.unlocked_technologies.append("weaving")
 
-    # Resident demand is independent of the production closure and includes
-    # each member of a consume-all basket, even if the town makes that member.
+    # Residents add their goods to the purchase column, but a good the town
+    # makes itself is not a purchase. Each member of a consume-all basket is a
+    # separate row when the town has no local production.
     var pools: Dictionary = _town_economy.build_pools("textile_test", [])
     var local: Dictionary = _town_economy.build_pools("textile_local", ["flax", "wool"])
     for entry in gd.get_profession_consumption("all"):
@@ -50,11 +51,12 @@ func _run() -> void:
         for key in keys:
             if gd.parse_generated_id(str(key)).is_empty():
                 _check(pools["buy_pool"].has(key), "town demand follows citizen rule: " + str(key))
-                _check(local["buy_pool"].has(key), "local production does not remove resident demand: " + str(key))
     _check(not pools["buy_pool"].has("flax"), "no fixed flax import")
     _check(not pools["buy_pool"].has("wool"), "no fixed wool import")
-    _check(local["sell_pool"].has("wool_clothes") and local["buy_pool"].has("wool_clothes"),
-        "residents buy wool clothes even where they are produced")
+    _check(local["sell_pool"].has("wool_clothes") and not local["buy_pool"].has("wool_clothes"),
+        "locally made wool clothes are not a purchase")
+    _check(local["buy_pool"].has("pottery"),
+        "a good the town cannot make stays on the purchase list")
     var fabric_recipe: Dictionary = gd.find_craft("fabric")
     var fabric_inputs: Dictionary = fabric_recipe.get("resources", {})
     _check(fabric_inputs.size() == 1 and int(fabric_inputs.get("@textile_crops", 0)) == 20,
