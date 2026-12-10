@@ -11,9 +11,9 @@ config_version=5
 [application]
 
 config/name="Itinera Urbis"
+config/version="0.0.0"
 run/main_scene="uid://byond26oht575"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/version="0.0.0"
 boot_splash/show_image=false
 config/icon="res://icon.svg"
 
@@ -37,6 +37,10 @@ window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/stretch/scale=1.40625
+
+[dotnet]
+
+project/assembly_name="Itinera Urbis"
 
 [gui]
 
