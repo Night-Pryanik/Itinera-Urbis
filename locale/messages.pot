@@ -5373,6 +5373,10 @@ msgid "Makes chocolate from cocoa and a sweetener."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Makes chocolate that carries the name of the city."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Makes delicate garments from lustrous sea silk."
 msgstr ""
 
@@ -5942,6 +5946,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Branded Champagne"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Branded Chocolate"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -7606,6 +7614,10 @@ msgstr ""
 
 msgctxt "product_groups.name"
 msgid "Cheese"
+msgstr ""
+
+msgctxt "product_groups.name"
+msgid "Chocolate"
 msgstr ""
 
 msgctxt "product_groups.name"
@@ -9749,6 +9761,10 @@ msgid "The chickpea of the dry plains, the garbanzo of the stew."
 msgstr ""
 
 msgctxt "resources.description"
+msgid "The chocolate of the city, signed with its name."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "The clay goods of the potter."
 msgstr ""
 
@@ -11686,6 +11702,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Chocolate"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Chocolate of <city_name>"
 msgstr ""
 
 msgctxt "resources.name"

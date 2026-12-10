@@ -5371,6 +5371,10 @@ msgid "Makes chocolate from cocoa and a sweetener."
 msgstr "Готовит шоколад из какао и подсластителя."
 
 msgctxt "crafts.description"
+msgid "Makes chocolate that carries the name of the city."
+msgstr "Готовит шоколад, носящий имя города."
+
+msgctxt "crafts.description"
 msgid "Makes delicate garments from lustrous sea silk."
 msgstr "Изготавливает изящную одежду из блестящего морского шёлка."
 
@@ -5941,6 +5945,10 @@ msgstr "Именный ковёр"
 msgctxt "crafts.name"
 msgid "Branded Champagne"
 msgstr "Именное шампанское"
+
+msgctxt "crafts.name"
+msgid "Branded Chocolate"
+msgstr "Именной шоколад"
 
 msgctxt "crafts.name"
 msgid "Branded Cloth Clothes"
@@ -7605,6 +7613,10 @@ msgstr "Керамика"
 msgctxt "product_groups.name"
 msgid "Cheese"
 msgstr "Сыр"
+
+msgctxt "product_groups.name"
+msgid "Chocolate"
+msgstr "Шоколад"
 
 msgctxt "product_groups.name"
 msgid "Cloth Clothes"
@@ -9747,6 +9759,10 @@ msgid "The chickpea of the dry plains, the garbanzo of the stew."
 msgstr "Нут сухих равнин — гарбанзо для похлёбки."
 
 msgctxt "resources.description"
+msgid "The chocolate of the city, signed with its name."
+msgstr "Шоколад города, подписанный его именем."
+
+msgctxt "resources.description"
 msgid "The clay goods of the potter."
 msgstr "Глиняные изделия гончара."
 
@@ -11685,6 +11701,10 @@ msgstr "Чили"
 msgctxt "resources.name"
 msgid "Chocolate"
 msgstr "Шоколад"
+
+msgctxt "resources.name"
+msgid "Chocolate of <city_name>"
+msgstr "Шоколад «<city_name>»"
 
 msgctxt "resources.name"
 msgid "Cider"

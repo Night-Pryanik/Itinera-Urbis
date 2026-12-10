@@ -45,8 +45,6 @@
     },
     {
       // The chocolate of the cocoa and a sweetener (see the recipe in data/crafts/food_drinks.json).
-      // The fame of the line is judged by its challenge alone: no reputation or brand tier stands
-      // between the good and its specialization.
       "id": "chocolate",
       "price": 25,
       "name": "Chocolate",
@@ -55,6 +53,12 @@
       "category": "aux_food",
       "unlock_tech": "confectionery",
       "icon": "chocolate.png",
+      "brand": {
+        "threshold": 500,
+        "trigger": "sell",
+        "min_quality": "fine",
+        "reward": { "type": "brand_product", "product": "branded_chocolate" }
+      },
       "challenge": {
         "id": "chocolate_challenge",
         "threshold": 1000,
@@ -64,6 +68,17 @@
         "description": "A thousand units of exceptional chocolate sold to the towns — and chocolate begins to be asked for by the name of the city.",
         "reward": { "type": "specialization", "id": "chocolate_specialization" }
       }
+    },
+    {
+      // The prestige good opened by the brand tier of the chocolate fame.
+      "id": "branded_chocolate",
+      "price": 75,
+      "name": "Chocolate of <city_name>",
+      "description": "The chocolate of the city, signed with its name.",
+      "type": "product",
+      "category": "aux_food",
+      "brand_of": "chocolate",
+      "icon": "chocolate.png"
     }
   ]
 }
