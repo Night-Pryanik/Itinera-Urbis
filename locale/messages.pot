@@ -8580,6 +8580,794 @@ msgctxt "resources.challenge.name"
 msgid "Sweets the Towns Ask for by Name"
 msgstr ""
 
+msgctxt "resources.description"
+msgid "A bed of rock salt under the ground, mined in the mass."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A black mineral coal of the hills, the dense fuel of the hearth and the furnace."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A blue corundum gemstone, second only to the diamond in hardness."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A bog iron ore of the wetlands, softer and easier to turn into iron."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A common sedimentary stone; it burns to lime for mortar and plaster."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A common vein mineral used as a flux in glass and enamel."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A dark volcanic stone of the mountains, hard and durable."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A fine crystalline stone that polishes to a shine."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A fine, translucent gypsum, carved into ornaments."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A green copper carbonate, cut as a stone and ground as a pigment."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A gritty sedimentary stone, a ready building material."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A hard, grainy stone of the mountains, the sturdiest of the common building stones."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A hard, gritty stone used to grind and polish metal and stone."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A hard, purple-veined stone of imperial ornament."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A hardy game fowl of the farmstead, raised for eggs and meat."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A hydrated silica gem that flashes the colors of the rainbow."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A light, porous volcanic stone, easy to cut and shape."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A plastic earth that shapes into pottery and bakes hard in the kiln."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A prized native metal found loose in the gravel and the stream beds."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A prolific small animal of the farmstead, raised for meat and fur."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A pure white primary clay, the finest body of porcelain and paper."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A rich iron ore of the hills and mountains, the main source of smelted iron."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A rock rich in oil, burned directly or retorted for its yield."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A scarlet corundum gemstone, the hardest of the colored stones."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A silvery-blue ornamental stone, cut and polished for adornment."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A soft sulfate stone; it burns to plaster and sets into finish."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A soft, steatite stone, carved into vessels and molds."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A spring of naturally mineral water, bottled at the source."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A sulfate mineral roasted into alum, the mordant of the dyer."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A tough green jade, carved into prized ornaments and tools."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A vein of gold ore, mined and refined into the precious metal."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A vein of silver ore, mined for coinage and jewelry."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A violet quartz gemstone of the hills."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A wild ox of the tropics, domesticated for milk and beef."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Agave of the dry plains, the fibre, the sweet sap and the spirit plant."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Amaranth of the warm plains, a grain of the ancient fields."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Ammonium chloride encrusting the volcanic vents and burning coal seams."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Aquilaria of the humid woods, the tree of the agarwood resin."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Bamboo of the warm plains, a fast, hollow timber of many uses."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Barley of the plains, the malt of beer and a hardy breadcorn."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Boswellia of the dry mountains, the tree of the frankincense resin."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Buckwheat of the cool plains, a quick, hardy pseudocereal."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Canihua of the cold highlands, the hardiest of the pseudocereals."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Cardamom of the wet forest, the aromatic spice of the pod."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Cassava of the warm plains, a drought-tolerant root crop."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Castilla of the tropical lowlands, the rubber tree of the Americas."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Chamomile of the plains, a gentle herb of the apothecary."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Chili of the warm plains, the fiery pod of the spice rack."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Cinnamon of the tropical forest, the spice of the rolled bark."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Coca of the warm plains, the leaf of the highlands' chewing."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Commiphora of the dry bushland, the tree of the myrrh gum."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Compressed bog turf, cut and dried as a fuel."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Corn of the warm plains, the grain of the Americas."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Cotton of the warm plains, the soft white fibre of the cloth."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Cowpea of the warm dry plains, a hardy legume of the field."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Dalbergia of the tropical forest, the timber of the rosewood."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Ficus of the tropical lowlands, a latex tree of the rubber."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Flax of the cool plains, the fibre of linen and the seed of linseed oil."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Fool's gold, a bright sulfide mineral of the ores."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Fossil tree resin, warm and translucent, carved and strung."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Ginger of the warm lowlands, the pungent spice of the rhizome."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Hemp of the cool plains, a strong fibre of cord and canvas."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Hevea of the tropical lowlands, the tree of the rubber sap."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Hops of the cool plains, the bitter flower of the beer."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Indigofera of the warm plains, the source of the blue dye."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Jute of the warm river plains, the coarse fibre of the sack."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Kenaf of the warm plains, a fast bast fibre of cordage."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Lawsonia of the warm plains, the henna of the red-brown dye."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Liquidambar of the humid woods, the tree of the storax balsam."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Maca of the cold highlands, a hardy root of the mountain farm."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Madder of the cool plains, the root of the red dye."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Millet of the warm plains, a small drought-hardy grain."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Mustard of the cool plains, the seed spice of the northern town."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Native copper outcropping on the surface, hammerable without smelting."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Native iron of a fallen star, gathered where the meteor struck, without mining."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Native silver found near the surface in veins and nuggets."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Natural soda of a dry lake bed, the alkali of glass and soap."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Natural tar of the oil seeps; it waterproofs and binds."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Nutmeg of the wet tropics, the spice of the seed and its mace."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Oats of the cool plains, a hardy grain of porridge and fodder."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Oca of the cool highlands, a colorful tuber of the mountain farm."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Omnivorous swine raised in a sty for meat and lard."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Pale sand of pure silica, the glassmaker's feedstock."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Papyrus of the warm wetlands, the reed of the earliest paper."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Quebracho of the dry woods, the hardest of the tanning woods."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Quinoa of the highlands, a protein-rich pseudocereal."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Raised for beef and milk on the pasture; the hardy draft animal of the farm."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Ramie of the warm plains, a lustrous bast fibre of fine cloth."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Rapeseed of the cool plains, the oilseed of the northern field."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Rice of the wet plains, the staple grain of the paddy."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Rye of the cool plains, a tough grain of the northern bread."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Safflower of the warm plains, a red dye and an oilseed."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Sandalwood of the dry foothills, the incense wood of the heartwood."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Sea salt crystallized in shallow ponds along the coast."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Sesame of the warm plains, an oilseed and a spice of the East."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Sorghum of the warm dry plains, a grain of the droughty farm."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Sugar beet of the cool plains, the root of the temperate sugar."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Sugar cane of the wet tropics, the sweet stalk of the mill."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Sumac of the dry slopes, a sour spice and the dyer's yellow."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Sure-footed browsers kept for milk, meat and hides on rough ground."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Swietenia of the tropical forest, the timber of the mahogany."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Taro of the wet lowlands, a starchy corm of the paddy edge."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Teff of the highlands, the fine grain of the Ethiopian flatbread."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The almond of the dry hills, a nut and oil tree."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The apple of the cool highlands, the orchard fruit of the temperate town."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The beech of the temperate woods, a timber and mast tree."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The berries, greens and roots of the wild, gathered by foraging."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The black ore of manganese; it clears glass and toughens steel."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The brackish water of a salt spring, boiled down to salt."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The cacao tree of the tropical forest; its beans are the chocolate and the drink."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The campeche of the tropics, the logwood of the purple-black dye."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The camphor laurel, the tree of the camphor of the still."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The carob of the dry coast, whose sweet pods feed man and beast."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The chestnut of the temperate woods, a timber and bark tree."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The chickpea of the dry plains, the garbanzo of the stew."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The clove of the wet tropics, the spice of the dried flower bud."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The coconut palm of the warm shore, yielding nuts, fibre and sap."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The coffee shrub of the tropics, whose roasted beans brew the drink."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The common bean of the warm plains, a staple legume."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The cuttlefish of the shallows, a quarry of the fishing boats."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The date palm of the desert oasis, the fruit of the dry land."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The deep-blue mineral that yields the ultramarine pigment."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The deer of the woods and the reindeer of the moss, raised for meat."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The desert beast of burden, raised for milk, meat and transport."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The dovecote bird, kept for eggs, meat and feathers."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The ebony of the tropical forest, the dense black timber of the cabinet."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The fig of the warm hills, a sweet fruit of the orchard."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The fish of the coastal sea, caught by the fishing boats."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The fish of the lakes, caught by the fishing boats."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The fleece-bearing camelid of the mountains, prized for its fine wool."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The goose of the farmstead, prized for its feathers and its table bird."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The gray-blue ore that gives the deep blue of glass and enamel."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The great flightless bird of the dry plains, kept for eggs and plumes."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The great water buffalo of the wetlands, a strong draft and dairy animal."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The grooved pen shell of the shallows; its byssus spins the sea silk."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The highland pack animal of the mountains, bearing wool and meat."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The hive bee, kept for honey and wax in the apiary."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The humped cattle of the warm belts, raised for milk and beef."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The lacquer tree of the moist forests, the sap of the urushi lacquer."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The large poultry of the farmstead, a feast bird."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The lentil of the dry plains, the quick-cooking legume."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The long-haired ox of the highlands, a pack and dairy animal of the mountains."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The maple of the cold woods, the sap tree of the northern sugar."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The mulberry of the warm plains, the leaf tree of the silkworm."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The oak of the temperate woods, a timber, bark and gall tree."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The oil palm of the humid lowlands, the richest of the oil plants."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The olive of the warm hills, pressed for its oil and pickled for the table."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The ore of antimony, a hardening alloy of bronze and lead."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The ore of arsenic, a natural alloying agent of early copper and bronze."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The ore of copper, the metal that opened the Bronze Age."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The ore of tin; with copper it makes bronze."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The oyster of the coastal shallows, gathered for the table and the pearl."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The pea of the cool plains, an early green legume."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The pearl oyster of the shallows, prized for the seed of the pearl."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The pepper vine of the wet tropics, the spice of the dried corns."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The pernambuco of the humid forests, the red dye wood and the bow wood."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The pine of the cold woods, a timber and resin tree."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The pistachio of the dry hills, a prized nut of the orchard."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The pomegranate of the warm plains, a jewel-like fruit of the orchard."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The potato of the cool plains, the nourishing tuber of the temperate farm."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The poultry of the farmstead, kept for eggs, meat and feathers."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The prickly pear of the dry plains, a fruit cactus and the host of cochineal."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The principal ore of lead, rich and easy to smelt."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The pumpkin of the warm plains, a squash of the Three Sisters field."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The riding and draft animal of the pasture, bred for strength and speed."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The rose of the temperate field, grown for its scent and its petals."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The rosella of the warm belt, whose red calyces brew a tangy drink."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The saffron crocus of the plains, the spice of the hand-picked stigma."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The scarlet ore of mercury, ground for the red pigment."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The sea snail of the warm shallows, the source of the Tyrian dye."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The shaggy ox of the steppe, raised for meat, hides and milk."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The soft sponge of the shallow sea, gathered and dried for the bath."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The soybean of the warm plains, a legume of food, oil and feed."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The staff of life of the temperate plains, ground into flour."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The stony coral of the warm reef, cut and polished for ornament."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The sunflower of the warm plains, an oilseed of the bright field."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The tea bush of the warm highlands; its leaves brew the infusion."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The thick asphalt of a tar lake, dug in blocks."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The tulip of the cool plains, grown for its brilliant blooms."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The vanilla orchid of the wet tropics, the spice of the cured pod."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The vine of the temperate slopes, grown for the grape, the raisin and the wine."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The walnut of the hills, the nut tree of the fine timber."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The white crust of a drying salt lake."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The white crust of the arid basins, a flux and a cleanser."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The white efflorescence of the dry plains, the heart of gunpowder."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The wool-bearer of the pasture, kept for wool, milk and mutton."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The yam of the warm plains, a starchy tropical tuber."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The yerba mate of the subtropical woodlands, brewed as the sharing infusion."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The zinc ore that with copper gives brass."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Tobacco of the warm plains, the cured leaf of the smoke."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Turmeric of the warm lowlands, a spice and the dyer's yellow root."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Velvetleaf of the warm plains, a soft fibre of the cloth."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Volcanic glass, sharp-edged and prized for blades and mirrors."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Waterfowl of the farmstead, kept for eggs and meat on marsh ground."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Woad of the cool plains, the blue dye of the northern field."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Yellow brimstone of the volcanic ground, burned for its fumes."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Yucca of the dry plains, a tough fibre plant with a fruit besides."
+msgstr ""
+
 msgctxt "resources.name"
 msgid "Agarwood"
 msgstr ""

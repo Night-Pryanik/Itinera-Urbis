@@ -330,6 +330,8 @@ const RESOURCE_FIELDS := {
     "icon": LEAF,
     "price": LEAF,
     "color": LEAF,
+    "description": LEAF,
+    "flavor": LEAF,
     "group": LEAF,
     "subgroup": LEAF,
     "improved_by": LEAF,

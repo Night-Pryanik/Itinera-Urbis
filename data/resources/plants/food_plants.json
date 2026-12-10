@@ -14,6 +14,7 @@
     {
       "id": "wild_food", "price": 1,
       "name": "Foraged Food",
+      "description": "The berries, greens and roots of the wild, gathered by foraging.",
       "type": "raw",
       "category": "plants",
       "group": "wild",
@@ -33,6 +34,7 @@
     {
       "id": "wheat_field", "price": 2,
       "name": "Wheat",
+      "description": "The staff of life of the temperate plains, ground into flour.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -52,6 +54,7 @@
     {
       "id": "oat_field", "price": 2,
       "name": "Oats",
+      "description": "Oats of the cool plains, a hardy grain of porridge and fodder.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -70,6 +73,7 @@
     {
       "id": "barley_field", "price": 2,
       "name": "Barley",
+      "description": "Barley of the plains, the malt of beer and a hardy breadcorn.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -90,6 +94,7 @@
     {
       "id": "millet_field", "price": 2,
       "name": "Millet",
+      "description": "Millet of the warm plains, a small drought-hardy grain.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -110,6 +115,7 @@
     {
       "id": "rye_field", "price": 2,
       "name": "Rye",
+      "description": "Rye of the cool plains, a tough grain of the northern bread.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -128,6 +134,7 @@
     {
       "id": "rice_field", "price": 4,
       "name": "Rice",
+      "description": "Rice of the wet plains, the staple grain of the paddy.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -149,6 +156,7 @@
     {
       "id": "soybean_field", "price": 4,
       "name": "Soybean",
+      "description": "The soybean of the warm plains, a legume of food, oil and feed.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -168,6 +176,7 @@
     {
       "id": "quinoa_field", "price": 5,
       "name": "Quinoa",
+      "description": "Quinoa of the highlands, a protein-rich pseudocereal.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -186,6 +195,7 @@
     {
       "id": "canihua_field", "price": 4,
       "name": "Canihua",
+      "description": "Canihua of the cold highlands, the hardiest of the pseudocereals.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -204,6 +214,7 @@
     {
       "id": "potato_field", "price": 3,
       "name": "Potato",
+      "description": "The potato of the cool plains, the nourishing tuber of the temperate farm.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -222,6 +233,7 @@
     {
       "id": "oca_field", "price": 4,
       "name": "Oca",
+      "description": "Oca of the cool highlands, a colorful tuber of the mountain farm.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -240,6 +252,7 @@
     {
       "id": "corn_field", "price": 3,
       "name": "Corn",
+      "description": "Corn of the warm plains, the grain of the Americas.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -260,6 +273,7 @@
     {
       "id": "yam_field", "price": 4,
       "name": "Yam",
+      "description": "The yam of the warm plains, a starchy tropical tuber.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -278,6 +292,7 @@
     {
       "id": "cassava_field", "price": 3,
       "name": "Cassava",
+      "description": "Cassava of the warm plains, a drought-tolerant root crop.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -296,6 +311,7 @@
     {
       "id": "sorghum_field", "price": 3,
       "name": "Sorghum",
+      "description": "Sorghum of the warm dry plains, a grain of the droughty farm.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -315,6 +331,7 @@
     {
       "id": "amaranth_field", "price": 3,
       "name": "Amaranth",
+      "description": "Amaranth of the warm plains, a grain of the ancient fields.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -334,6 +351,7 @@
     {
       "id": "teff_field", "price": 3,
       "name": "Teff",
+      "description": "Teff of the highlands, the fine grain of the Ethiopian flatbread.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -352,6 +370,7 @@
     {
       "id": "taro_field", "price": 4,
       "name": "Taro",
+      "description": "Taro of the wet lowlands, a starchy corm of the paddy edge.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -371,6 +390,7 @@
     {
       "id": "maca_field", "price": 5,
       "name": "Maca",
+      "description": "Maca of the cold highlands, a hardy root of the mountain farm.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -389,6 +409,7 @@
     {
       "id": "buckwheat_field", "price": 3,
       "name": "Buckwheat",
+      "description": "Buckwheat of the cool plains, a quick, hardy pseudocereal.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -407,6 +428,7 @@
     {
       "id": "bean_field", "price": 3,
       "name": "Beans",
+      "description": "The common bean of the warm plains, a staple legume.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -426,6 +448,7 @@
     {
       "id": "cowpea_field", "price": 3,
       "name": "Cowpea",
+      "description": "Cowpea of the warm dry plains, a hardy legume of the field.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -445,6 +468,7 @@
     {
       "id": "pea_field", "price": 3,
       "name": "Peas",
+      "description": "The pea of the cool plains, an early green legume.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -463,6 +487,7 @@
     {
       "id": "lentil_field", "price": 4,
       "name": "Lentils",
+      "description": "The lentil of the dry plains, the quick-cooking legume.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -482,6 +507,7 @@
     {
       "id": "chickpea_field", "price": 4,
       "name": "Chickpeas",
+      "description": "The chickpea of the dry plains, the garbanzo of the stew.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -504,6 +530,7 @@
       // a food plant, and its vines and fruit are fodder besides.
       "id": "pumpkin_field", "price": 3,
       "name": "Pumpkin",
+      "description": "The pumpkin of the warm plains, a squash of the Three Sisters field.",
       "type": "raw",
       "category": "plants",
       "group": "food_plants",
@@ -523,6 +550,7 @@
     {
       "id": "pistachio_field", "price": 8,
       "name": "Pistachio",
+      "description": "The pistachio of the dry hills, a prized nut of the orchard.",
       "type": "raw",
       "category": "plants",
       "group": "extra_food_plants",

@@ -452,6 +452,9 @@ func _build_description(entry: Dictionary) -> void:
         if section == "resources":
             _build_resource_description(id)
             return
+        if section == "products":
+            _build_product_description(id)
+            return
 
 # A concept takes its text from a locale/game_concepts_<code>.json file. Blank lines divide the
 # text into blocks; the article itself decides what goes into them (a list, a paragraph, headings).
@@ -517,6 +520,13 @@ func _build_resource_description(res_id: String) -> void:
         return
 
     _add_separator()
+    var description := str(record.get("description", ""))
+    var description_value := "—"
+    if description != "":
+        description_value = _authored_text(description)
+    _add_labeled_block(tr("Description:"), description_value)
+
+    _add_separator()
     var price: Variant = record.get("price", null)
     var price_value := "—"
     if price != null:
@@ -559,6 +569,27 @@ func _build_resource_description(res_id: String) -> void:
         _add_separator()
         _add_labeled_block(tr("Time to maturity:"),
                 tr("%.0f sec") % float(record.get("time_to_mature", 0.0)))
+
+# A product page reads its numbers from the record of the good: the description (authored text,
+# with the entity links) and the price. A product without a description is shown with a dash.
+func _build_product_description(product_id: String) -> void:
+    var record: Dictionary = GameData.products.get(product_id, {})
+    if record.is_empty():
+        return
+
+    _add_separator()
+    var description := str(record.get("description", ""))
+    var description_value := "—"
+    if description != "":
+        description_value = _authored_text(description)
+    _add_labeled_block(tr("Description:"), description_value)
+
+    _add_separator()
+    var price: Variant = record.get("price", null)
+    var price_value := "—"
+    if price != null:
+        price_value = UiHelpers.money(str(int(price)))
+    _add_labeled_block(tr("Price:"), price_value)
 
 # A technology the resource names is a link to its own page; an empty or unknown id has no page
 # and is shown as a dash instead.

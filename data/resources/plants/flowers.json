@@ -3,6 +3,7 @@
     {
       "id": "tulip_field", "price": 10,
       "name": "Tulips",
+      "description": "The tulip of the cool plains, grown for its brilliant blooms.",
       "type": "raw",
       "category": "plants",
       "group": "flowers",
@@ -19,6 +20,7 @@
     {
       "id": "rose_field", "price": 15,
       "name": "Roses",
+      "description": "The rose of the temperate field, grown for its scent and its petals.",
       "type": "raw",
       "category": "plants",
       "group": "flowers",
@@ -35,6 +37,7 @@
     {
       "id": "chamomile_field", "price": 8,
       "name": "Chamomile",
+      "description": "Chamomile of the plains, a gentle herb of the apothecary.",
       "type": "raw",
       "category": "plants",
       "group": "flowers",

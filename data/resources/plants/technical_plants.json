@@ -3,6 +3,7 @@
     {
       "id": "flax_field", "price": 4,
       "name": "Flax",
+      "description": "Flax of the cool plains, the fibre of linen and the seed of linseed oil.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -21,6 +22,7 @@
     {
       "id": "cotton_field", "price": 6,
       "name": "Cotton",
+      "description": "Cotton of the warm plains, the soft white fibre of the cloth.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -39,6 +41,7 @@
     {
       "id": "hemp_field", "price": 5,
       "name": "Hemp",
+      "description": "Hemp of the cool plains, a strong fibre of cord and canvas.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -57,6 +60,7 @@
     {
       "id": "jute_field", "price": 5,
       "name": "Jute",
+      "description": "Jute of the warm river plains, the coarse fibre of the sack.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -76,6 +80,7 @@
     {
       "id": "ramie_field", "price": 5,
       "name": "Ramie",
+      "description": "Ramie of the warm plains, a lustrous bast fibre of fine cloth.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -94,6 +99,7 @@
     {
       "id": "kenaf_field", "price": 5,
       "name": "Kenaf",
+      "description": "Kenaf of the warm plains, a fast bast fibre of cordage.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -112,6 +118,7 @@
     {
       "id": "yucca_field", "price": 5,
       "name": "Yucca",
+      "description": "Yucca of the dry plains, a tough fibre plant with a fruit besides.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -134,6 +141,7 @@
       // are combined into one resource.
       "id": "agave_field", "price": 4,
       "name": "Agave",
+      "description": "Agave of the dry plains, the fibre, the sweet sap and the spirit plant.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -152,6 +160,7 @@
     {
       "id": "mulberry_tree", "price": 5,
       "name": "Mulberry Tree",
+      "description": "The mulberry of the warm plains, the leaf tree of the silkworm.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -173,6 +182,7 @@
     {
       "id": "sesame_field", "price": 12,
       "name": "Sesame",
+      "description": "Sesame of the warm plains, an oilseed and a spice of the East.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -191,6 +201,7 @@
     {
       "id": "bamboo_grove", "price": 5,
       "name": "Bamboo",
+      "description": "Bamboo of the warm plains, a fast, hollow timber of many uses.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -207,6 +218,7 @@
     {
       "id": "papyrus_field", "price": 5,
       "name": "Papyrus",
+      "description": "Papyrus of the warm wetlands, the reed of the earliest paper.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -228,6 +240,7 @@
     {
       "id": "indigofera_field", "price": 6,
       "name": "Indigofera",
+      "description": "Indigofera of the warm plains, the source of the blue dye.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -246,6 +259,7 @@
     {
       "id": "lawsonia_field", "price": 6,
       "name": "Lawsonia",
+      "description": "Lawsonia of the warm plains, the henna of the red-brown dye.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -264,6 +278,7 @@
     {
       "id": "marena_field", "price": 8,
       "name": "Madder",
+      "description": "Madder of the cool plains, the root of the red dye.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -282,6 +297,7 @@
     {
       "id": "woad_field", "price": 6,
       "name": "Woad",
+      "description": "Woad of the cool plains, the blue dye of the northern field.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -300,6 +316,7 @@
     {
       "id": "campeche_tree", "price": 10,
       "name": "Campeche Tree",
+      "description": "The campeche of the tropics, the logwood of the purple-black dye.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -327,6 +344,7 @@
       // convention").
       "id": "pernambuco_tree", "price": 12,
       "name": "Pernambuco Tree",
+      "description": "The pernambuco of the humid forests, the red dye wood and the bow wood.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -346,6 +364,7 @@
     {
       "id": "safflower_field", "price": 7,
       "name": "Safflower",
+      "description": "Safflower of the warm plains, a red dye and an oilseed.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -364,6 +383,7 @@
     {
       "id": "opuntia_field", "price": 6,
       "name": "Prickly Pear",
+      "description": "The prickly pear of the dry plains, a fruit cactus and the host of cochineal.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -386,6 +406,7 @@
       // grubbing the bush (docs.md, "Improvement types are a convention").
       "id": "sumac_field", "price": 6,
       "name": "Sumac",
+      "description": "Sumac of the dry slopes, a sour spice and the dyer's yellow.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -405,6 +426,7 @@
     {
       "id": "oak_tree", "price": 10,
       "name": "Oak Tree",
+      "description": "The oak of the temperate woods, a timber, bark and gall tree.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -431,6 +453,7 @@
       // convention").
       "id": "quebracho_tree", "price": 10,
       "name": "Quebracho Tree",
+      "description": "Quebracho of the dry woods, the hardest of the tanning woods.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -453,6 +476,7 @@
       // convention").
       "id": "beech_tree", "price": 7,
       "name": "Beech Tree",
+      "description": "The beech of the temperate woods, a timber and mast tree.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -474,6 +498,7 @@
       // a convention").
       "id": "pine_tree", "price": 4,
       "name": "Pine Tree",
+      "description": "The pine of the cold woods, a timber and resin tree.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -497,6 +522,7 @@
       // felling (docs.md, "Improvement types are a convention").
       "id": "maple_tree", "price": 5,
       "name": "Maple Tree",
+      "description": "The maple of the cold woods, the sap tree of the northern sugar.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -519,6 +545,7 @@
       // are a convention").
       "id": "chestnut_tree", "price": 6,
       "name": "Chestnut Tree",
+      "description": "The chestnut of the temperate woods, a timber and bark tree.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -541,6 +568,7 @@
       // "Improvement types are a convention").
       "id": "walnut_tree", "price": 8,
       "name": "Walnut Tree",
+      "description": "The walnut of the hills, the nut tree of the fine timber.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -559,6 +587,7 @@
     {
       "id": "almond_tree", "price": 8,
       "name": "Almond Tree",
+      "description": "The almond of the dry hills, a nut and oil tree.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -577,6 +606,7 @@
       // mahogany for fine furniture.
       "id": "swietenia_tree", "price": 11,
       "name": "Swietenia",
+      "description": "Swietenia of the tropical forest, the timber of the mahogany.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -598,6 +628,7 @@
       // timber alongside rosewood for fine furniture.
       "id": "dalbergia_tree", "price": 12,
       "name": "Dalbergia",
+      "description": "Dalbergia of the tropical forest, the timber of the rosewood.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -620,6 +651,7 @@
       // dense black ebony for fine furniture.
       "id": "ebony_tree", "price": 13,
       "name": "Ebony Tree",
+      "description": "The ebony of the tropical forest, the dense black timber of the cabinet.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -639,6 +671,7 @@
     {
       "id": "velvetleaf_field", "price": 6,
       "name": "Velvetleaf",
+      "description": "Velvetleaf of the warm plains, a soft fibre of the cloth.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -657,6 +690,7 @@
     {
       "id": "sunflower_field", "price": 5,
       "name": "Sunflower",
+      "description": "The sunflower of the warm plains, an oilseed of the bright field.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -675,6 +709,7 @@
     {
       "id": "rapeseed_field", "price": 5,
       "name": "Rapeseed",
+      "description": "Rapeseed of the cool plains, the oilseed of the northern field.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -693,6 +728,7 @@
     {
       "id": "saffron_crocus", "price": 15,
       "name": "Saffron",
+      "description": "The saffron crocus of the plains, the spice of the hand-picked stigma.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -711,6 +747,7 @@
     {
       "id": "cinnamon_tree", "price": 12,
       "name": "Cinnamon",
+      "description": "Cinnamon of the tropical forest, the spice of the rolled bark.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -729,6 +766,7 @@
     {
       "id": "nutmeg_tree", "price": 14,
       "name": "Nutmeg",
+      "description": "Nutmeg of the wet tropics, the spice of the seed and its mace.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -747,6 +785,7 @@
     {
       "id": "vanilla_orchid", "price": 16,
       "name": "Vanilla",
+      "description": "The vanilla orchid of the wet tropics, the spice of the cured pod.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -768,6 +807,7 @@
       // "Improvement types are a convention").
       "id": "clove_tree", "price": 16,
       "name": "Clove Tree",
+      "description": "The clove of the wet tropics, the spice of the dried flower bud.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -789,6 +829,7 @@
       // (docs.md, "Improvement types are a convention").
       "id": "pepper_vine", "price": 14,
       "name": "Black Pepper",
+      "description": "The pepper vine of the wet tropics, the spice of the dried corns.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -810,6 +851,7 @@
       // a convention").
       "id": "ginger_field", "price": 10,
       "name": "Ginger",
+      "description": "Ginger of the warm lowlands, the pungent spice of the rhizome.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -831,6 +873,7 @@
       // (docs.md, "Improvement types are a convention").
       "id": "cardamom_field", "price": 18,
       "name": "Cardamom",
+      "description": "Cardamom of the wet forest, the aromatic spice of the pod.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -852,6 +895,7 @@
       // spice of their own instead of depending on tropical trade.
       "id": "mustard_field", "price": 8,
       "name": "Mustard",
+      "description": "Mustard of the cool plains, the seed spice of the northern town.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -872,6 +916,7 @@
       // sumac, one plant feeds the two crafts from the same harvest.
       "id": "turmeric_field", "price": 10,
       "name": "Turmeric",
+      "description": "Turmeric of the warm lowlands, a spice and the dyer's yellow root.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -890,6 +935,7 @@
     {
       "id": "hops_field", "price": 6,
       "name": "Hops",
+      "description": "Hops of the cool plains, the bitter flower of the beer.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -908,6 +954,7 @@
     {
       "id": "tobacco_field", "price": 8,
       "name": "Tobacco",
+      "description": "Tobacco of the warm plains, the cured leaf of the smoke.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -926,6 +973,7 @@
     {
       "id": "coca_field", "price": 8,
       "name": "Coca",
+      "description": "Coca of the warm plains, the leaf of the highlands' chewing.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -944,6 +992,7 @@
     {
       "id": "sugar_cane", "price": 7,
       "name": "Sugar Cane",
+      "description": "Sugar cane of the wet tropics, the sweet stalk of the mill.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -967,6 +1016,7 @@
       // are a convention").
       "id": "sugar_beet_field", "price": 6,
       "name": "Sugar Beet",
+      "description": "Sugar beet of the cool plains, the root of the temperate sugar.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -989,6 +1039,7 @@
       // tree (docs.md, "Improvement types are a convention").
       "id": "boswellia_tree", "price": 14,
       "name": "Boswellia",
+      "description": "Boswellia of the dry mountains, the tree of the frankincense resin.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -1010,6 +1061,7 @@
       // (docs.md, "Improvement types are a convention").
       "id": "commiphora_tree", "price": 12,
       "name": "Commiphora",
+      "description": "Commiphora of the dry bushland, the tree of the myrrh gum.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -1030,6 +1082,7 @@
       // and coagulates into rubber without felling the tree.
       "id": "hevea_tree", "price": 14,
       "name": "Hevea",
+      "description": "Hevea of the tropical lowlands, the tree of the rubber sap.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -1050,6 +1103,7 @@
       // cut into the bark, then thickened into rubber.
       "id": "ficus_tree", "price": 12,
       "name": "Ficus",
+      "description": "Ficus of the tropical lowlands, a latex tree of the rubber.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -1070,6 +1124,7 @@
       // the Mesoamerican rubber ball and adhesive without felling the tree.
       "id": "castilla_tree", "price": 13,
       "name": "Castilla",
+      "description": "Castilla of the tropical lowlands, the rubber tree of the Americas.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -1090,6 +1145,7 @@
       // bark filters and thickens into the urushi lacquer without felling the tree.
       "id": "toxicodendron_tree", "price": 14,
       "name": "Lacquer Tree",
+      "description": "The lacquer tree of the moist forests, the sap of the urushi lacquer.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -1111,6 +1167,7 @@
       // Sandalwood of the dry foothills: the heartwood is the incense wood.
       "id": "sandalwood_tree", "price": 14,
       "name": "Sandalwood",
+      "description": "Sandalwood of the dry foothills, the incense wood of the heartwood.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -1132,6 +1189,7 @@
       // felling the tree (docs.md, "Improvement types are a convention").
       "id": "liquidambar_tree", "price": 12,
       "name": "Liquidambar",
+      "description": "Liquidambar of the humid woods, the tree of the storax balsam.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -1153,6 +1211,7 @@
       // "Improvement types are a convention").
       "id": "camphor_laurel", "price": 14,
       "name": "Camphor Laurel",
+      "description": "The camphor laurel, the tree of the camphor of the still.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -1176,6 +1235,7 @@
       // "Improvement types are a convention").
       "id": "aquilaria_tree", "price": 16,
       "name": "Aquilaria",
+      "description": "Aquilaria of the humid woods, the tree of the agarwood resin.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",
@@ -1194,6 +1254,7 @@
     {
       "id": "chili_field", "price": 7,
       "name": "Chili",
+      "description": "Chili of the warm plains, the fiery pod of the spice rack.",
       "type": "raw",
       "category": "technical_plants",
       "group": "technical_plants",

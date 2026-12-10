@@ -145,6 +145,8 @@ func _run() -> void:
             "the middle column lists one row per product (got %d of %d)"
                     % [int(content.item_count()) if content != null else 0, product_names.size()], state)
 
+    _check_product_description(state, panel, gdata, city_ui.encyclopedia_tab)
+
     var pictured := _first_row_with_icon(list)
     check(pictured != null, "a product row carries an icon", state)
     if pictured != null:
@@ -535,6 +537,30 @@ func _check_technology_description(state: Dictionary, panel: Control, list: VBox
             and str(labels[3].text).contains(str(tech_record.get("flavor", ""))),
             "the historical note comes from the technology data", state)
 
+# A product page reads its description and its price from the record of the good.
+func _check_product_description(state: Dictionary, panel: Control, gdata, tab) -> void:
+    var pottery_name := str(gdata.get_product_name("pottery"))
+    tab.show_entry("products", "pottery")
+    var box := panel.get_node_or_null(
+            "Body/DetailColumn/DescriptionScroll/Description") as VBoxContainer
+    if box == null:
+        return
+    var name_label := panel.get_node_or_null("Body/DetailColumn/NameLabel") as Label
+    check(name_label != null and str(name_label.text) == pottery_name,
+            "the products section lists pottery", state)
+    check(box.get_child_count() == 4,
+            "two blocks of the product are divided by hairlines (got %d)"
+                    % box.get_child_count(), state)
+    var labels := _rich_labels(box)
+    check(labels.size() == 2, "the product page has two titled blocks (got %d)"
+            % labels.size(), state)
+    if labels.size() < 2:
+        return
+    check(str(labels[0].text).contains(tr("Description:")),
+            "the description is titled", state)
+    check(str(labels[1].text).contains(tr("Price:")),
+            "the price is titled", state)
+
 # A resource page reads its numbers from the record of the deposit. The common blocks are the
 # price, the reveal and extraction technologies, the developing improvement, the produced goods
 # and the appearing terrains. Animals and plants add the breeding terrains; animals also add the
@@ -551,39 +577,41 @@ func _check_resource_descriptions(state: Dictionary, panel: Control, list: VBoxC
             "Body/DetailColumn/DescriptionScroll/Description") as VBoxContainer
     if box == null:
         return
-    check(box.get_child_count() == 18,
-            "nine blocks of the animal are divided by hairlines (got %d)"
+    check(box.get_child_count() == 20,
+            "ten blocks of the animal are divided by hairlines (got %d)"
                     % box.get_child_count(), state)
     var separators := 0
     for child in box.get_children():
         if child is ColorRect:
             separators += 1
-    check(separators == 9, "a hairline stands before every block of the animal (got %d)"
+    check(separators == 10, "a hairline stands before every block of the animal (got %d)"
             % separators, state)
     var labels := _rich_labels(box)
-    check(labels.size() == 8, "the animal page has eight titled blocks (got %d)"
+    check(labels.size() == 9, "the animal page has nine titled blocks (got %d)"
             % labels.size(), state)
-    if labels.size() < 8:
+    if labels.size() < 9:
         return
-    check(str(labels[0].text).contains(tr("Price:")),
+    check(str(labels[0].text).contains(tr("Description:")),
+            "the description is titled", state)
+    check(str(labels[1].text).contains(tr("Price:")),
             "the price is titled", state)
-    check(str(labels[1].text).contains("—"),
+    check(str(labels[2].text).contains("—"),
             "an animal with no reveal technology is shown with a dash", state)
-    check(str(labels[2].text).contains("[url=technologies:animal_husbandry]"),
+    check(str(labels[3].text).contains("[url=technologies:animal_husbandry]"),
             "the extraction technology of the animal is a link", state)
-    check(str(labels[3].text).contains("[url=improvements:pasture]"),
+    check(str(labels[4].text).contains("[url=improvements:pasture]"),
             "the developing improvement of the animal is a link", state)
     check(box.get_node_or_null("ProducesRow") != null,
             "the produced goods stand in a wrapping row", state)
     check(_find_rich(box, "[url=products:raw_milk]") != null,
             "a produced good is a link to the products section", state)
-    check(str(labels[4].text).contains(tr("Appears on terrain:")),
+    check(str(labels[5].text).contains(tr("Appears on terrain:")),
             "the appearing terrains are titled", state)
-    check(str(labels[5].text).contains(tr("Can be raised on terrain:")),
+    check(str(labels[6].text).contains(tr("Can be raised on terrain:")),
             "the breeding terrains are titled", state)
-    check(str(labels[6].text).contains(tr("Feed consumption:")),
+    check(str(labels[7].text).contains(tr("Feed consumption:")),
             "the feed consumption is titled", state)
-    check(str(labels[7].text).contains(tr("Time to maturity:")),
+    check(str(labels[8].text).contains(tr("Time to maturity:")),
             "the time to maturity is titled", state)
 
     # A mineral (Coal): the common blocks only, with the reveal technology.
@@ -593,17 +621,17 @@ func _check_resource_descriptions(state: Dictionary, panel: Control, list: VBoxC
     if coal == null:
         return
     coal.pressed.emit()
-    check(box.get_child_count() == 12,
-            "six blocks of the mineral are divided by hairlines (got %d)"
+    check(box.get_child_count() == 14,
+            "seven blocks of the mineral are divided by hairlines (got %d)"
                     % box.get_child_count(), state)
     labels = _rich_labels(box)
-    check(labels.size() == 5, "the mineral page has five titled blocks (got %d)"
+    check(labels.size() == 6, "the mineral page has six titled blocks (got %d)"
             % labels.size(), state)
-    if labels.size() < 5:
+    if labels.size() < 6:
         return
-    check(str(labels[1].text).contains("[url=technologies:coal_mining]"),
+    check(str(labels[2].text).contains("[url=technologies:coal_mining]"),
             "the reveal technology of the mineral is a link", state)
-    check(str(labels[3].text).contains("[url=improvements:mine]"),
+    check(str(labels[4].text).contains("[url=improvements:mine]"),
             "the developing improvement of the mineral is a link", state)
     check(_find_rich(box, "[url=products:coal]") != null,
             "the produced good of the mineral is a link", state)
@@ -622,15 +650,15 @@ func _check_resource_descriptions(state: Dictionary, panel: Control, list: VBoxC
     if wheat == null:
         return
     wheat.pressed.emit()
-    check(box.get_child_count() == 14,
-            "seven blocks of the plant are divided by hairlines (got %d)"
+    check(box.get_child_count() == 16,
+            "eight blocks of the plant are divided by hairlines (got %d)"
                     % box.get_child_count(), state)
     labels = _rich_labels(box)
-    check(labels.size() == 6, "the plant page has six titled blocks (got %d)"
+    check(labels.size() == 7, "the plant page has seven titled blocks (got %d)"
             % labels.size(), state)
-    if labels.size() < 6:
+    if labels.size() < 7:
         return
-    check(str(labels[5].text).contains(tr("Can be raised on terrain:")),
+    check(str(labels[6].text).contains(tr("Can be raised on terrain:")),
             "the breeding terrains of the plant are titled", state)
     all_text = ""
     for label in labels:

@@ -29,6 +29,7 @@
     {
       "id": "cows", "price": 60,
       "name": "Cattle",
+      "description": "Raised for beef and milk on the pasture; the hardy draft animal of the farm.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",
@@ -50,6 +51,7 @@
     {
       "id": "sheep", "price": 30,
       "name": "Sheep",
+      "description": "The wool-bearer of the pasture, kept for wool, milk and mutton.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",
@@ -73,6 +75,7 @@
     {
       "id": "goats", "price": 28,
       "name": "Goats",
+      "description": "Sure-footed browsers kept for milk, meat and hides on rough ground.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",
@@ -97,6 +100,7 @@
     {
       "id": "horses", "price": 150,
       "name": "Horses",
+      "description": "The riding and draft animal of the pasture, bred for strength and speed.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",
@@ -118,6 +122,7 @@
     {
       "id": "pigs", "price": 35,
       "name": "Pigs",
+      "description": "Omnivorous swine raised in a sty for meat and lard.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",
@@ -141,6 +146,7 @@
     {
       "id": "zebu", "price": 55,
       "name": "Zebu",
+      "description": "The humped cattle of the warm belts, raised for milk and beef.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",
@@ -162,6 +168,7 @@
     {
       "id": "banteng", "price": 65,
       "name": "Banteng",
+      "description": "A wild ox of the tropics, domesticated for milk and beef.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",
@@ -183,6 +190,7 @@
     {
       "id": "buffalo", "price": 75,
       "name": "Buffalo",
+      "description": "The great water buffalo of the wetlands, a strong draft and dairy animal.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",
@@ -206,6 +214,7 @@
     {
       "id": "bison", "price": 70,
       "name": "Bison",
+      "description": "The shaggy ox of the steppe, raised for meat, hides and milk.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",
@@ -227,6 +236,7 @@
     {
       "id": "yak", "price": 70,
       "name": "Yak",
+      "description": "The long-haired ox of the highlands, a pack and dairy animal of the mountains.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",
@@ -248,6 +258,7 @@
     {
       "id": "llama", "price": 40,
       "name": "Llamas",
+      "description": "The highland pack animal of the mountains, bearing wool and meat.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",
@@ -269,6 +280,7 @@
     {
       "id": "alpaca", "price": 40,
       "name": "Alpacas",
+      "description": "The fleece-bearing camelid of the mountains, prized for its fine wool.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",
@@ -290,6 +302,7 @@
     {
       "id": "camel", "price": 120,
       "name": "Camels",
+      "description": "The desert beast of burden, raised for milk, meat and transport.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",
@@ -310,6 +323,7 @@
     {
       "id": "deer", "price": 50,
       "name": "Deer",
+      "description": "The deer of the woods and the reindeer of the moss, raised for meat.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",
@@ -333,6 +347,7 @@
     {
       "id": "chicken", "price": 10,
       "name": "Chickens",
+      "description": "The poultry of the farmstead, kept for eggs, meat and feathers.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",
@@ -359,6 +374,7 @@
     {
       "id": "turkey", "price": 14,
       "name": "Turkeys",
+      "description": "The large poultry of the farmstead, a feast bird.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",
@@ -381,6 +397,7 @@
     {
       "id": "duck", "price": 12,
       "name": "Ducks",
+      "description": "Waterfowl of the farmstead, kept for eggs and meat on marsh ground.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",
@@ -404,6 +421,7 @@
     {
       "id": "goose", "price": 15,
       "name": "Geese",
+      "description": "The goose of the farmstead, prized for its feathers and its table bird.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",
@@ -428,6 +446,7 @@
     {
       "id": "guineafowl", "price": 12,
       "name": "Guineafowl",
+      "description": "A hardy game fowl of the farmstead, raised for eggs and meat.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",
@@ -450,6 +469,7 @@
     {
       "id": "ostrich", "price": 40,
       "name": "Ostriches",
+      "description": "The great flightless bird of the dry plains, kept for eggs and plumes.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",
@@ -472,6 +492,7 @@
     {
       "id": "bee", "price": 25,
       "name": "Bees",
+      "description": "The hive bee, kept for honey and wax in the apiary.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",
@@ -496,6 +517,7 @@
     {
       "id": "rabbit", "price": 8,
       "name": "Rabbits",
+      "description": "A prolific small animal of the farmstead, raised for meat and fur.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",
@@ -516,6 +538,7 @@
     {
       "id": "pigeon", "price": 8,
       "name": "Pigeons",
+      "description": "The dovecote bird, kept for eggs, meat and feathers.",
       "type": "raw",
       "category": "animals",
       "group": "livestock",

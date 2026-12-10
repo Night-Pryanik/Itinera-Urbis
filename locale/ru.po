@@ -8578,6 +8578,794 @@ msgctxt "resources.challenge.name"
 msgid "Sweets the Towns Ask for by Name"
 msgstr "Сладости, которые в городах просят по имени"
 
+msgctxt "resources.description"
+msgid "A bed of rock salt under the ground, mined in the mass."
+msgstr "Пласт каменной соли под землёй, добываемый в массе."
+
+msgctxt "resources.description"
+msgid "A black mineral coal of the hills, the dense fuel of the hearth and the furnace."
+msgstr "Чёрный каменный уголь холмов — плотное топливо очага и печи."
+
+msgctxt "resources.description"
+msgid "A blue corundum gemstone, second only to the diamond in hardness."
+msgstr "Синий самоцвет корунда, уступающий в твёрдости лишь алмазу."
+
+msgctxt "resources.description"
+msgid "A bog iron ore of the wetlands, softer and easier to turn into iron."
+msgstr "Болотная железная руда, более мягкая и легче превращаемая в железо."
+
+msgctxt "resources.description"
+msgid "A common sedimentary stone; it burns to lime for mortar and plaster."
+msgstr "Обычный осадочный камень; обжигается в известь для раствора и штукатурки."
+
+msgctxt "resources.description"
+msgid "A common vein mineral used as a flux in glass and enamel."
+msgstr "Распространённый жильный минерал — флюс для стекла и эмали."
+
+msgctxt "resources.description"
+msgid "A dark volcanic stone of the mountains, hard and durable."
+msgstr "Тёмный вулканический камень гор, твёрдый и долговечный."
+
+msgctxt "resources.description"
+msgid "A fine crystalline stone that polishes to a shine."
+msgstr "Тонкий кристаллический камень, полирующийся до блеска."
+
+msgctxt "resources.description"
+msgid "A fine, translucent gypsum, carved into ornaments."
+msgstr "Тонкий полупрозрачный гипс, вырезаемый в украшения."
+
+msgctxt "resources.description"
+msgid "A green copper carbonate, cut as a stone and ground as a pigment."
+msgstr "Зелёный карбонат меди, режется как камень и растирается в пигмент."
+
+msgctxt "resources.description"
+msgid "A gritty sedimentary stone, a ready building material."
+msgstr "Песчаник, зернистый осадочный камень, готовый строительный материал."
+
+msgctxt "resources.description"
+msgid "A hard, grainy stone of the mountains, the sturdiest of the common building stones."
+msgstr "Твёрдый зернистый камень гор, самый прочный из простых строительных камней."
+
+msgctxt "resources.description"
+msgid "A hard, gritty stone used to grind and polish metal and stone."
+msgstr "Твёрдый зернистый камень для шлифовки металла и камня."
+
+msgctxt "resources.description"
+msgid "A hard, purple-veined stone of imperial ornament."
+msgstr "Твёрдый пурпурно-жильный камень императорской отделки."
+
+msgctxt "resources.description"
+msgid "A hardy game fowl of the farmstead, raised for eggs and meat."
+msgstr "Выносливая дичь подворья, разводимая на яйца и мясо."
+
+msgctxt "resources.description"
+msgid "A hydrated silica gem that flashes the colors of the rainbow."
+msgstr "Самоцвет гидратированного кремнезёма, вспыхивающий всеми цветами радуги."
+
+msgctxt "resources.description"
+msgid "A light, porous volcanic stone, easy to cut and shape."
+msgstr "Лёгкий пористый вулканический камень, легко режется и обрабатывается."
+
+msgctxt "resources.description"
+msgid "A plastic earth that shapes into pottery and bakes hard in the kiln."
+msgstr "Пластичная земля, из которой лепят посуду и обжигают в печи."
+
+msgctxt "resources.description"
+msgid "A prized native metal found loose in the gravel and the stream beds."
+msgstr "Ценный самородный металл, находимый в россыпях и руслах рек."
+
+msgctxt "resources.description"
+msgid "A prolific small animal of the farmstead, raised for meat and fur."
+msgstr "Плодовитый мелкий зверёк подворья, разводимый на мясо и мех."
+
+msgctxt "resources.description"
+msgid "A pure white primary clay, the finest body of porcelain and paper."
+msgstr "Чистая белая первичная глина — тончайшее тело фарфора и бумаги."
+
+msgctxt "resources.description"
+msgid "A rich iron ore of the hills and mountains, the main source of smelted iron."
+msgstr "Богатая железная руда холмов и гор, главный источник выплавленного железа."
+
+msgctxt "resources.description"
+msgid "A rock rich in oil, burned directly or retorted for its yield."
+msgstr "Горючий сланец, богатый нефтью; жжётся или перегоняется ради выхода."
+
+msgctxt "resources.description"
+msgid "A scarlet corundum gemstone, the hardest of the colored stones."
+msgstr "Алый самоцвет корунда, самый твёрдый из цветных камней."
+
+msgctxt "resources.description"
+msgid "A silvery-blue ornamental stone, cut and polished for adornment."
+msgstr "Серебристо-синий поделочный камень, режется и шлифуется для украшений."
+
+msgctxt "resources.description"
+msgid "A soft sulfate stone; it burns to plaster and sets into finish."
+msgstr "Мягкий сульфатный камень; обжигается в гипс и застывает отделкой."
+
+msgctxt "resources.description"
+msgid "A soft, steatite stone, carved into vessels and molds."
+msgstr "Мягкий камень-тальк, вырезаемый в сосуды и формы."
+
+msgctxt "resources.description"
+msgid "A spring of naturally mineral water, bottled at the source."
+msgstr "Источник природной минеральной воды, разливаемой у родника."
+
+msgctxt "resources.description"
+msgid "A sulfate mineral roasted into alum, the mordant of the dyer."
+msgstr "Сульфатный минерал, обжигаемый в квасцы — протраву красильщика."
+
+msgctxt "resources.description"
+msgid "A tough green jade, carved into prized ornaments and tools."
+msgstr "Твёрдый зелёный жад, вырезаемый в ценные украшения и орудия."
+
+msgctxt "resources.description"
+msgid "A vein of gold ore, mined and refined into the precious metal."
+msgstr "Жила золотой руды, добываемая и очищаемая в драгоценный металл."
+
+msgctxt "resources.description"
+msgid "A vein of silver ore, mined for coinage and jewelry."
+msgstr "Жила серебряной руды, добываемая для монеты и украшений."
+
+msgctxt "resources.description"
+msgid "A violet quartz gemstone of the hills."
+msgstr "Фиолетовый кварцевый самоцвет холмов."
+
+msgctxt "resources.description"
+msgid "A wild ox of the tropics, domesticated for milk and beef."
+msgstr "Дикий бык тропиков, одомашненный на молоко и говядину."
+
+msgctxt "resources.description"
+msgid "Agave of the dry plains, the fibre, the sweet sap and the spirit plant."
+msgstr "Агава сухих равнин — растение волокна, сладкого сока и напитка."
+
+msgctxt "resources.description"
+msgid "Amaranth of the warm plains, a grain of the ancient fields."
+msgstr "Амарант тёплых равнин — зерно древних полей."
+
+msgctxt "resources.description"
+msgid "Ammonium chloride encrusting the volcanic vents and burning coal seams."
+msgstr "Хлорид аммония, нарастающий на вулканических жерлах и горящих угольных пластах."
+
+msgctxt "resources.description"
+msgid "Aquilaria of the humid woods, the tree of the agarwood resin."
+msgstr "Аквилария влажных лесов — дерево смолы агарового дерева."
+
+msgctxt "resources.description"
+msgid "Bamboo of the warm plains, a fast, hollow timber of many uses."
+msgstr "Бамбук тёплых равнин — скорый полый лес многих применений."
+
+msgctxt "resources.description"
+msgid "Barley of the plains, the malt of beer and a hardy breadcorn."
+msgstr "Ячмень равнин — солод пива и выносливый хлебный злак."
+
+msgctxt "resources.description"
+msgid "Boswellia of the dry mountains, the tree of the frankincense resin."
+msgstr "Босвеллия сухих гор — дерево смолы ладана."
+
+msgctxt "resources.description"
+msgid "Buckwheat of the cool plains, a quick, hardy pseudocereal."
+msgstr "Гречиха прохладных равнин — скорый выносливый псевдозлак."
+
+msgctxt "resources.description"
+msgid "Canihua of the cold highlands, the hardiest of the pseudocereals."
+msgstr "Каниуа холодных высокогорий — самый выносливый из псевдозлаков."
+
+msgctxt "resources.description"
+msgid "Cardamom of the wet forest, the aromatic spice of the pod."
+msgstr "Кардамон влажного леса — ароматная пряность стручка."
+
+msgctxt "resources.description"
+msgid "Cassava of the warm plains, a drought-tolerant root crop."
+msgstr "Маниок тёплых равнин — засухоустойчивая корнеплодная культура."
+
+msgctxt "resources.description"
+msgid "Castilla of the tropical lowlands, the rubber tree of the Americas."
+msgstr "Кастилла тропических низменностей — каучуковое дерево Америк."
+
+msgctxt "resources.description"
+msgid "Chamomile of the plains, a gentle herb of the apothecary."
+msgstr "Ромашка равнин — мягкая трава аптекаря."
+
+msgctxt "resources.description"
+msgid "Chili of the warm plains, the fiery pod of the spice rack."
+msgstr "Перец чили тёплых равнин — огненный стручок пряной полки."
+
+msgctxt "resources.description"
+msgid "Cinnamon of the tropical forest, the spice of the rolled bark."
+msgstr "Корица тропического леса — пряность свёрнутой коры."
+
+msgctxt "resources.description"
+msgid "Coca of the warm plains, the leaf of the highlands' chewing."
+msgstr "Кока тёплых равнин — лист жевания высокогорий."
+
+msgctxt "resources.description"
+msgid "Commiphora of the dry bushland, the tree of the myrrh gum."
+msgstr "Коммифора сухого кустарникового редколесья — дерево камеди мирры."
+
+msgctxt "resources.description"
+msgid "Compressed bog turf, cut and dried as a fuel."
+msgstr "Спрессованный болотный торф, режется и сушится как топливо."
+
+msgctxt "resources.description"
+msgid "Corn of the warm plains, the grain of the Americas."
+msgstr "Кукуруза тёплых равнин — зерно Америк."
+
+msgctxt "resources.description"
+msgid "Cotton of the warm plains, the soft white fibre of the cloth."
+msgstr "Хлопчатник тёплых равнин — мягкое белое волокно ткани."
+
+msgctxt "resources.description"
+msgid "Cowpea of the warm dry plains, a hardy legume of the field."
+msgstr "Вигна тёплых сухих равнин — выносливая бобовая культура поля."
+
+msgctxt "resources.description"
+msgid "Dalbergia of the tropical forest, the timber of the rosewood."
+msgstr "Дальбергия тропического леса — древесина палисандра."
+
+msgctxt "resources.description"
+msgid "Ficus of the tropical lowlands, a latex tree of the rubber."
+msgstr "Фикус тропических низменностей — латексное дерево каучука."
+
+msgctxt "resources.description"
+msgid "Flax of the cool plains, the fibre of linen and the seed of linseed oil."
+msgstr "Лён прохладных равнин — волокно льняного полотна и семя льняного масла."
+
+msgctxt "resources.description"
+msgid "Fool's gold, a bright sulfide mineral of the ores."
+msgstr "«Золото дураков» — яркий сульфидный минерал руд."
+
+msgctxt "resources.description"
+msgid "Fossil tree resin, warm and translucent, carved and strung."
+msgstr "Ископаемая древесная смола, тёплая и полупрозрачная, режется и нижется."
+
+msgctxt "resources.description"
+msgid "Ginger of the warm lowlands, the pungent spice of the rhizome."
+msgstr "Имбирь тёплых низменностей — жгучая пряность корневища."
+
+msgctxt "resources.description"
+msgid "Hemp of the cool plains, a strong fibre of cord and canvas."
+msgstr "Конопля прохладных равнин — крепкое волокно верёвки и парусины."
+
+msgctxt "resources.description"
+msgid "Hevea of the tropical lowlands, the tree of the rubber sap."
+msgstr "Гевея тропических низменностей — дерево каучукового сока."
+
+msgctxt "resources.description"
+msgid "Hops of the cool plains, the bitter flower of the beer."
+msgstr "Хмель прохладных равнин — горький цветок пива."
+
+msgctxt "resources.description"
+msgid "Indigofera of the warm plains, the source of the blue dye."
+msgstr "Индигофера тёплых равнин — источник синего красителя."
+
+msgctxt "resources.description"
+msgid "Jute of the warm river plains, the coarse fibre of the sack."
+msgstr "Джут тёплых речных равнин — грубое волокно мешковины."
+
+msgctxt "resources.description"
+msgid "Kenaf of the warm plains, a fast bast fibre of cordage."
+msgstr "Кенаф тёплых равнин — скорое лубяное волокно снастей."
+
+msgctxt "resources.description"
+msgid "Lawsonia of the warm plains, the henna of the red-brown dye."
+msgstr "Лавсония тёплых равнин — хна красно-коричневого красителя."
+
+msgctxt "resources.description"
+msgid "Liquidambar of the humid woods, the tree of the storax balsam."
+msgstr "Ликвидамбар влажных лесов — дерево бальзама сторакса."
+
+msgctxt "resources.description"
+msgid "Maca of the cold highlands, a hardy root of the mountain farm."
+msgstr "Мака холодных высокогорий — выносливый корень горной фермы."
+
+msgctxt "resources.description"
+msgid "Madder of the cool plains, the root of the red dye."
+msgstr "Марена прохладных равнин — корень красного красителя."
+
+msgctxt "resources.description"
+msgid "Millet of the warm plains, a small drought-hardy grain."
+msgstr "Просо тёплых равнин — мелкое засухоустойчивое зерно."
+
+msgctxt "resources.description"
+msgid "Mustard of the cool plains, the seed spice of the northern town."
+msgstr "Горчица прохладных равнин — семенная пряность северного города."
+
+msgctxt "resources.description"
+msgid "Native copper outcropping on the surface, hammerable without smelting."
+msgstr "Самородная медь, выходящая на поверхность и поддающаяся ковке без плавки."
+
+msgctxt "resources.description"
+msgid "Native iron of a fallen star, gathered where the meteor struck, without mining."
+msgstr "Самородное железо упавшей звезды, собираемое на месте падения без добычи."
+
+msgctxt "resources.description"
+msgid "Native silver found near the surface in veins and nuggets."
+msgstr "Самородное серебро у поверхности в жилах и самородках."
+
+msgctxt "resources.description"
+msgid "Natural soda of a dry lake bed, the alkali of glass and soap."
+msgstr "Природная сода сухого озёрного дна — щёлочь стекла и мыла."
+
+msgctxt "resources.description"
+msgid "Natural tar of the oil seeps; it waterproofs and binds."
+msgstr "Природный дёготь нефтяных выходов; делает воду непроницаемой и связывает."
+
+msgctxt "resources.description"
+msgid "Nutmeg of the wet tropics, the spice of the seed and its mace."
+msgstr "Мускатный орех влажных тропиков — пряность семени и его мациса."
+
+msgctxt "resources.description"
+msgid "Oats of the cool plains, a hardy grain of porridge and fodder."
+msgstr "Овёс прохладных равнин — выносливое зерно каши и корма."
+
+msgctxt "resources.description"
+msgid "Oca of the cool highlands, a colorful tuber of the mountain farm."
+msgstr "Ока прохладных высокогорий — цветной клубень горной фермы."
+
+msgctxt "resources.description"
+msgid "Omnivorous swine raised in a sty for meat and lard."
+msgstr "Всеядные свиньи, выращиваемые в свинарнике на мясо и смалец."
+
+msgctxt "resources.description"
+msgid "Pale sand of pure silica, the glassmaker's feedstock."
+msgstr "Бледный песок чистого кремнезёма — сырьё для стеклодела."
+
+msgctxt "resources.description"
+msgid "Papyrus of the warm wetlands, the reed of the earliest paper."
+msgstr "Папирус тёплых топей — тростник самой ранней бумаги."
+
+msgctxt "resources.description"
+msgid "Quebracho of the dry woods, the hardest of the tanning woods."
+msgstr "Квебрачо сухих лесов — самая твёрдая из дубильных древесин."
+
+msgctxt "resources.description"
+msgid "Quinoa of the highlands, a protein-rich pseudocereal."
+msgstr "Киноа высокогорий — богатый белком псевдозлак."
+
+msgctxt "resources.description"
+msgid "Raised for beef and milk on the pasture; the hardy draft animal of the farm."
+msgstr "Разводится на пастбище на мясо и молоко; выносливое тягловое животное фермы."
+
+msgctxt "resources.description"
+msgid "Ramie of the warm plains, a lustrous bast fibre of fine cloth."
+msgstr "Рами тёплых равнин — блестящее лубяное волокно тонкой ткани."
+
+msgctxt "resources.description"
+msgid "Rapeseed of the cool plains, the oilseed of the northern field."
+msgstr "Рапс прохладных равнин — масличное семя северного поля."
+
+msgctxt "resources.description"
+msgid "Rice of the wet plains, the staple grain of the paddy."
+msgstr "Рис влажных равнин — главное зерно заливных полей."
+
+msgctxt "resources.description"
+msgid "Rye of the cool plains, a tough grain of the northern bread."
+msgstr "Рожь прохладных равнин — крепкое зерно северного хлеба."
+
+msgctxt "resources.description"
+msgid "Safflower of the warm plains, a red dye and an oilseed."
+msgstr "Сафлор тёплых равнин — красный краситель и масличное семя."
+
+msgctxt "resources.description"
+msgid "Sandalwood of the dry foothills, the incense wood of the heartwood."
+msgstr "Сандал сухих предгорий — благовонная древесина ядра."
+
+msgctxt "resources.description"
+msgid "Sea salt crystallized in shallow ponds along the coast."
+msgstr "Морская соль, кристаллизуемая в мелких прудах у побережья."
+
+msgctxt "resources.description"
+msgid "Sesame of the warm plains, an oilseed and a spice of the East."
+msgstr "Кунжут тёплых равнин — масличное семя и пряность Востока."
+
+msgctxt "resources.description"
+msgid "Sorghum of the warm dry plains, a grain of the droughty farm."
+msgstr "Сорго тёплых сухих равнин — зерно засушливой фермы."
+
+msgctxt "resources.description"
+msgid "Sugar beet of the cool plains, the root of the temperate sugar."
+msgstr "Сахарная свёкла прохладных равнин — корень умеренного сахара."
+
+msgctxt "resources.description"
+msgid "Sugar cane of the wet tropics, the sweet stalk of the mill."
+msgstr "Сахарный тростник влажных тропиков — сладкий стебель мельницы."
+
+msgctxt "resources.description"
+msgid "Sumac of the dry slopes, a sour spice and the dyer's yellow."
+msgstr "Сумах сухих склонов — кислая пряность и жёлтый краситель."
+
+msgctxt "resources.description"
+msgid "Sure-footed browsers kept for milk, meat and hides on rough ground."
+msgstr "Цепкие козы, разводимые на крутой земле ради молока, мяса и шкур."
+
+msgctxt "resources.description"
+msgid "Swietenia of the tropical forest, the timber of the mahogany."
+msgstr "Свиетения тропического леса — древесина красного дерева."
+
+msgctxt "resources.description"
+msgid "Taro of the wet lowlands, a starchy corm of the paddy edge."
+msgstr "Таро влажных низменностей — крахмалистый клубень у кромки заливных полей."
+
+msgctxt "resources.description"
+msgid "Teff of the highlands, the fine grain of the Ethiopian flatbread."
+msgstr "Тефф высокогорий — тонкое зерно эфиопской лепёшки."
+
+msgctxt "resources.description"
+msgid "The almond of the dry hills, a nut and oil tree."
+msgstr "Миндаль сухих холмов — ореховое и масличное дерево."
+
+msgctxt "resources.description"
+msgid "The apple of the cool highlands, the orchard fruit of the temperate town."
+msgstr "Яблоня прохладных высокогорий — садовый плод умеренного города."
+
+msgctxt "resources.description"
+msgid "The beech of the temperate woods, a timber and mast tree."
+msgstr "Бук умеренных лесов — дерево древесины и орешков."
+
+msgctxt "resources.description"
+msgid "The berries, greens and roots of the wild, gathered by foraging."
+msgstr "Ягоды, зелень и коренья дикой природы, собираемые собирательством."
+
+msgctxt "resources.description"
+msgid "The black ore of manganese; it clears glass and toughens steel."
+msgstr "Чёрная руда марганца; обесцвечивает стекло и упрочняет сталь."
+
+msgctxt "resources.description"
+msgid "The brackish water of a salt spring, boiled down to salt."
+msgstr "Солоноватая вода соляного источника, вывариваемая в соль."
+
+msgctxt "resources.description"
+msgid "The cacao tree of the tropical forest; its beans are the chocolate and the drink."
+msgstr "Дерево какао тропического леса; его бобы — это шоколад и напиток."
+
+msgctxt "resources.description"
+msgid "The campeche of the tropics, the logwood of the purple-black dye."
+msgstr "Кампешевое дерево тропиков — дерево лилово-чёрного красителя."
+
+msgctxt "resources.description"
+msgid "The camphor laurel, the tree of the camphor of the still."
+msgstr "Камфорный лавр — дерево камфоры перегонного куба."
+
+msgctxt "resources.description"
+msgid "The carob of the dry coast, whose sweet pods feed man and beast."
+msgstr "Рожковое дерево сухого побережья, чьи сладкие стручки кормят человека и скот."
+
+msgctxt "resources.description"
+msgid "The chestnut of the temperate woods, a timber and bark tree."
+msgstr "Каштан умеренных лесов — дерево древесины и коры."
+
+msgctxt "resources.description"
+msgid "The chickpea of the dry plains, the garbanzo of the stew."
+msgstr "Нут сухих равнин — гарбанзо для похлёбки."
+
+msgctxt "resources.description"
+msgid "The clove of the wet tropics, the spice of the dried flower bud."
+msgstr "Гвоздичное дерево влажных тропиков — пряность высушенного цветочного бутона."
+
+msgctxt "resources.description"
+msgid "The coconut palm of the warm shore, yielding nuts, fibre and sap."
+msgstr "Кокосовая пальма тёплого берега, дающая орехи, волокно и сок."
+
+msgctxt "resources.description"
+msgid "The coffee shrub of the tropics, whose roasted beans brew the drink."
+msgstr "Кофейный куст тропиков, чьи жжёные зёрна заваривают в напиток."
+
+msgctxt "resources.description"
+msgid "The common bean of the warm plains, a staple legume."
+msgstr "Обычная фасоль тёплых равнин — основная бобовая культура."
+
+msgctxt "resources.description"
+msgid "The cuttlefish of the shallows, a quarry of the fishing boats."
+msgstr "Каракатица мелководий, добыча рыболовных лодок."
+
+msgctxt "resources.description"
+msgid "The date palm of the desert oasis, the fruit of the dry land."
+msgstr "Финиковая пальма пустынного оазиса — плод сухой земли."
+
+msgctxt "resources.description"
+msgid "The deep-blue mineral that yields the ultramarine pigment."
+msgstr "Глубоко-синий минерал, дающий пигмент ультрамарин."
+
+msgctxt "resources.description"
+msgid "The deer of the woods and the reindeer of the moss, raised for meat."
+msgstr "Олень лесов и северный олень мхов, разводимые на мясо."
+
+msgctxt "resources.description"
+msgid "The desert beast of burden, raised for milk, meat and transport."
+msgstr "Пустынное вьючное животное, разводимое на молоко, мясо и перевозку."
+
+msgctxt "resources.description"
+msgid "The dovecote bird, kept for eggs, meat and feathers."
+msgstr "Птица голубятни, содержится ради яиц, мяса и перьев."
+
+msgctxt "resources.description"
+msgid "The ebony of the tropical forest, the dense black timber of the cabinet."
+msgstr "Эбеновое дерево тропического леса — плотная чёрная древесина кабинета."
+
+msgctxt "resources.description"
+msgid "The fig of the warm hills, a sweet fruit of the orchard."
+msgstr "Инжир тёплых холмов — сладкий плод сада."
+
+msgctxt "resources.description"
+msgid "The fish of the coastal sea, caught by the fishing boats."
+msgstr "Рыба прибрежного моря, ловимая рыболовными лодками."
+
+msgctxt "resources.description"
+msgid "The fish of the lakes, caught by the fishing boats."
+msgstr "Рыба озёр, ловимая рыболовными лодками."
+
+msgctxt "resources.description"
+msgid "The fleece-bearing camelid of the mountains, prized for its fine wool."
+msgstr "Шерстеносная верблюдовая гора, ценимая за тонкую шерсть."
+
+msgctxt "resources.description"
+msgid "The goose of the farmstead, prized for its feathers and its table bird."
+msgstr "Гусь подворья, ценимый за перья и за стол."
+
+msgctxt "resources.description"
+msgid "The gray-blue ore that gives the deep blue of glass and enamel."
+msgstr "Серо-синяя руда, дающая глубокий синий цвет стекла и эмали."
+
+msgctxt "resources.description"
+msgid "The great flightless bird of the dry plains, kept for eggs and plumes."
+msgstr "Великая нелетающая птица сухих равнин, содержится ради яиц и перьев."
+
+msgctxt "resources.description"
+msgid "The great water buffalo of the wetlands, a strong draft and dairy animal."
+msgstr "Великий водяной буйвол топей — сильное тягловое и молочное животное."
+
+msgctxt "resources.description"
+msgid "The grooved pen shell of the shallows; its byssus spins the sea silk."
+msgstr "Пина у мелководий; её биссус прядёт морской шёлк."
+
+msgctxt "resources.description"
+msgid "The highland pack animal of the mountains, bearing wool and meat."
+msgstr "Высокогорное вьючное животное гор, дающее шерсть и мясо."
+
+msgctxt "resources.description"
+msgid "The hive bee, kept for honey and wax in the apiary."
+msgstr "Пасечная пчела, содержится на пасеке ради мёда и воска."
+
+msgctxt "resources.description"
+msgid "The humped cattle of the warm belts, raised for milk and beef."
+msgstr "Горбатый скот тёплых поясов, разводимый на молоко и говядину."
+
+msgctxt "resources.description"
+msgid "The lacquer tree of the moist forests, the sap of the urushi lacquer."
+msgstr "Лаковое дерево влажных лесов — сок лака уруси."
+
+msgctxt "resources.description"
+msgid "The large poultry of the farmstead, a feast bird."
+msgstr "Крупная птица подворья, праздничная птица."
+
+msgctxt "resources.description"
+msgid "The lentil of the dry plains, the quick-cooking legume."
+msgstr "Чечевица сухих равнин — быстро разваривающаяся бобовая культура."
+
+msgctxt "resources.description"
+msgid "The long-haired ox of the highlands, a pack and dairy animal of the mountains."
+msgstr "Длинношёрстный бык высокогорий — вьючное и молочное животное гор."
+
+msgctxt "resources.description"
+msgid "The maple of the cold woods, the sap tree of the northern sugar."
+msgstr "Клён холодных лесов — дерево сока северного сахара."
+
+msgctxt "resources.description"
+msgid "The mulberry of the warm plains, the leaf tree of the silkworm."
+msgstr "Шелковица тёплых равнин — лиственное дерево шелкопряда."
+
+msgctxt "resources.description"
+msgid "The oak of the temperate woods, a timber, bark and gall tree."
+msgstr "Дуб умеренных лесов — дерево древесины, коры и галлов."
+
+msgctxt "resources.description"
+msgid "The oil palm of the humid lowlands, the richest of the oil plants."
+msgstr "Масличная пальма влажных низменностей — самая богатая из масличных культур."
+
+msgctxt "resources.description"
+msgid "The olive of the warm hills, pressed for its oil and pickled for the table."
+msgstr "Олива тёплых холмов, отжимаемая на масло и маринуемая к столу."
+
+msgctxt "resources.description"
+msgid "The ore of antimony, a hardening alloy of bronze and lead."
+msgstr "Руда сурьмы, упрочняющей сплав бронзы и свинца."
+
+msgctxt "resources.description"
+msgid "The ore of arsenic, a natural alloying agent of early copper and bronze."
+msgstr "Руда мышьяка, природная легирующая добавка ранней меди и бронзы."
+
+msgctxt "resources.description"
+msgid "The ore of copper, the metal that opened the Bronze Age."
+msgstr "Руда меди — металла, открывшего бронзовый век."
+
+msgctxt "resources.description"
+msgid "The ore of tin; with copper it makes bronze."
+msgstr "Руда олова; вместе с медью даёт бронзу."
+
+msgctxt "resources.description"
+msgid "The oyster of the coastal shallows, gathered for the table and the pearl."
+msgstr "Устрица прибрежных мелководий, собираемая к столу и ради жемчуга."
+
+msgctxt "resources.description"
+msgid "The pea of the cool plains, an early green legume."
+msgstr "Горох прохладных равнин — ранняя зелёная бобовая культура."
+
+msgctxt "resources.description"
+msgid "The pearl oyster of the shallows, prized for the seed of the pearl."
+msgstr "Жемчужная устрица мелководий, ценимая как зародыш жемчуга."
+
+msgctxt "resources.description"
+msgid "The pepper vine of the wet tropics, the spice of the dried corns."
+msgstr "Перечная лоза влажных тропиков — пряность высушенных горошин."
+
+msgctxt "resources.description"
+msgid "The pernambuco of the humid forests, the red dye wood and the bow wood."
+msgstr "Пернамбуко влажных лесов — красная красильная и ложечная древесина."
+
+msgctxt "resources.description"
+msgid "The pine of the cold woods, a timber and resin tree."
+msgstr "Сосна холодных лесов — дерево древесины и смолы."
+
+msgctxt "resources.description"
+msgid "The pistachio of the dry hills, a prized nut of the orchard."
+msgstr "Фисташка сухих холмов — ценный орех сада."
+
+msgctxt "resources.description"
+msgid "The pomegranate of the warm plains, a jewel-like fruit of the orchard."
+msgstr "Гранат тёплых равнин — самоцветный плод сада."
+
+msgctxt "resources.description"
+msgid "The potato of the cool plains, the nourishing tuber of the temperate farm."
+msgstr "Картофель прохладных равнин — питательный клубень умеренной фермы."
+
+msgctxt "resources.description"
+msgid "The poultry of the farmstead, kept for eggs, meat and feathers."
+msgstr "Домашняя птица подворья, содержится ради яиц, мяса и перьев."
+
+msgctxt "resources.description"
+msgid "The prickly pear of the dry plains, a fruit cactus and the host of cochineal."
+msgstr "Опунция сухих равнин — плодовый кактус и хозяин кошенили."
+
+msgctxt "resources.description"
+msgid "The principal ore of lead, rich and easy to smelt."
+msgstr "Главная руда свинца, богатая и легко плавящаяся."
+
+msgctxt "resources.description"
+msgid "The pumpkin of the warm plains, a squash of the Three Sisters field."
+msgstr "Тыква тёплых равнин — кабачок поля «трёх сестёр»."
+
+msgctxt "resources.description"
+msgid "The riding and draft animal of the pasture, bred for strength and speed."
+msgstr "Верховая и тягловая лошадь пастбища, разводимая ради силы и резвости."
+
+msgctxt "resources.description"
+msgid "The rose of the temperate field, grown for its scent and its petals."
+msgstr "Роза умеренного поля, выращиваемая ради аромата и лепестков."
+
+msgctxt "resources.description"
+msgid "The rosella of the warm belt, whose red calyces brew a tangy drink."
+msgstr "Розелла тёплого пояса, чьи красные чашечки заваривают в терпкий напиток."
+
+msgctxt "resources.description"
+msgid "The saffron crocus of the plains, the spice of the hand-picked stigma."
+msgstr "Крокус шафрана равнин — пряность собранных вручную рылец."
+
+msgctxt "resources.description"
+msgid "The scarlet ore of mercury, ground for the red pigment."
+msgstr "Алая ртутная руда, растираемая в красный пигмент."
+
+msgctxt "resources.description"
+msgid "The sea snail of the warm shallows, the source of the Tyrian dye."
+msgstr "Морская улитка тёплых мелководий — источник тирского пурпура."
+
+msgctxt "resources.description"
+msgid "The shaggy ox of the steppe, raised for meat, hides and milk."
+msgstr "Косматый бык степи, разводимый на мясо, шкуры и молоко."
+
+msgctxt "resources.description"
+msgid "The soft sponge of the shallow sea, gathered and dried for the bath."
+msgstr "Мягкая губка мелкого моря, собираемая и сушимая для бани."
+
+msgctxt "resources.description"
+msgid "The soybean of the warm plains, a legume of food, oil and feed."
+msgstr "Соя тёплых равнин — бобовая культура еды, масла и корма."
+
+msgctxt "resources.description"
+msgid "The staff of life of the temperate plains, ground into flour."
+msgstr "Хлеб умеренных равнин, размалываемый в муку."
+
+msgctxt "resources.description"
+msgid "The stony coral of the warm reef, cut and polished for ornament."
+msgstr "Каменный коралл тёплого рифа, режется и полируется для украшений."
+
+msgctxt "resources.description"
+msgid "The sunflower of the warm plains, an oilseed of the bright field."
+msgstr "Подсолнечник тёплых равнин — масличное семя яркого поля."
+
+msgctxt "resources.description"
+msgid "The tea bush of the warm highlands; its leaves brew the infusion."
+msgstr "Чайный куст тёплых высокогорий; его листья заваривают в настой."
+
+msgctxt "resources.description"
+msgid "The thick asphalt of a tar lake, dug in blocks."
+msgstr "Густой асфальт смоляного озера, добываемый блоками."
+
+msgctxt "resources.description"
+msgid "The tulip of the cool plains, grown for its brilliant blooms."
+msgstr "Тюльпан прохладных равнин, выращиваемый ради ярких соцветий."
+
+msgctxt "resources.description"
+msgid "The vanilla orchid of the wet tropics, the spice of the cured pod."
+msgstr "Ванильная орхидея влажных тропиков — пряность выдержанного стручка."
+
+msgctxt "resources.description"
+msgid "The vine of the temperate slopes, grown for the grape, the raisin and the wine."
+msgstr "Лоза умеренных склонов, выращиваемая на виноград, изюм и вино."
+
+msgctxt "resources.description"
+msgid "The walnut of the hills, the nut tree of the fine timber."
+msgstr "Орех грецкий холмов — ореховое дерево тонкой древесины."
+
+msgctxt "resources.description"
+msgid "The white crust of a drying salt lake."
+msgstr "Белая корка высыхающего солёного озера."
+
+msgctxt "resources.description"
+msgid "The white crust of the arid basins, a flux and a cleanser."
+msgstr "Белая корка засушливых котловин — флюс и моющее средство."
+
+msgctxt "resources.description"
+msgid "The white efflorescence of the dry plains, the heart of gunpowder."
+msgstr "Белый налёт сухих равнин — сердце пороха."
+
+msgctxt "resources.description"
+msgid "The wool-bearer of the pasture, kept for wool, milk and mutton."
+msgstr "Носитель шерсти на пастбище, содержится ради шерсти, молока и баранины."
+
+msgctxt "resources.description"
+msgid "The yam of the warm plains, a starchy tropical tuber."
+msgstr "Ямс тёплых равнин — крахмалистый тропический клубень."
+
+msgctxt "resources.description"
+msgid "The yerba mate of the subtropical woodlands, brewed as the sharing infusion."
+msgstr "Йерба мате субтропических лесов, завариваемая как разделяемый настой."
+
+msgctxt "resources.description"
+msgid "The zinc ore that with copper gives brass."
+msgstr "Цинковая руда, которая с медью даёт латунь."
+
+msgctxt "resources.description"
+msgid "Tobacco of the warm plains, the cured leaf of the smoke."
+msgstr "Табак тёплых равнин — выдержанный лист курения."
+
+msgctxt "resources.description"
+msgid "Turmeric of the warm lowlands, a spice and the dyer's yellow root."
+msgstr "Куркума тёплых низменностей — пряность и жёлтый красильный корень."
+
+msgctxt "resources.description"
+msgid "Velvetleaf of the warm plains, a soft fibre of the cloth."
+msgstr "Абутилон тёплых равнин — мягкое волокно ткани."
+
+msgctxt "resources.description"
+msgid "Volcanic glass, sharp-edged and prized for blades and mirrors."
+msgstr "Вулканическое стекло, острое и ценимое для лезвий и зеркал."
+
+msgctxt "resources.description"
+msgid "Waterfowl of the farmstead, kept for eggs and meat on marsh ground."
+msgstr "Водоплавающая птица подворья, содержится на болотистой земле ради яиц и мяса."
+
+msgctxt "resources.description"
+msgid "Woad of the cool plains, the blue dye of the northern field."
+msgstr "Вайда прохладных равнин — синий краситель северного поля."
+
+msgctxt "resources.description"
+msgid "Yellow brimstone of the volcanic ground, burned for its fumes."
+msgstr "Жёлтая сера вулканической земли, жжёмая ради её дыма."
+
+msgctxt "resources.description"
+msgid "Yucca of the dry plains, a tough fibre plant with a fruit besides."
+msgstr "Юкка сухих равнин — крепкое волокнистое растение, дающее и плод."
+
 msgctxt "resources.name"
 msgid "Agarwood"
 msgstr "Агаровое дерево"
