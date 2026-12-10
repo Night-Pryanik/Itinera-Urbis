@@ -23,6 +23,8 @@
 #  13) a radio without a stock row ("no addition") builds no tooltip at all.
 #  14) re-selecting the base recipe from the list resets the "+1" mark of the additions
 #      button, and selecting a generated recipe from the list brings the mark back.
+#  15) a goods group in the registry stands for its members, and an explicit record of a
+#      good wins over the group.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -78,6 +80,8 @@ func _run() -> void:
         _test_base_reselect(gd, city, state)
     if WATCHDOG.wants_case("quality_rule"):
         _test_quality_rule(gd, city, state)
+    if WATCHDOG.wants_case("groups_expanded"):
+        _test_groups_expanded(gd, state)
 
     WATCHDOG.report_skipped()
     if state["failed"]:
@@ -658,6 +662,32 @@ func _test_base_reselect(gd, city, state: Dictionary) -> void:
     panel.free()
     host.free()
     helpers.free()
+
+
+# A group declaration stands for every member, and the registry the player picks from is
+# keyed by concrete goods: a group id must not survive in it. An explicit record of a good
+# wins over the group wherever it stands, and a group's name override is not a good's name.
+func _test_groups_expanded(gd, state: Dictionary) -> void:
+    var loader = (load("res://scripts/data_loader.gd") as Script).new()
+    var declarations := [
+        { "id": "@sweet_fruits", "kind": "fruit", "amount": 10, "name": "Sweet" },
+        { "id": "grapes", "kind": "special", "amount": 5, "name": "Grapes" },
+    ]
+    var expanded: Dictionary = loader._expand_craft_extras(declarations, gd.product_groups)
+
+    check(not expanded.has("@sweet_fruits"), "a group is not a good of its own", state)
+    for member in gd.product_groups.get("sweet_fruits", []):
+        check(expanded.has(str(member)), "every member of the group is described", state)
+    check(str(expanded.get("grapes", {}).get("kind", "")) == "special",
+        "an explicit record wins over the group", state)
+    check(int(expanded.get("grapes", {}).get("amount", 0)) == 5,
+        "the amount of the explicit record is kept", state)
+    check(str(expanded.get("figs", {}).get("kind", "")) == "fruit",
+        "a member without a record of its own takes the kind of the group", state)
+    check(not expanded.get("figs", {}).has("name"),
+        "the name override of a group is dropped", state)
+
+    loader.free()
 
 
 # The rows of a rebuild are freed with queue_free, so within one frame the container

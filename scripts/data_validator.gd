@@ -1389,7 +1389,7 @@ func validate(gd: Object) -> Array:
     _validate_blacklist(gd, problems)
     _validate_crafts(gd.crafts, buildings, blacklisted_buildings, technologies,
             all_resources, product_groups, challenge_ids, removed_challenge_ids, problems)
-    _validate_craft_extras(gd, all_resources, technologies, problems)
+    _validate_craft_extras(gd, all_resources, technologies, product_groups, problems)
     _validate_buildings(gd.buildings, technologies, professions, problems)
     _validate_improvements(improvements, technologies, professions, problems)
     _validate_resources(products, raw_resources, categories, technologies, improvements, problems)
@@ -2150,13 +2150,27 @@ func _validate_buildings(buildings, technologies: Dictionary, professions: Dicti
 # A record of data/craft_extras.json is addressed by the product it spends, and its kind has to be
 # one of the declared kinds. A recipe declares the kinds it accepts: a kind with a typo leaves the
 # recipe silently without checkboxes, so a reference is checked both ways.
+#
+# The id may also be a goods group "@<id>": the loader expands it into its members, so the
+# reference itself is checked on the declarations, before the expansion erases it.
 func _validate_craft_extras(gd: Object, all_resources: Dictionary, technologies: Dictionary,
-        problems: Array) -> void:
+        product_groups: Dictionary, problems: Array) -> void:
     var kinds: Dictionary = {}
     for kind_entry in _as_object_list(gd.get("craft_extra_kinds")):
         var kind_id := str(kind_entry.get("id", ""))
         if not kind_id.is_empty():
             kinds[kind_id] = true
+
+    var raw_data = gd.get("raw_data")
+    var raw_extras: Array = raw_data.get("craft_extras", []) if raw_data is Dictionary else []
+    for extra in _as_object_list(raw_extras):
+        var declared_id := str(extra.get("id", ""))
+        if not declared_id.begins_with("@"):
+            continue
+        if not product_groups.has(declared_id.substr(1)):
+            _add(problems, "resource_group", "group", declared_id,
+                    "craft_extra", declared_id, declared_id, "id",
+                    _at_sign_hint(declared_id, all_resources, product_groups))
 
     var extras = gd.get("craft_extras")
     if extras is Dictionary:

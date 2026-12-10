@@ -7,11 +7,14 @@
 // ingredients of a recipe"). A good carries at most ONE addition: the radio buttons of the panel
 // share one group, so "with lazurite and with pearl" cannot be made.
 //
-// A record is addressed by the PRODUCT it spends: the id is the product id, and the same good is
-// never described twice. Fields:
-//   id          — the product written off per craft cycle (data/products, data/resources);
+// A record is addressed by the PRODUCT it spends: the id is the product id, or "@<id>" of a
+// goods group (data/product_groups) that stands for every member of the group. The same good is
+// never described twice: a concrete record wins over a group that lists it. Fields:
+//   id          — the product written off per craft cycle (data/products, data/resources), or
+//                 the "@<group_id>" of a goods group;
 //   name        — the name inside the brackets, if it differs from the name of the good itself
-//                 ("Lazurite", not "Lazurite Ore"). Localized like every other display field;
+//                 ("Lazurite", not "Lazurite Ore"). Localized like every other display field.
+//                 It belongs to a single good: a group declaration has no name of its own;
 //   kind        — the group of the radio list, one of "craft_extra_kinds" below. A recipe
 //                 accepts the kinds it declares, and nothing else;
 //   amount      — how many units are spent per ONE craft cycle of the recipe (not per unit of
@@ -76,22 +79,11 @@
 
     // The additions of the confectioner's chocolate (data/crafts/food_drinks.json): the milk of
     // the herd and the same fruit and nuts the sweets are made of. The kinds stand for the ways
-    // the confection is varied, and a batch carries one pick of them.
+    // the confection is varied, and a batch carries one pick of them. The fruit and the nuts are
+    // the goods groups of data/product_groups, so a new member of a group joins the chocolate
+    // without a second line here.
     { "id": "raw_milk", "name": "Milk", "kind": "milk", "amount": 10 },
-    { "id": "grapes", "kind": "fruit", "amount": 10 },
-    { "id": "mulberries", "kind": "fruit", "amount": 10 },
-    { "id": "figs", "kind": "fruit", "amount": 10 },
-    { "id": "dates", "kind": "fruit", "amount": 10 },
-    { "id": "coconuts", "kind": "fruit", "amount": 10 },
-    { "id": "cactus_fruit", "kind": "fruit", "amount": 10 },
-    { "id": "pomegranates", "kind": "fruit", "amount": 10 },
-    { "id": "yucca_fruit", "kind": "fruit", "amount": 10 },
-    { "id": "carob_pods", "kind": "fruit", "amount": 10 },
-    { "id": "apples", "kind": "fruit", "amount": 10 },
-    { "id": "walnuts", "kind": "nut", "amount": 10 },
-    { "id": "almonds", "kind": "nut", "amount": 10 },
-    { "id": "pistachio", "kind": "nut", "amount": 10 },
-    { "id": "beech_nuts", "kind": "nut", "amount": 10 },
-    { "id": "palm_kernels", "kind": "nut", "amount": 10 }
+    { "id": "@sweet_fruits", "kind": "fruit", "amount": 10 },
+    { "id": "@nuts", "kind": "nut", "amount": 10 }
   ]
 }

@@ -240,13 +240,12 @@ func load_all_data(mod_dirs: Array = []):
 
     # The additional ingredients of recipes (data/craft_extras.json): the goods a recipe may
     # take on top of its own, and the kinds they belong to (see GameData, "Additional
-    # ingredients of a recipe"). The record is addressed by the product it spends.
-    craft_extras = {}
+    # ingredients of a recipe"). A record may address a whole goods group ("@sweet_fruits"),
+    # so the declarations are kept as written until the groups are expanded below.
+    var craft_extra_declarations: Array = []
     for extra in merged_data.get("craft_extras", []):
-        if extra is Dictionary:
-            var extra_id = extra.get("id", "")
-            if not extra_id.is_empty():
-                craft_extras[extra_id] = extra
+        if extra is Dictionary and not str(extra.get("id", "")).is_empty():
+            craft_extra_declarations.append(extra)
     craft_extra_kinds = []
     for kind_entry in merged_data.get("craft_extra_kinds", []):
         if kind_entry is Dictionary and not str(kind_entry.get("id", "")).is_empty():
@@ -275,6 +274,7 @@ func load_all_data(mod_dirs: Array = []):
                 # member that has an icon (see GameData.get_product_group_icon).
                 product_group_icons[group_id] = str(pg.get("icon", ""))
     product_groups = _expand_product_groups(product_group_declarations)
+    craft_extras = _expand_craft_extras(craft_extra_declarations, product_groups)
 
     # NEW: we load the global modifiers
     modifiers = merged_data.get("modifiers", {})
@@ -414,6 +414,32 @@ func _collect_group_products(gid: String, declarations: Dictionary,
     path.pop_back()
     expanded[gid] = members
     return members
+
+
+# The additional ingredients by the product they spend. A declaration may address a goods
+# group ("@sweet_fruits") instead of one good: the player picks a concrete member in the
+# panel, so the group becomes one record per member, in the order of the group.
+#
+# A good is described once. A concrete record always wins over a group that lists the good,
+# wherever it stands; a good otherwise keeps the position of the first declaration that
+# reached it. The name override belongs to a single good and is dropped from the records a
+# group produces.
+func _expand_craft_extras(declarations: Array, group_members: Dictionary) -> Dictionary:
+    var out: Dictionary = {}
+    for extra in declarations:
+        var extra_id := str(extra.get("id", ""))
+        if not extra_id.begins_with("@"):
+            out[extra_id] = extra
+            continue
+        for member in group_members.get(extra_id.substr(1), []):
+            var member_id := str(member)
+            if member_id.is_empty() or out.has(member_id):
+                continue
+            var record: Dictionary = extra.duplicate()
+            record["id"] = member_id
+            record.erase("name")
+            out[member_id] = record
+    return out
 
 
 # Flattens the named blocks of the game balance into one flat dictionary.
