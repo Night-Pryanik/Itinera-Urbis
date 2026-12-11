@@ -10681,6 +10681,10 @@ msgid "The pernambuco of the humid forests, the red dye wood and the bow wood."
 msgstr ""
 
 msgctxt "resources.description"
+msgid "The persimmon of the sunny hills, the orange fruit of the late autumn."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "The pine of the cold woods, a timber and resin tree."
 msgstr ""
 
@@ -11038,6 +11042,10 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "The sweet fruit of the agave."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The sweet fruit of the autumn orchard."
 msgstr ""
 
 msgctxt "resources.description"
@@ -12650,6 +12658,14 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Pernambuco Wood"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Persimmon Tree"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Persimmons"
 msgstr ""
 
 msgctxt "resources.name"

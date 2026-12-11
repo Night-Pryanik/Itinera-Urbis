@@ -10679,6 +10679,10 @@ msgid "The pernambuco of the humid forests, the red dye wood and the bow wood."
 msgstr "Пернамбуко влажных лесов — красная красильная и ложечная древесина."
 
 msgctxt "resources.description"
+msgid "The persimmon of the sunny hills, the orange fruit of the late autumn."
+msgstr "Хурма солнечных холмов — оранжевый плод поздней осени."
+
+msgctxt "resources.description"
 msgid "The pine of the cold woods, a timber and resin tree."
 msgstr "Сосна холодных лесов — дерево древесины и смолы."
 
@@ -11037,6 +11041,10 @@ msgstr "Сладкий сброженный напиток из рожковог
 msgctxt "resources.description"
 msgid "The sweet fruit of the agave."
 msgstr "Сладкий плод агавы."
+
+msgctxt "resources.description"
+msgid "The sweet fruit of the autumn orchard."
+msgstr "Сладкий плод осеннего сада."
 
 msgctxt "resources.description"
 msgid "The sweet fruit of the prickly pear."
@@ -12649,6 +12657,14 @@ msgstr "Фернамбуковое дерево"
 msgctxt "resources.name"
 msgid "Pernambuco Wood"
 msgstr "Древесина фернамбука"
+
+msgctxt "resources.name"
+msgid "Persimmon Tree"
+msgstr "Хурмовое дерево"
+
+msgctxt "resources.name"
+msgid "Persimmons"
+msgstr "Хурма"
 
 msgctxt "resources.name"
 msgid "Pewter"

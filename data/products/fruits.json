@@ -69,6 +69,15 @@
       "type": "product",
       "category": "fruits",
       "icon": "apples.png"
+    },
+    {
+      "id": "persimmons",
+      "price": 7,
+      "name": "Persimmons",
+      "description": "The sweet fruit of the autumn orchard.",
+      "type": "product",
+      "category": "fruits",
+      "icon": "persimmons.png"
     }
   ]
 }
