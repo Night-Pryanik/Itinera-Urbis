@@ -15482,8 +15482,8 @@ msgstr ""
 msgid "Concrete made with [ref:products:cement], sand and stone aggregate."
 msgstr ""
 
-msgid "Fires [ref:products:limestone] and [ref:products:clay] into clinker, then grinds it with [ref:products:gypsum] into [ref:products:cement]."
+msgid "Fires [ref:products:limestone] and [ref:products:clay] into clinker, then grinds it with [ref:products:gypsum] into cement."
 msgstr ""
 
-msgid "Mixes [ref:products:cement] with [ref:products:quartz_sand] and stone aggregate into [ref:products:cement_concrete]."
+msgid "Mixes [ref:products:cement] with [ref:products:quartz_sand] and stone aggregate into cement concrete."
 msgstr ""

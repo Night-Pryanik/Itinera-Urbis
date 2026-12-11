@@ -15480,8 +15480,8 @@ msgstr "Гидравлическое вяжущее, полученное пом
 msgid "Concrete made with [ref:products:cement], sand and stone aggregate."
 msgstr "Бетон из [ref:products:cement|цемента], песка и каменного заполнителя."
 
-msgid "Fires [ref:products:limestone] and [ref:products:clay] into clinker, then grinds it with [ref:products:gypsum] into [ref:products:cement]."
-msgstr "Обжигает [ref:products:limestone] и [ref:products:clay|глину] до получения клинкера, затем перемалывает его с [ref:products:gypsum|гипсом] в [ref:products:cement]."
+msgid "Fires [ref:products:limestone] and [ref:products:clay] into clinker, then grinds it with [ref:products:gypsum] into cement."
+msgstr "Обжигает [ref:products:limestone] и [ref:products:clay|глину] до получения клинкера, затем перемалывает его с [ref:products:gypsum|гипсом] в цемент."
 
-msgid "Mixes [ref:products:cement] with [ref:products:quartz_sand] and stone aggregate into [ref:products:cement_concrete]."
-msgstr "Смешивает [ref:products:cement] с [ref:products:quartz_sand|кварцевым песком] и каменным заполнителем, получая [ref:products:cement_concrete|цементный бетон]."
+msgid "Mixes [ref:products:cement] with [ref:products:quartz_sand] and stone aggregate into cement concrete."
+msgstr "Смешивает [ref:products:cement] с [ref:products:quartz_sand|кварцевым песком] и каменным заполнителем, получая цементный бетон."

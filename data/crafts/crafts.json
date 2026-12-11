@@ -774,7 +774,7 @@
       "result": { "cement": 10 },
       "time": 12.0,
       "unlock_tech": "cement",
-      "description": "Fires [ref:products:limestone] and [ref:products:clay] into clinker, then grinds it with [ref:products:gypsum] into [ref:products:cement]."
+      "description": "Fires [ref:products:limestone] and [ref:products:clay] into clinker, then grinds it with [ref:products:gypsum] into cement."
     },
     {
       "id": "cement_concrete",
@@ -784,7 +784,7 @@
       "result": { "cement_concrete": 10 },
       "time": 5.0,
       "unlock_tech": "cement",
-      "description": "Mixes [ref:products:cement] with [ref:products:quartz_sand] and stone aggregate into [ref:products:cement_concrete]."
+      "description": "Mixes [ref:products:cement] with [ref:products:quartz_sand] and stone aggregate into cement concrete."
     },
     {
       "id": "plaster",
