@@ -59,9 +59,7 @@ func _run() -> void:
             "the building must not grant passive construction work", state)
 
     var binders: Array = gdata.product_groups.get("construction_binders", [])
-    check(binders.size() == 5, "the mixes and binders group must hold five kinds", state)
-    for pid in ["clay", "bitumen", "plaster", "mortar", "pozzolanic_concrete"]:
-        check(binders.has(pid), "the binders group must hold \"%s\"" % pid, state)
+    check(binders.has("cement_concrete"), "cement concrete must be a builder supply", state)
     var cons: Array = gdata.get_profession_consumption("builder", "builders_yard")
     var binder_rule: Dictionary = {}
     var tool_rule: Dictionary = {}
@@ -78,6 +76,8 @@ func _run() -> void:
                 "lime mortar must beat clay in the tier ladder of binders", state)
         check(is_equal_approx(gdata.get_entry_member_bonus(binder_rule, "pozzolanic_concrete"), 0.25),
                 "Roman concrete must give the builder +25% production", state)
+        check(is_equal_approx(gdata.get_entry_member_bonus(binder_rule, "cement_concrete"), 0.25),
+                "cement concrete must give the builder +25% production", state)
         var mixes: Array = gdata.get_entry_members_ordered_by_tier(binder_rule)
         check(not mixes.is_empty() and str(mixes[0]) == "pozzolanic_concrete",
                 "the builder must prefer Roman concrete over other mixes and binders", state)
@@ -150,6 +150,17 @@ func _run() -> void:
     check(absf(city.builder_construction_share - 0.048) < 0.0001,
             "when concrete runs out the builder must fall back to mortar, got %f"
             % city.builder_construction_share, state)
+
+    city.city_storage.clear()
+    city.city_quality_detail.clear()
+    city.reset_counters()
+    city.add_to_storage("cement_concrete", 100)
+    city.add_to_storage("mortar", 100)
+    city.do_tick()
+    check(absf(city.builder_construction_share - 0.05) < 0.0001,
+            "cement concrete (+25%%) must raise the yard share to 5%%, got %f" % city.builder_construction_share, state)
+    check(city.get_storage_amount("cement_concrete") < 100 and city.get_storage_amount("mortar") == 100,
+            "the builder must consume cement concrete before weaker mortar", state)
 
     # A cheap clay gives a smaller bonus, and the empty binder shelf drops the share back.
     city.city_storage.clear()

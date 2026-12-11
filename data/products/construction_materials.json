@@ -115,6 +115,24 @@
       "icon": "concrete.png"
     },
     {
+      "id": "cement", "price": 24,
+      "name": "Cement",
+      "description": "A hydraulic binder ground from clinker and [ref:products:gypsum].",
+      "type": "product",
+      "category": "construction_material",
+      "unlock_tech": "cement",
+      "icon": "lime.png"
+    },
+    {
+      "id": "cement_concrete", "price": 30,
+      "name": "Cement Concrete",
+      "description": "Concrete made with [ref:products:cement], sand and stone aggregate.",
+      "type": "product",
+      "category": "construction_material",
+      "unlock_tech": "cement",
+      "icon": "concrete.png"
+    },
+    {
       // Calcined gypsum or alabaster powder used for casting moulds, stucco and coagulating tofu.
       "id": "plaster", "price": 14,
       "name": "Gypsum Plaster",

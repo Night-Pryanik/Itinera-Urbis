@@ -756,15 +756,35 @@
     },
     {
       // The full cycle includes firing 20 limestone into lime, then slaking and mixing.
-      // Limestone chosen as aggregate needs another 10 units in addition to the firing input.
+      // Stone used for both binder and aggregate needs an extra 10 units for the aggregate.
       "id": "pozzolanic_concrete",
       "name": "Pozzolanic Concrete",
       "produced_in": [ "lime_kilns" ],
-      "resources": [ { "limestone": 20 }, { "tuff": 10 }, [ { "basalt": 10 }, { "sandstone": 10 }, { "limestone": 10 } ], { "@smelting_fuel": 10 } ],
+      "resources": [ { "limestone": 20 }, { "tuff": 10 }, { "@building_stone": 10 }, { "@smelting_fuel": 10 } ],
       "result": { "pozzolanic_concrete": 10 },
       "time": 11.0,
       "unlock_tech": "concrete",
       "description": "Burns limestone with furnace fuel, slakes the resulting lime and mixes it with volcanic tuff and stone aggregate into pozzolanic concrete in one production cycle."
+    },
+    {
+      "id": "cement",
+      "name": "Cement",
+      "produced_in": [ "lime_kilns" ],
+      "resources": { "limestone": 20, "clay": 10, "gypsum": 10, "@smelting_fuel": 10 },
+      "result": { "cement": 10 },
+      "time": 12.0,
+      "unlock_tech": "cement",
+      "description": "Fires [ref:products:limestone] and [ref:products:clay] into clinker, then grinds it with [ref:products:gypsum] into [ref:products:cement]."
+    },
+    {
+      "id": "cement_concrete",
+      "name": "Cement Concrete",
+      "produced_in": [ "lime_kilns" ],
+      "resources": [ { "cement": 10 }, { "quartz_sand": 10 }, { "@building_stone": 10 } ],
+      "result": { "cement_concrete": 10 },
+      "time": 5.0,
+      "unlock_tech": "cement",
+      "description": "Mixes [ref:products:cement] with [ref:products:quartz_sand] and stone aggregate into [ref:products:cement_concrete]."
     },
     {
       "id": "plaster",
