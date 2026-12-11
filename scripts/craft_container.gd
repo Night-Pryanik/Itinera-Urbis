@@ -626,7 +626,7 @@ func _take_group(members: Array, amount: int, priority: String) -> Dictionary:
     for pid in ordered:
         if remaining <= 0:
             break
-        var avail = _available_for_craft(pid)
+        var avail = maxi(0, _available_for_craft(pid) - _reserved_for_single_slots(str(pid)))
         if avail <= 0:
             continue
         # We write off greedily at this pid within the limits of remaining.
@@ -674,12 +674,21 @@ func _available_for_craft(pid: String) -> int:
         return maxi(0, avail - CityData.livestock_breeding_cost())
     return avail
 
+# A flexible group must leave enough for this cycle's mandatory single-product slots.
+# Otherwise it can consume their stock even when another group member is available.
+func _reserved_for_single_slots(pid: String) -> int:
+    var reserved := 0
+    for slot in ingredient_slots:
+        if str(slot.get("kind", "single")) == "single" and str(slot.get("pid", "")) == pid:
+            reserved += maxi(0, int(slot.get("required", 0)) - int(slot.get("filled", 0)))
+    return reserved
+
 # How many units of the key (a product or an @-group) are there in the storage.
 func _available_of_key(key: String) -> int:
     if key.begins_with("@"):
         var total := 0
         for member in _resolve_group_members(key.substr(1)):
-            total += _available_for_craft(str(member))
+            total += maxi(0, _available_for_craft(str(member)) - _reserved_for_single_slots(str(member)))
         return total
     return _available_for_craft(key)
 

@@ -4,7 +4,6 @@ extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
 const PRODUCT := "pozzolanic_concrete"
-const AGGREGATES := ["basalt", "sandstone", "limestone"]
 
 var _failed := false
 var _done := false
@@ -54,11 +53,12 @@ func _run() -> void:
         _check(ingredients[3] == [{"key": "@smelting_fuel", "amount": 10}],
             "the integrated cycle requires furnace fuel")
         _check(ingredients[1] == [{"key": "tuff", "amount": 10}], "tuff supplies the pozzolan")
-        var aggregate_ids: Array = []
-        for variant in ingredients[2]:
-            aggregate_ids.append(str(variant.get("key", "")))
-            _check(int(variant.get("amount", 0)) == 10, "each aggregate needs ten units")
-        _check(aggregate_ids == AGGREGATES, "ordinary stone alternatives supply aggregate only")
+        _check(ingredients[2] == [{"key": "@building_stone", "amount": 10}],
+            "aggregate uses ten units from the building stone group")
+    var cement_recipe: Dictionary = city.get_craft_by_id("cement_concrete")
+    var cement_ingredients: Array = gd.craft_alternatives(cement_recipe)
+    _check(cement_ingredients.size() == 3 and cement_ingredients[2] == [{"key": "@building_stone", "amount": 10}],
+        "cement concrete uses the same building stone group for aggregate")
     var mortar: Dictionary = city.get_craft_by_id("mortar")
     var mortar_inputs: Dictionary = mortar.get("resources", {})
     _check(mortar_inputs.size() == 3 and float(mortar_inputs.get("limestone", 0)) == 20.0
@@ -104,7 +104,9 @@ func _test_production(city: Node, recipe: Dictionary) -> void:
     tm.assigned_buildings = {"0": true}
     var ticks := ceili(float(recipe.get("time", 11.0)) / float(city.SIMULATION_TICK))
 
-    for aggregate in AGGREGATES:
+    var aggregates: Array = root.get_node("GameData").product_groups.get("building_stone", [])
+    _check(not aggregates.is_empty(), "the building stone group supplies aggregate")
+    for aggregate in aggregates:
         var inputs := {"limestone": 20, "tuff": 10, "charcoal": 10}
         inputs[aggregate] = int(inputs.get(aggregate, 0)) + 10
         _prepare_kiln(city, PRODUCT, inputs)
@@ -136,6 +138,20 @@ func _test_production(city: Node, recipe: Dictionary) -> void:
         city.do_tick()
     _check(city.get_storage_amount(PRODUCT) < 10,
         "limestone aggregate needs thirty units in total, not twenty")
+
+    var cement_recipe: Dictionary = city.get_craft_by_id("cement_concrete")
+    var cement_ticks := ceili(float(cement_recipe.get("time", 5.0)) / float(city.SIMULATION_TICK))
+    city.unlocked_technologies.append("cement")
+    for aggregate in aggregates:
+        var inputs := {"cement": 10, "quartz_sand": 10}
+        inputs[aggregate] = 10
+        _prepare_kiln(city, "cement_concrete", inputs)
+        for _tick in range(cement_ticks):
+            city.do_tick()
+        _check(city.get_storage_amount("cement_concrete") == 10,
+            "one cycle produces cement concrete using " + aggregate)
+        for pid in inputs:
+            _check(city.get_storage_amount(pid) == 0, "cement concrete consumes its input: " + pid)
 
     var mortar: Dictionary = city.get_craft_by_id("mortar")
     var mortar_ticks := ceili(float(mortar.get("time", 10.0)) / float(city.SIMULATION_TICK))

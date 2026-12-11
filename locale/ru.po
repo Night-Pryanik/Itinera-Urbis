@@ -15461,3 +15461,27 @@ msgstr "Семейство местности"
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
 msgstr "Триггера славы"
+
+msgid "Cement"
+msgstr "Цемент"
+
+msgid "Cement Concrete"
+msgstr "Цементный бетон"
+
+msgid "Unlocks [ref:products:cement] and [ref:products:cement_concrete] in the [ref:buildings:lime_kilns|kiln]."
+msgstr "Открывает производство [ref:products:cement|цемента] и [ref:products:cement_concrete|цементного бетона] в [ref:buildings:lime_kilns|печи]."
+
+msgid "A carefully proportioned mixture of [ref:products:limestone] and [ref:products:clay] is fired until it forms hard clinker. Ground with [ref:products:gypsum], it makes a hydraulic binder; mixed with sand and stone, it gives builders concrete without volcanic tuff."
+msgstr "Тщательно подобранную смесь [ref:products:limestone|известняка] и [ref:products:clay|глины] обжигают до образования твёрдого клинкера. Помолотый с [ref:products:gypsum|гипсом], он становится гидравлическим вяжущим; смешанный с песком и камнем, даёт строителям бетон без вулканического туфа."
+
+msgid "A hydraulic binder ground from clinker and [ref:products:gypsum]."
+msgstr "Гидравлическое вяжущее, полученное помолом клинкера и [ref:products:gypsum|гипса]."
+
+msgid "Concrete made with [ref:products:cement], sand and stone aggregate."
+msgstr "Бетон из [ref:products:cement|цемента], песка и каменного заполнителя."
+
+msgid "Fires [ref:products:limestone] and [ref:products:clay] into clinker, then grinds it with [ref:products:gypsum] into cement."
+msgstr "Обжигает [ref:products:limestone] и [ref:products:clay|глину] до получения клинкера, затем перемалывает его с [ref:products:gypsum|гипсом] в цемент."
+
+msgid "Mixes [ref:products:cement] with [ref:products:quartz_sand] and stone aggregate into cement concrete."
+msgstr "Смешивает [ref:products:cement] с [ref:products:quartz_sand|кварцевым песком] и каменным заполнителем, получая цементный бетон."

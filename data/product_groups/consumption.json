@@ -210,7 +210,7 @@
       // Per-member bonuses live in the consumption rule.
       "id": "construction_binders",
       "name": "Construction Mixes and Binders",
-      "products": [ "clay", "bitumen", "plaster", "mortar", "pozzolanic_concrete" ]
+      "products": [ "clay", "bitumen", "plaster", "mortar", "pozzolanic_concrete", "cement_concrete" ]
     },
     {
       // Work tools: the pick of the miner and quarryman, the axe of the lumberjack,

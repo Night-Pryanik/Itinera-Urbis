@@ -15463,3 +15463,27 @@ msgstr ""
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
 msgstr ""
+
+msgid "Cement"
+msgstr ""
+
+msgid "Cement Concrete"
+msgstr ""
+
+msgid "Unlocks [ref:products:cement] and [ref:products:cement_concrete] in the [ref:buildings:lime_kilns|kiln]."
+msgstr ""
+
+msgid "A carefully proportioned mixture of [ref:products:limestone] and [ref:products:clay] is fired until it forms hard clinker. Ground with [ref:products:gypsum], it makes a hydraulic binder; mixed with sand and stone, it gives builders concrete without volcanic tuff."
+msgstr ""
+
+msgid "A hydraulic binder ground from clinker and [ref:products:gypsum]."
+msgstr ""
+
+msgid "Concrete made with [ref:products:cement], sand and stone aggregate."
+msgstr ""
+
+msgid "Fires [ref:products:limestone] and [ref:products:clay] into clinker, then grinds it with [ref:products:gypsum] into cement."
+msgstr ""
+
+msgid "Mixes [ref:products:cement] with [ref:products:quartz_sand] and stone aggregate into cement concrete."
+msgstr ""

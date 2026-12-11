@@ -215,7 +215,8 @@
         "bitumen": { "production_bonus": 0.08 },
         "plaster": { "production_bonus": 0.15 },
         "mortar": { "production_bonus": 0.20 },
-        "pozzolanic_concrete": { "production_bonus": 0.25 }
+        "pozzolanic_concrete": { "production_bonus": 0.25 },
+        "cement_concrete": { "production_bonus": 0.25 }
       }
     },
     {
