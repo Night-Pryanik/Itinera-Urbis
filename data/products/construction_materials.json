@@ -121,7 +121,7 @@
       "type": "product",
       "category": "construction_material",
       "unlock_tech": "cement",
-      "icon": "lime.png"
+      "icon": "cement.png"
     },
     {
       "id": "cement_concrete", "price": 30,
