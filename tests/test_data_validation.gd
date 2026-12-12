@@ -35,15 +35,14 @@
 #      silent when the registry is empty. The profession-keyed
 #      profession_production_multiplier map is covered here too (the
 #      profession, like the building, is a registry id).
-#   5) Real data/*.json: the validator does not crash, problems correctly
-#      point at the owning product, and non-ASCII in identifiers is absent
-#      (the only exception to the rule "the list of problems on real data is
-#      not checked" — see the comment in _test_real_data).
+#   5) Real data/*.json must validate clean. Any problem — a misspelled recipe
+#      or technology reference, a malformed record — is a startup bug the game
+#      reports, so it fails the test. The problem list is printed for diagnosis.
 #   6) File and line reference (see _check_file_and_line).
 #
-# Real data/*.json is run at the end against invariants, not against an
-# expected list: its author will fix it, and the test would fail on exactly the
-# thing the validator was written for. Its problem list is printed for reference.
+# Real data/*.json is a hard gate: the validator's problem list must be empty,
+# so a commit that introduces a broken reference fails CI. The per-kind checks
+# below label the exact class of a failure when one occurs.
 extends SceneTree
 
 # Hang watchdog: without it, an aborted _initialize() coroutine looks from the
@@ -730,18 +729,17 @@ func _test_real_data(state: Dictionary):
     for problem in problems:
         print("  - ", str(problem.get("message", "")))
 
-    # We do not check specific ids from the real data: its author will fix
-    # them, and the test would fail on exactly the thing the validator was
-    # written for. We check invariants that must hold for any data content.
+    # The real data must validate clean: every problem is a broken reference or
+    # a malformed record the game reports at startup. The list is the acceptance
+    # gate — a commit that adds a misspelled reference must fail CI — and the
+    # per-kind checks below decompose it so a failure names the problem class.
+    check(problems.is_empty(),
+        "res://data has validation problems: %s" % _str_messages(problems), state)
 
-    # EXCEPTION to the rule above: non-ASCII in an id means zero problems on
-    # the real data, and this statement is checked. It is safe here because it
-    # is not about someone else's breakage that needs fixing, but about a
-    # regression of the check itself: an id typo that uses a Cyrillic homoglyph
-    # of "c" is indistinguishable from the Latin "c" and does not break
-    # references, so nothing else catches it. If the test stayed silent here, a
-    # single typo with such a homoglyph could slip into a release unnoticed and
-    # surface a month later as "resource not found".
+    # non-ASCII in an id is invisible to the reference checks: a typo that uses
+    # a Cyrillic homoglyph of "c" is indistinguishable from the Latin "c" and
+    # breaks no reference, so it never lands in the ordinary problems. It is
+    # checked separately to keep such a homoglyph out of a release.
     var non_ascii_problems: Array = []
     for problem in problems:
         var kind := str(problem.get("kind", ""))
@@ -757,10 +755,10 @@ func _test_real_data(state: Dictionary):
         check(not (problem.get("kind") == "produced_in" and problem.get("ref_id") == "*"),
             "the validator complains about \"*\" in produced_in", state)
 
-    # The field whitelist must describe the real data EXACTLY. This is the second exception to
-    # the rule above, and it is safe for the same reason: a field outside the model is either a
-    # typo in data/*.json or a field the model forgot to list, and both are ours to fix before
-    # the game ships — the data itself is not "someone else's breakage" here.
+    # The field whitelist must describe the real data EXACTLY. A field outside
+    # the model is either a typo in data/*.json or a field the model forgot to
+    # list, and both are ours to fix before the game ships. It is isolated here
+    # so a failure names the unknown fields precisely.
     var unknown_fields: Array = _only_unknown_fields(problems)
     check(unknown_fields.is_empty(),
         "res://data has fields outside the data model: %s" % _str_messages(unknown_fields), state)
