@@ -103,7 +103,7 @@ func _ready():
         world_generating = true
         _update_loading_progress(0.05, tr("Restoring city..."))
         await _yield_loading_frame()
-        GameData.load_all_data()
+        GameData.ensure_data_loaded()
         map_renderer.load_icons()
         SaveManager.apply_loaded_data()
 
