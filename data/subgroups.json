@@ -24,6 +24,7 @@
     {"id": "technical_crops", "name": "Technical Crops"},
     {"id": "spices", "name": "Spices"},
     {"id": "fruits", "name": "Fruits"},
+    {"id": "seaweeds", "name": "Seaweeds"},
     {"id": "vegetables", "name": "Vegetables"},
     {"id": "nuts", "name": "Nuts"},
     {"id": "construction_materials", "name": "Construction Materials"},

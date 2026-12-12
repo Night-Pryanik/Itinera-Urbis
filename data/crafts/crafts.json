@@ -57,6 +57,19 @@
       "description": "Mills [ref:products:carob_pods|carob pods] into [ref:products:carob_gum|gum]; the residue goes to the cattle."
     },
     {
+      // The seaweed is boiled, the liquor strained and the gel dried into flakes:
+      // the dryer's house is the curing step of the agar line, as with the tea and
+      // the coffee. The yield is small — agar is a strong gelling agent.
+      "id": "agar",
+      "name": "Agar-Agar",
+      "produced_in": [ "dryer_house" ],
+      "resources": { "seaweed": 20 },
+      "result": { "agar": 10 },
+      "time": 10,
+      "unlock_tech": "fermentation",
+      "description": "Boils [ref:products:seaweed|seaweed], strains the liquor and dries the gel into flakes of [ref:products:agar|agar-agar]."
+    },
+    {
       "id": "pottery",
       "name": "Pottery",
       "produced_in": [ "potter_house", "pottery_workshop" ],
