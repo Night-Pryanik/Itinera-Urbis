@@ -180,7 +180,7 @@
     {
       "id": "aux_food",
       "name": "Additional Food",
-      "products": [ "eggs", "oyster", "almond_oil", "sugar_beet" ]
+      "products": [ "eggs", "oyster", "shrimp", "almond_oil", "sugar_beet" ]
     },
     {
       // The confections pay one shared demand out of whatever is in storage:

@@ -11065,6 +11065,14 @@ msgid "The sharp seed of the northern field."
 msgstr ""
 
 msgctxt "resources.description"
+msgid "The shrimp is the small crustacean of the sandy shallow: a swift animal of the warm coastal water, taken in the nets and the baskets of the shore and cooked at once, for it spoils within hours. It is a cheap and nourishing food, boiled pink in the fisherman's pot, dried on the racks for the journey inland, or made into a paste that keeps through the winter, and the tail of it is eaten with the fingers.\n\nShrimp reached the table of the world from every shore there is: they were gathered by hand in the shallows long before the boats trawled the grounds, and the trade in them grew with the salt and the ice that carried them far from the water. They are the everyday protein of the coast, and the dish of the feast where the waters give them in plenty.\n\nThe shrimp of the city is gathered from the shallows by the [ref:professions:fisherman|fisherman] of the [ref:improvements:fishing_boats|fishing boats], once the city has learned the catching of the sea ([ref:technologies:fishing|fishing]). It goes to the shelf of the additional food, where it is eaten with the [ref:products:eggs|eggs], the [ref:products:oyster|oyster] and the rest of the basket."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The shrimp is the small crustacean of the sandy shallow: a swift bottom-dweller that lives in great numbers in the warm coastal water, sheltering among the weeds and burrowing in the sand when the tide runs out. It is taken with the net and the basket in the shallows, and its tail is the meat of it, so a handful of the small animals is a meal.\n\nShrimp were gathered wherever a shore met the water, long before any boat was built: the peoples of every coast took them by hand in the pools of the ebb, boiled them in the pot, dried them on the racks or salted them for the journey inland. The catch spoils within hours, so the shrimp belonged to the coast until drying and salting carried it to the inland town, and the same waters that gave the fish gave the shrimp to the basket.\n\nThe catch reaches the market as [ref:products:shrimp|shrimp]; it is eaten fresh, dried or salted on the shelf of the additional food, and the [ref:improvements:fishing_boats|fishing boats] work the shallows for it."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "The small seed of the cold highlands."
 msgstr ""
 
@@ -13086,6 +13094,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Sheep"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Shrimp"
 msgstr ""
 
 msgctxt "resources.name"

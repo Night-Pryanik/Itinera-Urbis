@@ -196,6 +196,29 @@
       "color": [ 255, 100, 100 ],
       "breedable": false,
       "spawn_count": [ 4, 10 ]
+    },
+    {
+      // The shrimp is a shoaling crustacean of the sandy shallow; it is a food
+      // that keeps badly, so it is eaten fresh, dried or salted at the coast.
+      "id": "shrimp",
+      "price": 25,
+      "name": "Shrimp",
+      "description": "The shrimp is the small crustacean of the sandy shallow: a swift bottom-dweller that lives in great numbers in the warm coastal water, sheltering among the weeds and burrowing in the sand when the tide runs out. It is taken with the net and the basket in the shallows, and its tail is the meat of it, so a handful of the small animals is a meal.\n\nShrimp were gathered wherever a shore met the water, long before any boat was built: the peoples of every coast took them by hand in the pools of the ebb, boiled them in the pot, dried them on the racks or salted them for the journey inland. The catch spoils within hours, so the shrimp belonged to the coast until drying and salting carried it to the inland town, and the same waters that gave the fish gave the shrimp to the basket.\n\nThe catch reaches the market as [ref:products:shrimp|shrimp]; it is eaten fresh, dried or salted on the shelf of the additional food, and the [ref:improvements:fishing_boats|fishing boats] work the shallows for it.",
+      "type": "raw",
+      "category": "animals",
+      "group": "aquatic_animals",
+      "subgroup": "misc_fish",
+      "strategic": true,
+      "tech_required": "fishing",
+      "allowed_terrain": [ "shallow_sea" ],
+      "allowed_cover": [ "none" ],
+      "improved_by": ["fishing_boats"],
+      "produces": { "shrimp": 10 },
+      "feed_consumption": 0,
+      "time_to_mature": 0,
+      "color": [ 255, 130, 80 ],
+      "breedable": false,
+      "spawn_count": [ 6, 12 ]
     }
   ]
 }
