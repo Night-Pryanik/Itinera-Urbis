@@ -17,6 +17,10 @@ Usage:
     python tools/check_indentation.py --staged   # staged changes only (pre-commit)
     SKIP_INDENT_CHECK=1 git commit ...           # deliberate reformat: bypass
 
+    Under GitHub Actions a pull request is checked out as a clean merge commit,
+    so the working-tree-vs-HEAD default would see nothing. The check then
+    fetches the base branch and inspects the patch against it instead.
+
 Exit code 0 — no suspicious re-indentation, 1 — at least one file was refused.
 """
 
@@ -38,16 +42,43 @@ def git(*args: str) -> str:
     result = subprocess.run(
         ["git", *args], capture_output=True, text=True, encoding="utf-8", errors="replace"
     )
-    return result.stdout if result.returncode == 0 else ""
+    if result.returncode != 0:
+        command = " ".join(["git", *args])
+        sys.stderr.write(
+            f"check_indentation: `{command}` failed (exit {result.returncode}):\n"
+            f"{result.stderr.strip()}\n"
+        )
+        sys.exit(2)
+    return result.stdout
 
 
-def numstat(staged: bool, ignore_whitespace: bool) -> dict[str, int]:
-    """Changed lines per file: additions plus deletions."""
-    args = ["diff", "--numstat", "--no-color"]
+def ci_base_ref() -> str | None:
+    """The base branch of the pull request under CI, if any."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return None
+    return os.environ.get("GITHUB_BASE_REF") or None
+
+
+def diff_target(staged: bool) -> list[str]:
+    """The git diff range to inspect.
+
+    Locally, the working tree compared with HEAD. Under CI, a clean checkout of
+    the PR (merge) commit makes the working tree identical to HEAD, so the patch
+    must be measured against the base branch instead: fetch it and diff
+    base..HEAD.
+    """
     if staged:
-        args.append("--cached")
-    else:
-        args.append("HEAD")
+        return ["--cached"]
+    base = ci_base_ref()
+    if base:
+        git("fetch", "--depth=1", "origin", base)
+        return [f"origin/{base}", "HEAD"]
+    return ["HEAD"]
+
+
+def numstat(target: list[str], ignore_whitespace: bool) -> dict[str, int]:
+    """Changed lines per file: additions plus deletions."""
+    args = ["diff", "--numstat", "--no-color", *target]
     if ignore_whitespace:
         args.append("-w")
     counts: dict[str, int] = {}
@@ -70,8 +101,9 @@ def main() -> int:
         return 0
 
     staged = "--staged" in sys.argv[1:]
-    plain = numstat(staged, ignore_whitespace=False)
-    ignoring = numstat(staged, ignore_whitespace=True)
+    target = diff_target(staged)
+    plain = numstat(target, ignore_whitespace=False)
+    ignoring = numstat(target, ignore_whitespace=True)
 
     failures: list[tuple[str, int, int]] = []
     for path, changed in sorted(plain.items()):
