@@ -675,6 +675,17 @@ static func _has_producer_in_game(craft: Dictionary) -> bool:
 static var _recipe_desc: Array = []
 static var _recipe_desc_version := -1
 
+# The reverse index of the recipes, built alongside _recipe_desc:
+#   _ingredient_recipes — an ingredient key (a product id or an "@group" key) ->
+#     the indexes into _recipe_desc of the recipes that list it as a variant.
+#   _group_members_rev — a product id -> the group ids (without the "@") that
+#     contain it. GameData.product_groups is already flattened by the loader, so a
+#     group's members are concrete products, never nested group keys.
+# The import cascade uses the index to re-analyze only the recipes touched by the
+# goods added to the pool in the previous round — the rest keep their verdict.
+static var _ingredient_recipes: Dictionary = {}
+static var _group_members_rev: Dictionary = {}
+
 static func _ensure_recipe_desc() -> void:
     if _recipe_desc_version == GameData.data_version:
         return
@@ -690,7 +701,41 @@ static func _ensure_recipe_desc() -> void:
             "results": results,
             "usable": not results.is_empty() and _has_producer_in_game(craft),
         })
+    _build_recipe_index()
     _recipe_desc_version = GameData.data_version
+
+static func _build_recipe_index() -> void:
+    _ingredient_recipes.clear()
+    _group_members_rev.clear()
+    for gid in GameData.product_groups:
+        for member in GameData.product_groups[gid]:
+            var m := str(member)
+            if not _group_members_rev.has(m):
+                _group_members_rev[m] = []
+            _group_members_rev[m].append(str(gid))
+    for i in range(_recipe_desc.size()):
+        var alternatives: Array = _recipe_desc[i]["alternatives"]
+        for or_group in alternatives:
+            for variant in or_group:
+                var k := str(variant.get("key", ""))
+                if k.is_empty():
+                    continue
+                if not _ingredient_recipes.has(k):
+                    _ingredient_recipes[k] = []
+                if not _ingredient_recipes[k].has(i):
+                    _ingredient_recipes[k].append(i)
+
+# Flags for the next import round the recipes whose pool view may have changed: a
+# recipe referenced the added id directly, or an "@group" the id belongs to.
+static func _mark_recipes_dirty(needs: Array, id: String) -> void:
+    var direct: Array = _ingredient_recipes.get(id, [])
+    for idx in direct:
+        needs[idx] = true
+    var groups: Array = _group_members_rev.get(id, [])
+    for gid in groups:
+        var recipes: Array = _ingredient_recipes.get("@" + str(gid), [])
+        for idx in recipes:
+            needs[idx] = true
 
 # The check of a recipe by its already normalized alternatives.
 static func _recipe_ready(alternatives: Array, pool: Dictionary) -> bool:
@@ -719,7 +764,15 @@ static func _missing_representatives(craft: Dictionary, pool: Dictionary) -> Arr
     return _missing_from(GameData.craft_alternatives(craft), pool)
 
 static func _missing_from(alternatives: Array, pool: Dictionary) -> Array:
+    return _analyze_recipe(alternatives, pool)["missing"]
+
+# The missing representatives and the readiness of a recipe in ONE pass over its
+# alternatives. The import cascade needs both, and each is a full scan of the same
+# groups; computing them together halves that scan.
+static func _analyze_recipe(alternatives: Array, pool: Dictionary) -> Dictionary:
+    var total := alternatives.size()
     var missing: Array = []
+    var available := 0
     for or_group in alternatives:
         var closed := false
         var first_open := ""
@@ -730,9 +783,14 @@ static func _missing_from(alternatives: Array, pool: Dictionary) -> Array:
                 break
             if first_open.is_empty():
                 first_open = key
-        if not closed and not first_open.is_empty():
+        if closed:
+            available += 1
+        elif not first_open.is_empty():
             missing.append(first_open)
-    return missing
+    var readiness := 0
+    if total > 0:
+        readiness = roundi(float(available) * 100.0 / float(total))
+    return {"missing": missing, "readiness": readiness}
 
 # --- Closure ---
 
@@ -772,7 +830,6 @@ static func _close_pool(pool: Dictionary, made: Dictionary,
                 grew = true
         if not grew:
             return
-
 
 # The quality of the result of a recipe by the standard craft rule — the same one
 # the city applies to its buildings (CityData.quality_from_breakdown): every
@@ -866,16 +923,7 @@ static func _readiness_of(craft: Dictionary, pool: Dictionary) -> int:
     return _readiness_from(GameData.craft_alternatives(craft), pool)
 
 static func _readiness_from(alternatives: Array, pool: Dictionary) -> int:
-    var total := alternatives.size()
-    if total == 0:
-        return 0
-    var available := 0
-    for or_group in alternatives:
-        for variant in or_group:
-            if is_available(str(variant.get("key", "")), pool):
-                available += 1
-                break
-    return roundi(float(available) * 100.0 / float(total))
+    return _analyze_recipe(alternatives, pool)["readiness"]
 
 # The roll is made ONCE per recipe (the result is remembered in rolls) — "the town
 # has decided", and not "the town rolls the dice again on every round". A recipe may
@@ -976,10 +1024,21 @@ static func build_pools(town_id: String, base_ids: Array,
     # settlement (town_trade_manager), not of the pool.
     var wanted: Dictionary = {}
     var guard := 0
+    # A recipe's analysis depends only on which of its ingredient variants are in the
+    # pool. The pool only grows, so a recipe is re-analyzed only when a newly added
+    # id matches one of its ingredients; the untouched recipes keep their previous
+    # verdict. The processing order and the deterministic rolls are unchanged.
+    var needs_analysis: Array = []
+    needs_analysis.resize(_recipe_desc.size())
+    for i in range(_recipe_desc.size()):
+        needs_analysis[i] = true
     while guard < 200:
         guard += 1
         var bought: Dictionary = {}
-        for desc in _recipe_desc:
+        for i in range(_recipe_desc.size()):
+            if not needs_analysis[i]:
+                continue
+            var desc = _recipe_desc[i]
             var recipe_id := str(desc.id)
             # A recipe without ingredients and a pseudo-recipe without a result in the purchase
             # do not participate: there is nothing to buy or nothing to produce.
@@ -987,13 +1046,14 @@ static func build_pools(town_id: String, base_ids: Array,
                     or desc.alternatives.is_empty():
                 continue
             var alternatives: Array = desc.alternatives
-            var missing: Array = _missing_from(alternatives, pool)
+            var analysis := _analyze_recipe(alternatives, pool)
+            var missing: Array = analysis["missing"]
             # A fully closed recipe is not a candidate. A recipe without a single
             # available ingredient — neither: buying EVERYTHING at once is meaningless,
             # the town is interested in production, and not in reselling the raw material.
             if missing.is_empty() or missing.size() == alternatives.size():
                 continue
-            if not _roll_import(town_id, recipe_id, _readiness_from(alternatives, pool), rolls):
+            if not _roll_import(town_id, recipe_id, analysis["readiness"], rolls):
                 continue
             var index := 0
             for key in missing:
@@ -1018,7 +1078,15 @@ static func build_pools(town_id: String, base_ids: Array,
             break
         for id in bought:
             pool[id] = true
+        var pre_close := pool.keys()
         _close_pool(pool, made, qualities)
+        # Only the recipes touched by what this round added to the pool can change.
+        needs_analysis.fill(false)
+        for id in bought:
+            _mark_recipes_dirty(needs_analysis, str(id))
+        for id in pool:
+            if not pre_close.has(id):
+                _mark_recipes_dirty(needs_analysis, str(id))
 
     # The sale pool: the base resources + everything produced, MINUS the imported.
     # The import does not get here on purpose (the header of the file, point 5). The subset
