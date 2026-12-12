@@ -113,6 +113,7 @@ func list_saves() -> Array:
 func delete_save(slot_id: String) -> bool:
     var ok := true
     for path in [slot_data_path(slot_id), slot_meta_path(slot_id)]:
+        _remove_if_exists(path + ".tmp")
         if not FileAccess.file_exists(path):
             continue
         if DirAccess.remove_absolute(ProjectSettings.globalize_path(path)) != OK:
@@ -137,9 +138,21 @@ func write_slot(slot_id: String, data: Dictionary) -> bool:
         return false
     if not (data.get("_meta") is Dictionary):
         data["_meta"] = make_meta(slot_id, "", data)
-    if not _write_json(slot_data_path(slot_id), data):
+    var data_path := slot_data_path(slot_id)
+    var meta_path := slot_meta_path(slot_id)
+    # Both files are staged as temporary siblings and moved over the live files
+    # only after each has flushed cleanly. A failed or interrupted write then
+    # leaves the previous save pair intact instead of a half-written file, and
+    # the two files are never left out of step by a partial save.
+    if not (_write_json(data_path + ".tmp", data)
+            and _write_json(meta_path + ".tmp", data["_meta"])):
+        _remove_if_exists(data_path + ".tmp")
+        _remove_if_exists(meta_path + ".tmp")
         return false
-    return _write_json(slot_meta_path(slot_id), data["_meta"])
+    if not _replace_file(data_path):
+        _remove_if_exists(meta_path + ".tmp")
+        return false
+    return _replace_file(meta_path)
 
 func make_meta(slot_id: String, save_name: String, data: Dictionary) -> Dictionary:
     var city := str(data.get("city_name", ""))
@@ -248,8 +261,34 @@ func _write_json(path: String, value: Variant) -> bool:
                 error_string(FileAccess.get_open_error()), ")")
         return false
     file.store_string(JSON.stringify(value))
+    file.flush()
+    var err := file.get_error()
     file.close()
+    if err != OK:
+        printerr("Save error: write to ", path, " failed (", error_string(err), ")")
+        return false
     return true
+
+# Moves the temporary sibling of path over path itself. The live file is touched
+# only by this rename, never by the write, so a failed write leaves it as it was.
+func _replace_file(path: String) -> bool:
+    var tmp := path + ".tmp"
+    var err := DirAccess.rename_absolute(
+            ProjectSettings.globalize_path(tmp),
+            ProjectSettings.globalize_path(path))
+    if err != OK:
+        printerr("Save error: cannot move ", tmp, " to ", path, " (",
+                error_string(err), ")")
+        _remove_if_exists(tmp)
+        return false
+    return true
+
+func _remove_if_exists(path: String) -> void:
+    var absolute := ProjectSettings.globalize_path(path)
+    if DirAccess.dir_exists_absolute(absolute):
+        DirAccess.remove_absolute(absolute)
+    elif FileAccess.file_exists(path):
+        DirAccess.remove_absolute(absolute)
 
 # --- The game state -------------------------------------------------------------
 

@@ -45,6 +45,10 @@ func _run() -> void:
         "the state of the slot is on the disk", state)
     check(FileAccess.file_exists(save_manager.slot_meta_path(SLOT_A)),
         "the metadata of the slot is a file of its own", state)
+    check(not FileAccess.file_exists(save_manager.slot_data_path(SLOT_A) + ".tmp"),
+        "a clean save leaves no data staging file", state)
+    check(not FileAccess.file_exists(save_manager.slot_meta_path(SLOT_A) + ".tmp"),
+        "a clean save leaves no metadata staging file", state)
     check(save_manager.has_slot(SLOT_A), "has_slot() sees the written slot", state)
     check(not save_manager.has_slot("test_slots_missing"), "has_slot() sees no missing slot", state)
     check(save_manager.has_save(), "the player has something to load", state)
@@ -86,6 +90,37 @@ func _run() -> void:
     check(str(save_manager.last_slot_id).is_empty(),
         "deleting the remembered slot forgets it", state)
     check(save_manager.has_slot(SLOT_A), "the neighbour slot is untouched", state)
+
+    # --- 1b. Atomic writes: a failed write preserves the previous save ---
+    # A write is staged to a temporary sibling first and moved over the live file
+    # only after both files have flushed cleanly. This is tested by making a
+    # staging path unopenable (a directory sits where the temporary would go), so
+    # the save must fail without touching the existing slot.
+    check(save_manager.write_slot(SLOT_A, _slot_data(SLOT_A, "Older game", 100)),
+        "the slot is written before the injection", state)
+
+    _mkdir_at(save_manager.slot_data_path(SLOT_A) + ".tmp")
+    check(not save_manager.write_slot(SLOT_A, _slot_data(SLOT_A, "Newer game", 200)),
+        "a save whose data staging fails is reported", state)
+    var after_data_failed: Variant = JSON.parse_string(
+        FileAccess.get_file_as_string(save_manager.slot_data_path(SLOT_A)))
+    check(str(after_data_failed.get("_meta", {}).get("name", "")) == "Older game",
+        "the previous data file survives a failed data staging", state)
+    check(not FileAccess.file_exists(save_manager.slot_meta_path(SLOT_A) + ".tmp"),
+        "no metadata staging file is left behind", state)
+    _rmdir(save_manager.slot_data_path(SLOT_A) + ".tmp")
+
+    _mkdir_at(save_manager.slot_meta_path(SLOT_A) + ".tmp")
+    check(not save_manager.write_slot(SLOT_A, _slot_data(SLOT_A, "Newer game", 200)),
+        "a save whose metadata staging fails is reported", state)
+    var after_meta_failed: Variant = JSON.parse_string(
+        FileAccess.get_file_as_string(save_manager.slot_data_path(SLOT_A)))
+    check(str(after_meta_failed.get("_meta", {}).get("name", "")) == "Older game",
+        "the data file is untouched when the metadata staging fails", state)
+    check(not FileAccess.file_exists(save_manager.slot_data_path(SLOT_A) + ".tmp"),
+        "the staged data temporary is cleaned up", state)
+    _rmdir(save_manager.slot_meta_path(SLOT_A) + ".tmp")
+    check(save_manager.has_slot(SLOT_A), "the slot still exists after failed writes", state)
 
     # --- 2. The window ---
     save_manager._store_last_slot(SLOT_A)
@@ -263,6 +298,15 @@ func _find(slots: Array, slot_id: String) -> Dictionary:
         if str(slot.get("id", "")) == slot_id:
             return slot
     return {}
+
+# A directory at a path makes FileAccess.open(path, WRITE) fail, which is how the
+# failure-injection tests force a staging write to fail deterministically.
+func _mkdir_at(path: String) -> void:
+    DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path))
+
+func _rmdir(path: String) -> void:
+    if DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(path)):
+        DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 func check(cond: bool, msg: String, state: Dictionary):
     if not cond:
