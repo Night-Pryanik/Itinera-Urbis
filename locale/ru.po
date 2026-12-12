@@ -180,11 +180,17 @@ msgstr "«%s» относится к следующей эпохе. Сначал
 msgid "\"%s\" conflicts with \"%s\"."
 msgstr "«%s» конфликтует с «%s»."
 
+msgid "\"%s\" has a cyclic dependency: %s."
+msgstr "«%s» имеет циклическую зависимость: %s."
+
 msgid "\"%s\" is required by \"%s\", so it cannot be loaded after it."
 msgstr "«%s» требуется модификации «%s», поэтому не может загружаться позже неё."
 
 msgid "\"%s\" requires \"%s\", so it cannot be loaded before it."
 msgstr "«%s» требует «%s», поэтому не может загружаться раньше неё."
+
+msgid "\"%s\" requires the mod \"%s\", which is not installed."
+msgstr "«%s» требует модификацию «%s», которая не установлена."
 
 msgid "%.0f sec"
 msgstr "%.0f сек"

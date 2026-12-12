@@ -183,10 +183,16 @@ msgstr ""
 msgid "\"%s\" conflicts with \"%s\"."
 msgstr ""
 
+msgid "\"%s\" has a cyclic dependency: %s."
+msgstr ""
+
 msgid "\"%s\" is required by \"%s\", so it cannot be loaded after it."
 msgstr ""
 
 msgid "\"%s\" requires \"%s\", so it cannot be loaded before it."
+msgstr ""
+
+msgid "\"%s\" requires the mod \"%s\", which is not installed."
 msgstr ""
 
 msgid "%.0f sec"
