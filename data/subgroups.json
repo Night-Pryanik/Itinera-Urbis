@@ -21,6 +21,7 @@
     {"id": "textile_plants", "name": "Textile Plants"},
     {"id": "oil_plants", "name": "Oil Plants"},
     {"id": "technical_plants", "name": "Technical Plants"},
+    {"id": "technical_crops", "name": "Technical Crops"},
     {"id": "spices", "name": "Spices"},
     {"id": "fruits", "name": "Fruits"},
     {"id": "vegetables", "name": "Vegetables"},

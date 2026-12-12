@@ -199,6 +199,25 @@
       "color": [ 255, 200, 150 ]
     },
     {
+      // The field yields the beans and the straw; the gum is not a harvest but a
+      // product of the mill (the recipe "Guar Gum"), so it stays out of produces.
+      "id": "guar_field", "price": 4,
+      "name": "Guar",
+      "description": "Guar of the warm dry plains, a legume of gum, beans and fodder.",
+      "type": "raw",
+      "category": "technical_plants",
+      "group": "technical_plants",
+      "subgroup": "technical_crops",
+      "allowed_terrain": [ "plain", "hill" ],
+      "allowed_cover": [ "none" ],
+      "allowed_climate_zones": [ "steppe", "prairie", "savanna_dry", "savanna_wet", "tropical_dry" ],
+      "improved_by": [ "farm", "chinampa", "raised_fields" ],
+      "tech_required": "farming",
+      "produces": { "guar_beans": 11, "feed": 60 },
+      "icon": "guar.png",
+      "color": [ 190, 215, 140 ]
+    },
+    {
       "id": "bamboo_grove", "price": 5,
       "name": "Bamboo",
       "description": "Bamboo of the warm plains, a fast, hollow timber of many uses.",

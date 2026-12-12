@@ -15503,3 +15503,24 @@ msgstr ""
 
 msgid "Mixes [ref:products:cement] with [ref:products:quartz_sand] and stone aggregate into cement concrete."
 msgstr ""
+
+msgid "Guar"
+msgstr ""
+
+msgid "Guar of the warm dry plains, a legume of gum, beans and fodder."
+msgstr ""
+
+msgid "Guar Beans"
+msgstr ""
+
+msgid "The bean of the [ref:resources:guar_field|guar]: eaten green, sprouted, or milled into [ref:products:guar_gum|gum]."
+msgstr ""
+
+msgid "Guar Gum"
+msgstr ""
+
+msgid "The fine gum milled from [ref:products:guar_beans|guar beans], a thickener of food and dye."
+msgstr ""
+
+msgid "Mills [ref:products:guar_beans|guar beans] into [ref:products:guar_gum|gum]; the husks go to the cattle."
+msgstr ""

@@ -15501,3 +15501,24 @@ msgstr "Обжигает [ref:products:limestone] и [ref:products:clay|глин
 
 msgid "Mixes [ref:products:cement] with [ref:products:quartz_sand] and stone aggregate into cement concrete."
 msgstr "Смешивает [ref:products:cement] с [ref:products:quartz_sand|кварцевым песком] и каменным заполнителем, получая цементный бетон."
+
+msgid "Guar"
+msgstr "Гуар"
+
+msgid "Guar of the warm dry plains, a legume of gum, beans and fodder."
+msgstr "Гуар тёплых сухих равнин — бобовое растение камеди, бобов и корма."
+
+msgid "Guar Beans"
+msgstr "Гуаровые бобы"
+
+msgid "The bean of the [ref:resources:guar_field|guar]: eaten green, sprouted, or milled into [ref:products:guar_gum|gum]."
+msgstr "Боб [ref:resources:guar_field|гуара]: его едят зелёным, проращивают или перемалывают в [ref:products:guar_gum|камедь]."
+
+msgid "Guar Gum"
+msgstr "Гуаровая камедь"
+
+msgid "The fine gum milled from [ref:products:guar_beans|guar beans], a thickener of food and dye."
+msgstr "Тонкая камедь, перемолотая из [ref:products:guar_beans|гуаровых бобов], — загуститель пищи и красок."
+
+msgid "Mills [ref:products:guar_beans|guar beans] into [ref:products:guar_gum|gum]; the husks go to the cattle."
+msgstr "Перемалывает [ref:products:guar_beans|гуаровые бобы] в [ref:products:guar_gum|камедь]; шелуха идёт скоту."

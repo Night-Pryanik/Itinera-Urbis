@@ -33,6 +33,17 @@
       "time": 2
     },
     {
+      // The gum is the milled endosperm of the bean, so the mill is the only
+      // workshop of the chain; the husk knocked off with it is cattle feed.
+      "id": "guar_gum",
+      "name": "Guar Gum",
+      "produced_in": [ "hand_mill", "animal_mill", "water_mill", "windmill" ],
+      "resources": { "guar_beans": 20 },
+      "result": { "guar_gum": 10, "feed": 5 },
+      "time": 6.0,
+      "description": "Mills [ref:products:guar_beans|guar beans] into [ref:products:guar_gum|gum]; the husks go to the cattle."
+    },
+    {
       "id": "pottery",
       "name": "Pottery",
       "produced_in": [ "potter_house", "pottery_workshop" ],
