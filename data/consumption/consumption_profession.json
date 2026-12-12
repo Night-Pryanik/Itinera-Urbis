@@ -672,13 +672,14 @@
       "production_bonus": 0.1
     },
     {
-      // The gum is a stabilizer and a thickener, not a staple: the dairy holds
-      // the moisture of the curd with it, the confectioner boils jellies and
-      // syrups to body on it, the dyer prints with it as the paste's body, the
-      // paper maker keeps the fillers in the sheet, and the baker works it into
-      // the dough so the loaf keeps its crumb. A small draw and a modest bonus
-      // — a supply chain worth keeping, not a material to build on.
-      "resource": "guar_gum",
+      // The gums — guar and carob, one interchangeable group — are stabilizers
+      // and thickeners, not a staple: the dairy holds the moisture of the curd
+      // with them, the confectioner boils jellies and syrups to body on them,
+      // the dyer prints with them as the paste's body, the paper maker keeps the
+      // fillers in the sheet, and the baker works them into the dough so the
+      // loaf keeps its crumb. A small draw and a modest bonus — a supply chain
+      // worth keeping, not a material to build on.
+      "resource": "@gums",
       "profession": [ "cheesemaker", "confectioner", "dyer", "paper_maker", "baker" ],
       "amount": 5,
       "interval": 15,

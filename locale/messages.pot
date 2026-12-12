@@ -15533,3 +15533,15 @@ msgstr ""
 
 msgid "Bread is as old as farming: ground grain and water baked on a hot stone is the simplest of cooked foods, and every early culture found it independently. The town's oven turned a household chore into a trade — the baker kneads, proves and bakes, keeping the hearth at an even heat from loaf to loaf. A steady oven turns the mill's flour into food that keeps, travels and feeds the city between harvests."
 msgstr ""
+
+msgid "Carob Gum"
+msgstr ""
+
+msgid "The gum milled from [ref:products:carob_pods|carob pods]; interchangeable with [ref:products:guar_gum|guar gum] as a thickener."
+msgstr ""
+
+msgid "Mills [ref:products:carob_pods|carob pods] into [ref:products:carob_gum|gum]; the residue goes to the cattle."
+msgstr ""
+
+msgid "Gums"
+msgstr ""
