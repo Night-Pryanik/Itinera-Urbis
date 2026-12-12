@@ -176,6 +176,10 @@ var proportional_river_check: Button = null
 # The map previews, one on the City tab and one on the World tab. Both show the same world,
 # so they are refreshed together.
 var world_previews: Array = []
+# The single texture both previews draw from. It depends only on the relief picture; a change
+# of the town count moves no pixel of the map, so it is reused until the picture changes.
+var _shared_preview_texture: ImageTexture = null
+var _shared_preview_picture: Dictionary = {}
 var mod_list = null
 # The preview seed stays fixed while settings change, keeping those changes comparable. The
 # player can reroll it explicitly with the button beside either preview.
@@ -752,8 +756,19 @@ func _show_preview(key: String, side: int, picture: Dictionary) -> void:
     picture["rivers"] = courses["rivers"]
     picture["deltas"] = courses.get("deltas", [])
     var towns := _selected_town_count()
+    var texture := _shared_texture_for(picture)
     for preview in world_previews:
-        preview.set_world(side, towns, picture)
+        preview.set_world(side, towns, picture, texture)
+
+# One texture for both previews. The texture is a pure function of the relief picture; while
+# the picture object stays the same a new one is not built, so a change of only the town count
+# does not repaint the whole map.
+func _shared_texture_for(picture: Dictionary) -> ImageTexture:
+    if _shared_preview_texture != null and is_same(_shared_preview_picture, picture):
+        return _shared_preview_texture
+    _shared_preview_texture = WorldPreview._make_texture(picture)
+    _shared_preview_picture = picture
+    return _shared_preview_texture
 
 # The courses of one river setting, kept together: the distributaries belong to the same search
 # as the main rivers and must not be rebuilt from a different relief than their parent courses.

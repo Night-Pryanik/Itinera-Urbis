@@ -1043,11 +1043,14 @@ static func _clear_of(grid: int, mask: PackedByteArray,
                 return false
     return true
 
-func set_world(size: int, towns: int, picture: Dictionary) -> void:
+func set_world(size: int, towns: int, picture: Dictionary,
+        texture: ImageTexture = null) -> void:
     map_size = size
     town_count = towns
     _picture = picture
-    _texture = _make_texture(picture)
+    # The caller hands the one texture both previews draw from. Without it (a standalone
+    # preview, e.g. in a test) the widget builds its own.
+    _texture = texture if texture != null else _make_texture(picture)
     set_busy(false)
     queue_redraw()
     _caption_layer.queue_redraw()
@@ -1333,7 +1336,7 @@ func _sea_caption() -> String:
     # read 0 while there is water.
     return tr("Sea: %d%%") % maxi(1, roundi(share * 100.0))
 
-func _make_texture(picture: Dictionary) -> ImageTexture:
+static func _make_texture(picture: Dictionary) -> ImageTexture:
     var grid: int = picture.get("grid", 0)
     var cells: PackedByteArray = picture.get("cells", PackedByteArray())
     var belts: PackedByteArray = picture.get("belts", PackedByteArray())
