@@ -799,18 +799,39 @@ static func _analyze_recipe(alternatives: Array, pool: Dictionary) -> Dictionary
 # made — a Dictionary set: the ids PRODUCED by crafting are put here (in
 #        contrast to the base pool, which also includes the natural resources).
 #
+# frontier — the ids added to the pool since the previous closure (an empty set
+#        means a full closure, e.g. the first call). The closure re-checks only
+#        the recipes touched by these ids; a recipe whose ingredients did not
+#        change keeps its previous verdict. The recipes are still examined in the
+#        order of GameData.crafts, and a good obtainable from several recipes
+#        keeps the quality of the first one that yields it, so the result is
+#        identical to a full rescan.
+#
 # The fixpoint is safe: the pool only grows, and the set of possible ids is finite,
 # therefore the cycle completes. A safety pass counter — in case
 # of a cycle due to an error in the data: it is better to stop with an incomplete pool than
 # to hang at the start of the game.
 static func _close_pool(pool: Dictionary, made: Dictionary,
-        qualities: Dictionary = {}) -> void:
+        qualities: Dictionary = {}, frontier: Dictionary = {}) -> void:
     _ensure_recipe_desc()
+    var needs: Array = []
+    needs.resize(_recipe_desc.size())
+    if frontier.is_empty():
+        for i in range(_recipe_desc.size()):
+            needs[i] = true
+    else:
+        for id in frontier:
+            _mark_recipes_dirty(needs, str(id))
     var guard := 0
     while guard < 1000:
         guard += 1
         var grew := false
-        for desc in _recipe_desc:
+        var next_needs: Array = []
+        next_needs.resize(_recipe_desc.size())
+        for i in range(_recipe_desc.size()):
+            if not needs[i]:
+                continue
+            var desc = _recipe_desc[i]
             # The pseudo-recipes (empty, science) have no result — there is nothing
             # to add for them to the pool, and their ingredients do not describe a production.
             if not bool(desc.usable):
@@ -828,8 +849,10 @@ static func _close_pool(pool: Dictionary, made: Dictionary,
                 made[produced] = true
                 qualities[produced] = result_quality
                 grew = true
+                _mark_recipes_dirty(next_needs, produced)
         if not grew:
             return
+        needs = next_needs
 
 # The quality of the result of a recipe by the standard craft rule — the same one
 # the city applies to its buildings (CityData.quality_from_breakdown): every
@@ -1079,7 +1102,7 @@ static func build_pools(town_id: String, base_ids: Array,
         for id in bought:
             pool[id] = true
         var pre_close := pool.keys()
-        _close_pool(pool, made, qualities)
+        _close_pool(pool, made, qualities, bought)
         # Only the recipes touched by what this round added to the pool can change.
         needs_analysis.fill(false)
         for id in bought:
