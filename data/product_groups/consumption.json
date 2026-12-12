@@ -57,13 +57,14 @@
       "products": [ "walnuts", "almonds", "pistachio", "beech_nuts", "palm_kernels" ]
     },
     {
-      // The gums are interchangeable thickeners: whichever the city mills — the
-      // guar bean or the carob pod — one demand draws from either. A working
-      // profession writes off one member per tick, rotating over those in stock,
-      // so the supply chain may lean on either harvest without a rule change.
+      // The gums are interchangeable thickeners and stabilizers: the guar bean,
+      // the carob pod and the agar seaweed — one demand draws from any of them.
+      // A working profession writes off one member per tick, rotating over
+      // those in stock, so the supply chain may lean on any harvest without
+      // a rule change.
       "id": "gums",
       "name": "Gums",
-      "products": [ "guar_gum", "carob_gum" ]
+      "products": [ "guar_gum", "carob_gum", "agar" ]
     },
     {
       // The fermented drinks the city empties. The recipes of vinegar and rectified spirit take

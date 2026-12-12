@@ -11348,6 +11348,22 @@ msgctxt "resources.description"
 msgid "[ref:products:steel|Steel] is iron with carbon in it, and it is the metal that the finest instruments are made of because it takes an edge finer than any other and holds it. A graver cut in steel will dress a line in a hard metal that a copper or a brass tool can only scrape; a divider with steel points will hold its setting where a soft one drifts; a pivot turned and hardened in steel will run in its jewelling for years. The working of steel is exacting: it must be raised to the right heat, it must be worked or ground rather than hammered out of shape, and it must be tempered, so that the edge is hard and the core is still tough enough not to break. A steel instrument is also the one that must be kept: it rusts like iron, and the graduation of a steel rule is spoiled by a stain as surely as by a blow.\n\nSteel came to the workshop by two roads, and both are old. The older is the carburized iron of the charcoal fire, raised to the heat in a closed vessel and brought out with carbon in it, which was the practice of the smith in India, of Persia and of the lands that made the watered blades; the newer is the steel of the high furnace, where the finery worked the pig iron down by repeated refolding in the fire until the carbon was spread through it and the metal came out the colour of a blade. The finest blades of the world were made of steel long before any instrument was, and the craft of the smith who tempered them was the craft the instrument maker later used for a smaller purpose. A guild of instrument makers arose in the towns that had the metal, the trades and the trade routes all at once, and the dividing of a circle in steel — the graduations, the pivots, the gravers, the gauges — became the highest work of the bench.\n\nIn the town the steel instruments are forged, hardened, ground and lapped in the [ref:buildings:forge|forge] and in the [ref:buildings:smithing_workshop|smithing workshop], where the [ref:professions:blacksmith|blacksmith] works the metal that the [ref:professions:smelter|smelter] has refined. They are the working equipment of the [ref:professions:watchmaker|watchmaker] of the [ref:buildings:watchmaker_house|watchmaker's house], who seats his pivots in steel and files his pinions to the tooth, of the [ref:professions:optician|optician] of the [ref:buildings:optical_workshop|optical workshop], whose finest marks are steel, and of the [ref:professions:scientist|scholar] of the [ref:buildings:library|library] and the [ref:buildings:scriptorium|scriptorium]. The [ref:professions:alchemist|alchemist], the [ref:professions:jeweler|jeweler] and the [ref:professions:mint_worker|mint worker] of the [ref:buildings:mint|mint] measure and cut with them as well."
 msgstr ""
 
+msgctxt "crafts.name"
+msgid "Agar-Agar"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Agar-Agar"
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A gelling and thickening agent boiled from [ref:products:seaweed|seaweed] and dried into flakes. A little sets liquids into a firm jelly; the confectioner uses it for jellies, the dyer for a paste that will not run, and the paper maker to keep the fillers in the sheet."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Boils [ref:products:seaweed|seaweed], strains the liquor and dries the gel into flakes of [ref:products:agar|agar-agar]."
+msgstr ""
+
 msgctxt "resources.name"
 msgid "Agarwood"
 msgstr ""
@@ -13034,6 +13050,18 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Sea Silk Clothes"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Seaweed"
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Edible red algae of the shallow sea. The fronds are gathered by the [ref:professions:fisherman|fisherman] from the [ref:improvements:fishing_boats|fishing boats] and eaten fresh or dried; the same harvest is the raw material of [ref:products:agar|agar-agar]."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The edible fronds of [ref:resources:red_seaweed|red algae], gathered from the shallow sea. They are eaten fresh or dried on the shelf of the additional food; a part is kept back for [ref:products:agar|agar-agar]."
 msgstr ""
 
 msgctxt "resources.name"
