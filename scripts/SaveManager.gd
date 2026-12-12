@@ -247,7 +247,7 @@ func _write_json(path: String, value: Variant) -> bool:
         printerr("Save error: cannot write ", path, " (",
                 error_string(FileAccess.get_open_error()), ")")
         return false
-    file.store_string(JSON.stringify(value, "\t"))
+    file.store_string(JSON.stringify(value))
     file.close()
     return true
 
@@ -513,73 +513,100 @@ func _serialize_tile_data(main_map: Node) -> Array:
         for col in range(cols):
             var tile = main_map.get_tile_data(row, col)
             if tile:
-                row_arr.append({
-                    "terrain": tile.get("terrain", ""),
-                    "cover": tile.get("cover", "none"),
-                    # climate — the climate zone of the hex (data/climate.json). It is generated
-                    # once with the map and never changes, but it is stored anyway: it is what turns
-                    # a relief family into its terrain variety after the load (a drained swamp, a
-                    # corridor), so a save must not depend on the generator producing the same map.
-                    "climate": tile.get("climate", ""),
-                    "resource": tile.get("resource"),
-                    "improvement": tile.get("improvement"),
-                    "second_improvement": tile.get("second_improvement"),
-                    "pre_floodplain_terrain": tile.get("pre_floodplain_terrain", ""),
-                    "decorative": tile.get("decorative", false),
-                    # crop_bred — the id of the animal/plant bred on an empty
-                    # hex via building a pasture/farm. null if the hex
-                    # is not used for breeding. It is saved to the save,
-                    # so that after a reload the breeding of the same species continues.
-                    "crop_bred": tile.get("crop_bred"),
-                    # fill_time — the accumulated time of filling up the headcount
-                    # (time_to_mature). It is saved so that after loading
-                    # the pasture does not start filling up again from zero.
-                    "fill_time": tile.get("fill_time", 0.0),
-                    # production_fractional_remainder — the fractional remainder
-                    # the sub-unit accumulator of continuous production (see
-                    # main_map._emit_continuous_production). It is saved
-                    # so that the average rate does not drop to zero on
-                    # loading. The old production_progress key is no longer
-                    # written — it was for the batch model.
-                    "production_fractional_remainder": tile.get("production_fractional_remainder", 0.0),
-                    # feed_fractional_remainder — the fractional remainder of the feed
-                    # (see main_map._consume_feed_continuous). It is saved
-                    # for the same reason.
-                    "feed_fractional_remainder": tile.get("feed_fractional_remainder", 0.0),
-                    "quality": tile.get("quality", ""),
-                    "terrain_icon": tile.get("terrain_icon", ""),
-                    "in_influence": tile.get("in_influence", false),
-                    "is_explored": tile.get("is_explored", false),
-                    "river_edges": tile.get("river_edges", []),
-                    # road_built — the fact that "the player has built a road to this hex"
-                    # (the "Build road" special action). The road segments themselves
-                    # are not written to the save, neither for the city nor for the
-                    # towns: the network is recalculated on loading, and this flag is
-                    # enough as the input data (road_manager.rebuild_player_roads).
-                    "road_built": tile.get("road_built", false),
-                    # road_level — the level of the road by which this hex
-                    # is connected to the network (data/roads.json). The segments
-                    # with levels, as well as the segments themselves, are not written
-                    # to the save, therefore the level
-                    # lies on the hex next to road_built: without it the network
-                    # would be restored as a solid trail.
-                    "road_level": tile.get("road_level", 1),
-                    # road_staged — the road to an improvement on this hex goes as
-                    # a staged project. Its state is stored by road_built and
-                    # road_level on the connected hexes plus the project
-                    # queue; without this flag the network recalculation "by the fact
-                    # of an improvement" (road_manager.rebuild_roads_from_existing)
-                    # would consider the hex ready and finish the rest of the route
-                    # for free. The roads to the improvements, as before, are implied
-                    # by the improvement.
-                    "road_staged": tile.get("road_staged", false),
-                    # The hidden spring flag is written so that a loaded game keeps
-                    # the same mountain; the aqueduct flags are the input data from
-                    # which the network is rebuilt on loading.
-                    "fresh_water_spring": tile.get("fresh_water_spring", false),
-                    "aqueduct": tile.get("aqueduct", false),
-                    "aqueduct_water": tile.get("aqueduct_water", false)
-                })
+                # The tile record carries only the fields that differ from the defaults a
+                # load applies for the absent keys (see main_map._ready). Stir empty hexes
+                # serialize almost nothing, which keeps the save small. Omitted fields are
+                # read back as their defaults, so old saves with full records still load.
+                var record := {}
+                if tile.get("terrain", "") != "":
+                    record["terrain"] = tile.get("terrain", "")
+                if tile.get("cover", "none") != "none":
+                    record["cover"] = tile.get("cover", "none")
+                # climate — the climate zone of the hex (data/climate.json). It is generated
+                # once with the map and never changes, but it is stored anyway: it is what turns
+                # a relief family into its terrain variety after the load (a drained swamp, a
+                # corridor), so a save must not depend on the generator producing the same map.
+                if tile.has("climate") and tile.get("climate", "") != "":
+                    record["climate"] = tile.get("climate", "")
+                if tile.get("resource") != null:
+                    record["resource"] = tile.get("resource")
+                if tile.get("improvement") != null:
+                    record["improvement"] = tile.get("improvement")
+                if tile.get("second_improvement") != null:
+                    record["second_improvement"] = tile.get("second_improvement")
+                if tile.get("pre_floodplain_terrain", "") != "":
+                    record["pre_floodplain_terrain"] = tile.get("pre_floodplain_terrain", "")
+                if tile.get("decorative", false):
+                    record["decorative"] = true
+                # crop_bred — the id of the animal/plant bred on an empty
+                # hex via building a pasture/farm. null if the hex
+                # is not used for breeding. It is saved to the save,
+                # so that after a reload the breeding of the same species continues.
+                if tile.get("crop_bred") != null:
+                    record["crop_bred"] = tile.get("crop_bred")
+                # fill_time — the accumulated time of filling up the headcount
+                # (time_to_mature). It is saved so that after loading
+                # the pasture does not start filling up again from zero.
+                if tile.get("fill_time", 0.0) != 0.0:
+                    record["fill_time"] = tile.get("fill_time", 0.0)
+                # production_fractional_remainder — the fractional remainder
+                # the sub-unit accumulator of continuous production (see
+                # main_map._emit_continuous_production). It is saved
+                # so that the average rate does not drop to zero on
+                # loading. The old production_progress key is no longer
+                # written — it was for the batch model.
+                if tile.get("production_fractional_remainder", 0.0) != 0.0:
+                    record["production_fractional_remainder"] = tile.get("production_fractional_remainder", 0.0)
+                # feed_fractional_remainder — the fractional remainder of the feed
+                # (see main_map._consume_feed_continuous). It is saved
+                # for the same reason.
+                if tile.get("feed_fractional_remainder", 0.0) != 0.0:
+                    record["feed_fractional_remainder"] = tile.get("feed_fractional_remainder", 0.0)
+                if tile.get("quality", "") != "":
+                    record["quality"] = tile.get("quality", "")
+                if tile.get("terrain_icon", "") != "":
+                    record["terrain_icon"] = tile.get("terrain_icon", "")
+                if tile.get("in_influence", false):
+                    record["in_influence"] = true
+                if tile.get("is_explored", false):
+                    record["is_explored"] = true
+                if not tile.get("river_edges", []).is_empty():
+                    record["river_edges"] = tile.get("river_edges", [])
+                # road_built — the fact that "the player has built a road to this hex"
+                # (the "Build road" special action). The road segments themselves
+                # are not written to the save, neither for the city nor for the
+                # towns: the network is recalculated on loading, and this flag is
+                # enough as the input data (road_manager.rebuild_player_roads).
+                if tile.get("road_built", false):
+                    record["road_built"] = true
+                # road_level — the level of the road by which this hex
+                # is connected to the network (data/roads.json). The segments
+                # with levels, as well as the segments themselves, are not written
+                # to the save, therefore the level
+                # lies on the hex next to road_built: without it the network
+                # would be restored as a solid trail.
+                if int(tile.get("road_level", 1)) != 1:
+                    record["road_level"] = tile.get("road_level", 1)
+                # road_staged — the road to an improvement on this hex goes as
+                # a staged project. Its state is stored by road_built and
+                # road_level on the connected hexes plus the project
+                # queue; without this flag the network recalculation "by the fact
+                # of an improvement" (road_manager.rebuild_roads_from_existing)
+                # would consider the hex ready and finish the rest of the route
+                # for free. The roads to the improvements, as before, are implied
+                # by the improvement.
+                if tile.get("road_staged", false):
+                    record["road_staged"] = true
+                # The hidden spring flag is written so that a loaded game keeps
+                # the same mountain; the aqueduct flags are the input data from
+                # which the network is rebuilt on loading.
+                if tile.get("fresh_water_spring", false):
+                    record["fresh_water_spring"] = true
+                if tile.get("aqueduct", false):
+                    record["aqueduct"] = true
+                if tile.get("aqueduct_water", false):
+                    record["aqueduct_water"] = true
+                row_arr.append(record)
             else:
                 row_arr.append({})
         result.append(row_arr)
