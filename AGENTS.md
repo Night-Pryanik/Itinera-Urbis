@@ -333,6 +333,18 @@ The instructions in [`icons/tech/AGENTS.md`](icons/tech/AGENTS.md) are mandatory
 
 ---
 
+## Entity Icons
+
+Buildings, improvements, resources, products, technologies, professions, and special actions may carry an optional `icon` field naming a raster file under `icons/`.
+
+- **A missing icon is a normal, valid state.** An entity can be added without an `icon` field; the game renders a placeholder and no test fails. Never invent an icon just to fill the field.
+- **When an icon is needed, draw it as a raster in the project's art style.** For technologies, follow the mandatory rules in `icons/tech/AGENTS.md`.
+- **Do not generate icons programmatically.** If a raster-drawing tool is unavailable, leave the entity without an icon rather than writing code that draws the image.
+- **Never reuse an existing icon for a new entity** on the grounds that it looks similar. Two entities sharing one icon is worse than an entity with no icon.
+- **Ideally every entity has its own dedicated icon.** A shared or duplicated icon is never an acceptable substitute for a missing one.
+
+---
+
 ## Itinera Urbis: Historical, Geographical, and Cultural Context
 
 ### The Fundamental Principle
