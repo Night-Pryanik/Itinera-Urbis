@@ -665,6 +665,18 @@
       "amount": 10,
       "interval": 20,
       "production_bonus": 0.1
+    },
+    {
+      // The gum is a stabilizer and a thickener, not a staple: the dairy holds
+      // the moisture of the curd with it, the confectioner boils jellies and
+      // syrups to body on it, the dyer prints with it as the paste's body, and
+      // the paper maker keeps the fillers in the sheet. A small draw and a
+      // modest bonus — a supply chain worth keeping, not a material to build on.
+      "resource": "guar_gum",
+      "profession": [ "cheesemaker", "confectioner", "dyer", "paper_maker" ],
+      "amount": 5,
+      "interval": 15,
+      "production_bonus": 0.05
     }
   ]
 }
