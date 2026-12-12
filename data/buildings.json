@@ -72,6 +72,7 @@
       "maintenance_cost": 21.6,
       "additional_cost": [ { "planks": 100 }, { "@processed_construction_materials": 50 } ],
       "icon": "bakery.png",
+      "profession": "baker",
       "production_slots": 1.0,
       "default_recipes": [ "bread" ]
     },

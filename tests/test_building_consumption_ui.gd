@@ -258,8 +258,9 @@ func _test_ui_rows(state: Dictionary, building_id: String) -> void:
                 % str(row0.get("label", "")), state)
 
     # A building without a profession and an empty id: nothing to show.
-    check(_consumption_ui.build_rows_for_building("bakery").is_empty(),
-        "the bakery (without a profession) has no expense rows", state)
+    var plain_id := _pick_plain_building()
+    check(plain_id.is_empty() or _consumption_ui.build_rows_for_building(plain_id).is_empty(),
+        "a building without a profession has no expense rows", state)
     check(_consumption_ui.build_rows_for_building("").is_empty(),
         "for an empty building id there are no expense rows", state)
 
@@ -326,16 +327,17 @@ func _test_details_tooltip(state: Dictionary, city_ui, building_id: String) -> v
             "the upkeep row has no unexpanded format specifier (got: %s)" % str(upkeep_texts), state)
 
     # A building without a profession must have no such section.
-    var bakery = null
+    var plain_id := _pick_plain_building()
+    var plain = null
     for b in btab.buildings_data:
-        if b.get("id", "") == "bakery":
-            bakery = b
+        if b.get("id", "") == plain_id:
+            plain = b
             break
-    if bakery != null:
-        btab._show_building_details(bakery)
-        var bakery_texts := _collect_texts(city_ui.ui_helpers.detail_tooltip_content)
-        check(not _has_line(bakery_texts, "Consumes:"),
-            "the bakery (without a profession) has no \"Consumes:\" section", state)
+    if plain != null:
+        btab._show_building_details(plain)
+        var plain_texts := _collect_texts(city_ui.ui_helpers.detail_tooltip_content)
+        check(not _has_line(plain_texts, "Consumes:"),
+            "a building without a profession has no \"Consumes:\" section", state)
 
 
 # -------------------------------------------------------
@@ -627,12 +629,15 @@ func _test_building_panel(state: Dictionary, city_ui, building_id: String) -> vo
         "without townsfolk there is the \"no working buildings\" marker (got: %s)" % str(no_worker_texts), state)
 
     # A building without a profession: the section is hidden.
-    _cdata.city_built_buildings = [{"id": "bakery", "slots": ["bread"], "quality_priority": "best"}]
-    var bakery_data = city_ui.data_cache.duplicate()
-    bakery_data["ui_helpers"] = city_ui.ui_helpers
-    panel.open("bakery", bakery_data)
-    check(panel.consumption_box.get_child_count() == 0 and not panel.consumption_box.visible,
-        "for a building without a profession the \"Consumes:\" section is hidden", state)
+    var plain_id := _pick_plain_building()
+    if not plain_id.is_empty():
+        var plain_slot := _default_slot_for_building(plain_id)
+        _cdata.city_built_buildings = [{"id": plain_id, "slots": [plain_slot], "quality_priority": "best"}]
+        var plain_data = city_ui.data_cache.duplicate()
+        plain_data["ui_helpers"] = city_ui.ui_helpers
+        panel.open(plain_id, plain_data)
+        check(panel.consumption_box.get_child_count() == 0 and not panel.consumption_box.visible,
+            "for a building without a profession the \"Consumes:\" section is hidden", state)
 
 
 # -------------------------------------------------------
@@ -999,6 +1004,18 @@ func _pick_profession_building() -> String:
         if prof.is_empty():
             continue
         if not _gdata.get_profession_consumption(prof).is_empty():
+            return bld_id
+    return ""
+
+
+# A building WITHOUT a profession — also chosen from the data, for the contrast checks:
+# the set of profession-less buildings may shrink as professions are added to them.
+func _pick_plain_building() -> String:
+    for b in _gdata.buildings:
+        var bld_id := str(b.get("id", ""))
+        if bld_id.is_empty():
+            continue
+        if str(_gdata.get_profession_for_building(bld_id)).is_empty():
             return bld_id
     return ""
 

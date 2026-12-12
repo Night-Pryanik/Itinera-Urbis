@@ -15522,3 +15522,12 @@ msgstr "Тонкая камедь, перемолотая из [ref:products:gua
 
 msgid "Mills [ref:products:guar_beans|guar beans] into [ref:products:guar_gum|gum]; the husks go to the cattle."
 msgstr "Перемалывает [ref:products:guar_beans|гуаровые бобы] в [ref:products:guar_gum|камедь]; шелуха идёт скоту."
+
+msgid "Baker"
+msgstr "Пекарь"
+
+msgid "Kneads the dough and bakes bread in the oven."
+msgstr "Замешивает тесто и печёт хлеб в печи."
+
+msgid "Bread is as old as farming: ground grain and water baked on a hot stone is the simplest of cooked foods, and every early culture found it independently. The town's oven turned a household chore into a trade — the baker kneads, proves and bakes, keeping the hearth at an even heat from loaf to loaf. A steady oven turns the mill's flour into food that keeps, travels and feeds the city between harvests."
+msgstr "Хлеб так же стар, как земледелие: смолотое зерно с водой, испечённое на горячем камне, — самая простая из готовых ед, и каждая ранняя культура пришла к ней самостоятельно. Городская печь превратила домашнее дело в ремесло: пекарь месит, даёт тесту подойти и печёт, поддерживая ровный жар от каравая к караваю. Ровная печь превращает муку мельницы в еду, которая хранится, путешествует и кормит город между урожаями."

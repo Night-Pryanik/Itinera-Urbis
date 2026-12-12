@@ -188,7 +188,8 @@
         "builder",
         "boatbuilder",
         "artist",
-        "cheesemaker"
+        "cheesemaker",
+        "baker"
       ],
       "amount": 10,
       "interval": 10,
@@ -612,30 +613,34 @@
     },
     {
       // Dried bog turf fires pottery and brick kilns, heats malt and brew kettles,
-      // boils soap pans and cures fish over slow smoke where firewood is scarce.
+      // bakes at the bakery, boils soap pans and cures fish over slow smoke where
+      // firewood is scarce.
       "resource": "peat",
-      "profession": [ "potter", "brewer", "soap_maker", "smoker" ],
+      "profession": [ "potter", "brewer", "soap_maker", "smoker", "baker" ],
       "amount": 10,
       "interval": 15,
       "production_bonus": 0.05
     },
     {
       // Mineral coal feeds hot, steady fires under pottery kilns, glass pots, brew
-      // kettles, stills, soap pans and dye vats without touching molten iron directly.
+      // kettles, stills, soap pans, dye vats and the bakery's ovens without touching
+      // molten iron directly.
       "resource": "coal",
-      "profession": [ "potter", "glassmaker", "brewer", "distiller", "soap_maker", "dyer" ],
+      "profession": [ "potter", "glassmaker", "brewer", "distiller", "soap_maker", "dyer", "baker" ],
       "amount": 10,
       "interval": 15,
       "production_bonus": 0.1
     },
     {
-      // Salt brines the curd and salts the rind of the wheel. Salt is a map
-      // resource: it exists only where a salt pond, spring or deposit lies in the
-      // town's area — or, from the second era, where it can be bought from towns.
-      // The bonus is modest: a dairy whose city commands salt is rewarded, but the
-      // supply is a matter of geography and trade, not of technology alone.
+      // Salt brines the curd, salts the rind of the wheel and seasons the baker's
+      // dough. Salt is a map resource: it exists only where a salt pond, spring or
+      // deposit lies in the town's area — or, from the second era, where it can be
+      // bought from towns.
+      // The bonus is modest: a dairy or a bakery whose city commands salt is
+      // rewarded, but the supply is a matter of geography and trade, not of
+      // technology alone.
       "resource": "salt",
-      "profession": [ "cheesemaker" ],
+      "profession": [ "cheesemaker", "baker" ],
       "amount": 10,
       "interval": 10,
       "production_bonus": 0.1
@@ -669,11 +674,12 @@
     {
       // The gum is a stabilizer and a thickener, not a staple: the dairy holds
       // the moisture of the curd with it, the confectioner boils jellies and
-      // syrups to body on it, the dyer prints with it as the paste's body, and
-      // the paper maker keeps the fillers in the sheet. A small draw and a
-      // modest bonus — a supply chain worth keeping, not a material to build on.
+      // syrups to body on it, the dyer prints with it as the paste's body, the
+      // paper maker keeps the fillers in the sheet, and the baker works it into
+      // the dough so the loaf keeps its crumb. A small draw and a modest bonus
+      // — a supply chain worth keeping, not a material to build on.
       "resource": "guar_gum",
-      "profession": [ "cheesemaker", "confectioner", "dyer", "paper_maker" ],
+      "profession": [ "cheesemaker", "confectioner", "dyer", "paper_maker", "baker" ],
       "amount": 5,
       "interval": 15,
       "production_bonus": 0.05
