@@ -23,6 +23,8 @@
     },
     { "id": "feathers", "price": 4, "name": "Feathers", "description": "The plumes and quills of the poultry.", "type": "product", "category": "material", "icon": "feathers.png" },
     { "id": "flour", "price": 4, "name": "Flour", "description": "Grain ground fine for the baker.", "type": "product", "category": "material", "icon": "flour.png" },
+    { "id": "guar_gum", "price": 10, "name": "Guar Gum", "description": "The fine gum milled from [ref:products:guar_beans|guar beans], a thickener of food and dye.", "type": "product", "category": "material", "icon": "guar_gum.png" },
+    { "id": "carob_gum", "price": 10, "name": "Carob Gum", "description": "The gum milled from [ref:products:carob_pods|carob pods]; interchangeable with [ref:products:guar_gum|guar gum] as a thickener.", "type": "product", "category": "material", "icon": "carob_gum.png" },
     { "id": "clay", "price": 3, "name": "Clay", "description": "Modelled earth for the potter.", "type": "product", "category": "material", "icon": "clay.png" },
     { "id": "kaolin", "price": 8, "name": "Kaolin", "description": "The fine white clay of porcelain.", "type": "product", "category": "material", "icon": "kaolin.png" },
     {

@@ -15501,3 +15501,45 @@ msgstr "Обжигает [ref:products:limestone] и [ref:products:clay|глин
 
 msgid "Mixes [ref:products:cement] with [ref:products:quartz_sand] and stone aggregate into cement concrete."
 msgstr "Смешивает [ref:products:cement] с [ref:products:quartz_sand|кварцевым песком] и каменным заполнителем, получая цементный бетон."
+
+msgid "Guar"
+msgstr "Гуар"
+
+msgid "Guar of the warm dry plains, a legume of gum, beans and fodder."
+msgstr "Гуар тёплых сухих равнин — бобовое растение камеди, бобов и корма."
+
+msgid "Guar Beans"
+msgstr "Гуаровые бобы"
+
+msgid "The bean of the [ref:resources:guar_field|guar]: eaten green, sprouted, or milled into [ref:products:guar_gum|gum]."
+msgstr "Боб [ref:resources:guar_field|гуара]: его едят зелёным, проращивают или перемалывают в [ref:products:guar_gum|камедь]."
+
+msgid "Guar Gum"
+msgstr "Гуаровая камедь"
+
+msgid "The fine gum milled from [ref:products:guar_beans|guar beans], a thickener of food and dye."
+msgstr "Тонкая камедь, перемолотая из [ref:products:guar_beans|гуаровых бобов], — загуститель пищи и красок."
+
+msgid "Mills [ref:products:guar_beans|guar beans] into [ref:products:guar_gum|gum]; the husks go to the cattle."
+msgstr "Перемалывает [ref:products:guar_beans|гуаровые бобы] в [ref:products:guar_gum|камедь]; шелуха идёт скоту."
+
+msgid "Baker"
+msgstr "Пекарь"
+
+msgid "Kneads the dough and bakes bread in the oven."
+msgstr "Замешивает тесто и печёт хлеб в печи."
+
+msgid "Bread is as old as farming: ground grain and water baked on a hot stone is the simplest of cooked foods, and every early culture found it independently. The town's oven turned a household chore into a trade — the baker kneads, proves and bakes, keeping the hearth at an even heat from loaf to loaf. A steady oven turns the mill's flour into food that keeps, travels and feeds the city between harvests."
+msgstr "Хлеб так же стар, как земледелие: смолотое зерно с водой, испечённое на горячем камне, — самая простая из готовых ед, и каждая ранняя культура пришла к ней самостоятельно. Городская печь превратила домашнее дело в ремесло: пекарь месит, даёт тесту подойти и печёт, поддерживая ровный жар от каравая к караваю. Ровная печь превращает муку мельницы в еду, которая хранится, путешествует и кормит город между урожаями."
+
+msgid "Carob Gum"
+msgstr "Камедь рожкового дерева"
+
+msgid "The gum milled from [ref:products:carob_pods|carob pods]; interchangeable with [ref:products:guar_gum|guar gum] as a thickener."
+msgstr "Камедь, перемолотая из [ref:products:carob_pods|стручков рожкового дерева]; взаимозаменяема с [ref:products:guar_gum|гуаровой камедью] как загуститель."
+
+msgid "Mills [ref:products:carob_pods|carob pods] into [ref:products:carob_gum|gum]; the residue goes to the cattle."
+msgstr "Перемалывает [ref:products:carob_pods|стручки рожкового дерева] в [ref:products:carob_gum|камедь]; остаток идёт скоту."
+
+msgid "Gums"
+msgstr "Камеди"

@@ -15503,3 +15503,45 @@ msgstr ""
 
 msgid "Mixes [ref:products:cement] with [ref:products:quartz_sand] and stone aggregate into cement concrete."
 msgstr ""
+
+msgid "Guar"
+msgstr ""
+
+msgid "Guar of the warm dry plains, a legume of gum, beans and fodder."
+msgstr ""
+
+msgid "Guar Beans"
+msgstr ""
+
+msgid "The bean of the [ref:resources:guar_field|guar]: eaten green, sprouted, or milled into [ref:products:guar_gum|gum]."
+msgstr ""
+
+msgid "Guar Gum"
+msgstr ""
+
+msgid "The fine gum milled from [ref:products:guar_beans|guar beans], a thickener of food and dye."
+msgstr ""
+
+msgid "Mills [ref:products:guar_beans|guar beans] into [ref:products:guar_gum|gum]; the husks go to the cattle."
+msgstr ""
+
+msgid "Baker"
+msgstr ""
+
+msgid "Kneads the dough and bakes bread in the oven."
+msgstr ""
+
+msgid "Bread is as old as farming: ground grain and water baked on a hot stone is the simplest of cooked foods, and every early culture found it independently. The town's oven turned a household chore into a trade — the baker kneads, proves and bakes, keeping the hearth at an even heat from loaf to loaf. A steady oven turns the mill's flour into food that keeps, travels and feeds the city between harvests."
+msgstr ""
+
+msgid "Carob Gum"
+msgstr ""
+
+msgid "The gum milled from [ref:products:carob_pods|carob pods]; interchangeable with [ref:products:guar_gum|guar gum] as a thickener."
+msgstr ""
+
+msgid "Mills [ref:products:carob_pods|carob pods] into [ref:products:carob_gum|gum]; the residue goes to the cattle."
+msgstr ""
+
+msgid "Gums"
+msgstr ""
