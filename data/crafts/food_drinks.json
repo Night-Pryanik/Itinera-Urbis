@@ -383,16 +383,6 @@
       "description": "Presses oil from the seeds and fruits of oil crops."
     },
     {
-      "id": "fish",
-      "name": "Smoked Fish",
-      "produced_in": [ "smokehouse" ],
-      "resources": { "raw_fish": 10 },
-      "result": { "fish": 10 },
-      "time": 5.0,
-      "unlock_tech": "fishing",
-      "description": "Smokes fish for long storage."
-    },
-    {
       "id": "tea",
       "name": "Tea",
       "produced_in": [ "dryer_house" ],

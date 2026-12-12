@@ -3751,10 +3751,6 @@ msgid "Produces silk cloth."
 msgstr ""
 
 msgctxt "buildings.description"
-msgid "Produces smoked fish."
-msgstr ""
-
-msgctxt "buildings.description"
 msgid "Produces wine from grapes or fruit."
 msgstr ""
 
@@ -4075,10 +4071,6 @@ msgid "Silk comes from the cocoon of a moth, which must be reeled before the ins
 msgstr ""
 
 msgctxt "buildings.flavor"
-msgid "Smoking preserves fish by drying it and coating it with compounds from the smoke. Coastal and river peoples in many regions developed the practice long before refrigeration. The smokehouse lets the catch of a good season last into a lean one."
-msgstr ""
-
-msgctxt "buildings.flavor"
 msgid "Soap is made by combining fat with alkali, and both are at hand wherever animals are rendered and soda or ash is available. The recipe was known in ancient Mesopotamia, in Egypt and in many later traditions. The house turns otherwise useless scraps into a good the whole town uses."
 msgstr ""
 
@@ -4352,10 +4344,6 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Smithing Workshop"
-msgstr ""
-
-msgctxt "buildings.name"
-msgid "Smokehouse"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -5745,10 +5733,6 @@ msgid "Smelts tin ore into pure tin."
 msgstr ""
 
 msgctxt "crafts.description"
-msgid "Smokes fish for long storage."
-msgstr ""
-
-msgctxt "crafts.description"
 msgid "Soaks resinous agarwood chips and slowly distils them into a dark, lasting oil."
 msgstr ""
 
@@ -6842,10 +6826,6 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Smelt Enamel"
-msgstr ""
-
-msgctxt "crafts.name"
-msgid "Smoked Fish"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -7969,7 +7949,7 @@ msgid "Charcoal is what wood becomes when it is heated slowly in a closed chambe
 msgstr ""
 
 msgctxt "professions.description"
-msgid "Fishing is the oldest form of food gathering that leaves the fields behind, and the fisherman's tools are among the simplest in use: a bone hook, a woven net, a harpoon, a line. Every inhabited coastline and every lake has produced its own version. Outrigger canoes of the Pacific and dugouts of the African lake shore carried crews beyond the surf; the dhow of the Indian Ocean and the junk of the Chinese coast worked the deeper grounds; the kayak of the Arctic hunter took the seals beneath the ice. Inland, the fisher of river and lake set traps, sieves and weirs in the shallows where the fish gather to spawn.\n\nThe catch was always perishable, and the history of the craft is largely the history of how it was kept. Fish were dried in the sun, salted and packed in barrels, smoked over smouldering wood, and pressed into a sauce that became a traded commodity in its own right. Curing made the trade inland and across the seas, so that a coastal people could feed a city. Nets were hauled by hand for millennia before the steam drifter and the motor trawler took over the great grounds, and the modern fleet still runs on the same rhythm of setting, hauling and preserving that a small boat kept in the harbour.\n\nIn the city the fisherman sails from the [ref:improvements:fishing_boats|fishing boats], moored in the [ref:improvements:harbor|harbor] and licensed by [ref:technologies:fishing|Fishing]. The boats bring in [ref:products:raw_fish|raw fish] for the kitchens, and rarer catches: [ref:products:raw_murex|murex] for the dye, [ref:products:raw_cuttlefish|cuttlefish] and [ref:products:oyster|oysters] from the beds, [ref:products:pearl|pearl] and [ref:products:coral|coral] from the reefs, [ref:products:sponge|sponge] from the shelf, and the [ref:products:sea_silk|sea silk] that the shell gives up for the looms."
+msgid "Fishing is the oldest form of food gathering that leaves the fields behind, and the fisherman's tools are among the simplest in use: a bone hook, a woven net, a harpoon, a line. Every inhabited coastline and every lake has produced its own version. Outrigger canoes of the Pacific and dugouts of the African lake shore carried crews beyond the surf; the dhow of the Indian Ocean and the junk of the Chinese coast worked the deeper grounds; the kayak of the Arctic hunter took the seals beneath the ice. Inland, the fisher of river and lake set traps, sieves and weirs in the shallows where the fish gather to spawn.\n\nThe catch was always perishable, and the history of the craft is largely the history of how it was kept. Fish were dried in the sun, salted and packed in barrels, smoked over smouldering wood, and pressed into a sauce that became a traded commodity in its own right. Curing made the trade inland and across the seas, so that a coastal people could feed a city. Nets were hauled by hand for millennia before the steam drifter and the motor trawler took over the great grounds, and the modern fleet still runs on the same rhythm of setting, hauling and preserving that a small boat kept in the harbour.\n\nIn the city the fisherman sails from the [ref:improvements:fishing_boats|fishing boats], moored in the [ref:improvements:harbor|harbor] and licensed by [ref:technologies:fishing|Fishing]. The boats bring in [ref:products:fish|fish] for the kitchens, and rarer catches: [ref:products:raw_murex|murex] for the dye, [ref:products:raw_cuttlefish|cuttlefish] and [ref:products:oyster|oysters] from the beds, [ref:products:pearl|pearl] and [ref:products:coral|coral] from the reefs, [ref:products:sponge|sponge] from the shelf, and the [ref:products:sea_silk|sea silk] that the shell gives up for the looms."
 msgstr ""
 
 msgctxt "professions.description"
@@ -8114,10 +8094,6 @@ msgstr ""
 
 msgctxt "professions.description"
 msgid "The silkmaker raises the silkworm and takes the thread from its cocoon. The feeding of the leaves, the warmth of the rearing room and the moment of gathering the cocoons all decide the quality of the fibre, and the reeling itself is a delicate operation: the filament is softened in hot water, brushed from the cocoon as a single thread and wound onto a reel. The thread so obtained is raw silk, still to be spun, cleaned and thrown.\n\nSericulture began in China and spread slowly and unevenly westward along the trade routes, reaching the Iranian plateau and then the Mediterranean, where the Byzantines and the caliphate guarded the rearing houses as a state secret, and eastward again to Korea and Japan, which developed their own strains and their own methods of reeling. The thread was among the most valued goods of the ancient world, used as currency and as tribute, and the trees that feed the worm were planted wherever the craft was taken up.\n\nIn the town the sericulturist works in the [ref:buildings:silk_maker_house], where the [ref:products:silk_cocoon|silk cocoons] gathered from the mulberry groves are reeled into [ref:products:silk|silk]. The feed comes from the [ref:improvements:plantation|plantations], where the [ref:products:mulberries|mulberries] and the mulberry leaves are grown, and the same [ref:products:mulberry_bark|bark] serves the paper maker. The craft is unlocked by [ref:technologies:sericulture|sericulture]."
-msgstr ""
-
-msgctxt "professions.description"
-msgid "The smoker cures fish and meat in smoke. A fire is built low and slow under a rack, and the fish hangs above it in the warm dark until the flesh has dried, taken on the taste of the wood and become hard enough to keep. The method is one of the oldest forms of food preservation known, and it was found independently in many places: the peoples of the northern coasts of North America and of Siberia smoked their fish over smouldering wood and moss, West Africa dried and smoked catfish and tilapia, and the peoples of the Pacific and of Southeast Asia used smoke and hot air together in earth ovens and on raised platforms.\n\nWhat the smoke does is simple. It dries the surface, so that spoilage is slowed, and the compounds of the wood itself act on insects and on the flesh, giving a flavour that salt alone cannot give. Two families of practice grew out of that. Cold smoking, at a temperature below the point of cooking, keeps the flesh raw and is used for fish that are eaten soon after; hot smoking, in a chamber with the fire inside it, cooks the fish as it cures, and the smokehouse with its green wood and its hanging racks is the older of the two forms in northern Europe. The craft of the smoker was to choose the wood, to judge the salt and the smoke, and to know how long the fish must hang. Smoked fish fed households, ships and winter camps, and it was carried far away from the coast.\n\nIn the city the smoker works in the [ref:buildings:smokehouse|smokehouse], which cures the [ref:products:raw_fish|raw fish] brought in by the [ref:professions:fisherman|fisherman] from the [ref:improvements:fishing_boats|fishing boats] of the shore. The smoked fish leaves the house as [ref:products:fish|fish], and it is the smoked catch of the fleet that feeds the town through the months in which the fresh catch is thin."
 msgstr ""
 
 msgctxt "professions.description"
@@ -8314,10 +8290,6 @@ msgstr ""
 
 msgctxt "professions.flavor"
 msgid "Pigs were domesticated independently in West and East Asia and spread across Asia, Africa and the Pacific islands wherever they could be fed. Omnivorous rooters, they thrived on scraps, so a sty beside the house needed no open pasture.\n\nAcross Asia and Oceania pigs were raised for feasts and counted as wealth; elsewhere they supplied a household with meat and lard. Herders drove them to woodland for mast, fattened them on kitchen waste and later penned them in sties, turning a scavenger into a managed animal."
-msgstr ""
-
-msgctxt "professions.flavor"
-msgid "Preserving food with smoke and drying is ancient and widespread: fish and meat were hung over slow fires in North America, Siberia, Africa and Southeast Asia, each with its own fuels and methods. Only a fire and time were needed, so no single culture can claim the discovery.\n\nSmoke dried the surface, added flavour and helped keep insects and spoilage away; cold smoking treated fish without cooking. Smokers learned to choose woods, control a low fire and judge the season. Cured fish and meat travelled far, feeding households, ships and winter camps long before refrigeration."
 msgstr ""
 
 msgctxt "professions.flavor"
@@ -8574,10 +8546,6 @@ msgstr ""
 
 msgctxt "professions.name"
 msgid "Smelter Worker"
-msgstr ""
-
-msgctxt "professions.name"
-msgid "Smoker"
 msgstr ""
 
 msgctxt "professions.name"
@@ -9418,10 +9386,6 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "Fresh milk of the herd."
-msgstr ""
-
-msgctxt "resources.description"
-msgid "Fresh-caught fish."
 msgstr ""
 
 msgctxt "resources.description"
@@ -10401,11 +10365,11 @@ msgid "The fine gum milled from [ref:products:guar_beans|guar beans], a thickene
 msgstr ""
 
 msgctxt "resources.description"
-msgid "The fish of the lakes and the rivers is a mixed catch of the fresh waters: carp and tench in the weedy bays, pike in the reeds, perch and catfish where the bottom falls away, and in the cold belt the trout of the running water. These are fish of the standing water, and they spawn in the shallows among the grass, which is why the lake is fished in its season and left alone in the rest of the year.\n\nFishing is the oldest economy of the wet places, and the fish of the lakes was the winter food of the villages on the water and the trade of the shore long before there were roads to carry anything else. The catch spoils within a day, so the fish was salted or dried on the racks, and the fishponds and the fish weirs of the Middle Ages turned the catching into a breeding, where the young were kept and the strong stock was let out into the open water again. Where the catch is good the fishery is a craft of its own, with the season, the nets and the place of the spawning grounds written into the custom of the place.\n\nThe catch of the lake reaches the market as [ref:products:raw_fish|raw fish]; the [ref:buildings:smokehouse|smokehouse] smokes it into the [ref:products:fish|fish] that keeps through the winter, and the [ref:improvements:fishing_boats|fishing boats] work the water for it from the shallows to the deep."
+msgid "The fish of the lakes and the rivers is a mixed catch of the fresh waters: carp and tench in the weedy bays, pike in the reeds, perch and catfish where the bottom falls away, and in the cold belt the trout of the running water. These are fish of the standing water, and they spawn in the shallows among the grass, which is why the lake is fished in its season and left alone in the rest of the year.\n\nFishing is the oldest economy of the wet places, and the fish of the lakes was the winter food of the villages on the water and the trade of the shore long before there were roads to carry anything else. The catch spoils within a day, so the fish was salted or dried on the racks, and the fishponds and the fish weirs of the Middle Ages turned the catching into a breeding, where the young were kept and the strong stock was let out into the open water again. Where the catch is good the fishery is a craft of its own, with the season, the nets and the place of the spawning grounds written into the custom of the place.\n\nThe catch of the lake reaches the market as [ref:products:fish|fish], the fresh fish of the table, and the [ref:improvements:fishing_boats|fishing boats] work the water for it from the shallows to the deep."
 msgstr ""
 
 msgctxt "resources.description"
-msgid "The fish of the sea is the shoal and the deep water: the herring and the mackerel come in with the season and the shoals move along the coast, while the cod, the hake and the flat fish hold the bottom of the deeper water. The flesh of the sea fish is firmer and saltier than the flesh of the lake, and the catch of the boats is measured in the hull rather than in the basket.\n\nThe fishery of the sea was the trade of the coastal towns of every sea the world has: the salted fish and the dried stockfish of the medieval trade, the oil pressed from the liver and the meal of the residue, the salt itself carried out of the catch as a cargo of its own. The great grounds were worked with a technique to themselves, the salting of the split cod and the drying on the beach of the islands, and the deep-sea trawling that works the outer banks is a craft of the modern towns. The boats of the harbour went out and came back with what the season gave, and the crew shared the catch according to the custom of the port.\n\nThe catch of the sea reaches the market as [ref:products:raw_fish|raw fish]; the [ref:buildings:smokehouse|smokehouse] smokes it into the [ref:products:fish|fish] that keeps, and the [ref:improvements:fishing_boats|fishing boats] work the coastal water from the beach to the outer banks."
+msgid "The fish of the sea is the shoal and the deep water: the herring and the mackerel come in with the season and the shoals move along the coast, while the cod, the hake and the flat fish hold the bottom of the deeper water. The flesh of the sea fish is firmer and saltier than the flesh of the lake, and the catch of the boats is measured in the hull rather than in the basket.\n\nThe fishery of the sea was the trade of the coastal towns of every sea the world has: the salted fish and the dried stockfish of the medieval trade, the oil pressed from the liver and the meal of the residue, the salt itself carried out of the catch as a cargo of its own. The great grounds were worked with a technique to themselves, the salting of the split cod and the drying on the beach of the islands, and the deep-sea trawling that works the outer banks is a craft of the modern towns. The boats of the harbour went out and came back with what the season gave, and the crew shared the catch according to the custom of the port.\n\nThe catch of the sea reaches the market as [ref:products:fish|fish], the fresh fish of the table, and the [ref:improvements:fishing_boats|fishing boats] work the coastal water from the beach to the outer banks."
 msgstr ""
 
 msgctxt "resources.description"
@@ -12914,10 +12878,6 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Rapeseed"
-msgstr ""
-
-msgctxt "resources.name"
-msgid "Raw Fish"
 msgstr ""
 
 msgctxt "resources.name"

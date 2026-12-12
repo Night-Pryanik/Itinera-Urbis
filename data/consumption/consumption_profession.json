@@ -352,9 +352,9 @@
     },
     {
       // Saltpeter clarifies molten glass as an oxidizing fining agent and cures
-      // smoked meat and landed fish.
+      // landed fish.
       "resource": "saltpeter",
-      "profession": [ "glassmaker", "smoker", "fisherman" ],
+      "profession": [ "glassmaker", "fisherman" ],
       "amount": 10,
       "interval": 10,
       "production_bonus": 0.1
@@ -613,10 +613,9 @@
     },
     {
       // Dried bog turf fires pottery and brick kilns, heats malt and brew kettles,
-      // bakes at the bakery, boils soap pans and cures fish over slow smoke where
-      // firewood is scarce.
+      // bakes at the bakery and boils soap pans where firewood is scarce.
       "resource": "peat",
-      "profession": [ "potter", "brewer", "soap_maker", "smoker", "baker" ],
+      "profession": [ "potter", "brewer", "soap_maker", "baker" ],
       "amount": 10,
       "interval": 15,
       "production_bonus": 0.05
