@@ -127,8 +127,14 @@ static func wants(name: String) -> bool:
     var wanted := requested_cases()
     if wanted.is_empty():
         return true
+    return _record_match(name, wanted, _matched)
+
+# Records which requested filter matched, so a filter that matches no case can be
+# reported as a typo instead of silently skipping every case.
+static func _record_match(name: String, wanted: PackedStringArray, matched: Dictionary) -> bool:
     for filter in wanted:
         if name.to_lower().contains(filter.to_lower()):
+            matched[filter] = true
             return true
     return false
 
@@ -155,11 +161,29 @@ static func wants_case(name: String) -> bool:
     return false
 
 static var _skipped := PackedStringArray()
+static var _matched := {}
 
 # Printed by the test before the verdict. The skipped cases must be visible:
 # otherwise a filtered run is indistinguishable from a full one by the single
 # "TEST OK" line.
+static func _unmatched_filters(wanted: PackedStringArray, matched: Dictionary) -> PackedStringArray:
+    var unmatched := PackedStringArray()
+    for filter in wanted:
+        if not matched.has(filter):
+            unmatched.append(filter)
+    return unmatched
+
+static func unmatched_cases() -> PackedStringArray:
+    return _unmatched_filters(requested_cases(), _matched)
+
 static func report_skipped() -> void:
-    if _skipped.is_empty():
+    if not _skipped.is_empty():
+        print("SKIPPED (--case): ", ", ".join(_skipped))
+    var unmatched := unmatched_cases()
+    if unmatched.is_empty():
         return
-    print("SKIPPED (--case): ", ", ".join(_skipped))
+    for filter in unmatched:
+        # A filter that matched no case means zero cases ran, so a verdict of
+        # "OK" would be a false green. "TEST FAILED" is the marker the runner
+        # treats as a hard failure regardless of the test's own exit code.
+        print("TEST FAILED: --case=%s matched no case" % filter)
