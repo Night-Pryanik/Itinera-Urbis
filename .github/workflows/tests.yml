@@ -41,6 +41,7 @@ jobs:
         run: |
           python3 tools/validate_json.py
           python3 tools/check_indentation.py
+          python3 tools/test_validate_json.py
           python3 tools/test_run_tests.py
           python3 tools/test_check_indentation.py
 

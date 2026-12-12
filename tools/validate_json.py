@@ -62,11 +62,17 @@ def strip_comments(text: str) -> str:
 
 
 def main(root: str) -> int:
+    if not os.path.isdir(root):
+        print(f"ERROR: input directory not found: {root}", file=sys.stderr)
+        return 1
+
     failed = 0
+    checked = 0
     for dirpath, _dirnames, filenames in os.walk(root):
         for name in filenames:
             if not name.endswith(".json"):
                 continue
+            checked += 1
             path = os.path.join(dirpath, name)
             with open(path, encoding="utf-8") as fh:
                 text = fh.read()
@@ -76,6 +82,9 @@ def main(root: str) -> int:
             except json.JSONDecodeError as exc:
                 failed += 1
                 print("FAIL", os.path.relpath(path, root), "-", exc)
+    if checked == 0:
+        print(f"ERROR: no JSON files found under {root}", file=sys.stderr)
+        return 1
     return 1 if failed else 0
 
 
