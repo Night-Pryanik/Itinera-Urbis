@@ -1,6 +1,12 @@
 name: Tests
 
 on:
+  workflow_call:
+    inputs:
+      only:
+        description: Test name filter (empty runs the full suite)
+        type: string
+        required: false
   push:
     branches: [master]
   pull_request:
