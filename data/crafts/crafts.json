@@ -64,7 +64,7 @@
       "name": "Agar-Agar",
       "produced_in": [ "dryer_house" ],
       "resources": { "seaweed": 20 },
-      "result": { "agar": 1 },
+      "result": { "agar": 10 },
       "time": 10,
       "unlock_tech": "fermentation",
       "description": "Boils [ref:products:seaweed|seaweed], strains the liquor and dries the gel into flakes of [ref:products:agar|agar-agar]."
