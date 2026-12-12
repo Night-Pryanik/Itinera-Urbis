@@ -275,6 +275,12 @@ def run_one(case: TestCase, godot: str, appdata_root: Path, cases: list[str] | N
     except subprocess.TimeoutExpired as exc:
         case.stdout = exc.stdout or ""
         case.stderr = exc.stderr or ""
+        # A timed-out process may leave its captured output as bytes even with
+        # text=True; decode before the log writer assumes str.
+        if isinstance(case.stdout, bytes):
+            case.stdout = case.stdout.decode("utf-8", "replace")
+        if isinstance(case.stderr, bytes):
+            case.stderr = case.stderr.decode("utf-8", "replace")
         case.duration = time.monotonic() - started
         case.passed = False
         case.reason = f"timeout after {case.timeout:.0f}s (watchdog limit + slack)"
