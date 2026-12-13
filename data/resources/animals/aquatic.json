@@ -1,6 +1,28 @@
 {
   "resources": [
     {
+      "id": "whales", "price": 20, "name": "Whales",
+      "description": "The baleen whales of the open sea.",
+      "type": "raw", "category": "animals", "group": "aquatic_animals", "subgroup": "misc_fish",
+      "strategic": true, "tech_required": "deep_sea_fishing", "tech_reveal": "deep_sea_fishing",
+      "allowed_terrain": [ "sea" ], "allowed_cover": [ "none" ],
+      "improved_by": [ "whaling_boats" ],
+      "produces": { "whale_meat": 10, "whale_oil": 5, "baleen": 2 },
+      "feed_consumption": 0, "time_to_mature": 0, "icon": "raw_fish.png",
+      "color": [ 30, 60, 100 ], "breedable": false, "spawn_count": [ 3, 6 ]
+    },
+    {
+      "id": "sperm_whales", "price": 20, "name": "Sperm Whales",
+      "description": "The sperm whales of the open sea.",
+      "type": "raw", "category": "animals", "group": "aquatic_animals", "subgroup": "misc_fish",
+      "strategic": true, "tech_required": "deep_sea_fishing", "tech_reveal": "deep_sea_fishing",
+      "allowed_terrain": [ "sea" ], "allowed_cover": [ "none" ],
+      "improved_by": [ "whaling_boats" ],
+      "produces": { "whale_meat": 10, "whale_oil": 5, "spermaceti": 2, "ambergris": 1 },
+      "feed_consumption": 0, "time_to_mature": 0, "icon": "raw_fish.png",
+      "color": [ 30, 50, 90 ], "breedable": false, "spawn_count": [ 3, 6 ]
+    },
+    {
       "id": "freshwater_fish",
       "price": 5,
       "name": "Fish",

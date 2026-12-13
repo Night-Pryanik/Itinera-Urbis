@@ -33,6 +33,7 @@
   "craft_extra_kinds": [
     { "id": "gemstone", "name": "Gemstones" },
     { "id": "dye", "name": "Dyes" },
+    { "id": "baleen", "name": "Baleen" },
     { "id": "ornamental_glass", "name": "Ornamental Glass" },
     { "id": "enamel", "name": "Enamel" },
     { "id": "milk", "name": "Milk" },
@@ -69,6 +70,8 @@
     { "id": "purple", "kind": "dye", "amount": 10, "unlock_tech": "dyeing" },
     { "id": "sumac_yellow", "kind": "dye", "amount": 10, "unlock_tech": "dyeing" },
     { "id": "quebracho_brown", "kind": "dye", "amount": 10, "unlock_tech": "dyeing" },
+
+    { "id": "baleen", "kind": "baleen", "amount": 10, "unlock_tech": "deep_sea_fishing" },
 
     // Ornamental glasses are colourants for the jeweler's glass jewelry, not textile dyes:
     // ground coloured glass adorns, it does not dye cloth.

@@ -106,6 +106,11 @@ func get_chunk_hexes(start_row: int, start_col: int) -> Array:
     if start_tile == null:
         return chunk
     var start_explored: bool = bool(start_tile.get("is_explored", false))
+    # Deep water requires Navigation even inside the Region. Do not let a
+    # mixed scouting area cross the boundary before the technology is known.
+    if not start_explored and str(start_tile.get("terrain", "")) == "sea" \
+            and not main_map.is_navigation_researched():
+        return chunk
     # The purchase is possible only on an explored hex inside the Region and not on
     # the territory of another town. The checks go BEFORE the BFS: otherwise it would add
     # the starting hex to the chunk, and the panel would show "Claim the area" there where
@@ -166,6 +171,9 @@ func get_chunk_hexes(start_row: int, start_col: int) -> Array:
                     continue
             var tile = main_map.tile_data[n.row][n.col]
             if tile == null:
+                continue
+            if not start_explored and str(tile.get("terrain", "")) == "sea" \
+                    and not main_map.is_navigation_researched():
                 continue
             if tile.get("in_influence", false):
                 continue

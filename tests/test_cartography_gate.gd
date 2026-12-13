@@ -88,6 +88,11 @@ func _run() -> void:
         _finish(main_map, state)
         return
 
+    # These baseline cases are about the Cartography gate, not the separate
+    # deep-water gate; make the selected random cells unambiguously land.
+    main_map.tile_data[region_hex.row][region_hex.col]["terrain"] = "plain"
+    main_map.tile_data[fog_hex.row][fog_hex.col]["terrain"] = "plain"
+
     # ======================= BEFORE Cartography =======================
     check(main_map.is_hex_interactive(region_hex.row, region_hex.col),
             "a hex in the Region must be available for hover/click", state)
@@ -162,6 +167,22 @@ func _run() -> void:
             "with Cartography start_scouting() must also start for a chunk in the fog", state)
     main_map.is_scouting = false
     main_map.scouting_chunk = []
+
+    # Deep sea remains inaccessible after Cartography, even when it borders
+    # known territory. Navigation opens the same fog cell without changing the
+    # normal frontier, reach or treasury rules.
+    main_map.tile_data[fog_hex.row][fog_hex.col]["terrain"] = "sea"
+    main_map.tile_data[fog_hex.row][fog_hex.col]["is_explored"] = false
+    check(main_map.expansion_manager.get_chunk_hexes(fog_hex.row, fog_hex.col).is_empty(),
+            "deep sea must not be scouted before Navigation", state)
+    main_map.start_scouting([fog_hex])
+    check(not main_map.is_scouting, "the public scouting action must reject deep sea", state)
+    city.unlocked_technologies.append("navigation")
+    var deep_chunk = main_map.expansion_manager.get_chunk_hexes(fog_hex.row, fog_hex.col)
+    check(not deep_chunk.is_empty(), "Navigation must allow a deep sea scouting chunk", state)
+    city.add_treasury(main_map.expansion_manager.get_chunk_scout_cost(deep_chunk))
+    main_map.start_scouting(deep_chunk)
+    check(main_map.is_scouting, "Navigation must allow scouting adjacent deep sea", state)
 
     _finish(main_map, state)
 

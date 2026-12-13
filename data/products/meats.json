@@ -6,6 +6,7 @@
   // The meat is directly edible; the slaughterhouse (data/crafts/food_drinks.json)
   // is the only processing step between the live animal and the table.
   "resources": [
+    { "id": "whale_meat", "price": 9, "name": "Whale Meat", "description": "Meat from the open sea.", "type": "product", "category": "food", "icon": "meat.png" },
     { "id": "beef", "price": 9, "name": "Beef", "description": "The meat of the cattle.", "type": "product", "category": "food", "icon": "beef.png" },
     { "id": "mutton", "price": 9, "name": "Mutton", "description": "The meat of the sheep.", "type": "product", "category": "food", "icon": "mutton.png" },
     { "id": "goat_meat", "price": 9, "name": "Goat Meat", "description": "The meat of the goats.", "type": "product", "category": "food", "icon": "goat_meat.png" },
