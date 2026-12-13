@@ -137,6 +137,7 @@
       "id": "fragrant_materials",
       "name": "Fragrant Materials",
       "products": [
+        "ambergris",
         "frankincense",
         "myrrh",
         "storax",

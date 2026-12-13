@@ -373,6 +373,16 @@
       "description": "Presses almonds into edible oil for cooking and perfumery."
     },
     {
+      "id": "sperm_oil",
+      "name": "Spermaceti Oil",
+      "produced_in": [ "oilmaker_house", "oil_mill" ],
+      "resources": { "spermaceti": 20 },
+      "result": { "sperm_oil": 10 },
+      "time": 5.0,
+      "unlock_tech": "oil_making",
+      "description": "Separates liquid [ref:products:sperm_oil] from [ref:products:spermaceti]."
+    },
+    {
       "id": "vegetable_oil",
       "name": "Vegetable Oil",
       "produced_in": [ "oilmaker_house", "oil_mill" ],

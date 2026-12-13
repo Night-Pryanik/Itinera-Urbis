@@ -90,6 +90,9 @@ func _simulation_tick(delta: float) -> void:
             # storage — see _deliver_production. An outpost on a coast or an island is the
             # third case: Navigation supplies it by sea, so it delivers straight into the
             # storage as well and must not be flagged as cut off.
+            if str(tile.improvement) == "whaling_boats" \
+                    and not MapHelpers.has_harbor_access(tile_data, row, col, map_rows, map_cols):
+                continue
             var route_avg_speed := _route_avg_speed(row, col)
             var road_missing := route_avg_speed < 0.0 \
                     and MapHelpers.improvement_needs_road(str(tile.improvement)) \

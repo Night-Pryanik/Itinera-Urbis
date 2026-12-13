@@ -290,6 +290,19 @@
       "flavor": "A harbor is not a shelter for one ship but a claim on a whole body of water. Once the quay exists, every shoal and landing place on that lake or sea becomes reachable, and each body of water needs its own. The harbor itself needs no worker: it is the place from which other workers set out."
     },
     {
+      "id": "whaling_boats",
+      "name": "Whaling Boats",
+      "icon": "fishing_boats.png",
+      "color": [ 70, 130, 180 ],
+      "work_cost": 30,
+      "maintenance_cost": 45.0,
+      "unlock_tech": "deep_sea_fishing",
+      "profession": "fisherman",
+      "requires_harbor": true,
+      "no_road": true,
+      "flavor": "The fleet works the distant sea from a sheltered harbor."
+    },
+    {
       // Fishing boats — catch fish. They can be built ONLY on hexes with a fish
       // resource belonging to a body of water that has a harbor (see the
       // water_body_harbor flag on the harbor and has_harbor_access in

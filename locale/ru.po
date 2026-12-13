@@ -13857,8 +13857,8 @@ msgid "Adds one production slot to the [ref:buildings:winemaker_house], the [ref
 msgstr "Добавляет один производственный слот [ref:buildings:winemaker_house|дому винодела], [ref:buildings:oilmaker_house|дому маслодела], [ref:buildings:dairy|молочной ферме], [ref:buildings:paper_workshop|бумажной мастерской] и [ref:buildings:jeweler_house|дому ювелира]."
 
 msgctxt "technologies.description"
-msgid "Allows outposts on scouted coastal and island resource hexes without a road to the city. The water beside the hex must have a harbour.\nSea outposts deliver their produce straight to the city."
-msgstr "Позволяет строить фактории на разведанных береговых и островных гексах с ресурсами без дороги до города. Вода рядом с гексом должна иметь гавань.\nМорские фактории поставляют продукцию прямо в город."
+msgid "Allows scouting deep sea and outposts on scouted coastal and island resource hexes without a road to the city. The water beside the hex must have a harbour.\nSea outposts deliver their produce straight to the city."
+msgstr "Позволяет разведывать глубокое море и строить фактории на разведанных береговых и островных гексах с ресурсами без дороги до города. Вода рядом с гексом должна иметь гавань.\nМорские фактории поставляют продукцию прямо в город."
 
 msgctxt "technologies.description"
 msgid "Allows scouts to explore areas in the fog of war."
@@ -15595,3 +15595,143 @@ msgstr "Семейство местности"
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
 msgstr "Триггера славы"
+msgid "Cement"
+msgstr "Цемент"
+
+msgid "Cement Concrete"
+msgstr "Цементный бетон"
+
+msgid "Unlocks [ref:products:cement] and [ref:products:cement_concrete] in the [ref:buildings:lime_kilns|kiln]."
+msgstr "Открывает производство [ref:products:cement|цемента] и [ref:products:cement_concrete|цементного бетона] в [ref:buildings:lime_kilns|печи]."
+
+msgid "A carefully proportioned mixture of [ref:products:limestone] and [ref:products:clay] is fired until it forms hard clinker. Ground with [ref:products:gypsum], it makes a hydraulic binder; mixed with sand and stone, it gives builders concrete without volcanic tuff."
+msgstr "Тщательно подобранную смесь [ref:products:limestone|известняка] и [ref:products:clay|глины] обжигают до образования твёрдого клинкера. Помолотый с [ref:products:gypsum|гипсом], он становится гидравлическим вяжущим; смешанный с песком и камнем, даёт строителям бетон без вулканического туфа."
+
+msgid "A hydraulic binder ground from clinker and [ref:products:gypsum]."
+msgstr "Гидравлическое вяжущее, полученное помолом клинкера и [ref:products:gypsum|гипса]."
+
+msgid "Concrete made with [ref:products:cement], sand and stone aggregate."
+msgstr "Бетон из [ref:products:cement|цемента], песка и каменного заполнителя."
+
+msgid "Fires [ref:products:limestone] and [ref:products:clay] into clinker, then grinds it with [ref:products:gypsum] into cement."
+msgstr "Обжигает [ref:products:limestone] и [ref:products:clay|глину] до получения клинкера, затем перемалывает его с [ref:products:gypsum|гипсом] в цемент."
+
+msgid "Mixes [ref:products:cement] with [ref:products:quartz_sand] and stone aggregate into cement concrete."
+msgstr "Смешивает [ref:products:cement] с [ref:products:quartz_sand|кварцевым песком] и каменным заполнителем, получая цементный бетон."
+
+msgid "Scouting deep sea requires the technology Navigation"
+msgstr "Разведка глубокого моря требует технологии «Навигация»"
+
+msgctxt "technologies.name"
+msgid "Distant Marine Harvesting"
+msgstr "Дальний морской промысел"
+
+msgctxt "technologies.description"
+msgid "Reveals [ref:resources:whales] and [ref:resources:sperm_whales] and unlocks [ref:improvements:whaling_boats]."
+msgstr "Открывает [ref:resources:whales|китов] и [ref:resources:sperm_whales|кашалотов] и позволяет строить [ref:improvements:whaling_boats|китобойные суда]."
+
+msgctxt "improvements.name"
+msgid "Whaling Boats"
+msgstr "Китобойные суда"
+
+msgctxt "improvements.flavor"
+msgid "The fleet works the distant sea from a sheltered harbor."
+msgstr "Флот ведёт промысел в открытом море, выходя из защищённой гавани."
+
+msgctxt "resources.name"
+msgid "Whales"
+msgstr "Киты"
+
+msgctxt "resources.name"
+msgid "Sperm Whales"
+msgstr "Кашалоты"
+
+msgctxt "resources.description"
+msgid "The baleen whales of the open sea."
+msgstr "Усатые киты открытого моря."
+
+msgctxt "resources.description"
+msgid "The sperm whales of the open sea."
+msgstr "Кашалоты открытого моря."
+
+msgctxt "resources.name"
+msgid "Whale Meat"
+msgstr "Китовое мясо"
+
+msgctxt "resources.description"
+msgid "Meat from the open sea."
+msgstr "Мясо обитателей открытого моря."
+
+msgctxt "resources.name"
+msgid "Whale Oil"
+msgstr "Ворвань"
+
+msgctxt "resources.description"
+msgid "Oil rendered from whale blubber."
+msgstr "Жир, вытопленный из китового сала."
+
+msgctxt "resources.name"
+msgid "Baleen"
+msgstr "Китовый ус"
+
+msgctxt "resources.description"
+msgid "Flexible plates from baleen whales."
+msgstr "Гибкие пластины усатых китов."
+
+msgctxt "resources.name"
+msgid "Spermaceti"
+msgstr "Спермацет"
+
+msgctxt "resources.description"
+msgid "A waxy substance from sperm whales."
+msgstr "Воскообразное вещество кашалотов."
+
+msgctxt "resources.name"
+msgid "Ambergris"
+msgstr "Амбра"
+
+msgctxt "resources.description"
+msgid "A fragrant substance produced by some sperm whales."
+msgstr "Душистое вещество, образующееся у некоторых кашалотов."
+
+msgid "Requires a harbor on this water body"
+msgstr "Требуется гавань на этом водоёме"
+
+msgid "Requires technology: %s"
+msgstr "Требуется технология: %s"
+
+msgctxt "crafts.name"
+msgid "Spermaceti Candles"
+msgstr "Спермацетовые свечи"
+
+msgctxt "resources.name"
+msgid "Spermaceti Candles"
+msgstr "Спермацетовые свечи"
+
+msgctxt "crafts.description"
+msgid "Moulds [ref:products:spermaceti] into bright [ref:products:spermaceti_candles|candles]."
+msgstr "Отливает яркие [ref:products:spermaceti_candles|свечи] из [ref:products:spermaceti|спермацета]."
+
+msgctxt "resources.description"
+msgid "Bright candles moulded from [ref:products:spermaceti]."
+msgstr "Яркие свечи, отлитые из [ref:products:spermaceti|спермацета]."
+
+msgctxt "crafts.name"
+msgid "Spermaceti Oil"
+msgstr "Спермацетовое масло"
+
+msgctxt "resources.name"
+msgid "Spermaceti Oil"
+msgstr "Спермацетовое масло"
+
+msgctxt "crafts.description"
+msgid "Separates liquid [ref:products:sperm_oil] from [ref:products:spermaceti]."
+msgstr "Отделяет жидкое [ref:products:sperm_oil|спермацетовое масло] от [ref:products:spermaceti|спермацета]."
+
+msgctxt "resources.description"
+msgid "Oil separated from [ref:products:spermaceti]."
+msgstr "Масло, выделенное из [ref:products:spermaceti|спермацета]."
+
+msgctxt "craft_extra_kinds.name"
+msgid "Baleen"
+msgstr "Китовый ус"
