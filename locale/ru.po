@@ -15802,5 +15802,14 @@ msgstr "Цитрусы"
 msgid "Fragrant citrus fruit for the table and the perfumer."
 msgstr "Ароматные цитрусы для стола и парфюмера."
 
-msgid "Citrus trees are evergreen trees of warm climates, valued for their fragrant blossoms and aromatic fruit. Cultivated in Asia and carried along trade routes to the Mediterranean, they need warmth and water to bear well.\n\nThe [ref:improvements:plantation|plantation] harvests [ref:products:citrus|citrus fruits] for the table, sweets and fruit wine; their fragrant peel also serves the perfumer."
-msgstr "Цитрусовые — вечнозелёные деревья тёплых стран, ценимые за душистые цветы и ароматные плоды. Их выращивали в Азии и привезли по торговым путям в Средиземноморье; для хорошего урожая им нужны тепло и вода.\n\nНа [ref:improvements:plantation|плантации] собирают [ref:products:citrus|цитрусы] для стола, сладостей и фруктового вина; их ароматная кожура также служит парфюмеру."
+msgid "Citrus trees are evergreen trees of warm climates, valued for their fragrant blossoms and aromatic fruit. Cultivated in Asia and carried along trade routes to the Mediterranean, they need warmth and water to bear well.\n\nThe [ref:improvements:plantation|plantation] harvests [ref:products:citrus|citrus fruits] for the table, sweets and fruit wine; the [ref:buildings:perfumer_house|perfumer] presses their fragrant peel into [ref:products:citrus_oil|citrus oil]."
+msgstr "Цитрусовые — вечнозелёные деревья тёплых стран, ценимые за душистые цветы и ароматные плоды. Их выращивали в Азии и привезли по торговым путям в Средиземноморье; для хорошего урожая им нужны тепло и вода.\n\nНа [ref:improvements:plantation|плантации] собирают [ref:products:citrus|цитрусы] для стола, сладостей и фруктового вина; [ref:buildings:perfumer_house|парфюмер] отжимает из ароматной кожуры [ref:products:citrus_oil|цитрусовое масло]."
+
+msgid "Citrus Oil"
+msgstr "Цитрусовое масло"
+
+msgid "A fragrant essential oil pressed from citrus peel."
+msgstr "Душистое эфирное масло, отжатое из кожуры цитрусов."
+
+msgid "Presses fragrant essential oil from citrus peel."
+msgstr "Отжимает душистое эфирное масло из кожуры цитрусов."

@@ -23,7 +23,7 @@
       "id": "citrus_tree",
       "price": 8,
       "name": "Citrus Tree",
-      "description": "Citrus trees are evergreen trees of warm climates, valued for their fragrant blossoms and aromatic fruit. Cultivated in Asia and carried along trade routes to the Mediterranean, they need warmth and water to bear well.\n\nThe [ref:improvements:plantation|plantation] harvests [ref:products:citrus|citrus fruits] for the table, sweets and fruit wine; their fragrant peel also serves the perfumer.",
+      "description": "Citrus trees are evergreen trees of warm climates, valued for their fragrant blossoms and aromatic fruit. Cultivated in Asia and carried along trade routes to the Mediterranean, they need warmth and water to bear well.\n\nThe [ref:improvements:plantation|plantation] harvests [ref:products:citrus|citrus fruits] for the table, sweets and fruit wine; the [ref:buildings:perfumer_house|perfumer] presses their fragrant peel into [ref:products:citrus_oil|citrus oil].",
       "type": "raw",
       "category": "plants",
       "group": "extra_food_plants",

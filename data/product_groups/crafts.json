@@ -138,7 +138,6 @@
       "name": "Fragrant Materials",
       "products": [
         "ambergris",
-        "citrus",
         "frankincense",
         "myrrh",
         "storax",
@@ -148,6 +147,7 @@
         "cloves",
         "vanilla",
         "saffron",
+        "citrus_oil",
         "sandalwood_oil",
         "agarwood_oil",
         "chamomile_oil",
