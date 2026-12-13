@@ -776,12 +776,25 @@ func _open_production(pick: Dictionary) -> void:
 
 # Runs one cycle of the recipe of the building and returns how many units of the result arrived.
 # The ingredients are filled with a margin, so a shortage never limits the cycle.
+# The container is reset before each run so that the measurement starts from zero
+# (the slot container otherwise keeps its accumulated fractional state from the
+# previous call and the cycle does not begin at zero).
 func _released_over_cycle(pick: Dictionary) -> int:
     _open_production(pick)
-    var ticks: int = maxi(1, int(round(float(pick["time"]))))
-    for _i in range(ticks):
+    var bld: Dictionary = _cdata.city_built_buildings[0]
+    bld["slot_containers"] = []
+    var pid: String = str(pick["pid"])
+    var target: int = int(pick["amount"])
+    # Tick until the full result is released, with a hard guard against an endless
+    # loop (a broken recipe would never complete otherwise).
+    var limit: int = maxi(20, int(round(float(pick["time"]))) * 4 + 10)
+    var done: int = 0
+    for _i in range(limit):
         _cdata.do_tick()
-    return _cdata.get_storage_amount(str(pick["pid"]))
+        done = _cdata.get_storage_amount(pid)
+        if done >= target:
+            break
+    return done
 
 func _planned_amount(pid: String) -> int:
     var planned: Dictionary = _cdata.get_building_planned_production()
