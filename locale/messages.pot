@@ -15794,3 +15794,15 @@ msgstr ""
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
 msgstr ""
+
+msgid "Citrus Tree"
+msgstr ""
+
+msgid "Citrus Fruits"
+msgstr ""
+
+msgid "Fragrant citrus fruit for the table and the perfumer."
+msgstr ""
+
+msgid "Citrus trees are evergreen trees of warm climates, valued for their fragrant blossoms and aromatic fruit. Cultivated in Asia and carried along trade routes to the Mediterranean, they need warmth and water to bear well.\n\nThe [ref:improvements:plantation|plantation] harvests [ref:products:citrus|citrus fruits] for the table, sweets and fruit wine; their fragrant peel also serves the perfumer."
+msgstr ""

@@ -1,6 +1,7 @@
 {
   "resources": [
     { "id": "grapes", "price": 6, "name": "Grapes", "description": "The fruit of the vine.", "type": "product", "category": "fruits", "icon": "grapes.png" },
+    { "id": "citrus", "price": 8, "name": "Citrus Fruits", "description": "Fragrant citrus fruit for the table and the perfumer.", "type": "product", "category": "fruits", "icon": "citrus.png" },
     { "id": "olives", "price": 7, "name": "Olives", "description": "The oily fruit of the warm hills.", "type": "product", "category": "fruits", "icon": "olives.png" },
     {
       "id": "mulberries",

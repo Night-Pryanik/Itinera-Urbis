@@ -7,7 +7,7 @@
       "name": "Perfume",
       "produced_in": [ "perfumer_house", "perfumer_workshop" ],
       "resources": [
-        [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "agarwood": 20 }, { "rose_oil": 20 }, { "roses": 20 }, { "cinnamon": 20 }, { "ambergris": 5 } ],
+        [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "agarwood": 20 }, { "rose_oil": 20 }, { "roses": 20 }, { "cinnamon": 20 }, { "citrus": 20 }, { "ambergris": 5 } ],
         [ { "vegetable_oil": 10 }, { "almond_oil": 10 } ]
       ],
       "result": { "perfume": 10 },
@@ -55,7 +55,7 @@
       "id": "attar",
       "name": "Attar",
       "produced_in": [ "perfumer_house", "perfumer_workshop" ],
-      "resources": [ [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "agarwood": 20 }, { "roses": 20 }, { "chamomile": 20 }, { "cinnamon": 20 } ] ],
+      "resources": [ [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "agarwood": 20 }, { "roses": 20 }, { "chamomile": 20 }, { "citrus": 20 }, { "cinnamon": 20 } ] ],
       "result": { "attar": 5 },
       "time": 8.0,
       "unlock_tech": "distillation",

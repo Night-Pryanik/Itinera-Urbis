@@ -138,6 +138,7 @@
       "name": "Fragrant Materials",
       "products": [
         "ambergris",
+        "citrus",
         "frankincense",
         "myrrh",
         "storax",
@@ -174,6 +175,7 @@
       "name": "Sweet Fruits",
       "products": [
         "grapes",
+        "citrus",
         "mulberries",
         "figs",
         "dates",
@@ -191,6 +193,7 @@
       "id": "wine_fruits",
       "name": "Fruits",
       "products": [
+        "citrus",
         "mulberries",
         "figs",
         "dates",

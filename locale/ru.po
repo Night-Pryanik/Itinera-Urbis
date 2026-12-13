@@ -15792,3 +15792,15 @@ msgstr "Семейство местности"
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
 msgstr "Триггер славы"
+
+msgid "Citrus Tree"
+msgstr "Цитрусовое дерево"
+
+msgid "Citrus Fruits"
+msgstr "Цитрусы"
+
+msgid "Fragrant citrus fruit for the table and the perfumer."
+msgstr "Ароматные цитрусы для стола и парфюмера."
+
+msgid "Citrus trees are evergreen trees of warm climates, valued for their fragrant blossoms and aromatic fruit. Cultivated in Asia and carried along trade routes to the Mediterranean, they need warmth and water to bear well.\n\nThe [ref:improvements:plantation|plantation] harvests [ref:products:citrus|citrus fruits] for the table, sweets and fruit wine; their fragrant peel also serves the perfumer."
+msgstr "Цитрусовые — вечнозелёные деревья тёплых стран, ценимые за душистые цветы и ароматные плоды. Их выращивали в Азии и привезли по торговым путям в Средиземноморье; для хорошего урожая им нужны тепло и вода.\n\nНа [ref:improvements:plantation|плантации] собирают [ref:products:citrus|цитрусы] для стола, сладостей и фруктового вина; их ароматная кожура также служит парфюмеру."
