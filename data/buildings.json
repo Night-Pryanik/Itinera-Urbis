@@ -72,6 +72,7 @@
       "maintenance_cost": 21.6,
       "additional_cost": [ { "planks": 100 }, { "@processed_construction_materials": 50 } ],
       "icon": "bakery.png",
+      "profession": "baker",
       "production_slots": 1.0,
       "default_recipes": [ "bread" ]
     },
@@ -571,20 +572,6 @@
       "production_slots": 1.0,
       "unlock_tech": "writing",
       "default_recipes": [  ]
-    },
-    {
-      "id": "smokehouse",
-      "name": "Smokehouse",
-      "description": "Produces smoked fish.",
-      "flavor": "Smoking preserves fish by drying it and coating it with compounds from the smoke. Coastal and river peoples in many regions developed the practice long before refrigeration. The smokehouse lets the catch of a good season last into a lean one.",
-      "work_cost": 30,
-      "maintenance_cost": 14.4,
-      "additional_cost": [ { "planks": 100 }, { "@processed_construction_materials": 50 } ],
-      "icon": "smokehouse.png",
-      "profession": "smoker",
-      "production_slots": 1.0,
-      "unlock_tech": "fishing",
-      "default_recipes": [ "fish" ]
     },
     {
       "id": "parchment_workshop",

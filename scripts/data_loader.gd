@@ -625,7 +625,15 @@ func _remember_sources(file_path: String, raw_text: String, data: Dictionary):
     # text so that example cannot be reported as a declaration. The cleaner keeps the
     # original line breaks, so the numbers still match the file in the editor.
     var search_text := JsonUtils.strip_comments(raw_text)
-    _remember_key_sources(file_path, search_text, data)
+    # The declaration of every entity is looked up by the string literal that names it.
+    # The token index maps a literal to the lines where it appears, so the three find
+    # helpers below answer in O(occurrences) instead of re-splitting the whole file into
+    # lines for every entity. The lines are numbered from the stripped text, so they
+    # still match the file in the editor. Round brackets in the data (a group key like
+    # "@boats") are not an issue: the literal is matched verbatim.
+    var lines := search_text.split("\n")
+    var token_lines := _build_token_index(lines)
+    _remember_key_sources(file_path, lines, token_lines, data)
     for collection in SOURCE_COLLECTIONS:
         var entries = data.get(collection, null)
         if not (entries is Array):
@@ -638,9 +646,9 @@ func _remember_sources(file_path: String, raw_text: String, data: Dictionary):
                 continue
             entity_sources["%s:%s" % [collection, id]] = {
                 "file": file_path,
-                "line": _find_decl_line(search_text, id),
+                "line": _find_decl_line(lines, token_lines, id),
             }
-    _remember_consumption_sources(file_path, search_text, data)
+    _remember_consumption_sources(file_path, lines, token_lines, data)
 
 # The origin of the TOP-LEVEL keys — the collections themselves ("resources", "crafts",
 # "game_balance"), indexed as "@key:<name>". A collection has no entity of its own to hang
@@ -650,27 +658,26 @@ func _remember_sources(file_path: String, raw_text: String, data: Dictionary):
 #
 # A key that several files share (crafts, resources) keeps the first file it was seen in:
 # any of them is a fair pointer, and the first one is at least stable.
-func _remember_key_sources(file_path: String, search_text: String, data: Dictionary):
+func _remember_key_sources(file_path: String, lines: Array, token_lines: Dictionary, data: Dictionary):
     for key in data.keys():
         var index_key := "@key:%s" % str(key)
         if entity_sources.has(index_key):
             continue
         entity_sources[index_key] = {
             "file": file_path,
-            "line": _find_key_line(search_text, str(key)),
+            "line": _find_key_line(lines, token_lines, str(key)),
         }
 
 # The line of a top-level key — the one where it is written as `"name":`, and not merely
 # mentioned inside a comment or in the value of another field.
-func _find_key_line(search_text: String, key: String) -> int:
+func _find_key_line(lines: Array, token_lines: Dictionary, key: String) -> int:
     var needle := "\"%s\"" % key
-    var lines := search_text.split("\n")
-    for i in lines.size():
-        var line: String = lines[i]
+    for line_index in token_lines.get(key, []):
+        var line: String = lines[line_index - 1]
         var at := line.find(needle)
         while at >= 0:
             if line.substr(at + needle.length()).lstrip(" \t").begins_with(":"):
-                return i + 1
+                return line_index
             at = line.find(needle, at + 1)
     return 0
 
@@ -688,7 +695,7 @@ func _find_key_line(search_text: String, key: String) -> int:
 # A key collision for two rules with the same resource is impossible: the registry
 # forbids it (GameData.get_profession_consumption discards a duplicate by
 # display_key), therefore an index overwrite does not happen here.
-func _remember_consumption_sources(file_path: String, search_text: String, data: Dictionary):
+func _remember_consumption_sources(file_path: String, lines: Array, token_lines: Dictionary, data: Dictionary):
     var rules = data.get("consumption", null)
     if not (rules is Array):
         return
@@ -700,23 +707,22 @@ func _remember_consumption_sources(file_path: String, search_text: String, data:
             continue
         entity_sources["consumption:%s" % res_key] = {
             "file": file_path,
-            "line": _find_resource_decl_line(search_text, res_key),
+            "line": _find_resource_decl_line(lines, token_lines, res_key),
         }
 
 # The declaration line of a consumption rule — the one where the "resource" field
 # with this value stands. A rule has no "id" for _find_decl_line to look for, so it
 # is identified by that field. The search runs on comment-stripped text for the
 # same reason: an example in a comment must not be reported as the rule.
-func _find_resource_decl_line(search_text: String, res_key: String) -> int:
+func _find_resource_decl_line(lines: Array, token_lines: Dictionary, res_key: String) -> int:
     var needle := "\"%s\"" % res_key
-    var lines := search_text.split("\n")
-    for i in lines.size():
-        var line: String = lines[i]
+    for line_index in token_lines.get(res_key, []):
+        var line: String = lines[line_index - 1]
         # The field name and the value on one line — a compact record
         # { "resource": "@boats", ... }. A multi-line record does not occur,
         # but even in that case 0 will be returned, and it will not point at someone else's line.
         if line.contains("\"resource\"") and line.contains(needle):
-            return i + 1
+            return line_index
     return 0
 
 # The line on which an entity with such an id is DECLARED, — or 0 if it was not found.
@@ -731,19 +737,56 @@ func _find_resource_decl_line(search_text: String, res_key: String) -> int:
 # the first line where the id occurs at all: for multi-line records like a goods
 # group of data/product_groups/ (id on one line, "products" — on the next ones) it still
 # leads to the declaration line.
-func _find_decl_line(search_text: String, id: String) -> int:
+func _find_decl_line(lines: Array, token_lines: Dictionary, id: String) -> int:
     var needle := "\"%s\"" % id
-    var lines := search_text.split("\n")
     var fallback := 0
+    for line_index in token_lines.get(id, []):
+        var line: String = lines[line_index - 1]
+        if line.contains(needle):
+            if line.contains("\"id\""):
+                return line_index
+            if fallback == 0:
+                fallback = line_index
+    return fallback
+
+# Builds the token index of a file once: a string literal → the lines (1-based) where it
+# appears. The lines are the ones of the comment-stripped text, so the numbers still match
+# the file in the editor. The index is used by all the "find the declaration line" helpers
+# instead of re-splitting the text for every entity.
+func _build_token_index(lines: Array) -> Dictionary:
+    var token_lines: Dictionary = {}
     for i in lines.size():
         var line: String = lines[i]
-        if not line.contains(needle):
-            continue
-        if line.contains("\"id\""):
-            return i + 1
-        if fallback == 0:
-            fallback = i + 1
-    return fallback
+        var at := 0
+        while true:
+            var start := line.find("\"", at)
+            if start == -1:
+                break
+            var end := line.find("\"", start + 1)
+            # The closing quote is escaped (\"): the literal runs on, so scan forward by
+            # hand. This path is rare (a name quoting the city's name in the source), so
+            # the common case above stays a pair of find() calls.
+            if end == -1:
+                break
+            if line[end - 1] == "\\":
+                end += 1
+                var closed := false
+                while end < line.length():
+                    if line[end] == "\\":
+                        end += 2
+                        continue
+                    if line[end] == "\"":
+                        closed = true
+                        break
+                    end += 1
+                if not closed:
+                    break
+            var token := line.substr(start + 1, end - start - 1)
+            if not token_lines.has(token):
+                token_lines[token] = []
+            token_lines[token].append(i + 1)
+            at = end + 1
+    return token_lines
 
 func _merge_dictionaries(target: Dictionary, source: Dictionary):
     for key in source.keys():

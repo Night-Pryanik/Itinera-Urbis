@@ -1,0 +1,27 @@
+{
+  // Edible seaweeds of the shallow sea. The red algae below are the raw material of agar:
+  // they are gathered by the fishing boats, eaten fresh or dried, and boiled down into flakes.
+  "resources": [
+    {
+      "id": "red_seaweed",
+      "price": 4,
+      "name": "Seaweed",
+      "description": "Edible red algae of the shallow sea. The fronds are gathered by the [ref:professions:fisherman|fisherman] from the [ref:improvements:fishing_boats|fishing boats] and eaten fresh or dried; the same harvest is the raw material of [ref:products:agar|agar-agar].",
+      "type": "raw",
+      "category": "plants",
+      "group": "aquatic_plants",
+      "subgroup": "seaweeds",
+      "tech_required": "fishing",
+      "allowed_terrain": [ "shallow_sea" ],
+      "allowed_cover": [ "none" ],
+      "improved_by": [ "fishing_boats" ],
+      "produces": { "seaweed": 10 },
+      "feed_consumption": 0,
+      "time_to_mature": 0,
+      "icon": "red_seaweed.png",
+      "color": [ 0, 120, 90 ],
+      "breedable": false,
+      "spawn_count": [ 2, 4 ]
+    }
+  ]
+}

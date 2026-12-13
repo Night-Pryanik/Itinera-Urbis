@@ -1357,21 +1357,9 @@ func _climate_allowed(tile: Dictionary, data: Dictionary) -> bool:
         return true
     return str(tile.get("climate", "")) in zones
 
-# Removes a hex from the multi-index after it has been occupied by a resource.
-func _remove_hex_from_index(hex_index: Dictionary, row: int, col: int, terrain_id: String, cover_id: String) -> void:
-    for name in _index_names(terrain_id):
-        _remove_hex_from_index_key(hex_index, row, col, "%s|%s" % [name, cover_id])
-
-func _remove_hex_from_index_key(hex_index: Dictionary, row: int, col: int, key: String) -> void:
-    if not hex_index.has(key):
-        return
-    var arr: Array = hex_index[key]
-    for i in range(arr.size()):
-        if arr[i].row == row and arr[i].col == col:
-            arr.remove_at(i)
-            break
-    if arr.is_empty():
-        hex_index.erase(key)
+# The hex index is a static candidate pool: it is built once and never rewritten. A hex that
+# already carries a resource stays in it and is filtered out when the candidates are collected
+# (see _matching_resource_hexes), so no removal step is needed after a placement.
 
 # Parses the spawn_count field of a resource and returns the number of specimens to
 # spawn. The acceptable formats: a number >= 0 or an array [min, max] of numbers >= 0.
@@ -1421,35 +1409,49 @@ func _place_resources(tile_data: Array, res_dict: Dictionary, _rows: int, _cols:
         var data = res_dict[res_id]
         if not MapHelpers.spawn_conditions_met(data):
             continue
+        # The matching free hexes are collected once per resource; each placed specimen is
+        # dropped from this local list, so repeated spawns do not rescan the whole index.
+        var possible := _matching_resource_hexes(tile_data, data, hex_index)
         if bool(data.get("spawn_on_every_match", false)):
-            for hex in _matching_resource_hexes(tile_data, data, hex_index):
+            for hex in possible:
                 if tile_data[hex.row][hex.col].get("resource", null) == null:
-                    _place_resource_on_hex(tile_data, res_id, hex, hex_index)
+                    _place_resource_on_hex(tile_data, res_id, hex)
             continue
         for i in range(_resolve_spawn_count(data)):
-            var possible := _matching_resource_hexes(tile_data, data, hex_index)
             if possible.is_empty():
                 break
-            _place_resource_on_hex(tile_data, res_id, possible[randi() % possible.size()], hex_index)
+            var pick := randi() % possible.size()
+            _place_resource_on_hex(tile_data, res_id, possible[pick])
+            possible.remove_at(pick)
 
 func _matching_resource_hexes(tile_data: Array, data: Dictionary, hex_index: Dictionary) -> Array:
     var possible := []
+    # The climate and the geometric conditions are usually absent, and a per-hex call to
+    # them would dominate the loop. They are hoisted once per resource; empty lists mean
+    # "any zone / no extra condition", which is what _climate_allowed and is_hex_conditions_met
+    # return for them, and a hex is then accepted without an extra call.
+    var climate_zones: Array = data.get("allowed_climate_zones", [])
+    var has_climate := not climate_zones.is_empty()
+    var conditions: Array = data.get("spawn_conditions", [])
+    var has_conditions := not conditions.is_empty()
     for terrain_id in data.get("allowed_terrain", []):
         for cover_id in data.get("allowed_cover", []):
-            var key := "%s|%s" % [terrain_id, cover_id]
-            for hex in hex_index.get(key, []):
-                if not _climate_allowed(tile_data[hex.row][hex.col], data):
+            var arr: Array = hex_index.get("%s|%s" % [terrain_id, cover_id], [])
+            for hex in arr:
+                var tile: Dictionary = tile_data[hex.row][hex.col]
+                if tile.get("resource", null) != null:
                     continue
-                if MapHelpers.is_hex_conditions_met(tile_data, hex.row, hex.col, data):
-                    possible.append(hex)
+                if has_climate and not (str(tile.get("climate", "")) in climate_zones):
+                    continue
+                if has_conditions and not MapHelpers.is_hex_conditions_met(tile_data, hex.row, hex.col, data):
+                    continue
+                possible.append(hex)
     return possible
 
-func _place_resource_on_hex(tile_data: Array, res_id: String, hex: Dictionary, hex_index: Dictionary) -> void:
+func _place_resource_on_hex(tile_data: Array, res_id: String, hex: Dictionary) -> void:
     var tile: Dictionary = tile_data[hex.row][hex.col]
     tile["resource"] = res_id
     tile["quality"] = GameData.roll_quality()
-    _remove_hex_from_index(hex_index, hex.row, hex.col,
-            str(tile["terrain"]), str(tile.get("cover", "none")))
 
 # Places the wild plants ONLY inside the starting Influence Ring.
 # The number of specimens is taken from the spawn_count field of the resource (a number or

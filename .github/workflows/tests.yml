@@ -1,6 +1,12 @@
 name: Tests
 
 on:
+  workflow_call:
+    inputs:
+      only:
+        description: Test name filter (empty runs the full suite)
+        type: string
+        required: false
   push:
     branches: [master]
   pull_request:
@@ -35,6 +41,9 @@ jobs:
         run: |
           python3 tools/validate_json.py
           python3 tools/check_indentation.py
+          python3 tools/test_validate_json.py
+          python3 tools/test_run_tests.py
+          python3 tools/test_check_indentation.py
 
       - name: Install Godot
         run: |

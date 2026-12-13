@@ -57,6 +57,16 @@
       "products": [ "walnuts", "almonds", "pistachio", "beech_nuts", "palm_kernels" ]
     },
     {
+      // The gums are interchangeable thickeners and stabilizers: the guar bean,
+      // the carob pod and the agar seaweed — one demand draws from any of them.
+      // A working profession writes off one member per tick, rotating over
+      // those in stock, so the supply chain may lean on any harvest without
+      // a rule change.
+      "id": "gums",
+      "name": "Gums",
+      "products": [ "guar_gum", "carob_gum", "agar" ]
+    },
+    {
       // The fermented drinks the city empties. The recipes of vinegar and rectified spirit take
       // the same list, keeping distilled spirits apart.
       "id": "alcohol",
@@ -125,6 +135,7 @@
         "pearl_jewelry",
         "coral_jewelry",
         "amber_jewelry",
+        "opal_jewelry",
         "branded_jewelry"
       ]
     },
@@ -171,7 +182,7 @@
     {
       "id": "aux_food",
       "name": "Additional Food",
-      "products": [ "eggs", "oyster", "almond_oil", "sugar_beet" ]
+      "products": [ "eggs", "oyster", "shrimp", "almond_oil", "sugar_beet" ]
     },
     {
       // The confections pay one shared demand out of whatever is in storage:

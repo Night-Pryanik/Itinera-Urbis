@@ -140,11 +140,12 @@
       // The salt-tolerant forest of the warm coastal marsh (data/terrains/terrains.json → the
       // pool of "warm_marsh"). Like the coral reef of the shallows it grows only in the warm
       // belts; it clusters into stands along the shore instead of scattering into single hexes.
-      // The icons reuse the tropical-swamp art as a placeholder until mangrove art is supplied.
+      // The flat icons are painted top-down mangrove stands; the isometric set
+      // carries matching rooted stands under the same names.
       "description": "A salt-tolerant forest that grows along the tropical and subtropical coasts.",
       "temperature_belts": [ "tropical", "subtropical" ],
       "clusters": true,
-      "icons": [ "tropical_swamp_1.png", "tropical_swamp_2.png", "tropical_swamp_3.png" ]
+      "icons": [ "mangrove_1.png", "mangrove_2.png", "mangrove_3.png" ]
     },
     {
       "id": "swamp_forest",

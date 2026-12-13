@@ -76,6 +76,10 @@ var roads_by_level: Dictionary = {}
 # (scripts/data_validator.gd) on entry, and a new game loads them again.
 # An analogue of SaveManager.is_loaded.
 var data_loaded: bool = false
+# The locale and the mod set the loaded data corresponds to. The data is translated and
+# merged with the mods at read time, so a reload is required only when either changes.
+var _loaded_locale: String = ""
+var _loaded_mod_ids: Array = []
 # Where each entity came from: "collection:id" → { "file": String, "line": int }.
 # It is read by the runtime validator (scripts/data_validator.gd) in order to point a problem
 # at a specific file and line, and not make it look for the typo manually.
@@ -109,8 +113,19 @@ func load_all_data():
     _assign_from(loader)
     loader.free()
     data_loaded = true
+    _loaded_locale = TranslationServer.get_locale()
+    _loaded_mod_ids = active_mod_ids.duplicate()
     _sync_icon_registry()
     data_reloaded.emit()
+
+# Loads the data unless the set already in memory matches the current language and mods.
+# The data holds the texts of the language and the merges of the mods of the moment it was
+# read, so the game may reuse it while both stay unchanged — a new game loads the data
+# right before the world is built, and the build must not read everything again.
+func ensure_data_loaded():
+    if data_loaded and _loaded_locale == TranslationServer.get_locale() and _loaded_mod_ids == active_mod_ids:
+        return
+    load_all_data()
 
 # The icons a mod ships live in its own folder, so the registry is told which mods are
 # running before anything asks it for a texture. The registry is looked up through the tree

@@ -99,6 +99,15 @@
       "icon": "chickpeas.png"
     },
     {
+      "id": "guar_beans",
+      "price": 4,
+      "name": "Guar Beans",
+      "description": "The bean of the [ref:resources:guar_field|guar]: eaten green, sprouted, or milled into [ref:products:guar_gum|gum].",
+      "type": "product",
+      "category": "food",
+      "icon": "guar_beans.png"
+    },
+    {
       "id": "pumpkin",
       "price": 3,
       "name": "Pumpkin",

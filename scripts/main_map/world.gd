@@ -33,7 +33,7 @@ func _yield_loading_frame() -> void:
 
 func _initialize_map():
     world_generating = true
-    GameData.load_all_data()
+    GameData.ensure_data_loaded()
     var selected_city_name = CityData.city_name
     CityData.setup()
     CityData.city_name = selected_city_name

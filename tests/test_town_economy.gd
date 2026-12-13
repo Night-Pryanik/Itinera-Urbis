@@ -438,7 +438,7 @@ func _test_livestock_and_slaughter() -> void:
     _check(pool.has("hide"), "the slaughterhouse recipe must open hides from the live herd")
     _check(pool.has("raw_milk"), "cows must yield milk (raw_milk)")
     _check(pool.has("eggs"), "ostriches must yield eggs (eggs)")
-    _check(pool.has("raw_fish"), "fish must yield a catch (raw_fish), not the fish itself")
+    _check(pool.has("fish"), "fish must yield the fish itself, ready to eat")
 
 # 12. One-time resources: improved_by == null.
 func _test_one_time_resources() -> void:

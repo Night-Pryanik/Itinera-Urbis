@@ -191,7 +191,24 @@ func enable_plan(mod_id: String, selected: Array) -> Dictionary:
     if not str(manifest.get("error", "")).is_empty():
         return {"ok": false, "reason": str(manifest["error"]), "add": []}
 
+    var cycle := _dependency_cycle(mod_id)
+    if not cycle.is_empty():
+        var names := []
+        for id in cycle:
+            names.append(_display_name(str(id)))
+        return {"ok": false,
+                "reason": tr("\"%s\" has a cyclic dependency: %s.") % [
+                    _display_name(mod_id), ", ".join(names)],
+                "add": []}
+
     var add := _missing_dependencies(mod_id, selected)
+    for dependency in add:
+        if not is_known(dependency):
+            return {"ok": false,
+                    "reason": tr("\"%s\" requires the mod \"%s\", which is not installed.") % [
+                        _display_name(mod_id), _display_name(dependency)],
+                    "add": []}
+
     var next: Array = selected.duplicate()
     next.append(mod_id)
     next.append_array(add)
@@ -225,12 +242,50 @@ func conflict_reason(ids: Array) -> String:
 
 func _missing_dependencies(mod_id: String, selected: Array) -> Array:
     var out: Array = []
+    var visited := {}
+    _missing_dependencies_rec(mod_id, selected, visited, out)
+    return out
+
+# A shared `visited` set keeps the walk finite on a cyclic graph: without it,
+# each call revisits the mods its caller already walked.
+func _missing_dependencies_rec(mod_id: String, selected: Array, visited: Dictionary, out: Array) -> void:
+    if visited.has(mod_id):
+        return
+    visited[mod_id] = true
     for dependency in _dependencies_of(mod_id):
-        if selected.has(dependency) or out.has(dependency):
+        if selected.has(dependency) or out.has(dependency) or visited.has(dependency):
             continue
         out.append(dependency)
-        out.append_array(_missing_dependencies(dependency, selected))
-    return out
+        _missing_dependencies_rec(dependency, selected, visited, out)
+
+# The identifiers of a dependency cycle reachable from `mod_id`, or an empty
+# array if the graph below it is acyclic. A cycle makes the application order
+# undefined, so it must be refused before the mod is switched on.
+func _dependency_cycle(mod_id: String) -> Array:
+    var path := {}
+    var stack: Array = []
+    var cycle: Array = []
+    _cycle_from(mod_id, path, stack, cycle)
+    return cycle
+
+# Depth-first walk over the dependencies. `path` holds the identifiers on the
+# current call chain; a dependency that re-enters it closes a cycle, which is
+# cut from its first occurrence on the stack.
+func _cycle_from(mod_id: String, path: Dictionary, stack: Array, cycle: Array) -> bool:
+    if path.has(mod_id):
+        cycle.assign(stack.slice(stack.find(mod_id)))
+        return true
+    var manifest := get_mod(mod_id)
+    if manifest.is_empty():
+        return false
+    path[mod_id] = true
+    stack.append(mod_id)
+    for dependency in manifest.get("dependencies", []):
+        if _cycle_from(str(dependency), path, stack, cycle):
+            return true
+    stack.pop_back()
+    path.erase(mod_id)
+    return false
 
 # All the dependencies of a mod, direct and indirect.
 func _dependencies_of(mod_id: String) -> Array:

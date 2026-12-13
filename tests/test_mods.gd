@@ -41,7 +41,12 @@ const RIVAL_MOD := "test_dep_rival"
 const BROKEN_MOD := "test_broken"
 const BLACKLIST_MOD := "test_blacklist"
 const ICON_MOD := "test_icon_override"
-const SYNTHETIC_MODS := [DEP_MOD, CHILD_MOD, RIVAL_MOD, BROKEN_MOD, BLACKLIST_MOD, ICON_MOD]
+const CYCLE_A_MOD := "test_cycle_a"
+const CYCLE_B_MOD := "test_cycle_b"
+const MISSING_DEP_MOD := "test_missing_dep"
+const SELF_DEP_MOD := "test_self_dep"
+const SYNTHETIC_MODS := [DEP_MOD, CHILD_MOD, RIVAL_MOD, BROKEN_MOD, BLACKLIST_MOD, ICON_MOD,
+        CYCLE_A_MOD, CYCLE_B_MOD, MISSING_DEP_MOD, SELF_DEP_MOD]
 
 const VANILLA_FLOUR_PRICE := 4
 const MOD_FLOUR_PRICE := 12
@@ -70,6 +75,7 @@ func _run() -> void:
     _test_blacklist(state)
     _test_save_set(state, save_manager)
     _test_dependencies(state)
+    _test_invalid_dependencies(state)
     _test_validation(state)
     _test_baseline_after_locale_change(state)
     _test_missing_mod_warning(state, save_manager)
@@ -289,6 +295,39 @@ func _test_dependencies(state: Dictionary) -> void:
             "a dependent cannot be moved above its dependency", state)
     check(_mod_manager.order_conflict([DEP_MOD, CHILD_MOD], 1, 1).is_empty(),
             "a mod moved onto its own place is not a conflict", state)
+
+# --- 5a. Invalid dependency graphs ---------------------------------------------------
+#
+# A dependency graph that cannot be ordered (a cycle), cannot be satisfied (a
+# dependency that is not installed), or invalid on its face (a mod that depends
+# on itself) must be refused when the mod is switched on, so the dependent is
+# never enabled without its requirement.
+func _test_invalid_dependencies(state: Dictionary) -> void:
+    var a = _mod_manager.enable_plan(CYCLE_A_MOD, [])
+    check(not a["ok"], "a dependency cycle is refused", state)
+    check(not str(a["reason"]).is_empty(), "the refusal of a cycle explains itself", state)
+    var b = _mod_manager.enable_plan(CYCLE_B_MOD, [])
+    check(not b["ok"], "the cycle is refused from the other end too", state)
+
+    var missing = _mod_manager.enable_plan(MISSING_DEP_MOD, [])
+    check(not missing["ok"], "a dependency that is not installed is refused", state)
+    check(not str(missing["reason"]).is_empty(),
+            "the refusal of a missing dependency explains itself", state)
+
+    var self_dep = _mod_manager.enable_plan(SELF_DEP_MOD, [])
+    check(not self_dep["ok"], "a self-dependency is refused", state)
+    check(not str(self_dep["reason"]).is_empty(),
+            "the refusal of a self-dependency explains itself", state)
+
+    # None of the rejected graphs leak into the set.
+    check(not _mod_manager.active_ids.has(CYCLE_A_MOD), "a cycled mod is not enabled", state)
+    check(not _mod_manager.active_ids.has(MISSING_DEP_MOD),
+            "a mod with a missing dependency is not enabled", state)
+
+    # The new checks do not reject a sound graph.
+    var plan = _mod_manager.enable_plan(CHILD_MOD, [])
+    check(plan["ok"], "a sound dependency still switches on", state)
+    check(plan["add"] == [DEP_MOD], "the sound dependency still comes with its dependent", state)
 
 # --- 6. The check on switching on --------------------------------------------------
 
@@ -598,6 +637,29 @@ func _write_synthetic_mods() -> void:
         "id": RIVAL_MOD, "name": "Rival", "authors": ["Test"],
         "description": "A mod that conflicts with the child.", "version": "1.0.0",
         "conflicts": [CHILD_MOD]
+    })
+    # A pair of mods that depend on each other: a cycle that no order can satisfy.
+    _write_mod(CYCLE_A_MOD, {
+        "id": CYCLE_A_MOD, "name": "Cycle A", "authors": ["Test"],
+        "description": "One end of a dependency cycle.", "version": "1.0.0",
+        "dependencies": [CYCLE_B_MOD]
+    })
+    _write_mod(CYCLE_B_MOD, {
+        "id": CYCLE_B_MOD, "name": "Cycle B", "authors": ["Test"],
+        "description": "The other end of a dependency cycle.", "version": "1.0.0",
+        "dependencies": [CYCLE_A_MOD]
+    })
+    # A mod whose dependency is not installed: nothing can satisfy it.
+    _write_mod(MISSING_DEP_MOD, {
+        "id": MISSING_DEP_MOD, "name": "Missing Dependency", "authors": ["Test"],
+        "description": "A mod whose dependency is not installed.", "version": "1.0.0",
+        "dependencies": ["no_such_mod"]
+    })
+    # A manifest that lists the mod itself as a dependency.
+    _write_mod(SELF_DEP_MOD, {
+        "id": SELF_DEP_MOD, "name": "Self Dependency", "authors": ["Test"],
+        "description": "A mod that depends on itself.", "version": "1.0.0",
+        "dependencies": [SELF_DEP_MOD]
     })
     # A mod whose data is broken: a recipe yields a product that does not exist, and the
     # record carries a field the data model does not describe.

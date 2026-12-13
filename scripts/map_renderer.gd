@@ -347,9 +347,8 @@ func load_icons():
                 extra_icon_lists["terrain:" + str(t_id)] = expanded
             for icon_name in expanded:
                 _cache_icon(icon_name)
-    for tech in GameData.technologies:
-        if tech.has("icon"):
-            _cache_icon(tech.icon)
+    # The technologies are deliberately not warmed here: the map never draws their icons
+    # (they live in the tech-tree UI, which fetches them from IconRegistry on demand).
     # The cover: we load its icons (the overlays of the forest and so on).
     for c_id in GameData.covers.keys():
         var c = GameData.covers[c_id]
@@ -378,6 +377,20 @@ func _cache_icon(icon_name: String):
     var tex := IconRegistry.get_texture(icon_name)
     if tex != null:
         icon_textures[icon_name] = tex
+
+# The texture of an icon, fetching it on demand if it was not preloaded. IconRegistry keeps
+# a shared lazy cache, so a first ask pays for the load and the next ones are free. This is
+# the fallback for any icon the map did not warm up (e.g. an improvement built later).
+func _icon_tex(icon_name: String) -> Texture2D:
+    if icon_name.is_empty():
+        return null
+    var tex: Texture2D = icon_textures.get(icon_name)
+    if tex != null:
+        return tex
+    tex = IconRegistry.get_texture(icon_name)
+    if tex != null:
+        icon_textures[icon_name] = tex
+    return tex
 
 func _draw():
     draw_calls += 1
@@ -453,15 +466,15 @@ func _draw():
 
     # PHASE 4: We draw the city at the end
     var city_center = HexUtils.hex_center(main_map.city_row, main_map.city_col, main_map.HEX_RADIUS)
-    if icon_textures.has("city"):
-        var tex = icon_textures["city"]
+    var city_tex := _icon_tex("city")
+    if city_tex != null:
         var icon_rect = Rect2(
             city_center.x - CITY_ICON_SIZE / 2.0,
             city_center.y - CITY_ICON_SIZE / 2.0,
             CITY_ICON_SIZE,
             CITY_ICON_SIZE
         )
-        draw_texture_rect(tex, icon_rect, false)
+        draw_texture_rect(city_tex, icon_rect, false)
     else:
         var city_vertices = HexUtils.hex_vertices(
             city_center.x, city_center.y, main_map.HEX_RADIUS
@@ -526,15 +539,15 @@ func _draw_hex(row: int, col: int):
             _append_hex_outline(vertices)
         return
 
-    if terrain_icon_name != "" and icon_textures.has(terrain_icon_name):
-        var tex = icon_textures[terrain_icon_name]
+    var terrain_tex := _icon_tex(terrain_icon_name)
+    if terrain_tex != null:
         var icon_rect = Rect2(
             center.x - TERRAIN_ICON_SIZE / 2.0,
             center.y - TERRAIN_ICON_SIZE / 2.0,
             TERRAIN_ICON_SIZE,
             TERRAIN_ICON_SIZE
         )
-        draw_texture_rect(tex, icon_rect, false)
+        draw_texture_rect(terrain_tex, icon_rect, false)
     else:
         if GameData.terrains.has(terrain):
             var t = GameData.terrains[terrain]
@@ -923,8 +936,8 @@ func _draw_cover_overlay(row: int, col: int, center: Vector2, vertices: PackedVe
 
     # The icon of the cover (if there is one) - a deterministic choice, so that it does not flicker.
     var icon_name = _pick_cover_icon(cover, row, col)
-    if icon_name != "" and icon_textures.has(icon_name):
-        var tex = icon_textures[icon_name]
+    var cover_tex := _icon_tex(icon_name)
+    if cover_tex != null:
         var icon_rect = Rect2(
             center.x - TERRAIN_ICON_SIZE / 2.0,
             center.y - TERRAIN_ICON_SIZE / 2.0,
@@ -932,7 +945,7 @@ func _draw_cover_overlay(row: int, col: int, center: Vector2, vertices: PackedVe
             TERRAIN_ICON_SIZE
         )
         # A cover icon is a complete hex tile, ground and walls included.
-        draw_texture_rect(tex, icon_rect, false)
+        draw_texture_rect(cover_tex, icon_rect, false)
     else:
         var c = cover.get("color", [0, 0, 0])
         draw_colored_polygon(vertices, Color(c[0] / 255.0, c[1] / 255.0, c[2] / 255.0))
@@ -1026,10 +1039,10 @@ func _draw_hex_overlays(row: int, col: int):
     if eff_res != "" and is_resource_visible:
         var res_data = GameData.raw_resources.get(eff_res, {})
         var res_icon = res_data.get("icon", "")
-        if res_icon != "" and icon_textures.has(res_icon):
-            var tex = icon_textures[res_icon]
+        var res_tex := _icon_tex(res_icon)
+        if res_tex != null:
             var icon_rect = Rect2(center.x - RESOURCE_ICON_SIZE / 2.0, center.y - RESOURCE_ICON_SIZE / 2.0, RESOURCE_ICON_SIZE, RESOURCE_ICON_SIZE)
-            draw_texture_rect(tex, icon_rect, false)
+            draw_texture_rect(res_tex, icon_rect, false)
         else:
             if res_data.has("color"):
                 var c = res_data["color"]
@@ -1039,8 +1052,8 @@ func _draw_hex_overlays(row: int, col: int):
     # If the resource is visible, but the technology for the construction of the improvement is not learned -
     # we draw the icon of the castle over the resource. As soon as the technology is learned,
     # the castle disappears (is_resource_locked_by_tech becomes false).
-    if is_resource_locked_by_tech and icon_textures.has("lock.png"):
-        var lock_tex = icon_textures["lock.png"]
+    var lock_tex := _icon_tex("lock.png")
+    if is_resource_locked_by_tech and lock_tex != null:
         var lock_size = RESOURCE_ICON_SIZE * 0.6
         var lock_rect = Rect2(
             center.x - lock_size / 2.0,
@@ -1130,9 +1143,10 @@ func _draw_hex_overlays(row: int, col: int):
     # of the player itself. The size is taken from town_manager, so that if desired it could easily be
     # to tweak. We draw only if the hex is NOT the hex of a city (a city is a separate
     # case in PHASE 4).
+    var town_tex := _icon_tex(TownManager.TOWN_ICON_NAME)
     if tile.get("has_town", false) \
             and not (row == main_map.city_row and col == main_map.city_col) \
-            and icon_textures.has(TownManager.TOWN_ICON_NAME):
+            and town_tex != null:
         # Is the hex revealed: in the Influence Ring or scouted by the scouts.
         var town_revealed: bool = in_influence or bool(tile.get("is_explored", false))
         # A revealed town - a full icon + a name. An unscouted one (the fog of war)
@@ -1140,7 +1154,6 @@ func _draw_hex_overlays(row: int, col: int):
         # of the Antiquity (current_era < 1) it is not shown at all - as before
         # in a separate pass for the towns beyond the limits of the Region.
         if town_revealed or main_map.current_era >= 1:
-            var town_tex = icon_textures[TownManager.TOWN_ICON_NAME]
             var town_rect = Rect2(
                 center.x - TownManager.TOWN_ICON_SIZE / 2.0,
                 center.y - TownManager.TOWN_ICON_SIZE / 2.0,
@@ -1206,10 +1219,7 @@ func get_improvement_icon_geometry(row: int, col: int) -> Dictionary:
         icon_size = RESOURCE_ICON_SIZE
         fallback_radius = RESOURCE_ICON_SIZE / 3.0
     var imp_data: Dictionary = GameData.improvements.get(tile.improvement, {})
-    var texture: Texture2D = null
-    var icon_name: String = imp_data.get("icon", "")
-    if icon_name != "" and icon_textures.has(icon_name):
-        texture = icon_textures[icon_name]
+    var texture: Texture2D = _icon_tex(str(imp_data.get("icon", "")))
     var color := Color.WHITE
     var has_color := false
     if imp_data.has("color"):
@@ -1243,10 +1253,7 @@ func get_second_layer_improvement_icon_geometry(row: int, col: int) -> Dictionar
     var icon_size: float = IMPROVEMENT_ICON_SIZE
     var fallback_radius: float = IMPROVEMENT_ICON_SIZE / 2.5
     var imp_data: Dictionary = GameData.improvements[imp_id]
-    var texture: Texture2D = null
-    var icon_name: String = imp_data.get("icon", "")
-    if icon_name != "" and icon_textures.has(icon_name):
-        texture = icon_textures[icon_name]
+    var texture: Texture2D = _icon_tex(str(imp_data.get("icon", "")))
     var color := Color.WHITE
     var has_color := false
     if imp_data.has("color"):
@@ -1461,11 +1468,12 @@ func _is_outpost_hex(row: int, col: int) -> bool:
 # as the drop of water and the trade badge, but it is an icon and not a procedural drawing:
 # the same flag stands in the list of the effects of the technology that opens outposts.
 func _draw_outpost_flag(center: Vector2) -> void:
-    if not icon_textures.has(OUTPOST_FLAG_ICON):
+    var flag_tex := _icon_tex(OUTPOST_FLAG_ICON)
+    if flag_tex == null:
         return
     var size := MARKER_ICON_RADIUS * 2.6
     var pos := center + Vector2(-main_map.HEX_RADIUS * 0.55, -main_map.HEX_RADIUS * 0.55)
-    draw_texture_rect(icon_textures[OUTPOST_FLAG_ICON],
+    draw_texture_rect(flag_tex,
             Rect2(pos.x - size / 2.0, pos.y - size / 2.0, size, size), false)
 
 # Returns the style of the highlighting of the chunk - {"fill": Color, "border": Color,

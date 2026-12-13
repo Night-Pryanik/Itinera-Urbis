@@ -26,7 +26,19 @@ reopened, or updated with new commits. The **Godot tests** check shows the
 result, and the workflow run provides a **godot-test-logs** artifact.
 
 The tests are headless scripts in `tests/`. The runner starts Godot itself and
-runs them in parallel:
+runs them in parallel.
+
+Before any headless run on a **fresh clone** — and after you add a new script
+with a `class_name` — import the project once. Without it there is no
+`.godot/` directory and no cache of the global classes: the autoloads are not
+instantiated, so the headless tests fail before they test anything, or with
+"Identifier not declared in the current scope":
+
+```
+godot --headless --path . --import
+```
+
+Then run the tests:
 
 ```
 python tools/run_tests.py            # the fast suite
@@ -41,14 +53,6 @@ A single test can also be run by hand:
 
 ```
 godot --headless --path . --script res://tests/test_road_building.gd
-```
-
-After you add a **new** script with a `class_name`, the cache of the global
-classes has to be rebuilt, otherwise the headless runs fail with "Identifier not
-declared in the current scope":
-
-```
-godot --headless --path . --import
 ```
 
 The JSON of the game data can be checked on its own:
