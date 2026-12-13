@@ -1,0 +1,46 @@
+{
+  // The greases that keep the moving parts of the town's machinery turning.
+  // They are finished workshop goods, not the oils and fats they are made of:
+  // a workshop renders the raw material into a grease that clings to an axle.
+  // The four kinds are split over three supply chains in
+  // data/consumption/consumption_profession.json: a universal ladder, a heavy one
+  // led by the bitumen grease, and a fine one shared with the sperm oil.
+  "resources": [
+    {
+      "id": "vegetable_lubricant",
+      "price": 12,
+      "name": "Vegetable Lubricant",
+      "description": "A simple grease boiled from [ref:products:vegetable_oil]. The [ref:professions:miller|miller] and the [ref:professions:oilmaker|oilmaker] use it to ease the turning of stones and press screws; it is cheap, but it thickens and turns sour with age.",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "oil_making"
+    },
+    {
+      "id": "tallow_lubricant",
+      "price": 16,
+      "name": "Tallow Grease",
+      "description": "Clarified [ref:products:tallow] worked into a grease that clings to gears and axles. It stands up to heavier loads than [ref:products:vegetable_lubricant] and is rendered in the same pans as [ref:products:tallow_candles|tallow candles].",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "candle_making"
+    },
+    {
+      "id": "bitumen_lubricant",
+      "price": 22,
+      "name": "Bitumen Grease",
+      "description": "A heavy grease blended from [ref:products:bitumen] in the [ref:buildings:tar_distillery|tar distillery]. It serves machinery that turns slowly under a great load, where a thinner grease would be squeezed out of the bearing.",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "tar_burning"
+    },
+    {
+      "id": "spermaceti_lubricant",
+      "price": 38,
+      "name": "Spermaceti Lubricant",
+      "description": "A clean, low-friction grease worked from the [ref:products:sperm_oil|oil] pressed out of [ref:products:spermaceti]. It costs more than [ref:products:tallow_lubricant|tallow grease], but fine mechanisms run longer and cooler on it, and it does not turn rancid in the store.",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "deep_sea_fishing"
+    }
+  ]
+}

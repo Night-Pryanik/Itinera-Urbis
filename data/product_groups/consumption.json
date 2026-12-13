@@ -303,6 +303,35 @@
       "id": "watches",
       "name": "Watches",
       "products": [ "watch", "luxury_watch" ]
+    },
+    {
+      // The everyday greases of the workshop: a cheap oil for the press, a fat grease
+      // for the gearing, and the clean spermaceti grease for the finer bench. Listed
+      // worst first; the consumption rule sets the bonus of each tier.
+      "id": "lubricants",
+      "name": "Universal Lubricants",
+      "products": [
+        "vegetable_lubricant",
+        "tallow_lubricant",
+        "spermaceti_lubricant"
+      ]
+    },
+    {
+      // Heavy, slow-moving machinery needs a grease that stays in the bearing under
+      // load. Bitumen grease is the heavy choice, tallow grease the weaker fallback
+      // while the pitch is scarce. The two tiers are set in the consumption rule.
+      "id": "heavy_lubricants",
+      "name": "Heavy Greases",
+      "products": [ "tallow_lubricant", "bitumen_lubricant" ]
+    },
+    {
+      // Fine mechanisms take a clean oil that does not gum the pivots. Sperm oil is the
+      // older, cheaper supply and the spermaceti grease is the finer tier, thickened
+      // from that same oil. Neither the bitumen grease nor the coarse fat grease belongs
+      // on a jeweler's lathe.
+      "id": "fine_lubricants",
+      "name": "Fine Lubricants",
+      "products": [ "sperm_oil", "spermaceti_lubricant" ]
     }
   ]
 }

@@ -221,6 +221,73 @@
       }
     },
     {
+      // The workshop greases keep the turning parts from wearing out: the oil press,
+      // the saw, the loom, the potter's wheel and the bench gearing. The three kinds
+      // make one ladder — the trade draws the best in stock and falls back to a cheaper
+      // one. The crude pitch grease is left to the heavy trades, which have machinery
+      // that would squeeze a thin oil out of the bearing.
+      "resource": "@lubricants",
+      "profession": [
+        "oilmaker",
+        "blacksmith",
+        "carpenter",
+        "furniture_maker",
+        "lumberjack",
+        "weaver",
+        "silk_maker",
+        "potter"
+      ],
+      "amount": 10,
+      "interval": 10,
+      "members": {
+        "vegetable_lubricant": { "production_bonus": 0.05 },
+        "tallow_lubricant": { "production_bonus": 0.10, "interval": 12 },
+        "spermaceti_lubricant": { "production_bonus": 0.20, "interval": 18 }
+      }
+    },
+    {
+      // Hoists, winches and slow machinery work under a load that drives a thin oil out
+      // of the bearing. Bitumen grease holds there; the fat grease is the weaker
+      // fallback until the pitch comes in. The bonus is higher than at the bench: a
+      // seized hoist costs a mine or a yard far more than a stiff tool.
+      "resource": "@heavy_lubricants",
+      "profession": [ "miner", "quarryman", "mason", "builder", "smelter" ],
+      "amount": 10,
+      "interval": 10,
+      "members": {
+        "tallow_lubricant": { "production_bonus": 0.10, "interval": 12 },
+        "bitumen_lubricant": { "production_bonus": 0.20, "interval": 15 }
+      }
+    },
+    {
+      // The powered mills turn under the weight of their stones, so the miller spends
+      // the same heavy greases as the other load-bearing trades. The hand mill is
+      // turned by hand and has no miller, so it takes no grease at all.
+      "resource": "@heavy_lubricants",
+      "profession": [ "miller" ],
+      "buildings": [ "animal_mill", "water_mill", "windmill" ],
+      "amount": 10,
+      "interval": 10,
+      "members": {
+        "tallow_lubricant": { "production_bonus": 0.10, "interval": 12 },
+        "bitumen_lubricant": { "production_bonus": 0.20, "interval": 15 }
+      }
+    },
+    {
+      // A jeweler's lathe and a watchmaker's pivots must not be gummed by pitch or
+      // coarse fat: they draw from a separate supply of sperm oil and spermaceti grease.
+      // It is a third chain, so the bonus adds to the precision instruments these
+      // trades already spend, and the bitumen grease never reaches their benches.
+      "resource": "@fine_lubricants",
+      "profession": [ "jeweler", "watchmaker" ],
+      "amount": 10,
+      "interval": 10,
+      "members": {
+        "sperm_oil": { "production_bonus": 0.10, "interval": 12 },
+        "spermaceti_lubricant": { "production_bonus": 0.20, "interval": 18 }
+      }
+    },
+    {
       // Glue holds the crafts of the shaped material and of the written word together: the
       // tanner glues the tanned hide, the carpenter and the furniture maker glue the timber,
       // the potter joins and finishes the fired clay, the paper and parchment makers size

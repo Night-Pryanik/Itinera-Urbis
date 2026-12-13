@@ -2364,6 +2364,12 @@ msgstr "Условие: доступ города к пресной воде"
 msgid "Requirements not met: "
 msgstr "Не выполнены требования: "
 
+msgid "Requires a harbor on this water body"
+msgstr "Требуется гавань на этом водоёме"
+
+msgid "Requires technology: %s"
+msgstr "Требуется технология: %s"
+
 msgid "Requires the \"Canals\" technology"
 msgstr "Нужна технология «Каналы»"
 
@@ -2573,6 +2579,9 @@ msgstr "Разведка отменена"
 
 msgid "Scouting complete! %s"
 msgstr "Разведка завершена! %s"
+
+msgid "Scouting deep sea requires the technology Navigation"
+msgstr "Разведка глубокого моря требует технологии «Навигация»"
 
 msgid "Scouts sent... (%d coins paid from the treasury)"
 msgstr "Разведчики отправлены... (оплачено %d монет из казны)"
@@ -4749,6 +4758,10 @@ msgid "Volcano"
 msgstr "вулкан"
 
 msgctxt "craft_extra_kinds.name"
+msgid "Baleen"
+msgstr "Китовый ус"
+
+msgctxt "craft_extra_kinds.name"
 msgid "Dyes"
 msgstr "Красители"
 
@@ -4817,6 +4830,10 @@ msgid "Binds sheets of parchment or paper with leather and glue into a book."
 msgstr "Связывает листы пергамента или бумаги кожей и клеем в книгу."
 
 msgctxt "crafts.description"
+msgid "Blends [ref:products:bitumen] into a heavy grease for loaded machinery."
+msgstr "Смешивает [ref:products:bitumen|битум] до состояния тяжёлой смазки для нагруженных механизмов."
+
+msgctxt "crafts.description"
 msgid "Blends the city's signature essence into the perfume the world asks for by name."
 msgstr "Смешивает фирменную эссенцию города в духи, которые мир спрашивает по имени."
 
@@ -4827,6 +4844,14 @@ msgstr "Выдувает бутылки из расплавленного сте
 msgctxt "crafts.description"
 msgid "Blows sturdy bottles from potash-lime forest glass."
 msgstr "Выдувает прочные бутылки из поташно-известкового лесного стекла."
+
+msgctxt "crafts.description"
+msgid "Boils [ref:products:seaweed|seaweed], strains the liquor and dries the gel into flakes of [ref:products:agar|agar-agar]."
+msgstr "Кипятит [ref:products:seaweed|водоросли], отстаивает золу и высушивает желе до хлопьев [ref:products:agar|агара-агара]."
+
+msgctxt "crafts.description"
+msgid "Boils [ref:products:vegetable_oil] down into a simple grease for presses and millstones."
+msgstr "Вываривает [ref:products:vegetable_oil|растительное масло] до простой смазки для прессов и жерновов."
 
 msgctxt "crafts.description"
 msgid "Boils a sweet juice down to sugar."
@@ -4947,6 +4972,10 @@ msgstr "Отливает и выковывает из металла гонги,
 msgctxt "crafts.description"
 msgid "Casts molten iron into thick-walled cauldrons, kettles and skillets."
 msgstr "Отливает из расплавленного чугуна толстостенные котлы, котелки и сковороды."
+
+msgctxt "crafts.description"
+msgid "Clarifies [ref:products:tallow] into a grease for gears and axles."
+msgstr "Очищает [ref:products:tallow|сало] и превращает его в смазку для шестерён и осей."
 
 msgctxt "crafts.description"
 msgid "Combles and spins the fleece of the city into the softest cloth a town will ask for."
@@ -5569,6 +5598,10 @@ msgid "Models and fires ocarinas and clay whistles."
 msgstr "Лепит и обжигает окарины и глиняные свистульки."
 
 msgctxt "crafts.description"
+msgid "Moulds [ref:products:spermaceti] into bright [ref:products:spermaceti_candles|candles]."
+msgstr "Отливает яркие [ref:products:spermaceti_candles|свечи] из [ref:products:spermaceti|спермацета]."
+
+msgctxt "crafts.description"
 msgid "Moulds clean beeswax around braided wicks into bright, smokeless candles."
 msgstr "Отливает чистый пчелиный воск вокруг плетёных фитилей в яркие бездымные свечи."
 
@@ -5647,6 +5680,10 @@ msgstr "Распиливает древесину на доски для стр�
 msgctxt "crafts.description"
 msgid "Scribes and scholars turn written material into knowledge that speeds up technology research."
 msgstr "Переписчики и учёные превращают письменные материалы в знания, ускоряющие исследования технологий"
+
+msgctxt "crafts.description"
+msgid "Separates liquid [ref:products:sperm_oil] from [ref:products:spermaceti]."
+msgstr "Отделяет жидкое [ref:products:sperm_oil|спермацетовое масло] от [ref:products:spermaceti|спермацета]."
 
 msgctxt "crafts.description"
 msgid "Sets gems into the city's filigree jewelry."
@@ -5789,6 +5826,10 @@ msgid "The tax collectors tally the citizens and carry the dues into the treasur
 msgstr "Сборщики податей считают горожан и относят собранное в казну."
 
 msgctxt "crafts.description"
+msgid "Thickens the [ref:products:sperm_oil] pressed from [ref:products:spermaceti] into a clean grease for fine machinery."
+msgstr "Сгущает [ref:products:sperm_oil|масло], отжатое из [ref:products:spermaceti|спермацета], в чистую смазку для точных механизмов."
+
+msgctxt "crafts.description"
 msgid "This slot produces nothing."
 msgstr "Слот не производит ничего"
 
@@ -5865,6 +5906,10 @@ msgid "Weaves the city's finest cloth into cloth known by its name."
 msgstr "Ткёт лучшую ткань города в полотно, известное по его имени."
 
 msgctxt "crafts.name"
+msgid "Agar-Agar"
+msgstr "Агар-агар"
+
+msgctxt "crafts.name"
 msgid "Agarwood Oil"
 msgstr "Агаровое масло"
 
@@ -5939,6 +5984,10 @@ msgstr "Говядина"
 msgctxt "crafts.name"
 msgid "Beer"
 msgstr "Пиво"
+
+msgctxt "crafts.name"
+msgid "Bitumen Grease"
+msgstr "Битумная смазка"
 
 msgctxt "crafts.name"
 msgid "Book"
@@ -6845,6 +6894,18 @@ msgid "Spectacles"
 msgstr "Очки"
 
 msgctxt "crafts.name"
+msgid "Spermaceti Candles"
+msgstr "Спермацетовые свечи"
+
+msgctxt "crafts.name"
+msgid "Spermaceti Lubricant"
+msgstr "Спермацетовая смазка"
+
+msgctxt "crafts.name"
+msgid "Spermaceti Oil"
+msgstr "Спермацетовое масло"
+
+msgctxt "crafts.name"
 msgid "Steel"
 msgstr "Сталь"
 
@@ -6921,6 +6982,10 @@ msgid "Tallow Candles"
 msgstr "Сальные свечи"
 
 msgctxt "crafts.name"
+msgid "Tallow Grease"
+msgstr "Жировая смазка"
+
+msgctxt "crafts.name"
 msgid "Tar"
 msgstr "Смола"
 
@@ -6979,6 +7044,10 @@ msgstr "Ультрамарин"
 msgctxt "crafts.name"
 msgid "Varnish"
 msgstr "Лак"
+
+msgctxt "crafts.name"
+msgid "Vegetable Lubricant"
+msgstr "Растительная смазка"
 
 msgctxt "crafts.name"
 msgid "Vegetable Oil"
@@ -7249,6 +7318,10 @@ msgid "Poultry"
 msgstr "Домашняя птица"
 
 msgctxt "groups.name"
+msgid "Seaweeds"
+msgstr "Водоросли"
+
+msgctxt "groups.name"
 msgid "Spices"
 msgstr "Пряности"
 
@@ -7355,6 +7428,10 @@ msgstr "Смолу и пек знали всюду, где росли хвойн
 msgctxt "improvements.flavor"
 msgid "The first mines followed veins visible at the surface; deeper workings waited on timber supports, drainage and reliable lighting. Knowledge of rock and ore passed from master to apprentice in every mining region, from the Andes to the Urals and the hills of East Asia. A mine is where that knowledge becomes a lasting source of metal."
 msgstr "Первые шахты шли по жилам, видимым на поверхности; глубокие выработки ждали деревянной крепи, водоотвода и надёжного освещения. Знание породы и руды передавалось от мастера к ученику в каждом горнодобывающем краю — от Анд до Урала и холмов Восточной Азии. Шахта делает это знание постоянным источником металла."
+
+msgctxt "improvements.flavor"
+msgid "The fleet works the distant sea from a sheltered harbor."
+msgstr "Флот ведёт промысел в открытом море, выходя из защищённой гавани."
 
 msgctxt "improvements.flavor"
 msgid "Where a mineral spring rises, a town can either draw its water or build baths around it and make it a place of rest. The resort turns the spring into entertainment: guests bathe, rest and gather, and the healer tends the baths. It is the other way to use the spring, in place of a catchment."
@@ -7467,6 +7544,10 @@ msgstr "Смоляная яма"
 msgctxt "improvements.name"
 msgid "Vineyard"
 msgstr "Виноградник"
+
+msgctxt "improvements.name"
+msgid "Whaling Boats"
+msgstr "Китобойные суда"
 
 msgctxt "improvements.name"
 msgid "Woodcutter's Camp"
@@ -7665,6 +7746,10 @@ msgid "Enamel Oxides"
 msgstr "Оксиды для эмали"
 
 msgctxt "product_groups.name"
+msgid "Fine Lubricants"
+msgstr "Смазки для точных работ"
+
+msgctxt "product_groups.name"
 msgid "Fluxes"
 msgstr "Флюсы"
 
@@ -7703,6 +7788,10 @@ msgstr "Зерно и бобы"
 msgctxt "product_groups.name"
 msgid "Gums"
 msgstr "Камеди"
+
+msgctxt "product_groups.name"
+msgid "Heavy Greases"
+msgstr "Густые смазки"
 
 msgctxt "product_groups.name"
 msgid "Instruments"
@@ -7847,6 +7936,10 @@ msgstr "Тессеры"
 msgctxt "product_groups.name"
 msgid "Textile Crops"
 msgstr "Текстильные культуры"
+
+msgctxt "product_groups.name"
+msgid "Universal Lubricants"
+msgstr "Универсальные смазки"
 
 msgctxt "product_groups.name"
 msgid "Vessels"
@@ -8673,6 +8766,10 @@ msgid "A bound volume of many leaves."
 msgstr "Переплетённый том из множества листов."
 
 msgctxt "resources.description"
+msgid "A clean, low-friction grease worked from the [ref:products:sperm_oil|oil] pressed out of [ref:products:spermaceti]. It costs more than [ref:products:tallow_lubricant|tallow grease], but fine mechanisms run longer and cooler on it, and it does not turn rancid in the store."
+msgstr "Чистая смазка с низким трением, приготовленная из [ref:products:sperm_oil|масла], отжатого из [ref:products:spermaceti|спермацета]. Она дороже, чем [ref:products:tallow_lubricant|жировая смазка], но точные механизмы на ней работают дольше и не греются, и она не прогоркает при хранении."
+
+msgctxt "resources.description"
 msgid "A common sedimentary stone; it burns to lime for mortar and plaster."
 msgstr "Обычный осадочный камень; обжигается в известь для раствора и штукатурки."
 
@@ -8711,6 +8808,14 @@ msgstr "Тонкий полупрозрачный гипс, вырезаемый
 msgctxt "resources.description"
 msgid "A fragrant spirit of the perfumer's still."
 msgstr "Ароматный спирт перегонного куба парфюмера."
+
+msgctxt "resources.description"
+msgid "A fragrant substance produced by some sperm whales."
+msgstr "Душистое вещество, образующееся у некоторых кашалотов."
+
+msgctxt "resources.description"
+msgid "A gelling and thickening agent boiled from [ref:products:seaweed|seaweed] and dried into flakes. A little sets liquids into a firm jelly; the confectioner uses it for jellies, the dyer for a paste that will not run, and the paper maker to keep the fillers in the sheet."
+msgstr "Желирующий и загустительный агент, получаемый из [ref:products:seaweed|водорослей] путём кипячения и высушивания в хлопья. Немного — и жидкость застывает в крепкое желе; кондитер использует его для желе, красильщик — для пасты, которая не будет текть, а бумагопечатник — чтобы удерживать наполнитель в листе."
 
 msgctxt "resources.description"
 msgid "A gemstone that plays with the light."
@@ -8775,6 +8880,10 @@ msgstr "Выносливый злак каши и корма."
 msgctxt "resources.description"
 msgid "A hardy grain, the malt of beer and a breadcorn."
 msgstr "Выносливый злак, солод пива и хлебное зерно."
+
+msgctxt "resources.description"
+msgid "A heavy grease blended from [ref:products:bitumen] in the [ref:buildings:tar_distillery|tar distillery]. It serves machinery that turns slowly under a great load, where a thinner grease would be squeezed out of the bearing."
+msgstr "Тяжёлая смазка, приготовляемая из [ref:products:bitumen|битума] в [ref:buildings:tar_distillery|дегтярне]. Она служит механизмам, которые вращаются медленно под большой нагрузкой, где более жидкая смазка выдавливалась бы из подшипника."
 
 msgctxt "resources.description"
 msgid "A hydrated silica gem that flashes the colors of the rainbow."
@@ -8861,6 +8970,10 @@ msgid "A silvery-blue ornamental stone, cut and polished for adornment."
 msgstr "Серебристо-синий поделочный камень, режется и шлифуется для украшений."
 
 msgctxt "resources.description"
+msgid "A simple grease boiled from [ref:products:vegetable_oil]. The [ref:professions:miller|miller] and the [ref:professions:oilmaker|oilmaker] use it to ease the turning of stones and press screws; it is cheap, but it thickens and turns sour with age."
+msgstr "Простая смазка, вываренная из [ref:products:vegetable_oil|растительного масла]. [ref:professions:miller|Мельник] и [ref:professions:oilmaker|маслобой] применяют её, чтобы облегчить вращение жерновов и винтов пресса; она дешева, но со временем густеет и киснет."
+
+msgctxt "resources.description"
 msgid "A soft stone for vessels and moulds."
 msgstr "Мягкий камень для сосудов и форм."
 
@@ -8907,6 +9020,10 @@ msgstr "Жила серебряной руды, добываемая для мо
 msgctxt "resources.description"
 msgid "A violet quartz gemstone of the hills."
 msgstr "Фиолетовый кварцевый самоцвет холмов."
+
+msgctxt "resources.description"
+msgid "A waxy substance from sperm whales."
+msgstr "Воскообразное вещество кашалотов."
 
 msgctxt "resources.description"
 msgid "A wild ox of the tropics, domesticated for milk and beef."
@@ -9053,6 +9170,10 @@ msgid "Brass tools are the bright alloy of copper and zinc, and their making is 
 msgstr "Латунные инструменты — из яркого сплава меди и цинка, и их изготовление — фокус химии, а не жара. Цинк не выплавляется из своей руды, поэтому его приходится вгонять в медь паром: кузнец запечатывает металл и каламин в тигле, нагревает их в углях и позволяет цинку вползти в медь тонкой пылью. Результат — металл чистого жёлтого цвета, который не ржавеет во влажном воздухе, хранит полировку там, где медь позеленела бы и почернела, и чисто заливается в форму. Он мягче бронзы и держит лезвие лишь умеренно, но его можно отливать большими партиями, где каждая деталь должна быть одинаковой.\n\nРимляне знали латунь как аурихалк, и сплав встречается в их монетах, фурнитуре и светильниках, сделанных из каламина восточного Средиземноморья и цинка, спускаемого с рудников восточных гор. Средневековые мастерские исламского мира пронесли искусство цементации через Персию и Северную Африку, и каламиновые холмы Анатолии и Альп века снабжали эту торговлю. В раннее Новое время немецкие и нидерландские мастерские усовершенствовали способ, отливая латунь в чернильницы, люстры и органные трубы новых городов, пока в восемнадцатом веке латунщики Англии и Франции не снабжали целые флоты фурнитурой и приборами.\n\nВ городе каламин добывают в [ref:improvements:mine|шахте] как [ref:products:calamine_ore|каламиновую руду], а [ref:buildings:smelter|плавильня] цементирует его в медь под властью [ref:technologies:brass_working|латунного дела]. [ref:buildings:forge|кузница] и [ref:buildings:smithing_workshop|кузнечная мастерская] отливают [ref:products:brass|латунь] в [ref:products:brass_tools|латунные инструменты]: лемехи, мотыги, кувалды, наковальни и фурнитуру для сырых мест рудника и карьера. Формы хранит [ref:professions:blacksmith|кузнец], а разницу замечает [ref:professions:quarryman|каменотёс]."
 
 msgctxt "resources.description"
+msgid "Bright candles moulded from [ref:products:spermaceti]."
+msgstr "Яркие свечи, отлитые из [ref:products:spermaceti|спермацета]."
+
+msgctxt "resources.description"
 msgid "Bronze is not a metal of the ground but a metal made in the crucible: copper with tin in it, in the older proportions about nine parts of copper to one of tin, though antimony or arsenic could take the tin's place. The alloy is harder than either of its metals and far tougher than the copper alone, and it melts more easily, and it takes a polish that keeps the edge of the tool. Its colour is warmer and browner than the grey of iron, and the cast surface holds the finest detail of a mould.\n\nBronze named the third age of the world, and the metal earned the name: the axes, the spearheads and the ornaments of the third millennium before the common era are bronze far more often than copper, and the alloy spread with the trade of the metal that made it. It was carried across the seas of the Aegean and the Indus and the rivers of the Chinese south, and it was worked wherever there were furnaces hot enough to melt it. As the craft grew the alloy changed: the tin bronze of the first great ages gave way in part to the arsenical and antimony bronzes, and later to a metal that mixed all three at once.\n\nIn the town the alloy is melted in the [ref:buildings:smelter] by the [ref:professions:smelter|smelter worker], who joins [ref:products:copper] with [ref:products:tin], or with [ref:products:antimony] or [ref:products:arsenic] in its place. The [ref:buildings:forge] and the [ref:buildings:smithing_workshop] beat it into the [ref:products:bronze_tools] and the [ref:products:bronze_weapons], the [ref:buildings:jeweler_house] casts it into [ref:products:bronze_jewelry] and polishes the [ref:products:bronze_mirror], and the [ref:buildings:instrument_workshop] engraves the [ref:products:bronze_precision_instruments] that the musicians and the scholars use."
 msgstr "Бронза — не металл из земли, а металл, созданный в тигле: медь с оловом, в древних пропорциях примерно девять частей меди на одну часть олова, хотя место олова могли занять сурьма или мышьяк. Сплав твёрже любого из своих металлов и куда прочнее одной меди, плавится легче и принимает полировку, сохраняющую лезвие инструмента. Цвет его теплее и бурее серого железа, а литая поверхность держит тончайшую деталь формы.\n\nБронза дала имя третьему веку мира, и металл это имя заслужил: топоры, наконечники копий и украшения третьего тысячелетия до нашей эры — бронзовые гораздо чаще, чем медные, и сплав распространялся вместе с торговлей металлом, который его создавал. Его везли через моря Эгейды и Инда и по рекам китайского юга, и его обрабатывали всюду, где были печи, достаточно горячие, чтобы его расплавить. По мере роста ремесла менялся и сплав: оловянная бронза первых великих веков отчасти уступила место мышьяковистой и сурьмяной бронзе, а позже — металлу, смешивавшему все три сразу.\n\nВ городе сплав плавят в [ref:buildings:smelter] [ref:professions:smelter|плавильщик], соединяя [ref:products:copper] с [ref:products:tin] или, вместо него, с [ref:products:antimony] или [ref:products:arsenic]. [ref:buildings:forge] и [ref:buildings:smithing_workshop] выковывают из него [ref:products:bronze_tools] и [ref:products:bronze_weapons], [ref:buildings:jeweler_house] отливает [ref:products:bronze_jewelry] и полирует [ref:products:bronze_mirror], а [ref:buildings:instrument_workshop] гравирует [ref:products:bronze_precision_instruments], которыми пользуются музыканты и учёные."
 
@@ -9147,6 +9268,10 @@ msgstr "Киноварь — алая руда ртути, и никакой д�
 msgctxt "resources.description"
 msgid "Cinnamon of the tropical forest, the spice of the rolled bark."
 msgstr "Корица тропического леса — пряность свёрнутой коры."
+
+msgctxt "resources.description"
+msgid "Clarified [ref:products:tallow] worked into a grease that clings to gears and axles. It stands up to heavier loads than [ref:products:vegetable_lubricant] and is rendered in the same pans as [ref:products:tallow_candles|tallow candles]."
+msgstr "Очищенный [ref:products:tallow|жир], переработанный в смазку, которая держится на шестернях и осях. Она выдерживает большие нагрузки, чем [ref:products:vegetable_lubricant|растительная смазка], и вытапливается в тех же котлах, что и [ref:products:tallow_candles|сальные свечи]."
 
 msgctxt "resources.description"
 msgid "Clay is the commonest earth on the surface of the ground: a soft, sticky grey or buff material that smells of the ground after rain and dries to a hard pale crust in the sun. It is born of the decay of rock, of feldspar ground down into minute plates that make it plastic when wet and brittle when dry. It is dug from the bank of a river or from a pit in the flat country, cut out in blocks with the spade, and kneaded with water, with sand and often with chopped straw or dung, to keep it from cracking as it dries.\n\nThe shaping of clay is as old as the making of pots, and the earliest fired vessels of the Neolithic tell us that the craft was already settled in East Asia, in Africa and in the Near East before history began to be written down. The Nile gave Egypt a clay without equal for brick and for the vessels that carried grain and oil down the river, and the potters of the Greek and Roman towns worked near the great kilns that fired their amphorae by the thousand. In the Far East the demand for a white, hard and non-porous body pushed the potters towards another clay and hotter kilns, and the glazed wares of Jingdezhen became the porcelain that Europe later copied and bought.\n\nIn the town the clay is dug from the [ref:improvements:clay_pit|clay pit], and the [ref:professions:clay_digger|clay digger] knows which bed will hold and which will crack. It is prepared and turned in the [ref:buildings:potter_house|Potter's House] and the [ref:buildings:pottery_workshop|Pottery Workshop] by the [ref:professions:potter|potter], and fired into [ref:products:pottery|pottery] and into the finer [ref:products:fine_ceramics|fine ceramics]. The [ref:buildings:art_workshop|Art Workshop] models with it, the [ref:buildings:chemical_workshop|Chemical Workshop] and the [ref:buildings:alchemist_house|Alchemist's House] need it for their crucibles, and the [ref:buildings:instrument_workshop|Musical Instrument Workshop] for its clay pipes. For the keeping of accounts there is the [ref:products:clay_tablets|clay tablet]."
@@ -9325,6 +9450,10 @@ msgid "Ebony is the black heartwood of the ebonias, chiefly the genus Diospyros,
 msgstr "Эбеновое дерево — чёрная ядровая древесина эбеновых, главным образом рода Diospyros, и лучшее из неё приходит из Африки и с индийских побережий. Дерево красиво, с бледно-серым стволом и кроной тёмных листьев, и его древесина цвета семени плода: ровная чернота, уходящая глубоко в ствол и гаснущая до серовато-коричневого лишь в тонкой внешней заболони. Это самая плотная древесина, какую знает большинство краёв, столь тяжёлая, что малый блок её тонет в воде, и достаточно твёрдая, чтобы принимать тончайшую полировку и держать кромку, какой не может ни одна более мягкая древесина.\n\nЭбеновое дерево несли торговлей с древнейших времён, потому что оно росло там, где росло, и нигде больше рядом с мастерскими, которые в нём нуждались. Эбеновое дерево африканского побережья шло из внутренних лесов в порты Средиземноморья, а оттуда к инструментальным мастерам, токарям и шкафным мастерам, и служило для грифов и клавиш клавесинов, гребней, шкатулок, шахматных фигур и инкрустационных панелей европейского шкафа. Индийское эбеновое дерево шло в мастерские Моголов и Декана, которые делали из него инкрустацию и точёные вещи, а народы малайского мира и островов имели свои чёрные древесины для тех же целей. Само слово странствовало вместе с древесиной — заимствование, переданное по путям средиземноморской торговли задолго до того, как древесина стала обычна в мастерских севера.\n\nВ городе эбеновое дерево валят в [ref:improvements:lumberjack_hut|лагере дровосеков] [ref:professions:lumberjack|дровосеки]. [ref:buildings:furniture_maker_house|дом мебельщика] берёт его среди [ref:products:luxury_furniture|тонкой мебели] [ref:professions:furniture_maker|мебельщика], а [ref:buildings:carpenter_workshop|мастерская плотника] инкрустирует его в панели, которые делает [ref:professions:carpenter|плотник]. Чёрная древесина бережётся только для тончайшей работы."
 
 msgctxt "resources.description"
+msgid "Edible red algae of the shallow sea. The fronds are gathered by the [ref:professions:fisherman|fisherman] from the [ref:improvements:fishing_boats|fishing boats] and eaten fresh or dried; the same harvest is the raw material of [ref:products:agar|agar-agar]."
+msgstr "Съедобные красные водоросли мелкого моря. Листья собирает [ref:professions:fisherman|рыбак] на [ref:improvements:fishing_boats|рыболовных лодках] и едят их свежими или сушат; тот же сбор — сырьё для [ref:products:agar|агар-агара]."
+
+msgctxt "resources.description"
 msgid "Emery is a rock rather than a mineral: a dark grey-brown stone in which grains of corundum, the hardest of the common minerals, are bound in an iron-stained matrix. It is the alumina of the rock that gives the stone its bite, and the grains are what do the work, so emery is judged by its grit and not by its colour. It forms where alumina-rich rock has been altered by heat and pressure, and it comes to the surface in the hills and mountains, where the outcrop shows as a dark band against the paler rock around it.\n\nIts use is as old as the polishing of metal and stone, and the oldest emery was not a quarry product but a beach product, a heavy black sand the smiths of the eastern Mediterranean gathered from the shore. The workshops of Egypt and Mesopotamia ground it on stone blocks to dress the harder stones and to give metal its finish, and the gem cutters of the Indus valley and of the classical world knew it as the stone that cut every stone but the diamond. The Greeks and the Romans used it in their workshops, the medieval armourers polished their steel with it, and in the modern workshops it became the grinding wheel, the emery paper and the lap that brings a blade to a true edge.\n\nIn the town emery is won from the [ref:improvements:quarry|quarry] and kept as the abrasive of the trades that smooth a surface: the [ref:professions:mason|mason] dresses his stone with it, the [ref:professions:jeweler|jeweler] brings a setting to its polish, and the [ref:professions:glassmaker|glassmaker] uses it on the cut edge of a finished vessel. Crushed and graded, it is the grit that works between the hands and the material, and a steady supply from the quarry keeps the polishers at work."
 msgstr "Наждак — скорее горная порода, чем минерал: тёмный серо-коричневый камень, в котором зёрна корунда, самого твёрдого из обычных минералов, связаны в окисленной железом массе. Именно глинозём породы даёт камню хватку, а работают зёрна, поэтому наждак ценят по зернистости, а не по цвету. Он образуется там, где богатая глинозёмом порода изменена жаром и давлением, и выходит на поверхность в холмах и горах, где выход породы виден тёмной полосой на фоне более бледного камня вокруг.\n\nЕго применение старо, как полировка металла и камня, и древнейший наждак был не карьерным продуктом, а пляжным — тяжёлым чёрным песком, который кузнецы восточного Средиземноморья собирали с берега. Мастерские Египта и Месопотамии растирали его на каменных брусках, чтобы обрабатывать более твёрдые камни и придавать металлу отделку, а гранильщики самоцветов долины Инда и классического мира знали его как камень, который режет любой камень, кроме алмаза. Греки и римляне использовали его в своих мастерских, средневековые оружейники полировали им сталь, а в современных мастерских он стал шлифовальным кругом, наждачной бумагой и притирочным диском, доводящим клинок до истинного лезвия.\n\nВ городе наждак добывают в [ref:improvements:quarry|каменоломне] и держат как абразив ремёсел, сглаживающих поверхность: [ref:professions:mason|каменщик] обрабатывает им свой камень, [ref:professions:jeweler|ювелир] доводит оправу до полировки, а [ref:professions:glassmaker|стеклодей] применяет его на срезе готового сосуда. Раздробленный и рассеянный по сортам, он — то зерно, что работает между рукой и материалом, а верный приток из карьера держит полировщиков при деле."
 
@@ -9363,6 +9492,10 @@ msgstr "Лён — это лубяное волокно Linum usitatissimum, с�
 msgctxt "resources.description"
 msgid "Flax of the cool plains, the fibre of linen and the seed of linseed oil."
 msgstr "Лён прохладных равнин — волокно льняного полотна и семя льняного масла."
+
+msgctxt "resources.description"
+msgid "Flexible plates from baleen whales."
+msgstr "Гибкие пластины усатых китов."
 
 msgctxt "resources.description"
 msgid "Flour is the meal of the grain, ground fine enough to be sifted. It is a pale grey or buff powder, dry and slightly sweet, with the bran and the germ taken out by the sifter; the darker flour that keeps them is the meal of the country, while the white flour of the town is the part ground twice and passed through the fine cloth sieve. Flour has no smell of its own when fresh, but it takes up the smell of the bakehouse within a day of the grinding.\n\nGrinding was the first step of the making of bread, and for a long time it was done at home between two stones, the saddle quern, before the rise of the watermill in the late Roman period and the windmill, which the Persian and Chinese millwrights had built in their own forms. The dressed stone mill of the medieval and early modern town, with its furrows and its rounds, ground a city its flour and gave the miller a position of consequence, since no baker could work without him. The nineteenth century brought the roller mill, which crushed the grain between smooth rollers instead of grinding it, so that the meal of the machine could be sifted finer than the meal of the stone.\n\nIn the town the grain is ground in the [ref:buildings:hand_mill|Hand Mill], the [ref:buildings:animal_mill|Animal Mill], the [ref:buildings:water_mill|Water Mill] or the [ref:buildings:windmill|Windmill], and the [ref:professions:miller|miller] chooses the stone and the sifters as carefully as the baker chooses his flour. The [ref:buildings:bakery|Bakery] turns it with water, salt and yeast into [ref:products:bread|bread], and the [ref:buildings:confectioner_house|Confectioner's House] works the finer sorts into [ref:products:sweets|sweets], among them the marzipan that carries the name of the town, [ref:products:branded_sweets|the branded sweets]."
@@ -9625,6 +9758,10 @@ msgid "Mead is a fermented drink of honey and water. The honey is the whole of i
 msgstr "Мёд — это перебродивший напиток из мёда и воды. Мёд составляет всю его сладость, а брожение — обычное ремесленное дело, то самое, что превращает сусло солода в пиво, а виноградное сусло — в вино; отличает мёд материал — мёд улья, который несёт собственный едва уловимый аромат цветов и воска.\n\nМёд — древнейший из перебродивших напитков севера и степи. Где мёдный сбор был богат, его пили молодым, а не выдержанным, и народы леса и пастбищ хранили это ремесло, покуда держали ульи; напиток носили в бурдюке и деревянном сосуде, а свадьбу и пир судили по его крепости. Пчёлы были достоянием леса и пастбища, а пасека была тем единственным улучшением, которое могло сделать деревню богатой без собственного поля.\n\nМёд приходит с [ref:improvements:beehive|пасеки] и достигает [ref:buildings:brewer_house|дома пивовара] или [ref:buildings:fermentation_workshop|мастерской брожения], где [ref:professions:brewer|пивовар] разводит его водой и сбраживает в [ref:products:mead|мёд]. Хранитель ульев — [ref:professions:beekeeper|пчеловод], а напиток, который перегонные кубы [ref:buildings:distillery|винокурни] извлекают из него, — это [ref:products:honey_spirit|медовый спирт]."
 
 msgctxt "resources.description"
+msgid "Meat from the open sea."
+msgstr "Мясо обитателей открытого моря."
+
+msgctxt "resources.description"
 msgid "Mercury is the only metal that is liquid at the ordinary temperature of the air, and it was for that reason mistaken for a spirit rather than a substance. It is a silver, quick, heavy liquid that runs over the palm and gathers into a bead, and it does not wet a clean surface at all. It is won from the ore of cinnabar, the red sulphide, by roasting the ore in a retort and catching the vapour that rises from it as a bright metal.\n\nThe ore was worked from the Almadén of the Iberian mountains and from Idrija in the Alps of Carniola, where the mine was the property of the empire and its output the business of the state. The metal was used first for the ore itself: quicksilver dissolves gold and silver out of their ores and leaves them behind when it is driven off, a method the old world used for silver and the Spanish later used for gold. It was also used to gild, a film of the metal laid on a plate and driven off with heat leaving a surface of gold. In the East the Chinese workshops worked cinnabar and mercury in their own way, and the mercury of the Han and later ages travelled westward as a metal and as a medicine.\n\nIn the town the [ref:buildings:alchemist_house] and the [ref:buildings:chemical_workshop] roast the [ref:products:cinnabar_ore] and condense the vapour into [ref:products:mercury|mercury], the work of the [ref:professions:alchemist|alchemist]. The [ref:buildings:glassmaker_house] uses it to back the [ref:products:glass_mirror] with an amalgam of mercury and tin, and the smelter and the [ref:buildings:jeweler_house] use it to recover precious metal from ore and to gild the finished ornament."
 msgstr "Ртуть — единственный металл, жидкий при обычной температуре воздуха, и из-за этого её принимали за дух, а не за вещество. Это серебристая, подвижная, тяжёлая жидкость, которая растекается по ладони и собирается в шарик и вовсе не смачивает чистую поверхность. Её получают из руды киновари, красного сульфида, обжигая руду в реторте и улавливая поднимающийся из неё пар как блестящий металл.\n\nРуду добывали в Альмадене Иберийских гор и в Идрии в Альпах Крайны, где рудник был собственностью империи, а его продукция — делом государства. Металл сначала использовали ради самой руды: ртуть растворяет золото и серебро из их руд и оставляет их, когда её отгоняют, — метод, которым древний мир пользовался для серебра, а испанцы позже для золота. Её использовали и для позолоты: плёнку металла наносили на пластину и отгоняли жаром, оставляя поверхность из золота. На Востоке китайские мастерские по-своему работали с киноварью и ртутью, и ртуть эпохи Хань и поздних веков путешествовала на запад как металл и как лекарство.\n\nВ городе [ref:buildings:alchemist_house] и [ref:buildings:chemical_workshop] обжигают [ref:products:cinnabar_ore] и конденсируют пар в [ref:products:mercury|ртуть] — труд [ref:professions:alchemist|алхимика]. [ref:buildings:glassmaker_house] использует её, чтобы покрыть оборотную сторону [ref:products:glass_mirror] амальгамой ртути и олова, а плавильня и [ref:buildings:jeweler_house] употребляют её, чтобы извлекать благородный металл из руды и золотить готовое украшение."
 
@@ -9711,6 +9848,14 @@ msgstr "Обсидиан — вулканическое стекло: пород
 msgctxt "resources.description"
 msgid "Oca of the cool highlands, a colorful tuber of the mountain farm."
 msgstr "Ока прохладных высокогорий — цветной клубень горной фермы."
+
+msgctxt "resources.description"
+msgid "Oil rendered from whale blubber."
+msgstr "Жир, вытопленный из китового сала."
+
+msgctxt "resources.description"
+msgid "Oil separated from [ref:products:spermaceti]."
+msgstr "Масло, выделенное из [ref:products:spermaceti|спермацета]."
 
 msgctxt "resources.description"
 msgid "Oil shale is a dark laminated rock that burns with a sooty flame and gives up a thick oil when it is heated. It is a marl or a slate soaked with the organic remains of the life that lived on the bottom of an ancient lake; broken into small pieces and set in a closed retort, the oil is driven off as a heavy vapour and condenses into a black, sticky tar.\n\nShale was worked in several regions of the old world. The tar of the Baltic shores was carried inland to the shipbuilding districts and paid for a good part of the medieval trade of the Baltic ports, and in China the petroleum that seeped from the rocks of the west was burned in lamps and drawn from the wells. In the seventeenth and eighteenth centuries the shales of Scotland and of the French uplands were distilled for the oil and the gas of the new workshops, and the idea of burning the rock itself for what it holds went from there into the mountains of the middle.\n\nIn the town the rock is won from the [ref:improvements:mine|mine] as [ref:products:oil_shale|Oil Shale]. The [ref:buildings:tar_distillery|Tar Distillery] heats it in closed retorts, and the [ref:professions:tar_collector|Tar Burner] draws off [ref:products:shale_oil|Shale Oil], which is boiled again into the black [ref:products:tar|Tar] and a thinner oil for the lamps. The [ref:buildings:chemical_workshop|Chemical Workshop] and the [ref:buildings:alchemist_house|Alchemist's House] take the raw shale for their acid work. Tar waterproofs the cables of the rope makers, who sell them as [ref:products:tarred_ropes|Tarred Ropes and Cables], and the causeways of the district are laid with it. The craft of [ref:technologies:tar_burning|Tar Burning] is old, dirty and always in demand."
@@ -10101,6 +10246,10 @@ msgid "The baked loaf of the grain."
 msgstr "Печёный хлеб из зерна."
 
 msgctxt "resources.description"
+msgid "The baleen whales of the open sea."
+msgstr "Усатые киты открытого моря."
+
+msgctxt "resources.description"
 msgid "The balsam of the liquidambar."
 msgstr "Бальзам ликвидамбара."
 
@@ -10331,6 +10480,10 @@ msgstr "Землистый жёлто-красный пигмент."
 msgctxt "resources.description"
 msgid "The ebony of the tropical forest, the dense black timber of the cabinet."
 msgstr "Эбеновое дерево тропического леса — плотная чёрная древесина кабинета."
+
+msgctxt "resources.description"
+msgid "The edible fronds of [ref:resources:red_seaweed|red algae], gathered from the shallow sea. They are eaten fresh or dried on the shelf of the additional food; a part is kept back for [ref:products:agar|agar-agar]."
+msgstr "Съедобные листья [ref:resources:red_seaweed|красных водорослей] из мелкого моря. Их едят свежими или сушат на полке дополнительной еды; часть откладывают для [ref:products:agar|агар-агара]."
 
 msgctxt "resources.description"
 msgid "The edible fruit of the yucca."
@@ -11065,6 +11218,10 @@ msgid "The soybean of the warm plains, a legume of food, oil and feed."
 msgstr "Соя тёплых равнин — бобовая культура еды, масла и корма."
 
 msgctxt "resources.description"
+msgid "The sperm whales of the open sea."
+msgstr "Кашалоты открытого моря."
+
+msgctxt "resources.description"
 msgid "The sponge is an animal of the shallow sea and not a plant at all: a body without organs, without nerves and without a head, built up of a framework of fibres that holds the water and lets it pass through. Taken out of the water it is a lump of wet fibre, and the sponge of the trade is the bare skeleton of it, cleaned of the living matter and dried in the shade so that it does not shrink.\n\nThe sponges of the Mediterranean and of the Caribbean were the first goods of the underwater harvest, and the fishery of them had its own techniques: the Greek divers took them by hand in the season, later the fishermen worked the ground with a long hooked pole, and later still with the dredge. The sponge was the object of a whole trade that ran from the islands of the Bahamas to the workshops of the Mediterranean, and the burning of a poor sponge to ash was the punishment of the seller who had filled the bale with sand. It was the first material of the bath and one of the first cleaned with soap, and the town that buys it keeps it in the hands of the bathhouse rather than of the kitchen.\n\nThe dried sponges reach the market as [ref:products:sponge|sponge]; they are the sponge of the bath and the cleaning material of the workshop, and the [ref:improvements:fishing_boats|fishing boats] bring them up from the bottom of the shallow."
 msgstr "Губка — животное мелководья, а вовсе не растение: тело без органов, без нервов и без головы, построенное из каркаса из волокон, которые держат воду и пропускают её насквозь. Вынутая из воды, она превращается в мокрый ком волокна, а губка торговли — это голый скелет её, очищенный от живой материи и высушенный в тени, чтобы не дать усадиться.\n\nГубки Средиземноморья и Карибского моря были первым товаром подводного сбора, и промысел их имел свои приёмы: греческие ныряльщики брали их руками в сезон, позже рыбаки работали дно длинным багором, а ещё позже — тралом. Губка была предметом целой торговли от островов Багамов к мастерским Средиземноморья, и сжигание плохой губки в пепел было наказанием продавцу, засыпавшему тюк песком. Это был первый материал бани и один из первых, что отмывали мылом, и город, покупающий губку, держит её в руках бани, а не кухни.\n\nСушёные губки попадают на рынок как [ref:products:sponge|губка]; это губка для бани и чистящий материал мастерской, а [ref:improvements:fishing_boats|рыбацкие лодки] поднимают их со дна отмели."
 
@@ -11352,21 +11509,9 @@ msgctxt "resources.description"
 msgid "[ref:products:steel|Steel] is iron with carbon in it, and it is the metal that the finest instruments are made of because it takes an edge finer than any other and holds it. A graver cut in steel will dress a line in a hard metal that a copper or a brass tool can only scrape; a divider with steel points will hold its setting where a soft one drifts; a pivot turned and hardened in steel will run in its jewelling for years. The working of steel is exacting: it must be raised to the right heat, it must be worked or ground rather than hammered out of shape, and it must be tempered, so that the edge is hard and the core is still tough enough not to break. A steel instrument is also the one that must be kept: it rusts like iron, and the graduation of a steel rule is spoiled by a stain as surely as by a blow.\n\nSteel came to the workshop by two roads, and both are old. The older is the carburized iron of the charcoal fire, raised to the heat in a closed vessel and brought out with carbon in it, which was the practice of the smith in India, of Persia and of the lands that made the watered blades; the newer is the steel of the high furnace, where the finery worked the pig iron down by repeated refolding in the fire until the carbon was spread through it and the metal came out the colour of a blade. The finest blades of the world were made of steel long before any instrument was, and the craft of the smith who tempered them was the craft the instrument maker later used for a smaller purpose. A guild of instrument makers arose in the towns that had the metal, the trades and the trade routes all at once, and the dividing of a circle in steel — the graduations, the pivots, the gravers, the gauges — became the highest work of the bench.\n\nIn the town the steel instruments are forged, hardened, ground and lapped in the [ref:buildings:forge|forge] and in the [ref:buildings:smithing_workshop|smithing workshop], where the [ref:professions:blacksmith|blacksmith] works the metal that the [ref:professions:smelter|smelter] has refined. They are the working equipment of the [ref:professions:watchmaker|watchmaker] of the [ref:buildings:watchmaker_house|watchmaker's house], who seats his pivots in steel and files his pinions to the tooth, of the [ref:professions:optician|optician] of the [ref:buildings:optical_workshop|optical workshop], whose finest marks are steel, and of the [ref:professions:scientist|scholar] of the [ref:buildings:library|library] and the [ref:buildings:scriptorium|scriptorium]. The [ref:professions:alchemist|alchemist], the [ref:professions:jeweler|jeweler] and the [ref:professions:mint_worker|mint worker] of the [ref:buildings:mint|mint] measure and cut with them as well."
 msgstr "[ref:products:steel|Сталь] — это железо с углеродом в нём, и это металл, из которого делают лучшие приборы, потому что она принимает лезвие тоньше любого другого и держит его. Штихель, вырезанный из стали, проложит линию по твёрдому металлу там, где медный или латунный инструмент лишь поцарапает; циркуль со стальными иглами удержит раствор там, где мягкий сплывает; ось, выточенная и закалённая из стали, годами ходит в своих камнях. Работа со сталью требовательна: её нужно нагреть до нужного жара, обрабатывать или шлифовать, а не выколачивать из формы, и её нужно отпустить, так чтобы кромка была твёрдой, а сердцевина ещё достаточно вязкой, чтобы не сломаться. Стальной прибор — также тот, за которым надо ухаживать: он ржавеет, как железо, и градуировку стальной линейки портит пятно так же верно, как удар.\n\nСталь пришла в мастерскую двумя дорогами, и обе древни. Старшая — цементованное железо угольного огня, нагретое в закрытом сосуде и вынутое с углеродом в нём; таков был обычай кузнеца в Индии, в Персии и в странах, делавших узорчатые клинки; новейшая — сталь высокой печи, где кричное дело перерабатывало чугун повторными перегибами в огне, пока углерод не распределялся по нём и металл не выходил цветом клинка. Лучшие клинки мира делали из стали задолго до того, как был сделан хоть один прибор, а ремесло кузнеца, их отпускавшего, было тем ремеслом, которым мастер инструментов позже воспользовался для меньшей цели. Гильдия мастеров инструментов возникла в городках, где одновременно были металл, ремёсла и торговые пути, а деление круга по стали — градуировки, оси, штихели, калибры — стало высшей работой верстака.\n\nВ городе стальные приборы куют, закаливают, шлифуют и притирают в [ref:buildings:forge|кузнице] и в [ref:buildings:smithing_workshop|кузнечной мастерской], где [ref:professions:blacksmith|кузнец] работает с металлом, который очистил [ref:professions:smelter|плавильщик]. Это рабочий инструмент [ref:professions:watchmaker|часовщика] из [ref:buildings:watchmaker_house|дома часовщика], который сажает свои оси в сталь и опиливает трибы до зубца, [ref:professions:optician|оптика] из [ref:buildings:optical_workshop|оптической мастерской], чьи тончайшие отметки стальные, и [ref:professions:scientist|учёного] из [ref:buildings:library|библиотеки] и [ref:buildings:scriptorium|скриптория]. Ими же меряют и режут [ref:professions:alchemist|алхимик], [ref:professions:jeweler|ювелир] и [ref:professions:mint_worker|работник монетного двора] из [ref:buildings:mint|монетного двора]."
 
-msgctxt "crafts.name"
-msgid "Agar-Agar"
-msgstr "Агар-агар"
-
 msgctxt "resources.name"
 msgid "Agar-Agar"
 msgstr "Агар-агар"
-
-msgctxt "resources.description"
-msgid "A gelling and thickening agent boiled from [ref:products:seaweed|seaweed] and dried into flakes. A little sets liquids into a firm jelly; the confectioner uses it for jellies, the dyer for a paste that will not run, and the paper maker to keep the fillers in the sheet."
-msgstr "Желирующий и загустительный агент, получаемый из [ref:products:seaweed|водорослей] путём кипячения и высушивания в хлопья. Немного — и жидкость застывает в крепкое желе; кондитер использует его для желе, красильщик — для пасты, которая не будет текть, а бумагопечатник — чтобы удерживать наполнитель в листе."
-
-msgctxt "crafts.description"
-msgid "Boils [ref:products:seaweed|seaweed], strains the liquor and dries the gel into flakes of [ref:products:agar|agar-agar]."
-msgstr "Кипятит [ref:products:seaweed|водоросли], отстаивает золу и высушивает желе до хлопьев [ref:products:agar|агара-агара]."
 
 msgctxt "resources.name"
 msgid "Agarwood"
@@ -11425,6 +11570,10 @@ msgid "Amber Jewelry"
 msgstr "Украшения из янтаря"
 
 msgctxt "resources.name"
+msgid "Ambergris"
+msgstr "Амбра"
+
+msgctxt "resources.name"
 msgid "Amethyst"
 msgstr "Аметист"
 
@@ -11481,6 +11630,10 @@ msgid "Attar"
 msgstr "Аттар"
 
 msgctxt "resources.name"
+msgid "Baleen"
+msgstr "Китовый ус"
+
+msgctxt "resources.name"
 msgid "Bamboo"
 msgstr "Бамбук"
 
@@ -11531,6 +11684,10 @@ msgstr "Бизоны"
 msgctxt "resources.name"
 msgid "Bitumen"
 msgstr "Битум"
+
+msgctxt "resources.name"
+msgid "Bitumen Grease"
+msgstr "Битумная смазка"
 
 msgctxt "resources.name"
 msgid "Black Pepper"
@@ -13060,14 +13217,6 @@ msgctxt "resources.name"
 msgid "Seaweed"
 msgstr "Водоросли"
 
-msgctxt "resources.description"
-msgid "Edible red algae of the shallow sea. The fronds are gathered by the [ref:professions:fisherman|fisherman] from the [ref:improvements:fishing_boats|fishing boats] and eaten fresh or dried; the same harvest is the raw material of [ref:products:agar|agar-agar]."
-msgstr "Съедобные красные водоросли мелкого моря. Листья собирает [ref:professions:fisherman|рыбак] на [ref:improvements:fishing_boats|рыболовных лодках] и едят их свежими или сушат; тот же сбор — сырьё для [ref:products:agar|агар-агара]."
-
-msgctxt "resources.description"
-msgid "The edible fronds of [ref:resources:red_seaweed|red algae], gathered from the shallow sea. They are eaten fresh or dried on the shelf of the additional food; a part is kept back for [ref:products:agar|agar-agar]."
-msgstr "Съедобные листья [ref:resources:red_seaweed|красных водорослей] из мелкого моря. Их едят свежими или сушат на полке дополнительной еды; часть откладывают для [ref:products:agar|агар-агара]."
-
 msgctxt "resources.name"
 msgid "Seigniorage"
 msgstr "Сеньораж"
@@ -13159,6 +13308,26 @@ msgstr "Соя"
 msgctxt "resources.name"
 msgid "Spectacles"
 msgstr "Очки"
+
+msgctxt "resources.name"
+msgid "Sperm Whales"
+msgstr "Кашалоты"
+
+msgctxt "resources.name"
+msgid "Spermaceti"
+msgstr "Спермацет"
+
+msgctxt "resources.name"
+msgid "Spermaceti Candles"
+msgstr "Спермацетовые свечи"
+
+msgctxt "resources.name"
+msgid "Spermaceti Lubricant"
+msgstr "Спермацетовая смазка"
+
+msgctxt "resources.name"
+msgid "Spermaceti Oil"
+msgstr "Спермацетовое масло"
 
 msgctxt "resources.name"
 msgid "Sponge"
@@ -13257,6 +13426,10 @@ msgid "Tallow Candles"
 msgstr "Сальные свечи"
 
 msgctxt "resources.name"
+msgid "Tallow Grease"
+msgstr "Жировая смазка"
+
+msgctxt "resources.name"
 msgid "Tar"
 msgstr "Смола"
 
@@ -13353,6 +13526,10 @@ msgid "Varnish"
 msgstr "Лак"
 
 msgctxt "resources.name"
+msgid "Vegetable Lubricant"
+msgstr "Растительная смазка"
+
+msgctxt "resources.name"
 msgid "Vegetable Oil"
 msgstr "Растительное масло"
 
@@ -13403,6 +13580,18 @@ msgstr "Восковые свечи"
 msgctxt "resources.name"
 msgid "Wax Tablets"
 msgstr "Восковые таблички"
+
+msgctxt "resources.name"
+msgid "Whale Meat"
+msgstr "Китовое мясо"
+
+msgctxt "resources.name"
+msgid "Whale Oil"
+msgstr "Ворвань"
+
+msgctxt "resources.name"
+msgid "Whales"
+msgstr "Киты"
 
 msgctxt "resources.name"
 msgid "Wheat"
@@ -14099,6 +14288,10 @@ msgstr "Снижает вклад расстояния от города в пл
 msgctxt "technologies.description"
 msgid "Reduces the effect of distance from the city on the work cost of building improvements by 30%.\nUnlocks the Cart Road (road level 2): up to 30 units/sec per section instead of 10."
 msgstr "Снижает вклад расстояния от города в стоимость труда при строительстве улучшений на 30%.\nОткрывает тележную дорогу (уровень дороги 2): до 30 ед./сек на участок вместо 10."
+
+msgctxt "technologies.description"
+msgid "Reveals [ref:resources:whales] and [ref:resources:sperm_whales] and unlocks [ref:improvements:whaling_boats]."
+msgstr "Открывает [ref:resources:whales|китов] и [ref:resources:sperm_whales|кашалотов] и позволяет строить [ref:improvements:whaling_boats|китобойные суда]."
 
 msgctxt "technologies.description"
 msgid "Reveals coal seams in hills and mountains and allows [ref:improvements:mine|mines] to extract [ref:products:coal] for domestic fuel, kilns and boilers."
@@ -14803,6 +14996,10 @@ msgstr "Севооборот"
 msgctxt "technologies.name"
 msgid "Crown Glass"
 msgstr "Кронглас"
+
+msgctxt "technologies.name"
+msgid "Distant Marine Harvesting"
+msgstr "Дальний морской промысел"
 
 msgctxt "technologies.name"
 msgid "Distillation"
@@ -15594,144 +15791,4 @@ msgstr "Семейство местности"
 
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
-msgstr "Триггера славы"
-msgid "Cement"
-msgstr "Цемент"
-
-msgid "Cement Concrete"
-msgstr "Цементный бетон"
-
-msgid "Unlocks [ref:products:cement] and [ref:products:cement_concrete] in the [ref:buildings:lime_kilns|kiln]."
-msgstr "Открывает производство [ref:products:cement|цемента] и [ref:products:cement_concrete|цементного бетона] в [ref:buildings:lime_kilns|печи]."
-
-msgid "A carefully proportioned mixture of [ref:products:limestone] and [ref:products:clay] is fired until it forms hard clinker. Ground with [ref:products:gypsum], it makes a hydraulic binder; mixed with sand and stone, it gives builders concrete without volcanic tuff."
-msgstr "Тщательно подобранную смесь [ref:products:limestone|известняка] и [ref:products:clay|глины] обжигают до образования твёрдого клинкера. Помолотый с [ref:products:gypsum|гипсом], он становится гидравлическим вяжущим; смешанный с песком и камнем, даёт строителям бетон без вулканического туфа."
-
-msgid "A hydraulic binder ground from clinker and [ref:products:gypsum]."
-msgstr "Гидравлическое вяжущее, полученное помолом клинкера и [ref:products:gypsum|гипса]."
-
-msgid "Concrete made with [ref:products:cement], sand and stone aggregate."
-msgstr "Бетон из [ref:products:cement|цемента], песка и каменного заполнителя."
-
-msgid "Fires [ref:products:limestone] and [ref:products:clay] into clinker, then grinds it with [ref:products:gypsum] into cement."
-msgstr "Обжигает [ref:products:limestone] и [ref:products:clay|глину] до получения клинкера, затем перемалывает его с [ref:products:gypsum|гипсом] в цемент."
-
-msgid "Mixes [ref:products:cement] with [ref:products:quartz_sand] and stone aggregate into cement concrete."
-msgstr "Смешивает [ref:products:cement] с [ref:products:quartz_sand|кварцевым песком] и каменным заполнителем, получая цементный бетон."
-
-msgid "Scouting deep sea requires the technology Navigation"
-msgstr "Разведка глубокого моря требует технологии «Навигация»"
-
-msgctxt "technologies.name"
-msgid "Distant Marine Harvesting"
-msgstr "Дальний морской промысел"
-
-msgctxt "technologies.description"
-msgid "Reveals [ref:resources:whales] and [ref:resources:sperm_whales] and unlocks [ref:improvements:whaling_boats]."
-msgstr "Открывает [ref:resources:whales|китов] и [ref:resources:sperm_whales|кашалотов] и позволяет строить [ref:improvements:whaling_boats|китобойные суда]."
-
-msgctxt "improvements.name"
-msgid "Whaling Boats"
-msgstr "Китобойные суда"
-
-msgctxt "improvements.flavor"
-msgid "The fleet works the distant sea from a sheltered harbor."
-msgstr "Флот ведёт промысел в открытом море, выходя из защищённой гавани."
-
-msgctxt "resources.name"
-msgid "Whales"
-msgstr "Киты"
-
-msgctxt "resources.name"
-msgid "Sperm Whales"
-msgstr "Кашалоты"
-
-msgctxt "resources.description"
-msgid "The baleen whales of the open sea."
-msgstr "Усатые киты открытого моря."
-
-msgctxt "resources.description"
-msgid "The sperm whales of the open sea."
-msgstr "Кашалоты открытого моря."
-
-msgctxt "resources.name"
-msgid "Whale Meat"
-msgstr "Китовое мясо"
-
-msgctxt "resources.description"
-msgid "Meat from the open sea."
-msgstr "Мясо обитателей открытого моря."
-
-msgctxt "resources.name"
-msgid "Whale Oil"
-msgstr "Ворвань"
-
-msgctxt "resources.description"
-msgid "Oil rendered from whale blubber."
-msgstr "Жир, вытопленный из китового сала."
-
-msgctxt "resources.name"
-msgid "Baleen"
-msgstr "Китовый ус"
-
-msgctxt "resources.description"
-msgid "Flexible plates from baleen whales."
-msgstr "Гибкие пластины усатых китов."
-
-msgctxt "resources.name"
-msgid "Spermaceti"
-msgstr "Спермацет"
-
-msgctxt "resources.description"
-msgid "A waxy substance from sperm whales."
-msgstr "Воскообразное вещество кашалотов."
-
-msgctxt "resources.name"
-msgid "Ambergris"
-msgstr "Амбра"
-
-msgctxt "resources.description"
-msgid "A fragrant substance produced by some sperm whales."
-msgstr "Душистое вещество, образующееся у некоторых кашалотов."
-
-msgid "Requires a harbor on this water body"
-msgstr "Требуется гавань на этом водоёме"
-
-msgid "Requires technology: %s"
-msgstr "Требуется технология: %s"
-
-msgctxt "crafts.name"
-msgid "Spermaceti Candles"
-msgstr "Спермацетовые свечи"
-
-msgctxt "resources.name"
-msgid "Spermaceti Candles"
-msgstr "Спермацетовые свечи"
-
-msgctxt "crafts.description"
-msgid "Moulds [ref:products:spermaceti] into bright [ref:products:spermaceti_candles|candles]."
-msgstr "Отливает яркие [ref:products:spermaceti_candles|свечи] из [ref:products:spermaceti|спермацета]."
-
-msgctxt "resources.description"
-msgid "Bright candles moulded from [ref:products:spermaceti]."
-msgstr "Яркие свечи, отлитые из [ref:products:spermaceti|спермацета]."
-
-msgctxt "crafts.name"
-msgid "Spermaceti Oil"
-msgstr "Спермацетовое масло"
-
-msgctxt "resources.name"
-msgid "Spermaceti Oil"
-msgstr "Спермацетовое масло"
-
-msgctxt "crafts.description"
-msgid "Separates liquid [ref:products:sperm_oil] from [ref:products:spermaceti]."
-msgstr "Отделяет жидкое [ref:products:sperm_oil|спермацетовое масло] от [ref:products:spermaceti|спермацета]."
-
-msgctxt "resources.description"
-msgid "Oil separated from [ref:products:spermaceti]."
-msgstr "Масло, выделенное из [ref:products:spermaceti|спермацета]."
-
-msgctxt "craft_extra_kinds.name"
-msgid "Baleen"
-msgstr "Китовый ус"
+msgstr "Триггер славы"

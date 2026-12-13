@@ -1,0 +1,53 @@
+{
+  // The renderers' share of the workshop trade: each grease takes one raw fat,
+  // oil or pitch and gives a finished good. The four recipes are spread over the
+  // oil, candle and tar trades so no new building is needed for the three ladders
+  // of lubrication (see data/consumption/consumption_profession.json).
+  //
+  // Making a real grease is compounding: a base oil is thickened with soap, wax or
+  // spermaceti, or a heavy pitch is cut with vegetable oil or animal fat. Those
+  // agents are deliberately left out here — one feedstock per recipe keeps the
+  // three supply chains legible and their tiers balanced against one another.
+  "crafts": [
+    {
+      "id": "vegetable_lubricant",
+      "name": "Vegetable Lubricant",
+      "produced_in": [ "oilmaker_house", "oil_mill" ],
+      "resources": { "vegetable_oil": 20 },
+      "result": { "vegetable_lubricant": 10 },
+      "time": 5.0,
+      "unlock_tech": "oil_making",
+      "description": "Boils [ref:products:vegetable_oil] down into a simple grease for presses and millstones."
+    },
+    {
+      "id": "tallow_lubricant",
+      "name": "Tallow Grease",
+      "produced_in": [ "chandler_house", "soap_maker_house", "soap_workshop" ],
+      "resources": { "tallow": 20 },
+      "result": { "tallow_lubricant": 10 },
+      "time": 5.0,
+      "unlock_tech": "candle_making",
+      "description": "Clarifies [ref:products:tallow] into a grease for gears and axles."
+    },
+    {
+      "id": "bitumen_lubricant",
+      "name": "Bitumen Grease",
+      "produced_in": [ "tar_distillery" ],
+      "resources": { "bitumen": 20 },
+      "result": { "bitumen_lubricant": 10 },
+      "time": 5.0,
+      "unlock_tech": "tar_burning",
+      "description": "Blends [ref:products:bitumen] into a heavy grease for loaded machinery."
+    },
+    {
+      "id": "spermaceti_lubricant",
+      "name": "Spermaceti Lubricant",
+      "produced_in": [ "oilmaker_house", "oil_mill" ],
+      "resources": { "sperm_oil": 10 },
+      "result": { "spermaceti_lubricant": 10 },
+      "time": 5.0,
+      "unlock_tech": "deep_sea_fishing",
+      "description": "Thickens the [ref:products:sperm_oil] pressed from [ref:products:spermaceti] into a clean grease for fine machinery."
+    }
+  ]
+}
