@@ -244,6 +244,19 @@ func start_build(row: int, col: int, imp_id: String, target_res_id = null,
                     % outpost_fee, 1)
             return false
 
+    # Water improvements need a working harbour, including outposts outside the
+    # Region. The panel also checks this, but queued or direct calls must not
+    # bypass the technology or the harbour requirement.
+    if main_map_check != null and imp_id == "whaling_boats":
+        if not CityData.is_improvement_unlocked(imp_id):
+            emit_signal("build_message", tr("Requires technology: %s") % CityData.get_tech_name(
+                    CityData.get_improvement_unlock_tech(imp_id)), 1)
+            return false
+        if not MapHelpers.has_harbor_access(main_map_check.tile_data, row, col,
+                main_map_check.map_rows, main_map_check.map_cols):
+            emit_signal("build_message", tr("Requires a harbor on this water body"), 1)
+            return false
+
     # The placement rules of the improvement itself must hold at the moment the
     # build is started, not only in the menu: most improvements stand anywhere
     # their resource does, but some (a chinampa) need a specific empty hex. This

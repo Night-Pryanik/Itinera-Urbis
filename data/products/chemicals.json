@@ -92,6 +92,16 @@
       "icon": "shale_oil.png"
     },
     {
+      "id": "sperm_oil",
+      "price": 24,
+      "name": "Sperm Oil",
+      "description": "Lamp oil pressed from [ref:products:spermaceti].",
+      "type": "product",
+      "category": "chemicals",
+      "unlock_tech": "oil_making",
+      "icon": "vegetable_oil.png"
+    },
+    {
       // The clear fraction redistilled from shale oil: a bright, clean-burning lamp fuel.
       "id": "kerosene",
       "price": 30,

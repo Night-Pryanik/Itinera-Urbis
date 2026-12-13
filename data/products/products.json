@@ -636,6 +636,16 @@
       "icon": "tallow_candles.png"
     },
     {
+      "id": "spermaceti_candles",
+      "price": 28,
+      "name": "Spermaceti Candles",
+      "description": "Bright candles moulded from [ref:products:spermaceti].",
+      "type": "product",
+      "category": "household_items",
+      "unlock_tech": "candle_making",
+      "icon": "wax_candles.png"
+    },
+    {
       "id": "wax_candles",
       "price": 24,
       "name": "Wax Candles",

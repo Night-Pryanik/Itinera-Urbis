@@ -14,6 +14,7 @@
       "id": "meat",
       "name": "Meat",
       "products": [
+        "whale_meat",
         "beef",
         "mutton",
         "goat_meat",

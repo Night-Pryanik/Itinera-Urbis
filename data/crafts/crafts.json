@@ -977,6 +977,16 @@
       "description": "Dips wicks in rendered animal tallow to make cheap everyday and miner's candles."
     },
     {
+      "id": "spermaceti_candles",
+      "name": "Spermaceti Candles",
+      "produced_in": [ "chandler_house" ],
+      "resources": { "spermaceti": 20 },
+      "result": { "spermaceti_candles": 10 },
+      "time": 5.0,
+      "unlock_tech": "candle_making",
+      "description": "Moulds [ref:products:spermaceti] into bright [ref:products:spermaceti_candles|candles]."
+    },
+    {
       "id": "wax_candles",
       "name": "Wax Candles",
       "produced_in": [ "chandler_house" ],

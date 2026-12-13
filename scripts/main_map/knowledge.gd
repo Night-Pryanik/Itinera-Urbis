@@ -63,7 +63,9 @@ func is_outpost_build_target(row: int, col: int) -> bool:
     var imps := MapHelpers.get_improvements_for_resource(res_id)
     if imps.is_empty():
         return false
-    return MapHelpers.improvement_needs_road(str(imps[0]))
+    return MapHelpers.improvement_needs_road(str(imps[0])) or (
+            MapHelpers.is_water_terrain(str(tile.get("terrain", "")))
+            and bool(GameData.improvements.get(str(imps[0]), {}).get("requires_harbor", false)))
 
 # Is the hex supplied by sea instead of by a road. The water of the SAME body
 # (sea and shallow sea count as one; a lake is separate) must have a harbour
@@ -76,6 +78,9 @@ func is_outpost_build_target(row: int, col: int) -> bool:
 func is_sea_supplied_hex(row: int, col: int) -> bool:
     if not is_navigation_researched() or not is_hex_on_map(row, col):
         return false
+    var tile = tile_data[row][col]
+    if tile != null and MapHelpers.is_water_terrain(str(tile.get("terrain", ""))):
+        return MapHelpers.has_harbor_access(tile_data, row, col, map_rows, map_cols)
     for n in HexUtils.get_neighbors_odd_r(row, col, map_rows, map_cols):
         var nt = tile_data[n.row][n.col]
         if nt == null:

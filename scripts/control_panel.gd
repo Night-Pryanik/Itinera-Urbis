@@ -973,6 +973,10 @@ func _collect_region_actions(row: int, col: int) -> Array:
         # For a scouted hex we show an inactive claiming button
         # with a reason; for an unexplored one an empty chunk does not occur.
         if not bool(tile.get("is_explored", false)):
+            if str(tile.get("terrain", "")) == "sea" and not main_map.is_navigation_researched():
+                actions.append({"type": "scout_chunk", "label": tr("Send scouts"),
+                    "enabled": false, "tooltip": tr("Scouting deep sea requires the technology Navigation"),
+                    "chunk": [], "icon": "additional_info.png"})
             return actions
         var reason := ""
         if bool(tile.get("in_town_influence", false)):

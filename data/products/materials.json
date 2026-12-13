@@ -1,5 +1,9 @@
 {
   "resources": [
+    { "id": "whale_oil", "price": 7, "name": "Whale Oil", "description": "Oil rendered from whale blubber.", "type": "product", "category": "material", "icon": "vegetable_oil.png" },
+    { "id": "baleen", "price": 12, "name": "Baleen", "description": "Flexible plates from baleen whales.", "type": "product", "category": "material", "icon": "wax.png" },
+    { "id": "spermaceti", "price": 14, "name": "Spermaceti", "description": "A waxy substance from sperm whales.", "type": "product", "category": "material", "icon": "wax.png" },
+    { "id": "ambergris", "price": 25, "name": "Ambergris", "description": "A fragrant substance produced by some sperm whales.", "type": "product", "category": "material", "icon": "wax.png" },
     { "id": "hide", "price": 5, "name": "Hide", "description": "The raw skin of the herd, for the tanner.", "type": "product", "category": "material", "icon": "hide.png" },
     { "id": "tallow", "price": 5, "name": "Tallow", "description": "The hard fat of the herd, for candles and soap.", "type": "product", "category": "material", "icon": "tallow.png" },
     { "id": "rennet", "price": 8, "name": "Rennet", "description": "The curdling agent of the stomach, for cheese.", "type": "product", "category": "material", "icon": "rennet.png" },

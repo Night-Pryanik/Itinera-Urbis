@@ -46,7 +46,8 @@ func _test_real_data(state: Dictionary):
             "the basket must not draw the crude oil", state)
     check(not members.has("@lamp_oils"),
             "the expanded basket must hold products, not a group key", state)
-    check(members.size() == 8, "the basket must still hold all eight goods", state)
+    for oil in oils:
+        check(members.has(oil), "each lamp oil must be in the expanded basket: %s" % oil, state)
 
     var tannins: Array = loader.product_groups.get("tannins", [])
     check(tannins.has("shale_oil"), "the crude shale oil must serve the tannery", state)

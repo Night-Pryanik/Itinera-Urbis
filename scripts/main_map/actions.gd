@@ -16,6 +16,11 @@ func start_scouting(chunk: Array):
         hud.show_message(tr("Scouting already in progress!"), GameData.HUD_MESSAGE_IMPORTANT)
         return
     for hex in chunk:
+        if is_hex_on_map(int(hex.row), int(hex.col)) \
+                and str(tile_data[hex.row][hex.col].get("terrain", "")) == "sea" \
+                and not is_navigation_researched():
+            hud.show_message(tr("Scouting deep sea requires the technology Navigation"), GameData.HUD_MESSAGE_IMPORTANT)
+            return
         if is_hex_being_scouted(int(hex.row), int(hex.col)):
             hud.show_message(tr("Scouting already in progress!"), GameData.HUD_MESSAGE_IMPORTANT)
             return

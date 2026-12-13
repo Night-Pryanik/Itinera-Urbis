@@ -290,9 +290,18 @@
       "science_cost": 6.0,
       "icon": "navigation.png",
       "prerequisites": [ [ "emporia", "shipbuilding" ] ],
-      "description": "Allows outposts on scouted coastal and island resource hexes without a road to the city. The water beside the hex must have a harbour.\nSea outposts deliver their produce straight to the city.",
+      "description": "Allows scouting deep sea and outposts on scouted coastal and island resource hexes without a road to the city. The water beside the hex must have a harbour.\nSea outposts deliver their produce straight to the city.",
       "flavor": "A road stops at the shore; a hull does not. The pilot reads the swell, the stars and the flight of shorebirds, and the island that no highway can reach takes its place in the same ledger as the inland farm. The monsoon sailors of the Indian Ocean, the island navigators of the Pacific and the coastwise skippers of the northern seas kept no single school: each taught the harbour master the same lesson — the sea is a road that needs no paving.",
       "unlock_effects": [ { "icon": "outpost_flag.svg", "name": "Allows outposts on coasts and islands without a road" } ]
+    },
+    {
+      "id": "deep_sea_fishing",
+      "name": "Distant Marine Harvesting",
+      "era": "antiquity",
+      "science_cost": 6.0,
+      "icon": "navigation.png",
+      "prerequisites": [ [ "navigation" ] ],
+      "description": "Reveals [ref:resources:whales] and [ref:resources:sperm_whales] and unlocks [ref:improvements:whaling_boats]."
     },
     {
       // The applied craft of finding a bearing by the sky. The compass and the
