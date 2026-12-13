@@ -131,6 +131,16 @@
       "icon": "floral_water.png"
     },
     {
+      "id": "citrus_oil",
+      "price": 50,
+      "name": "Citrus Oil",
+      "description": "A fragrant essential oil pressed from citrus peel.",
+      "type": "product",
+      "category": "perfumery",
+      "unlock_tech": "perfume_making",
+      "icon": "citrus_oil.png"
+    },
+    {
       // Concentrated essential oil steam-distilled from chamomile blossoms;
       // an aromatic base for alcohol perfumery, like sandalwood oil.
       "id": "chamomile_oil",

@@ -147,6 +147,7 @@
         "cloves",
         "vanilla",
         "saffron",
+        "citrus_oil",
         "sandalwood_oil",
         "agarwood_oil",
         "chamomile_oil",
@@ -174,6 +175,7 @@
       "name": "Sweet Fruits",
       "products": [
         "grapes",
+        "citrus",
         "mulberries",
         "figs",
         "dates",
@@ -191,6 +193,7 @@
       "id": "wine_fruits",
       "name": "Fruits",
       "products": [
+        "citrus",
         "mulberries",
         "figs",
         "dates",

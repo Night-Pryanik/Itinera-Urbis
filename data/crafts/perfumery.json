@@ -7,7 +7,7 @@
       "name": "Perfume",
       "produced_in": [ "perfumer_house", "perfumer_workshop" ],
       "resources": [
-        [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "agarwood": 20 }, { "rose_oil": 20 }, { "roses": 20 }, { "cinnamon": 20 }, { "ambergris": 5 } ],
+        [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "agarwood": 20 }, { "rose_oil": 20 }, { "roses": 20 }, { "cinnamon": 20 }, { "citrus_oil": 20 }, { "ambergris": 5 } ],
         [ { "vegetable_oil": 10 }, { "almond_oil": 10 } ]
       ],
       "result": { "perfume": 10 },
@@ -26,6 +26,16 @@
       "time": 5.0,
       "unlock_tech": "perfume_making",
       "description": "Grinds a fragrant material with charcoal into a powder for the hearth."
+    },
+    {
+      "id": "citrus_oil",
+      "name": "Citrus Oil",
+      "produced_in": [ "perfumer_house", "perfumer_workshop" ],
+      "resources": { "citrus": 20 },
+      "result": { "citrus_oil": 5 },
+      "time": 8.0,
+      "unlock_tech": "perfume_making",
+      "description": "Presses fragrant essential oil from citrus peel."
     },
     {
       "id": "sandalwood_oil",
@@ -100,7 +110,7 @@
       "produced_in": [ "perfumer_house", "perfumer_workshop" ],
       "resources": [
         { "rectified_spirit": 10 },
-        [ { "rose_oil": 10 }, { "sandalwood_oil": 10 }, { "chamomile_oil": 10 }, { "agarwood_oil": 10 }, { "storax": 10 }, { "camphor": 10 }, { "nutmeg": 10 }, { "vanilla": 10 }, { "saffron": 10 }, { "ambergris": 5 } ]
+        [ { "rose_oil": 10 }, { "citrus_oil": 10 }, { "sandalwood_oil": 10 }, { "chamomile_oil": 10 }, { "agarwood_oil": 10 }, { "storax": 10 }, { "camphor": 10 }, { "nutmeg": 10 }, { "vanilla": 10 }, { "saffron": 10 }, { "ambergris": 5 } ]
       ],
       "result": { "spirit_perfume": 10 },
       "time": 10.0,

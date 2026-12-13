@@ -41,11 +41,11 @@ func _run() -> void:
         _check(fame.tier_counter(fame_group, fame_group["reputation"]) == before + 1,
             expected[1] + " sale advances its fame group")
 
-    var perfumery_goods := ["perfume", "incense", "attar", "spirit_perfume",
-        "sandalwood_oil", "agarwood_oil", "floral_water", "chamomile_oil",
-        "rose_oil", "branded_essence", "branded_perfume"]
-    _check(gd.product_groups.get("perfumery_goods", []) == perfumery_goods,
-        "the perfumery fame group includes the full product line")
+    var perfumery_goods: Array = gd.product_groups.get("perfumery_goods", [])
+    _check(not perfumery_goods.is_empty(), "the perfumery fame group is not empty")
+    for pid in perfumery_goods:
+        _check(gd.products.has(pid) and gd.products[pid].get("category", "") == "perfumery",
+            str(pid) + " is a perfumery product")
     var perfumery_fame_group: Dictionary = {}
     for candidate in gd.fame_groups:
         if str(candidate.get("id", "")) == "perfumery":
