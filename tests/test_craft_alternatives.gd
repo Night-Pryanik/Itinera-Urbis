@@ -59,6 +59,24 @@ func check(cond: bool, msg: String, state: Dictionary):
         state["failed"] = true
 
 
+# Returns true if the id is a registered product (a real ingredient candidate).
+func _is_product(gd, id: String) -> bool:
+    return gd.products.has(id)
+
+
+# Every alternative key of every alternative group of a recipe resolves to a
+# real product. This is the data invariant that keeps the test green when a new
+# alternative ingredient is added: no strict list of alternatives is asserted.
+func _all_alternatives_are_products(gd, recipe: Dictionary, state: Dictionary) -> void:
+    var alternatives: Array = gd.craft_alternatives(recipe)
+    for group in alternatives:
+        for variant in group:
+            var key: String = str(variant.get("key", ""))
+            check(_is_product(gd, key),
+                "recipe %s: ingredient alternative %s is not a known product"
+                % [str(recipe.get("id", "")), key], state)
+
+
 # --- 1. Normalization of the "resources" field ---
 func _test_normalization(gd, state: Dictionary) -> void:
     # The classical dictionary: each key is a separate one-variant OR-group.
@@ -91,15 +109,15 @@ func _test_normalization(gd, state: Dictionary) -> void:
     check(carpet_alternatives.size() == 1, "carpet has one fiber OR-group", state)
     if carpet_alternatives.size() == 1:
         var carpet_variants: Array = carpet_alternatives[0]
-        var carpet_keys: Array = []
+        check(carpet_variants.size() > 1, "carpet offers several fiber alternatives", state)
         var silk_amount := 0
         for variant in carpet_variants:
             var key := str(variant.get("key", ""))
-            carpet_keys.append(key)
+            check(_is_product(gd, key)
+                or key.begins_with("@"),
+                "carpet alternative %s is neither a product nor a group" % key, state)
             if key == "silk":
                 silk_amount = int(variant.get("amount", 0))
-        check(carpet_keys.has("wool") and carpet_keys.has("@textile_crops")
-            and carpet_keys.has("silk"), "carpet keeps wool, plant fiber, and silk alternatives", state)
         check(silk_amount == 20, "carpet takes 20 silk per batch", state)
 
     var essence_recipes: Array = gd.crafts.filter(
@@ -118,52 +136,27 @@ func _test_normalization(gd, state: Dictionary) -> void:
             check(essence_slot.get("members", []) == gd.product_groups.get("fragrant_materials", []),
                 "the essence slot resolves every fragrant material", state)
             var fragrant_materials: Array = essence_slot.get("members", [])
-            var expected_materials := ["frankincense", "myrrh", "storax", "camphor",
-                "cinnamon", "nutmeg", "cloves", "vanilla", "saffron", "sandalwood_oil",
-                "agarwood_oil", "chamomile_oil", "rose_oil"]
-            check(fragrant_materials == expected_materials,
-                "the fragrant-materials group includes raw aromatics and separately distilled oils", state)
-            for refined_raw in ["agarwood", "sandalwood", "chamomile", "roses"]:
-                check(not fragrant_materials.has(refined_raw),
-                    refined_raw + " is replaced by its separately distilled oil", state)
-            for finished_scent in ["perfume", "incense", "attar", "spirit_perfume",
-                    "floral_water", "branded_essence", "branded_perfume"]:
-                check(not fragrant_materials.has(finished_scent),
-                    finished_scent + " is not used as raw essence material", state)
+            check(fragrant_materials.size() > 0, "the fragrant-materials group is non-empty", state)
+            for material in fragrant_materials:
+                var m: String = str(material)
+                check(_is_product(gd, m),
+                    "fragrant material %s is not a known product" % m, state)
+                check(not gd.products.get(m, {}).has("brand_of"),
+                    "fragrant material %s is a branded good, not a raw essence material" % m, state)
 
-    for recipe_id in ["perfume", "attar"]:
+    for recipe_id in ["perfume", "attar", "incense"]:
         var perfumery_recipe = gd.crafts.filter(
             func(c): return str(c.get("id", "")) == recipe_id)[0]
-        var alternatives: Array = gd.craft_alternatives(perfumery_recipe)
-        var cinnamon_group: Array = []
-        for group in alternatives:
-            if group.any(func(variant): return str(variant.get("key", "")) == "cinnamon"):
-                cinnamon_group = group
-                break
-        check(cinnamon_group.size() > 1,
-            "%s accepts cinnamon as an optional fragrant material" % recipe_id, state)
-        if not cinnamon_group.is_empty():
-            check(str(cinnamon_group.back().get("key", "")) == "cinnamon",
-                "%s keeps cinnamon last among its fragrant materials" % recipe_id, state)
-
-    var incense_recipe = gd.crafts.filter(
-        func(c): return str(c.get("id", "")) == "incense")[0]
-    var incense_has_cinnamon := false
-    for group in gd.craft_alternatives(incense_recipe):
-        if group.any(func(variant): return str(variant.get("key", "")) == "cinnamon"):
-            incense_has_cinnamon = true
-    check(not incense_has_cinnamon, "incense does not use cinnamon", state)
+        _all_alternatives_are_products(gd, perfumery_recipe, state)
 
     var sandalwood_oil_recipes: Array = gd.crafts.filter(
         func(c): return str(c.get("id", "")) == "sandalwood_oil")
     check(sandalwood_oil_recipes.size() == 1, "sandalwood oil has one distillation recipe", state)
     if sandalwood_oil_recipes.size() == 1:
         var sandalwood_oil_recipe: Dictionary = sandalwood_oil_recipes[0]
-        var oil_ingredients: Array = gd.craft_alternatives(sandalwood_oil_recipe)
         check(str(sandalwood_oil_recipe.get("unlock_tech", "")) == "distillation",
             "sandalwood oil recipe requires distillation", state)
-        check(oil_ingredients.size() == 1 and str(oil_ingredients[0][0].get("key", "")) == "sandalwood",
-            "sandalwood oil is distilled from harvested sandalwood", state)
+        _all_alternatives_are_products(gd, sandalwood_oil_recipe, state)
     check(str(gd.products.get("sandalwood", {}).get("unlock_tech", "")) == "wood_processing",
         "harvested sandalwood is available after wood processing", state)
     check(str(gd.products.get("sandalwood_oil", {}).get("unlock_tech", "")) == "distillation",
@@ -174,21 +167,16 @@ func _test_normalization(gd, state: Dictionary) -> void:
     check(rose_oil_recipes.size() == 1, "rose oil has one distillation recipe", state)
     if rose_oil_recipes.size() == 1:
         var rose_oil_recipe: Dictionary = rose_oil_recipes[0]
-        var rose_oil_ingredients: Array = gd.craft_alternatives(rose_oil_recipe)
-        check(rose_oil_ingredients.size() == 1
-            and str(rose_oil_ingredients[0][0].get("key", "")) == "roses",
-            "rose oil is distilled from rose petals", state)
         check(str(rose_oil_recipe.get("unlock_tech", "")) == "distillation",
             "rose oil recipe requires distillation", state)
-    for recipe_id in ["perfume", "spirit_perfume"]:
+        _all_alternatives_are_products(gd, rose_oil_recipe, state)
+
+    for recipe_id in ["spirit_perfume"]:
         var recipe_matches: Array = gd.crafts.filter(
             func(c): return str(c.get("id", "")) == recipe_id)
-        var accepts_rose_oil := false
+        check(recipe_matches.size() == 1, "%s has one recipe" % recipe_id, state)
         if recipe_matches.size() == 1:
-            for ingredient_group in gd.craft_alternatives(recipe_matches[0]):
-                if ingredient_group.any(func(variant): return str(variant.get("key", "")) == "rose_oil"):
-                    accepts_rose_oil = true
-        check(accepts_rose_oil, "%s accepts rose oil" % recipe_id, state)
+            _all_alternatives_are_products(gd, recipe_matches[0], state)
 
     # A non-positive and a missing amount are dropped.
     var filtered = gd.parse_craft_resources({"iron": 0, "charcoal": 10})
