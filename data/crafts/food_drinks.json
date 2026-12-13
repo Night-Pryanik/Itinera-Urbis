@@ -374,13 +374,13 @@
     },
     {
       "id": "sperm_oil",
-      "name": "Sperm Oil",
+      "name": "Spermaceti Oil",
       "produced_in": [ "oilmaker_house", "oil_mill" ],
       "resources": { "spermaceti": 20 },
       "result": { "sperm_oil": 10 },
       "time": 5.0,
       "unlock_tech": "oil_making",
-      "description": "Separates liquid [ref:products:sperm_oil|lamp oil] from [ref:products:spermaceti]."
+      "description": "Separates liquid [ref:products:sperm_oil] from [ref:products:spermaceti]."
     },
     {
       "id": "vegetable_oil",

@@ -269,14 +269,14 @@
     },
     {
       // The oils burned in household lamps. Vegetable oil is the ancient fuel; white naphtha comes
-      // from bitumen, kerosene from shale oil, and sperm oil from spermaceti. Crude shale oil is too
+      // from bitumen, kerosene from shale oil, and whale oil is rendered from blubber. Crude shale oil is too
       // smoky for a lamp and goes to the tannery and the refinery instead. @consumer_goods names
       // this group as a member, so the basket draws on every kind in stock. Lighting is a need of
       // all citizens, not of a few trades: there is no production bonus here, only the urban
       // "all" write-off of @consumer_goods.
       "id": "lamp_oils",
       "name": "Lamp Oils",
-      "products": [ "vegetable_oil", "white_naphtha", "kerosene", "sperm_oil" ]
+      "products": [ "vegetable_oil", "white_naphtha", "kerosene", "whale_oil" ]
     },
     {
       // Household hearth and stove fuel: bog peat and mineral coal. Citizens draw

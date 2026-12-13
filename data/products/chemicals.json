@@ -94,8 +94,8 @@
     {
       "id": "sperm_oil",
       "price": 24,
-      "name": "Sperm Oil",
-      "description": "Lamp oil pressed from [ref:products:spermaceti].",
+      "name": "Spermaceti Oil",
+      "description": "Oil separated from [ref:products:spermaceti].",
       "type": "product",
       "category": "chemicals",
       "unlock_tech": "oil_making",

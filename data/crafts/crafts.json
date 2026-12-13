@@ -132,7 +132,7 @@
       "produced_in": [ "leatherworker_house", "leatherworker_workshop" ],
       "resources": { "branded_leather": 20 },
       "result": { "branded_leather_clothes": 10 },
-      "extra_kinds": [ "dye" ],
+      "extra_kinds": [ "dye", "baleen" ],
       "time": 6.0,
       "unlock_tech": "leatherworking",
       "description": "Sews branded clothes from the city's renowned leather."
@@ -143,7 +143,7 @@
       "produced_in": [ "leatherworker_house", "leatherworker_workshop" ],
       "resources": { "morocco_leather": 20 },
       "result": { "morocco_leather_clothes": 10 },
-      "extra_kinds": [ "dye" ],
+      "extra_kinds": [ "dye", "baleen" ],
       "time": 4.0,
       "unlock_tech": "morocco_leather",
       "description": "Sews clothes from supple morocco leather."
@@ -166,7 +166,7 @@
       "produced_in": [ "weaver_house", "weaver_workshop" ],
       "resources": { "fabric": 20 },
       "result": { "fabric_clothes": 10 },
-      "extra_kinds": ["dye"],
+      "extra_kinds": ["dye", "baleen"],
       "time": 4.0,
       "unlock_tech": "weaving",
       "description": "Sews clothes out of cloth."
@@ -177,7 +177,7 @@
       "produced_in": [ "weaver_house", "weaver_workshop" ],
       "resources": { "wool": 20 },
       "result": { "wool_clothes": 10 },
-      "extra_kinds": ["dye"],
+      "extra_kinds": ["dye", "baleen"],
       "time": 4.0,
       "unlock_tech": "weaving",
       "description": "Weaves clothes out of wool."
@@ -252,7 +252,7 @@
       "produced_in": [ "weaver_house", "weaver_workshop" ],
       "resources": { "branded_fabric": 20 },
       "result": { "branded_fabric_clothes": 10 },
-      "extra_kinds": ["dye"],
+      "extra_kinds": ["dye", "baleen"],
       "time": 6.0,
       "unlock_tech": "weaving",
       "description": "Makes branded clothes from the city's finest cloth."
@@ -263,7 +263,7 @@
       "produced_in": [ "weaver_house", "weaver_workshop" ],
       "resources": { "branded_wool": 20 },
       "result": { "branded_wool_clothes": 10 },
-      "extra_kinds": ["dye"],
+      "extra_kinds": ["dye", "baleen"],
       "time": 6.0,
       "unlock_tech": "weaving",
       "description": "Makes branded clothes from the city's finest wool."
@@ -274,7 +274,7 @@
       "produced_in": [ "weaver_house", "weaver_workshop" ],
       "resources": { "silk": 20 },
       "result": { "silk_clothes": 10 },
-      "extra_kinds": ["dye"],
+      "extra_kinds": ["dye", "baleen"],
       "time": 4.0,
       "unlock_tech": "sericulture",
       "description": "Weaves clothes out of silk."
@@ -285,6 +285,7 @@
       "produced_in": [ "weaver_house", "weaver_workshop" ],
       "resources": { "sea_silk": 20 },
       "result": { "sea_silk_clothes": 10 },
+      "extra_kinds": [ "baleen" ],
       "time": 8.0,
       "unlock_tech": "weaving",
       "description": "Makes delicate garments from lustrous sea silk."
@@ -305,7 +306,7 @@
       "produced_in": [ "weaver_house", "weaver_workshop" ],
       "resources": { "branded_silk": 20 },
       "result": { "branded_silk_clothes": 10 },
-      "extra_kinds": ["dye"],
+      "extra_kinds": ["dye", "baleen"],
       "time": 5.0,
       "unlock_tech": "sericulture",
       "description": "Sews branded clothes from the city's finest satin."
@@ -316,6 +317,7 @@
       "produced_in": [ "leatherworker_house", "leatherworker_workshop" ],
       "resources": { "leather": 20 },
       "result": { "leather_clothes": 10 },
+      "extra_kinds": [ "baleen" ],
       "time": 4.0,
       "unlock_tech": "leatherworking",
       "description": "Sews clothes out of leather."

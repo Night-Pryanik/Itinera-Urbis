@@ -82,6 +82,8 @@ func _run() -> void:
         _test_quality_rule(gd, city, state)
     if WATCHDOG.wants_case("groups_expanded"):
         _test_groups_expanded(gd, state)
+    if WATCHDOG.wants_case("clothing_extras"):
+        _test_clothing_extras(gd, state)
 
     WATCHDOG.report_skipped()
     if state["failed"]:
@@ -97,6 +99,31 @@ func check(cond: bool, msg: String, state: Dictionary):
         push_error("ASSERT: " + msg)
         print("ASSERT FAILED: ", msg)
         state["failed"] = true
+
+
+# Every recipe yielding a clothing-group product can make a baleen variant.
+# Derive the products and recipes from the data rather than a fixed list.
+func _test_clothing_extras(gd, state: Dictionary) -> void:
+    var clothing: Array = gd.product_groups.get("clothes", []).duplicate()
+    var checked := 0
+    for craft in gd.crafts:
+        var results = craft.get("result", {})
+        if not (results is Dictionary):
+            continue
+        for product in results:
+            if not (product in clothing):
+                continue
+            checked += 1
+            check("baleen" in craft.get("extra_kinds", []),
+                    "clothing recipe must accept baleen: %s" % str(craft.get("id", "")), state)
+            var generated_id := str(craft.get("id", "")) + "+baleen"
+            var generated: Dictionary = gd.get_craft(generated_id)
+            check(not generated.is_empty(), "baleen recipe must resolve: %s" % generated_id, state)
+            check(generated.get("result", {}).has(str(product) + "+baleen"),
+                    "baleen recipe must produce its clothing variant: %s" % generated_id, state)
+            check(str(product) + "+baleen" in gd.product_groups.get("clothes", []),
+                    "the variant must remain in the clothing consumption group: %s" % generated_id, state)
+    check(checked > 0, "the clothing group must have craft recipes", state)
 
 
 # --- 1. The id of a generated good ---
