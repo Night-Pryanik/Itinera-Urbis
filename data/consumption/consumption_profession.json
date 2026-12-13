@@ -418,10 +418,37 @@
       "production_bonus": 0.1
     },
     {
-      // Saltpeter clarifies molten glass as an oxidizing fining agent and cures
-      // landed fish.
+      // Saltpeter clarifies molten glass as an oxidizing fining agent.
       "resource": "saltpeter",
-      "profession": [ "glassmaker", "fisherman" ],
+      "profession": [ "glassmaker" ],
+      "amount": 10,
+      "interval": 10,
+      "production_bonus": 0.1
+    },
+    {
+      // Nitrate brine fixes the red colour of cured meat and holds the spoiling
+      // bacteria down, so the butcher uses it to cure pork and beef.
+      "resource": "saltpeter",
+      "profession": [ "butcher" ],
+      "amount": 10,
+      "interval": 10,
+      "production_bonus": 0.1
+    },
+    {
+      // A pinch of saltpeter in the brine keeps the wheel from blowing and holds
+      // the rind sound through the months of ripening; the dose is small, so the
+      // rule drains the stock slowly.
+      "resource": "saltpeter",
+      "profession": [ "cheesemaker" ],
+      "amount": 5,
+      "interval": 15,
+      "production_bonus": 0.05
+    },
+    {
+      // Nitre scattered as a top dressing feeds the crop and lifts the yield of
+      // the field, the plantation and the vineyard.
+      "resource": "saltpeter",
+      "profession": [ "farmer", "planter", "vinedresser" ],
       "amount": 10,
       "interval": 10,
       "production_bonus": 0.1
