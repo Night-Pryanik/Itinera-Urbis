@@ -902,6 +902,18 @@ func _tick_sale_contract(index: int, town: Dictionary, contract: Dictionary) -> 
 # not tear while the shelves are full of the generated one), or the sum over the members of a
 # group.
 func _city_stock(key: String) -> int:
+    # The members of a group are read with the same era gate the handover uses (_take_from_city),
+    # so a deal cannot promise goods the handover would refuse: the stock of a group is the
+    # stock of its allowed members only.
+    if GameData.is_group_key(key):
+        var total := 0
+        var sell_era_limit := CityData.current_era_index + 1
+        for member in GameData.product_groups.get(key.trim_prefix("@"), []):
+            var member_era := GameData.get_good_era_index(str(member))
+            if member_era >= 0 and member_era > sell_era_limit:
+                continue
+            total += int(CityData.city_storage.get(str(member), 0))
+        return total
     return GameData.get_good_stock(key, CityData.city_storage)
 
 
@@ -925,7 +937,14 @@ func _take_from_city(key: String, amount: int) -> void:
             left -= take
         return
     var available: Array = []
+    var sell_era_limit := CityData.current_era_index + 1
     for member in GameData.product_groups.get(key.trim_prefix("@"), []):
+        # The era gate of the sale: the group row of a town may be open to an older era
+        # (the group is gated by the earliest member), but the city still hands over only
+        # the goods its era and one ahead allow, like a good of its own would be.
+        var member_era := GameData.get_good_era_index(str(member))
+        if member_era >= 0 and member_era > sell_era_limit:
+            continue
         if int(CityData.city_storage.get(str(member), 0)) > 0:
             available.append(str(member))
     var left := amount

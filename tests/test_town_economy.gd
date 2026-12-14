@@ -148,6 +148,8 @@ func _run() -> void:
         _test_group_member()
     if WATCHDOG.wants_case("group_helpers"):
         _test_group_helpers()
+    if WATCHDOG.wants_case("era_gate"):
+        _test_era_gate()
     if WATCHDOG.wants_case("base_pool_is_products_only"):
         _test_base_pool_is_products_only()
     if WATCHDOG.wants_case("livestock_and_slaughter"):
@@ -324,7 +326,48 @@ func _test_determinism() -> void:
             "the buy pool of town %s changed on recomputation" % town_id)
 
 
-# 8. A GROUP IN THE BUY POOL. The town buys the GROUP, not one of its members: the
+# 8. THE ERA GATE OF THE POOLS. The trade of the towns is gated by the era of the
+# player: nothing newer than the player's era in the purchase column, one era newer
+# at most in the sale column (build_pools current_era param). Without the gate
+# (current_era < 0) pools hold goods of every era — that is what the old callers continue
+# to get.
+func _era_of_key(gd, key: String) -> int:
+    if not str(key).begins_with("@"):
+        return int(gd.get_good_era_index(str(key)))
+    # A group is gated by the earliest era of its members (the same rule the pool uses).
+    var earliest := -1
+    for member in gd.product_groups.get(str(key).substr(1), []):
+        var member_era := int(gd.get_good_era_index(str(member)))
+        if member_era < 0:
+            return -1
+        earliest = member_era if earliest < 0 else mini(earliest, member_era)
+    return earliest
+
+
+func _test_era_gate() -> void:
+    var gd = get_root().get_node("GameData")
+    var late_goods := 0
+    for i in range(30):
+        var pools: Dictionary = _te.build_pools("town_era_%d" % i, [WOOD, COPPER_ORE, WHEAT])
+        for pid in pools["sell_pool"]:
+            if _era_of_key(gd, str(pid)) > 1:
+                late_goods += 1
+    _check(late_goods > 0,
+        "the ungated pools must contain goods later than era 1 (got %d)" % late_goods)
+    for i in range(30):
+        var gated: Dictionary = _te.build_pools(
+            "town_era_b_%d" % i, [WOOD, COPPER_ORE, WHEAT], {}, 0)
+        for pid in gated["sell_pool"]:
+            var e := _era_of_key(gd, str(pid))
+            _check(e < 0 or e <= 1,
+                "gated sell pool holds \"%s\" of era %d beyond era 0 + 1" % [pid, e])
+        for pid in gated["buy_pool"]:
+            var e := _era_of_key(gd, str(pid))
+            _check(e < 0 or e <= 0,
+                "gated buy pool holds \"%s\" of era %d beyond era 0" % [pid, e])
+
+
+# 9. A GROUP IN THE BUY POOL. The town buys the GROUP, not one of its members: the
 # pool carries the group key, because the concrete goods are chosen at the settlement
 # (town_trade_manager). A member of the group must not stand in the pool as a separate
 # demand beside it — the group already covers it.

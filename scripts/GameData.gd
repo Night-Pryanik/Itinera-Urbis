@@ -490,6 +490,32 @@ func get_resource_data(res_id: String) -> Dictionary:
         return products[res_id]
     return {}
 
+# --- THE ERA OF A GOOD ---
+
+# The era index of a technology ('era' in data/technologies), or -1 when the technology
+# is not known or its era is not on the list of eras.
+func get_technology_era_index(tech_id: String) -> int:
+    for tech in technologies:
+        if str(tech.get("id", "")) == tech_id:
+            var era_id := str(tech.get("era", ""))
+            for i in range(eras.size()):
+                if str(eras[i].get("id", "")) == era_id:
+                    return i
+            return -1
+    return -1
+
+# The earliest era a good is available in: the era of the technology that gates it —
+# the product's "unlock_tech" or the raw resource's "tech_required". -1 when neither
+# field is set: such a good is available in every era (wild food, plain wheat).
+func get_good_era_index(res_id: String) -> int:
+    var data := get_resource_data(res_id)
+    var tech := str(data.get("unlock_tech", ""))
+    if tech.is_empty():
+        tech = str(data.get("tech_required", ""))
+    if tech.is_empty():
+        return -1
+    return get_technology_era_index(tech)
+
 # The base price from the JSON (the "price" field). If the field is absent — 0.
 func get_base_price(res_id: String) -> float:
     return float(get_resource_data(res_id).get("price", 0.0))

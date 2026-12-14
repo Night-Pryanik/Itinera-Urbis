@@ -2012,7 +2012,15 @@ func compute_all_town_influences(tile_data: Array, map_rows: int, map_cols: int,
 # a repeated call - and on the load of a save it happens twice - gives the same
 # pools, and "what the town buys" does not jump from a save to a save.
 func _refresh_sell_pools(tile_data: Array) -> void:
-    TownEconomy.refresh_all_towns(towns, tile_data)
+    # The era of the player gates the trade pools: the purchase column holds nothing
+    # newer than the player's era, the sale column one era newer at most.
+    TownEconomy.refresh_all_towns(towns, tile_data, CityData.current_era_index)
+
+# Rebuilds the trade pools of every town in public form: it is called on the transition
+# of the player into a new era, when the era gate of the pools moves (see
+# _refresh_sell_pools).
+func refresh_trade_pools(tile_data: Array) -> void:
+    _refresh_sell_pools(tile_data)
 # Computes the influence ring for ONE town. It returns an Array of
 # {row, col} - a list of the hexes in the ring. The details of the algorithm (the base,
 # the asymmetry, the paths to the resources) are in the comment to INFLUENCE_MAX_RADIUS.

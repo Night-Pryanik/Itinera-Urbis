@@ -1007,6 +1007,20 @@ static func _buy_keys_without_covered(wanted: Dictionary) -> Array:
     result.sort()
     return result
 
+# The era index of a pool key, or -1 when the key is open to every era. A group key is
+# the earliest era of its members (see the era gate in build_pools).
+static func _key_era_index_of(key: String) -> int:
+    if not GameData.is_group_key(key):
+        return GameData.get_good_era_index(key)
+    var earliest := -2
+    for member in GameData.product_groups.get(key.trim_prefix("@"), []):
+        var member_era := GameData.get_good_era_index(str(member))
+        # A member without a known technology keeps the whole group open to every era.
+        if member_era < 0:
+            return -1
+        earliest = member_era if earliest < 0 else mini(earliest, member_era)
+    return -1 if earliest < 0 else earliest
+
 # The full calculation of the trade pools of the town.
 #
 # town_id   — the town identifier ("town_3"); it is part of the seed of all the rolls.
@@ -1020,7 +1034,7 @@ static func _buy_keys_without_covered(wanted: Dictionary) -> Array:
 # carry the quality of the map hex, the crafted goods the weighted average of their
 # ingredients.
 static func build_pools(town_id: String, base_ids: Array,
-        base_qualities: Dictionary = {}) -> Dictionary:
+        base_qualities: Dictionary = {}, current_era: int = -1) -> Dictionary:
     var made: Dictionary = {}
     var imports: Dictionary = {}
     # The base pool — a simple set: id -> true. The duplicates collapse.
@@ -1155,13 +1169,34 @@ static func build_pools(town_id: String, base_ids: Array,
             remaining_buy.append(str(key))
     buy_ids = remaining_buy
     buy_ids.sort()
+
+    # The era gate of the trade (current_era >= 0): the towns trade only with the goods of
+    # the player's era and earlier in the purchase column, and the sale column may hold one
+    # era more — the town is a little ahead of the city's shelf. The era of a good is the
+    # era of the technology that gates it (GameData.get_good_era_index); a good without a
+    # known technology (-1) is available in every era. A group key is gated by its EARLIEST
+    # member: one ancient good keeps the whole group open, and the concrete member behind
+    # the group is still blocked per good at the handover (town_trade_manager). The pools
+    # are recomputed from scratch on the transition into a new era, so the gate moves
+    # together with the player.
+    var sell_allowed: Dictionary = {}
+    if current_era >= 0:
+        sell_ids = sell_ids.filter(func(id):
+            var e := _key_era_index_of(str(id))
+            return e < 0 or e <= current_era + 1)
+        buy_ids = buy_ids.filter(func(id):
+            var e := _key_era_index_of(str(id))
+            return e < 0 or e <= current_era)
+    for id in sell_ids:
+        sell_allowed[str(id)] = true
+
     # The quality of the CRAFTED goods on sale: an imported raw material is consumed by
     # the town and is never put on the stock, so only the made ids are read here. The
     # quality of the raw goods of the ring is filled by refresh_town, which alone has the
     # hexes (see the note there).
     var sell_quality: Dictionary = {}
     for id in made:
-        if sell.has(id):
+        if sell.has(id) and sell_allowed.has(id):
             sell_quality[id] = str(qualities.get(id, DEFAULT_QUALITY))
     return {
         "sell_pool": sell_ids, "buy_pool": buy_ids, "quality": sell_quality,
@@ -1171,12 +1206,13 @@ static func build_pools(town_id: String, base_ids: Array,
 
 # Rebuilds the trade pools of ALL the towns. It is moved out of town_manager, so that
 # the latter deals with the placement and the rings, and the pools are computed here.
-static func refresh_all_towns(town_list: Array, tile_data: Array) -> void:
+static func refresh_all_towns(town_list: Array, tile_data: Array,
+        current_era: int = -1) -> void:
     _ensure_recipe_desc()
     for town in town_list:
-        refresh_town(town, tile_data)
+        refresh_town(town, tile_data, current_era)
 
-static func refresh_town(town: Dictionary, tile_data: Array) -> void:
+static func refresh_town(town: Dictionary, tile_data: Array, current_era: int = -1) -> void:
     var town_id := str(town.get("id", ""))
     var tiles: Array = []
     for hex in town.get("influence_hexes", []):
@@ -1191,7 +1227,7 @@ static func refresh_town(town: Dictionary, tile_data: Array) -> void:
         tiles.append(tile)
     var base_ids := collect_base_resources(tiles)
     var base_qualities := collect_base_qualities(tiles)
-    var pools := build_pools(town_id, base_ids, base_qualities)
+    var pools := build_pools(town_id, base_ids, base_qualities, current_era)
     town["sell_pool"] = pools["sell_pool"]
     town["buy_pool"] = pools["buy_pool"]
 

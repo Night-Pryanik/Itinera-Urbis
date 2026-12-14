@@ -847,6 +847,10 @@ func advance_to_next_era():
     # on the learning of the technologies depends on it (only the current and the previous eras).
     map_renderer.invalidate_town_influence_cache()
     CityData.current_era_index = current_era
+    # The pools of the trade of the towns are gated by the era of the player, so the
+    # transition re-reads them: the purchase column sheds the goods of the new era and the
+    # sale column opens exactly one era ahead (town_economy.build_pools).
+    town_manager.refresh_trade_pools(tile_data)
     # The requirement of the era that has just been entered is a goal of its own, and it is
     # measured by what that era alone produces and earns: the count of the previous era is done.
     CityData.reset_era_counters()
