@@ -692,6 +692,9 @@ func _apply_saved_map_state():
     # We synchronise the era with CityData (the restriction of the learning of the technologies by the eras).
     if st.has("current_era"):
         CityData.current_era_index = current_era
+    # A game whose requirement was already met when it was saved shows the button in the HUD and
+    # not the window: the offer was made before the save.
+    era_offer_shown = CityData.is_era_advance_ready(current_era + 1)
     # The reveal belongs to the save and not to the session: the tiles (is_explored/in_influence)
     # are restored from it, and without this flag a loaded game would hide the rings of the towns
     # behind the era gate again.
@@ -843,21 +846,19 @@ func advance_to_next_era():
     # We synchronise the current era in CityData — the restriction
     # on the learning of the technologies depends on it (only the current and the previous eras).
     map_renderer.invalidate_town_influence_cache()
-    # --- THE NATURAL TRANSITION TO THE NEXT ERA ---
-    # The Market is the condition of the transition from the first era. After its construction the game
-    # is paused and a dialog with a Yes/No choice is shown.
-    # In case of a refusal a small button appears in the HUD, opening the same dialog.
-    # No timers, no prohibitions and no reminders: the player can play in the current
-    # era as long as he wants.
     CityData.current_era_index = current_era
+    # The requirement of the era that has just been entered is a goal of its own, and it is
+    # measured by the production of that era alone: the count of the previous era is done.
+    CityData.reset_era_production()
     CityData.emit_signal("city_updated")
+    # The offer of the next transition is made again once the goal of the new era is reached.
+    era_offer_shown = false
+    era_advance_button.visible = false
     _calc_offsets()
     map_renderer.queue_redraw()
     if hud:
         hud.show_message(tr("New era! City borders expanded. Influence ring: %d×%d") % [ring_rows, ring_cols], GameData.HUD_MESSAGE_NORMAL)
 
-    # If the Market has already been built, and the era has not been changed (the player refused and left)
-    # - we show the button in the HUD again.
 func _setup_era_advance_ui():
     era_advance_button = Button.new()
     era_advance_button.text = tr("New era")
@@ -877,19 +878,22 @@ func _setup_era_advance_ui():
     add_child(era_dialog)
     era_dialog.hide()
 
-    # The player remains in the current era: we unpause, we leave the button in the HUD.
-    if current_era == 0 and _is_market_built():
-        era_advance_button.visible = true
-
-func _is_market_built() -> bool:
-    for b in CityData.city_built_buildings:
-        if b.get("id", "") == "market":
-            return true
-    return false
-
-func _on_market_built():
-    if current_era == 0:
-        _show_era_advance_offer()
+# The transition into the next era is opened by what the city has produced, not by what it holds:
+# the era that is being entered carries its own requirement in data/eras.json
+# (advance_requirements, see CityData.get_era_requirements).
+#
+# The check runs on every tick of the simulation: the requirement is met by production, so no
+# event of the interface would notice the moment it is reached. The offer is shown once per era —
+# a refusal leaves the button in the HUD, which opens the same dialog.
+func _check_era_advance_ready() -> void:
+    if era_advance_button == null:
+        return
+    var ready: bool = CityData.is_era_advance_ready(current_era + 1)
+    era_advance_button.visible = ready
+    if not ready or era_offer_shown:
+        return
+    era_offer_shown = true
+    _show_era_advance_offer()
 
 func _show_era_advance_offer():
     era_dialog.popup_centered()
@@ -905,7 +909,7 @@ func _on_era_dialog_declined():
     # The player remains in the current era: the offer is gone, the button stays in the HUD.
     era_dialog.hide()
     _apply_pause_state(false)
-    era_advance_button.visible = (current_era == 0)
+    era_advance_button.visible = CityData.is_era_advance_ready(current_era + 1)
 
 # This link is an ancestor of the owner of the flag in the script chain (windows.gd),
 # so the call is resolved on the finished object rather than at compile time here.

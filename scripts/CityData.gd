@@ -90,6 +90,12 @@ var research_science_accumulated: float = 0.0
 
 # The messages for the HUD after the completion of a research (about the found resources)
 var current_era_index: int = 0
+# The units the city has PRODUCED IN THE CURRENT ERA: product_id -> units. The requirements of the
+# transition into the next era (data/eras.json, advance_requirements) are measured against them,
+# therefore the counter is cleared when the era changes. Inside one era it only grows: a good that
+# is eaten, sold or spent later still counts, because the requirement measures the work of the city
+# and not its shelves. For the first era the count of the era is the count of the whole game.
+var produced_in_era: Dictionary = {}
 
 # --- THE POPULATION ---
 var last_research_messages: Array = []
@@ -327,6 +333,92 @@ func advance_era() -> void:
         current_era_index += 1
     emit_signal("city_updated")
 
+# --- THE PRODUCTION OF THE ERA AND THE REQUIREMENTS OF THE TRANSITION ---
+# The requirements of the transition INTO an era live on the era itself in data/eras.json:
+#   "advance_requirements": [ {"category": "food", "amount": 10000, "icon": "wheat.png"} ]
+# A record names either a category of data/categories.json ("category") or a single good
+# ("product"), and the amount is the number of units the city must have produced during the
+# CURRENT era. Every record of the list has to be met; an era without the field has no goal and is
+# therefore never offered for the transition.
+
+# The units of a good the city has produced in the current era.
+func get_era_produced(pid: String) -> int:
+    return int(produced_in_era.get(pid, 0))
+
+# Records the production of amount units of a good. It is called where the units are made, and
+# not where they arrive: a load that is still on the road is already produced.
+# A good with an additional ingredient counts as its base, so that the counter of the good and
+# the sum of its category agree.
+func record_era_production(pid: String, amount: int) -> void:
+    if pid.is_empty() or amount <= 0:
+        return
+    var base := str(GameData.parse_generated_id(pid).get("base", ""))
+    var key := base if not base.is_empty() and GameData.products.has(base) else pid
+    produced_in_era[key] = int(produced_in_era.get(key, 0)) + amount
+
+# The units of every good of a category (data/categories.json) produced in the current era.
+func get_era_produced_of_category(category_id: String) -> int:
+    if category_id.is_empty():
+        return 0
+    var total := 0
+    for pid in produced_in_era:
+        if str(GameData.products.get(pid, {}).get("category", "")) == category_id:
+            total += int(produced_in_era[pid])
+    return total
+
+# Clears the count of the era. The transition to the next era starts a new count: the requirement
+# of the era that has just begun is measured by the production of that era alone.
+func reset_era_production() -> void:
+    produced_in_era.clear()
+
+# The requirements of the transition into the era; an empty list for an era without a goal or
+# for an index outside the list of the eras.
+func get_era_requirements(era_index: int) -> Array:
+    if era_index < 0 or era_index >= GameData.eras.size():
+        return []
+    var raw = GameData.eras[era_index].get("advance_requirements", [])
+    return raw if raw is Array else []
+
+# The units the city has produced in the current era towards one requirement record.
+func get_era_requirement_progress(req: Dictionary) -> int:
+    var category := str(req.get("category", ""))
+    if not category.is_empty():
+        return get_era_produced_of_category(category)
+    return get_era_produced(str(req.get("product", "")))
+
+# The units a requirement record asks for.
+func get_era_requirement_amount(req: Dictionary) -> int:
+    return maxi(0, int(req.get("amount", 0)))
+
+func is_era_requirement_met(req: Dictionary) -> bool:
+    return get_era_requirement_progress(req) >= get_era_requirement_amount(req)
+
+# The name of what a requirement counts: the name of the category or of the good.
+func get_era_requirement_name(req: Dictionary) -> String:
+    var category := str(req.get("category", ""))
+    if not category.is_empty():
+        return GameData.get_category_name(category)
+    return GameData.get_product_name(str(req.get("product", "")))
+
+# The icon of a requirement: its own "icon" field, otherwise the icon of the good. A category
+# has no picture of its own, and the requirement carries one when it is worth a picture.
+func get_era_requirement_icon(req: Dictionary) -> String:
+    var icon := str(req.get("icon", ""))
+    if not icon.is_empty():
+        return icon
+    return str(GameData.products.get(str(req.get("product", "")), {}).get("icon", ""))
+
+# Whether the requirements of the transition into the era are met. An era without requirements
+# is not ready: there is nothing to measure, and nothing to offer.
+func is_era_advance_ready(era_index: int) -> bool:
+    var requirements := get_era_requirements(era_index)
+    if requirements.is_empty():
+        return false
+    for req in requirements:
+        if not (req is Dictionary) or not is_era_requirement_met(req):
+            return false
+    return true
+
 # --- THE SCIENCE ---
 # The base income of the science of the city (points/sec). The city never produces less than
 # this rate, even without the science buildings — so that the early game is not blocked.
@@ -500,6 +592,7 @@ func setup():
     celebration_timer = 0.0
     tax_collector_share = 0.0
     current_era_index = 0
+    produced_in_era.clear()
     last_research_messages = []
     city_name = ""
 
@@ -1775,6 +1868,7 @@ func add_raw_production(raw_id: String, multiplier: float = 1.0, quality: String
             # was not recorded at all — that was the bug of the "empty tooltip on a new
             # production").
             add_to_storage(pid, amount, quality)
+            record_era_production(pid, amount)
             if source_id != "":
                 record_production_source(pid, source_id, amount)
             else:
@@ -2215,6 +2309,7 @@ func do_tick():
                 rel_quality = apply_mastery_to_quality(mastery_pid, rel_quality)
                 add_to_storage(rel_pid, rel_amount, rel_quality)
                 record_production_source(rel_pid, building_source, rel_amount)
+                record_era_production(rel_pid, rel_amount)
                 record_mastery_production(mastery_pid, rel_amount)
 
             if not bool(tick_res.get("completed", false)):

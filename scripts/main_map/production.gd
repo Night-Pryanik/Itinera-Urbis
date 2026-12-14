@@ -294,6 +294,9 @@ func _simulation_tick(delta: float) -> void:
         # It gives no bonus to the production — a test of the infrastructure.
         worker_manager.tick_city_consumption(CityData.SIMULATION_TICK)
         roll_breeding_quality_improvement(breeding_resource_counts, CityData.SIMULATION_TICK)
+        # The requirements of the transition into the next era are met by the production of this
+        # very tick, so the offer is checked here and not on an event of the interface.
+        _check_era_advance_ready()
 
 func _is_breedable_plant_or_animal(res_id: String) -> bool:
     var raw: Dictionary = GameData.raw_resources.get(res_id, {})
@@ -424,6 +427,7 @@ func _tick_pasture_fill(delta: float):
                 var source := GameData.improvement_source_id(str(tile.improvement))
                 CityData.add_to_storage(live_pid, batch, str(tile.get("quality", "common")))
                 CityData.record_production_source(live_pid, source, batch)
+                CityData.record_era_production(live_pid, batch)
         tile["fill_time"] = fill_time
         still_growing[key] = entry
     _growing_pastures = still_growing
@@ -517,10 +521,14 @@ func _emit_continuous_production(tile: Dictionary, produces: Dictionary, product
 #
 # The amounts are whole units: the caller keeps the sub-unit remainder of the
 # production, so the delivery never has to deal with fractions.
+#
+# The unit is counted as produced here, before the route decides when it arrives: a load that
+# is still on the road is made already (see CityData.record_era_production).
 func _deliver_production(row: int, col: int, product: String, amount: int,
         quality: String, source: String, route_avg_speed: float) -> void:
     if amount <= 0:
         return
+    CityData.record_era_production(product, amount)
     if route_avg_speed >= 0.0 and delivery_manager != null \
             and delivery_manager.create_cargo(row, col, product, quality, amount, source):
         return

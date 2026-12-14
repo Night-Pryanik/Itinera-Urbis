@@ -820,6 +820,14 @@ func get_product_name(pid: String) -> String:
         return resolve_display_tags(str(raw_resources[pid].get("name", pid)))
     return pid
 
+# The display name of a category of data/categories.json. An id outside the reference is shown
+# as it is: a category the data does not declare has no name of its own to show.
+func get_category_name(category_id: String) -> String:
+    for entry in categories:
+        if str(entry.get("id", "")) == category_id:
+            return str(entry.get("name", category_id))
+    return category_id
+
 # --- THE CITY IN A NAME OF A GOOD -------------------------------------------------
 #
 # A display name in data/*.json carries the tag "<city_name>" where the phrase has to read the name

@@ -124,6 +124,13 @@ var _msdf_source: Font = null # the face the distance field was built from
 const BASE_ERA_LABEL_HEIGHT: float = 64.0 # the height of the strip above the columns under the headings of the eras
 const BASE_ERA_LABEL_WIDTH: float = 200.0 # the fixed width of the heading of the era
 const BASE_ERA_LINE_WIDTH: float = 2.0 # the thickness of the vertical separator of the eras
+# The height of one line of the requirements of an era. The heading of an era with a transition to
+# earn carries the name of the era, the hint and one line per requirement: the strip grows by this
+# much for every requirement beyond the first one, so that a long list is not clipped.
+const BASE_ERA_REQUIREMENT_LINE: float = 16.0
+# The requirements that fit into BASE_ERA_LABEL_HEIGHT: the name of the era, the hint and the first
+# requirement line.
+const ERA_REQUIREMENT_FREE_ROWS: int = 1
 # The band stops short of the frame of the city window, so the frame stays unbroken.
 const ERA_STRIP_INSET: float = 4.0
 var ERA_LABEL_HEIGHT: float = BASE_ERA_LABEL_HEIGHT # the height of the strip above the columns under the headings of the eras
@@ -208,6 +215,10 @@ var _unlock_signature: String = ""
 # --- The separation by eras ---
 var _era_labels: Array = [] # the Label-headings of the eras (they are cleared in rebuild)
 var _era_groups: Array = [] # [{era_id, era_name, col_start, col_end, x_center, x_boundary}]
+# The headings of the eras whose transition has to be earned: [{label, era_index}]. They carry the
+# counter of what the era requires (data/eras.json, advance_requirements) and are rewritten on
+# every light update of the tree — the counter grows with the production of the city.
+var _era_requirement_labels: Array = []
 # The headings are pinned to the top of the viewport, so the columns scroll beneath them.
 # The opaque band hides the buttons that pass behind the headings.
 var _era_strip: ColorRect = null
@@ -313,9 +324,18 @@ func _update_metrics() -> void:
     UNLOCK_ROW_PLAIN_WIDTH = (float(UNLOCK_ICONS_VISIBLE) * BASE_UNLOCK_ICON_SIZE
             + float(UNLOCK_ICONS_VISIBLE - 1) * BASE_UNLOCK_ICONS_SEPARATION) * _zoom
     BUTTON_WIDTH = UNLOCK_ICONS_LEFT + UNLOCK_ROW_PLAIN_WIDTH + BUTTON_PADDING_H * _zoom
-    ERA_LABEL_HEIGHT = BASE_ERA_LABEL_HEIGHT * _zoom
+    ERA_LABEL_HEIGHT = (BASE_ERA_LABEL_HEIGHT
+            + float(_extra_requirement_rows()) * BASE_ERA_REQUIREMENT_LINE) * _zoom
     ERA_LABEL_WIDTH = BASE_ERA_LABEL_WIDTH * _zoom
     ERA_LINE_WIDTH = BASE_ERA_LINE_WIDTH * _zoom
+
+# The lines the strip needs beyond the free ones: the era with the longest list of requirements
+# sets the height of the headings for the whole tree.
+func _extra_requirement_rows() -> int:
+    var rows := 0
+    for i in range(GameData.eras.size()):
+        rows = maxi(rows, CityData.get_era_requirements(i).size())
+    return maxi(0, rows - ERA_REQUIREMENT_FREE_ROWS)
 
 # The wheel: the target of the zoom changes, and the tree approaches it smoothly.
 func zoom_by(factor: float, global_pos: Vector2) -> void:
@@ -1269,6 +1289,7 @@ func _create_era_labels(era_groups: Array) -> void:
         if is_instance_valid(l):
             l.queue_free()
     _era_labels.clear()
+    _era_requirement_labels.clear()
     if is_instance_valid(_era_strip):
         _era_strip.queue_free()
     _era_strip = null
@@ -1291,9 +1312,8 @@ func _create_era_labels(era_groups: Array) -> void:
     # The height of the strip on the top — the strip occupies the top (y=0),
     # we place the Label in the middle of the strip.
     for group in _era_groups:
-        if group["era_id"] == "antiquity":
-            _create_antiquity_era_label(group)
-        else:
+        var era_index := _era_index_of_id(str(group["era_id"]))
+        if CityData.get_era_requirements(era_index).is_empty():
             var lab := Label.new()
             lab.name = "EraLabel"
             lab.text = group["era_name"]
@@ -1310,21 +1330,23 @@ func _create_era_labels(era_groups: Array) -> void:
             lab.position = Vector2(group["x_center"] - ERA_LABEL_WIDTH * 0.5, 0.0)
             _content.add_child(lab)
             _era_labels.append(lab)
+        else:
+            _create_requirement_era_label(group, era_index)
 
-# The heading of the era Antiquity with the condition of the transition: the Market is built (0/1).
-# When the Market is built — (1/1) and a green check mark.
-func _create_antiquity_era_label(group: Dictionary) -> void:
-    var market_built := false
-    for b in CityData.city_built_buildings:
-        if b.get("id", "") == "market":
-            market_built = true
-            break
-    var count_text: String = "1/1" if market_built else "0/1"
-    var check: String = " [color=#%s]✔[/color]" % UI_THEME.color("income").to_html(false) if market_built else ""
-    var icon_tag: String = ""
-    var market_icon_path := IconRegistry.icon_path("market.png")
-    if not market_icon_path.is_empty():
-        icon_tag = "[img=%d]" % int(round(18.0 * _zoom)) + market_icon_path + "[/img] "
+# The index of an era in GameData.eras by its id; -1 if the data does not declare it.
+func _era_index_of_id(era_id: String) -> int:
+    for i in range(GameData.eras.size()):
+        if str(GameData.eras[i].get("id", "")) == era_id:
+            return i
+    return -1
+
+# The heading of an era that has to be earned: the name of the era and the counter of the
+# transition — what the city has produced against what the era requires (data/eras.json,
+# advance_requirements). A met requirement is marked with a green check.
+#
+# The name is written in the font of a plain heading, so an era reads the same before and after it
+# is entered; the counter below it is one step smaller, because it is an annotation of the name.
+func _create_requirement_era_label(group: Dictionary, era_index: int) -> void:
     var rtl := RichTextLabel.new()
     rtl.name = "EraLabel"
     rtl.bbcode_enabled = true
@@ -1333,18 +1355,73 @@ func _create_antiquity_era_label(group: Dictionary) -> void:
     rtl.mouse_filter = Control.MOUSE_FILTER_IGNORE
     rtl.size = Vector2(ERA_LABEL_WIDTH, ERA_LABEL_HEIGHT)
     rtl.custom_minimum_size = Vector2(ERA_LABEL_WIDTH, ERA_LABEL_HEIGHT)
-    rtl.add_theme_font_size_override("normal_font_size", int(round(12.0 * _zoom)))
+    rtl.add_theme_font_size_override("normal_font_size", int(round(14.0 * _zoom)))
     if _msdf_font != null:
         rtl.add_theme_font_override("normal_font", _msdf_font)
     rtl.add_theme_color_override("default_color", UI_THEME.color("text_secondary"))
     rtl.position = Vector2(group["x_center"] - ERA_LABEL_WIDTH * 0.5, 0.0)
-    # The colour of the hint is substituted after the translation, so that the text keeps
-    # the translated message as its key.
-    var hint: String = tr("[center][color=#c9c9c9]Advance requirement:[/color] build ")
-    hint = hint.replace("#c9c9c9", "#" + UI_THEME.color("text_muted").to_html(false))
-    rtl.text = "[center]" + group["era_name"] + "[/center]\n" + hint + icon_tag + tr("Market (") + count_text + ")" + check + "[/center]"
+    rtl.text = _era_requirement_text(era_index)
     _content.add_child(rtl)
     _era_labels.append(rtl)
+    _era_requirement_labels.append({"label": rtl, "era_index": era_index})
+
+# The text of the heading of an era with the requirements of the transition. The count of an era
+# is the production of the CURRENT era (CityData.produced_in_era), therefore only the era that is
+# being entered carries a live counter: an era further away is not being counted yet (its heading
+# names the goal), and the goal of an era already entered is behind (its heading is a plain name).
+func _era_requirement_text(era_index: int) -> String:
+    var era_name := ""
+    if era_index >= 0 and era_index < GameData.eras.size():
+        era_name = str(GameData.eras[era_index].get("name", ""))
+    if era_index <= CityData.current_era_index:
+        return "[center]%s[/center]" % era_name
+    var measured: bool = era_index == CityData.current_era_index + 1
+    var lines: Array = []
+    for req in CityData.get_era_requirements(era_index):
+        if req is Dictionary:
+            lines.append(_era_requirement_line(req, measured))
+    if lines.is_empty():
+        return "[center]%s[/center]" % era_name
+    # The colour of the hint is substituted after the translation, so that the text keeps
+    # the translated message as its key. The hint takes a line of its own: the heading is
+    # ERA_LABEL_WIDTH wide, and a hint glued to the counter would push the number onto a line
+    # of its own at the first long category name.
+    var hint: String = tr("[color=#c9c9c9]Advance requirement:[/color]")
+    hint = hint.replace("#c9c9c9", "#" + UI_THEME.color("text_muted").to_html(false))
+    var body: String = hint
+    for line in lines:
+        body += "\n" + str(line)
+    return "[center]%s[/center]\n[center][font_size=%d]%s[/font_size][/center]" \
+            % [era_name, int(round(12.0 * _zoom)), body]
+
+# One requirement of an era: the icon of what it counts, the name and — while the era is the one
+# being entered — the produced units against the required ones with the check of a met
+# requirement. The goal of a later era is named without a counter: nothing of it is counted yet.
+func _era_requirement_line(req: Dictionary, measured: bool) -> String:
+    var icon_tag := ""
+    var icon_path := IconRegistry.icon_path(CityData.get_era_requirement_icon(req))
+    if not icon_path.is_empty():
+        icon_tag = "[img=%d]%s[/img] " % [int(round(18.0 * _zoom)), icon_path]
+    var name := CityData.get_era_requirement_name(req)
+    var amount := CityData.get_era_requirement_amount(req)
+    if not measured:
+        return "%s%s %d" % [icon_tag, name, amount]
+    var check := ""
+    if CityData.is_era_requirement_met(req):
+        check = " [color=#%s]✔[/color]" % UI_THEME.color("income").to_html(false)
+    return "%s%s (%d/%d)%s" % [icon_tag, name, CityData.get_era_requirement_progress(req),
+            amount, check]
+
+# Rewrites the counters of the headings of the eras. It runs on the light update of the tree,
+# which the city window calls on every display tick while the "Technologies" tab is open.
+func _refresh_era_requirements() -> void:
+    for entry in _era_requirement_labels:
+        var rtl: RichTextLabel = entry["label"]
+        if not is_instance_valid(rtl):
+            continue
+        var text := _era_requirement_text(int(entry["era_index"]))
+        if rtl.text != text:
+            rtl.text = text
 
 # Keeps the band and the headings of the eras at the top of the viewport. Each heading is
 # centred in the visible part of its era, so a partially scrolled-off era is still named
@@ -2293,6 +2370,7 @@ func refresh():
 func update_values():
     # A light update: only the styles/tooltips/progress.
     _update_states()
+    _refresh_era_requirements()
     if is_instance_valid(_arrows_layer):
         _arrows_layer.queue_redraw()
     _update_status_label()
@@ -2323,8 +2401,10 @@ func _current_unlock_signature() -> String:
     return ",".join(parts)
 
 func update_progress():
-    # A light update: only the label of the current research.
+    # A light update: only the label of the current research and the counters of the era
+    # requirements, which grow with the production of the city.
     _update_status_label()
+    _refresh_era_requirements()
     # The science tooltip is alive: while the cursor is on the label, the contents are updated every
     # tick (the breakdown is reassembled from the cache CityData.science_breakdown).
     if science_tooltip_panel != null and science_tooltip_panel.visible:

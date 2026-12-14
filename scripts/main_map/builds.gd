@@ -42,6 +42,7 @@ func _on_build_completed(row: int, col: int, imp_id: String, target_res_id = nul
                     if amount <= 0:
                         continue
                     CityData.add_to_storage(prod_id, amount, forage_quality)
+                    CityData.record_era_production(prod_id, amount)
                     hud.show_message(tr("Collected %d %s!") % [amount, GameData.get_product_name(prod_id)], GameData.HUD_MESSAGE_NORMAL)
                 # The resource disappears from the map after the gathering.
                 tile.resource = null
@@ -810,10 +811,6 @@ func _on_building_build_completed(building_id: String, build_key: String):
     CityData.emit_signal("city_updated")
     map_renderer.queue_redraw()
     _redraw_progress_layer()
-
-    # The natural trigger of the transition to the next era: the Market has been built.
-    if building_id == "market":
-        _on_market_built()
 
 func _on_building_upgrade_completed(_build_key: String, idx: int, upgrade_to: String, _building_name: String):
     # The upgrade of the building is complete — we replace the building under this index with the improved

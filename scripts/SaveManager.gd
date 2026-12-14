@@ -321,6 +321,9 @@ func _collect_data(main_map: Node) -> Dictionary:
         "research_science_accumulated": CityData.research_science_accumulated,
         "research_progress": CityData.research_progress,
         "current_era_index": CityData.current_era_index,
+        # The units the city has produced in the current era, by good. The requirement of the
+        # next era (data/eras.json) is measured against them, so the progress survives a load.
+        "produced_in_era": CityData.produced_in_era,
         "total_population": CityData.total_population,
         "idle_population": CityData.idle_population,
         "food_for_new_settler": CityData.food_for_new_settler,
@@ -443,6 +446,14 @@ func apply_loaded_data():
     # The current era. If the field is absent, the value is
     # restored from map_state in main_map._apply_saved_map_state().
     CityData.current_era_index = saved_data.get("current_era_index", 0)
+    # The production of the era. JSON gives the counters back as numbers of any width, so they
+    # are read as whole units here; a save written before the counter existed has produced
+    # nothing towards the requirement of the next era.
+    var saved_produced = saved_data.get("produced_in_era", {})
+    CityData.produced_in_era.clear()
+    if saved_produced is Dictionary:
+        for pid in saved_produced:
+            CityData.produced_in_era[str(pid)] = int(saved_produced[pid])
     CityData.total_population = saved_data.get("total_population", CityData.total_population)
     CityData.idle_population = saved_data.get("idle_population", CityData.idle_population)
     # Before the first tick (the simulation may be paused right after a load) the display flow

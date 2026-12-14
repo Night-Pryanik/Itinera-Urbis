@@ -1809,9 +1809,6 @@ msgstr ""
 msgid "Mark as read"
 msgstr ""
 
-msgid "Market ("
-msgstr ""
-
 msgid "Marsh"
 msgstr ""
 
@@ -2350,6 +2347,9 @@ msgid "Reputation"
 msgstr ""
 
 msgid "Reputation and specialization"
+msgstr ""
+
+msgid "Requirement of an era names a nonexistent entity"
 msgstr ""
 
 msgid "Requirement:"
@@ -3429,7 +3429,7 @@ msgstr ""
 msgid "[9] Sell a product to towns"
 msgstr ""
 
-msgid "[center][color=#c9c9c9]Advance requirement:[/color] build "
+msgid "[color=#c9c9c9]Advance requirement:[/color]"
 msgstr ""
 
 msgid "at least 1 citizen is needed to build"

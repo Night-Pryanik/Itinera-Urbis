@@ -215,7 +215,11 @@ func _run() -> void:
             % [empty_highlights, checked_hexes], state)
     print("HIGHLIGHT STATS: hexes checked %d, empty highlights %d" % [checked_hexes, empty_highlights])
 
-    _finish(main_map, state)# First unexplored Region hex.
+    _finish(main_map, state)
+
+# First unexplored Region hex that has a chunk. An unexplored deep-water hex
+# is skipped: before Navigation the scouting chunk is deliberately empty there,
+# so such a hex cannot stand for the "whole chunk" scenario.
 func _find_unexplored_region_hex(main_map):
     for row in range(main_map.map_rows):
         for col in range(main_map.map_cols):
@@ -223,6 +227,8 @@ func _find_unexplored_region_hex(main_map):
             if tile == null:
                 continue
             if bool(tile.get("in_influence", false)) or bool(tile.get("is_explored", false)):
+                continue
+            if str(tile.get("terrain", "")) == "sea" and not main_map.is_navigation_researched():
                 continue
             if main_map.is_valid_hex(row, col):
                 return {"row": row, "col": col}

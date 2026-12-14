@@ -1806,9 +1806,6 @@ msgstr "Пометить все сообщения как прочитанные
 msgid "Mark as read"
 msgstr "Пометить как прочитанное"
 
-msgid "Market ("
-msgstr "Рынок ("
-
 msgid "Marsh"
 msgstr "Марши"
 
@@ -2348,6 +2345,9 @@ msgstr "Репутация"
 
 msgid "Reputation and specialization"
 msgstr "Репутация и специализация"
+
+msgid "Requirement of an era names a nonexistent entity"
+msgstr "Требование эпохи ссылается на несуществующую сущность"
 
 msgid "Requirement:"
 msgstr "Условие:"
@@ -3426,8 +3426,8 @@ msgstr "[8] Добавить 100000 монет"
 msgid "[9] Sell a product to towns"
 msgstr "[9] Продать городкам товар"
 
-msgid "[center][color=#c9c9c9]Advance requirement:[/color] build "
-msgstr "[center][color=#c9c9c9]Условие для перехода:[/color] построен "
+msgid "[color=#c9c9c9]Advance requirement:[/color]"
+msgstr "[color=#c9c9c9]Условие перехода:[/color]"
 
 msgid "at least 1 citizen is needed to build"
 msgstr "нужен хотя бы 1 житель для строительства"

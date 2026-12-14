@@ -158,6 +158,7 @@ SLOW = {
     "test_specializations",
     "test_save_window_live",
     "test_new_game_loading",
+    "test_era_requirements",
 }
 
 

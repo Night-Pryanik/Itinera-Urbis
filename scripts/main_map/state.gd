@@ -393,6 +393,9 @@ var _last_research_hud_tech: String = ""
 # --- The natural transition to the next era ---
 var era_dialog: ConfirmationDialog
 var era_advance_button: Button
+# Whether the offer of the transition into the next era has already been shown. The offer is
+# made once per era: a refusal leaves the button in the HUD instead of the window.
+var era_offer_shown: bool = false
 
 # --- The news of the tasks of the era ---
 # The window that shows the reward of a finished task of data/challenges.json (see

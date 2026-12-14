@@ -478,10 +478,21 @@ const GROUP_FIELDS := {
     "name": LEAF,
 }
 
+# One requirement of the transition into an era: the units the city must have produced since the
+# start of the game. A record names either a category of data/categories.json or a single good.
+const ERA_REQUIREMENT_FIELDS := {
+    "category": LEAF,
+    "product": LEAF,
+    "amount": LEAF,
+    "icon": LEAF,
+}
+
 const ERA_FIELDS := {
     "id": LEAF,
     "name": LEAF,
     "region_width": LEAF,
+    # What the city must have produced to enter this era (CityData.get_era_requirements).
+    "advance_requirements": {"array": ERA_REQUIREMENT_FIELDS},
 }
 
 const PRODUCT_GROUP_FIELDS := {
@@ -1220,6 +1231,8 @@ static func check_title(kind: String) -> String:
             return TranslationServer.translate("Climate zone: the family is not mapped to a terrain of that family")
         "cover_belt":
             return TranslationServer.translate("Terrain cover: unknown temperature belt")
+        "era_requirement":
+            return TranslationServer.translate("Requirement of an era names a nonexistent entity")
         "entity_link":
             return TranslationServer.translate("Link in an authored text names a nonexistent entity")
         _:
@@ -1325,6 +1338,7 @@ const CHECK_ORDER := [
     "zone_axes",
     "zone_terrain",
     "cover_belt",
+    "era_requirement",
     "entity_link",
 ]
 
@@ -1412,6 +1426,7 @@ func validate(gd: Object) -> Array:
     _validate_fame(all_resources, _quality_levels(gd), _index_by_id(gd.specializations),
             challenges, _known_challenge_conditions(), product_groups, fame_groups, problems)
     _validate_roads(gd.roads, technologies, problems)
+    _validate_era_requirements(gd.eras, categories, products, problems)
     _validate_climate_zones(gd.climate_zones, terrains, _climate_families(terrains, gd.map_config), problems)
     _validate_cover_belts(gd.covers, problems)
     _validate_cover_improvements(gd.covers, improvements, problems)
@@ -1967,6 +1982,37 @@ func _validate_roads(roads, technologies: Dictionary, problems: Array) -> void:
         if int(road.get("work_cost", 0)) < 0:
             _add(problems, "road_work_cost", "road", road_id,
                     "road", rname, road_id, "work_cost")
+
+
+# --- THE REQUIREMENTS OF THE ERA TRANSITION ---------------------------------------
+#
+# A requirement names a category of data/categories.json or a single good, and the counter is the
+# production of the city. An identifier that names nothing leaves the goal unreachable: the city
+# produces forever and is never offered the transition, and nothing in the data points back at the
+# typo. The amount is not checked here: a zero asks for nothing and the counter shows it as (0/0).
+func _validate_era_requirements(eras, categories: Dictionary, products: Dictionary,
+        problems: Array) -> void:
+    if not (eras is Array):
+        return
+    for era in eras:
+        if not (era is Dictionary):
+            continue
+        var requirements = era.get("advance_requirements", [])
+        if not (requirements is Array):
+            continue
+        var era_id := str(era.get("id", ""))
+        var era_name := _entity_name(era, era_id)
+        for req in requirements:
+            if not (req is Dictionary):
+                continue
+            var category_id := _as_id(req.get("category", null))
+            if not category_id.is_empty() and not categories.has(category_id):
+                _add(problems, "era_requirement", "category", category_id,
+                        "era", era_name, era_id, "advance_requirements")
+            var product_id := _as_id(req.get("product", null))
+            if not product_id.is_empty() and not products.has(product_id):
+                _add(problems, "era_requirement", "product", product_id,
+                        "era", era_name, era_id, "advance_requirements")
 
 
 # --- THE CLIMATE ZONES ------------------------------------------------------------
