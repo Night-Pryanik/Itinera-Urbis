@@ -57,6 +57,7 @@ var _population_tooltip_panel: Panel = null
 var _population_tooltip_label: Label = null
 var _happiness_tooltip_panel: Panel = null
 var _happiness_tooltip_content: VBoxContainer = null
+var _happiness_tooltip_snapshot: Dictionary = {}
 
 # --- hover/breakdown state ------------------------------------------------
 
@@ -271,6 +272,7 @@ func _process_tooltips(delta: float, mouse_pos: Vector2) -> void:
         main_map._process_treasury_tooltip(delta)
     _poll_segment_tooltip(delta, mouse_pos, SEG_POPULATION, _population_tooltip_panel)
     _poll_segment_tooltip(delta, mouse_pos, SEG_HAPPINESS, _happiness_tooltip_panel)
+    _refresh_happiness_tooltip()
 
 func _poll_segment_tooltip(delta: float, mouse_pos: Vector2, seg_key: String, panel: Panel) -> void:
     if panel == null or not is_instance_valid(panel):
@@ -366,18 +368,45 @@ static func _planned_food_rate(map: Dictionary, pool: Dictionary) -> float:
 func _show_happiness_tooltip(mouse_pos: Vector2) -> bool:
     if _happiness_tooltip_panel == null or CityData == null:
         return false
+    _rebuild_happiness_tooltip(_get_happiness_tooltip_snapshot())
+    return _place_panel(_happiness_tooltip_panel, mouse_pos)
+
+func _get_happiness_tooltip_snapshot() -> Dictionary:
+    return {
+        "amount": int(round(CityData.get_happiness_amount())),
+        "threshold": int(round(CityData.get_happiness_next_threshold())),
+        "income": CityData.get_entertainment_income_sources().duplicate(true),
+        "expense": CityData.get_entertainment_expense_sources().duplicate(true),
+    }
+
+func _refresh_happiness_tooltip() -> void:
+    if _happiness_tooltip_panel == null or not _happiness_tooltip_panel.visible or CityData == null:
+        return
+    var snapshot := _get_happiness_tooltip_snapshot()
+    if snapshot == _happiness_tooltip_snapshot:
+        return
+    _rebuild_happiness_tooltip(snapshot)
+    var viewport_size := get_viewport().get_visible_rect().size
+    _happiness_tooltip_panel.position.x = clampf(
+            _happiness_tooltip_panel.position.x, 0.0,
+            maxf(0.0, viewport_size.x - _happiness_tooltip_panel.size.x))
+    _happiness_tooltip_panel.position.y = clampf(
+            _happiness_tooltip_panel.position.y, 0.0,
+            maxf(0.0, viewport_size.y - _happiness_tooltip_panel.size.y))
+
+func _rebuild_happiness_tooltip(snapshot: Dictionary) -> void:
     for child in _happiness_tooltip_content.get_children():
         _happiness_tooltip_content.remove_child(child)
         child.queue_free()
     var title := Label.new()
     title.text = tr("Happiness: %d / %d") % [
-        int(round(CityData.get_happiness_amount())),
-        int(round(CityData.get_happiness_next_threshold()))]
+        int(snapshot["amount"]),
+        int(snapshot["threshold"])]
     title.add_theme_font_size_override("font_size", 16)
     title.mouse_filter = Control.MOUSE_FILTER_IGNORE
     _happiness_tooltip_content.add_child(title)
-    _add_happiness_sources(_happiness_tooltip_content, tr("Income"), CityData.get_entertainment_income_sources(), true)
-    _add_happiness_sources(_happiness_tooltip_content, tr("Expense"), CityData.get_entertainment_expense_sources(), false)
+    _add_happiness_sources(_happiness_tooltip_content, tr("Income"), snapshot["income"], true)
+    _add_happiness_sources(_happiness_tooltip_content, tr("Expense"), snapshot["expense"], false)
     _happiness_tooltip_content.reset_size()
     var content_min := _happiness_tooltip_content.get_minimum_size()
     _happiness_tooltip_panel.size = content_min + Vector2(12, 10)
@@ -386,7 +415,7 @@ func _show_happiness_tooltip(mouse_pos: Vector2) -> bool:
     _happiness_tooltip_content.offset_top = 5
     _happiness_tooltip_content.offset_right = -6
     _happiness_tooltip_content.offset_bottom = -5
-    return _place_panel(_happiness_tooltip_panel, mouse_pos)
+    _happiness_tooltip_snapshot = snapshot
 
 func _add_happiness_sources(container: VBoxContainer, header: String, sources: Dictionary, is_income: bool) -> void:
     if sources.is_empty():

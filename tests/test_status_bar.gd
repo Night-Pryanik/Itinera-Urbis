@@ -92,6 +92,19 @@ func _run() -> void:
         "the population tooltip shows the food and the settler threshold (got: %s)"
             % (pop_tooltip.text if pop_tooltip != null else "<none>"), state)
 
+    city.happiness_amount = 140.0
+    city.happiness_next_threshold = 1000.0
+    bar._show_happiness_tooltip(Vector2(100, 100))
+    var happiness_title: Label = bar._happiness_tooltip_content.get_child(0) as Label
+    _check(happiness_title != null and happiness_title.text.contains("140 / 1000"),
+        "the happiness tooltip shows the current amount and threshold", state)
+    city.happiness_amount = 141.0
+    bar._happiness_locked = true
+    bar._process_tooltips(0.1, bar.segment_global_rect("happiness").get_center())
+    happiness_title = bar._happiness_tooltip_content.get_child(0) as Label
+    _check(happiness_title != null and happiness_title.text.contains("141 / 1000"),
+        "the open happiness tooltip refreshes when the amount changes", state)
+
     bar.queue_free()
     if state["failed"]:
         print("STATUS BAR TEST FAILED")
