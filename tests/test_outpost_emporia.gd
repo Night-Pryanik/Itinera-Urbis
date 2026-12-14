@@ -447,8 +447,7 @@ func _test_panel_and_preview(state: Dictionary) -> void:
 func _test_sea_route_gate(state: Dictionary) -> void:
     var main_map = await _new_map()
     _explore_all(main_map)
-    var hex = _make_coastal_target_hex(main_map)
-    check(not hex.is_empty(), "no coastal outpost target found on the live map", state)
+    var hex = await _find_coastal_target(main_map, state)
     if hex.is_empty():
         _free(main_map)
         return
@@ -504,8 +503,7 @@ func _test_sea_route_gate(state: Dictionary) -> void:
 func _test_sea_route_gated_production(state: Dictionary) -> void:
     var main_map = await _new_map()
     _explore_all(main_map)
-    var hex = _make_coastal_target_hex(main_map)
-    check(not hex.is_empty(), "no coastal outpost target found on the live map", state)
+    var hex = await _find_coastal_target(main_map, state)
     if hex.is_empty():
         _free(main_map)
         return
@@ -544,8 +542,7 @@ func _test_sea_route_gated_production(state: Dictionary) -> void:
 func _test_sea_panel(state: Dictionary) -> void:
     var main_map = await _new_map()
     _explore_all(main_map)
-    var hex = _make_coastal_target_hex(main_map)
-    check(not hex.is_empty(), "no coastal outpost target found on the live map", state)
+    var hex = await _find_coastal_target(main_map, state)
     if hex.is_empty():
         _free(main_map)
         return
@@ -741,6 +738,25 @@ func _node_text_contains(node: Node, needle: String) -> bool:
         if _node_text_contains(child, needle):
             return true
     return false
+
+# The sea target of a case, or an empty dictionary after the case has failed. A
+# search that runs out of maps is not a defect of the rule under test — a map may
+# lack a coast the road plan cannot reach, whatever the seed gives — so the search
+# is repeated over fresh maps of the same new game.
+const COASTAL_TARGET_MAPS := 8
+
+# `main_map` is replaced on a retry, so the caller keeps the map it received.
+func _find_coastal_target(main_map, state: Dictionary) -> Dictionary:
+    for attempt in range(COASTAL_TARGET_MAPS):
+        var hex = _make_coastal_target_hex(main_map)
+        if not hex.is_empty():
+            return hex
+        if attempt + 1 < COASTAL_TARGET_MAPS:
+            _free(main_map)
+            main_map = await _new_map()
+            _explore_all(main_map)
+    check(false, "no coastal outpost target found after %d maps" % COASTAL_TARGET_MAPS, state)
+    return {}
 
 # An outpost target on dry land with water next to it. The water hex is returned so
 # that the case can put a harbour on its shore. No island-specific rule exists: any
