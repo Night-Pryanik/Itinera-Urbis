@@ -139,7 +139,7 @@ func _check_state(tree, tech_id: String, state: Dictionary) -> void:
     var progress: ProgressBar = tree._tech_nodes[tech_id]["button"].get_node_or_null("TechProgress")
     check(progress != null and progress.visible,
         "the button of the research shows its progress bar", state)
-    check(_tooltip_of(tree._tech_nodes[tech_id]["button"]).contains(tr("\n\n[Researching]")),
+    check(tree._tech_tooltip_text(tech_id).contains(tree._bbcode_escape(tr("\n\n[Researching]"))),
         "the tooltip of the technology says that it is being researched", state)
 
     # The science of the cost is credited, and the research completes.
@@ -153,7 +153,7 @@ func _check_state(tree, tech_id: String, state: Dictionary) -> void:
     var done_progress: ProgressBar = tree._tech_nodes[tech_id]["button"].get_node_or_null("TechProgress")
     check(done_progress != null and not done_progress.visible,
         "the progress bar is gone after the research", state)
-    check(_tooltip_of(tree._tech_nodes[tech_id]["button"]).contains(tr("\n\n[Researched]")),
+    check(tree._tech_tooltip_text(tech_id).contains(tree._bbcode_escape(tr("\n\n[Researched]"))),
         "the tooltip of the technology says that it is researched", state)
 
 # The fame of the city: a rung of a brand paid opens a premium recipe. The badge of the
@@ -227,10 +227,6 @@ func _available_tech() -> String:
         if _cdata.is_tech_available(tech_id):
             return tech_id
     return ""
-
-func _tooltip_of(btn: Button) -> String:
-    var carrier = WrappedTooltip.find_carrier(btn)
-    return carrier.tooltip_text if carrier != null else ""
 
 # The identifier of the button of a technology. The node itself is not kept: a rebuild frees
 # the old buttons, and a freed node cannot be asked about anything.

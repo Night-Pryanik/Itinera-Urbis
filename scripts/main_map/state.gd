@@ -441,6 +441,11 @@ func clear_selection():
 func _on_control_panel_build_changed(_a = null, _b = null, _c = null, _d = null):
     control_panel.refresh()
 
+# The handler of a finished research: a learned technology opens new buildings and products,
+# so the control panel of the selected hex has to be redrawn with the new list.
+func _on_control_panel_research_completed(_tech_id = null):
+    control_panel.refresh()
+
 # Returns the record of the town on the hex (row, col) or null.
 func find_town_at(row: int, col: int):
     if town_manager == null:

@@ -19,6 +19,11 @@
 extends Control
 
 const UI_THEME = preload("res://scripts/ui_theme.gd")
+const EntityRefs = preload("res://scripts/entity_refs.gd")
+
+const TECH_TOOLTIP_MAX_WIDTH: float = 360.0
+const TECH_TOOLTIP_DELAY: float = 0.5
+const TECH_TOOLTIP_LEAVE_GRACE: float = 0.35
 
 # --- The dimensions ---
 # The metrics of the layout are variables, not constants: they are multiplied by the zoom of
@@ -137,6 +142,16 @@ var science_pool_label: Label # "Science: X/sec" (the rate of the research of th
 var science_tooltip_panel: Panel = null
 var science_tooltip_vbox: VBoxContainer = null
 
+var tech_tooltip_panel: Panel = null
+var tech_tooltip_scroll: ScrollContainer = null
+var tech_tooltip_label: RichTextLabel = null
+var _entity_refs: EntityRefs = EntityRefs.new()
+var _hovered_tooltip_tech_id: String = ""
+var _tech_tooltip_id: String = ""
+var _tech_tooltip_hover_timer: float = 0.0
+var _tech_tooltip_leave_timer: float = 0.0
+var _tech_tooltip_locked: bool = false
+
 # --- The internal nodes ---
 var _scroll: ScrollContainer
 # The LMB pan: the offsets are taken at the press and applied to the scroll as the cursor moves.
@@ -202,6 +217,7 @@ var _era_strip: ColorRect = null
 
 signal research_requested(tech_id: String)
 signal selection_changed(tech_id: String)
+signal encyclopedia_link_clicked(section: String, id: String)
 
 func setup(parent: Control, current_lbl: Label, science_lbl: Label = null):
     current_label = current_lbl
@@ -221,6 +237,7 @@ func setup(parent: Control, current_lbl: Label, science_lbl: Label = null):
     _build_msdf_font()
     _build_ui(parent)
     _setup_science_tooltip()
+    _setup_tech_tooltip()
 
 func _init() -> void:
     # The metrics are always consistent with the zoom, even before the setup.
@@ -477,6 +494,39 @@ func _ensure_tech_index() -> void:
 func invalidate_relations_cache() -> void:
     _relations_cache_valid = false
 
+func _setup_tech_tooltip() -> void:
+    tech_tooltip_panel = Panel.new()
+    tech_tooltip_panel.name = "TechnologyTooltip"
+    tech_tooltip_panel.visible = false
+    tech_tooltip_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+    tech_tooltip_panel.z_index = 1100
+    tech_tooltip_panel.top_level = true
+    tech_tooltip_panel.theme_type_variation = &"SurfaceTooltip"
+    add_child(tech_tooltip_panel)
+
+    tech_tooltip_scroll = ScrollContainer.new()
+    tech_tooltip_scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
+    tech_tooltip_scroll.offset_left = 6
+    tech_tooltip_scroll.offset_top = 4
+    tech_tooltip_scroll.offset_right = -6
+    tech_tooltip_scroll.offset_bottom = -4
+    tech_tooltip_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+    tech_tooltip_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+    tech_tooltip_scroll.mouse_filter = Control.MOUSE_FILTER_STOP
+    tech_tooltip_panel.add_child(tech_tooltip_scroll)
+
+    tech_tooltip_label = RichTextLabel.new()
+    tech_tooltip_label.bbcode_enabled = true
+    tech_tooltip_label.fit_content = true
+    tech_tooltip_label.scroll_active = false
+    tech_tooltip_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    tech_tooltip_label.custom_minimum_size = Vector2(TECH_TOOLTIP_MAX_WIDTH, 0)
+    tech_tooltip_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    tech_tooltip_label.mouse_filter = Control.MOUSE_FILTER_STOP
+    tech_tooltip_label.meta_underlined = false
+    tech_tooltip_label.meta_clicked.connect(_on_tech_tooltip_meta_clicked)
+    tech_tooltip_scroll.add_child(tech_tooltip_label)
+
 # --- The tooltip of the breakdown of the science ("Science: X/sec") ---
 # A panel in the style of the other tooltips of the project (mouse_filter IGNORE — it does not interfere with
 # the input): it is shown on hover over the label of the rate of the science and displays
@@ -685,6 +735,11 @@ func _input(event: InputEvent) -> void:
         return
     if _pinching or _pinch_just_ended():
         # The emulated mouse of a pinch must not pan the tree or press a technology.
+        return
+    if tech_tooltip_panel != null and tech_tooltip_panel.visible and tech_tooltip_panel.get_global_rect().has_point(get_viewport().get_mouse_position()):
+        _drag_possible = false
+        _dragging = false
+        _empty_click_pending = false
         return
     if event is InputEventMouseButton:
         var mb := event as InputEventMouseButton
@@ -1343,6 +1398,8 @@ func _update_era_header() -> void:
             lab.position.y = y
 
 func rebuild():
+    _hide_tech_tooltip()
+    _hovered_tooltip_tech_id = ""
     # A full rebuild: we clear and create from scratch.
     # It is called on the structural changes (a new research, a completion and so on).
     for col in _columns:
@@ -2003,38 +2060,127 @@ func _update_states():
         _update_tech_tooltip(btn, tech_id)
     
 func _attach_tech_tooltip(btn: Button, tech_id: String) -> void:
-    # The wrapping tooltip of the project: the built-in tooltip of the engine draws
-    # its text in one line, and the description of a technology does not fit in one.
-    # The carrier is laid over the button, but it stops above the row of the unlock
-    # icons: those icons have their own tooltips, and the row needs the mouse for
-    # the wheel that scrolls it.
-    var carrier := WrappedTooltip.attach(btn, _tech_tooltip_text(tech_id))
+    # The hover area stops above the unlock icons, which keep their own tooltips and
+    # need the mouse for scrolling.
+    var carrier := WrappedTooltip.attach(btn, "")
+    carrier.mouse_entered.connect(_on_tech_tooltip_mouse_entered.bind(tech_id))
+    carrier.mouse_exited.connect(_on_tech_tooltip_mouse_exited.bind(tech_id))
     if btn.get_node_or_null("UnlockIconsScroll") != null:
         carrier.offset_bottom = -(UNLOCK_ICON_SIZE + UNLOCK_ICONS_MARGIN)
 
-func _update_tech_tooltip(btn: Button, tech_id: String) -> void:
-    # The text of the tooltip follows the state of the technology. A repeated
-    # assignment takes the open tooltip down, so the text is only replaced when it
-    # has really changed (the same rule as in trade_tab._set_tooltip).
-    var carrier := WrappedTooltip.find_carrier(btn)
-    if carrier == null:
-        return
-    var text := _tech_tooltip_text(tech_id)
-    if carrier.tooltip_text == text:
-        return
-    carrier.tooltip_text = text
+func _update_tech_tooltip(_btn: Button, tech_id: String) -> void:
+    if tech_tooltip_panel.visible and _tech_tooltip_id == tech_id:
+        _show_tech_tooltip(tech_id, get_viewport().get_mouse_position(), true)
 
 func _tech_tooltip_text(tech_id: String) -> String:
-    # The text of the tooltip of the technology: the description, the cost of the
-    # research and the state of the technology.
     var tech_data := _get_tech_data(tech_id)
     if tech_data.is_empty():
         return ""
-    var desc: String = tech_data.get("description", "")
+    var desc: String = str(tech_data.get("description", ""))
     if desc.is_empty():
         desc = tr("No description available.")
     var cost: int = int(tech_data.get("science_cost", 3))
-    return tr("%s\nScience: %d%s") % [desc, cost, _tech_state_text(tech_id)]
+    return _authored_text_bbcode(desc) + "\n" + _bbcode_escape(
+            tr("Science: %d") % cost + _tech_state_text(tech_id))
+
+func _authored_text_bbcode(value: String) -> String:
+    var out := ""
+    var cursor := 0
+    for ref in _entity_refs.parse_refs(value):
+        var start: int = ref["start"]
+        var end: int = ref["end"]
+        out += _bbcode_escape(value.substr(cursor, start - cursor))
+        var collection := str(ref["collection"])
+        var id := str(ref["id"])
+        var resolved := _entity_ref_name(collection, id)
+        if resolved.is_empty():
+            out += _bbcode_escape(value.substr(start, end - start))
+        else:
+            var label := str(ref.get("label", ""))
+            var link_text := label if not label.is_empty() else resolved
+            out += "[url=%s:%s][color=%s][u]%s[/u][/color][/url]" % [
+                    collection, id, UI_THEME.color("info").to_html(false),
+                    _bbcode_escape(link_text)]
+        cursor = end
+    out += _bbcode_escape(value.substr(cursor))
+    return out
+
+func _entity_ref_name(collection: String, id: String) -> String:
+    match collection:
+        "resources":
+            return GameData.get_product_name(id) if GameData.raw_resources.has(id) else ""
+        "products":
+            return GameData.get_product_name(id) if GameData.products.has(id) else ""
+        "technologies":
+            return str(_get_tech_data(id).get("name", ""))
+        "buildings":
+            return GameData.get_building_display_name(id) if not GameData.get_building_data(id).is_empty() else ""
+        "improvements":
+            return GameData.get_improvement_display_name(id) if GameData.improvements.has(id) else ""
+        "professions":
+            return GameData.get_profession_name(id) if GameData.professions.has(id) else ""
+    return ""
+
+# A bracket that belongs to the text, not to a tag: RichTextLabel has no backslash
+# escape, the literal brackets are written as [lb] and [rb].
+func _bbcode_escape(value: String) -> String:
+    var out := ""
+    for i in value.length():
+        var ch := value[i]
+        if ch == "[":
+            out += "[lb]"
+        elif ch == "]":
+            out += "[rb]"
+        else:
+            out += ch
+    return out
+
+func _on_tech_tooltip_mouse_entered(tech_id: String) -> void:
+    if _tech_tooltip_locked and _tech_tooltip_id != tech_id:
+        _hide_tech_tooltip()
+    _hovered_tooltip_tech_id = tech_id
+    _tech_tooltip_hover_timer = 0.0
+    _tech_tooltip_leave_timer = 0.0
+
+func _on_tech_tooltip_mouse_exited(tech_id: String) -> void:
+    if _hovered_tooltip_tech_id == tech_id:
+        _hovered_tooltip_tech_id = ""
+
+func _show_tech_tooltip(tech_id: String, mouse_pos: Vector2, keep_position: bool = false) -> void:
+    if tech_tooltip_panel == null or tech_tooltip_label == null:
+        return
+    var old_position := tech_tooltip_panel.position
+    tech_tooltip_label.text = _tech_tooltip_text(tech_id)
+    tech_tooltip_label.reset_size()
+    var content_size := tech_tooltip_label.get_combined_minimum_size()
+    var viewport_size := get_viewport_rect().size
+    var panel_height := minf(content_size.y + 8.0, maxf(0.0, viewport_size.y - 8.0))
+    tech_tooltip_panel.size = Vector2(content_size.x + 12.0, panel_height)
+    var preserve_position := keep_position and tech_tooltip_panel.visible
+    var pos := old_position if preserve_position else mouse_pos + Vector2(15, 15)
+    if not preserve_position:
+        if pos.x + tech_tooltip_panel.size.x > viewport_size.x:
+            pos.x = mouse_pos.x - tech_tooltip_panel.size.x - 15.0
+        if pos.y + tech_tooltip_panel.size.y > viewport_size.y:
+            pos.y = mouse_pos.y - tech_tooltip_panel.size.y - 15.0
+    pos.x = clampf(pos.x, 0.0, maxf(0.0, viewport_size.x - tech_tooltip_panel.size.x))
+    pos.y = clampf(pos.y, 0.0, maxf(0.0, viewport_size.y - tech_tooltip_panel.size.y))
+    tech_tooltip_panel.position = pos
+    tech_tooltip_panel.show()
+    _tech_tooltip_id = tech_id
+
+func _hide_tech_tooltip() -> void:
+    if tech_tooltip_panel != null:
+        tech_tooltip_panel.hide()
+    _tech_tooltip_id = ""
+    _tech_tooltip_locked = false
+    _tech_tooltip_hover_timer = 0.0
+    _tech_tooltip_leave_timer = 0.0
+
+func _on_tech_tooltip_meta_clicked(meta: Variant) -> void:
+    var parts := str(meta).split(":", false, 1)
+    if parts.size() == 2:
+        encyclopedia_link_clicked.emit(parts[0], parts[1])
 
 # The state of the technology, as it is shown at the end of the tooltip.
 func _tech_state_text(tech_id: String) -> String:
@@ -2684,7 +2830,31 @@ func _build_arrow_path(parent_right: Vector2, child_left: Vector2, parent_col: i
     points.append(child_left)
     return _simplify_arrow_path(points)
 
+func _process_tech_tooltip(delta: float) -> void:
+    if not is_visible_in_tree():
+        _hide_tech_tooltip()
+        _hovered_tooltip_tech_id = ""
+        return
+    var mouse_pos := get_viewport().get_mouse_position()
+    var over_panel := tech_tooltip_panel.visible and tech_tooltip_panel.get_global_rect().has_point(mouse_pos)
+    if not _hovered_tooltip_tech_id.is_empty() or over_panel:
+        _tech_tooltip_leave_timer = 0.0
+        if not _tech_tooltip_locked and not _hovered_tooltip_tech_id.is_empty():
+            _tech_tooltip_hover_timer += delta
+            if _tech_tooltip_hover_timer >= TECH_TOOLTIP_DELAY:
+                _show_tech_tooltip(_hovered_tooltip_tech_id, mouse_pos)
+                _tech_tooltip_locked = true
+        return
+    if _tech_tooltip_locked:
+        _tech_tooltip_leave_timer += delta
+        if _tech_tooltip_leave_timer >= TECH_TOOLTIP_LEAVE_GRACE:
+            _hide_tech_tooltip()
+    else:
+        _tech_tooltip_hover_timer = 0.0
+
 func _process(_delta: float) -> void:
+    _process_tech_tooltip(_delta)
+
     # ScrollContainer has no per-pixel scroll signal, so the pinned headings follow the
     # scroll from the frame tick. The city UI keeps processing during the active pause.
     _update_era_header()

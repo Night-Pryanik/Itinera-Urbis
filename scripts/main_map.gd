@@ -460,7 +460,7 @@ func _ready():
     # The tick update (and not refresh): the info column with the resources and the preview
     # are updated with the display interval (see control_panel.on_city_updated).
     CityData.city_updated.connect(control_panel.on_city_updated)
-    CityData.research_completed.connect(control_panel.refresh)
+    CityData.research_completed.connect(_on_control_panel_research_completed)
 
     # The change of the language on the fly: the text set in the scenes is translated by Godot itself, and
     # everything assembled in the code (the lists of the tabs, the panel of the hex, the HUD) has to be

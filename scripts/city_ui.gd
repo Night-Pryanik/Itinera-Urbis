@@ -203,6 +203,7 @@ func _ready():
     )
     tech_tree.research_requested.connect(_on_research_requested)
     tech_tree.selection_changed.connect(_on_selection_changed)
+    tech_tree.encyclopedia_link_clicked.connect(open_encyclopedia_page)
     $ContentPanel/TechnologiesPanel/TreeRoot.add_child(tech_tree)
     start_research_button.pressed.connect(_on_start_research_pressed)
     _update_start_research_button()

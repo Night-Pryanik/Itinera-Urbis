@@ -270,9 +270,6 @@ msgstr "%d/%d (%.1f сек)"
 msgid "%ds left"
 msgstr "осталось %d с"
 
-msgid "%s\nScience: %d%s"
-msgstr "%s\nНаука: %d%s"
-
 msgid "%s (base %d):"
 msgstr "%s (база %d):"
 
@@ -2555,6 +2552,9 @@ msgstr "Учёные оценили: в вашем регионе можно н�
 
 msgid "Science: %.1f/sec"
 msgstr "Наука: %.1f/сек"
+
+msgid "Science: %d"
+msgstr "Наука: %d"
 
 msgid "Science: 1.0/sec"
 msgstr "Наука: 1.0/сек"
@@ -5622,6 +5622,10 @@ msgid "Presses almonds into edible oil for cooking and perfumery."
 msgstr "Выжимает из миндаля пищевое масло для кулинарии и парфюмерии."
 
 msgctxt "crafts.description"
+msgid "Presses fragrant essential oil from citrus peel."
+msgstr "Отжимает душистое эфирное масло из кожуры цитрусов."
+
+msgctxt "crafts.description"
 msgid "Presses oil from the seeds and fruits of oil crops."
 msgstr "Выжимает масло из семян и плодов масличных культур"
 
@@ -6208,6 +6212,10 @@ msgstr "Сидр"
 msgctxt "crafts.name"
 msgid "Cinnabar"
 msgstr "Киноварь"
+
+msgctxt "crafts.name"
+msgid "Citrus Oil"
+msgstr "Цитрусовое масло"
 
 msgctxt "crafts.name"
 msgid "City Brandy"
@@ -8806,6 +8814,10 @@ msgid "A fine, translucent gypsum, carved into ornaments."
 msgstr "Тонкий полупрозрачный гипс, вырезаемый в украшения."
 
 msgctxt "resources.description"
+msgid "A fragrant essential oil pressed from citrus peel."
+msgstr "Душистое эфирное масло, отжатое из кожуры цитрусов."
+
+msgctxt "resources.description"
 msgid "A fragrant spirit of the perfumer's still."
 msgstr "Ароматный спирт перегонного куба парфюмера."
 
@@ -9270,6 +9282,10 @@ msgid "Cinnamon of the tropical forest, the spice of the rolled bark."
 msgstr "Корица тропического леса — пряность свёрнутой коры."
 
 msgctxt "resources.description"
+msgid "Citrus trees are evergreen trees of warm climates, valued for their fragrant blossoms and aromatic fruit. Cultivated in Asia and carried along trade routes to the Mediterranean, they need warmth and water to bear well.\n\nThe [ref:improvements:plantation|plantation] harvests [ref:products:citrus|citrus fruits] for the table, sweets and fruit wine; the [ref:buildings:perfumer_house|perfumer] presses their fragrant peel into [ref:products:citrus_oil|citrus oil]."
+msgstr "Цитрусовые — вечнозелёные деревья тёплых стран, ценимые за душистые цветы и ароматные плоды. Их выращивали в Азии и привезли по торговым путям в Средиземноморье; для хорошего урожая им нужны тепло и вода.\n\nНа [ref:improvements:plantation|плантации] собирают [ref:products:citrus|цитрусы] для стола, сладостей и фруктового вина; [ref:buildings:perfumer_house|парфюмер] отжимает из ароматной кожуры [ref:products:citrus_oil|цитрусовое масло]."
+
+msgctxt "resources.description"
 msgid "Clarified [ref:products:tallow] worked into a grease that clings to gears and axles. It stands up to heavier loads than [ref:products:vegetable_lubricant] and is rendered in the same pans as [ref:products:tallow_candles|tallow candles]."
 msgstr "Очищенный [ref:products:tallow|жир], переработанный в смазку, которая держится на шестернях и осях. Она выдерживает большие нагрузки, чем [ref:products:vegetable_lubricant|растительная смазка], и вытапливается в тех же котлах, что и [ref:products:tallow_candles|сальные свечи]."
 
@@ -9516,6 +9532,10 @@ msgstr "«Золото дураков» — яркий сульфидный ми
 msgctxt "resources.description"
 msgid "Fossil tree resin, warm and translucent, carved and strung."
 msgstr "Ископаемая древесная смола, тёплая и полупрозрачная, режется и нижется."
+
+msgctxt "resources.description"
+msgid "Fragrant citrus fruit for the table and the perfumer."
+msgstr "Ароматные цитрусы для стола и парфюмера."
 
 msgctxt "resources.description"
 msgid "Fresh fish of the waters."
@@ -11976,6 +11996,18 @@ msgstr "Киноварь (руда)"
 msgctxt "resources.name"
 msgid "Cinnamon"
 msgstr "Корица"
+
+msgctxt "resources.name"
+msgid "Citrus Fruits"
+msgstr "Цитрусы"
+
+msgctxt "resources.name"
+msgid "Citrus Oil"
+msgstr "Цитрусовое масло"
+
+msgctxt "resources.name"
+msgid "Citrus Tree"
+msgstr "Цитрусовое дерево"
 
 msgctxt "resources.name"
 msgid "Clay"
@@ -15792,24 +15824,3 @@ msgstr "Семейство местности"
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
 msgstr "Триггер славы"
-
-msgid "Citrus Tree"
-msgstr "Цитрусовое дерево"
-
-msgid "Citrus Fruits"
-msgstr "Цитрусы"
-
-msgid "Fragrant citrus fruit for the table and the perfumer."
-msgstr "Ароматные цитрусы для стола и парфюмера."
-
-msgid "Citrus trees are evergreen trees of warm climates, valued for their fragrant blossoms and aromatic fruit. Cultivated in Asia and carried along trade routes to the Mediterranean, they need warmth and water to bear well.\n\nThe [ref:improvements:plantation|plantation] harvests [ref:products:citrus|citrus fruits] for the table, sweets and fruit wine; the [ref:buildings:perfumer_house|perfumer] presses their fragrant peel into [ref:products:citrus_oil|citrus oil]."
-msgstr "Цитрусовые — вечнозелёные деревья тёплых стран, ценимые за душистые цветы и ароматные плоды. Их выращивали в Азии и привезли по торговым путям в Средиземноморье; для хорошего урожая им нужны тепло и вода.\n\nНа [ref:improvements:plantation|плантации] собирают [ref:products:citrus|цитрусы] для стола, сладостей и фруктового вина; [ref:buildings:perfumer_house|парфюмер] отжимает из ароматной кожуры [ref:products:citrus_oil|цитрусовое масло]."
-
-msgid "Citrus Oil"
-msgstr "Цитрусовое масло"
-
-msgid "A fragrant essential oil pressed from citrus peel."
-msgstr "Душистое эфирное масло, отжатое из кожуры цитрусов."
-
-msgid "Presses fragrant essential oil from citrus peel."
-msgstr "Отжимает душистое эфирное масло из кожуры цитрусов."

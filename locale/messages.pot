@@ -273,9 +273,6 @@ msgstr ""
 msgid "%ds left"
 msgstr ""
 
-msgid "%s\nScience: %d%s"
-msgstr ""
-
 msgid "%s (base %d):"
 msgstr ""
 
@@ -2557,6 +2554,9 @@ msgid "Scholars estimate: your region may contain %s."
 msgstr ""
 
 msgid "Science: %.1f/sec"
+msgstr ""
+
+msgid "Science: %d"
 msgstr ""
 
 msgid "Science: 1.0/sec"
@@ -5624,6 +5624,10 @@ msgid "Presses almonds into edible oil for cooking and perfumery."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Presses fragrant essential oil from citrus peel."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Presses oil from the seeds and fruits of oil crops."
 msgstr ""
 
@@ -6209,6 +6213,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Cinnabar"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Citrus Oil"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -8808,6 +8816,10 @@ msgid "A fine, translucent gypsum, carved into ornaments."
 msgstr ""
 
 msgctxt "resources.description"
+msgid "A fragrant essential oil pressed from citrus peel."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "A fragrant spirit of the perfumer's still."
 msgstr ""
 
@@ -9272,6 +9284,10 @@ msgid "Cinnamon of the tropical forest, the spice of the rolled bark."
 msgstr ""
 
 msgctxt "resources.description"
+msgid "Citrus trees are evergreen trees of warm climates, valued for their fragrant blossoms and aromatic fruit. Cultivated in Asia and carried along trade routes to the Mediterranean, they need warmth and water to bear well.\n\nThe [ref:improvements:plantation|plantation] harvests [ref:products:citrus|citrus fruits] for the table, sweets and fruit wine; the [ref:buildings:perfumer_house|perfumer] presses their fragrant peel into [ref:products:citrus_oil|citrus oil]."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "Clarified [ref:products:tallow] worked into a grease that clings to gears and axles. It stands up to heavier loads than [ref:products:vegetable_lubricant] and is rendered in the same pans as [ref:products:tallow_candles|tallow candles]."
 msgstr ""
 
@@ -9517,6 +9533,10 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "Fossil tree resin, warm and translucent, carved and strung."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Fragrant citrus fruit for the table and the perfumer."
 msgstr ""
 
 msgctxt "resources.description"
@@ -11977,6 +11997,18 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Cinnamon"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Citrus Fruits"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Citrus Oil"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Citrus Tree"
 msgstr ""
 
 msgctxt "resources.name"
@@ -15793,25 +15825,4 @@ msgstr ""
 
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
-msgstr ""
-
-msgid "Citrus Tree"
-msgstr ""
-
-msgid "Citrus Fruits"
-msgstr ""
-
-msgid "Fragrant citrus fruit for the table and the perfumer."
-msgstr ""
-
-msgid "Citrus trees are evergreen trees of warm climates, valued for their fragrant blossoms and aromatic fruit. Cultivated in Asia and carried along trade routes to the Mediterranean, they need warmth and water to bear well.\n\nThe [ref:improvements:plantation|plantation] harvests [ref:products:citrus|citrus fruits] for the table, sweets and fruit wine; the [ref:buildings:perfumer_house|perfumer] presses their fragrant peel into [ref:products:citrus_oil|citrus oil]."
-msgstr ""
-
-msgid "Citrus Oil"
-msgstr ""
-
-msgid "A fragrant essential oil pressed from citrus peel."
-msgstr ""
-
-msgid "Presses fragrant essential oil from citrus peel."
 msgstr ""
