@@ -649,7 +649,7 @@
     {
       "id": "market",
       "name": "Market",
-      "description": "A city building for trade. Building it unlocks the transition to the Antiquity era.",
+      "description": "Raises the price of goods sold on the internal market by 10%.",
       "flavor": "A market is a place where goods change hands regularly rather than by chance encounter. Such meeting places exist in every farming society, from the highlands of the Americas to the river towns of Asia and Africa. The town's market turns trade into a lasting institution.",
       "work_cost": 70,
       "maintenance_cost": 1.0,

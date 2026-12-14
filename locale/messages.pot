@@ -3613,10 +3613,6 @@ msgid "A building where scribes copy, rewrite and translate documents. Produces 
 msgstr ""
 
 msgctxt "buildings.description"
-msgid "A city building for trade. Building it unlocks the transition to the Antiquity era."
-msgstr ""
-
-msgctxt "buildings.description"
 msgid "A collection of written works, where scholars produce science."
 msgstr ""
 
@@ -3794,6 +3790,10 @@ msgstr ""
 
 msgctxt "buildings.description"
 msgid "Produces wine from grapes or fruit."
+msgstr ""
+
+msgctxt "buildings.description"
+msgid "Raises the price of goods sold on the internal market by 10%."
 msgstr ""
 
 msgctxt "buildings.description"

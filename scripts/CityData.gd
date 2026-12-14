@@ -1099,11 +1099,13 @@ func _format_treasury_rate(value: float) -> String:
 func get_internal_market_price_spec_multiplier(pid: String) -> float:
     return maxf(0.1, 1.0 + get_specialization_product_share(SPEC_INTERNAL_MARKET_PRICE, pid))
 
+const MARKET_INTERNAL_PRICE_BONUS: float = 0.10
+
 # Returns the price at which the internal market buys a unit of the goods pid from the city
 # (in the coins of the treasury). It is a share of the base price of the goods (price from
 # data/products/*.json), set by internal_market_price_multiplier in data/game_balance.json,
-# city specializations and researched technology modifiers. It rounds to whole coins and returns 0
-# for goods without a price.
+# the market building, city specializations and researched technology modifiers. It rounds to whole
+# coins and returns 0 for goods without a price.
 #
 # quality_id is the quality KEY of the unit being WRITTEN OFF (""/"common" — the ordinary one):
 # a plain good is multiplied by the multiplier of its level (data/qualities.json,
@@ -1121,9 +1123,15 @@ func get_internal_market_price(pid: String, quality_id: String = "") -> int:
     if base_price <= 0.0:
         return 0
     var mult = float(GameData.game_balance.get("internal_market_price_multiplier", 1.0))
-    # The domestic-market specialization and researched technology modifiers act here, so the
-    # "Price" row of the trade tab, treasury income and the market plan all use the same amount.
-    var spec_mult := get_internal_market_price_spec_multiplier(pid)
+    # The specialization and building shares add together before pricing, so the market's +10%
+    # does not compound with the domestic-market specialization.
+    var market_building_bonus := 0.0
+    for building in city_built_buildings:
+        if building is Dictionary and str(building.get("id", "")) == "market":
+            market_building_bonus = MARKET_INTERNAL_PRICE_BONUS
+            break
+    # These modifiers act here, so the trade tab, treasury income and market plan use the same price.
+    var spec_mult := get_internal_market_price_spec_multiplier(pid) + market_building_bonus
     var tech_mult := _get_tech_percent_modifier_multiplier("internal_market_trade_income")
     var market_base := int(round(base_price * mult * spec_mult * tech_mult))
     if not GameData.parse_generated_id(pid).is_empty():

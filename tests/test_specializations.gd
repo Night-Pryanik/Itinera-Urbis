@@ -63,6 +63,7 @@ func _run() -> void:
     _test_bonuses(state)
     _test_goods_bonuses(state)
     _test_internal_market_goods_bonus(state)
+    _test_market_building_price_bonus(state)
     _test_effects(state)
     await _test_live(state)
 
@@ -658,6 +659,40 @@ func _test_internal_market_goods_bonus(state: Dictionary) -> void:
 
     _gdata.specializations.pop_back()
     _reset_specs()
+
+func _test_market_building_price_bonus(state: Dictionary) -> void:
+    _reset_specs()
+    var previous_buildings: Array = _cdata.city_built_buildings.duplicate(true)
+    _cdata.city_built_buildings = []
+    var pid := _priced_product()
+    check(not pid.is_empty(), "the data must have a priced product for the market building", state)
+    if pid.is_empty():
+        _cdata.city_built_buildings = previous_buildings
+        return
+
+    var base_price := float(_gdata.products[pid].get("price", 0.0))
+    var market_mult := float(_gdata.game_balance.get("internal_market_price_multiplier", 1.0))
+    var town_price: float = _gdata.get_price(pid)
+    _cdata.city_built_buildings.append({"id": "market", "slots": []})
+    var market_price: int = _cdata.get_internal_market_price(pid)
+    var expected_price := int(round(base_price * market_mult * 1.1))
+    check(market_price == expected_price,
+        "the market building must add 10% to the internal-market price", state)
+    check(_cdata.get_internal_market_income(pid, {"common": 2}) == market_price * 2,
+        "the market building's higher price must reach internal-market income", state)
+    check(is_equal_approx(_gdata.get_price(pid), town_price),
+        "the market building must not change town-market prices", state)
+
+    var domestic := str(_branch_with_type("internal_market_price", true).get("id", ""))
+    _cdata.chosen_specialization_ids.append(domestic)
+    var expected_with_specialization := int(round(base_price * market_mult
+            * (1.0 + _value_of(domestic, "internal_market_price") + 0.1)))
+    check(_cdata.get_internal_market_price(pid) == expected_with_specialization,
+        "the market building and domestic-market specialization must add their price bonuses",
+        state)
+
+    _reset_specs()
+    _cdata.city_built_buildings = previous_buildings
 
 # Every bonus of the data that names its goods, as the pair [the branch, the bonus].
 func _goods_scoped_bonuses() -> Array:
