@@ -64,10 +64,10 @@ var history: Array = []
 # The parser of the entity references of the authored texts; built on first use.
 var _entity_refs: EntityRefs = null
 
-# The tab to return to with "Back" when the encyclopedia was opened from a
-# building link (the details tooltip or the building panel). Empty — "Back"
-# works inside the encyclopedia only.
-var _return_origin: String = ""
+# Asks the owner of the tab (the city interface) for the tab "Back" should return to: the
+# owner knows which windows are links into the encyclopedia. An empty answer — "Back" works
+# inside the encyclopedia only. The callable is set once, by the owner in _ready.
+var _return_origin: Callable = Callable()
 signal return_to_tab_requested(tab_id: String)
 
 func setup(p: Control, ui_helpers: Node = null) -> void:
@@ -153,13 +153,12 @@ func _page_state() -> Dictionary:
         "field_text": search_field.text if search_field != null else search_text,
     }
 
-func set_return_origin(tab_id: String) -> void:
-    _return_origin = tab_id
+func set_return_origin(resolver: Callable) -> void:
+    _return_origin = resolver
     _update_back_button()
 
-func clear_return_origin() -> void:
-    _return_origin = ""
-    _update_back_button()
+func _has_return_origin() -> bool:
+    return _return_origin.is_valid() and str(_return_origin.call()) != ""
 
 func _push_history() -> void:
     var state := _page_state()
@@ -172,14 +171,13 @@ func _push_history() -> void:
 
 func _update_back_button() -> void:
     if back_button != null and is_instance_valid(back_button):
-        back_button.disabled = history.is_empty() and _return_origin == ""
+        back_button.disabled = history.is_empty() and not _has_return_origin()
 
 func _on_back_pressed() -> void:
-    if _return_origin != "":
-        # The encyclopedia was opened from a building link: "Back" returns to the
-        # tab it came from and ends this inserted navigation.
-        var origin := _return_origin
-        _return_origin = ""
+    if _has_return_origin():
+        # The encyclopedia was opened from a link of another tab: "Back" returns to
+        # that tab and ends this inserted navigation.
+        var origin := str(_return_origin.call())
         history.clear()
         _update_back_button()
         return_to_tab_requested.emit(origin)

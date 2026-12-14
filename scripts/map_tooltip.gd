@@ -158,7 +158,7 @@ func _format_resource_label_for_text(res_id: String, res_name: String) -> String
 
 # The BBCode of a clickable link for the info text of the control panel. The meta
 # is "section:id" — the same pair the encyclopedia's show_entry expects — and the
-# control panel routes the click to open_encyclopedia_page. Only the control panel
+# control panel routes the click to main_map.open_encyclopedia_from_map. Only the control panel
 # builds links (links = true); the ordinary tooltip keeps the plain text.
 func _link_bbcode(section: String, id: String, label: String) -> String:
     var escaped := label.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
@@ -171,8 +171,8 @@ func _link_bbcode(section: String, id: String, label: String) -> String:
 # the city interface on the page — the same path the control panel uses.
 func _route_encyclopedia_link(section: String, id: String) -> void:
     var main_map = _map_renderer.main_map if _map_renderer != null else null
-    if main_map != null and main_map.has_method("open_encyclopedia_page"):
-        main_map.open_encyclopedia_page(section, id)
+    if main_map != null:
+        main_map.open_encyclopedia_from_map(section, id)
 
 
 # --- The road capacity: what the route to the city can carry ---

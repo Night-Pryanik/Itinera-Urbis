@@ -248,6 +248,7 @@ func _ready():
     encyclopedia_tab.setup($ContentPanel/EncyclopediaPanel, ui_helpers)
     add_child(encyclopedia_tab)
     encyclopedia_tab.return_to_tab_requested.connect(_on_encyclopedia_return_to_tab)
+    encyclopedia_tab.set_return_origin(_next_encyclopedia_return_origin)
 
     # The signals of the buttons
     for btn in [resources_tab_button, buildings_tab_button, trade_tab_button, technologies_tab_button, effects_tab_button, era_challenges_button, specialization_tab_button, encyclopedia_button]:
@@ -486,18 +487,35 @@ func _needs_full_refresh() -> bool:
     return false
 
 func show_resources_tab():
-    _switch_tab("resources")
+    _open_tab("resources")
 
 func show_technologies_tab():
-    _switch_tab("technologies")
+    _open_tab("technologies")
 
-func show_encyclopedia_tab():
-    _switch_tab("encyclopedia")
+# The way the player opens a tab himself: the tab bar of the window, the map that jumps to a
+# tab (open_city, the status bar). Such a visit is not a link, so it leaves no place for
+# "Back" to return to.
+func _open_tab(tab_id: String):
+    if tab_id != "encyclopedia":
+        _return_origins.clear()
+    _switch_tab(tab_id)
 
-# Opens the encyclopedia on the page of a profession. Called from the profession
-# links of the building details tooltip and of the building panel.
-func open_encyclopedia_profession(prof_id: String):
-    if prof_id == "":
+# The tab the player was looking at before a link of it opened the encyclopedia: "Back"
+# in the encyclopedia returns there. It is a stack, since the returned-to tab can itself
+# contain a link into the encyclopedia. Carried across a closing of the city interface:
+# closing the window is not a step back, and the link into the encyclopedia is still one
+# when the player returns to the tab it came from.
+var _return_origins: Array[String] = []
+
+# Opens an encyclopedia page from a link of whatever window of the city. This is the single
+# entry of such a link: every link of the tabs and panels routes here, and the tab that
+# holds it becomes the place "Back" returns to.
+#
+# A link of the map goes through main_map.open_encyclopedia_from_map, which shows the window
+# first and names the page explicitly: active_tab is "encyclopedia" by then, so the page is
+# opened as an explicit page of the window and no return origin is set.
+func open_encyclopedia_page(section: String, id: String, from_link: bool = true):
+    if section == "" or id == "":
         return
     # The details tooltip and the building panel are overlays of the city
     # interface: they must not outlive the navigation to the encyclopedia.
@@ -505,25 +523,29 @@ func open_encyclopedia_profession(prof_id: String):
         ui_helpers.hide_building_detail_tooltip()
     if building_panel:
         building_panel.hide()
-    # The tab we are leaving: "Back" in the encyclopedia returns the player here.
-    var origin: String = active_tab
-    show_encyclopedia_tab()
-    if encyclopedia_tab:
-        encyclopedia_tab.set_return_origin(origin)
-        encyclopedia_tab.show_entry("professions", prof_id)
-
-# Opens the encyclopedia on the page of an arbitrary section/entity. It is used by
-# the control panel of the map (the improvement and the profession links); unlike
-# open_encyclopedia_profession it sets no return origin — the city interface is
-# opened from the map, and "Back" inside the encyclopedia navigates its history.
-func open_encyclopedia_page(section: String, id: String):
-    if section == "" or id == "":
-        return
-    show_encyclopedia_tab()
+    if from_link and active_tab != "encyclopedia":
+        _return_origins.append(active_tab)
+        if encyclopedia_tab:
+            encyclopedia_tab.history.clear()
+    _switch_tab("encyclopedia")
     if encyclopedia_tab:
         encyclopedia_tab.show_entry(section, id)
 
+# Opens the encyclopedia on the page of a profession. It serves the profession links of the
+# building details tooltip and of the building panel.
+func open_encyclopedia_profession(prof_id: String):
+    open_encyclopedia_page("professions", prof_id)
+
+# The tab "Back" of the encyclopedia would return to right now. A look, not a take: the
+# encyclopedia asks for it while it refreshes, and only "Back" itself consumes an origin.
+func _next_encyclopedia_return_origin() -> String:
+    if _return_origins.is_empty():
+        return ""
+    return _return_origins.back()
+
 func _on_encyclopedia_return_to_tab(tab_id: String):
+    if not _return_origins.is_empty():
+        _return_origins.pop_back()
     _switch_tab(tab_id)
 
 func refresh_light():
@@ -570,7 +592,6 @@ func _switch_tab(tab_id: String):
     # "Technologies" the content occupies the whole width of the window. The calculation of the offsets is in
     # the common _layout_ui().
     _layout_ui()
-
     if ui_helpers:
         ui_helpers.hide_group_tooltip()
         ui_helpers.hide_progress_tooltip()
@@ -602,19 +623,19 @@ func _switch_tab(tab_id: String):
         # every opening rather than kept in step with the ticks.
         challenges_tab.refresh()
     elif tab_id == "encyclopedia":
-        # Opening the tab from the tab bar (not from a building link) leaves no
-        # tab to return to with "Back".
-        encyclopedia_tab.clear_return_origin()
-        encyclopedia_tab.refresh()
-
-    ui_helpers.set_message("")
+        # The ways back are decided by open_encyclopedia_page; a click on the tab itself is a
+        # fresh visit with no link behind it.
+        if encyclopedia_tab:
+            encyclopedia_tab.history.clear()
+            encyclopedia_tab.refresh()
     _highlight_active_tab_button()
+    ui_helpers.set_message("")
     _update_food_label()
 
 func _on_tab_button_pressed(btn: Button):
     for tab in tab_buttons:
         if tab["button"] == btn:
-            _switch_tab(tab["id"])
+            _open_tab(tab["id"])
             break
 
 func _on_close_pressed():
@@ -1024,8 +1045,7 @@ func _close_ui():
     treasury_locked = false
     if building_panel:
         building_panel.hide()
-    if encyclopedia_tab:
-        encyclopedia_tab.clear_return_origin()
+    _return_origins.clear()
     hide()
     emit_signal("closed")
 

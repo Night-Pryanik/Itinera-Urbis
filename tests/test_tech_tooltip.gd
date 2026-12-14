@@ -90,7 +90,8 @@ func _run() -> void:
 
     var received_link: Array = []
     tree.encyclopedia_link_clicked.connect(
-        func(section: String, id: String): received_link.append([section, id]))
+        func(section: String, id: String):
+                    received_link.append([section, id]))
     var target_section := str(first_ref["collection"])
     var target_id := str(first_ref["id"])
     tree._hide_tech_tooltip()
@@ -117,8 +118,34 @@ func _run() -> void:
             and city_ui.encyclopedia_tab.selected_section == target_section
             and not city_ui.encyclopedia_tab.selected_key.is_empty(),
         "the link opens the referenced encyclopedia page", state)
+    var enc = city_ui.encyclopedia_tab
+    check(arr_has(city_ui._return_origins, "technologies"),
+        "the technology window becomes the return origin", state)
+    check(not enc.back_button.disabled,
+        "Back is available in the encyclopedia opened from the technology window", state)
+    enc._on_back_pressed()
+    check(city_ui.active_tab == "technologies",
+        "Back returns to the technology window", state)
+
+    # A link of the map opens an explicit page, not a link of a tab: the encyclopedia
+    # keeps its "Back" inside itself.
+    main_map.open_encyclopedia_from_map(target_section, target_id)
+    for _i in range(SETTLE_FRAMES):
+        await process_frame
+    check(city_ui.active_tab == "encyclopedia" and city_ui._return_origins.is_empty(),
+        "a link of the map sets no return origin", state)
+    var map_enc = city_ui.encyclopedia_tab
+    map_enc._on_back_pressed()
+    check(city_ui.active_tab == "encyclopedia",
+        "Back of a map link stays inside the encyclopedia", state)
 
     _finish(state)
+
+func arr_has(arr: Array, value: String) -> bool:
+    for item in arr:
+        if str(item) == value:
+            return true
+    return false
 
 # The data of a technology. In --script mode the autoload names are unavailable at
 # compile time, so the node is taken from the tree.

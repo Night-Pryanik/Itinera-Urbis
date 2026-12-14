@@ -36,21 +36,23 @@ func open_city_resources():
     top_right_panel.hide()
     control_panel.hide()
 
-# Opens the city interface on a page of the encyclopedia. It is called from the
-# control panel: the "Improvement:" and "Profession:" rows of the left column are
-# links, and a click routes here. Closing the city interface returns to the map as
-# usual (see _on_city_ui_close). No return origin is set: "Back" inside the
-# encyclopedia navigates its history, and the player leaves the window with its own
-# close button.
-func open_encyclopedia_page(section: String, id: String):
+# Opens the city interface on a page of the encyclopedia. It is the entry of every link of
+# the map: the rows of the control panel and the links of the extended tooltip.
+#
+# The window is shown first, so the page is opened on the explicit request of the map rather
+# than as a link of a tab: no return origin is set, "Back" inside the encyclopedia navigates
+# the encyclopedia's history, and closing the window returns to the map as usual (see
+# _on_city_ui_close). The links of the tabs of the window do not come through here: they call
+# city_ui.open_encyclopedia_page directly and leave the tab for "Back" to return to.
+func open_encyclopedia_from_map(section: String, id: String):
     if section == "" or id == "":
         return
     city_ui.refresh()
-    city_ui.open_encyclopedia_page(section, id)
     city_ui.show()
+    city_ui.open_encyclopedia_page(section, id, false)
     hud.hide()
-    control_panel.hide()
     hide_map_treasury_tooltip()
+    control_panel.hide()
     top_right_panel.hide()
 
 func _on_city_button_pressed():

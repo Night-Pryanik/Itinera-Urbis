@@ -337,18 +337,14 @@ func _on_info_meta_clicked(meta: Variant) -> void:
     var separator := link.find(":")
     if separator < 0:
         return
-    if main_map == null or not main_map.has_method("open_encyclopedia_page"):
-        return
-    main_map.open_encyclopedia_page(
+    main_map.open_encyclopedia_from_map(
             link.substr(0, separator), link.substr(separator + 1))
 
 # The click handler of the encyclopedia links in the products list of the left
 # column (the improvement name in "Once built, …"). The meta is already split into
 # section and id by render_products.
 func _on_products_link_clicked(section: String, id: String) -> void:
-    if main_map == null or not main_map.has_method("open_encyclopedia_page"):
-        return
-    main_map.open_encyclopedia_page(section, id)
+    main_map.open_encyclopedia_from_map(section, id)
 
 func _clear_ui():
     _info_label.text = tr("Select a hex on the map (LMB) to see information and available actions.")
