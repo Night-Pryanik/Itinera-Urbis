@@ -122,7 +122,7 @@ var _msdf_source: Font = null # the face the distance field was built from
 # a heading with the name of the era is drawn, and between the groups of the eras — a thick
 # vertical line-separator (see ERA_LABEL_HEIGHT, ERA_LINE_*).
 const BASE_ERA_LABEL_HEIGHT: float = 64.0 # the height of the strip above the columns under the headings of the eras
-const BASE_ERA_LABEL_WIDTH: float = 200.0 # the fixed width of the heading of the era
+const BASE_ERA_LABEL_WIDTH: float = 320.0 # the fixed width of the heading of the era
 const BASE_ERA_LINE_WIDTH: float = 2.0 # the thickness of the vertical separator of the eras
 # The height of one line of the requirements of an era. The heading of an era with a transition to
 # earn carries the name of the era, the hint and one line per requirement: the strip grows by this
