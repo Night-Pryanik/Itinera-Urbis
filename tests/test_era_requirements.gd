@@ -46,12 +46,15 @@ func _run() -> void:
     # --- 1. The data of the era ---
     var antiquity_index := -1
     var medieval_index := -1
+    var renaissance_index := -1
     for i in range(gdata.eras.size()):
         var era_id := str(gdata.eras[i].get("id", ""))
         if era_id == "antiquity":
             antiquity_index = i
         elif era_id == "medieval":
             medieval_index = i
+        elif era_id == "renaissance":
+            renaissance_index = i
     check(antiquity_index > 0, "the Antiquity era must follow another one", state)
     check(medieval_index == antiquity_index + 1,
             "the Medieval era must follow the Antiquity one", state)
@@ -71,6 +74,18 @@ func _run() -> void:
             "the Medieval era must be entered by the coins earned", state)
     check(city.get_era_requirement_amount(money_requirement) == 10000,
             "the Medieval era must ask for 10000 coins", state)
+    check(renaissance_index == medieval_index + 1,
+            "the Renaissance era must follow the Medieval one", state)
+    var renaissance_requirements: Array = city.get_era_requirements(renaissance_index)
+    check(renaissance_requirements.size() == 2,
+            "the Renaissance era must have two requirements", state)
+    var counted: Dictionary = {}
+    for req in renaissance_requirements:
+        counted[str(req.get("product", ""))] = city.get_era_requirement_amount(req)
+    check(int(counted.get("entertainment", 0)) == 10000,
+            "the Renaissance era must ask for 10000 units of entertainment", state)
+    check(int(counted.get("science", 0)) == 10000,
+            "the Renaissance era must ask for 10000 units of science", state)
     check(city.get_era_requirements(0).is_empty(),
             "the first era must have no requirement to enter it", state)
     check(not city.is_era_advance_ready(0),
@@ -124,7 +139,30 @@ func _run() -> void:
                 city.get_era_requirement_name(money_requirement)),
             "a money flag that is not a boolean is not the money requirement", state)
 
-    # --- 4. The progress of a requirement ---
+    # --- 4. The virtual products of the era: science and entertainment ---
+    # Neither has a pool or a release into the storage: they are credited as rates, so whole
+    # units must be counted only when the accumulated fraction reaches one.
+    check(city.get_era_produced("science") == 0, "a new city has produced no science", state)
+    check(city.get_era_produced("entertainment") == 0,
+            "a new city has produced no entertainment", state)
+    for i in range(9):
+        city.record_era_production_rate("science", 0.1)
+    check(city.get_era_produced("science") == 0,
+            "a fraction of a point is not a produced unit yet", state)
+    city.record_era_production_rate("science", 0.2)
+    check(city.get_era_produced("science") == 1,
+            "a full unit of the rate is counted once", state)
+    city.record_era_production_rate("entertainment", 3.5)
+    city.record_era_production_rate("entertainment", 2.5)
+    check(city.get_era_produced("entertainment") == 6,
+            "the fractions of the entertainment sum into whole units", state)
+    var sci_req := {"product": "science", "amount": 10}
+    check(city.get_era_requirement_progress(sci_req) == 1,
+            "a requirement on science counts the produced points", state)
+    check(not city.is_era_advance_ready(renaissance_index),
+            "the Renaissance era is not ready while its virtual goods are unmet", state)
+
+    # --- 5. The progress of a requirement ---
     check(city.get_era_produced_of_category("food") == 400,
             "the category sums the produced food and nothing else", state)
     var single := {"product": "wheat", "amount": 500}
@@ -137,31 +175,36 @@ func _run() -> void:
     check(city.get_era_requirement_progress(requirement) == 500,
             "every good of the category counts towards the category requirement", state)
 
-    # --- 5. The world before the requirement is met ---
+    # --- 6. The world before the requirement is met ---
     check(main_map.era_advance_button != null, "the button of the transition must exist", state)
     check(not main_map.era_dialog.visible, "no offer before the requirement is met", state)
     check(not main_map.era_advance_button.visible,
             "the button stays hidden before the requirement is met", state)
 
-    # --- 6. The interface: the counter in the heading of the era ---
+    # --- 7. The interface: the counter in the heading of the era ---
     main_map.open_city()
     main_map.city_ui.show_technologies_tab()
     await process_frame
     await process_frame
     var tree = main_map.city_ui.tech_tree
-    check(tree._era_requirement_labels.size() == 2,
+    check(tree._era_requirement_labels.size() == 3,
             "the tree must show a heading for every era that has a requirement", state)
-    # The heading of the era being entered carries the live counter; the heading of a later era
-    # only names its goal, because nothing of that goal is counted yet.
+    # The heading of the era being entered carries the live counter; the headings of later eras
+    # show their goals at zero, because nothing of those goals is counted yet.
     var heading: RichTextLabel = null
     var later_heading: RichTextLabel = null
+    var renaissance_heading: RichTextLabel = null
     for entry in tree._era_requirement_labels:
         if int(entry["era_index"]) == antiquity_index:
             heading = entry["label"]
         elif int(entry["era_index"]) == medieval_index:
             later_heading = entry["label"]
+        elif int(entry["era_index"]) == renaissance_index:
+            renaissance_heading = entry["label"]
     check(heading != null, "the era being entered must have a heading", state)
     check(later_heading != null, "the next era must have a heading", state)
+    check(renaissance_heading != null,
+            "the era with the virtual requirements must have a heading", state)
     if heading != null:
         check(heading.text.contains("500/10000"),
                 "the heading must show the produced units against the required ones, got \"%s\""
@@ -183,6 +226,16 @@ func _run() -> void:
                 "the goal of a later era must carry the note that it is counted for the era", state)
         check(not later_heading.text.contains("✔"),
                 "the counter of a later era carries no check mark", state)
+    if renaissance_heading != null:
+        check(renaissance_heading.text.contains(
+                        city.get_era_requirement_name({"product": "entertainment"}))
+                and renaissance_heading.text.contains(
+                        city.get_era_requirement_name({"product": "science"})),
+                "the Renaissance heading must name both virtual goals, got \"%s\""
+                        % renaissance_heading.text.replace("\n", " | "), state)
+        check(renaissance_heading.text.contains("0/10000")
+                and renaissance_heading.text.count("per era") >= 2,
+                "both virtual goals are shown as counters at zero for the era", state)
     city.record_era_production("wheat", 9500)
     tree.update_progress()
     if heading != null:
@@ -195,7 +248,7 @@ func _run() -> void:
     main_map.city_ui.hide()
     await process_frame
 
-    # --- 7. The offer of the transition ---
+    # --- 8. The offer of the transition ---
     main_map._simulation_tick(city.SIMULATION_TICK)
     check(main_map.era_dialog.visible,
             "the offer appears on the tick that meets the requirement", state)
@@ -221,7 +274,7 @@ func _run() -> void:
         main_map.apply_pause_state()
     check(not paused, "the world runs after the transition", state)
 
-    # --- 8. The new era starts a new count ---
+    # --- 9. The new era starts a new count ---
     check(city.get_era_produced("wheat") == 0,
             "the transition must clear the production of the previous era", state)
     check(city.get_era_earned_money() == 0,
@@ -229,7 +282,7 @@ func _run() -> void:
     check(not city.is_era_advance_ready(antiquity_index),
             "an era already entered is no longer offered", state)
 
-    # --- 9. The money of the new era ---
+    # --- 10. The money of the new era ---
     # The city is in the Antiquity era now, so the requirement of the Medieval era is the one that
     # is measured: its counter counts the income of the new era only.
     check(city.get_era_requirement_progress(money_requirement) == 0,

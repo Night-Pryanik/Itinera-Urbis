@@ -367,6 +367,24 @@ func record_era_production(pid: String, amount: int) -> void:
     var key := base if not base.is_empty() and GameData.products.has(base) else pid
     produced_in_era[key] = int(produced_in_era.get(key, 0)) + amount
 
+# The fractional remainders of the virtual products. Science and entertainment are credited as
+# rates (points, units per second), so the units of the era cannot be counted by rounding every
+# tick: a rate of 1 point per second counted 60 times a second would round to zero every time.
+# The fraction is accumulated here and a whole unit is passed to record_era_production only when
+# it is actually due. Less than one unit is never stored, so the remainder needs no save.
+var _era_virtual_fractions: Dictionary = {}
+
+func record_era_production_rate(pid: String, amount: float) -> void:
+    if pid.is_empty() or amount <= 0.0:
+        return
+    var acc := float(_era_virtual_fractions.get(pid, 0.0)) + amount
+    var whole := int(floor(acc))
+    if whole <= 0:
+        _era_virtual_fractions[pid] = acc
+        return
+    _era_virtual_fractions[pid] = acc - float(whole)
+    record_era_production(pid, whole)
+
 # The units of every good of a category (data/categories.json) produced in the current era.
 func get_era_produced_of_category(category_id: String) -> int:
     if category_id.is_empty():
@@ -394,6 +412,7 @@ func record_era_income(amount: int) -> void:
 # of the era that has just begun is measured by what that era alone has produced and earned.
 func reset_era_counters() -> void:
     produced_in_era.clear()
+    _era_virtual_fractions.clear()
     money_earned_in_era = 0
 
 # The requirements of the transition into the era; an empty list for an era without a goal or
@@ -632,6 +651,7 @@ func setup():
     tax_collector_share = 0.0
     current_era_index = 0
     produced_in_era.clear()
+    _era_virtual_fractions.clear()
     money_earned_in_era = 0
     last_research_messages = []
     city_name = ""
@@ -2377,6 +2397,12 @@ func do_tick():
         "total": get_science_rate_per_sec()
     }
 
+    # The science of the era is what the city PRODUCES, not what it spends on technologies. The
+    # rate above is the production of the city (the base plus the working scholars and their
+    # bonuses), so it is counted once per simulation tick even when no research is selected. The
+    # points of an unfinished research are only one of the ways the produced science is used.
+    record_era_production_rate("science", get_science_rate_per_sec() * SIMULATION_TICK)
+
     # --- The consumption of the food by the population ---
     # The food is consumed without taking the quality into account (the quality is a visual mechanics),
     # therefore we write off by the default "best" through the helper, so that the breakdown
@@ -2478,6 +2504,10 @@ func _tick_entertainment() -> void:
     var total_income := 0.0
     for value in income_sources.values():
         total_income += float(value)
+    # The gross income is what the city HAS PRODUCED: the citizens' share is consumed beneath,
+    # and a full pool does not undo the work. Entertainment is a virtual product credited as a
+    # rate every tick, so its units are counted here with the fractional accumulator.
+    record_era_production_rate(ENTERTAINMENT_PRODUCT_ID, total_income)
     entertainment_balance = total_income - expense
     entertainment_amount = maxf(0.0, entertainment_amount + entertainment_balance)
 
@@ -2842,6 +2872,9 @@ func tick_research_science_continuous(delta: float) -> void:
     if current_research_science_cost <= 0:
         current_research_science_cost = 1
     research_science_accumulated += get_science_rate_per_sec() * delta
+    # The production of the science is counted once per simulation tick in do_tick (from the
+    # RATE, whether or not a research is selected). Here only the progress of the research moves:
+    # the points are spent on a technology, they are not produced a second time.
     research_progress = clamp(research_science_accumulated / float(current_research_science_cost), 0.0, 1.0)
     if research_science_accumulated >= current_research_science_cost:
         _complete_research()

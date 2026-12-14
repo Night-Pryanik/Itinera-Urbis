@@ -383,7 +383,7 @@ These are two distinct dimensions of the economic model and should not be confla
 ### 6.2. Eras
 
 - Six major eras are defined in `data/eras.json`: **Ancient → Antiquity → Medieval → Renaissance → Modern → Contemporary**. Technology data files currently exist for the first four eras (`data/technologies/`).
-- Transition by goals: each era declares what the city must have **gained during the current era** to enter it (`advance_requirements` in `data/eras.json` — a category, a single good, or the coins earned, and an amount). Entering the Antiquity era costs 10000 units of food; entering the Medieval era costs 10000 coins earned by any means (taxes, the internal market, the sales to the towns). The goals of the following eras are to be written into the same field.
+- Transition by goals: each era declares what the city must have **gained during the current era** to enter it (`advance_requirements` in `data/eras.json` — a category, a single good, or the coins earned, and an amount). Entering the Antiquity era costs 10000 units of food; entering the Medieval era costs 10000 coins earned by any means (taxes, the internal market, the sales to the towns); entering the Renaissance era costs 10000 units of entertainment and 10000 units of science produced during that era. The goals of the following eras are to be written into the same field.
 - On transition: territory expansion, new opportunities; old buildings may be preserved, change function, or become obsolete (the "city through the ages" intent).
 
 ---
