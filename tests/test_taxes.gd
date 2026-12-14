@@ -109,6 +109,9 @@ func _run() -> void:
             break
     check(not tech.is_empty(), "the technology \"taxation\" must exist", state)
     check(str(tech.get("era", "")) == "ancient", "taxation must belong to the Ancient era", state)
+    var effects: Array = tech.get("unlock_effects", [])
+    check(effects.size() == 1 and str(effects[0].get("icon", "")) == "money_bonus.png",
+            "Taxation must show the money bonus icon for its Tax Yard effect", state)
     var prereqs: Array = tech.get("prerequisites", [])
     check(prereqs.size() == 2,
             "taxation must list two prerequisites, got %d" % prereqs.size(), state)

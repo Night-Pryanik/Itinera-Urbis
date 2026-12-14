@@ -273,7 +273,7 @@
       "era": "medieval",
       "science_cost": 5.0,
       "prerequisites": [ [ "concrete", "high_temperature_firing" ] ],
-      "icon": "concrete.png",
+      "icon": "cement.png",
       "description": "Unlocks [ref:products:cement] and [ref:products:cement_concrete] in the [ref:buildings:lime_kilns|kiln].",
       "flavor": "A carefully proportioned mixture of [ref:products:limestone] and [ref:products:clay] is fired until it forms hard clinker. Ground with [ref:products:gypsum], it makes a hydraulic binder; mixed with sand and stone, it gives builders concrete without volcanic tuff."
     },

@@ -72,7 +72,7 @@ const AQUEDUCT_OFFSET = Vector2(0, 17)
 const AQUEDUCT_PREVIEW_COLOR = Color(0.45, 0.8, 1.0, 0.55)
 const AQUEDUCT_GHOST_COLOR = Color(0.30, 0.65, 1.0, 0.75)
 # The marker of an outpost — an improvement outside the Region (the technology "Emporia").
-const OUTPOST_FLAG_ICON = "outpost_flag.svg"
+const OUTPOST_FLAG_ICON = "outpost_marker.png"
 
 # The row/col deltas of the odd-r neighbours (the same grid as HexUtils.get_neighbors_odd_r),
 # inlined so that the fog test of a river point does not allocate a dictionary per neighbour.
