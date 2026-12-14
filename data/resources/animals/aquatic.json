@@ -8,7 +8,7 @@
       "allowed_terrain": [ "sea" ], "allowed_cover": [ "none" ],
       "improved_by": [ "whaling_boats" ],
       "produces": { "whale_meat": 10, "whale_oil": 5, "baleen": 2 },
-      "feed_consumption": 0, "time_to_mature": 0, "icon": "raw_fish.png",
+      "feed_consumption": 0, "time_to_mature": 0, "icon": "whales.png",
       "color": [ 30, 60, 100 ], "breedable": false, "spawn_count": [ 3, 6 ]
     },
     {
@@ -19,7 +19,7 @@
       "allowed_terrain": [ "sea" ], "allowed_cover": [ "none" ],
       "improved_by": [ "whaling_boats" ],
       "produces": { "whale_meat": 10, "whale_oil": 5, "spermaceti": 2, "ambergris": 1 },
-      "feed_consumption": 0, "time_to_mature": 0, "icon": "raw_fish.png",
+      "feed_consumption": 0, "time_to_mature": 0, "icon": "sperm_whales.png",
       "color": [ 30, 50, 90 ], "breedable": false, "spawn_count": [ 3, 6 ]
     },
     {
