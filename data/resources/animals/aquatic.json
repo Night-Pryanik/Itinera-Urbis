@@ -238,6 +238,7 @@
       "produces": { "shrimp": 10 },
       "feed_consumption": 0,
       "time_to_mature": 0,
+      "icon": "raw_shrimp.png",
       "color": [ 255, 130, 80 ],
       "breedable": false,
       "spawn_count": [ 6, 12 ]
