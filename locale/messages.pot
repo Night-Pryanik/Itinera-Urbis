@@ -309,6 +309,9 @@ msgstr ""
 msgid "%s outside the Region — requires technology: %s"
 msgstr ""
 
+msgid "%s produced"
+msgstr ""
+
 msgid "%s production mastery"
 msgstr ""
 
@@ -478,6 +481,9 @@ msgid "A range is shown because the goods in the group have different base price
 msgstr ""
 
 msgid "A reference to %s is present in %s %s, field %s."
+msgstr ""
+
+msgid "A requirement names exactly one thing to count: a category, a product or the money earned in the era. With none the goal reads zero and is never met; with two the counter takes the first one and the rest of the goal is silently never measured. The flag \"money\" must be a true or a false, not a word: only a real true counts it."
 msgstr ""
 
 msgid "A road to the hex already exists"
@@ -1012,6 +1018,9 @@ msgid "Coasts"
 msgstr ""
 
 msgid "Coasts — strips with bays along the map edges; Noise — the sea comes from an elevation field; None — no sea at all."
+msgstr ""
+
+msgid "Coins earned"
 msgstr ""
 
 msgid "Collapse panel"
@@ -2349,6 +2358,18 @@ msgstr ""
 msgid "Reputation and specialization"
 msgstr ""
 
+msgid "Requirement of %s asks for %d instead of a positive amount."
+msgstr ""
+
+msgid "Requirement of %s counts %d things instead of one."
+msgstr ""
+
+msgid "Requirement of an era must ask for a positive amount"
+msgstr ""
+
+msgid "Requirement of an era must name exactly one thing to count"
+msgstr ""
+
 msgid "Requirement of an era names a nonexistent entity"
 msgstr ""
 
@@ -2854,6 +2875,9 @@ msgid "The %d units already shipped stay with the city and are not refunded."
 msgstr ""
 
 msgid "The amount %d exceeds the route throughput (%s units/sec).\nThe surplus will queue on the road and arrive later."
+msgstr ""
+
+msgid "The amount is what the city must produce or earn during the era. Zero is met before the era begins, so the transition is offered at once; a negative amount is never met and the transition is never offered."
 msgstr ""
 
 msgid "The amount must be a positive whole number"
@@ -3493,6 +3517,9 @@ msgid "outposts on the coast"
 msgstr ""
 
 msgid "outposts outside the Region"
+msgstr ""
+
+msgid "per era"
 msgstr ""
 
 msgid "position %d: \"%s\" (U+%04X"

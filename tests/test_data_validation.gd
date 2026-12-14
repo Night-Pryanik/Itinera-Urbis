@@ -70,6 +70,8 @@ func _initialize():
         _test_blacklisted_modifier_buildings(state)
     if WATCHDOG.wants_case("profession_modifier_maps"):
         _test_profession_modifier_maps(state)
+    if WATCHDOG.wants_case("era_requirements"):
+        _test_era_requirements(state)
     if WATCHDOG.wants_case("real_data"):
         _test_real_data(state)
     if WATCHDOG.wants_case("localization"):
@@ -665,6 +667,81 @@ func _test_blacklisted_modifier_buildings(state: Dictionary) -> void:
             and _find(bl_problems, "consumption_member", "removed_boat", "@boats_bl").is_empty(),
             "a blacklisted product in consumption members stays silent", state)
     gd.free()
+
+
+# --- 4b) The requirements of the era transition ---------------------------
+#
+# A requirement of the transition names exactly one thing to count — a category, a product or the
+# money earned in the era — and asks for a positive amount. Every other shape is silent in the
+# game: an unknown identifier leaves the goal unreachable, a record naming two things measures only
+# the first one, and a zero is met before the era begins.
+func _test_era_requirements(state: Dictionary) -> void:
+    var validator = DataValidator.new()
+
+    # The valid shapes of all three kinds: nothing is reported.
+    var gd = _make_data()
+    gd.eras = [
+        {"id": "ancient", "name": "Ancient", "region_width": 2},
+        {"id": "antiquity", "name": "Antiquity", "region_width": 2,
+                "advance_requirements": [{"category": "food", "amount": 100}]},
+        {"id": "medieval", "name": "Medieval", "region_width": 2,
+                "advance_requirements": [
+                    {"product": "wheat", "amount": 50},
+                    {"money": true, "amount": 1000},
+                ]},
+    ]
+    var clean: Array = validator.validate(gd)
+    check(_only_era_requirements(clean).is_empty(),
+            "the valid requirements of the eras are not reported", state)
+
+    # An unknown category and an unknown product are broken references.
+    gd.eras[1]["advance_requirements"] = [{"category": "typo_food", "amount": 100}]
+    gd.eras[2]["advance_requirements"] = [{"product": "typo_wheat", "amount": 50}]
+    var broken: Array = validator.validate(gd)
+    check(not _find(broken, "era_requirement", "typo_food", "antiquity").is_empty(),
+            "a requirement naming an unknown category is reported", state)
+    check(not _find(broken, "era_requirement", "typo_wheat", "medieval").is_empty(),
+            "a requirement naming an unknown product is reported", state)
+
+    # A record naming two things counts only the first one, and a record naming none counts
+    # nothing: both are reported as the shape of the record, not as a broken reference.
+    gd.eras[1]["advance_requirements"] = [{"category": "food", "product": "wheat", "amount": 10}]
+    gd.eras[2]["advance_requirements"] = [{"amount": 10}]
+    var shaped: Array = validator.validate(gd)
+    check(not _find(shaped, "era_requirement_source", "antiquity", "antiquity").is_empty(),
+            "a requirement naming two things is reported", state)
+    check(not _find(shaped, "era_requirement_source", "medieval", "medieval").is_empty(),
+            "a requirement naming nothing is reported", state)
+    check(_find(shaped, "era_requirement", "food", "antiquity").is_empty(),
+            "the two-things record is not a broken reference: both identifiers exist", state)
+
+    # Zero is met before the era begins, a negative amount is never met.
+    gd.eras[1]["advance_requirements"] = [{"category": "food", "amount": 0}]
+    gd.eras[2]["advance_requirements"] = [{"money": true, "amount": -5}]
+    var amounts: Array = validator.validate(gd)
+    check(not _find(amounts, "era_requirement_amount", "antiquity", "antiquity").is_empty(),
+            "a zero amount is reported", state)
+    check(not _find(amounts, "era_requirement_amount", "medieval", "medieval").is_empty(),
+            "a negative amount is reported", state)
+
+    # The flag of the money must be a boolean: the game counts only a real true, so a word
+    # there would switch the whole goal to the coins without a word.
+    gd.eras[1]["advance_requirements"] = [{"money": "yes", "amount": 10}]
+    var word_flag: Array = validator.validate(gd)
+    check(not _find(word_flag, "era_requirement_source", "antiquity", "antiquity").is_empty(),
+            "a money flag that is not a boolean is reported", state)
+    gd.free()
+
+
+# Only the problems of the requirements of the eras. The synthetic set of _make_data() has
+# breakages of its own, which are not the subject of this case.
+func _only_era_requirements(problems: Array) -> Array:
+    var result: Array = []
+    for problem in problems:
+        if str(problem.get("kind", "")) in ["era_requirement", "era_requirement_source",
+                "era_requirement_amount"]:
+            result.append(problem)
+    return result
 
 
 # --- 4b) Profession-keyed production multipliers --------------------------

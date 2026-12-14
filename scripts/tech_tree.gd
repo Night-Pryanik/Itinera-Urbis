@@ -1366,9 +1366,9 @@ func _create_requirement_era_label(group: Dictionary, era_index: int) -> void:
     _era_requirement_labels.append({"label": rtl, "era_index": era_index})
 
 # The text of the heading of an era with the requirements of the transition. The count of an era
-# is the production of the CURRENT era (CityData.produced_in_era), therefore only the era that is
-# being entered carries a live counter: an era further away is not being counted yet (its heading
-# names the goal), and the goal of an era already entered is behind (its heading is a plain name).
+# is what the CURRENT era has produced and earned, therefore only the era that is being entered
+# carries a live counter: an era further away shows its goal with the count at zero (its own count
+# has not begun), and the goal of an era already entered is behind (its heading is a plain name).
 func _era_requirement_text(era_index: int) -> String:
     var era_name := ""
     if era_index >= 0 and era_index < GameData.eras.size():
@@ -1394,23 +1394,30 @@ func _era_requirement_text(era_index: int) -> String:
     return "[center]%s[/center]\n[center][font_size=%d]%s[/font_size][/center]" \
             % [era_name, int(round(12.0 * _zoom)), body]
 
-# One requirement of an era: the icon of what it counts, the name and — while the era is the one
-# being entered — the produced units against the required ones with the check of a met
-# requirement. The goal of a later era is named without a counter: nothing of it is counted yet.
+# One requirement of an era: the icon of what it counts, the name of the counted thing with its
+# verb, the counter of what has been gained against what is required, and the note that both are
+# counted for the era only. For the era being entered the counter is live (and a met requirement
+# carries a green check); for a later era it reads 0/amount — its own count has not begun yet, and
+# the progress of the CURRENT era must not be shown in its place.
 func _era_requirement_line(req: Dictionary, measured: bool) -> String:
     var icon_tag := ""
     var icon_path := IconRegistry.icon_path(CityData.get_era_requirement_icon(req))
     if not icon_path.is_empty():
         icon_tag = "[img=%d]%s[/img] " % [int(round(18.0 * _zoom)), icon_path]
     var name := CityData.get_era_requirement_name(req)
+    # A requirement on goods says what was done with them ("Food produced"); a requirement on the
+    # coins already reads "Coins earned" and needs no second verb.
+    if not CityData.is_money_requirement(req):
+        name = tr("%s produced") % name
     var amount := CityData.get_era_requirement_amount(req)
+    var per_era: String = tr("per era")
     if not measured:
-        return "%s%s %d" % [icon_tag, name, amount]
+        return "%s%s %d/%d %s" % [icon_tag, name, 0, amount, per_era]
     var check := ""
     if CityData.is_era_requirement_met(req):
         check = " [color=#%s]✔[/color]" % UI_THEME.color("income").to_html(false)
-    return "%s%s (%d/%d)%s" % [icon_tag, name, CityData.get_era_requirement_progress(req),
-            amount, check]
+    return "%s%s %d/%d%s %s" % [icon_tag, name, CityData.get_era_requirement_progress(req),
+            amount, check, per_era]
 
 # Rewrites the counters of the headings of the eras. It runs on the light update of the tree,
 # which the city window calls on every display tick while the "Technologies" tab is open.

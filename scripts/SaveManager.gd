@@ -321,9 +321,11 @@ func _collect_data(main_map: Node) -> Dictionary:
         "research_science_accumulated": CityData.research_science_accumulated,
         "research_progress": CityData.research_progress,
         "current_era_index": CityData.current_era_index,
-        # The units the city has produced in the current era, by good. The requirement of the
-        # next era (data/eras.json) is measured against them, so the progress survives a load.
+        # The units the city has produced in the current era, by good, and the coins it has
+        # earned in it. The requirement of the next era (data/eras.json) is measured against
+        # them, so the progress survives a load.
         "produced_in_era": CityData.produced_in_era,
+        "money_earned_in_era": CityData.money_earned_in_era,
         "total_population": CityData.total_population,
         "idle_population": CityData.idle_population,
         "food_for_new_settler": CityData.food_for_new_settler,
@@ -454,6 +456,7 @@ func apply_loaded_data():
     if saved_produced is Dictionary:
         for pid in saved_produced:
             CityData.produced_in_era[str(pid)] = int(saved_produced[pid])
+    CityData.money_earned_in_era = int(saved_data.get("money_earned_in_era", 0))
     CityData.total_population = saved_data.get("total_population", CityData.total_population)
     CityData.idle_population = saved_data.get("idle_population", CityData.idle_population)
     # Before the first tick (the simulation may be paused right after a load) the display flow

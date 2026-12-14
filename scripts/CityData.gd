@@ -96,6 +96,12 @@ var current_era_index: int = 0
 # is eaten, sold or spent later still counts, because the requirement measures the work of the city
 # and not its shelves. For the first era the count of the era is the count of the whole game.
 var produced_in_era: Dictionary = {}
+# The coins the city has EARNED IN THE CURRENT ERA. It counts the income only (taxes, the internal
+# market, the sales to the towns, the seigniorage of the Mint) and never the coins that merely lie
+# in the treasury: a refund of a cancelled build or of a scouting is the player's own money coming
+# back, and the starting treasury was never earned at all. Like produced_in_era it is cleared when
+# the era changes, because the requirement measures the work of the era and not its savings.
+var money_earned_in_era: int = 0
 
 # --- THE POPULATION ---
 var last_research_messages: Array = []
@@ -335,11 +341,16 @@ func advance_era() -> void:
 
 # --- THE PRODUCTION OF THE ERA AND THE REQUIREMENTS OF THE TRANSITION ---
 # The requirements of the transition INTO an era live on the era itself in data/eras.json:
-#   "advance_requirements": [ {"category": "food", "amount": 10000, "icon": "wheat.png"} ]
-# A record names either a category of data/categories.json ("category") or a single good
-# ("product"), and the amount is the number of units the city must have produced during the
-# CURRENT era. Every record of the list has to be met; an era without the field has no goal and is
-# therefore never offered for the transition.
+#   "advance_requirements": [ {"category": "food", "amount": 10000, "icon": "wheat.png"},
+#                             {"money": true, "amount": 10000} ]
+# A record names exactly one thing to count: a category of data/categories.json ("category"),
+# a single good ("product") or the coins earned in the era ("money"). The amount is the number
+# of units — or of coins — the city must have gained during the CURRENT era. Every record of the
+# list has to be met; an era without the field has no goal and is therefore never offered for
+# the transition.
+
+# The picture of a requirement on coins, when the record carries no icon of its own.
+const MONEY_REQUIREMENT_ICON: String = "coin_stack.png"
 
 # The units of a good the city has produced in the current era.
 func get_era_produced(pid: String) -> int:
@@ -366,10 +377,24 @@ func get_era_produced_of_category(category_id: String) -> int:
             total += int(produced_in_era[pid])
     return total
 
+# The coins the city has earned in the current era towards a requirement on money.
+func get_era_earned_money() -> int:
+    return money_earned_in_era
+
+# Records the income of the era. It is called where the coins are EARNED — the taxes, the internal
+# market, the sales to the towns and the seigniorage of the Mint all pass through
+# record_treasury_income, which is the single place of the call. A refund is not an income: it
+# comes back through add_treasury next to a negative record_treasury_expense, and never here.
+func record_era_income(amount: int) -> void:
+    if amount <= 0:
+        return
+    money_earned_in_era += amount
+
 # Clears the count of the era. The transition to the next era starts a new count: the requirement
-# of the era that has just begun is measured by the production of that era alone.
-func reset_era_production() -> void:
+# of the era that has just begun is measured by what that era alone has produced and earned.
+func reset_era_counters() -> void:
     produced_in_era.clear()
+    money_earned_in_era = 0
 
 # The requirements of the transition into the era; an empty list for an era without a goal or
 # for an index outside the list of the eras.
@@ -379,8 +404,18 @@ func get_era_requirements(era_index: int) -> Array:
     var raw = GameData.eras[era_index].get("advance_requirements", [])
     return raw if raw is Array else []
 
-# The units the city has produced in the current era towards one requirement record.
+# Whether a requirement record counts the coins earned in the era. The flag is read strictly:
+# only a real boolean true counts, so a typo like "money": "yes" (or "false") leaves the record
+# counting goods instead of silently switching the whole goal to the money.
+func is_money_requirement(req: Dictionary) -> bool:
+    var flag = req.get("money", false)
+    return flag is bool and bool(flag)
+
+# The units the city has gained in the current era towards one requirement record: the produced
+# units of a category or of a single good, or the earned coins.
 func get_era_requirement_progress(req: Dictionary) -> int:
+    if is_money_requirement(req):
+        return get_era_earned_money()
     var category := str(req.get("category", ""))
     if not category.is_empty():
         return get_era_produced_of_category(category)
@@ -393,19 +428,23 @@ func get_era_requirement_amount(req: Dictionary) -> int:
 func is_era_requirement_met(req: Dictionary) -> bool:
     return get_era_requirement_progress(req) >= get_era_requirement_amount(req)
 
-# The name of what a requirement counts: the name of the category or of the good.
+# The name of what a requirement counts: the name of the category, of the good or of the coins.
 func get_era_requirement_name(req: Dictionary) -> String:
+    if is_money_requirement(req):
+        return tr("Coins earned")
     var category := str(req.get("category", ""))
     if not category.is_empty():
         return GameData.get_category_name(category)
     return GameData.get_product_name(str(req.get("product", "")))
 
-# The icon of a requirement: its own "icon" field, otherwise the icon of the good. A category
-# has no picture of its own, and the requirement carries one when it is worth a picture.
+# The icon of a requirement: its own "icon" field, otherwise the icon of the good — or the coins.
+# A category has no picture of its own, and the requirement carries one when it is worth a picture.
 func get_era_requirement_icon(req: Dictionary) -> String:
     var icon := str(req.get("icon", ""))
     if not icon.is_empty():
         return icon
+    if is_money_requirement(req):
+        return MONEY_REQUIREMENT_ICON
     return str(GameData.products.get(str(req.get("product", "")), {}).get("icon", ""))
 
 # Whether the requirements of the transition into the era are met. An era without requirements
@@ -593,6 +632,7 @@ func setup():
     tax_collector_share = 0.0
     current_era_index = 0
     produced_in_era.clear()
+    money_earned_in_era = 0
     last_research_messages = []
     city_name = ""
 
@@ -930,6 +970,8 @@ const TREASURY_FLAT_TYPE_KEY: String = "@flat"
 
 # Records the income of the treasury by the source (it is accumulated in the current window). The calls
 # are next to add_treasury in the places of the actual replenishment of the treasury (see callers).
+# This is also the single place where the coins of the era are counted (record_era_income): every
+# way of earning passes through here, while a refund comes back through add_treasury alone.
 # source_id is the identifier of the source, and not its label: "@prof:fisherman",
 # "@bld:bakery" (see GameData.get_source_display_name). The key of the accumulator must not
 # depend on the language — LocalizationManager.set_locale re-reads the data,
@@ -937,6 +979,7 @@ const TREASURY_FLAT_TYPE_KEY: String = "@flat"
 func record_treasury_income(source_id: String, amount: int, product_id: String = "") -> void:
     if amount == 0 or source_id.is_empty():
         return
+    record_era_income(amount)
     treasury_income_accum[source_id] = int(treasury_income_accum.get(source_id, 0)) + amount
     if not product_id.is_empty():
         if not treasury_income_product_accum.has(source_id):

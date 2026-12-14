@@ -5,7 +5,10 @@
       "advance_requirements": [
         {"category": "food", "amount": 10000, "icon": "wheat.png"}
       ]},
-    {"id": "medieval", "name": "Medieval", "region_width": 2},
+    {"id": "medieval", "name": "Medieval", "region_width": 2,
+      "advance_requirements": [
+        {"money": true, "amount": 10000, "icon": "coin_stack.png"}
+      ]},
     {"id": "renaissance", "name": "Renaissance", "region_width": 2},
     {"id": "modern", "name": "Modern", "region_width": 2},
     {"id": "contemporary", "name": "Contemporary", "region_width": 2}

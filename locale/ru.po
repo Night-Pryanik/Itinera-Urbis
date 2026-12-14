@@ -306,6 +306,9 @@ msgstr "%s и выше"
 msgid "%s outside the Region — requires technology: %s"
 msgstr "%s вне Региона — нужна технология: %s"
 
+msgid "%s produced"
+msgstr "%s произведено"
+
 msgid "%s production mastery"
 msgstr "Мастерство производства: %s"
 
@@ -476,6 +479,9 @@ msgstr "Диапазон — потому что у товаров группы 
 
 msgid "A reference to %s is present in %s %s, field %s."
 msgstr "Ссылка на %s присутствует в %s %s, поле %s."
+
+msgid "A requirement names exactly one thing to count: a category, a product or the money earned in the era. With none the goal reads zero and is never met; with two the counter takes the first one and the rest of the goal is silently never measured. The flag \"money\" must be a true or a false, not a word: only a real true counts it."
+msgstr "Требование называет ровно одно, что считать: категорию, товар или заработанные за эпоху монеты. Без него цель читается как ноль и никогда не выполняется; при двух счётчик берёт первое, а остальная часть цели молча не измеряется. Флаг \"money\" должен быть true или false, а не словом: засчитывается только настоящий true."
 
 msgid "A road to the hex already exists"
 msgstr "К гексу уже проложена дорога"
@@ -1010,6 +1016,9 @@ msgstr "Берега"
 
 msgid "Coasts — strips with bays along the map edges; Noise — the sea comes from an elevation field; None — no sea at all."
 msgstr "Берега — полосы с бухтами вдоль краёв карты; Шум — море строится по полю высот; Нет — моря нет вовсе."
+
+msgid "Coins earned"
+msgstr "Монет заработано"
 
 msgid "Collapse panel"
 msgstr "Свернуть панель"
@@ -2346,6 +2355,18 @@ msgstr "Репутация"
 msgid "Reputation and specialization"
 msgstr "Репутация и специализация"
 
+msgid "Requirement of %s asks for %d instead of a positive amount."
+msgstr "Требование %s запрашивает %d вместо положительного количества."
+
+msgid "Requirement of %s counts %d things instead of one."
+msgstr "Требование %s считает предметов: %d вместо одного."
+
+msgid "Requirement of an era must ask for a positive amount"
+msgstr "Требование эпохи должно запрашивать положительное количество"
+
+msgid "Requirement of an era must name exactly one thing to count"
+msgstr "Требование эпохи должно называть ровно одно, что считать"
+
 msgid "Requirement of an era names a nonexistent entity"
 msgstr "Требование эпохи ссылается на несуществующую сущность"
 
@@ -2852,6 +2873,9 @@ msgstr "%d ед. уже в пути и остаются у города: их н
 
 msgid "The amount %d exceeds the route throughput (%s units/sec).\nThe surplus will queue on the road and arrive later."
 msgstr "Количество %d превышает пропускную способность маршрута (%s ед./сек).\nИзлишек встанет в очередь на дороге и придёт позже."
+
+msgid "The amount is what the city must produce or earn during the era. Zero is met before the era begins, so the transition is offered at once; a negative amount is never met and the transition is never offered."
+msgstr "Количество — это сколько город должен произвести или заработать за эпоху. Ноль выполнен ещё до начала эпохи, поэтому переход предлагается сразу; отрицательное количество не выполняется никогда, и переход не предлагается тоже."
 
 msgid "The amount must be a positive whole number"
 msgstr "Количество должно быть положительным целым числом"
@@ -3491,6 +3515,9 @@ msgstr "факторий на побережье"
 
 msgid "outposts outside the Region"
 msgstr "факторий вне Региона"
+
+msgid "per era"
+msgstr "за эпоху"
 
 msgid "position %d: \"%s\" (U+%04X"
 msgstr "позиция %d: «%s» (U+%04X"

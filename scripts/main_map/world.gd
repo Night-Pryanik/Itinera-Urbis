@@ -848,8 +848,8 @@ func advance_to_next_era():
     map_renderer.invalidate_town_influence_cache()
     CityData.current_era_index = current_era
     # The requirement of the era that has just been entered is a goal of its own, and it is
-    # measured by the production of that era alone: the count of the previous era is done.
-    CityData.reset_era_production()
+    # measured by what that era alone produces and earns: the count of the previous era is done.
+    CityData.reset_era_counters()
     CityData.emit_signal("city_updated")
     # The offer of the next transition is made again once the goal of the new era is reached.
     era_offer_shown = false

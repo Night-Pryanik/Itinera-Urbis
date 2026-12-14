@@ -483,6 +483,7 @@ const GROUP_FIELDS := {
 const ERA_REQUIREMENT_FIELDS := {
     "category": LEAF,
     "product": LEAF,
+    "money": LEAF,
     "amount": LEAF,
     "icon": LEAF,
 }
@@ -491,7 +492,7 @@ const ERA_FIELDS := {
     "id": LEAF,
     "name": LEAF,
     "region_width": LEAF,
-    # What the city must have produced to enter this era (CityData.get_era_requirements).
+    # What the city must have produced or earned to enter this era (CityData.get_era_requirements).
     "advance_requirements": {"array": ERA_REQUIREMENT_FIELDS},
 }
 
@@ -1233,6 +1234,10 @@ static func check_title(kind: String) -> String:
             return TranslationServer.translate("Terrain cover: unknown temperature belt")
         "era_requirement":
             return TranslationServer.translate("Requirement of an era names a nonexistent entity")
+        "era_requirement_source":
+            return TranslationServer.translate("Requirement of an era must name exactly one thing to count")
+        "era_requirement_amount":
+            return TranslationServer.translate("Requirement of an era must ask for a positive amount")
         "entity_link":
             return TranslationServer.translate("Link in an authored text names a nonexistent entity")
         _:
@@ -1339,6 +1344,8 @@ const CHECK_ORDER := [
     "zone_terrain",
     "cover_belt",
     "era_requirement",
+    "era_requirement_source",
+    "era_requirement_amount",
     "entity_link",
 ]
 
@@ -1986,10 +1993,13 @@ func _validate_roads(roads, technologies: Dictionary, problems: Array) -> void:
 
 # --- THE REQUIREMENTS OF THE ERA TRANSITION ---------------------------------------
 #
-# A requirement names a category of data/categories.json or a single good, and the counter is the
-# production of the city. An identifier that names nothing leaves the goal unreachable: the city
+# A requirement names exactly one thing to count — a category of data/categories.json, a single
+# good, or the coins the city earns ("money") — and the counter is what the current era has
+# produced or earned. An identifier that names nothing leaves the goal unreachable: the city
 # produces forever and is never offered the transition, and nothing in the data points back at the
-# typo. The amount is not checked here: a zero asks for nothing and the counter shows it as (0/0).
+# typo. A record that names two things (or none) is just as silent: the counter reads the first one
+# it finds, and the rest of the goal is never measured. A non-positive amount is the other silent
+# failure: zero is met before the era begins, and a negative one is never met.
 func _validate_era_requirements(eras, categories: Dictionary, products: Dictionary,
         problems: Array) -> void:
     if not (eras is Array):
@@ -2006,13 +2016,34 @@ func _validate_era_requirements(eras, categories: Dictionary, products: Dictiona
             if not (req is Dictionary):
                 continue
             var category_id := _as_id(req.get("category", null))
-            if not category_id.is_empty() and not categories.has(category_id):
-                _add(problems, "era_requirement", "category", category_id,
-                        "era", era_name, era_id, "advance_requirements")
             var product_id := _as_id(req.get("product", null))
-            if not product_id.is_empty() and not products.has(product_id):
-                _add(problems, "era_requirement", "product", product_id,
-                        "era", era_name, era_id, "advance_requirements")
+            # The flag is read exactly as the game reads it (CityData.is_money_requirement):
+            # only a real boolean true counts. A string here is a typo that would otherwise
+            # switch the whole goal to the money without a word.
+            var money_raw = req.get("money", null)
+            var money := money_raw is bool and bool(money_raw)
+            var named := 0
+            if not category_id.is_empty():
+                named += 1
+                if not categories.has(category_id):
+                    _add(problems, "era_requirement", "category", category_id,
+                            "era", era_name, era_id, "advance_requirements")
+            if not product_id.is_empty():
+                named += 1
+                if not products.has(product_id):
+                    _add(problems, "era_requirement", "product", product_id,
+                            "era", era_name, era_id, "advance_requirements")
+            if money:
+                named += 1
+            if named != 1 or (money_raw != null and not (money_raw is bool)):
+                _add(problems, "era_requirement_source", "era", era_id,
+                        "era", era_name, era_id, "advance_requirements",
+                        {"named": named})
+            var amount := int(req.get("amount", 0))
+            if amount <= 0:
+                _add(problems, "era_requirement_amount", "era", era_id,
+                        "era", era_name, era_id, "advance_requirements",
+                        {"amount": amount})
 
 
 # --- THE CLIMATE ZONES ------------------------------------------------------------
@@ -3103,6 +3134,15 @@ static func build_text(problem: Dictionary) -> void:
         "cover_belt":
             headline = TranslationServer.translate("Terrain cover %s names the temperature belt \"%s\", which does not exist.") % [_quote_owner(str(problem.get("source_name", "")), str(problem.get("source_id", ""))), str(problem.get("ref_id", ""))]
             where = TranslationServer.translate("The belts the generator rolls are: polar, cold, mild, subtropical, tropical. A cover is asked for its belts literally, so a misspelled belt is a belt that never happens and the cover simply does not grow there. If EVERY belt of the list is misspelled, the cover never appears on the map at all. An empty list means no restriction, not \"nowhere\".")
+        "era_requirement_source":
+            # The requirement of the era is the owner: it has no id of its own, so the message names
+            # the era and states how many things the record counts — the exact number is the point,
+            # because "none" and "two" fail in the opposite ways.
+            headline = TranslationServer.translate("Requirement of %s counts %d things instead of one.") % [_quote_owner(str(problem.get("source_name", "")), str(problem.get("source_id", ""))), int(problem.get("named", 0))]
+            where = TranslationServer.translate("A requirement names exactly one thing to count: a category, a product or the money earned in the era. With none the goal reads zero and is never met; with two the counter takes the first one and the rest of the goal is silently never measured. The flag \"money\" must be a true or a false, not a word: only a real true counts it.")
+        "era_requirement_amount":
+            headline = TranslationServer.translate("Requirement of %s asks for %d instead of a positive amount.") % [_quote_owner(str(problem.get("source_name", "")), str(problem.get("source_id", ""))), int(problem.get("amount", 0))]
+            where = TranslationServer.translate("The amount is what the city must produce or earn during the era. Zero is met before the era begins, so the transition is offered at once; a negative amount is never met and the transition is never offered.")
         "group_cycle":
             headline = TranslationServer.translate("Goods group \"%s\" contains itself through \"%s\".") % [str(problem.get("source_name", "")), str(problem.get("ref_id", ""))]
             where = TranslationServer.translate("The nesting chain is %s. Groups are expanded into their members when the data is loaded, so such a chain never ends: break it by listing the goods themselves instead of one of the @references.") % str(problem.get("chain", ""))
