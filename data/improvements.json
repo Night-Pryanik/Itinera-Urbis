@@ -292,7 +292,7 @@
     {
       "id": "whaling_boats",
       "name": "Whaling Boats",
-      "icon": "fishing_boats.png",
+      "icon": "whaling_boats.png",
       "color": [ 70, 130, 180 ],
       "work_cost": 30,
       "maintenance_cost": 45.0,

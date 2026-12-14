@@ -47,8 +47,8 @@ func _run() -> void:
     for modifier in gdata.modifiers.get("tech_modifiers", []):
         if str(modifier.get("tech_id", "")) != "banking":
             continue
-        check(str(modifier.get("icon", "")) == "banking.png",
-                "each Banking effect must use the Banking icon", state)
+        check(str(modifier.get("icon", "")) == "money_bonus.png",
+                "each Banking effect must use the money bonus icon", state)
         for entry in modifier.get("modifiers", []):
             var target := str(entry.get("target", ""))
             modifier_values[target] = float(entry.get("value", 0.0))
@@ -120,8 +120,10 @@ func _run() -> void:
     var banking_effect_count := 0
     var banking_effect_names: Dictionary = {}
     for effect in city.get_city_effects():
-        if str(effect.get("icon", "")) != "banking.png":
+        if str(effect.get("source", "")) != city.get_tech_name("banking"):
             continue
+        check(str(effect.get("icon", "")) == "money_bonus.png",
+                "each researched Banking effect must use the money bonus icon", state)
         banking_effect_count += 1
         banking_effect_names[str(effect.get("name", ""))] = true
     check(banking_effect_count == 3

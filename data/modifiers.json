@@ -176,25 +176,25 @@
         // staffed assayer with the craft of assaying takes more coin out of every strike.
         // The bonus targets the mint worker's trade, which works only in the Mint.
         "tech_id": "assaying",
-        "icon": "coin_stack.png",
+        "icon": "money_bonus.png",
         "name": "Assaying: +50% to the mint worker's output",
         "profession_production_multiplier": { "mint_worker": 1.5 }
       },
       {
         "tech_id": "banking",
-        "icon": "banking.png",
+        "icon": "money_bonus.png",
         "name": "Tax income: +10%",
         "modifiers": [ { "target": "tax_income", "type": "percent", "value": 10 } ]
       },
       {
         "tech_id": "banking",
-        "icon": "banking.png",
+        "icon": "money_bonus.png",
         "name": "Internal-market trade income: +10%",
         "modifiers": [ { "target": "internal_market_trade_income", "type": "percent", "value": 10 } ]
       },
       {
         "tech_id": "banking",
-        "icon": "banking.png",
+        "icon": "money_bonus.png",
         "name": "External-market trade income: +10%",
         "modifiers": [ { "target": "external_market_trade_income", "type": "percent", "value": 10 } ]
       },

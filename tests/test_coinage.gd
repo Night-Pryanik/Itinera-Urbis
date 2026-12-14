@@ -54,6 +54,21 @@ func _run() -> void:
             break
     check(not tech.is_empty(), "the technology \"coinage\" must exist", state)
     check(str(tech.get("era", "")) == "antiquity", "coinage must belong to the Antiquity era", state)
+    var assaying: Dictionary = {}
+    for t in gdata.technologies:
+        if str(t.get("id", "")) == "assaying":
+            assaying = t
+            break
+    var assaying_effects: Array = assaying.get("unlock_effects", [])
+    check(assaying_effects.size() == 1
+            and str(assaying_effects[0].get("icon", "")) == "money_bonus.png",
+            "Assaying must show the money bonus icon for seigniorage", state)
+    var assaying_bonus_icon := ""
+    for modifier in gdata.modifiers.get("tech_modifiers", []):
+        if str(modifier.get("tech_id", "")) == "assaying":
+            assaying_bonus_icon = str(modifier.get("icon", ""))
+    check(assaying_bonus_icon == "money_bonus.png",
+            "the Assaying modifier must use the money bonus icon", state)
     var prereqs: Array = tech.get("prerequisites", [])
     check(prereqs.size() == 1 and prereqs[0] == ["currency", "metallurgy"],
             "coinage must require currency and metallurgy", state)

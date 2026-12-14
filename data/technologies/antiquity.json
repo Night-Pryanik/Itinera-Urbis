@@ -192,7 +192,7 @@
       "prerequisites": [ [ "cartography", "wheel" ] ],
       "description": "Allows you to build improvements on explored resource hexes outside the Region. Such an outpost needs a road to the city and costs coins on top of labour; the further from the city, the more expensive.",
       "flavor": "An emporion was neither a colony nor a city: a foothold on a foreign shore where the road met the sea and goods changed hands.",
-      "unlock_effects": [ { "icon": "outpost_flag.svg", "name": "Allows you to build improvements on explored resource hexes outside the Region." } ]
+      "unlock_effects": [ { "icon": "outpost_marker.png", "name": "Allows you to build improvements on explored resource hexes outside the Region." } ]
     },
     {
       "id": "alchemy",
@@ -278,7 +278,7 @@
       "prerequisites": [ [ "coinage", "precision_instruments" ] ],
       "description": "The master of the [ref:buildings:mint] now tests the metal as well as strikes it: +50% to the seigniorage of the coins.\nConsumes precision instruments.",
       "flavor": "Weighing is only the first answer. Before the die falls, the metal must be cupelled with lead, parted and read for fineness. In the assay houses of Serica, in the Hellenistic mints and in the workshops where al-Khazini set his balances true, this craft taught men to promise a coin a stranger could trust. The Mint takes the assayer's bench into its own hall.",
-      "unlock_effects": [ { "icon": "coin_stack.png", "name": "Assaying: +50% to the Mint's seigniorage" } ]
+      "unlock_effects": [ { "icon": "money_bonus.png", "name": "Assaying: +50% to the Mint's seigniorage" } ]
     },
     {
       // A road ends at the shore. The sea is a route of its own, but only to the
@@ -292,14 +292,14 @@
       "prerequisites": [ [ "emporia", "shipbuilding" ] ],
       "description": "Allows scouting deep sea and outposts on scouted coastal and island resource hexes without a road to the city. The water beside the hex must have a harbour.\nSea outposts deliver their produce straight to the city.",
       "flavor": "A road stops at the shore; a hull does not. The pilot reads the swell, the stars and the flight of shorebirds, and the island that no highway can reach takes its place in the same ledger as the inland farm. The monsoon sailors of the Indian Ocean, the island navigators of the Pacific and the coastwise skippers of the northern seas kept no single school: each taught the harbour master the same lesson — the sea is a road that needs no paving.",
-      "unlock_effects": [ { "icon": "outpost_flag.svg", "name": "Allows outposts on coasts and islands without a road" } ]
+      "unlock_effects": [ { "icon": "outpost_marker.png", "name": "Allows outposts on coasts and islands without a road" } ]
     },
     {
       "id": "deep_sea_fishing",
       "name": "Distant Marine Harvesting",
       "era": "antiquity",
       "science_cost": 6.0,
-      "icon": "navigation.png",
+      "icon": "deep_sea_fishing.png",
       "prerequisites": [ [ "navigation" ] ],
       "description": "Reveals [ref:resources:whales] and [ref:resources:sperm_whales] and unlocks [ref:improvements:whaling_boats]."
     },

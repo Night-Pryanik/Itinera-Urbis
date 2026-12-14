@@ -169,7 +169,7 @@
       "id": "build_aqueduct",
       "name": "Build Aqueduct",
       "action_type": "aqueduct",
-      "icon": "water_chain.png",
+      "icon": "aqueduct.png",
       "result_terrain": "dont_change",
       "work_cost": 14,
       "unlock_tech": "concrete",
