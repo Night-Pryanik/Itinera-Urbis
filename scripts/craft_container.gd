@@ -253,8 +253,9 @@ func tick(delta: float, is_active: bool, quality_priority: String = "best",
             var per_release: float = float(full_amount) * delta / craft_time * output_multiplier \
                     * GameData.product_output_multiplier(product_multipliers, str(pid))
             var frac: float = float(release_fractional.get(pid, 0.0)) + per_release
-            var floor_amount: int = int(floor(frac))
-            frac = frac - float(floor_amount)
+            # Absorb floating-point drift at whole-unit boundaries.
+            var floor_amount: int = int(floor(frac + 1e-9))
+            frac = maxf(0.0, frac - float(floor_amount))
             release_fractional[pid] = frac
             if floor_amount > 0:
                 released[pid] = int(released.get(pid, 0)) + floor_amount
