@@ -107,8 +107,13 @@ func _run() -> void:
     # the map tells the player once its HUD is there — and keeps the line in the journal.
     save_manager.missing_mods = ["gone_mod"]
     map._report_missing_mods()
-    check(map.hud.message_label.text.contains("gone_mod"),
-            "the HUD names the mod that was not loaded", state)
+    var message_texts: Array = map.hud.get_message_texts()
+    var names_missing_mod := false
+    for text in message_texts:
+        if str(text).contains("gone_mod"):
+            names_missing_mod = true
+            break
+    check(names_missing_mod, "the HUD names the mod that was not loaded", state)
     check(not map.journal.entries.is_empty() and
             str(map.journal.entries[0]["text"]).contains("gone_mod"),
             "the warning reaches the journal", state)

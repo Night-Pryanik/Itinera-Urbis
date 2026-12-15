@@ -9,11 +9,28 @@ const MAX_MESSAGE_DURATION := 10.0
 
 enum MessageType { NORMAL, IMPORTANT }
 
-var message_label: Label
-var message_timer: float = 0.0
+# Messages are shown as round icon buttons in a horizontal row to the right of the HUD
+# panel, under the status bar. Every message gets its own button and its own timer; when
+# a button disappears, the buttons to its right slide towards the HUD.
+const MESSAGE_ICON := "additional_info.png"
+const MESSAGE_ICON_PATH := "res://icons/additional_info.png"
+const BUTTON_SIZE := 32.0
+const BUTTON_GAP := 6.0
+const ICON_MARGIN := 6.0
+const TRAY_GAP := 8.0
+const SHIFT_DURATION := 0.18
+
+const UI_THEME = preload("res://scripts/ui_theme.gd")
+
 var message_duration: float = 3.0
 var hud_original_size: Vector2
-var current_message_type: MessageType = MessageType.NORMAL
+
+# The row of message buttons. It is anchored to the right edge of the panel, so it follows
+# the HUD when the treasury or the era label changes the width of the panel.
+var _tray: Control = null
+
+# The active messages, oldest first: {"button": Button, "text": String, "age": float, "tween": Tween}.
+var _messages: Array[Dictionary] = []
 
 # The journal of the important messages (see journal.gd). Every message passes through
 # show_message(), so the copy is made here: a caller reports its message once and never
@@ -22,25 +39,22 @@ var current_message_type: MessageType = MessageType.NORMAL
 var journal: Node = null
 
 func _ready():
-    # We find the Label named "MapMessageLabel" inside the VBoxContainer
     var vbox = $VBoxContainer
-    message_label = vbox.get_node("MapMessageLabel")
-    message_label.visible = false
     hud_original_size = size
     if not Engine.is_editor_hint():
         # The treasury row changes width with the balance and reflows a frame later.
         # Refit the panel in that same frame: a container taller than the panel
         # would otherwise grow upwards and push its first row above the screen.
         vbox.minimum_size_changed.connect(_fit_size)
+        _build_tray()
     # The width adapts to the contents immediately: the "Treasury" line has become
     # longer ("Treasury: N [+X≈ / -Y≈]"), while the HUD in the scene has a fixed 184 px.
     _fit_size()
 
 # The dimensions of the HUD contents. The container is vertical: the heights of the
-# children add up (plus a 4 px gap, as in the old _adjust_size), and the width is the
-# MAXIMUM of the children widths, not the sum (otherwise the panel would inflate
-# fourfold). The width must be not less than the original one (the "City"/"Growth"
-# buttons), the height — as before, the maximum
+# children add up (plus a 4 px gap), and the width is the MAXIMUM of the children widths,
+# not the sum (otherwise the panel would inflate fourfold). The width must be not less
+# than the original one (the "City"/"Growth" buttons), the height — as before, the maximum
 # of the contents and the original one.
 func _content_size() -> Vector2:
     var vbox = $VBoxContainer
@@ -65,16 +79,121 @@ func _fit_size() -> void:
         maxf(content.y, hud_original_size.y)
     )
 
+func _build_tray() -> void:
+    if _tray != null and is_instance_valid(_tray):
+        return
+    _tray = Control.new()
+    _tray.name = "MessageTray"
+    _tray.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _tray.anchor_left = 1.0
+    _tray.anchor_right = 1.0
+    _tray.offset_left = TRAY_GAP
+    _tray.offset_right = TRAY_GAP
+    _tray.offset_bottom = BUTTON_SIZE
+    add_child(_tray)
+
+func _message_icon_texture() -> Texture2D:
+    var tree := Engine.get_main_loop() as SceneTree
+    if tree != null and tree.root != null:
+        var registry := tree.root.get_node_or_null("IconRegistry")
+        if registry != null and registry.has_method("get_texture"):
+            var tex: Texture2D = registry.get_texture(MESSAGE_ICON)
+            if tex != null:
+                return tex
+    return load(MESSAGE_ICON_PATH) as Texture2D
+
+func _round_style(fill: Color, border: Color) -> StyleBoxFlat:
+    var style := StyleBoxFlat.new()
+    style.bg_color = fill
+    style.border_color = border
+    style.set_border_width_all(1)
+    style.set_corner_radius_all(int(BUTTON_SIZE * 0.5))
+    style.content_margin_left = 0.0
+    style.content_margin_right = 0.0
+    style.content_margin_top = 0.0
+    style.content_margin_bottom = 0.0
+    return style
+
+func _apply_button_style(button: Button) -> void:
+    var border: Color = UI_THEME.color("control_border")
+    button.add_theme_stylebox_override("normal", _round_style(UI_THEME.color("control_bg"), border))
+    button.add_theme_stylebox_override("hover", _round_style(UI_THEME.color("control_hover"), border))
+    button.add_theme_stylebox_override("pressed", _round_style(UI_THEME.color("control_pressed"), border))
+    button.add_theme_stylebox_override("focus", _round_style(UI_THEME.color("control_bg"), UI_THEME.color("focus_border")))
+
+func _make_message_button(text: String) -> Button:
+    var button := Button.new()
+    button.name = "MessageButton"
+    button.custom_minimum_size = Vector2(BUTTON_SIZE, BUTTON_SIZE)
+    button.size = Vector2(BUTTON_SIZE, BUTTON_SIZE)
+    button.focus_mode = Control.FOCUS_NONE
+    _apply_button_style(button)
+
+    var icon := TextureRect.new()
+    icon.name = "Icon"
+    icon.texture = _message_icon_texture()
+    icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    button.add_child(icon)
+    icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    icon.offset_left = ICON_MARGIN
+    icon.offset_top = ICON_MARGIN
+    icon.offset_right = -ICON_MARGIN
+    icon.offset_bottom = -ICON_MARGIN
+
+    WrappedTooltip.attach(button, text)
+    return button
+
+func _target_x(index: int) -> float:
+    return float(index) * (BUTTON_SIZE + BUTTON_GAP)
+
 func show_message(text: String, type: MessageType = MessageType.NORMAL):
-    message_label.text = text
-    message_label.visible = true
-    message_timer = 0.0
-    current_message_type = type
     # Only the important messages are worth keeping: the ordinary ones report routine
     # actions (a road built, a road cancelled) and would bury the journal under noise.
     if type == MessageType.IMPORTANT and journal != null:
         journal.add_message(text)
-    call_deferred("_adjust_size")
+    _build_tray()
+    if _tray == null:
+        return
+    var button := _make_message_button(text)
+    _tray.add_child(button)
+    var index := _messages.size()
+    button.position = Vector2(_target_x(index), 0.0)
+    _messages.append({"button": button, "text": text, "age": 0.0, "tween": null})
+
+func get_message_buttons() -> Array:
+    var buttons: Array = []
+    for entry in _messages:
+        buttons.append(entry["button"])
+    return buttons
+
+func get_message_texts() -> Array:
+    var texts: Array = []
+    for entry in _messages:
+        texts.append(str(entry["text"]))
+    return texts
+
+# Whether the point lies on the row of message buttons (including the gaps between
+# them). The map handler asks this so that the map under the buttons does not react
+# to the cursor: no hex highlight, no hex tooltip, no selection, no zoom.
+func is_point_over_messages(point: Vector2) -> bool:
+    var left := INF
+    var top := INF
+    var right := -INF
+    var bottom := -INF
+    for entry in _messages:
+        var button: Button = entry.get("button")
+        if button == null or not is_instance_valid(button):
+            continue
+        var rect: Rect2 = button.get_global_rect()
+        left = minf(left, rect.position.x)
+        top = minf(top, rect.position.y)
+        right = maxf(right, rect.end.x)
+        bottom = maxf(bottom, rect.end.y)
+    if left > right:
+        return false
+    return Rect2(left, top, right - left, bottom - top).has_point(point)
 
 # The history the HUD feeds, and whose unread count the dot on the journal button
 # shows. The connection is made once: two calls with the same journal must not refresh
@@ -103,17 +222,58 @@ func _refresh_unread_dot() -> void:
 func set_message_duration(value: float) -> void:
     message_duration = clampf(value, MIN_MESSAGE_DURATION, MAX_MESSAGE_DURATION)
 
-func _adjust_size():
-    await get_tree().process_frame
-    _fit_size()
-
 func _process(delta):
-    if message_label.visible:
-        message_timer += delta
-        if message_timer >= message_duration:
-            message_label.visible = false
-            message_timer = 0.0
-            _fit_size()
+    # The active pause keeps the interface processing (the HUD is switched to
+    # PROCESS_MODE_ALWAYS), but the message timers belong to the simulation time
+    # and must freeze while the game is paused.
+    if get_tree().paused:
+        return
+    if _messages.is_empty():
+        return
+    var removed := false
+    var i := 0
+    while i < _messages.size():
+        var entry: Dictionary = _messages[i]
+        entry["age"] = float(entry["age"]) + delta
+        if float(entry["age"]) >= message_duration:
+            _discard_message(entry)
+            _messages.remove_at(i)
+            removed = true
+        else:
+            i += 1
+    if removed:
+        _relayout(true)
+
+func _discard_message(entry: Dictionary) -> void:
+    var tween: Tween = entry.get("tween")
+    if tween != null and tween.is_valid():
+        tween.kill()
+    var button: Button = entry.get("button")
+    if button != null and is_instance_valid(button):
+        if button.get_parent() == _tray:
+            _tray.remove_child(button)
+        button.queue_free()
+
+func _relayout(animated: bool) -> void:
+    for i in _messages.size():
+        var entry: Dictionary = _messages[i]
+        var tween: Tween = entry.get("tween")
+        if tween != null and tween.is_valid():
+            tween.kill()
+        entry["tween"] = null
+        var button: Button = entry.get("button")
+        if button == null or not is_instance_valid(button):
+            continue
+        var target := Vector2(_target_x(i), 0.0)
+        if not animated or is_equal_approx(button.position.x, target.x):
+            button.position = target
+        else:
+            var shift := button.create_tween()
+            shift.set_pause_mode(Tween.TWEEN_PAUSE_STOP)
+            shift.set_trans(Tween.TRANS_CUBIC)
+            shift.set_ease(Tween.EASE_OUT)
+            shift.tween_property(button, "position", target, SHIFT_DURATION)
+            entry["tween"] = shift
 
 # A public entry point for external code: recalculate the panel size after someone
 # has changed the label text. It is needed because the "Treasury" line grows along

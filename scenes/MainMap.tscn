@@ -95,12 +95,6 @@ grow_horizontal = 0
 mouse_filter = 2
 script = ExtResource("18_unread")
 
-[node name="MapMessageLabel" type="Label" parent="HUD/VBoxContainer" unique_id=1468814370]
-visible = false
-propagate_maximum_size = true
-layout_mode = 2
-autowrap_mode = 2
-
 [node name="TopRightLayer" type="CanvasLayer" parent="." unique_id=2000000002]
 layer = 0
 

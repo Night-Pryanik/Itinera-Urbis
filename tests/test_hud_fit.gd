@@ -26,9 +26,6 @@ func _run() -> void:
     vbox.name = "VBoxContainer"
     vbox.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     vbox.grow_vertical = Control.GROW_DIRECTION_BOTH
-    var message_label := Label.new()
-    message_label.name = "MapMessageLabel"
-    vbox.add_child(message_label)
     hud.add_child(vbox)
     get_root().add_child(hud)
     await process_frame

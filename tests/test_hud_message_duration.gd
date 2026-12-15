@@ -64,20 +64,16 @@ func _run() -> void:
     check(slider2 != null and is_equal_approx(slider2.value, 5.0),
         "the slider reads the saved value 5", state)
 
-    # --- 2. The HUD timer on a bare panel ---
+    # --- 2. The HUD messages on a bare panel ---
     var hud_script = load("res://scripts/hud_message.gd")
     var hud = hud_script.new()
     var vbox = VBoxContainer.new()
     vbox.name = "VBoxContainer"
-    var message_label = Label.new()
-    message_label.name = "MapMessageLabel"
-    vbox.add_child(message_label)
     hud.add_child(vbox)
     get_root().add_child(hud)
     await process_frame
     # The engine must not tick the panel: the timing below is driven by hand.
     hud.set_process(false)
-    check(hud.message_label == message_label, "the HUD picked up MapMessageLabel", state)
     check(is_equal_approx(hud.message_duration, 3.0), "the HUD default duration is 3 seconds", state)
     hud.set_message_duration(100.0)
     check(is_equal_approx(hud.message_duration, 10.0), "clamp from above: 100 -> 10 seconds", state)
@@ -85,16 +81,64 @@ func _run() -> void:
     check(is_equal_approx(hud.message_duration, 1.0), "clamp from below: 0 -> 1 second", state)
     hud.set_message_duration(4.0)
     hud.show_message("hello")
-    check(hud.message_label.visible and hud.message_label.text == "hello",
-        "show_message() shows the label with the new text", state)
+    check(hud.get_message_texts() == ["hello"], "show_message() adds a message", state)
+    var buttons: Array = hud.get_message_buttons()
+    check(buttons.size() == 1, "every message gets its own button", state)
+    var first_button: Button = buttons[0] if not buttons.is_empty() else null
+    if first_button != null:
+        check(first_button.get_class() == "Button", "the message button is a button", state)
+        check(is_equal_approx(first_button.size.x, first_button.size.y),
+            "the message button is square before rounding", state)
+        var normal_style = first_button.get_theme_stylebox("normal") as StyleBoxFlat
+        check(normal_style != null and normal_style.corner_radius_top_left >= int(first_button.size.x / 2.0),
+            "the message button is round", state)
+        var tooltip = WrappedTooltip.find_carrier(first_button)
+        check(tooltip != null and tooltip.tooltip_text == "hello",
+            "the tooltip carries the message text", state)
+        var icon = first_button.get_node_or_null("Icon")
+        check(icon != null and icon.texture != null, "the message button shows an icon", state)
     hud._process(3.9)
-    check(hud.message_label.visible,
-        "3.9 s into a 4 s message the label is still visible", state)
+    check(hud.get_message_texts().size() == 1, "3.9 s into a 4 s message the message stays", state)
     hud._process(0.2)
-    check(not hud.message_label.visible, "past the duration the label hides", state)
-    check(is_equal_approx(hud.message_timer, 0.0), "the timer is reset when the message hides", state)
-    # Two frames so that the deferred _adjust_size() of show_message() has run.
-    await process_frame
+    check(hud.get_message_texts().is_empty(), "past the duration the message disappears", state)
+    check(first_button != null and not first_button.is_inside_tree(),
+        "the expired button leaves the screen", state)
+
+    # Several messages in one row, each with its own timer; the survivors slide left.
+    hud.show_message("first")
+    hud.show_message("second")
+    hud.show_message("third")
+    buttons = hud.get_message_buttons()
+    check(buttons.size() == 3, "three messages make three buttons", state)
+    if buttons.size() == 3:
+        var step: float = hud.BUTTON_SIZE + hud.BUTTON_GAP
+        check(is_equal_approx(buttons[0].position.x, 0.0)
+                and is_equal_approx(buttons[1].position.x, step)
+                and is_equal_approx(buttons[2].position.x, step * 2.0),
+            "the buttons are laid out in one horizontal row", state)
+        check(buttons[1].position.x - buttons[0].position.x - hud.BUTTON_SIZE > 0.0,
+            "there is a gap between neighbour buttons", state)
+    hud._process(3.0)
+    hud.show_message("fourth")
+    hud._process(1.1)
+    check(hud.get_message_texts() == ["fourth"], "each message expires on its own timer", state)
+    buttons = hud.get_message_buttons()
+    check(buttons.size() == 1, "one button remains after the other three expire", state)
+    if buttons.size() == 1:
+        var survivor: Button = buttons[0]
+        check(survivor.position.x > 0.0, "the remaining button slides instead of jumping", state)
+        await create_timer(0.5).timeout
+        check(is_equal_approx(survivor.position.x, 0.0),
+            "the remaining button reaches the edge of the HUD (got %.2f)" % survivor.position.x, state)
+    hud.show_message("paused")
+    paused = true
+    hud._process(10.0)
+    check(hud.get_message_texts() == ["fourth", "paused"],
+        "the message timers freeze while the game is paused", state)
+    paused = false
+    hud._process(5.0)
+    check(hud.get_message_texts().is_empty(),
+        "the message timers resume after the pause", state)
     await process_frame
     get_root().remove_child(hud)
     hud.free()
@@ -117,6 +161,53 @@ func _run() -> void:
     main_map.apply_settings()
     check(is_equal_approx(main_map.hud.message_duration, 7.5),
         "apply_settings() pushed the new value into the running HUD", state)
+
+    # The message row sits to the right of the HUD panel, under the status bar.
+    var game_data = get_root().get_node("GameData")
+    main_map.hud.show_message("live", game_data.HUD_MESSAGE_NORMAL)
+    main_map.hud.show_message("second", game_data.HUD_MESSAGE_NORMAL)
+    await process_frame
+    await process_frame
+    var tray = main_map.hud.find_child("MessageTray", true, false)
+    check(tray != null and tray.get_parent() == main_map.hud,
+        "the message tray belongs to the HUD", state)
+    check(main_map.hud.get_node_or_null("VBoxContainer/MapMessageLabel") == null,
+        "the HUD no longer shows the message text inside the panel", state)
+    var live_buttons: Array = main_map.hud.get_message_buttons()
+    check(live_buttons.size() == 2, "two live messages give two buttons (got %d)" % live_buttons.size(), state)
+    if live_buttons.size() == 2:
+        var hud_rect: Rect2 = main_map.hud.get_global_rect()
+        var first_rect: Rect2 = live_buttons[0].get_global_rect()
+        var second_rect: Rect2 = live_buttons[1].get_global_rect()
+        check(first_rect.position.x >= hud_rect.end.x,
+            "the message row starts right of the HUD (button %.1f, HUD right %.1f)"
+                % [first_rect.position.x, hud_rect.end.x], state)
+        check(first_rect.position.y >= main_map.top_right_panel.get_global_rect().end.y - 0.5,
+            "the message row sits under the status bar (got %.1f)" % first_rect.position.y, state)
+        check(second_rect.position.x >= first_rect.end.x,
+            "the second button lies to the right of the first", state)
+        var ih = main_map.input_handler
+        var center: Vector2 = first_rect.get_center()
+        var motion := InputEventMouseMotion.new()
+        motion.global_position = center
+        ih.handle_input(motion)
+        check(ih._hovered_hex == null,
+            "the map does not react to the cursor over a message button", state)
+        main_map.clear_selection()
+        var press := InputEventMouseButton.new()
+        press.button_index = MOUSE_BUTTON_LEFT
+        press.pressed = true
+        press.global_position = center
+        ih.handle_input(press)
+        var release := InputEventMouseButton.new()
+        release.button_index = MOUSE_BUTTON_LEFT
+        release.pressed = false
+        release.global_position = center
+        ih.handle_input(release)
+        check(not main_map.control_panel.has_selection(),
+            "a click on a message button does not select a hex", state)
+        check(not ih._map_input_allowed_at(center),
+            "zoom and touch input are blocked over a message button", state)
 
     settings2.queue_free()
     _finish(main_map, state)

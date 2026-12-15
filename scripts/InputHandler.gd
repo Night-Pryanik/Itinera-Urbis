@@ -206,11 +206,12 @@ func handle_input(event: InputEvent):
     # phase (pressed / gui_input), independently of this handler.
     if event is InputEventMouse:
         var over_hud = hud != null and hud.get_global_rect().has_point(event.global_position)
+        var over_messages = _is_mouse_over_messages(event.global_position)
         var over_panel = main_map.control_panel != null \
                 and main_map.control_panel.get_global_rect().has_point(event.global_position)
         var over_treasury_tooltip = _is_mouse_over_treasury_tooltip(event.global_position)
         var over_top_right = _is_mouse_over_top_right(event.global_position)
-        if over_panel or over_hud or over_treasury_tooltip or over_top_right:
+        if over_panel or over_hud or over_messages or over_treasury_tooltip or over_top_right:
             _hide_tooltip()
             # We remove the Region chunk highlight left over from hovering
             # before the cursor entered the panel/HUD/tooltip.
@@ -295,6 +296,14 @@ func handle_process(delta: float):
     # The bar hangs over the map, and without this the hex tooltip pops up through it.
     # The edge scroll above is already done, so this block does not gate the scroll.
     if not _long_tap_pending() and _is_mouse_over_top_right(mouse_pos_ui):
+        _hide_tooltip()
+        expansion_manager.clear_hovered_chunk()
+        return
+
+    # The row of message buttons hangs over the map to the right of the HUD: the
+    # map under it must not show a tooltip or highlight a chunk, even if a button
+    # appeared under a cursor that was already resting on the map.
+    if not _long_tap_pending() and _is_mouse_over_messages(mouse_pos_ui):
         _hide_tooltip()
         expansion_manager.clear_hovered_chunk()
         return
@@ -504,6 +513,8 @@ func _map_input_allowed_at(pos: Vector2) -> bool:
     if not _map_input_allowed():
         return false
     if hud != null and hud.get_global_rect().has_point(pos):
+        return false
+    if _is_mouse_over_messages(pos):
         return false
     if main_map.control_panel != null and main_map.control_panel.get_global_rect().has_point(pos):
         return false
@@ -777,6 +788,11 @@ func _is_mouse_over_top_right(pos: Vector2) -> bool:
     if panel == null:
         return false
     return panel.get_global_rect().has_point(pos)
+
+func _is_mouse_over_messages(pos: Vector2) -> bool:
+    if hud == null or not hud.has_method("is_point_over_messages"):
+        return false
+    return bool(hud.is_point_over_messages(pos))
 
 func _hide_tooltip():
     _touch_tooltip = false

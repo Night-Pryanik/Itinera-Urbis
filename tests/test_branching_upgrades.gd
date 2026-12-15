@@ -186,9 +186,13 @@ func _test_ui(main_map: Node, cdata: Node, state: Dictionary) -> void:
             "raw product ids must not be shown to the player", state)
     var hud = main_map.get_node_or_null("HUD")
     if hud != null:
-        var msg_label = hud.get_node_or_null("VBoxContainer/MapMessageLabel")
-        check(msg_label != null and str(msg_label.text).contains("Missing:"),
-                "the HUD reports the missing materials", state)
+        var message_texts: Array = hud.get_message_texts()
+        var reports_missing := false
+        for text in message_texts:
+            if str(text).contains("Missing:"):
+                reports_missing = true
+                break
+        check(reports_missing, "the HUD reports the missing materials", state)
 
     panel._on_cancel_upgrade_choice()
     check(not panel.upgrade_choice_popup.visible, "Cancel closes the choice window", state)

@@ -125,9 +125,6 @@ func _run() -> void:
     var hud = HUD_SCRIPT.new()
     var vbox = VBoxContainer.new()
     vbox.name = "VBoxContainer"
-    var message_label = Label.new()
-    message_label.name = "MapMessageLabel"
-    vbox.add_child(message_label)
     var journal_button = Button.new()
     journal_button.name = "JournalButton"
     vbox.add_child(journal_button)
