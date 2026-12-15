@@ -167,8 +167,19 @@ func show_message(text: String, type: MessageType = MessageType.NORMAL):
     var index := _messages.size()
     button.position = Vector2(_target_x(index), 0.0)
     var entry := {"button": button, "text": text, "age": 0.0, "tween": null, "blink_tween": null}
+    button.gui_input.connect(_on_message_button_gui_input.bind(entry))
     _messages.append(entry)
     _update_blink(entry)
+
+func _on_message_button_gui_input(event: InputEvent, entry: Dictionary) -> void:
+    if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+        var index := _messages.find(entry)
+        if index < 0:
+            return
+        _discard_message(entry)
+        _messages.remove_at(index)
+        _relayout(true)
+        get_viewport().set_input_as_handled()
 
 func get_message_buttons() -> Array:
     var buttons: Array = []

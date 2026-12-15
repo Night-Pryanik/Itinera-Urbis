@@ -181,6 +181,29 @@ func _run() -> void:
     hud._process_messages(5.0, Vector2(-10000.0, -10000.0))
     check(hud.get_message_texts().is_empty(),
         "the timer resumes after the cursor leaves the button", state)
+
+    # A right click on a button dismisses its message.
+    hud.set_message_duration(20.0)
+    hud.show_message("first click")
+    hud.show_message("second click")
+    buttons = hud.get_message_buttons()
+    if buttons.size() == 2:
+        var right_click := InputEventMouseButton.new()
+        right_click.button_index = MOUSE_BUTTON_RIGHT
+        right_click.pressed = true
+        buttons[0].gui_input.emit(right_click)
+        check(hud.get_message_texts() == ["second click"],
+            "a right click removes the message button (left: %s)" % str(hud.get_message_texts()), state)
+        var left_click := InputEventMouseButton.new()
+        left_click.button_index = MOUSE_BUTTON_LEFT
+        left_click.pressed = true
+        buttons[1].gui_input.emit(left_click)
+        check(hud.get_message_texts() == ["second click"],
+            "a left click does not dismiss the message button", state)
+        await create_timer(0.5).timeout
+        var remaining: Array = hud.get_message_buttons()
+        check(remaining.size() == 1 and is_equal_approx(remaining[0].position.x, 0.0),
+            "the remaining button slides to the edge after the right-click dismissal", state)
     await process_frame
     get_root().remove_child(hud)
     hud.free()
