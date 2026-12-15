@@ -112,9 +112,11 @@ const SORT_NONE := ""
 const SORT_NAME := "name"
 const SORT_PRICE := "price"
 
-# The minimum height of a list row. It equals the icon height (28 px): a label with
-# a line wrap should not squeeze the icon and the next row.
-const ROW_HEIGHT := 28
+const WINDOW_SIZE := Vector2(1000, 680)
+const WINDOW_VIEWPORT_MARGIN := Vector2(24, 24)
+
+const ROW_HEIGHT := 40
+const RESOURCE_ICON_SIZE := 40
 
 # The amount step of the "+"/"−" buttons: units by default, tens with Ctrl held,
 # hundreds with Shift held. The values are shown in the button tooltips.
@@ -393,15 +395,18 @@ func _on_scroll_metrics_changed(bar: VScrollBar) -> void:
     bar.modulate.a = 0.0 if idle else 1.0
     bar.mouse_filter = Control.MOUSE_FILTER_IGNORE if idle else Control.MOUSE_FILTER_STOP
 
-# Centers the window panel in the viewport. The interface of a town lives on the map
-# (MainMap is a Node2D), and a Control under a non-Control is anchored to a zero-sized
-# rect — the usual anchors cannot center it. The panel is therefore placed from the
-# viewport size; the position is clamped to zero so that on a viewport smaller than
-# the window at least its top-left corner stays reachable.
+# Sizes the window to the available viewport and centers it. The interface lives under
+# MainMap (a Node2D), so its Control panel must be positioned explicitly.
 func _center_window() -> void:
     if window_panel == null:
         return
     var viewport_size: Vector2 = get_viewport_rect().size
+    var max_panel_size := viewport_size - WINDOW_VIEWPORT_MARGIN * 2.0
+    window_panel.size = Vector2(
+            minf(WINDOW_SIZE.x, maxf(max_panel_size.x, 0.0)),
+            minf(WINDOW_SIZE.y, maxf(max_panel_size.y, 0.0)))
+    title_label.size.x = maxf(window_panel.size.x - 296.0, 0.0)
+    status_label.size.x = maxf(window_panel.size.x - 48.0, 0.0)
     var panel_size: Vector2 = window_panel.size
     var centered: Vector2 = ((viewport_size - panel_size) * 0.5).floor()
     window_panel.position = Vector2(maxf(centered.x, 0.0), maxf(centered.y, 0.0))
@@ -901,7 +906,7 @@ func _build_resource_row(resource_id: String, display_name: String,
     if icon_tex != null:
         var resource_icon := TextureRect.new()
         resource_icon.texture = icon_tex
-        resource_icon.custom_minimum_size = Vector2(28, 28)
+        resource_icon.custom_minimum_size = Vector2(RESOURCE_ICON_SIZE, RESOURCE_ICON_SIZE)
         resource_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
         resource_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
         resource_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE

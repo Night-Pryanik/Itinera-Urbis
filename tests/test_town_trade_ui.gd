@@ -3,7 +3,7 @@
 #   godot --headless --path . --script res://tests/test_town_trade_ui.gd
 #
 # Checked:
-#   1. CENTERING. The window panel is centered in the viewport by its anchors.
+#   1. CENTERING. The window panel is centered and fits inside the viewport.
 #   2. ROWS. A row is an interactive control: it highlights on hover (including the
 #      hover over the quality stars) and a click selects it (a third state) and opens
 #      the trade panel right under the row.
@@ -314,6 +314,12 @@ func _test_rows(town: Dictionary) -> void:
         "a row must carry the display name of the resource")
     _check(row.mouse_filter == Control.MOUSE_FILTER_STOP,
         "a row must catch the mouse, otherwise it cannot react to hover and click")
+    var icons := row.find_children("*", "TextureRect", true, false)
+    _check(not icons.is_empty(), "a row with an icon must contain its texture control")
+    if not icons.is_empty():
+        var icon := icons[0] as TextureRect
+        _check(icon.custom_minimum_size.x > 28 and icon.custom_minimum_size.y > 28,
+            "town trade icons must be larger than their previous 28-pixel size")
 
     # Hover: the background changes and changes back.
     var normal: Color = row.get_theme_stylebox("panel").bg_color

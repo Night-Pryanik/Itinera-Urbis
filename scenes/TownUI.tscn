@@ -9,8 +9,8 @@ script = ExtResource("1_twnui")
 
 [node name="WindowPanel" type="Panel" parent="." unique_id=3000000002]
 layout_mode = 0
-offset_right = 768.0
-offset_bottom = 600.0
+offset_right = 1080.0
+offset_bottom = 680.0
 clip_contents = true
 theme_type_variation = &"SurfaceWindow"
 
@@ -18,7 +18,7 @@ theme_type_variation = &"SurfaceWindow"
 layout_mode = 0
 offset_left = 16.0
 offset_top = 12.0
-offset_right = 524.0
+offset_right = 800.0
 offset_bottom = 56.0
 text = "Town"
 autowrap_mode = 2
@@ -59,7 +59,7 @@ theme_override_font_sizes/normal_font_size = 16
 layout_mode = 0
 offset_left = 16.0
 offset_top = 44.0
-offset_right = 524.0
+offset_right = 1048.0
 offset_bottom = 66.0
 autowrap_mode = 2
 theme_type_variation = &"MutedLabel"
