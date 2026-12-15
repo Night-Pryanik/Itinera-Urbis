@@ -215,6 +215,18 @@ var _sell_quality_labels: Dictionary = {}
 # The market price of a product moves with the dynamic multipliers, and the number is
 # refreshed in place on every town tick together with the stock (see refresh_storage).
 var _price_labels: Dictionary = {}
+var _sell_stock_by_name: Dictionary = {}
+var _sell_quality_by_name: Dictionary = {}
+var _resource_lists_cache_valid := false
+var _cached_town_id := ""
+var _cached_buy_pool: Array = []
+var _cached_sell_pool: Array = []
+var _cached_trade_available := false
+var _cached_data_version := -1
+var _cached_buy_sort_key := SORT_NONE
+var _cached_buy_sort_descending := false
+var _cached_sell_sort_key := SORT_NONE
+var _cached_sell_sort_descending := false
 
 # The map (MainMap), set by main_map.set_map. The window asks it for the route to the
 # city to know the throughput the route can carry (see _route_capacity). null in a
@@ -334,6 +346,7 @@ func _ready():
 func _on_theme_applied() -> void:
     if _pool_separator != null and is_instance_valid(_pool_separator):
         _pool_separator.color = UiHelpers.category_header_line_color()
+    _resource_lists_cache_valid = false
     _refresh()
 
 # The vertical rule between the two pools. It is built here and not declared in the scene:
@@ -409,9 +422,11 @@ func open_town(town: Dictionary, trade_available: bool = true):
     # A new town starts with no resource selected: the panel of the previous town must
     # not stay open over the rows of another town.
     _clear_selection()
-    _refresh()
+    var rebuilt_lists := _refresh()
     _center_window()
     show()
+    if not rebuilt_lists:
+        refresh_storage()
 
 # Updates trade availability and route-capacity warnings while the window is open
 # (for example, when a road, road upgrade, harbor, or Compass finishes).
@@ -426,11 +441,9 @@ func refresh_trade_route(trade_available: bool) -> void:
         _update_warning_badge(_current_amount())
 
 # Updates the window contents for the current town.
-func _refresh():
+func _refresh() -> bool:
     if _town == null:
-        return
-    # The rows are rebuilt from scratch: a group tooltip of a row that is about to be
-    # freed must not stay over the fresh list.
+        return false
     _hide_group_tooltip()
     title_label.text = str(_town.get("name", tr("Town")))
     _update_treasury_label()
@@ -443,13 +456,38 @@ func _refresh():
         else:
             status_label.text = tr("Trade unavailable: there is no road from the city to this town")
         status_label.visible = not status_label.text.is_empty()
-    _row_nodes.clear()
-    _buy_rows.clear()
-    _price_labels.clear()
-    _fill_resource_list(buy_list, _town.get("buy_pool", []), tr("The town buys nothing"),
-            SIDE_BUY, false)
-    _fill_resource_list(sell_list, _town.get("sell_pool", []),
-            tr("No resources in the influence ring"), SIDE_SELL, true)
+    var buy_pool: Array = _town.get("buy_pool", [])
+    var sell_pool: Array = _town.get("sell_pool", [])
+    var town_id := str(_town.get("id", ""))
+    var rebuild_lists := not _resource_lists_cache_valid \
+            or town_id != _cached_town_id \
+            or buy_pool != _cached_buy_pool \
+            or sell_pool != _cached_sell_pool \
+            or _trade_available != _cached_trade_available \
+            or GameData.data_version != _cached_data_version \
+            or _buy_sort_key != _cached_buy_sort_key \
+            or _buy_sort_descending != _cached_buy_sort_descending \
+            or _sell_sort_key != _cached_sell_sort_key \
+            or _sell_sort_descending != _cached_sell_sort_descending
+    _rebuild_sell_stock_cache()
+    if rebuild_lists:
+        _row_nodes.clear()
+        _buy_rows.clear()
+        _price_labels.clear()
+        _fill_resource_list(buy_list, buy_pool, tr("The town buys nothing"),
+                SIDE_BUY, false)
+        _fill_resource_list(sell_list, sell_pool,
+                tr("No resources in the influence ring"), SIDE_SELL, true)
+        _cached_town_id = town_id
+        _cached_buy_pool = buy_pool.duplicate()
+        _cached_sell_pool = sell_pool.duplicate()
+        _cached_trade_available = _trade_available
+        _cached_data_version = GameData.data_version
+        _cached_buy_sort_key = _buy_sort_key
+        _cached_buy_sort_descending = _buy_sort_descending
+        _cached_sell_sort_key = _sell_sort_key
+        _cached_sell_sort_descending = _sell_sort_descending
+        _resource_lists_cache_valid = true
     # The lists were rebuilt from scratch, so the open trade panel (if any) and the
     # highlight of its row have to be put back on top of the fresh rows. The contract of
     # the selected row is re-read first: the panel of a good that carries one must come
@@ -469,6 +507,7 @@ func _refresh():
         _panel_permanent = not _selected_contract.is_empty()
         _open_trade_panel(keep_amount)
         _refresh_row_styles()
+    return rebuild_lists
 
 # Refreshes ONLY the live numbers of the rows — the stock and the stars of the sale
 # column and the price of every row of both columns — without touching the rows
@@ -524,6 +563,7 @@ func refresh_buy_stock_labels() -> void:
 func refresh_storage():
     if _town == null or not visible:
         return
+    _rebuild_sell_stock_cache()
     # The warehouse of the CITY moves as well: it is what the purchase column trades from, so
     # the rows that became tradable (or stopped being so) are re-read here, without a rebuild.
     _refresh_row_gates()
@@ -560,22 +600,28 @@ func refresh_storage():
 # _fill_resource_list), therefore the whole warehouse is summed for the name: the
 # player sees one row "Papyrus" and one number, and the number is all he has.
 func _stock_of(display_name: String) -> int:
-    var total := 0
-    var storage: Dictionary = _town.get("storage", {})
-    for pid in storage:
-        if _get_resource_display_name(str(pid)) == display_name:
-            total += int(storage[pid])
-    return total
+    return int(_sell_stock_by_name.get(display_name, 0))
 
 # The quality id of the product behind a row. A town holds one quality of a product,
 # and the row is keyed by the display name, so the first id behind the name wins —
 # exactly the same rule as _stock_of uses to sum the quantities.
 func _quality_of(display_name: String) -> String:
+    return str(_sell_quality_by_name.get(display_name, TownEconomy.DEFAULT_QUALITY))
+
+func _rebuild_sell_stock_cache() -> void:
+    _sell_stock_by_name.clear()
+    _sell_quality_by_name.clear()
+    if _town == null:
+        return
     var storage: Dictionary = _town.get("storage", {})
     for pid in storage:
-        if _get_resource_display_name(str(pid)) == display_name:
-            return TownManager.get_town_goods_quality(_town, str(pid))
-    return TownEconomy.DEFAULT_QUALITY
+        var product_id := str(pid)
+        var display_name := _get_resource_display_name(product_id)
+        _sell_stock_by_name[display_name] = int(
+                _sell_stock_by_name.get(display_name, 0)) + int(storage[pid])
+        if not _sell_quality_by_name.has(display_name):
+            _sell_quality_by_name[display_name] = TownManager.get_town_goods_quality(
+                    _town, product_id)
 
 # Whether the trade with the current town is available at all: there must be a road
 # from the city to it (town_manager.is_trade_available). The WINDOW opens either way —

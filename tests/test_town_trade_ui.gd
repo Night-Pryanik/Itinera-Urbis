@@ -64,6 +64,8 @@
 #      information — dimmed, with no tooltip of its own (it would cover the group tooltip),
 #      refusing the hover and the click — and comes alive (or dies) on the tick, without the
 #      column being rebuilt. A group row is satisfied by any ONE member in stock.
+#  16. ROW CACHE. Reopening the same town reuses its resource rows while refreshing stock and
+#      quality; a changed pool rebuilds them.
 #
 # The test opens the window on its own (no map), and stubs the route with an inner
 # class instead of generating a whole map: the window only asks the map for
@@ -239,6 +241,8 @@ func _run() -> void:
         await _test_stock_gate(town)
     if WATCHDOG.wants_case("sorting"):
         _test_sorting(town)
+    if WATCHDOG.wants_case("row_cache"):
+        _test_row_cache(town)
 
     _finish()
 
@@ -1591,6 +1595,33 @@ func _test_sorting(town: Dictionary) -> void:
     var descending_second: int = _ui._unit_price(str(buy_prices[1].get("id", "")), _ui.SIDE_BUY)
     _check(descending_first >= descending_second,
         "repeated price sort must reverse the buy list")
+
+func _test_row_cache(town: Dictionary) -> void:
+    _ui.open_town(town, true)
+    var original_row = _ui._row_nodes.get("sell:%s" % WOOD)
+    var display_name: String = _gdata.get_product_name(WOOD)
+    town["storage"][WOOD] = 27
+    town["quality"][WOOD] = "perfect"
+    _ui.close_town()
+    _ui.open_town(town, true)
+
+    _check(_ui._row_nodes.get("sell:%s" % WOOD) == original_row,
+        "reopening the same town must reuse its resource rows")
+    var quantity_label: Label = _ui._sell_quantity_labels.get(display_name)
+    _check(quantity_label != null and quantity_label.text == _ui._format_stock(27),
+        "reused rows must refresh their stock from the town warehouse")
+    var quality_label: Label = _ui._sell_quality_labels.get(display_name)
+    _check(quality_label != null
+            and quality_label.text == _gdata.get_quality_stars("perfect"),
+        "reused rows must refresh their quality from the town warehouse")
+
+    town["sell_pool"].append("iron")
+    town["storage"]["iron"] = 12
+    town["quality"]["iron"] = "fine"
+    _ui.close_town()
+    _ui.open_town(town, true)
+    _check(_ui._row_nodes.has("sell:iron"),
+        "a changed town pool must rebuild the cached resource rows")
 
 # -------------------------------------------------------
 # Helpers
