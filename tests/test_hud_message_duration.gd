@@ -159,6 +159,29 @@ func _run() -> void:
             % [alpha_at_pause, blink_button.modulate.a if blink_button != null else 1.0], state)
     paused = false
     await process_frame
+    hud._process_messages(5.0, Vector2(-10000.0, -10000.0))
+    check(hud.get_message_texts().is_empty(), "the blinking message expires at the end of its duration", state)
+
+    # Hovering a button stops its timer, like a toast notification in Stellaris.
+    hud.set_message_duration(10.0)
+    hud.show_message("hover")
+    await process_frame
+    buttons = hud.get_message_buttons()
+    var hover_button: Button = buttons[0] if not buttons.is_empty() else null
+    var hover_point: Vector2 = hover_button.get_global_rect().get_center() if hover_button != null else Vector2.ZERO
+    hud._process_messages(6.0, Vector2(-10000.0, -10000.0))
+    check(hud.get_message_texts() == ["hover"],
+        "the message ages while the cursor is away from the button", state)
+    hud._process_messages(5.0, hover_point)
+    check(hud.get_message_texts() == ["hover"],
+        "the timer does not advance while the cursor is over the button", state)
+    hud._process_messages(5.0, hover_point)
+    check(hud.get_message_texts() == ["hover"],
+        "the message survives past its duration while hovered", state)
+    hud._process_messages(5.0, Vector2(-10000.0, -10000.0))
+    check(hud.get_message_texts().is_empty(),
+        "the timer resumes after the cursor leaves the button", state)
+    await process_frame
     get_root().remove_child(hud)
     hud.free()
     await process_frame

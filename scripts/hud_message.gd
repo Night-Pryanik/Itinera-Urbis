@@ -238,13 +238,20 @@ func _process(delta):
     # and must freeze while the game is paused.
     if get_tree().paused:
         return
+    _process_messages(delta, get_global_mouse_position())
+
+func _process_messages(delta: float, mouse_pos: Vector2) -> void:
     if _messages.is_empty():
         return
     var removed := false
     var i := 0
     while i < _messages.size():
         var entry: Dictionary = _messages[i]
-        entry["age"] = float(entry["age"]) + delta
+        var button: Button = entry.get("button")
+        var hovered: bool = button != null and is_instance_valid(button) \
+                and button.is_visible_in_tree() and button.get_global_rect().has_point(mouse_pos)
+        if not hovered:
+            entry["age"] = float(entry["age"]) + delta
         if float(entry["age"]) >= message_duration:
             _discard_message(entry)
             _messages.remove_at(i)
