@@ -8,6 +8,14 @@ There is no army of thousands of units, no manual control over every citizen, an
 
 The main character is the **city**.
 
+<img width="1920" height="1080" alt="изображение" src="https://github.com/user-attachments/assets/b1e84fd5-c90e-49ae-85bd-600cbe7559cf" />
+
+<img width="1920" height="1080" alt="изображение" src="https://github.com/user-attachments/assets/543098cd-d0da-4158-9ef4-89aa27899787" />
+
+<img width="1920" height="1080" alt="изображение" src="https://github.com/user-attachments/assets/a9822748-e1d6-4537-99d8-409453abbad0" />
+
+<img width="1920" height="1080" alt="изображение" src="https://github.com/user-attachments/assets/3fe1803e-b928-4beb-ac89-ebc63484d3a2" />
+
 ---
 
 ## 🎮 About the project
