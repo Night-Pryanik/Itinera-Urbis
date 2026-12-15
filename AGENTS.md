@@ -20,6 +20,8 @@ When an agent adds new text to the project — a `tr()` call in GDScript, a `tex
 
 The check is the acceptance gate: a change that adds text but leaves the catalogs broken fails the pipeline.
 
+When translating a branded product name that contains `<city_name>`, preserve that tag exactly in the translation. It is a runtime placeholder for the city's actual name; do not translate it (for example, as `<города>`).
+
 ## Entity Links in Authored Text
 
 The descriptions and flavors of entities (technologies, buildings, improvements, professions, resources, products) may carry clickable links to other entities. When you add or edit an entity with a `description` or `flavor` field, **link every entity the text mentions** — a building it lets the player build, a good it produces, a material it spends, a profession it employs.

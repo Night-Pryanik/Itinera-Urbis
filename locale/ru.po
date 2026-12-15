@@ -11958,7 +11958,7 @@ msgstr "Ромашковое масло"
 
 msgctxt "resources.name"
 msgid "Champagne of <city_name>"
-msgstr "Шампанское <города>"
+msgstr "Шампанское «<city_name>»"
 
 msgctxt "resources.name"
 msgid "Charcoal"
@@ -12210,19 +12210,19 @@ msgstr "Дальбергия"
 
 msgctxt "resources.name"
 msgid "Damascus Steel Precision Instruments of <city_name>"
-msgstr "Прецизионные инструменты из булата <города>"
+msgstr "Прецизионные инструменты из булата «<city_name>»"
 
 msgctxt "resources.name"
 msgid "Damascus Steel Tools of <city_name>"
-msgstr "Орудия из булата <города>"
+msgstr "Орудия из булата «<city_name>»"
 
 msgctxt "resources.name"
 msgid "Damascus Steel Weapons of <city_name>"
-msgstr "Оружие из булата <города>"
+msgstr "Оружие из булата «<city_name>»"
 
 msgctxt "resources.name"
 msgid "Damascus Steel of <city_name>"
-msgstr "Булат <города>"
+msgstr "Булат «<city_name>»"
 
 msgctxt "resources.name"
 msgid "Dates"
@@ -12270,7 +12270,7 @@ msgstr "Развлечения"
 
 msgctxt "resources.name"
 msgid "Essence of <city_name>"
-msgstr "Эссенция <города>"
+msgstr "Эссенция «<city_name>»"
 
 msgctxt "resources.name"
 msgid "Fabric"
@@ -12386,7 +12386,7 @@ msgstr "Стеклянное зеркало"
 
 msgctxt "resources.name"
 msgid "Glass of <city_name>"
-msgstr "Стекло <города>"
+msgstr "Стекло «<city_name>»"
 
 msgctxt "resources.name"
 msgid "Glassware"
@@ -12394,7 +12394,7 @@ msgstr "Стеклянная посуда"
 
 msgctxt "resources.name"
 msgid "Glassware of <city_name>"
-msgstr "Стеклянная посуда <города>"
+msgstr "Стеклянная посуда «<city_name>»"
 
 msgctxt "resources.name"
 msgid "Glue"
@@ -12722,7 +12722,7 @@ msgstr "Мрамор"
 
 msgctxt "resources.name"
 msgid "Marzipan of <city_name>"
-msgstr "Марципан <city_name>"
+msgstr "Марципан «<city_name>»"
 
 msgctxt "resources.name"
 msgid "Mate"
@@ -12958,7 +12958,7 @@ msgstr "Духи"
 
 msgctxt "resources.name"
 msgid "Perfume of <city_name>"
-msgstr "Духи <города>"
+msgstr "Духи «<city_name>»"
 
 msgctxt "resources.name"
 msgid "Pernambuco Tree"
