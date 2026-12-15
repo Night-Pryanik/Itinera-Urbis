@@ -14103,6 +14103,10 @@ msgid "Adds one production slot to the [ref:buildings:bookbinder_workshop] and u
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Adds one production slot to the [ref:buildings:builders_yard] and the [ref:buildings:mason_workshop]."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Adds one production slot to the [ref:buildings:winemaker_house], the [ref:buildings:oilmaker_house], the [ref:buildings:dairy], the [ref:buildings:paper_workshop] and the [ref:buildings:jeweler_house]."
 msgstr ""
 
@@ -14599,6 +14603,10 @@ msgid "A threaded spindle turns many easy turns of a long handle into one slow, 
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "A wall that rises high leans outward under its own weight and the thrust of its vault. A pier of stone set against the wall — a buttress — holds it back; carried higher and thrown across the aisle as an arch — a flying buttress — it takes the thrust of the vault to a pier standing clear of the wall, and the wall between can be raised higher and opened wider. Masons from the Nile valley to the Andes knew the wall pier; the arch in the air, worked out by the master builders of the great churches, let stone vaults climb where no thick wall could follow."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "A weighed piece of metal bearing a ruler's mark turned a bargain into a debt that could be counted. Stamped ingots appeared in Lydia and in the Zhou lands; the stamp made the coin a promise the next town would accept."
 msgstr ""
 
@@ -14988,6 +14996,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Bronze"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Buttresses and Flying Buttresses"
 msgstr ""
 
 msgctxt "technologies.name"

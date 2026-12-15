@@ -30,6 +30,7 @@ func _run() -> void:
     _test_absent_building_ignored(gdata, cdata, state)
     _test_distillation_slots(gdata, cdata, state)
     _test_chemical_workshop(gdata, cdata, state)
+    _test_buttresses(gdata, cdata, state)
 
     cdata.city_built_buildings.clear()
     cdata.building_construction.clear()
@@ -392,6 +393,45 @@ func _test_chemical_workshop(gdata: Node, cdata: Node, state: Dictionary) -> voi
     cdata.sync_production_slots()
     check(cdata.city_built_buildings[0].get("slots", []).size() == 3,
             "synchronization keeps the workshop at exactly three slots", state)
+
+func _test_buttresses(gdata: Node, cdata: Node, state: Dictionary) -> void:
+    var tech: Dictionary = {}
+    for entry in gdata.technologies:
+        if str(entry.get("id", "")) == "buttresses":
+            tech = entry
+    check(str(tech.get("era", "")) == "medieval", "buttresses belong to the medieval era", state)
+    check(tech.get("prerequisites", []) == [["masonry", "algebra"]],
+            "buttresses require masonry AND algebra", state)
+    var grants: Dictionary = {}
+    for modifier in gdata.modifiers.get("tech_modifiers", []):
+        if str(modifier.get("tech_id", "")) == "buttresses":
+            grants = modifier.get("building_production_slots", {})
+    check(grants == {"builders_yard": 1, "mason_workshop": 1},
+            "buttresses grant one slot to each of the two buildings only", state)
+    cdata.unlocked_technologies.clear()
+    cdata.building_construction.clear()
+    cdata.city_built_buildings = [
+        {"id": "builders_yard", "slots": ["construction_work"]},
+        {"id": "mason_workshop", "slots": ["processed_building_stone"]},
+    ]
+    for id in ["builders_yard", "mason_workshop"]:
+        check(cdata.get_production_slot_count(id) == 1, "%s starts with one slot" % id, state)
+    check(cdata._complete_tech_instantly("buttresses"), "buttresses research completes", state)
+    for building in cdata.city_built_buildings:
+        var id: String = building.get("id", "")
+        check(cdata.get_production_slot_count(id) == 2, "%s gains a slot" % id, state)
+        var slots: Array = building.get("slots", [])
+        check(slots.size() == 2 and slots[1] == "empty",
+                "%s keeps its recipe and gains an empty slot" % id, state)
+    check(cdata.city_built_buildings[0].get("slots", []).slice(0, 1) == ["construction_work"],
+            "the builder's recipe is preserved", state)
+    check(cdata.city_built_buildings[1].get("slots", []).slice(0, 1) == ["processed_building_stone"],
+            "the mason's recipe is preserved", state)
+    for id in ["builders_yard", "mason_workshop"]:
+        check(cdata._auto_assign_slots(id).size() == 2,
+                "%s built after research also has two slots" % id, state)
+    check(cdata.get_production_slot_count("hand_mill") == 1,
+            "an unrelated building gains no slot", state)
 
 func check(cond: bool, msg: String, state: Dictionary):
     if not cond:

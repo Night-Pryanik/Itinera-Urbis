@@ -14101,6 +14101,10 @@ msgid "Adds one production slot to the [ref:buildings:bookbinder_workshop] and u
 msgstr "Добавляет один производственный слот [ref:buildings:bookbinder_workshop|мастерской переплётчика] и открывает [ref:products:type_metal|типографский металл] в [ref:buildings:smelter|плавильне]."
 
 msgctxt "technologies.description"
+msgid "Adds one production slot to the [ref:buildings:builders_yard] and the [ref:buildings:mason_workshop]."
+msgstr "Добавляет по одному производственному слоту [ref:buildings:builders_yard|строительному двору] и [ref:buildings:mason_workshop|мастерской каменотёса]."
+
+msgctxt "technologies.description"
 msgid "Adds one production slot to the [ref:buildings:winemaker_house], the [ref:buildings:oilmaker_house], the [ref:buildings:dairy], the [ref:buildings:paper_workshop] and the [ref:buildings:jeweler_house]."
 msgstr "Добавляет один производственный слот [ref:buildings:winemaker_house|дому винодела], [ref:buildings:oilmaker_house|дому маслодела], [ref:buildings:dairy|молочной ферме], [ref:buildings:paper_workshop|бумажной мастерской] и [ref:buildings:jeweler_house|дому ювелира]."
 
@@ -14597,6 +14601,10 @@ msgid "A threaded spindle turns many easy turns of a long handle into one slow, 
 msgstr "Резьбовой шпиндель превращает множество лёгких оборотов длинной рукояти в одно медленное и огромное сжатие. Пресс больше не ждёт тяжести балки, и рядом с первой партией можно работать со второй."
 
 msgctxt "technologies.flavor"
+msgid "A wall that rises high leans outward under its own weight and the thrust of its vault. A pier of stone set against the wall — a buttress — holds it back; carried higher and thrown across the aisle as an arch — a flying buttress — it takes the thrust of the vault to a pier standing clear of the wall, and the wall between can be raised higher and opened wider. Masons from the Nile valley to the Andes knew the wall pier; the arch in the air, worked out by the master builders of the great churches, let stone vaults climb where no thick wall could follow."
+msgstr "Высокую стену распирают собственный вес и давление свода. Каменная опора у стены — контрфорс — удерживает её; аркбутан же перекидывает распор свода через боковой пролёт на отдельную опору, позволяя поднимать стены выше и прорезать в них широкие окна. Пристенные опоры знали от долины Нила до Анд; арка над пролётом, развитая строителями больших церквей, позволила возводить каменные своды там, где толстой стены уже не хватало."
+
+msgctxt "technologies.flavor"
 msgid "A weighed piece of metal bearing a ruler's mark turned a bargain into a debt that could be counted. Stamped ingots appeared in Lydia and in the Zhou lands; the stamp made the coin a promise the next town would accept."
 msgstr "Взвешенный кусок металла с меткой правителя превращал сделку в долг, который можно сосчитать. Штемпельные слитки появились в Лидии и в землях Чжоу; клеймо делало монету обещанием, которое примет соседний город."
 
@@ -14987,6 +14995,10 @@ msgstr "Латунь"
 msgctxt "technologies.name"
 msgid "Bronze"
 msgstr "Бронза"
+
+msgctxt "technologies.name"
+msgid "Buttresses and Flying Buttresses"
+msgstr "Контрфорсы и аркбутаны"
 
 msgctxt "technologies.name"
 msgid "Calendar"
