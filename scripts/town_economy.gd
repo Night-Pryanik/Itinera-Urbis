@@ -1113,7 +1113,7 @@ static func build_pools(town_id: String, base_ids: Array,
     # is empty, but the rule is stated explicitly: the bought is not sold.
     var sell: Dictionary = {}
     for id in pool:
-        if imports.has(id):
+        if imports.has(id) or GameData.is_brand_good(str(id)):
             continue
         sell[id] = true
     var sell_ids: Array = sell.keys()

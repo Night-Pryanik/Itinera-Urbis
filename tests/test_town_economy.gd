@@ -1493,6 +1493,11 @@ func _test_own_production_not_bought() -> void:
             continue
         _check(clay["buy_pool"].has(str(member)),
             "the town still needs \"%s\" from the tableware basket" % member)
+    var champagne: Dictionary = _te.build_pools("own_brand_champagne", ["wine"])
+    _check(not champagne["sell_pool"].has("branded_champagne"),
+        "a town must not sell branded champagne")
+    _check(champagne["buy_pool"].has("branded_champagne"),
+        "a town must be able to buy branded champagne even when wine lets it craft the good")
     # A rotating basket is expanded into concrete choices, but one locally made
     # member satisfies the whole demand.
     var fuel: Array = gd.product_groups.get("fuel", [])
