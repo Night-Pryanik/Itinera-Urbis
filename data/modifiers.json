@@ -45,6 +45,12 @@
         "modifiers": [ { "target": "construction_cost", "type": "percent", "value": -10 } ]
       },
       {
+        "tech_id": "algebra",
+        "icon": "time_bonus.png",
+        "name": "Construction: -10% labor cost",
+        "modifiers": [ { "target": "construction_cost", "type": "percent", "value": -10 } ]
+      },
+      {
         "tech_id": "irrigation",
         "icon": "water_chain.png",
         "name": "Fresh water passes through in a chain (up to 3 tiles)",
