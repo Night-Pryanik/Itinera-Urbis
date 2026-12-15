@@ -14627,6 +14627,10 @@ msgid "An oil lamp spills when carried into a gallery or held beside a ledger. A
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "An unknown quantity is named, set equal to what is known, and balanced until the answer stands on its own. Compiled at the House of Wisdom in Baghdad, al-Khwarizmi's book of al-jabr gave surveyors, [ref:professions:builder|builders] and judges one method for land, inheritance and trade; the word algebra keeps the echo of its title."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "Ancient civilizations could count, but only now has knowledge moved from simple recipes to strict proofs. Geometry and abstract calculation let people not just watch the world but compute it: from the shape of a wheel's teeth to the motion of the stars."
 msgstr ""
 
@@ -14940,6 +14944,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Alembic"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Algebra"
 msgstr ""
 
 msgctxt "technologies.name"

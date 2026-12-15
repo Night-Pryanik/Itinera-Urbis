@@ -258,6 +258,16 @@
       "flavor": "Knowledge kept on one shelf dies with the man who read it. Teaching makes it survive: a master reads aloud, pupils copy, question and correct, and the next generation begins where the last one stopped. Academies in China, madrasas, monastery schools and houses of learning in Africa and India kept that same cycle in their own way. A university is what a scriptorium becomes when copying gives way to teaching."
     },
     {
+      "id": "algebra",
+      "name": "Algebra",
+      "era": "medieval",
+      "science_cost": 5.0,
+      "prerequisites": [ [ "mathematics" ] ],
+      "icon": "algebra.png",
+      "description": "-10% to the work cost of construction.",
+      "flavor": "An unknown quantity is named, set equal to what is known, and balanced until the answer stands on its own. Compiled at the House of Wisdom in Baghdad, al-Khwarizmi's book of al-jabr gave surveyors, [ref:professions:builder|builders] and judges one method for land, inheritance and trade; the word algebra keeps the echo of its title."
+    },
+    {
       "id": "high_temperature_firing",
       "name": "High-Temperature Firing",
       "era": "medieval",

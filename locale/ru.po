@@ -14625,6 +14625,10 @@ msgid "An oil lamp spills when carried into a gallery or held beside a ledger. A
 msgstr "Масляный светильник расплёскивается в штольне и над учётной книгой. Фитиль, многократно протянутый сквозь растопленный жир или укатанный в тёплый пчелиный воск, несёт своё топливо в твёрдом виде: сальная свеча дёшево светит в глубине рудников, а чистый воск без едкой копоти озаряет скриптории, храмы и верстаки."
 
 msgctxt "technologies.flavor"
+msgid "An unknown quantity is named, set equal to what is known, and balanced until the answer stands on its own. Compiled at the House of Wisdom in Baghdad, al-Khwarizmi's book of al-jabr gave surveyors, [ref:professions:builder|builders] and judges one method for land, inheritance and trade; the word algebra keeps the echo of its title."
+msgstr "Неизвестная величина получает имя, приравнивается к тому, что известно, и уравновешивается — пока ответ не встанет на своё место. Составленная в Доме мудрости в Багдаде книга ал-Хорезми об ал-джабре дала землемерам, [ref:professions:builder|строителям] и судьям единый метод для земель, наследств и торговли; слово алгебра хранит отблеск её названия."
+
+msgctxt "technologies.flavor"
 msgid "Ancient civilizations could count, but only now has knowledge moved from simple recipes to strict proofs. Geometry and abstract calculation let people not just watch the world but compute it: from the shape of a wheel's teeth to the motion of the stars."
 msgstr "Древние цивилизации умели считать, но именно сейчас знания перешли от простых рецептов к строгим доказательствам. Геометрия и абстрактные вычисления позволили не просто наблюдать за миром, а рассчитывать его: от формы зубьев колеса до движения звёзд."
 
@@ -14939,6 +14943,10 @@ msgstr "Алхимия"
 msgctxt "technologies.name"
 msgid "Alembic"
 msgstr "Аламбик"
+
+msgctxt "technologies.name"
+msgid "Algebra"
+msgstr "Алгебра"
 
 msgctxt "technologies.name"
 msgid "Animal Husbandry"
