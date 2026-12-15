@@ -1301,6 +1301,10 @@ func _make_row_style(color: Color) -> StyleBoxFlat:
 func _open_trade_panel(amount: int) -> void:
     if not _row_tradable(_selected_side, _selected_id):
         return
+    var scroll := _scroll_for_side(_selected_side)
+    var scroll_position := 0.0
+    if scroll != null:
+        scroll_position = scroll.scroll_vertical
     _free_trade_panel()
     var row: Control = _row_nodes.get(_selected_key, null)
     if row == null or not is_instance_valid(row):
@@ -1315,9 +1319,13 @@ func _open_trade_panel(amount: int) -> void:
     _set_amount(amount if amount > 0 else DEFAULT_AMOUNT)
     _update_amount_feedback()
     _update_confirm_tooltip()
-    var scroll := _scroll_for_side(_selected_side)
     if scroll != null:
-        scroll.ensure_control_visible(_trade_panel)
+        call_deferred("_restore_town_scroll_position", scroll, scroll_position)
+
+func _restore_town_scroll_position(scroll: ScrollContainer, scroll_position: float) -> void:
+    if scroll == null or not is_instance_valid(scroll):
+        return
+    scroll.scroll_vertical = scroll_position
 
 func _scroll_for_side(side: String) -> ScrollContainer:
     return sell_scroll if side == SIDE_SELL else buy_scroll

@@ -243,6 +243,8 @@ func _run() -> void:
         _test_sorting(town)
     if WATCHDOG.wants_case("row_cache"):
         _test_row_cache(town)
+    if WATCHDOG.wants_case("scroll_preserved"):
+        await _test_scroll_preserved()
 
     _finish()
 
@@ -1601,6 +1603,47 @@ func _test_sorting(town: Dictionary) -> void:
     var descending_second: int = _ui._unit_price(str(buy_prices[1].get("id", "")), _ui.SIDE_BUY)
     _check(descending_first >= descending_second,
         "repeated price sort must reverse the buy list")
+
+func _test_scroll_preserved() -> void:
+    var pool: Array = []
+    for product_id in _gdata.products:
+        pool.append(str(product_id))
+        if pool.size() >= 30:
+            break
+    var long_town := {
+        "id": "town_scroll_test",
+        "name": "Scroll Town",
+        "row": 5,
+        "col": 5,
+        "treasury": 500,
+        "sell_pool": pool,
+        "buy_pool": [],
+        "storage": {},
+        "quality": {},
+    }
+    _ui.open_town(long_town, true)
+    await process_frame
+    await process_frame
+
+    var scroll: ScrollContainer = _ui.sell_scroll
+    scroll.scroll_vertical = 200
+    await process_frame
+    var before: float = scroll.scroll_vertical
+    _check(before > 0, "the scroll position must be set before selecting a row")
+    if before <= 0:
+        return
+
+    var rows := _rows_of(_ui.sell_list)
+    _check(not rows.is_empty(), "the long sell pool must contain rows")
+    if rows.is_empty():
+        return
+    _click(rows[mini(10, rows.size() - 1)])
+    await process_frame
+    await process_frame
+
+    _check(absf(scroll.scroll_vertical - before) <= 1.0,
+        "opening a trade panel must preserve the list scroll (before %.1f, after %.1f)"
+            % [before, scroll.scroll_vertical])
 
 func _test_row_cache(town: Dictionary) -> void:
     _ui.open_town(town, true)
