@@ -209,6 +209,34 @@ func _run() -> void:
     hud.free()
     await process_frame
 
+    # The message tray wraps by screen width instead of extending past the viewport.
+    var wrap_hud = hud_script.new()
+    var wrap_vbox = VBoxContainer.new()
+    wrap_vbox.name = "VBoxContainer"
+    wrap_hud.add_child(wrap_vbox)
+    get_root().add_child(wrap_hud)
+    await process_frame
+    wrap_hud.set_message_duration(20.0)
+    for message_index in 7:
+        wrap_hud.show_message("wrap %d" % message_index)
+    var wrap_buttons: Array = wrap_hud.get_message_buttons()
+    check(wrap_hud._layout_columns_for_available_width(212.0) == 3,
+        "the screen width produces three message columns", state)
+    check(wrap_buttons.size() == 7,
+        "all wrapped messages remain in the tray", state)
+    if wrap_buttons.size() == 7:
+        var second_row: Vector2 = wrap_hud._target_position_for_index(3, 3)
+        var third_row: Vector2 = wrap_hud._target_position_for_index(6, 3)
+        check(is_equal_approx(second_row.x, 0.0)
+                and is_equal_approx(second_row.y, 70.0),
+            "the fourth message starts the second row", state)
+        check(is_equal_approx(third_row.x, 0.0)
+                and is_equal_approx(third_row.y, 140.0),
+            "the seventh message starts the third row", state)
+    get_root().remove_child(wrap_hud)
+    wrap_hud.free()
+    await process_frame
+
     # --- 3. The live map: read at start, applied on a change ---
     var save_manager = get_root().get_node("SaveManager")
     save_manager.new_game()

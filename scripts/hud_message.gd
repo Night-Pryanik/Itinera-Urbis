@@ -9,14 +9,14 @@ const MAX_MESSAGE_DURATION := 30.0
 
 enum MessageType { NORMAL, IMPORTANT }
 
-# Messages are shown as round icon buttons in a horizontal row to the right of the HUD
-# panel, under the status bar. Every message gets its own button and its own timer; when
-# a button disappears, the buttons to its right slide towards the HUD.
+# Messages are shown as round icon buttons in a grid to the right of the HUD panel,
+# under the status bar. When the available width runs out, later buttons continue
+# on the next row. Every message gets its own button and timer.
 const MESSAGE_ICON := "additional_info.png"
 const MESSAGE_ICON_PATH := "res://icons/additional_info.png"
-const BUTTON_SIZE := 32.0
+const BUTTON_SIZE := 64.0
 const BUTTON_GAP := 6.0
-const ICON_MARGIN := 6.0
+const ICON_MARGIN := 12.0
 const TRAY_GAP := 8.0
 const SHIFT_DURATION := 0.18
 
@@ -95,8 +95,44 @@ func _build_tray() -> void:
     _tray.anchor_right = 1.0
     _tray.offset_left = TRAY_GAP
     _tray.offset_right = TRAY_GAP
+    _tray.offset_top = 0.0
     _tray.offset_bottom = BUTTON_SIZE
     add_child(_tray)
+    get_viewport().size_changed.connect(_on_viewport_resized)
+
+func _on_viewport_resized() -> void:
+    _relayout(false)
+
+func _layout_columns_for_available_width(available_width: float) -> int:
+    return maxi(1, int(floor((available_width + BUTTON_GAP) / (BUTTON_SIZE + BUTTON_GAP))))
+
+func _layout_columns() -> int:
+    if _tray == null or not is_instance_valid(_tray):
+        return 1
+    var viewport_right := get_viewport().get_visible_rect().end.x
+    var available_width := viewport_right - _tray.get_global_rect().position.x
+    return _layout_columns_for_available_width(available_width)
+
+func _target_position_for_index(index: int, columns: int) -> Vector2:
+    var column := index % maxi(1, columns)
+    var row := index / maxi(1, columns)
+    return Vector2(
+        float(column) * (BUTTON_SIZE + BUTTON_GAP),
+        float(row) * (BUTTON_SIZE + BUTTON_GAP)
+    )
+
+func _target_position(index: int) -> Vector2:
+    var columns := _layout_columns()
+    return _target_position_for_index(index, columns)
+
+func _fit_tray_height() -> void:
+    if _tray == null or not is_instance_valid(_tray) or _messages.is_empty():
+        _tray.offset_bottom = BUTTON_SIZE if _tray != null else 0.0
+        return
+    var columns := _layout_columns()
+    var row_count := int(ceil(float(_messages.size()) / float(columns)))
+    _tray.offset_bottom = float(row_count) * BUTTON_SIZE \
+            + float(maxi(0, row_count - 1)) * BUTTON_GAP
 
 func _message_icon_texture() -> Texture2D:
     var tree := Engine.get_main_loop() as SceneTree
@@ -152,7 +188,7 @@ func _make_message_button(text: String) -> Button:
     return button
 
 func _target_x(index: int) -> float:
-    return float(index) * (BUTTON_SIZE + BUTTON_GAP)
+    return _target_position(index).x
 
 func show_message(text: String, type: MessageType = MessageType.NORMAL):
     # Only the important messages are worth keeping: the ordinary ones report routine
@@ -165,10 +201,10 @@ func show_message(text: String, type: MessageType = MessageType.NORMAL):
     var button := _make_message_button(text)
     _tray.add_child(button)
     var index := _messages.size()
-    button.position = Vector2(_target_x(index), 0.0)
     var entry := {"button": button, "text": text, "age": 0.0, "tween": null, "blink_tween": null}
     button.gui_input.connect(_on_message_button_gui_input.bind(entry))
     _messages.append(entry)
+    _relayout(false)
     _update_blink(entry)
 
 func _on_message_button_gui_input(event: InputEvent, entry: Dictionary) -> void:
@@ -316,6 +352,7 @@ func _discard_message(entry: Dictionary) -> void:
         button.queue_free()
 
 func _relayout(animated: bool) -> void:
+    _fit_tray_height()
     for i in _messages.size():
         var entry: Dictionary = _messages[i]
         var tween: Tween = entry.get("tween")
@@ -325,7 +362,7 @@ func _relayout(animated: bool) -> void:
         var button: Button = entry.get("button")
         if button == null or not is_instance_valid(button):
             continue
-        var target := Vector2(_target_x(i), 0.0)
+        var target := _target_position(i)
         if not animated or is_equal_approx(button.position.x, target.x):
             button.position = target
         else:
