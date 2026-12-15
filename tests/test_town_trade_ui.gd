@@ -237,6 +237,8 @@ func _run() -> void:
         await _test_separator(town)
     if WATCHDOG.wants_case("stock_gate"):
         await _test_stock_gate(town)
+    if WATCHDOG.wants_case("sorting"):
+        _test_sorting(town)
 
     _finish()
 
@@ -1540,6 +1542,55 @@ func _test_stock_gate(town: Dictionary) -> void:
         _ui._clear_selection()
 
     _seed_city_stock()
+
+# Sorts one category by a localized display name and by the displayed unit price.
+# Repeated presses reverse the active sort, and switching keys starts ascending.
+func _test_sorting(town: Dictionary) -> void:
+    _ui.open_town(town, true)
+
+    var buy_names: Array = [
+        {"id": "gamma", "name": "Яблоко"},
+        {"id": "alpha", "name": "Хлеб"},
+        {"id": "beta", "name": "Рыба"},
+    ]
+    _ui._buy_sort_key = _ui.SORT_NAME
+    _ui._buy_sort_descending = false
+    _ui._sort_resource_items(buy_names, _ui.SIDE_BUY)
+    _check([str(buy_names[0].get("name", "")), str(buy_names[1].get("name", "")), str(buy_names[2].get("name", ""))] == ["Рыба", "Хлеб", "Яблоко"],
+        "the buy list must sort by localized names ascending")
+    _ui._buy_sort_descending = true
+    _ui._sort_resource_items(buy_names, _ui.SIDE_BUY)
+    _check([str(buy_names[0].get("name", "")), str(buy_names[1].get("name", "")), str(buy_names[2].get("name", ""))] == ["Яблоко", "Хлеб", "Рыба"],
+        "the repeated name sort must reverse the buy list")
+
+    var sell_names: Array = [
+        {"id": "gamma", "name": "Яблоко"},
+        {"id": "alpha", "name": "Хлеб"},
+        {"id": "beta", "name": "Рыба"},
+    ]
+    _ui._sell_sort_key = _ui.SORT_NAME
+    _ui._sell_sort_descending = false
+    _ui._sort_resource_items(sell_names, _ui.SIDE_SELL)
+    _check([str(sell_names[0].get("name", "")), str(sell_names[1].get("name", "")), str(sell_names[2].get("name", ""))] == ["Рыба", "Хлеб", "Яблоко"],
+        "the sell list must sort by localized names ascending")
+
+    var buy_prices: Array = [
+        {"id": PLANKS, "name": "Planks"},
+        {"id": WOOD, "name": "Wood"},
+    ]
+    _ui._buy_sort_key = _ui.SORT_PRICE
+    _ui._buy_sort_descending = false
+    _ui._sort_resource_items(buy_prices, _ui.SIDE_BUY)
+    var ascending_first: int = _ui._unit_price(str(buy_prices[0].get("id", "")), _ui.SIDE_BUY)
+    var ascending_second: int = _ui._unit_price(str(buy_prices[1].get("id", "")), _ui.SIDE_BUY)
+    _check(ascending_first <= ascending_second,
+        "buy prices must sort ascending")
+    _ui._buy_sort_descending = true
+    _ui._sort_resource_items(buy_prices, _ui.SIDE_BUY)
+    var descending_first: int = _ui._unit_price(str(buy_prices[0].get("id", "")), _ui.SIDE_BUY)
+    var descending_second: int = _ui._unit_price(str(buy_prices[1].get("id", "")), _ui.SIDE_BUY)
+    _check(descending_first >= descending_second,
+        "repeated price sort must reverse the buy list")
 
 # -------------------------------------------------------
 # Helpers

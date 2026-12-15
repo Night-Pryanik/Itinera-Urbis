@@ -108,6 +108,9 @@ signal delivery_cancel_requested(town_id: String, product_id: String)
 # it must stay stable.
 const SIDE_BUY := "buy"
 const SIDE_SELL := "sell"
+const SORT_NONE := ""
+const SORT_NAME := "name"
+const SORT_PRICE := "price"
 
 # The minimum height of a list row. It equals the icon height (28 px): a label with
 # a line wrap should not squeeze the icon and the next row.
@@ -177,6 +180,10 @@ const META_GUTTER_WIRED := "town_gutter_wired"
 @onready var sell_scroll = $WindowPanel/ColumnsHBox/SellColumn/SellScroll
 @onready var buy_list = $WindowPanel/ColumnsHBox/BuyColumn/BuyScroll/BuyList
 @onready var sell_list = $WindowPanel/ColumnsHBox/SellColumn/SellScroll/SellList
+@onready var buy_name_sort_button = $WindowPanel/ColumnsHBox/BuyColumn/BuyHeader/BuyNameSortButton
+@onready var buy_price_sort_button = $WindowPanel/ColumnsHBox/BuyColumn/BuyHeader/BuyPriceSortButton
+@onready var sell_name_sort_button = $WindowPanel/ColumnsHBox/SellColumn/SellHeader/SellNameSortButton
+@onready var sell_price_sort_button = $WindowPanel/ColumnsHBox/SellColumn/SellHeader/SellPriceSortButton
 
 # The current town (an entry from town_manager.towns). null — the window is closed.
 var _town = null
@@ -263,6 +270,11 @@ var _selected_name := ""
 var _selected_contract: Dictionary = {}
 var _selected_delivery: Dictionary = {}
 
+var _buy_sort_key: String = SORT_NONE
+var _buy_sort_descending: bool = false
+var _sell_sort_key: String = SORT_NONE
+var _sell_sort_descending: bool = false
+
 # The trade settings panel and its controls (null while it is closed).
 var _trade_panel: Control = null
 var _amount_edit: LineEdit = null
@@ -293,6 +305,11 @@ var _last_order: Dictionary = {}
 func _ready():
     if close_button:
         close_button.pressed.connect(close_town)
+    buy_name_sort_button.pressed.connect(_on_buy_sort_pressed.bind(SORT_NAME))
+    buy_price_sort_button.pressed.connect(_on_buy_sort_pressed.bind(SORT_PRICE))
+    sell_name_sort_button.pressed.connect(_on_sell_sort_pressed.bind(SORT_NAME))
+    sell_price_sort_button.pressed.connect(_on_sell_sort_pressed.bind(SORT_PRICE))
+    _setup_sort_buttons()
     _build_pool_separator()
     _wire_scroll_gutter(buy_scroll)
     _wire_scroll_gutter(sell_scroll)
@@ -799,6 +816,7 @@ func _fill_resource_list(container: VBoxContainer, pool, empty_text: String,
         var items: Array = grouped[category_id]
         if items.is_empty():
             continue
+        _sort_resource_items(items, side)
         container.add_child(UiHelpers.build_category_header(_get_category_name(category_id)))
         for item in items:
             container.add_child(_build_resource_row(
@@ -1841,6 +1859,78 @@ func _on_cancel_deal_pressed() -> void:
     _update_cancel_deal_button()
 
 # --- The categories ---
+
+func _on_buy_sort_pressed(key: String) -> void:
+    if _buy_sort_key == key:
+        _buy_sort_descending = not _buy_sort_descending
+    else:
+        _buy_sort_key = key
+        _buy_sort_descending = false
+    _update_sort_buttons()
+    _refresh()
+
+func _on_sell_sort_pressed(key: String) -> void:
+    if _sell_sort_key == key:
+        _sell_sort_descending = not _sell_sort_descending
+    else:
+        _sell_sort_key = key
+        _sell_sort_descending = false
+    _update_sort_buttons()
+    _refresh()
+
+func _setup_sort_buttons() -> void:
+    buy_name_sort_button.icon = IconRegistry.get_texture("sort_name.svg")
+    buy_name_sort_button.expand_icon = true
+    buy_price_sort_button.icon = IconRegistry.get_texture("sort_price.svg")
+    buy_price_sort_button.expand_icon = true
+    sell_name_sort_button.icon = IconRegistry.get_texture("sort_name.svg")
+    sell_name_sort_button.expand_icon = true
+    sell_price_sort_button.icon = IconRegistry.get_texture("sort_price.svg")
+    sell_price_sort_button.expand_icon = true
+    _update_sort_buttons()
+
+func _update_sort_buttons() -> void:
+    _apply_sort_button(buy_name_sort_button, tr("By resource name"),
+            _buy_sort_key == SORT_NAME, _buy_sort_descending)
+    _apply_sort_button(buy_price_sort_button, tr("By resource price"),
+            _buy_sort_key == SORT_PRICE, _buy_sort_descending)
+    _apply_sort_button(sell_name_sort_button, tr("By resource name"),
+            _sell_sort_key == SORT_NAME, _sell_sort_descending)
+    _apply_sort_button(sell_price_sort_button, tr("By resource price"),
+            _sell_sort_key == SORT_PRICE, _sell_sort_descending)
+
+func _apply_sort_button(button: Button, label: String, active: bool, descending: bool) -> void:
+    if button == null or not is_instance_valid(button):
+        return
+    UiHelpers.highlight_toggle_button(button, active)
+    var lines: Array = [label]
+    if active:
+        lines.append(tr("Descending") if descending else tr("Ascending"))
+    lines.append(tr("Click: sort the list; a repeated click reverses the order"))
+    button.tooltip_text = "\n".join(lines)
+
+func _sort_resource_items(items: Array, side: String) -> void:
+    var sort_key := _buy_sort_key if side == SIDE_BUY else _sell_sort_key
+    var descending := _buy_sort_descending if side == SIDE_BUY else _sell_sort_descending
+    if sort_key == SORT_NONE:
+        return
+    items.sort_custom(func(a, b):
+        var left_name := str(a.get("name", ""))
+        var right_name := str(b.get("name", ""))
+        if sort_key == SORT_PRICE:
+            var left_price := _unit_price(str(a.get("id", "")), side)
+            var right_price := _unit_price(str(b.get("id", "")), side)
+            if left_price != right_price:
+                return left_price > right_price if descending else left_price < right_price
+        else:
+            if left_name.to_lower() != right_name.to_lower():
+                return left_name.to_lower() > right_name.to_lower() if descending \
+                        else left_name.to_lower() < right_name.to_lower()
+        var left_id := str(a.get("id", ""))
+        var right_id := str(b.get("id", ""))
+        if left_id != right_id:
+            return left_id < right_id
+        return false)
 
 # Whether the key of a row is a group ("@fruits") rather than a concrete good.
 func _is_group_id(resource_id: String) -> bool:

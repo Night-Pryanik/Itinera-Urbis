@@ -80,9 +80,21 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="BuyHeader" type="Label" parent="WindowPanel/ColumnsHBox/BuyColumn" unique_id=3000000007]
+[node name="BuyHeader" type="HBoxContainer" parent="WindowPanel/ColumnsHBox/BuyColumn" unique_id=3000000007]
 layout_mode = 2
+
+[node name="BuyHeaderLabel" type="Label" parent="WindowPanel/ColumnsHBox/BuyColumn/BuyHeader" unique_id=3000000015]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Buying"
+
+[node name="BuyNameSortButton" type="Button" parent="WindowPanel/ColumnsHBox/BuyColumn/BuyHeader" unique_id=3000000016]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+
+[node name="BuyPriceSortButton" type="Button" parent="WindowPanel/ColumnsHBox/BuyColumn/BuyHeader" unique_id=3000000017]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
 
 [node name="BuyScroll" type="ScrollContainer" parent="WindowPanel/ColumnsHBox/BuyColumn" unique_id=3000000013]
 layout_mode = 2
@@ -99,9 +111,21 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="SellHeader" type="Label" parent="WindowPanel/ColumnsHBox/SellColumn" unique_id=3000000010]
+[node name="SellHeader" type="HBoxContainer" parent="WindowPanel/ColumnsHBox/SellColumn" unique_id=3000000010]
 layout_mode = 2
+
+[node name="SellHeaderLabel" type="Label" parent="WindowPanel/ColumnsHBox/SellColumn/SellHeader" unique_id=3000000018]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Selling"
+
+[node name="SellNameSortButton" type="Button" parent="WindowPanel/ColumnsHBox/SellColumn/SellHeader" unique_id=3000000019]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+
+[node name="SellPriceSortButton" type="Button" parent="WindowPanel/ColumnsHBox/SellColumn/SellHeader" unique_id=3000000020]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
 
 [node name="SellScroll" type="ScrollContainer" parent="WindowPanel/ColumnsHBox/SellColumn" unique_id=3000000014]
 layout_mode = 2
