@@ -5,7 +5,7 @@ extends Panel
 # menu). set_message_duration() clamps to them, so a hand-edited user://settings.cfg cannot
 # make a message flash out or stay forever.
 const MIN_MESSAGE_DURATION := 1.0
-const MAX_MESSAGE_DURATION := 10.0
+const MAX_MESSAGE_DURATION := 30.0
 
 enum MessageType { NORMAL, IMPORTANT }
 
@@ -20,9 +20,15 @@ const ICON_MARGIN := 6.0
 const TRAY_GAP := 8.0
 const SHIFT_DURATION := 0.18
 
+# The buttons pulse in the last seconds before disappearing, drawing attention to a
+# message that is about to leave the screen.
+const BLINK_LEAD := 5.0
+const BLINK_PERIOD := 0.5
+const BLINK_MIN_ALPHA := 0.35
+
 const UI_THEME = preload("res://scripts/ui_theme.gd")
 
-var message_duration: float = 3.0
+var message_duration: float = 15.0
 var hud_original_size: Vector2
 
 # The row of message buttons. It is anchored to the right edge of the panel, so it follows
@@ -160,7 +166,9 @@ func show_message(text: String, type: MessageType = MessageType.NORMAL):
     _tray.add_child(button)
     var index := _messages.size()
     button.position = Vector2(_target_x(index), 0.0)
-    _messages.append({"button": button, "text": text, "age": 0.0, "tween": null})
+    var entry := {"button": button, "text": text, "age": 0.0, "tween": null, "blink_tween": null}
+    _messages.append(entry)
+    _update_blink(entry)
 
 func get_message_buttons() -> Array:
     var buttons: Array = []
@@ -221,6 +229,8 @@ func _refresh_unread_dot() -> void:
 # counts up, so shortening the duration while a message is on screen hides it right away.
 func set_message_duration(value: float) -> void:
     message_duration = clampf(value, MIN_MESSAGE_DURATION, MAX_MESSAGE_DURATION)
+    for entry in _messages:
+        _update_blink(entry)
 
 func _process(delta):
     # The active pause keeps the interface processing (the HUD is switched to
@@ -240,15 +250,48 @@ func _process(delta):
             _messages.remove_at(i)
             removed = true
         else:
+            _update_blink(entry)
             i += 1
     if removed:
         _relayout(true)
 
+func _update_blink(entry: Dictionary) -> void:
+    var button: Button = entry.get("button")
+    if button == null or not is_instance_valid(button):
+        return
+    var remaining: float = message_duration - float(entry["age"])
+    var should_blink: bool = remaining > 0.0 and remaining <= BLINK_LEAD
+    if not should_blink:
+        _stop_blink(entry, button)
+        return
+    var existing: Tween = entry.get("blink_tween")
+    if existing != null and existing.is_valid():
+        return
+    var blink := button.create_tween()
+    # The pulse keeps running while the simulation is paused, although the message
+    # timer itself is frozen there.
+    blink.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+    blink.set_loops()
+    blink.tween_property(button, "modulate:a", BLINK_MIN_ALPHA, BLINK_PERIOD * 0.5)\
+            .set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+    blink.tween_property(button, "modulate:a", 1.0, BLINK_PERIOD * 0.5)\
+            .set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+    entry["blink_tween"] = blink
+
+func _stop_blink(entry: Dictionary, button: Button) -> void:
+    var blink: Tween = entry.get("blink_tween")
+    if blink != null and blink.is_valid():
+        blink.kill()
+    entry["blink_tween"] = null
+    if button != null and is_instance_valid(button):
+        button.modulate.a = 1.0
+
 func _discard_message(entry: Dictionary) -> void:
+    var button: Button = entry.get("button")
+    _stop_blink(entry, button)
     var tween: Tween = entry.get("tween")
     if tween != null and tween.is_valid():
         tween.kill()
-    var button: Button = entry.get("button")
     if button != null and is_instance_valid(button):
         if button.get_parent() == _tray:
             _tray.remove_child(button)

@@ -37,11 +37,11 @@ func _run() -> void:
     check(slider != null, "slider HudMessageDurationSlider found", state)
     check(value_label != null, "label HudMessageDurationValueLabel found", state)
     if slider != null:
-        check(is_equal_approx(slider.min_value, 1.0) and is_equal_approx(slider.max_value, 10.0),
-            "slider is set from 1 to 10 seconds", state)
+        check(is_equal_approx(slider.min_value, 1.0) and is_equal_approx(slider.max_value, 30.0),
+            "slider is set from 1 to 30 seconds", state)
         check(is_equal_approx(slider.step, 0.5), "slider step is 0.5 second", state)
-        check(is_equal_approx(slider.value, 3.0),
-            "without a settings file the slider starts at 3 seconds", state)
+        check(is_equal_approx(slider.value, 15.0),
+            "without a settings file the slider starts at 15 seconds", state)
         slider.value = 5.0
     settings.save_settings()
     check(value_label != null and value_label.text == "5.0 sec",
@@ -74,9 +74,9 @@ func _run() -> void:
     await process_frame
     # The engine must not tick the panel: the timing below is driven by hand.
     hud.set_process(false)
-    check(is_equal_approx(hud.message_duration, 3.0), "the HUD default duration is 3 seconds", state)
+    check(is_equal_approx(hud.message_duration, 15.0), "the HUD default duration is 15 seconds", state)
     hud.set_message_duration(100.0)
-    check(is_equal_approx(hud.message_duration, 10.0), "clamp from above: 100 -> 10 seconds", state)
+    check(is_equal_approx(hud.message_duration, 30.0), "clamp from above: 100 -> 30 seconds", state)
     hud.set_message_duration(0.0)
     check(is_equal_approx(hud.message_duration, 1.0), "clamp from below: 0 -> 1 second", state)
     hud.set_message_duration(4.0)
@@ -139,6 +139,25 @@ func _run() -> void:
     hud._process(5.0)
     check(hud.get_message_texts().is_empty(),
         "the message timers resume after the pause", state)
+    hud.set_message_duration(10.0)
+    hud.show_message("blink")
+    buttons = hud.get_message_buttons()
+    var blink_button: Button = buttons[0] if not buttons.is_empty() else null
+    hud._process(4.0)
+    check(blink_button != null and is_equal_approx(blink_button.modulate.a, 1.0),
+        "the button does not blink while more than 5 seconds remain", state)
+    hud._process(1.25)
+    await create_timer(0.25).timeout
+    check(blink_button != null and blink_button.modulate.a < 0.95,
+        "the button blinks during the last 5 seconds (alpha %.2f)"
+            % (blink_button.modulate.a if blink_button != null else 1.0), state)
+    paused = true
+    var alpha_at_pause: float = blink_button.modulate.a if blink_button != null else 1.0
+    await create_timer(0.25).timeout
+    check(blink_button != null and blink_button.modulate.a > alpha_at_pause + 0.2,
+        "the button keeps blinking while the game is paused (alpha %.2f -> %.2f)"
+            % [alpha_at_pause, blink_button.modulate.a if blink_button != null else 1.0], state)
+    paused = false
     await process_frame
     get_root().remove_child(hud)
     hud.free()

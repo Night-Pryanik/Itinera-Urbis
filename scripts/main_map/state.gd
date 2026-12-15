@@ -259,10 +259,10 @@ var building_detail_delay: float = 0.5
 # game/resource_display_interval in user://settings.cfg). It is also stored in
 # CityData.resource_display_interval — there is also the accumulator and the "era" of the display.
 var resource_display_interval: float = 1.0
-# How long a message stays in the map HUD before it hides (sec, 1..10 with a step of 0.5;
+# How long a message stays in the map HUD before it hides (sec, 1..30 with a step of 0.5;
 # the key interface/hud_message_duration in user://settings.cfg). The clamp itself lives in
 # hud_message.gd — this value is passed through as it is.
-var hud_message_duration: float = 3.0
+var hud_message_duration: float = 15.0
 # Whether the wall clock is shown in the top right corner of the HUD (the key
 # interface/show_clock in user://settings.cfg, on by default).
 var show_clock: bool = true

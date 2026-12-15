@@ -491,7 +491,7 @@ func load_settings():
         resource_display_interval_slider.value = config.get_value(
             "game", "resource_display_interval", 1.0)
         hud_message_duration_slider.value = config.get_value(
-            "interface", "hud_message_duration", 3.0)
+            "interface", "hud_message_duration", 15.0)
         clock_checkbox.button_pressed = config.get_value("interface", "show_clock", true)
         fps_checkbox.button_pressed = config.get_value("interface", "show_fps", true)
     else:
@@ -502,7 +502,7 @@ func load_settings():
         extended_tooltip_delay_slider.value = 1.0
         building_detail_delay_slider.value = 0.5
         resource_display_interval_slider.value = 1.0
-        hud_message_duration_slider.value = 3.0
+        hud_message_duration_slider.value = 15.0
         clock_checkbox.button_pressed = true
         fps_checkbox.button_pressed = true
     # The minimum value of the extended tooltip cannot be less than the main one
