@@ -459,7 +459,7 @@ msgstr ""
 msgid "1.00 sec"
 msgstr ""
 
-msgid "3.0 sec"
+msgid "15.0 sec"
 msgstr ""
 
 msgid "300 px/s"
@@ -3061,15 +3061,6 @@ msgid "The road is built in sections, in parallel with the improvement"
 msgstr ""
 
 msgid "The side of the square map, in hexes."
-msgstr ""
-
-msgid "The simulation is stopped. Your actions are queued until you resume it."
-msgstr ""
-
-msgid "The simulation resumed."
-msgstr ""
-
-msgid "The simulation resumed. Starting: %s"
 msgstr ""
 
 msgid "The size applies to windowed mode. Fullscreen and maximized windows use the monitor resolution."

@@ -456,8 +456,8 @@ msgstr "1 сек"
 msgid "1.00 sec"
 msgstr "1,00 сек"
 
-msgid "3.0 sec"
-msgstr "3,0 сек"
+msgid "15.0 sec"
+msgstr "15,0 сек"
 
 msgid "300 px/s"
 msgstr "300 пикс/с"
@@ -3059,15 +3059,6 @@ msgstr "Дорога строится по участкам, одновреме�
 
 msgid "The side of the square map, in hexes."
 msgstr "Сторона квадратной карты в гексах."
-
-msgid "The simulation is stopped. Your actions are queued until you resume it."
-msgstr "Симуляция остановлена. Ваши действия попадут в очередь до возобновления."
-
-msgid "The simulation resumed."
-msgstr "Симуляция продолжена."
-
-msgid "The simulation resumed. Starting: %s"
-msgstr "Симуляция продолжена. Запуск: %s"
 
 msgid "The size applies to windowed mode. Fullscreen and maximized windows use the monitor resolution."
 msgstr "Размер применяется в оконном режиме. Полный экран и развёрнутое окно используют разрешение монитора."

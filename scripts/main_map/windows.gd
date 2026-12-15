@@ -464,15 +464,6 @@ func _on_active_pause_changed(_active: bool):
         # The mode is hidden together with the menu button — while the pause menu
         # is open, the player leaves the mode by ESC.
         pause_button.visible = false
-        return
-    if active_pause.is_active():
-        hud.show_message(tr("The simulation is stopped. Your actions are queued until you resume it."), GameData.HUD_MESSAGE_NORMAL)
-    else:
-        var queued: Array = active_pause.labels()
-        if queued.is_empty():
-            hud.show_message(tr("The simulation resumed."), GameData.HUD_MESSAGE_NORMAL)
-        else:
-            hud.show_message(tr("The simulation resumed. Starting: %s") % ", ".join(queued), GameData.HUD_MESSAGE_NORMAL)
 
 func _on_menu_button_pressed():
     if pause_menu.visible:
