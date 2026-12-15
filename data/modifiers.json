@@ -178,6 +178,13 @@
         "building_production_slots": { "bookbinder_workshop": 1 }
       },
       {
+        // The pier and the arch carry the thrust of a high vault, so the yard
+        // keeps a second crew on the wall and the workshop a second bench for
+        // dressed stone: one more run of work beside the first.
+        "tech_id": "buttresses",
+        "building_production_slots": { "builders_yard": 1, "mason_workshop": 1 }
+      },
+      {
         // The seigniorage of the Mint is scaled by the building's output multiplier, so a
         // staffed assayer with the craft of assaying takes more coin out of every strike.
         // The bonus targets the mint worker's trade, which works only in the Mint.
