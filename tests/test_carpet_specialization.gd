@@ -31,10 +31,16 @@ func _run() -> void:
 
     var town_economy = load("res://scripts/town_economy.gd")
     var pools: Dictionary = town_economy.build_pools("carpet_test", [])
-    _check(pools.get("buy_pool", []).has("@carpet_goods"),
-        "town consumption accepts the carpet family as one demand")
+    var buy_pool: Array = pools.get("buy_pool", [])
+    _check(not buy_pool.has("@carpet_goods"),
+        "the purchase pool must show concrete carpet choices")
+    for member in gd.product_groups.get("carpet_goods", []):
+        if pools.get("sell_pool", []).has(str(member)):
+            continue
+        _check(buy_pool.has(str(member)),
+            "the town must offer the concrete carpet choice \"%s\"" % member)
     main_map.town_manager.towns.append({"id": "carpet_test", "name": "Testville",
-        "treasury": 1000000, "buy_pool": ["@carpet_goods"]})
+        "treasury": 1000000, "buy_pool": buy_pool})
 
     var group: Dictionary = _fame_group(gd, "carpet")
     var reputation: Dictionary = group.get("reputation", {})
@@ -188,7 +194,7 @@ func _fame_group(gd: Node, id: String) -> Dictionary:
 func _sell(city: Node, trade: Node, pid: String, amount: int, quality: String) -> void:
     city.add_to_storage(pid, amount, quality)
     var result: Dictionary = trade.submit_order({"town_id": "carpet_test", "side": "buy",
-        "product_id": "@carpet_goods", "amount": amount, "unit_price": 1, "permanent": false})
+        "product_id": pid, "amount": amount, "unit_price": 1, "permanent": false})
     _check(bool(result.get("ok", false)), pid + " sale to the town succeeds")
 
 func _released_amount(result: Dictionary, pid: String) -> int:

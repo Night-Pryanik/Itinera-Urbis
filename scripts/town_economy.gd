@@ -28,11 +28,9 @@
 #      is virtual, therefore for it "iron and coal are needed" means exactly the same as
 #      "30 iron and 20 coal are needed". The volumes from data/crafts are not
 #      read at all for this task.
-#      A missing ingredient that is an @-group is bought AS THE GROUP: the buy pool
-#      carries the group key ("@fruits"), because the town accepts any member. The
-#      concrete member is picked when the goods are actually delivered to the town
-#      (town_trade_manager), not here; here a stable representative is drawn only to
-#      feed the closure.
+#      A missing ingredient that is an @-group adds each member as a purchase option,
+#      so the player chooses which good to sell. A stable representative is drawn only
+#      to feed the production closure.
 #   4. The cascade repeats while a new import opens something: the bought ore
 #      gives metal, the metal gives items, and so on. There is no fixed number of
 #      passes; the cycle goes until the round in which NOT A SINGLE
@@ -41,10 +39,10 @@
 #      buys in order to organize production, and not in order to resell
 #      the raw material. Only what it produced itself goes on sale.
 #   6. Residents add the goods of the city-wide consumption rules to the purchase
-#      column. A good the town already produces — from its ring or by crafting — is
-#      not a purchase: its own output covers the demand. For a rotating "@" group
-#      one locally made member is enough, since any member satisfies the basket.
-#      These purchases do not expand the production closure.
+#      column. Group rules add their concrete members as purchase options. A good the
+#      town already produces — from its ring or by crafting — is not a purchase: its
+#      own output covers the demand. For a rotating group, one locally made member
+#      satisfies the basket. These purchases do not expand the production closure.
 #
 # --- WHAT IS DELIBERATELY NOT CHECKED ---
 #   - the unlock_tech of the recipe. The town has no tech tree of its own, and a gate by
@@ -986,40 +984,24 @@ static func _seed_for(town_id: String, recipe_id: String) -> int:
 
 # --- Assembling the pools ---
 
-# The buy keys to show, in a stable order. A concrete good that belongs to a group the
-# town buys anyway is dropped: the group row already covers it, because the town accepts
-# any member. Without this the window would show "Fruits" and "Grapes" beside it as two
-# demands that are in fact one.
-static func _buy_keys_without_covered(wanted: Dictionary) -> Array:
-    var covered: Dictionary = {}
-    for key in wanted:
-        var group_key := str(key)
-        if not group_key.begins_with("@"):
-            continue
-        for member in GameData.product_groups.get(group_key.substr(1), []):
-            covered[str(member)] = true
-    var result: Array = []
-    for key in wanted:
-        var id := str(key)
-        if not id.begins_with("@") and covered.has(id):
-            continue
-        result.append(id)
-    result.sort()
-    return result
-
-# The era index of a pool key, or -1 when the key is open to every era. A group key is
-# the earliest era of its members (see the era gate in build_pools).
-static func _key_era_index_of(key: String) -> int:
-    if not GameData.is_group_key(key):
-        return GameData.get_good_era_index(key)
-    var earliest := -2
-    for member in GameData.product_groups.get(key.trim_prefix("@"), []):
-        var member_era := GameData.get_good_era_index(str(member))
-        # A member without a known technology keeps the whole group open to every era.
-        if member_era < 0:
-            return -1
-        earliest = member_era if earliest < 0 else mini(earliest, member_era)
-    return -1 if earliest < 0 else earliest
+# The concrete goods the player can choose to sell. Groups are expanded into their
+# members, duplicate options collapse, and a group demand is covered by any local member.
+static func _expand_buy_keys(keys: Array, sell: Dictionary) -> Array:
+    var result: Dictionary = {}
+    for raw_key in keys:
+        var key := str(raw_key)
+        if GameData.is_group_key(key):
+            if is_available(key, sell):
+                continue
+            for member in GameData.product_groups.get(key.trim_prefix("@"), []):
+                var id := str(member)
+                if not sell.has(id):
+                    result[id] = true
+        elif not sell.has(key):
+            result[key] = true
+    var expanded: Array = result.keys()
+    expanded.sort()
+    return expanded
 
 # The full calculation of the trade pools of the town.
 #
@@ -1028,9 +1010,9 @@ static func _key_era_index_of(key: String) -> int:
 #
 # It returns { "sell_pool": Array, "buy_pool": Array, "quality": Dictionary }; both
 # arrays are sorted, so that the same state gives the same result in printing and in
-# the tests. The buy pool may carry @-group keys ("@fruits"): the town accepts any
-# member of such a group, and the concrete goods are picked at the settlement. "quality"
-# is the single level of every traded product (product id -> quality id): the ring yields
+# the tests. The buy pool contains concrete product ids, including every member of a
+# demanded group, so the player chooses what to sell. "quality" is the single level of
+# every traded product (product id -> quality id): the ring yields
 # carry the quality of the map hex, the crafted goods the weighted average of their
 # ingredients.
 static func build_pools(town_id: String, base_ids: Array,
@@ -1136,12 +1118,11 @@ static func build_pools(town_id: String, base_ids: Array,
         sell[id] = true
     var sell_ids: Array = sell.keys()
     sell_ids.sort()
-    var buy_ids: Array = _buy_keys_without_covered(wanted)
-    # Citizens add their consumption goods to the purchase column. A basket consumed
-    # member-by-member gets a separate row for each base good; a rotating basket
-    # remains a single group row. Generated variants are already included by the
-    # trade manager when a base-good row is fulfilled. What the town makes itself
-    # is filtered out below.
+    var buy_keys: Array = wanted.keys()
+    # Citizens add their consumption goods to the purchase column. Groups become
+    # concrete options, and duplicate options from recipes or other rules collapse.
+    # Generated variants are already included by the trade manager when a base-good
+    # row is fulfilled.
     for entry in GameData.get_profession_consumption("all"):
         if float(entry.get("interval", 0.0)) <= 0.0:
             continue
@@ -1157,35 +1138,22 @@ static func build_pools(town_id: String, base_ids: Array,
             var key := str(raw_key)
             if key.is_empty() or not GameData.parse_generated_id(key).is_empty():
                 continue
-            if not buy_ids.has(key):
-                buy_ids.append(key)
-    # Own production covers the demand, so the town does not buy what it already
-    # sells. is_available reads the sale pool the same way the closure does: an
-    # "@" group is covered by any one of its members, which is enough for a
-    # rotating basket because the citizens take whichever member is in storage.
-    var remaining_buy: Array = []
-    for key in buy_ids:
-        if not is_available(str(key), sell):
-            remaining_buy.append(str(key))
-    buy_ids = remaining_buy
-    buy_ids.sort()
+            buy_keys.append(key)
+    var buy_ids: Array = _expand_buy_keys(buy_keys, sell)
 
     # The era gate of the trade (current_era >= 0): the towns trade only with the goods of
     # the player's era and earlier in the purchase column, and the sale column may hold one
-    # era more — the town is a little ahead of the city's shelf. The era of a good is the
-    # era of the technology that gates it (GameData.get_good_era_index); a good without a
-    # known technology (-1) is available in every era. A group key is gated by its EARLIEST
-    # member: one ancient good keeps the whole group open, and the concrete member behind
-    # the group is still blocked per good at the handover (town_trade_manager). The pools
-    # are recomputed from scratch on the transition into a new era, so the gate moves
-    # together with the player.
+    # era more — the town is a little ahead of the city's shelf. Each concrete good is gated
+    # by the era of the technology that unlocks it; a good without a known technology is
+    # available in every era. The pools are recomputed from scratch on the transition into
+    # a new era, so the gate moves together with the player.
     var sell_allowed: Dictionary = {}
     if current_era >= 0:
         sell_ids = sell_ids.filter(func(id):
-            var e := _key_era_index_of(str(id))
+            var e := GameData.get_good_era_index(str(id))
             return e < 0 or e <= current_era + 1)
         buy_ids = buy_ids.filter(func(id):
-            var e := _key_era_index_of(str(id))
+            var e := GameData.get_good_era_index(str(id))
             return e < 0 or e <= current_era)
     for id in sell_ids:
         sell_allowed[str(id)] = true

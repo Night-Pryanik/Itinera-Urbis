@@ -35,16 +35,16 @@ func _run() -> void:
     if not city.is_tech_unlocked("weaving"):
         city.unlocked_technologies.append("weaving")
 
-    # Residents add their goods to the purchase column, but a good the town
-    # makes itself is not a purchase. Each member of a consume-all basket is a
-    # separate row when the town has no local production.
+    # Residents add concrete goods to the purchase column, but a good the town
+    # makes itself is not a purchase. Every member of a group is a player-selectable
+    # option when the town has no local production.
     var pools: Dictionary = _town_economy.build_pools("textile_test", [])
     var local: Dictionary = _town_economy.build_pools("textile_local", ["flax", "wool"])
     for entry in gd.get_profession_consumption("all"):
         if float(entry.get("interval", 0.0)) <= 0.0:
             continue
         var keys: Array = []
-        if bool(entry.get("is_group", false)) and bool(entry.get("consume_all", false)):
+        if bool(entry.get("is_group", false)):
             keys = entry.get("group_members", [])
         else:
             keys = [entry.get("display_key", "")]

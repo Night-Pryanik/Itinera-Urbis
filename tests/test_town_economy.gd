@@ -367,33 +367,33 @@ func _test_era_gate() -> void:
                 "gated buy pool holds \"%s\" of era %d beyond era 0" % [pid, e])
 
 
-# 9. A GROUP IN THE BUY POOL. The town buys the GROUP, not one of its members: the
-# pool carries the group key, because the concrete goods are chosen at the settlement
-# (town_trade_manager). A member of the group must not stand in the pool as a separate
-# demand beside it — the group already covers it.
+# 9. GROUPS IN THE BUY POOL. A group demand becomes concrete choices for the player.
+# Overlapping group and individual demands must not duplicate a product.
 func _test_group_member() -> void:
     var gd = get_root().get_node("GameData")
     var members: Array = gd.product_groups.get("bronze_alloys", [])
-    # bronze asks for @bronze_alloys: the pool has copper (ore) and charcoal
-    # (wood), it is precisely the alloy that is missing.
-    var seen_group := false
+    var overlapping: Array = _te._expand_buy_keys(
+        ["@bronze_alloys", str(members[0]), "@bronze_alloys"], {})
+    _check(overlapping.size() == members.size(),
+        "a group and its individual members must collapse to one row per product")
+    for member in members:
+        _check(overlapping.has(str(member)),
+            "the expanded group must include the concrete choice \"%s\"" % member)
+
+    # Bronze recipes ask for @bronze_alloys: copper ore and charcoal provide a
+    # production foothold, so the resulting town should offer concrete choices.
+    var seen_member := false
     for i in range(40):
         var pools: Dictionary = _te.build_pools("town_grp_%d" % i, [WOOD, COPPER_ORE])
         var buy: Array = pools["buy_pool"]
-        var buys_bronze_alloys := buy.has("@bronze_alloys")
         for pid in buy:
             var key := str(pid)
-            if not key.begins_with("@"):
-                _check(not buys_bronze_alloys or not members.has(key),
-                    ("a member of @bronze_alloys (\"%s\") must not stand in the buy pool "
-                    + "beside the group") % key)
-                continue
-            _check(gd.product_groups.has(key.substr(1)),
-                "a group key of the buy pool (\"%s\") must name a real group" % key)
-            if key == "@bronze_alloys":
-                seen_group = true
-    _check(seen_group,
-        "no town bought @bronze_alloys — check the group handling in the import")
+            _check(not key.begins_with("@"),
+                "the purchase pool must contain concrete products, not \"%s\"" % key)
+            if members.has(key):
+                seen_member = true
+    _check(seen_member,
+        "no concrete bronze-alloy choice appeared in the purchase pool")
 
 
 # 8b. THE PRICE AND THE CATEGORY OF A GROUP. A group row has no product of its own, so
@@ -1493,12 +1493,23 @@ func _test_own_production_not_bought() -> void:
             continue
         _check(clay["buy_pool"].has(str(member)),
             "the town still needs \"%s\" from the tableware basket" % member)
-    # A rotating basket is one group row; a locally made member covers the whole row.
+    # A rotating basket is expanded into concrete choices, but one locally made
+    # member satisfies the whole demand.
     var fuel: Array = gd.product_groups.get("fuel", [])
     _check(fuel.has("coal"), "the fuel basket must hold coal")
     var no_fuel: Dictionary = _te.build_pools("own_prod_no_fuel", [])
     var coal: Dictionary = _te.build_pools("own_prod_coal", ["coal"])
-    _check(no_fuel["buy_pool"].has("@fuel"),
-        "without local fuel the town must buy @fuel")
+    _check(not no_fuel["buy_pool"].has("@fuel"),
+        "the purchase pool must not contain the fuel group key")
+    for member in fuel:
+        if no_fuel["sell_pool"].has(str(member)):
+            continue
+        _check(no_fuel["buy_pool"].has(str(member)),
+            "without local fuel the town must offer \"%s\"" % member)
     _check(coal["sell_pool"].has("coal") and not coal["buy_pool"].has("@fuel"),
-        "a locally made fuel member removes the rotating basket")
+        "a locally made fuel member removes the rotating group key")
+    _check(not coal["buy_pool"].has("coal"),
+        "the town must not buy the fuel it makes locally")
+    for pid in coal["buy_pool"]:
+        _check(not str(pid).begins_with("@"),
+            "the purchase pool must contain concrete products, not \"%s\"" % pid)
