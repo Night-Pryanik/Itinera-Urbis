@@ -75,6 +75,13 @@ const SCROLL_SPEED_MIN: float = 100.0
 const SCROLL_SPEED_MAX: float = 1000.0
 # The zone at the very edge of the screen that triggers scrolling (pixels).
 const SCROLL_MARGIN: float = 2
+# Whether the window of the game holds the focus. The scrolling by the cursor at the edge
+# of the window and by the arrow keys is polled every frame, so it does not stop by itself
+# when the game goes to the background: the cursor stays where it was, and a key pressed
+# before the switch never sends its release to this window. The polled scrolling is
+# therefore allowed only while the window is focused. The state comes from the window
+# itself at start (initialize) and follows the focus notifications afterwards.
+var window_focused: bool = true
 
 func initialize(main_node: Node):
     main_map = main_node
@@ -90,6 +97,21 @@ func initialize(main_node: Node):
     pause_menu = main_node.pause_menu
     expansion_manager = main_node.expansion_manager
     debug_manager = main_node.debug_manager
+    # A window opened in the background never receives the focus-in notification, so the
+    # initial state is read from the window itself.
+    window_focused = DisplayServer.window_is_focused()
+
+# The window gains and loses the focus. Both pairs of notifications are handled: the
+# application ones are sent when the game as a whole goes to the background, the window
+# ones when the focus moves between the windows of the game.
+func _notification(what: int) -> void:
+    if what == NOTIFICATION_APPLICATION_FOCUS_IN or what == NOTIFICATION_WM_WINDOW_FOCUS_IN:
+        window_focused = true
+    elif what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+        window_focused = false
+        # The release of the button of a drag in flight goes to the window that took the
+        # focus: without this the drag would stay unfinished until the next click.
+        is_dragging = false
 
 func set_tooltip_delay(value: float):
     tooltip_delay = value
@@ -382,6 +404,10 @@ func handle_process(delta: float):
 # control panel covers the whole bottom edge and the status bar the whole top
 # edge, so gating either would make that direction unreachable.
 func _process_edge_scrolling(delta: float):
+    # A window in the background keeps the cursor where it was: standing at the edge of
+    # the window, it would keep moving the map behind the player's back.
+    if not window_focused:
+        return
     if is_dragging or _pinching or _long_tap_pending() or not main_map.use_edge_scrolling:
         return
 
@@ -408,6 +434,10 @@ func _process_edge_scrolling(delta: float):
 # events: a held key then moves the map continuously instead of stepping at the rate of
 # the OS key repeat, and two keys at once give a diagonal.
 func _process_keyboard_scrolling(delta: float):
+    # A key released in another window sends its release there, not here: the polled key
+    # would stay pressed and keep moving the map until the window is focused again.
+    if not window_focused:
+        return
     # A text field owns the arrow keys: they move the caret there, not the map.
     var focus = get_viewport().gui_get_focus_owner()
     if focus is LineEdit or focus is TextEdit:
@@ -721,6 +751,8 @@ func _handle_mouse_motion(event: InputEventMouseMotion):
         return
 
     if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+        if not window_focused:
+            return
         var mouse_pos = event.global_position
         if not is_dragging:
             if (mouse_pos - drag_start_mouse).length() > 1.0:
