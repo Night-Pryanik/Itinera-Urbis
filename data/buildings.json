@@ -473,6 +473,7 @@
       "maintenance_cost": 12.6,
       "additional_cost": [ { "planks": 120 } ],
       "icon": "ropemaker_house.png",
+      "profession": "ropemaker",
       "production_slots": 1.0,
       "unlock_tech": "rope_making",
       "upgrades_into": "ropewalk",
@@ -487,6 +488,7 @@
       "maintenance_cost": 12.6,
       "additional_cost": [ { "planks": 180 }, { "@processed_construction_materials": 100 } ],
       "icon": "ropewalk.png",
+      "profession": "ropemaker",
       "production_slots": 2.0,
       "unlock_tech": "rope_twisting",
       "default_recipes": [ "ropes" ]

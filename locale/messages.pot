@@ -8210,6 +8210,10 @@ msgid "The perfumer works with fragrant materials: the gum and the resin of tree
 msgstr ""
 
 msgctxt "professions.description"
+msgid "The ropemaker twists fibres into ropes and cables. In the city the ropemaker works in the [ref:buildings:ropemaker_house|ropemaker's house] and the [ref:buildings:ropewalk|ropewalk], turning fibre into [ref:products:ropes|ropes and cables] for rigging, hoists and other work."
+msgstr ""
+
+msgctxt "professions.description"
 msgid "The sailmaker cuts cloth into sails. A sail is a machine for catching wind, and it is made of a heavy woven cloth that must not tear along the seam nor let the water through it; the maker joins the panels with stitches that take the strain of the wind, binds the edges with rope or hide, and lays the cloth so that it bellies in the right way when the wind fills it.\n\nThe idea is old and it was reached in several places. The boats of Egypt and Mesopotamia carried woven linen sails, and the Chinese junk took a lug sail that could be shifted along the yard to suit the wind; in the Pacific the woven mat of pandanus was bent into the belly of a canoe, and in Southeast Asia the sails were made of the same palm fibre as the cordage. For a long time the sail was woven by the same people who made the cloth, near the shore where the flax or the hemp grew, and the sailmaker became a specialist only when the rigs grew complicated enough to need one. Then the shape of the sail changed with the ship: the square rig of northern Europe, the lateen of the Mediterranean and the Indian Ocean, the many-masted rig of the Atlantic, each with its own cutting, its own seams and its own habits of reefing. The sailmaker's craft was to know the hull and the wind, and to measure the sail to the curve of the cloth.\n\nIn the city the sailmaker works in the [ref:buildings:sailmaker_house|sailmaker's workshop], where the [ref:products:canvas|canvas] is woven of [ref:products:hemp|hemp] and [ref:products:flax|flax], and where the [ref:products:ropes|ropes and cables] and the [ref:products:tarred_ropes|tarred ropes] are made for the rigging. The [ref:buildings:boatyard|boatyard] takes the finished sail, and the [ref:technologies:rope_making|rope making], [ref:technologies:rope_twisting|rope twisting] and [ref:technologies:shipbuilding|shipbuilding] are the trades that hold the whole rig together."
 msgstr ""
 
@@ -8419,6 +8423,10 @@ msgstr ""
 
 msgctxt "professions.flavor"
 msgid "Pressing oil from seeds and fruit is a widespread ancient technology: olives in the Mediterranean, sesame and linseed in Asia and Africa, and later groundnuts and maize in the Americas. Makers crushed the material under edge mills or mortars and squeezed it in beam or screw presses, sometimes heating or leaching to raise yield. Oil served food, lamp light, soap and ritual. The screw press and, much later, hydraulic and expeller presses increased output, yet the essential idea — crush and squeeze — remained the same."
+msgstr ""
+
+msgctxt "professions.flavor"
+msgid "Rope was made by twisting plant fibres into yarn and then laying several yarns together under tension. The covered [ref:buildings:ropewalk|ropewalk] gave the worker room to keep long strands stretched as they were twisted; the shorter [ref:buildings:ropemaker_house|ropemaker's house] served the same trade at a smaller scale. Strong cordage was needed for sails, wells and hoists wherever a load had to be secured or raised."
 msgstr ""
 
 msgctxt "professions.flavor"
@@ -8655,6 +8663,10 @@ msgstr ""
 
 msgctxt "professions.name"
 msgid "Quarryman"
+msgstr ""
+
+msgctxt "professions.name"
+msgid "Ropemaker"
 msgstr ""
 
 msgctxt "professions.name"
