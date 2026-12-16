@@ -72,6 +72,8 @@
       "entertainment_base_growth": 10,
       "public_order_base_growth": 10,
       "public_order_per_citizen": 0.5,
+      "public_order_happiness_threshold": 10.0,
+      "happiness_public_order_ratio": 2.0,
 
       // happiness_entertainment_ratio — how many units of entertainment one unit of
       //                        happiness costs (2:1 by default). The entertainment source

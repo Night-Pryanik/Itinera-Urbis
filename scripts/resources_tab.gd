@@ -86,6 +86,9 @@ var planned_production_map: Dictionary = {}
 # is not the active one) and the list of its rows (filled in setup).
 var storage_section: Control = null
 var tamed_section: Control = null
+var happiness_section: VBoxContainer
+var happiness_sources: Label
+var entertainment_title: Label
 var order_section: VBoxContainer
 var order_warning: Label
 var order_total: Label
@@ -97,8 +100,8 @@ var tamed_list: Node = null
 var culture_list: Node = null
 # The label of the current amount and the rows of the flows of the culture section, kept to
 # update their text in place on every value refresh (their composition is stable).
-var culture_happiness_label: Label = null
-var culture_happiness_bar: ProgressBar = null
+var happiness_label: Label = null
+var happiness_bar: ProgressBar = null
 var culture_income_row_labels: Dictionary = {}
 var culture_expense_row_labels: Dictionary = {}
 # The buttons of the section bar: [{ "button": Button, "id": section }].
@@ -111,6 +114,7 @@ func setup(panel: Control, helpers: Node):
         return
     storage_section = panel.get_node_or_null("StorageSection")
     tamed_section = panel.get_node_or_null("TamedSection")
+    happiness_section = panel.get_node_or_null("HappinessSection")
     order_section = panel.get_node_or_null("OrderSection")
     culture_section = panel.get_node_or_null("CultureSection")
     storage_list = panel.get_node_or_null("StorageSection/ScrollContainer/StorageList")
@@ -119,6 +123,7 @@ func setup(panel: Control, helpers: Node):
     section_buttons = [
         {"button": panel.get_node_or_null("SectionsBar/StorageButton"), "id": SECTION_STORAGE},
         {"button": panel.get_node_or_null("SectionsBar/TamedButton"), "id": SECTION_TAMED},
+        {"button": panel.get_node_or_null("SectionsBar/HappinessButton"), "id": "happiness"},
         {"button": panel.get_node_or_null("SectionsBar/CultureButton"), "id": SECTION_CULTURE},
         {"button": panel.get_node_or_null("SectionsBar/OrderButton"), "id": "public_order"},
     ]
@@ -131,6 +136,7 @@ func setup(panel: Control, helpers: Node):
 func _setup_section_icons() -> void:
     _set_button_icon(_button_of(SECTION_STORAGE), ICON_SECTION_STORAGE, 50)
     _set_button_icon(_button_of(SECTION_TAMED), ICON_SECTION_TAMED, 50)
+    _set_button_icon(_button_of("happiness"), CULTURE_HAPPINESS_ICON, 50)
     _set_button_icon(_button_of("public_order"), "public_order.png", 50)
     _set_button_icon(_button_of(SECTION_CULTURE), ICON_SECTION_CULTURE, 50)
 
@@ -168,6 +174,8 @@ func _switch_section(section_id: String) -> void:
         tamed_section.visible = section_id == SECTION_TAMED
     if culture_section != null and is_instance_valid(culture_section):
         culture_section.visible = section_id == SECTION_CULTURE
+    if happiness_section != null:
+        happiness_section.visible = section_id == "happiness"
     if order_section != null:
         order_section.visible = section_id == "public_order"
     _update_section_buttons()
@@ -314,8 +322,8 @@ func refresh():
     _clear_list(storage_list)
     _clear_list(tamed_list)
     _clear_list(culture_list)
-    culture_happiness_label = null
-    culture_happiness_bar = null
+    happiness_label = null
+    happiness_bar = null
     culture_income_row_labels.clear()
     culture_expense_row_labels.clear()
     food_toggles.clear()
@@ -335,6 +343,7 @@ func refresh():
     _fill_storage_section()
     _fill_culture_section()
     _fill_order_section()
+    _fill_happiness_section()
     # The highlight of the buttons of the sections is a per-node override, so a rebuild of the
     # column re-asserts it together with the rows; on a change of the palette it is the only
     # thing that has to change there.
@@ -589,6 +598,7 @@ func update_values():
         return
     # The culture section shows the live amounts and flows, so it is refreshed on every value
     # update too; its rows are updated in place (their composition is stable).
+    _update_happiness_ui()
     _update_culture_values()
     _update_order_values()
 
@@ -902,54 +912,44 @@ func _update_order_values() -> void:
         order_income.text += "\n" + CULTURE_BULLET + GameData.get_profession_name("judge") + ": +" + _format_flow_rate(CityData.public_order_worker_income)
     order_expense.text = CULTURE_BULLET + tr("Citizens") + ": -" + _format_flow_rate(CityData.get_public_order_expense())
 
-# --- The section "Culture and entertainment" ---
-
-# Rebuilds the rows of the culture section from scratch. Called on a full refresh.
-func _fill_culture_section() -> void:
-    if culture_list == null or not is_instance_valid(culture_list):
+func _fill_happiness_section() -> void:
+    if happiness_section == null:
         return
-    # The happiness scale sits on top of the section: it is the headline of the city's mood,
-    # and the sources below (entertainment today, others later) feed it. The happiness icon
-    # stands for the word "happiness", so the row reads "<icon>: X/Y (+Z/sec)".
+    _clear_list(happiness_section)
     var happiness_row := HBoxContainer.new()
     happiness_row.add_theme_constant_override("separation", 0)
     happiness_row.add_child(_culture_icon(CULTURE_HAPPINESS_ICON, tr("Happiness")))
-    culture_happiness_label = Label.new()
-    culture_happiness_label.mouse_filter = Control.MOUSE_FILTER_PASS
-    happiness_row.add_child(culture_happiness_label)
-    culture_list.add_child(happiness_row)
-    culture_happiness_bar = ProgressBar.new()
-    culture_happiness_bar.custom_minimum_size = Vector2(0, 14)
-    culture_happiness_bar.show_percentage = false
-    culture_list.add_child(culture_happiness_bar)
+    happiness_label = Label.new()
+    happiness_label.mouse_filter = Control.MOUSE_FILTER_PASS
+    happiness_row.add_child(happiness_label)
+    happiness_section.add_child(happiness_row)
+    happiness_bar = ProgressBar.new()
+    happiness_bar.custom_minimum_size = Vector2(0, 14)
+    happiness_bar.show_percentage = false
+    happiness_section.add_child(happiness_bar)
+    happiness_section.add_child(_culture_group_header(tr("Happiness sources"), true))
+    happiness_sources = Label.new()
+    happiness_section.add_child(happiness_sources)
+    var ratio := float(GameData.game_balance.get("happiness_entertainment_ratio", 2.0))
+    var threshold := float(GameData.game_balance.get("public_order_happiness_threshold", 10.0))
+    var order_ratio := float(GameData.game_balance.get("happiness_public_order_ratio", 2.0))
+    happiness_section.add_child(_culture_group_header(tr("%s entertainment = 1 happiness") % _format_flow_rate(ratio)))
+    happiness_section.add_child(_culture_group_header(tr("%s public order above %s = 1 happiness") % [
+            _format_flow_rate(order_ratio), _format_flow_rate(threshold)]))
     _update_happiness_ui()
 
-    # The conversion note explains why the happiness pool moves the way it does: the rates
-    # below (in entertainment) convert to happiness at a fixed ratio. It reads
-    # "1 <icon> = 2 entertainment".
-    var ratio := float(GameData.game_balance.get("happiness_entertainment_ratio", 2.0))
-    var ratio_row := HBoxContainer.new()
-    ratio_row.add_theme_constant_override("separation", 0)
-    var count_label := Label.new()
-    count_label.text = _format_flow_rate(ratio) + " "
-    count_label.add_theme_color_override("font_color", UI_THEME.color("text_muted"))
-    count_label.mouse_filter = Control.MOUSE_FILTER_PASS
-    ratio_row.add_child(count_label)
-    ratio_row.add_child(_culture_icon(CULTURE_ENTERTAINMENT_ICON, tr("Entertainment")))
-    var equals_label := Label.new()
-    equals_label.text = " = "
-    equals_label.mouse_filter = Control.MOUSE_FILTER_PASS
-    ratio_row.add_child(equals_label)
-    var one_label := Label.new()
-    one_label.text = "1 "
-    one_label.mouse_filter = Control.MOUSE_FILTER_PASS
-    ratio_row.add_child(one_label)
-    ratio_row.add_child(_culture_icon(CULTURE_HAPPINESS_ICON, tr("Happiness")))
-    culture_list.add_child(ratio_row)
+func _update_entertainment_title() -> void:
+    var balance := CityData.get_entertainment_balance()
+    entertainment_title.text = tr("Entertainment") + ": " + ("+" if balance > 0 else "") + _format_flow_rate(balance)
 
-    # The entertainment block: the income/expense rows below are the entertainment sources that
-    # feed the happiness pool, so they carry their own, visually distinct block header.
-    culture_list.add_child(_culture_group_header(tr("Entertainment"), true))
+func _fill_culture_section() -> void:
+    if not is_instance_valid(culture_list):
+        return
+    culture_income_row_labels.clear()
+    culture_expense_row_labels.clear()
+    entertainment_title = _culture_group_header("", true)
+    culture_list.add_child(entertainment_title)
+    _update_entertainment_title()
     var income_sources := CityData.get_entertainment_income_sources()
     if not income_sources.is_empty():
         culture_list.add_child(_culture_group_header(tr("Income")))
@@ -973,7 +973,7 @@ func _update_culture_values() -> void:
         _clear_list(culture_list)
         _fill_culture_section()
         return
-    _update_happiness_ui()
+    _update_entertainment_title()
     for source in income_sources:
         var lbl: Label = culture_income_row_labels.get(str(source))
         if lbl != null and is_instance_valid(lbl):
@@ -1000,13 +1000,20 @@ func _culture_group_header(text: String, is_block := false) -> Label:
 # Refreshes the happiness label and the progress bar. During a celebration the bar shows the
 # frozen pool against the threshold while the label reports the celebration and its countdown.
 func _update_happiness_ui() -> void:
-    if culture_happiness_label == null or not is_instance_valid(culture_happiness_label):
+    if happiness_label == null or not is_instance_valid(happiness_label):
         return
+    var rates := CityData.get_happiness_source_rates()
+    var lines := PackedStringArray()
+    for source in rates:
+        var contribution := float(rates[source])
+        var sign_prefix := "+" if contribution > 0 else ""
+        lines.append(CULTURE_BULLET + tr(source) + ": " + sign_prefix + _format_flow_rate(contribution))
+    happiness_sources.text = "\n".join(lines)
     var amount := CityData.get_happiness_amount()
     var threshold := CityData.get_happiness_next_threshold()
     if CityData.is_celebration_active():
         var left := int(ceil(CityData.get_celebration_timer()))
-        culture_happiness_label.text = tr("Celebration! +50%% production — %ds left") % left
+        happiness_label.text = tr("Celebration! +50%% production — %ds left") % left
     else:
         var rate := CityData.get_happiness_rate_per_sec()
         var rate_text := "+0"
@@ -1014,11 +1021,11 @@ func _update_happiness_ui() -> void:
             rate_text = "+%s" % _format_flow_rate(rate)
         elif rate < 0.0:
             rate_text = "-%s" % _format_flow_rate(-rate)
-        culture_happiness_label.text = tr(": %d / %d (%s/sec)") % [
+        happiness_label.text = tr(": %d / %d (%s/sec)") % [
             int(round(amount)), int(round(threshold)), rate_text]
-    if culture_happiness_bar != null and is_instance_valid(culture_happiness_bar):
-        culture_happiness_bar.max_value = maxf(1.0, threshold)
-        culture_happiness_bar.value = clampf(amount, 0.0, threshold)
+    if happiness_bar != null and is_instance_valid(happiness_bar):
+        happiness_bar.max_value = maxf(1.0, threshold)
+        happiness_bar.value = clampf(amount, 0.0, threshold)
 
 # The display label of an entertainment source: the service rows carry a plain English key
 # (City, Citizens), while the entities carry a language-independent identifier (@bld:theater)
@@ -1032,7 +1039,6 @@ func _source_label(source: String) -> String:
 const CULTURE_BULLET := "• "
 # The icons that stand for the words "happiness" and "entertainment" in the culture section.
 const CULTURE_HAPPINESS_ICON := "happiness.png"
-const CULTURE_ENTERTAINMENT_ICON := "entertainment_product.png"
 # The inline size of these icons in the rows.
 const CULTURE_ICON_SIZE := 24
 
@@ -1069,7 +1075,7 @@ func _culture_flow_row(source: String, amount: float, is_income: bool) -> void:
 
 # Formats a flow rate as a whole number when it is one, otherwise with one decimal.
 func _format_flow_rate(value: float) -> String:
-    return str(int(round(value))) if is_equal_approx(value, round(value)) else "%.1f" % value
+    return str(int(round(value))) if is_equal_approx(value, round(value)) else str(snappedf(value, 0.001))
 
 # True when the stored rows show exactly the given sources (the same keys, regardless of order).
 func _same_source_keys(stored: Dictionary, fresh: Dictionary) -> bool:

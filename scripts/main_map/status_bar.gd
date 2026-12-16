@@ -246,9 +246,9 @@ func _set_happiness_icon(icon_name: String) -> void:
             _happiness_icon.texture = tex
             _happiness_icon.set_meta("icon_name", icon_name)
 
-# The rate with one decimal: "2.5". It matches the flow rows of the Resources tab.
+# Preserve fractional contributions such as +0.25 happiness.
 static func _fmt_flow_rate(rate: float) -> String:
-    return "%.1f" % (round(rate * 10.0) / 10.0)
+    return str(snappedf(rate, 0.001))
 
 # --- the breakdown tooltips --------------------------------------------------
 
@@ -399,11 +399,20 @@ func _get_flow_tooltip_snapshot() -> Dictionary:
             "income": income,
             "expense": {"Citizens": CityData.get_public_order_expense()},
         }
+    var gains := {}
+    var losses := {}
+    var rates := CityData.get_happiness_source_rates()
+    for source in rates:
+        var rate := float(rates[source])
+        if rate > 0:
+            gains[source] = rate
+        elif rate < 0:
+            losses[source] = -rate
     return {
         "title": tr("Happiness: %d / %d") % [int(round(CityData.get_happiness_amount())),
                 int(round(CityData.get_happiness_next_threshold()))],
-        "income": CityData.get_entertainment_income_sources().duplicate(true),
-        "expense": CityData.get_entertainment_expense_sources().duplicate(true),
+        "income": gains,
+        "expense": losses,
     }
 
 func _refresh_flow_tooltip() -> void:
