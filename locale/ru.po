@@ -14084,6 +14084,10 @@ msgid "-10% to the work cost of construction."
 msgstr "-10% к затратам труда на строительство."
 
 msgctxt "technologies.description"
+msgid "A written collection of laws defining offences, penalties and compensation for harm."
+msgstr "Письменное собрание законов, определяющих, что считается правонарушением, как за него наказывают и как возмещают причинённый ущерб."
+
+msgctxt "technologies.description"
 msgid "Adds one production slot to the [ref:buildings:animal_mill] and the [ref:buildings:water_mill].\n+10% to the production of the [ref:improvements:lumberjack_hut]."
 msgstr "Добавляет один производственный слот [ref:buildings:animal_mill|мельнице с тягой животных] и [ref:buildings:water_mill|водяной мельнице].\n+10% к производству [ref:improvements:lumberjack_hut|лесного лагеря]."
 
@@ -14560,6 +14564,10 @@ msgid "A market at the edge of the known world is not the end of trade. Merchant
 msgstr "Рынок на краю известного мира — ещё не конец торговли. Купцы, знавшие звёзды и груз судна, отправляли товары дальше последней дороги, в порты и дворы, которых не было ни на одной карте региона: сделка записывалась в книгу города, а не на его полях. Караван-сарай степи и счётные конторы муссонного побережья вели одну и ту же книгу."
 
 msgctxt "technologies.flavor"
+msgid "A neighbour's ox strays into a field. A borrowed measure of grain is never returned. A wall falls and kills the man who paid to have it built. The elders had settled such matters for generations, but one elder remembered the custom differently from the next. A law cut into stone outlived the men who made it. It told the injured what they were owed, the offender what he must pay, and the judge what had been decided before he took his seat."
+msgstr "Соседский вол забрёл на чужое поле. Взятую взаймы меру зерна так и не вернули. Стена обрушилась и убила того, кто заплатил за её возведение. Старейшины разбирали подобные дела из поколения в поколение, но каждый помнил обычай немного по-своему. Высеченный в камне закон переживал своих создателей. Пострадавшему он говорил, что тому причитается, виновному — чем придётся заплатить, а судье — что было решено ещё до того, как он занял своё место."
+
+msgctxt "technologies.flavor"
 msgid "A page cut in wood or cast in metal gives as many copies as the press can pull, and no copy argues with another. The woodblock came first in China, movable type followed there and in Korea, where the letters were cast in bronze; Gutenberg set the same idea in lead and gave it the screw press and paper. A scribe copies a book in a year, a workshop prints it in a season."
 msgstr "Страница, вырезанная на дереве или отлитая в металле, даёт столько оттисков, сколько вытянет пресс, и ни один оттиск не спорит с другим. Ксилография появилась первой в Китае, наборный шрифт — там же и в Корее, где литеры отливали из бронзы; Гутенберг отлил ту же мысль в свинце и соединил её с винтовым прессом и бумагой. Переписчик делает книгу за год, мастерская печатает её за сезон."
 
@@ -15034,6 +15042,10 @@ msgstr "Заводные механизмы"
 msgctxt "technologies.name"
 msgid "Coal Mining"
 msgstr "Добыча угля"
+
+msgctxt "technologies.name"
+msgid "Code of Laws"
+msgstr "Свод законов"
 
 msgctxt "technologies.name"
 msgid "Cog Wheel"
@@ -15862,3 +15874,20 @@ msgstr "Семейство местности"
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
 msgstr "Триггер славы"
+
+msgid "Public Order"
+msgstr "Правопорядок"
+
+msgid ": %s (%s/sec)"
+msgstr ": %s (%s/с)"
+
+msgid "%s  %s/s"
+msgstr "%s  %s/с"
+
+msgctxt "resources.name"
+msgid "Public Order"
+msgstr "Правопорядок"
+
+msgctxt "resources.description"
+msgid "The city maintains public order. Each citizen consumes a share of it."
+msgstr "Город поддерживает правопорядок. Каждый житель расходует часть этого запаса."

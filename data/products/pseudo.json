@@ -63,6 +63,15 @@
       "category": "other",
       "icon": "entertainment.png",
       "virtual": true
+    },
+    {
+      "id": "public_order",
+      "name": "Public Order",
+      "description": "The city maintains public order. Each citizen consumes a share of it.",
+      "type": "product",
+      "category": "other",
+      "icon": "public_order.png",
+      "virtual": true
     }
   ]
 }

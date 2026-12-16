@@ -521,6 +521,20 @@ var science_buildings_rate_per_sec: float = 0.0
 # Before the first tick — an empty dictionary (the tooltip shows only the base).
 var science_breakdown: Dictionary = {}
 
+var public_order_amount: float = 0.0
+
+func get_public_order_income() -> float:
+    return float(GameData.game_balance.get("public_order_base_growth", 10.0))
+
+func get_public_order_expense() -> float:
+    return total_population * float(GameData.game_balance.get("public_order_per_citizen", 0.5))
+
+func get_public_order_balance() -> float:
+    return get_public_order_income() - get_public_order_expense()
+
+func _tick_public_order() -> void:
+    public_order_amount = maxf(0.0, public_order_amount + get_public_order_balance())
+
 # --- THE ENTERTAINMENT (culture) ---
 # The culture of the city: a pool the citizens consume, shown on the tab "Resources" in the
 # section "Culture and entertainment". Unlike science, entertainment accumulates into a stored
@@ -638,6 +652,7 @@ func setup():
     research_science_accumulated = 0.0
     science_buildings_rate_per_sec = 0.0
     science_breakdown = {}
+    public_order_amount = 0.0
     entertainment_amount = 0.0
     entertainment_income_sources = {}
     entertainment_expense_sources = {}
@@ -2446,6 +2461,7 @@ func do_tick():
     # The pool and the flows are updated here, after the food and before the taxes, so the
     # citizen count is the one of this tick (the growth/decline shows up from the next tick).
     _tick_entertainment()
+    _tick_public_order()
     # The happiness of the city, converted from its sources (entertainment today). It runs
     # after the entertainment flows, so the balance of this tick feeds the pool.
     _tick_happiness()

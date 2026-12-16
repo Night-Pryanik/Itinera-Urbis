@@ -86,6 +86,10 @@ var planned_production_map: Dictionary = {}
 # is not the active one) and the list of its rows (filled in setup).
 var storage_section: Control = null
 var tamed_section: Control = null
+var order_section: VBoxContainer
+var order_total: Label
+var order_income: Label
+var order_expense: Label
 var culture_section: Control = null
 var storage_list: Node = null
 var tamed_list: Node = null
@@ -106,6 +110,7 @@ func setup(panel: Control, helpers: Node):
         return
     storage_section = panel.get_node_or_null("StorageSection")
     tamed_section = panel.get_node_or_null("TamedSection")
+    order_section = panel.get_node_or_null("OrderSection")
     culture_section = panel.get_node_or_null("CultureSection")
     storage_list = panel.get_node_or_null("StorageSection/ScrollContainer/StorageList")
     tamed_list = panel.get_node_or_null("TamedSection/ScrollContainer/TamedList")
@@ -114,6 +119,7 @@ func setup(panel: Control, helpers: Node):
         {"button": panel.get_node_or_null("SectionsBar/StorageButton"), "id": SECTION_STORAGE},
         {"button": panel.get_node_or_null("SectionsBar/TamedButton"), "id": SECTION_TAMED},
         {"button": panel.get_node_or_null("SectionsBar/CultureButton"), "id": SECTION_CULTURE},
+        {"button": panel.get_node_or_null("SectionsBar/OrderButton"), "id": "public_order"},
     ]
     _setup_section_icons()
     _connect_section_buttons()
@@ -124,6 +130,7 @@ func setup(panel: Control, helpers: Node):
 func _setup_section_icons() -> void:
     _set_button_icon(_button_of(SECTION_STORAGE), ICON_SECTION_STORAGE, 50)
     _set_button_icon(_button_of(SECTION_TAMED), ICON_SECTION_TAMED, 50)
+    _set_button_icon(_button_of("public_order"), "public_order.png", 50)
     _set_button_icon(_button_of(SECTION_CULTURE), ICON_SECTION_CULTURE, 50)
 
 func _set_button_icon(button: Button, icon_name: String, max_size: int) -> void:
@@ -160,6 +167,8 @@ func _switch_section(section_id: String) -> void:
         tamed_section.visible = section_id == SECTION_TAMED
     if culture_section != null and is_instance_valid(culture_section):
         culture_section.visible = section_id == SECTION_CULTURE
+    if order_section != null:
+        order_section.visible = section_id == "public_order"
     _update_section_buttons()
 
 func _on_section_pressed(section_id: String) -> void:
@@ -324,6 +333,7 @@ func refresh():
     _fill_tamed_section()
     _fill_storage_section()
     _fill_culture_section()
+    _fill_order_section()
     # The highlight of the buttons of the sections is a per-node override, so a rebuild of the
     # column re-asserts it together with the rows; on a change of the palette it is the only
     # thing that has to change there.
@@ -579,6 +589,7 @@ func update_values():
     # The culture section shows the live amounts and flows, so it is refreshed on every value
     # update too; its rows are updated in place (their composition is stable).
     _update_culture_values()
+    _update_order_values()
 
 # Updates the values of the rows that are already on the screen. Returns false when the
 # composition of the list has changed — the rows have to be rebuilt then.
@@ -855,6 +866,30 @@ func get_production_rates() -> Dictionary:
 
 func get_consumption_rates() -> Dictionary:
     return consumption_rates
+
+func _fill_order_section() -> void:
+    if order_section == null:
+        return
+    _clear_list(order_section)
+    order_total = _culture_group_header("", true)
+    order_income = Label.new()
+    order_expense = Label.new()
+    order_section.add_child(order_total)
+    order_section.add_child(_culture_group_header(tr("Income")))
+    order_section.add_child(order_income)
+    order_section.add_child(_culture_group_header(tr("Expense")))
+    order_section.add_child(order_expense)
+    _update_order_values()
+
+func _update_order_values() -> void:
+    if not is_instance_valid(order_total):
+        return
+    var rate := CityData.get_public_order_balance()
+    order_total.text = tr("Public Order") + tr(": %s (%s/sec)") % [
+            _format_flow_rate(CityData.public_order_amount),
+            ("+" if rate > 0 else "") + _format_flow_rate(rate)]
+    order_income.text = CULTURE_BULLET + tr("City") + ": +" + _format_flow_rate(CityData.get_public_order_income())
+    order_expense.text = CULTURE_BULLET + tr("Citizens") + ": -" + _format_flow_rate(CityData.get_public_order_expense())
 
 # --- The section "Culture and entertainment" ---
 

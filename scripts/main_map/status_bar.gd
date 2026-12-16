@@ -109,6 +109,9 @@ func _build_ui() -> void:
     _build_population_segment(segments_box)
     _build_treasury_segment(segments_box)
     _build_happiness_segment(segments_box)
+    var order := _make_segment("public_order", "public_order.png", false)
+    order.tooltip_text = tr("Public Order")
+    segments_box.add_child(order)
     _build_health_segment(segments_box)
     _build_tooltip_panels()
 
@@ -212,6 +215,11 @@ func update_happiness() -> void:
         return
     if CityData == null:
         return
+    var order_label: Label = _value_labels.get("public_order")
+    if order_label != null:
+        var balance := CityData.get_public_order_balance()
+        order_label.text = tr("%s  %s/s") % [str(CityData.public_order_amount),
+                ("+" if balance > 0 else "") + _fmt_flow_rate(balance)]
     var amount := CityData.get_happiness_amount()
     if CityData.is_celebration_active():
         var left := int(ceil(CityData.get_celebration_timer()))
@@ -475,7 +483,7 @@ func _on_segment_clicked(seg_key: String) -> void:
         return
     if main_map.has_method("is_city_ui_visible") and main_map.is_city_ui_visible():
         return
-    if seg_key == SEG_HAPPINESS or seg_key == SEG_HEALTH:
+    if seg_key == SEG_HAPPINESS or seg_key == SEG_HEALTH or seg_key == "public_order":
         if main_map.has_method("open_city_resources"):
             main_map.open_city_resources()
     else:
