@@ -19,10 +19,10 @@
 [ext_resource type="Script" uid="uid://bcysm6it5igvq" path="res://scripts/town_manager.gd" id="16_twnmgr"]
 [ext_resource type="PackedScene" uid="uid://k2vtownujaab" path="res://scenes/TownUI.tscn" id="17_twnui"]
 [ext_resource type="Script" uid="uid://1b62pk8bfd16" path="res://scripts/unread_dot.gd" id="18_unread"]
-[ext_resource type="Script" path="res://scripts/fps_counter.gd" id="19_fpscnt"]
-[ext_resource type="Script" path="res://scripts/map_highlight_layer.gd" id="20_hilayer"]
-[ext_resource type="Script" path="res://scripts/improvement_state_layer.gd" id="21_implayer"]
-[ext_resource type="Script" path="res://scripts/main_map/status_bar.gd" id="22_statusbar"]
+[ext_resource type="Script" uid="uid://bnvy0brr67w4b" path="res://scripts/fps_counter.gd" id="19_fpscnt"]
+[ext_resource type="Script" uid="uid://b84b1x7icm4tb" path="res://scripts/map_highlight_layer.gd" id="20_hilayer"]
+[ext_resource type="Script" uid="uid://cx86evrdbwbx3" path="res://scripts/improvement_state_layer.gd" id="21_implayer"]
+[ext_resource type="Script" uid="uid://blyd7e6hhjlsp" path="res://scripts/main_map/status_bar.gd" id="22_statusbar"]
 
 [node name="MainMap" type="Node2D" unique_id=1469125025]
 script = ExtResource("1_5hgy3")
@@ -30,7 +30,7 @@ script = ExtResource("1_5hgy3")
 [node name="MapRenderer" type="Node2D" parent="." unique_id=1095572482]
 script = ExtResource("6_82ayj")
 
-[node name="ImprovementStateLayer" type="Node2D" parent="MapRenderer"]
+[node name="ImprovementStateLayer" type="Node2D" parent="MapRenderer" unique_id=316153529]
 script = ExtResource("21_implayer")
 
 [node name="HighlightLayer" type="Node2D" parent="MapRenderer" unique_id=1095572484]
@@ -99,12 +99,13 @@ script = ExtResource("18_unread")
 layer = 0
 
 [node name="TopRightPanel" type="Panel" parent="TopRightLayer" unique_id=2000000003]
+anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 36.0
 mouse_filter = 2
 script = ExtResource("22_statusbar")
 
-[node name="StatusBarBox" type="HBoxContainer" parent="TopRightLayer/TopRightPanel"]
+[node name="StatusBarBox" type="HBoxContainer" parent="TopRightLayer/TopRightPanel" unique_id=1903758580]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -115,19 +116,19 @@ offset_right = -6.0
 offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 8
 mouse_filter = 2
+theme_override_constants/separation = 8
 
-[node name="SegmentsBox" type="HBoxContainer" parent="TopRightLayer/TopRightPanel/StatusBarBox"]
+[node name="SegmentsBox" type="HBoxContainer" parent="TopRightLayer/TopRightPanel/StatusBarBox" unique_id=716873414]
 layout_mode = 2
 size_flags_vertical = 4
 
-[node name="Spacer" type="Control" parent="TopRightLayer/TopRightPanel/StatusBarBox"]
+[node name="Spacer" type="Control" parent="TopRightLayer/TopRightPanel/StatusBarBox" unique_id=753952788]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="TopRightBox" type="HBoxContainer" parent="TopRightLayer/TopRightPanel/StatusBarBox"]
+[node name="TopRightBox" type="HBoxContainer" parent="TopRightLayer/TopRightPanel/StatusBarBox" unique_id=763010079]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 4
@@ -146,7 +147,7 @@ size_flags_vertical = 4
 tooltip_text = "Stop the simulation. Your actions are queued until you resume it (SPACE)"
 expand_icon = true
 
-[node name="FpsLabel" type="Label" parent="TopRightLayer/TopRightPanel/StatusBarBox/TopRightBox"]
+[node name="FpsLabel" type="Label" parent="TopRightLayer/TopRightPanel/StatusBarBox/TopRightBox" unique_id=796508940]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -213,25 +214,22 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("13_dbgmgr")
 
-[node name="ControlPanelLayer" type="CanvasLayer" parent="."]
+[node name="ControlPanelLayer" type="CanvasLayer" parent="." unique_id=2027605607]
 layer = 0
 
-; The height is a share of the window (about 23%, the old 176 units of a 768-unit canvas).
-; A fixed number of canvas units grew with the interface scale and covered half the map.
 [node name="ControlPanel" type="Panel" parent="ControlPanelLayer" unique_id=2061907302]
+anchors_preset = -1
 anchor_top = 0.77
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 0.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_type_variation = &"SurfaceVeil"
 script = ExtResource("15_ctrlpanel")
 
-; The three columns of the panel divide it by anchors so that they keep their proportions when
-; a larger interface scale shrinks the logical canvas (see scripts/ui_scale.gd).
 [node name="SepInfoPreview" type="ColorRect" parent="ControlPanelLayer/ControlPanel" unique_id=736594410]
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.3
 anchor_right = 0.3
 anchor_bottom = 1.0
@@ -243,6 +241,7 @@ color = Color(0.54902, 0.54902, 0.54902, 1)
 
 [node name="SepPreviewActions" type="ColorRect" parent="ControlPanelLayer/ControlPanel" unique_id=1909537324]
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.7
 anchor_right = 0.7
 anchor_bottom = 1.0
@@ -254,13 +253,13 @@ color = Color(0.54902, 0.54902, 0.54902, 1)
 
 [node name="PreviewContainer" type="VBoxContainer" parent="ControlPanelLayer/ControlPanel" unique_id=2061907310]
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.3
 anchor_right = 0.7
 anchor_bottom = 1.0
 offset_left = 10.0
 offset_top = 6.0
 offset_right = -10.0
-offset_bottom = 0.0
 grow_horizontal = 2
 theme_override_constants/separation = 4
 
@@ -273,7 +272,7 @@ layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="PreviewMargin" type="MarginContainer" parent="ControlPanelLayer/ControlPanel/PreviewContainer/PreviewScroll"]
+[node name="PreviewMargin" type="MarginContainer" parent="ControlPanelLayer/ControlPanel/PreviewContainer/PreviewScroll" unique_id=455490817]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 8
@@ -285,6 +284,7 @@ theme_override_constants/separation = 4
 
 [node name="InfoVBox" type="VBoxContainer" parent="ControlPanelLayer/ControlPanel" unique_id=2061907305]
 layout_mode = 1
+anchors_preset = -1
 anchor_right = 0.3
 anchor_bottom = 1.0
 offset_left = 8.0
@@ -314,6 +314,7 @@ layout_mode = 2
 
 [node name="ActionsVBox" type="VBoxContainer" parent="ControlPanelLayer/ControlPanel" unique_id=2061907308]
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.7
 anchor_right = 1.0
 anchor_bottom = 1.0

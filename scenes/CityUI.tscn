@@ -108,6 +108,7 @@ tooltip_text = "Encyclopedia"
 
 [node name="TopFoodLabel" type="HBoxContainer" parent="TabBarPanel" unique_id=1528058809]
 layout_mode = 1
+anchors_preset = 10
 anchor_right = 1.0
 offset_left = 300.0
 offset_top = 8.0
@@ -117,12 +118,10 @@ theme_override_constants/separation = 8
 
 [node name="FoodLabel" type="Label" parent="TabBarPanel/TopFoodLabel" unique_id=1528058810]
 layout_mode = 2
-size_flags_vertical = 4
 text = "Food: 0"
 
 [node name="PopLabel" type="Label" parent="TabBarPanel/TopFoodLabel" unique_id=1528058811]
 layout_mode = 2
-size_flags_vertical = 4
 text = "Population: 1"
 
 [node name="TreasuryLabel" type="RichTextLabel" parent="TabBarPanel/TopFoodLabel" unique_id=1528058812]
@@ -328,7 +327,7 @@ grow_vertical = 2
 
 [node name="InternalPlate" type="PanelContainer" parent="ContentPanel/TradePanel/Split" unique_id=1900000230]
 layout_mode = 1
-anchors_preset = 9
+anchors_preset = -1
 anchor_right = 0.5
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -356,7 +355,7 @@ theme_override_constants/separation = 6
 
 [node name="ExternalPlate" type="PanelContainer" parent="ContentPanel/TradePanel/Split" unique_id=1900000231]
 layout_mode = 1
-anchors_preset = 11
+anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -665,7 +664,6 @@ grow_vertical = 2
 
 [node name="BackButton" type="Button" parent="ContentPanel/EncyclopediaPanel" unique_id=1900000818]
 layout_mode = 1
-anchors_preset = 0
 offset_left = 4.0
 offset_top = 6.0
 offset_right = 84.0
@@ -713,7 +711,6 @@ theme_override_constants/separation = 6
 [node name="TitleLabel" type="Label" parent="ContentPanel/EncyclopediaPanel/Body/EntitiesColumn" unique_id=1900000810]
 layout_mode = 2
 text = "Resources"
-mouse_filter = 2
 
 [node name="ScrollContainer" type="ScrollContainer" parent="ContentPanel/EncyclopediaPanel/Body/EntitiesColumn" unique_id=1900000811]
 layout_mode = 2
@@ -734,17 +731,16 @@ theme_override_constants/separation = 12
 [node name="Icon" type="TextureRect" parent="ContentPanel/EncyclopediaPanel/Body/DetailColumn" unique_id=1900000814]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
-expand_mode = 1
-stretch_mode = 3
 size_flags_horizontal = 4
 mouse_filter = 2
+expand_mode = 1
+stretch_mode = 3
 
 [node name="NameLabel" type="Label" parent="ContentPanel/EncyclopediaPanel/Body/DetailColumn" unique_id=1900000815]
 layout_mode = 2
 size_flags_horizontal = 3
 horizontal_alignment = 1
 autowrap_mode = 3
-mouse_filter = 2
 
 [node name="DescriptionScroll" type="ScrollContainer" parent="ContentPanel/EncyclopediaPanel/Body/DetailColumn" unique_id=1900000816]
 layout_mode = 2

@@ -1,13 +1,14 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://cah6rxqs47gp5"]
 
-[ext_resource type="Script" path="res://scripts/journal_ui.gd" id="1_jrnl"]
-[ext_resource type="Script" path="res://scripts/scrim.gd" id="2_scrim"]
+[ext_resource type="Script" uid="uid://bqtrli5rn5gat" path="res://scripts/journal_ui.gd" id="1_jrnl"]
+[ext_resource type="Script" uid="uid://b3amalopv3h1t" path="res://scripts/scrim.gd" id="2_scrim"]
 
-[node name="Journal" type="Control"]
-layout_mode = 1
+[node name="Journal" type="Control" unique_id=1359469800]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_jrnl")
 
-[node name="Backdrop" type="ColorRect" parent="."]
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1581684138]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,7 +18,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("2_scrim")
 
-[node name="WindowPanel" type="Panel" parent="."]
+[node name="WindowPanel" type="Panel" parent="." unique_id=1295914476]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -32,7 +33,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_type_variation = &"SurfaceWindow"
 
-[node name="Margin" type="MarginContainer" parent="WindowPanel"]
+[node name="Margin" type="MarginContainer" parent="WindowPanel" unique_id=1059565634]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -44,55 +45,54 @@ theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBox" type="VBoxContainer" parent="WindowPanel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="WindowPanel/Margin" unique_id=1838020692]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Header" type="HBoxContainer" parent="WindowPanel/Margin/VBox"]
+[node name="Header" type="HBoxContainer" parent="WindowPanel/Margin/VBox" unique_id=1509216571]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="TitleLabel" type="Label" parent="WindowPanel/Margin/VBox/Header"]
+[node name="TitleLabel" type="Label" parent="WindowPanel/Margin/VBox/Header" unique_id=1456301380]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 4
-text = "Journal"
 theme_override_font_sizes/font_size = 24
+text = "Journal"
 
-[node name="MarkAllButton" type="Button" parent="WindowPanel/Margin/VBox/Header"]
+[node name="MarkAllButton" type="Button" parent="WindowPanel/Margin/VBox/Header" unique_id=959738830]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 size_flags_vertical = 4
 tooltip_text = "Mark all messages as read"
 expand_icon = true
 
-[node name="ClearAllButton" type="Button" parent="WindowPanel/Margin/VBox/Header"]
+[node name="ClearAllButton" type="Button" parent="WindowPanel/Margin/VBox/Header" unique_id=396014233]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 size_flags_vertical = 4
 tooltip_text = "Delete all messages"
 expand_icon = true
 
-[node name="CloseButton" type="Button" parent="WindowPanel/Margin/VBox/Header"]
+[node name="CloseButton" type="Button" parent="WindowPanel/Margin/VBox/Header" unique_id=1819649955]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 size_flags_vertical = 4
 tooltip_text = "Close the journal (ESC)"
 expand_icon = true
 
-[node name="EmptyLabel" type="Label" parent="WindowPanel/Margin/VBox"]
+[node name="EmptyLabel" type="Label" parent="WindowPanel/Margin/VBox" unique_id=2091631613]
 visible = false
 layout_mode = 2
+theme_type_variation = &"MutedLabel"
 text = "No messages yet."
 autowrap_mode = 3
-theme_type_variation = &"MutedLabel"
 
-[node name="Scroll" type="ScrollContainer" parent="WindowPanel/Margin/VBox"]
+[node name="Scroll" type="ScrollContainer" parent="WindowPanel/Margin/VBox" unique_id=815097281]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="List" type="VBoxContainer" parent="WindowPanel/Margin/VBox/Scroll"]
+[node name="List" type="VBoxContainer" parent="WindowPanel/Margin/VBox/Scroll" unique_id=1572471080]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8

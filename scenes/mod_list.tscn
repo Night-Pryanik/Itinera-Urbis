@@ -1,34 +1,34 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://b2xs5gpcl22up"]
 
-[ext_resource type="Script" path="res://scripts/mod_list.gd" id="1_ml"]
+[ext_resource type="Script" uid="uid://cw84bkx4xry1u" path="res://scripts/mod_list.gd" id="1_ml"]
 
-[node name="ModList" type="VBoxContainer"]
+[node name="ModList" type="VBoxContainer" unique_id=25231960]
 custom_minimum_size = Vector2(860, 0)
 theme_override_constants/separation = 8
 script = ExtResource("1_ml")
 
-[node name="HintLabel" type="Label" parent="."]
+[node name="HintLabel" type="Label" parent="." unique_id=1814018956]
 layout_mode = 2
-text = "Choose the mods for this game. Each save keeps its own set."
 theme_type_variation = &"MutedLabel"
+text = "Choose the mods for this game. Each save keeps its own set."
 
-[node name="Panes" type="HBoxContainer" parent="."]
+[node name="Panes" type="HBoxContainer" parent="." unique_id=501344649]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 12
 
-[node name="AvailablePane" type="VBoxContainer" parent="Panes"]
+[node name="AvailablePane" type="VBoxContainer" parent="Panes" unique_id=1539750990]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 1.2
 theme_override_constants/separation = 4
 
-[node name="Title" type="Label" parent="Panes/AvailablePane"]
+[node name="Title" type="Label" parent="Panes/AvailablePane" unique_id=306026123]
 layout_mode = 2
 theme_type_variation = &"SectionHeading"
 text = "Available mods"
 
-[node name="Hint" type="Label" parent="Panes/AvailablePane"]
+[node name="Hint" type="Label" parent="Panes/AvailablePane" unique_id=1986717752]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
@@ -36,13 +36,13 @@ theme_override_font_sizes/font_size = 12
 text = "Check a mod to add it to the game."
 autowrap_mode = 3
 
-[node name="ScrollArea" type="Control" parent="Panes/AvailablePane"]
-clip_contents = true
+[node name="ScrollArea" type="Control" parent="Panes/AvailablePane" unique_id=2039577813]
 custom_minimum_size = Vector2(0, 300)
+clip_contents = true
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Frame" type="Panel" parent="Panes/AvailablePane/ScrollArea"]
+[node name="Frame" type="Panel" parent="Panes/AvailablePane/ScrollArea" unique_id=782753291]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -52,7 +52,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme_type_variation = &"SurfaceInset"
 
-[node name="Scroll" type="ScrollContainer" parent="Panes/AvailablePane/ScrollArea"]
+[node name="Scroll" type="ScrollContainer" parent="Panes/AvailablePane/ScrollArea" unique_id=2068567743]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -66,22 +66,22 @@ grow_vertical = 2
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
-[node name="List" type="VBoxContainer" parent="Panes/AvailablePane/ScrollArea/Scroll"]
+[node name="List" type="VBoxContainer" parent="Panes/AvailablePane/ScrollArea/Scroll" unique_id=885446324]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 6
 
-[node name="SelectedPane" type="VBoxContainer" parent="Panes"]
+[node name="SelectedPane" type="VBoxContainer" parent="Panes" unique_id=1752967149]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="Title" type="Label" parent="Panes/SelectedPane"]
+[node name="Title" type="Label" parent="Panes/SelectedPane" unique_id=99585256]
 layout_mode = 2
 theme_type_variation = &"SectionHeading"
 text = "Load order"
 
-[node name="Hint" type="Label" parent="Panes/SelectedPane"]
+[node name="Hint" type="Label" parent="Panes/SelectedPane" unique_id=1243478308]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
@@ -89,19 +89,19 @@ theme_override_font_sizes/font_size = 12
 text = "A mod lower in the list overrides the mods above it."
 autowrap_mode = 3
 
-[node name="Body" type="HBoxContainer" parent="Panes/SelectedPane"]
+[node name="Body" type="HBoxContainer" parent="Panes/SelectedPane" unique_id=1949588430]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 6
 
-[node name="ScrollArea" type="Control" parent="Panes/SelectedPane/Body"]
-clip_contents = true
+[node name="ScrollArea" type="Control" parent="Panes/SelectedPane/Body" unique_id=513088225]
 custom_minimum_size = Vector2(0, 300)
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Frame" type="Panel" parent="Panes/SelectedPane/Body/ScrollArea"]
+[node name="Frame" type="Panel" parent="Panes/SelectedPane/Body/ScrollArea" unique_id=1610098078]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -111,7 +111,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme_type_variation = &"SurfaceInset"
 
-[node name="Scroll" type="ScrollContainer" parent="Panes/SelectedPane/Body/ScrollArea"]
+[node name="Scroll" type="ScrollContainer" parent="Panes/SelectedPane/Body/ScrollArea" unique_id=438291048]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -125,44 +125,43 @@ grow_vertical = 2
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
-[node name="OrderList" type="VBoxContainer" parent="Panes/SelectedPane/Body/ScrollArea/Scroll"]
+[node name="OrderList" type="VBoxContainer" parent="Panes/SelectedPane/Body/ScrollArea/Scroll" unique_id=890751386]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="OrderButtons" type="VBoxContainer" parent="Panes/SelectedPane/Body"]
+[node name="OrderButtons" type="VBoxContainer" parent="Panes/SelectedPane/Body" unique_id=1311636136]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="UpButton" type="Button" parent="Panes/SelectedPane/Body/OrderButtons"]
+[node name="UpButton" type="Button" parent="Panes/SelectedPane/Body/OrderButtons" unique_id=163103119]
 custom_minimum_size = Vector2(72, 30)
 layout_mode = 2
 tooltip_text = "Move the mod up"
 text = "Up"
 
-[node name="DownButton" type="Button" parent="Panes/SelectedPane/Body/OrderButtons"]
+[node name="DownButton" type="Button" parent="Panes/SelectedPane/Body/OrderButtons" unique_id=971921067]
 custom_minimum_size = Vector2(72, 30)
 layout_mode = 2
 tooltip_text = "Move the mod down"
 text = "Down"
 
-[node name="Spacer" type="Control" parent="Panes/SelectedPane/Body/OrderButtons"]
+[node name="Spacer" type="Control" parent="Panes/SelectedPane/Body/OrderButtons" unique_id=2145191354]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ProblemsPanel" type="PanelContainer" parent="."]
+[node name="ProblemsPanel" type="PanelContainer" parent="." unique_id=1061743520]
 visible = false
 layout_mode = 2
 theme_type_variation = &"SurfaceProblem"
 
-[node name="ProblemsMargin" type="MarginContainer" parent="ProblemsPanel"]
+[node name="ProblemsMargin" type="MarginContainer" parent="ProblemsPanel" unique_id=441939958]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 6
 
-[node name="ProblemsLabel" type="Label" parent="ProblemsPanel/ProblemsMargin"]
+[node name="ProblemsLabel" type="Label" parent="ProblemsPanel/ProblemsMargin" unique_id=1539627098]
 layout_mode = 2
-text = ""
 autowrap_mode = 3

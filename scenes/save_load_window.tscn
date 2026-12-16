@@ -1,13 +1,13 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://cxmhno3qctbws"]
 
-[ext_resource type="Script" path="res://scripts/save_load_window.gd" id="1_slw"]
-[ext_resource type="Script" path="res://scripts/scrim.gd" id="2_scrim"]
+[ext_resource type="Script" uid="uid://bll5hem02j4u7" path="res://scripts/save_load_window.gd" id="1_slw"]
+[ext_resource type="Script" uid="uid://b3amalopv3h1t" path="res://scripts/scrim.gd" id="2_scrim"]
 
-[node name="SaveLoadWindow" type="CanvasLayer"]
+[node name="SaveLoadWindow" type="CanvasLayer" unique_id=610652080]
 layer = 10
 script = ExtResource("1_slw")
 
-[node name="Root" type="Control" parent="."]
+[node name="Root" type="Control" parent="." unique_id=1515306361]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,7 +15,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Backdrop" type="ColorRect" parent="Root"]
+[node name="Backdrop" type="ColorRect" parent="Root" unique_id=1208194015]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,7 +24,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_scrim")
 
-[node name="WindowPanel" type="Panel" parent="Root"]
+[node name="WindowPanel" type="Panel" parent="Root" unique_id=1491608550]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -39,7 +39,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_type_variation = &"SurfaceWindow"
 
-[node name="Margin" type="MarginContainer" parent="Root/WindowPanel"]
+[node name="Margin" type="MarginContainer" parent="Root/WindowPanel" unique_id=985780491]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -51,71 +51,69 @@ theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBox" type="VBoxContainer" parent="Root/WindowPanel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="Root/WindowPanel/Margin" unique_id=634862240]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Header" type="HBoxContainer" parent="Root/WindowPanel/Margin/VBox"]
+[node name="Header" type="HBoxContainer" parent="Root/WindowPanel/Margin/VBox" unique_id=1439823761]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="TitleLabel" type="Label" parent="Root/WindowPanel/Margin/VBox/Header"]
+[node name="TitleLabel" type="Label" parent="Root/WindowPanel/Margin/VBox/Header" unique_id=1367427135]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 4
-text = "Save game"
 theme_override_font_sizes/font_size = 24
+text = "Save game"
 
-[node name="CloseButton" type="Button" parent="Root/WindowPanel/Margin/VBox/Header"]
+[node name="CloseButton" type="Button" parent="Root/WindowPanel/Margin/VBox/Header" unique_id=1369602264]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 size_flags_vertical = 4
 tooltip_text = "Close (ESC)"
 expand_icon = true
 
-[node name="NameRow" type="HBoxContainer" parent="Root/WindowPanel/Margin/VBox"]
+[node name="NameRow" type="HBoxContainer" parent="Root/WindowPanel/Margin/VBox" unique_id=553265540]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="NameLabel" type="Label" parent="Root/WindowPanel/Margin/VBox/NameRow"]
+[node name="NameLabel" type="Label" parent="Root/WindowPanel/Margin/VBox/NameRow" unique_id=316757584]
 layout_mode = 2
-size_flags_vertical = 4
 text = "Save name"
 
-[node name="NameEdit" type="LineEdit" parent="Root/WindowPanel/Margin/VBox/NameRow"]
+[node name="NameEdit" type="LineEdit" parent="Root/WindowPanel/Margin/VBox/NameRow" unique_id=2027666382]
 layout_mode = 2
 size_flags_horizontal = 3
 select_all_on_focus = true
 
-[node name="EmptyLabel" type="Label" parent="Root/WindowPanel/Margin/VBox"]
+[node name="EmptyLabel" type="Label" parent="Root/WindowPanel/Margin/VBox" unique_id=231746642]
 visible = false
 layout_mode = 2
+theme_type_variation = &"MutedLabel"
 text = "No saved games."
 autowrap_mode = 3
-theme_type_variation = &"MutedLabel"
 
-[node name="Scroll" type="ScrollContainer" parent="Root/WindowPanel/Margin/VBox"]
+[node name="Scroll" type="ScrollContainer" parent="Root/WindowPanel/Margin/VBox" unique_id=1077821433]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
-[node name="List" type="VBoxContainer" parent="Root/WindowPanel/Margin/VBox/Scroll"]
+[node name="List" type="VBoxContainer" parent="Root/WindowPanel/Margin/VBox/Scroll" unique_id=627581688]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 6
 
-[node name="Buttons" type="HBoxContainer" parent="Root/WindowPanel/Margin/VBox"]
+[node name="Buttons" type="HBoxContainer" parent="Root/WindowPanel/Margin/VBox" unique_id=194656010]
 layout_mode = 2
-alignment = 2
 theme_override_constants/separation = 8
+alignment = 2
 
-[node name="CancelButton" type="Button" parent="Root/WindowPanel/Margin/VBox/Buttons"]
+[node name="CancelButton" type="Button" parent="Root/WindowPanel/Margin/VBox/Buttons" unique_id=1567241208]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "Cancel"
 
-[node name="AcceptButton" type="Button" parent="Root/WindowPanel/Margin/VBox/Buttons"]
+[node name="AcceptButton" type="Button" parent="Root/WindowPanel/Margin/VBox/Buttons" unique_id=830587371]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "Save"

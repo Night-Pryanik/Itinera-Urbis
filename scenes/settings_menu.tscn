@@ -13,7 +13,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_05p07")
 
-[node name="Background" type="Panel" parent="."]
+[node name="Background" type="Panel" parent="." unique_id=973618628]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -35,33 +35,33 @@ current_tab = 0
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="Scroll" type="ScrollContainer" parent="TabContainer/Игра"]
+[node name="Scroll" type="ScrollContainer" parent="TabContainer/Игра" unique_id=448856416]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-horizontal_scroll_mode = 0
 follow_focus = true
+horizontal_scroll_mode = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Игра/Scroll" unique_id=871000001]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="LanguageLabel" type="Label" parent="TabContainer/Игра/Scroll/VBoxContainer"]
+[node name="LanguageLabel" type="Label" parent="TabContainer/Игра/Scroll/VBoxContainer" unique_id=651686075]
 layout_mode = 2
 theme_type_variation = &"SectionHeading"
 text = "Language"
 
-[node name="LanguageHint" type="Label" parent="TabContainer/Игра/Scroll/VBoxContainer"]
+[node name="LanguageHint" type="Label" parent="TabContainer/Игра/Scroll/VBoxContainer" unique_id=1427263031]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Language of the interface and of the game data. The option \"System Language\" follows the language of your operating system."
 autowrap_mode = 3
 
-[node name="LanguageOptionButton" type="OptionButton" parent="TabContainer/Игра/Scroll/VBoxContainer"]
+[node name="LanguageOptionButton" type="OptionButton" parent="TabContainer/Игра/Scroll/VBoxContainer" unique_id=1837742916]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="TabContainer/Игра/Scroll/VBoxContainer" unique_id=871000002]
@@ -83,7 +83,6 @@ custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
 min_value = 1.0
 max_value = 5.0
-step = 1.0
 value = 1.0
 
 [node name="ResourceDisplayIntervalValueLabel" type="Label" parent="TabContainer/Игра/Scroll/VBoxContainer/HBoxContainer" unique_id=871000006]
@@ -96,75 +95,75 @@ visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="Scroll" type="ScrollContainer" parent="TabContainer/Видео"]
+[node name="Scroll" type="ScrollContainer" parent="TabContainer/Видео" unique_id=1293581809]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-horizontal_scroll_mode = 0
 follow_focus = true
+horizontal_scroll_mode = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Видео/Scroll"]
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Видео/Scroll" unique_id=2030803607]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="ResolutionLabel" type="Label" parent="TabContainer/Видео/Scroll/VBoxContainer"]
+[node name="ResolutionLabel" type="Label" parent="TabContainer/Видео/Scroll/VBoxContainer" unique_id=1243413208]
 layout_mode = 2
 theme_type_variation = &"SectionHeading"
 text = "Resolution"
 
-[node name="ResolutionHint" type="Label" parent="TabContainer/Видео/Scroll/VBoxContainer"]
+[node name="ResolutionHint" type="Label" parent="TabContainer/Видео/Scroll/VBoxContainer" unique_id=1300505037]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "The size applies to windowed mode. Fullscreen and maximized windows use the monitor resolution."
 autowrap_mode = 3
 
-[node name="ResolutionOptionButton" type="OptionButton" parent="TabContainer/Видео/Scroll/VBoxContainer"]
+[node name="ResolutionOptionButton" type="OptionButton" parent="TabContainer/Видео/Scroll/VBoxContainer" unique_id=1782499035]
 layout_mode = 2
 
-[node name="WindowModeLabel" type="Label" parent="TabContainer/Видео/Scroll/VBoxContainer"]
+[node name="WindowModeLabel" type="Label" parent="TabContainer/Видео/Scroll/VBoxContainer" unique_id=799490901]
 layout_mode = 2
 theme_type_variation = &"SectionHeading"
 text = "Window mode"
 
-[node name="WindowModeHint" type="Label" parent="TabContainer/Видео/Scroll/VBoxContainer"]
+[node name="WindowModeHint" type="Label" parent="TabContainer/Видео/Scroll/VBoxContainer" unique_id=1219949643]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Fullscreen without a border uses the whole monitor. Windowed mode uses the resolution above."
 autowrap_mode = 3
 
-[node name="WindowModeOptionButton" type="OptionButton" parent="TabContainer/Видео/Scroll/VBoxContainer"]
+[node name="WindowModeOptionButton" type="OptionButton" parent="TabContainer/Видео/Scroll/VBoxContainer" unique_id=2099705007]
 layout_mode = 2
 
-[node name="VsyncLabel" type="Label" parent="TabContainer/Видео/Scroll/VBoxContainer"]
+[node name="VsyncLabel" type="Label" parent="TabContainer/Видео/Scroll/VBoxContainer" unique_id=1924539547]
 layout_mode = 2
 theme_type_variation = &"SectionHeading"
 text = "Vertical synchronization"
 
-[node name="VsyncHint" type="Label" parent="TabContainer/Видео/Scroll/VBoxContainer"]
+[node name="VsyncHint" type="Label" parent="TabContainer/Видео/Scroll/VBoxContainer" unique_id=1299276991]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Matches the frames to the refresh rate of the monitor. Adaptive and mailbox modes depend on the driver and fall back when unsupported."
 autowrap_mode = 3
 
-[node name="VsyncOptionButton" type="OptionButton" parent="TabContainer/Видео/Scroll/VBoxContainer"]
+[node name="VsyncOptionButton" type="OptionButton" parent="TabContainer/Видео/Scroll/VBoxContainer" unique_id=553850696]
 layout_mode = 2
 
-[node name="FpsLimitLabel" type="Label" parent="TabContainer/Видео/Scroll/VBoxContainer"]
+[node name="FpsLimitLabel" type="Label" parent="TabContainer/Видео/Scroll/VBoxContainer" unique_id=476235409]
 layout_mode = 2
 theme_type_variation = &"SectionHeading"
 text = "Frame rate limit"
 
-[node name="FpsLimitHint" type="Label" parent="TabContainer/Видео/Scroll/VBoxContainer"]
+[node name="FpsLimitHint" type="Label" parent="TabContainer/Видео/Scroll/VBoxContainer" unique_id=1722107945]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "No limit lets the game run as fast as it can. Vertical synchronization can cap the frame rate as well."
 autowrap_mode = 3
 
-[node name="FpsLimitOptionButton" type="OptionButton" parent="TabContainer/Видео/Scroll/VBoxContainer"]
+[node name="FpsLimitOptionButton" type="OptionButton" parent="TabContainer/Видео/Scroll/VBoxContainer" unique_id=751943112]
 layout_mode = 2
 
 [node name="Аудио" type="Control" parent="TabContainer" unique_id=240359690]
@@ -177,36 +176,36 @@ visible = false
 layout_mode = 2
 metadata/_tab_index = 3
 
-[node name="Scroll" type="ScrollContainer" parent="TabContainer/Интерфейс"]
+[node name="Scroll" type="ScrollContainer" parent="TabContainer/Интерфейс" unique_id=1659228689]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-horizontal_scroll_mode = 0
 follow_focus = true
+horizontal_scroll_mode = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Интерфейс/Scroll" unique_id=1636219491]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="UiScaleLabel" type="Label" parent="TabContainer/Интерфейс/Scroll/VBoxContainer"]
+[node name="UiScaleLabel" type="Label" parent="TabContainer/Интерфейс/Scroll/VBoxContainer" unique_id=1176038072]
 layout_mode = 2
 theme_type_variation = &"SectionHeading"
 text = "Interface size"
 
-[node name="UiScaleHint" type="Label" parent="TabContainer/Интерфейс/Scroll/VBoxContainer"]
+[node name="UiScaleHint" type="Label" parent="TabContainer/Интерфейс/Scroll/VBoxContainer" unique_id=657546834]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Makes buttons and text larger on the screen. A larger size shows fewer things at once; the pages that do not fit scroll."
 autowrap_mode = 3
 
-[node name="UiScaleOptionButton" type="OptionButton" parent="TabContainer/Интерфейс/Scroll/VBoxContainer"]
+[node name="UiScaleOptionButton" type="OptionButton" parent="TabContainer/Интерфейс/Scroll/VBoxContainer" unique_id=981342872]
 layout_mode = 2
 
-[node name="MapHeading" type="Label" parent="TabContainer/Интерфейс/Scroll/VBoxContainer"]
+[node name="MapHeading" type="Label" parent="TabContainer/Интерфейс/Scroll/VBoxContainer" unique_id=1111943951]
 layout_mode = 2
 theme_type_variation = &"GroupHeading"
 text = "Map"
@@ -229,15 +228,15 @@ text = "Map movement"
 layout_mode = 2
 text = "Map movement at window edges"
 
-[node name="Label7" type="Label" parent="TabContainer/Интерфейс/Scroll/VBoxContainer"]
+[node name="Label7" type="Label" parent="TabContainer/Интерфейс/Scroll/VBoxContainer" unique_id=1256178953]
 layout_mode = 2
 theme_type_variation = &"SectionHeading"
 text = "Edge scrolling speed"
 
-[node name="HBoxContainer5" type="HBoxContainer" parent="TabContainer/Интерфейс/Scroll/VBoxContainer"]
+[node name="HBoxContainer5" type="HBoxContainer" parent="TabContainer/Интерфейс/Scroll/VBoxContainer" unique_id=716696143]
 layout_mode = 2
 
-[node name="EdgeScrollSpeedSlider" type="HSlider" parent="TabContainer/Интерфейс/Scroll/VBoxContainer/HBoxContainer5"]
+[node name="EdgeScrollSpeedSlider" type="HSlider" parent="TabContainer/Интерфейс/Scroll/VBoxContainer/HBoxContainer5" unique_id=560578567]
 custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
 min_value = 100.0
@@ -245,7 +244,7 @@ max_value = 1000.0
 step = 50.0
 value = 300.0
 
-[node name="EdgeScrollSpeedValueLabel" type="Label" parent="TabContainer/Интерфейс/Scroll/VBoxContainer/HBoxContainer5"]
+[node name="EdgeScrollSpeedValueLabel" type="Label" parent="TabContainer/Интерфейс/Scroll/VBoxContainer/HBoxContainer5" unique_id=547479799]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 text = "300 px/s"
@@ -261,7 +260,6 @@ layout_mode = 2
 [node name="TooltipDelaySlider" type="HSlider" parent="TabContainer/Интерфейс/Scroll/VBoxContainer/HBoxContainer" unique_id=1054639222]
 custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
-min_value = 0.0
 max_value = 2.0
 step = 0.25
 value = 0.5
@@ -282,7 +280,6 @@ layout_mode = 2
 [node name="ExtendedTooltipDelaySlider" type="HSlider" parent="TabContainer/Интерфейс/Scroll/VBoxContainer/HBoxContainer2" unique_id=1054639226]
 custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
-min_value = 0.0
 max_value = 5.0
 step = 0.25
 value = 1.0
@@ -303,7 +300,6 @@ layout_mode = 2
 [node name="BuildingDetailDelaySlider" type="HSlider" parent="TabContainer/Интерфейс/Scroll/VBoxContainer/HBoxContainer3" unique_id=1054639230]
 custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
-min_value = 0.0
 max_value = 2.0
 step = 0.25
 value = 0.5
@@ -313,20 +309,20 @@ custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 text = "0.50 sec"
 
-[node name="HudHeading" type="Label" parent="TabContainer/Интерфейс/Scroll/VBoxContainer"]
+[node name="HudHeading" type="Label" parent="TabContainer/Интерфейс/Scroll/VBoxContainer" unique_id=874745547]
 layout_mode = 2
 theme_type_variation = &"GroupHeading"
 text = "HUD"
 
-[node name="Label6" type="Label" parent="TabContainer/Интерфейс/Scroll/VBoxContainer"]
+[node name="Label6" type="Label" parent="TabContainer/Интерфейс/Scroll/VBoxContainer" unique_id=1980487199]
 layout_mode = 2
 theme_type_variation = &"SectionHeading"
 text = "HUD message display time"
 
-[node name="HBoxContainer4" type="HBoxContainer" parent="TabContainer/Интерфейс/Scroll/VBoxContainer"]
+[node name="HBoxContainer4" type="HBoxContainer" parent="TabContainer/Интерфейс/Scroll/VBoxContainer" unique_id=1032623639]
 layout_mode = 2
 
-[node name="HudMessageDurationSlider" type="HSlider" parent="TabContainer/Интерфейс/Scroll/VBoxContainer/HBoxContainer4"]
+[node name="HudMessageDurationSlider" type="HSlider" parent="TabContainer/Интерфейс/Scroll/VBoxContainer/HBoxContainer4" unique_id=657729161]
 custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
 min_value = 1.0
@@ -334,28 +330,102 @@ max_value = 30.0
 step = 0.5
 value = 15.0
 
-[node name="HudMessageDurationValueLabel" type="Label" parent="TabContainer/Интерфейс/Scroll/VBoxContainer/HBoxContainer4"]
+[node name="HudMessageDurationValueLabel" type="Label" parent="TabContainer/Интерфейс/Scroll/VBoxContainer/HBoxContainer4" unique_id=47296721]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 text = "15.0 sec"
 
-[node name="Label8" type="Label" parent="TabContainer/Интерфейс/Scroll/VBoxContainer"]
+[node name="Label8" type="Label" parent="TabContainer/Интерфейс/Scroll/VBoxContainer" unique_id=635278119]
 layout_mode = 2
 theme_type_variation = &"SectionHeading"
 text = "Clock"
 
-[node name="ClockCheckBox" type="CheckBox" parent="TabContainer/Интерфейс/Scroll/VBoxContainer"]
+[node name="ClockCheckBox" type="CheckBox" parent="TabContainer/Интерфейс/Scroll/VBoxContainer" unique_id=1332557844]
 layout_mode = 2
 text = "Show clock"
 
-[node name="Label9" type="Label" parent="TabContainer/Интерфейс/Scroll/VBoxContainer"]
+[node name="Label9" type="Label" parent="TabContainer/Интерфейс/Scroll/VBoxContainer" unique_id=2008600123]
 layout_mode = 2
 theme_type_variation = &"SectionHeading"
 text = "Performance"
 
-[node name="FpsCheckBox" type="CheckBox" parent="TabContainer/Интерфейс/Scroll/VBoxContainer"]
+[node name="FpsCheckBox" type="CheckBox" parent="TabContainer/Интерфейс/Scroll/VBoxContainer" unique_id=997956580]
 layout_mode = 2
 text = "Show FPS counter"
+
+[node name="Внешний вид" type="Control" parent="TabContainer" unique_id=576275082]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 4
+
+[node name="Scroll" type="ScrollContainer" parent="TabContainer/Внешний вид" unique_id=1873664876]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Внешний вид/Scroll" unique_id=1487117432]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="FontLabel" type="Label" parent="TabContainer/Внешний вид/Scroll/VBoxContainer" unique_id=1882540891]
+layout_mode = 2
+theme_type_variation = &"SectionHeading"
+text = "Font"
+
+[node name="FontHint" type="Label" parent="TabContainer/Внешний вид/Scroll/VBoxContainer" unique_id=2013522265]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "The interface font. Any font file (.ttf, .otf) put into the fonts folder is listed here and is applied at once, without restarting the game."
+autowrap_mode = 3
+
+[node name="FontOptionButton" type="OptionButton" parent="TabContainer/Внешний вид/Scroll/VBoxContainer" unique_id=983794469]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="ThemeLabel" type="Label" parent="TabContainer/Внешний вид/Scroll/VBoxContainer" unique_id=600346313]
+layout_mode = 2
+theme_type_variation = &"SectionHeading"
+text = "Interface theme"
+
+[node name="ThemeHint" type="Label" parent="TabContainer/Внешний вид/Scroll/VBoxContainer" unique_id=1700052032]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "The colours of every window, panel and control. The choice applies at once and is remembered; a theme file put into the presets folder appears here without restarting the game."
+autowrap_mode = 3
+
+[node name="ThemeOptionButton" type="OptionButton" parent="TabContainer/Внешний вид/Scroll/VBoxContainer" unique_id=716330907]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="TilesetSection" type="VBoxContainer" parent="TabContainer/Внешний вид/Scroll/VBoxContainer" unique_id=51426600]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TilesetLabel" type="Label" parent="TabContainer/Внешний вид/Scroll/VBoxContainer/TilesetSection" unique_id=386806032]
+layout_mode = 2
+theme_type_variation = &"SectionHeading"
+text = "Icon sets"
+
+[node name="TilesetHint" type="Label" parent="TabContainer/Внешний вид/Scroll/VBoxContainer/TilesetSection" unique_id=554818852]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "The pictures of the game. A set from the tilesets folder replaces only the types of icons it declares; every other type keeps the original pictures. The choice is remembered, and the interface is redrawn at once."
+autowrap_mode = 3
+
+[node name="TilesetGrid" type="GridContainer" parent="TabContainer/Внешний вид/Scroll/VBoxContainer/TilesetSection" unique_id=1098651011]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 6
+columns = 2
 
 [node name="BackButton" type="Button" parent="." unique_id=1943295540]
 layout_mode = 1
@@ -372,83 +442,7 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 24
 text = "Back"
 
-; The "Edge scrolling speed" section is available only while the parent checkbox is
-; on. The block is declared here as data — the mechanism is scripts/settings_block.gd.
-[node name="EdgeScrollSpeedBlock" type="Node" parent="."]
+[node name="EdgeScrollSpeedBlock" type="Node" parent="." unique_id=1237369178]
 script = ExtResource("2_blk01")
 gate = NodePath("../TabContainer/Интерфейс/Scroll/VBoxContainer/EdgeScrollingCheckBox")
-dependents = [NodePath("../TabContainer/Интерфейс/Scroll/VBoxContainer/Label7"), NodePath("../TabContainer/Интерфейс/Scroll/VBoxContainer/HBoxContainer5")]
-
-[node name="Внешний вид" type="Control" parent="TabContainer"]
-visible = false
-layout_mode = 2
-metadata/_tab_index = 4
-
-[node name="Scroll" type="ScrollContainer" parent="TabContainer/Внешний вид"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-horizontal_scroll_mode = 0
-follow_focus = true
-
-[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Внешний вид/Scroll"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 8
-
-[node name="FontLabel" type="Label" parent="TabContainer/Внешний вид/Scroll/VBoxContainer"]
-layout_mode = 2
-theme_type_variation = &"SectionHeading"
-text = "Font"
-
-[node name="FontHint" type="Label" parent="TabContainer/Внешний вид/Scroll/VBoxContainer"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "The interface font. Any font file (.ttf, .otf) put into the fonts folder is listed here and is applied at once, without restarting the game."
-autowrap_mode = 3
-
-[node name="FontOptionButton" type="OptionButton" parent="TabContainer/Внешний вид/Scroll/VBoxContainer"]
-custom_minimum_size = Vector2(420, 0)
-layout_mode = 2
-size_flags_horizontal = 0
-
-[node name="ThemeLabel" type="Label" parent="TabContainer/Внешний вид/Scroll/VBoxContainer"]
-layout_mode = 2
-theme_type_variation = &"SectionHeading"
-text = "Interface theme"
-
-[node name="ThemeHint" type="Label" parent="TabContainer/Внешний вид/Scroll/VBoxContainer"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "The colours of every window, panel and control. The choice applies at once and is remembered; a theme file put into the presets folder appears here without restarting the game."
-autowrap_mode = 3
-
-[node name="ThemeOptionButton" type="OptionButton" parent="TabContainer/Внешний вид/Scroll/VBoxContainer"]
-custom_minimum_size = Vector2(420, 0)
-layout_mode = 2
-size_flags_horizontal = 0
-
-[node name="TilesetSection" type="VBoxContainer" parent="TabContainer/Внешний вид/Scroll/VBoxContainer"]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="TilesetLabel" type="Label" parent="TabContainer/Внешний вид/Scroll/VBoxContainer/TilesetSection"]
-layout_mode = 2
-theme_type_variation = &"SectionHeading"
-text = "Icon sets"
-
-[node name="TilesetHint" type="Label" parent="TabContainer/Внешний вид/Scroll/VBoxContainer/TilesetSection"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "The pictures of the game. A set from the tilesets folder replaces only the types of icons it declares; every other type keeps the original pictures. The choice is remembered, and the interface is redrawn at once."
-autowrap_mode = 3
-
-[node name="TilesetGrid" type="GridContainer" parent="TabContainer/Внешний вид/Scroll/VBoxContainer/TilesetSection"]
-layout_mode = 2
-size_flags_horizontal = 0
-theme_override_constants/h_separation = 12
-theme_override_constants/v_separation = 6
-columns = 2
+dependents = Array[NodePath]([NodePath("../TabContainer/Интерфейс/Scroll/VBoxContainer/Label7"), NodePath("../TabContainer/Интерфейс/Scroll/VBoxContainer/HBoxContainer5")])
