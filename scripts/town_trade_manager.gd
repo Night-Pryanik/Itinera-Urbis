@@ -827,8 +827,7 @@ func _sell_once(town: Dictionary, product_id: String, amount: int, unit_price: i
         return {"ok": false,
                 "message": tr("%s cannot pay %d coins for the goods.") % [town_name, total]}
     _take_from_city(product_id, amount)
-    CityData.add_treasury(total)
-    CityData.record_treasury_income(GameData.SRC_TOWN_TRADE, total)
+    CityData.credit_income(GameData.SRC_TOWN_TRADE, total)
     return {"ok": true,
             "message": tr("Sold %d units of %s to %s.") % [amount, product_name, town_name]}
 
@@ -892,8 +891,7 @@ func _tick_sale_contract(index: int, town: Dictionary, contract: Dictionary) -> 
                 town_name, cost, product_name])
         return false
     _take_from_city(product_id, amount)
-    CityData.add_treasury(cost)
-    CityData.record_treasury_income(GameData.SRC_TOWN_TRADE, cost)
+    CityData.credit_income(GameData.SRC_TOWN_TRADE, cost)
     return true
 
 

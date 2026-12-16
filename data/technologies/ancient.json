@@ -523,6 +523,26 @@
       "science_cost": 5.0,
       "prerequisites": [["code_of_laws"]],
       "icon": "judiciary.png"
+    },
+    {
+      "id": "recordkeeping",
+      "name": "Recordkeeping",
+      "era": "ancient",
+      "science_cost": 4.0,
+      "prerequisites": [["writing", "taxation"]],
+      "icon": "recordkeeping.png",
+      "description": "City officials register, sort and preserve documents for future reference.",
+      "flavor": "A farmer paid his dues at harvest. By spring the man who took the grain was gone. Could anyone find the receipt? A date, a district and a place on a shelf made the record useful long after the clerk had left."
+    },
+    {
+      "id": "professional_schools",
+      "name": "Professional Schools",
+      "era": "ancient",
+      "science_cost": 4.0,
+      "prerequisites": [["writing"]],
+      "icon": "professional_schools.png",
+      "description": "Schools train pupils for a particular occupation through practical exercises.",
+      "flavor": "The teacher wrote a line of signs. The pupil copied it beneath the model. In the schools of Mesopotamia, lessons that began with a single wedge led to lists of wages, contracts and calculations of field areas."
     }
   ]
 }

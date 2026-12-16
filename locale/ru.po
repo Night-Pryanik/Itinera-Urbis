@@ -15878,19 +15878,13 @@ msgstr "Триггер славы"
 msgid "Public Order"
 msgstr "Правопорядок"
 
-msgid ": %s (%s/sec)"
-msgstr ": %s (%s/с)"
-
-msgid "%s  %s/s"
-msgstr "%s  %s/с"
-
 msgctxt "resources.name"
 msgid "Public Order"
 msgstr "Правопорядок"
 
 msgctxt "resources.description"
-msgid "The city maintains public order. Each citizen consumes a share of it."
-msgstr "Город поддерживает правопорядок. Каждый житель расходует часть этого запаса."
+msgid "Maintaining public order takes more effort as the city grows."
+msgstr "Чем больше жителей в городе, тем больше сил требуется для поддержания правопорядка."
 
 msgctxt "technologies.name"
 msgid "Judiciary"
@@ -15935,3 +15929,51 @@ msgstr "Судебные заседания"
 msgctxt "crafts.description"
 msgid "The [ref:professions:judge|judge] records testimony and rulings to maintain public order."
 msgstr "[ref:professions:judge] записывает показания и решения суда, поддерживая правопорядок."
+
+msgctxt "technologies.name"
+msgid "Recordkeeping"
+msgstr "Делопроизводство"
+
+msgctxt "technologies.description"
+msgid "City officials register, sort and preserve documents for future reference."
+msgstr "Городские служащие регистрируют, упорядочивают и хранят документы."
+
+msgctxt "technologies.flavor"
+msgid "A farmer paid his dues at harvest. By spring the man who took the grain was gone. Could anyone find the receipt? A date, a district and a place on a shelf made the record useful long after the clerk had left."
+msgstr "Земледелец уплатил подать осенью, а к весне тот, кто принял зерно, уже уехал. Где искать расписку? Стоило указать дату и округ и отвести каждой записи своё место на полке, и найти её мог уже другой служащий."
+
+msgctxt "technologies.name"
+msgid "Professional Schools"
+msgstr "Училища"
+
+msgctxt "technologies.description"
+msgid "Schools train pupils for a particular occupation through practical exercises."
+msgstr "В училищах будущие специалисты осваивают профессию на практических занятиях."
+
+msgctxt "technologies.flavor"
+msgid "The teacher wrote a line of signs. The pupil copied it beneath the model. In the schools of Mesopotamia, lessons that began with a single wedge led to lists of wages, contracts and calculations of field areas."
+msgstr "Учитель выводил строчку знаков. Ученик повторял её под образцом. В училищах Месопотамии занятия начинались с одного клина, а со временем ученики составляли ведомости жалованья, писали договоры и вычисляли площадь полей."
+
+msgctxt "technologies.name"
+msgid "Civil Service"
+msgstr "Государственная служба"
+
+msgctxt "technologies.description"
+msgid "Trained officials make a career of administering public affairs."
+msgstr "Управление государственными делами становится профессией специально подготовленных чиновников."
+
+msgctxt "technologies.flavor"
+msgid "A governor might leave his post before the next harvest. The people who kept the land registers, checked the accounts and drafted his orders often stayed to serve his successor. In Han China the Imperial Academy prepared students for careers in government."
+msgstr "Наместник мог покинуть свой пост ещё до следующего урожая. Те, кто вёл земельные реестры, проверял счета и составлял распоряжения, часто оставались служить его преемнику. В Китае эпохи Хань будущих чиновников готовили в Императорской академии."
+
+msgid "Petty theft and bribery: −15% treasury income."
+msgstr "Мелкие кражи и взятки: −15% поступлений в казну."
+
+msgid "Fraud and widespread corruption: −30% treasury income, −15% goods, −20% happiness growth."
+msgstr "Махинации, кумовство и повсеместная коррупция: −30% поступлений в казну, −15% выпуска товаров, −20% прироста счастья."
+
+msgid "Lawlessness: −50% treasury income, −30% goods. No happiness growth or celebrations."
+msgstr "Беззаконие: −50% поступлений в казну, −30% выпуска товаров. Счастье не растёт, празднества невозможны."
+
+msgid "Food and virtual resources are exempt."
+msgstr "Штраф не затрагивает еду и виртуальные ресурсы."

@@ -87,6 +87,7 @@ var planned_production_map: Dictionary = {}
 var storage_section: Control = null
 var tamed_section: Control = null
 var order_section: VBoxContainer
+var order_warning: Label
 var order_total: Label
 var order_income: Label
 var order_expense: Label
@@ -875,6 +876,9 @@ func _fill_order_section() -> void:
     order_income = Label.new()
     order_expense = Label.new()
     order_section.add_child(order_total)
+    order_warning = Label.new()
+    order_warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    order_section.add_child(order_warning)
     order_section.add_child(_culture_group_header(tr("Income")))
     order_section.add_child(order_income)
     order_section.add_child(_culture_group_header(tr("Expense")))
@@ -884,10 +888,13 @@ func _fill_order_section() -> void:
 func _update_order_values() -> void:
     if not is_instance_valid(order_total):
         return
+    order_warning.text = CityData.crime_description()
+    order_warning.visible = not order_warning.text.is_empty()
+    if CityData.crime_tier() >= 2:
+        order_warning.text += " " + tr("Food and virtual resources are exempt.")
     var rate := CityData.get_public_order_balance()
-    order_total.text = tr("Public Order") + tr(": %s (%s/sec)") % [
-            _format_flow_rate(CityData.public_order_amount),
-            ("+" if rate > 0 else "") + _format_flow_rate(rate)]
+    var sign_prefix := "+" if rate > 0 else ""
+    order_total.text = tr("Public Order") + ": " + sign_prefix + _format_flow_rate(rate)
     order_income.text = CULTURE_BULLET + tr("City") + ": +" + _format_flow_rate(CityData.get_public_order_base_income())
     if CityData.public_order_building_income > 0:
         order_income.text += "\n" + CULTURE_BULLET + GameData.get_building_display_name("courthouse") + ": +" + _format_flow_rate(CityData.public_order_building_income)

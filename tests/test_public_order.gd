@@ -10,13 +10,45 @@ func _run() -> void:
     root.get_node("GameData").load_all_data()
     var city = root.get_node("CityData")
     city.setup()
-    for sample in [[19, 0.5, 0.5], [20, 0.0, 0.5], [21, -0.5, 0.0], [22, -1.0, 0.0]]:
+    for sample in [[19, 0.5], [20, 0.0], [21, -0.5], [22, -1.0]]:
         city.total_population = sample[0]
-        city._tick_public_order()
-        if city.get_public_order_balance() != sample[1] or city.public_order_amount != sample[2]:
+        if city.get_public_order_balance() != sample[1]:
             push_error("Unexpected public order at population %d" % sample[0])
             quit(1)
             return
+
+    for row in [[21, 0, 0], [22, 15, 0], [29, 15, 0], [30, 30, 15], [39, 30, 15], [40, 50, 30]]:
+        city.total_population = row[0]
+        var coins := 0
+        var goods := 0
+        for i in range(100):
+            coins += int(city.credit_income("test", 1))
+            goods += int(city.goods_after_crime("planks", 1))
+        if coins != 100 - row[1] or goods != 100 - row[2] \
+                or city.crime_goods_loss("wheat") != 0 or city.crime_goods_loss("science") != 0:
+            push_error("Incorrect crime losses at population %d" % row[0])
+            quit(1)
+            return
+    city.entertainment_balance = 10.0
+    city.total_population = 20
+    var growth: float = city.get_happiness_rate_per_sec()
+    city.total_population = 30
+    if not is_equal_approx(city.get_happiness_rate_per_sec(), growth * 0.8):
+        push_error("Expected reduced happiness growth")
+        quit(1)
+        return
+    city._start_celebration()
+    city.total_population = 40
+    city._tick_happiness()
+    if city.is_celebration_active() or city.get_happiness_rate_per_sec() > 0:
+        push_error("Lawlessness must stop celebrations and happiness growth")
+        quit(1)
+        return
+    city._start_celebration()
+    if city.is_celebration_active():
+        push_error("Lawlessness must block direct celebration starts")
+        quit(1)
+        return
 
     root.get_node("SaveManager").new_game()
     var main_map = load("res://scenes/MainMap.tscn").instantiate()
