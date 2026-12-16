@@ -421,10 +421,7 @@ func _tick_profession_consumption(prof: String, key: String, timers: Dictionary,
             CityData.record_market_consumption(pid, taken)
             # The price is by the quality of each written-off unit (see above).
             var single_take_price: int = CityData.get_internal_market_income(pid, single_consumed)
-            CityData.add_treasury(single_take_price)
-            # The source of the income for the tooltip "Treasury" by the same key,
-            # as in the plan map (the name of a profession, for example "Fisherman").
-            CityData.record_treasury_income(prof_source, single_take_price, pid)
+            CityData.credit_income(prof_source, single_take_price, pid)
 
         # A partial draw keeps the undrawn units banked instead of losing them.
         fractional[frac_key] = maxf(0.0, cur_frac - float(taken))
@@ -488,8 +485,7 @@ func _consume_group_all(members: Array, amount: int, source_id: String, priority
         CityData.record_consumption_source(pid, source_id, take)
         CityData.record_market_consumption(pid, take)
         var income: int = CityData.get_internal_market_income(pid, consumed)
-        CityData.add_treasury(income)
-        CityData.record_treasury_income(source_id, income, pid)
+        CityData.credit_income(source_id, income, pid)
 
 # The other mode of a group draw: one member per write-off, cycling over the
 # members that have stock. The index lives in the consumer's timers, so the
@@ -516,8 +512,7 @@ func _consume_group_rotate(members: Array, amount: int, source_id: String,
         CityData.record_consumption_source(pid, source_id, take)
         CityData.record_market_consumption(pid, take)
         var income: int = CityData.get_internal_market_income(pid, consumed)
-        CityData.add_treasury(income)
-        CityData.record_treasury_income(source_id, income, pid)
+        CityData.credit_income(source_id, income, pid)
         rotation[rot_key] = (idx + 1) % count
         return take
     return 0
@@ -543,8 +538,7 @@ func _consume_group_tiered(entry: Dictionary, amount: int, source_id: String, pr
         CityData.record_consumption_source(pid, source_id, take)
         CityData.record_market_consumption(pid, take)
         var income: int = CityData.get_internal_market_income(pid, consumed)
-        CityData.add_treasury(income)
-        CityData.record_treasury_income(source_id, income, pid)
+        CityData.credit_income(source_id, income, pid)
         remaining -= take
         taken += take
     return taken
@@ -728,9 +722,7 @@ func tick_city_consumption(delta: float) -> void:
             # The residents pay for the consumed goods from the treasury (the inner market).
             # The price is by the quality of each written-off unit.
             var city_take_price: int = CityData.get_internal_market_income(pid, city_consumed)
-            CityData.add_treasury(city_take_price)
-            # The source of the income for the tooltip "Treasury" (the urban consumption).
-            CityData.record_treasury_income(all_source, city_take_price, pid)
+            CityData.credit_income(all_source, city_take_price, pid)
         timer.elapsed = 0.0
 
 # The serialization of the timers of the urban consumption for the save.
@@ -1217,6 +1209,8 @@ func _fill_tax_income(result: Dictionary) -> void:
     var technology_multiplier: float = CityData.get_tax_income_technology_multiplier()
     if not is_equal_approx(technology_multiplier, 1.0):
         label += tr(" × %.2f from researched technologies") % technology_multiplier
+    if CityData.crime_income_loss() > 0:
+        label += " × %.2f" % (1.0 - CityData.crime_income_loss() / 100.0)
     result[CityData.TAX_INCOME_TYPE] = {
         CityData.TREASURY_FLAT_TYPE_KEY: {
             "rate": float(per_tick) / CityData.SIMULATION_TICK,
@@ -1240,7 +1234,7 @@ func _fill_seigniorage_income(result: Dictionary, use_actual: bool) -> void:
             rate = float(window.get(CityData.SEIGNIORAGE_INCOME_TYPE, 0)) \
                     / CityData.treasury_window_length_sec
     else:
-        rate = _planned_seigniorage_per_sec()
+        rate = _planned_seigniorage_per_sec() * (1.0 - CityData.crime_income_loss() / 100.0)
     if rate <= 0.0:
         return
     result[CityData.SEIGNIORAGE_INCOME_TYPE] = {
@@ -1344,7 +1338,7 @@ func _planned_market_income_rows(planned: Dictionary, per_pid: Dictionary) -> Ar
             rows.append({
                 "pid": str(pid),
                 "source": str(source_id),
-                "coins_per_sec": per_sec * market_price,
+                "coins_per_sec": per_sec * market_price * (1.0 - CityData.crime_income_loss() / 100.0),
                 "product_name": product_name,
             })
     return rows

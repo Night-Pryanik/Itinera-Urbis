@@ -63,6 +63,15 @@
       "category": "other",
       "icon": "entertainment.png",
       "virtual": true
+    },
+    {
+      "id": "public_order",
+      "name": "Public Order",
+      "description": "Maintaining public order takes more effort as the city grows.",
+      "type": "product",
+      "category": "other",
+      "icon": "public_order.png",
+      "virtual": true
     }
   ]
 }

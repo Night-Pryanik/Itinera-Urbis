@@ -70,6 +70,8 @@
       //                        .ENTERTAINMENT_PER_CITIZEN). Read every tick in
       //                        CityData._tick_entertainment.
       "entertainment_base_growth": 10,
+      "public_order_base_growth": 10,
+      "public_order_per_citizen": 0.5,
 
       // happiness_entertainment_ratio — how many units of entertainment one unit of
       //                        happiness costs (2:1 by default). The entertainment source

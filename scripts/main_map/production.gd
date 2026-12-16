@@ -267,7 +267,8 @@ func _simulation_tick(delta: float) -> void:
                     planned_amount = int(ceil(float(RangeUtils.get_min_value(res_data["produces"][planned_pid], 1)) * production_multiplier))
                 if not CityData.is_food_product(planned_pid):
                     planned_amount = maxi(1, int(ceil(float(planned_amount) \
-                            * CityData.get_entertainment_production_multiplier())))
+                            * CityData.get_entertainment_production_multiplier() \
+                            * (1.0 - CityData.crime_goods_loss(planned_pid) / 100.0))))
                 CityData.record_planned_improvement_production(planned_pid, improvement_source, planned_amount)
             if feed_needed > 0 and not herd_gone:
                 CityData.record_planned_improvement_consumption("feed", improvement_source, feed_needed)
@@ -423,7 +424,9 @@ func _tick_pasture_fill(delta: float):
             # herd (the storage). The overshoot stays in fill_time for the next cycle.
             fill_time -= period
             if live_pid != "" and produces.has(live_pid) and int(produces[live_pid]) > 0:
-                var batch := int(produces[live_pid])
+                var batch := CityData.goods_after_crime(live_pid, int(produces[live_pid]))
+                if batch <= 0:
+                    continue
                 var source := GameData.improvement_source_id(str(tile.improvement))
                 CityData.add_to_storage(live_pid, batch, str(tile.get("quality", "common")))
                 CityData.record_production_source(live_pid, source, batch)
@@ -526,6 +529,7 @@ func _emit_continuous_production(tile: Dictionary, produces: Dictionary, product
 # is still on the road is made already (see CityData.record_era_production).
 func _deliver_production(row: int, col: int, product: String, amount: int,
         quality: String, source: String, route_avg_speed: float) -> void:
+    amount = CityData.goods_after_crime(product, amount)
     if amount <= 0:
         return
     CityData.record_era_production(product, amount)

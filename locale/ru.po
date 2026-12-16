@@ -8208,6 +8208,10 @@ msgid "The perfumer works with fragrant materials: the gum and the resin of tree
 msgstr "Парфюмер работает с пахучими материалами: с камедью и смолой деревьев, с маслом семян и коры, с лепестками цветов, с древесиной душистых пород, с цедрой цитрусовых и с корнями пряных растений. Их растирают, настаивают на жире или на спирту, перегоняют в алембике либо воскуряют. У ремесла две стороны: ароматное масло или вода для тела и ароматный дым для храма и для дома.\n\nВ каждой цивилизации, у которой были пряные растения, нашелся и способ их употребления, и практика эта никогда не оставалась в одном регионе. Смолу воскуряли и смешивали в храмах и дворах Египта, Месопотамии, Индии и Китая; перегонку розовой воды и аттара вели мастерские халифата, а позже Индия; народы Америки растирали свои ароматические смолы в курения и помады. Перегонка расширила палитру запахов, а в новое время распространение дешёвого спирта превратило духи из редкого масла в обычный товар.\n\nВ городе парфюмер работает в [ref:buildings:perfumer_house|доме парфюмера] и в большей [ref:buildings:perfumer_workshop|мастерской парфюмера], где алембик вытягивает летучую часть из затора. Смолы [ref:products:frankincense|ладана], [ref:products:myrrh|мирры], [ref:products:storax|стиракса] и [ref:products:agarwood|агара], [ref:products:sandalwood_oil|масло сандала] и [ref:products:agarwood_oil|масло агара] составляют основу промысла, а [ref:products:roses|розы] и [ref:resources:chamomile_field|ромашка] дают [ref:products:rose_oil|розовое масло] и [ref:products:chamomile_oil|масло ромашки]. Из них выходят [ref:products:perfume|духи], [ref:products:incense|благовония], [ref:products:attar|аттар] и [ref:products:floral_water|цветочная вода], а растворённые в спирте — [ref:products:spirit_perfume|ароматный спирт]. Ремесло открывается технологией [ref:technologies:perfume_making|парфюмерии], а перегонный аппарат — технологией [ref:technologies:alembic|алембика]."
 
 msgctxt "professions.description"
+msgid "The ropemaker twists fibres into ropes and cables. In the city the ropemaker works in the [ref:buildings:ropemaker_house|ropemaker's house] and the [ref:buildings:ropewalk|ropewalk], turning fibre into [ref:products:ropes|ropes and cables] for rigging, hoists and other work."
+msgstr "Канатчик свивает волокна в верёвки и канаты. В городе он работает в [ref:buildings:ropemaker_house|мастерской канатчика] и на [ref:buildings:ropewalk|канатном дворе], превращая волокно в [ref:products:ropes|верёвки и канаты] для такелажа, подъёмников и других работ."
+
+msgctxt "professions.description"
 msgid "The sailmaker cuts cloth into sails. A sail is a machine for catching wind, and it is made of a heavy woven cloth that must not tear along the seam nor let the water through it; the maker joins the panels with stitches that take the strain of the wind, binds the edges with rope or hide, and lays the cloth so that it bellies in the right way when the wind fills it.\n\nThe idea is old and it was reached in several places. The boats of Egypt and Mesopotamia carried woven linen sails, and the Chinese junk took a lug sail that could be shifted along the yard to suit the wind; in the Pacific the woven mat of pandanus was bent into the belly of a canoe, and in Southeast Asia the sails were made of the same palm fibre as the cordage. For a long time the sail was woven by the same people who made the cloth, near the shore where the flax or the hemp grew, and the sailmaker became a specialist only when the rigs grew complicated enough to need one. Then the shape of the sail changed with the ship: the square rig of northern Europe, the lateen of the Mediterranean and the Indian Ocean, the many-masted rig of the Atlantic, each with its own cutting, its own seams and its own habits of reefing. The sailmaker's craft was to know the hull and the wind, and to measure the sail to the curve of the cloth.\n\nIn the city the sailmaker works in the [ref:buildings:sailmaker_house|sailmaker's workshop], where the [ref:products:canvas|canvas] is woven of [ref:products:hemp|hemp] and [ref:products:flax|flax], and where the [ref:products:ropes|ropes and cables] and the [ref:products:tarred_ropes|tarred ropes] are made for the rigging. The [ref:buildings:boatyard|boatyard] takes the finished sail, and the [ref:technologies:rope_making|rope making], [ref:technologies:rope_twisting|rope twisting] and [ref:technologies:shipbuilding|shipbuilding] are the trades that hold the whole rig together."
 msgstr "Плотник делает паруса из холста. Парус — это машина, ловящая ветер, и делают его из тяжёлого тканого полотна, которое не должно рваться по шву и пропускать воду; мастер соединяет полотнища стежками, принимающими натяжение ветра, обшивает кромки верёвкой или кожей и раскладывает холст так, чтобы он надувался нужным образом.\n\nИдея стара, и пришли к ней в разных местах. Суда Египта и Месопотамии несли тканые льняные паруса, китайская джонка брала косой парус, который можно было сдвигать по рею под ветер; на Тихих островах сплетённый из пандана коврик выгибали в корпус каноэ, а в Юго-Восточной Азии паруса делали из той же пальмовой волокнины, что и снасти. Долгое время парус ткали те же люди, что делали и холст, близ берега, где рос лён или конопля, и отдельный мастер появился только тогда, когда оснастки стали достаточно сложными. Потом форма паруса менялась вместе с кораблём: прямой парус северной Европы, латины Средиземноморья и Индийского океана, многомачтовое оснащение Атлантики — у каждого свои раскрой, свои швы и свои приёмы уборки парусов. Мастерство парусника было в знании корпуса и ветра и в умении раскроить парус по кривой полотна.\n\nВ городе парусник работает в [ref:buildings:sailmaker_house|парусной мастерской], где из [ref:products:hemp|конопли] и [ref:products:flax|льна] ткут [ref:products:canvas|парусину], а для такела делают [ref:products:ropes|канаты и тросы] и [ref:products:tarred_ropes|смолёные канаты]. Готовый парус принимает [ref:buildings:boatyard|верфь], а [ref:technologies:rope_making|канатоплетение], [ref:technologies:rope_twisting|витьё канатов] и [ref:technologies:shipbuilding|судостроение] — ремёсла, которые держат всю оснастку."
 
@@ -8418,6 +8422,10 @@ msgstr "Свиней одомашнили независимо в Западно
 msgctxt "professions.flavor"
 msgid "Pressing oil from seeds and fruit is a widespread ancient technology: olives in the Mediterranean, sesame and linseed in Asia and Africa, and later groundnuts and maize in the Americas. Makers crushed the material under edge mills or mortars and squeezed it in beam or screw presses, sometimes heating or leaching to raise yield. Oil served food, lamp light, soap and ritual. The screw press and, much later, hydraulic and expeller presses increased output, yet the essential idea — crush and squeeze — remained the same."
 msgstr "Выжимание масла из семян и плодов — древняя и распространённая технология: олива в Средиземноморье, кунжут и лён в Азии и Африке, позже арахис и кукуруза в Америках. Мастера размалывали сырьё на жерновах или в ступах и отжимали его в рычажных или винтовых прессах, иногда подогревая или выщелачивая для выхода. Масло шло в пищу, лампы, мыло и ритуалы. Винтовой пресс, а намного позже гидравлические и шнековые машины подняли выход, но суть — раздавить и выжать — осталась прежней."
+
+msgctxt "professions.flavor"
+msgid "Rope was made by twisting plant fibres into yarn and then laying several yarns together under tension. The covered [ref:buildings:ropewalk|ropewalk] gave the worker room to keep long strands stretched as they were twisted; the shorter [ref:buildings:ropemaker_house|ropemaker's house] served the same trade at a smaller scale. Strong cordage was needed for sails, wells and hoists wherever a load had to be secured or raised."
+msgstr "Канаты делали, скручивая растительные волокна в нити, а затем свивая несколько нитей под натяжением. Крытый [ref:buildings:ropewalk|канатный двор] давал мастеру место, чтобы растянуть и скрутить длинные пряди; в небольшой [ref:buildings:ropemaker_house|мастерской канатчика] выполняли ту же работу в меньшем масштабе. Прочный канат был нужен для парусов, колодцев и подъёмников — везде, где требовалось закрепить или поднять груз."
 
 msgctxt "professions.flavor"
 msgid "Sails turned cloth into a machine for catching wind, and the idea is old: Egyptian and Mesopotamian boats carried linen sails, while Pacific and Asian traditions made mats and cloth of their own. Early sails were woven near the shore, so weaver and sailmaker were often one person.\n\nSailmakers cut panels, sewed strong seams, hemmed the edges and treated the cloth with oil or tar against water and rot. They worked to the hull's shape and the wind's strength. The craft followed trade routes and shipyards, and its patterns changed as rigs grew complex."
@@ -8654,6 +8662,10 @@ msgstr "Гончар"
 msgctxt "professions.name"
 msgid "Quarryman"
 msgstr "Каменотёс"
+
+msgctxt "professions.name"
+msgid "Ropemaker"
+msgstr "Канатчик"
 
 msgctxt "professions.name"
 msgid "Sailmaker"
@@ -14084,6 +14096,10 @@ msgid "-10% to the work cost of construction."
 msgstr "-10% к затратам труда на строительство."
 
 msgctxt "technologies.description"
+msgid "A written collection of laws defining offences, penalties and compensation for harm."
+msgstr "Письменное собрание законов, определяющих, что считается правонарушением, как за него наказывают и как возмещают причинённый ущерб."
+
+msgctxt "technologies.description"
 msgid "Adds one production slot to the [ref:buildings:animal_mill] and the [ref:buildings:water_mill].\n+10% to the production of the [ref:improvements:lumberjack_hut]."
 msgstr "Добавляет один производственный слот [ref:buildings:animal_mill|мельнице с тягой животных] и [ref:buildings:water_mill|водяной мельнице].\n+10% к производству [ref:improvements:lumberjack_hut|лесного лагеря]."
 
@@ -14560,6 +14576,10 @@ msgid "A market at the edge of the known world is not the end of trade. Merchant
 msgstr "Рынок на краю известного мира — ещё не конец торговли. Купцы, знавшие звёзды и груз судна, отправляли товары дальше последней дороги, в порты и дворы, которых не было ни на одной карте региона: сделка записывалась в книгу города, а не на его полях. Караван-сарай степи и счётные конторы муссонного побережья вели одну и ту же книгу."
 
 msgctxt "technologies.flavor"
+msgid "A neighbour's ox strays into a field. A borrowed measure of grain is never returned. A wall falls and kills the man who paid to have it built. The elders had settled such matters for generations, but one elder remembered the custom differently from the next. A law cut into stone outlived the men who made it. It told the injured what they were owed, the offender what he must pay, and the judge what had been decided before he took his seat."
+msgstr "Соседский вол забрёл на чужое поле. Взятую взаймы меру зерна так и не вернули. Стена обрушилась и убила того, кто заплатил за её возведение. Старейшины разбирали подобные дела из поколения в поколение, но каждый помнил обычай немного по-своему. Высеченный в камне закон переживал своих создателей. Пострадавшему он говорил, что тому причитается, виновному — чем придётся заплатить, а судье — что было решено ещё до того, как он занял своё место."
+
+msgctxt "technologies.flavor"
 msgid "A page cut in wood or cast in metal gives as many copies as the press can pull, and no copy argues with another. The woodblock came first in China, movable type followed there and in Korea, where the letters were cast in bronze; Gutenberg set the same idea in lead and gave it the screw press and paper. A scribe copies a book in a year, a workshop prints it in a season."
 msgstr "Страница, вырезанная на дереве или отлитая в металле, даёт столько оттисков, сколько вытянет пресс, и ни один оттиск не спорит с другим. Ксилография появилась первой в Китае, наборный шрифт — там же и в Корее, где литеры отливали из бронзы; Гутенберг отлил ту же мысль в свинце и соединил её с винтовым прессом и бумагой. Переписчик делает книгу за год, мастерская печатает её за сезон."
 
@@ -15034,6 +15054,10 @@ msgstr "Заводные механизмы"
 msgctxt "technologies.name"
 msgid "Coal Mining"
 msgstr "Добыча угля"
+
+msgctxt "technologies.name"
+msgid "Code of Laws"
+msgstr "Свод законов"
 
 msgctxt "technologies.name"
 msgid "Cog Wheel"
@@ -15862,3 +15886,106 @@ msgstr "Семейство местности"
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
 msgstr "Триггер славы"
+
+msgid "Public Order"
+msgstr "Правопорядок"
+
+msgctxt "resources.name"
+msgid "Public Order"
+msgstr "Правопорядок"
+
+msgctxt "resources.description"
+msgid "Maintaining public order takes more effort as the city grows."
+msgstr "Чем больше жителей в городе, тем больше сил требуется для поддержания правопорядка."
+
+msgctxt "technologies.name"
+msgid "Judiciary"
+msgstr "Судопроизводство"
+
+msgctxt "technologies.description"
+msgid "Unlocks the [ref:buildings:courthouse]."
+msgstr "Позволяет построить [ref:buildings:courthouse|дом суда]."
+
+msgctxt "technologies.flavor"
+msgid "Two neighbours lay claim to the same field. The law says who may inherit it, but someone must hear the witnesses, examine the seals and decide whose claim holds."
+msgstr "Двое соседей претендуют на одно поле. Закон гласит, кто вправе его унаследовать, но кому-то нужно выслушать свидетелей, сверить печати и решить, чьи притязания обоснованны."
+
+msgctxt "buildings.name"
+msgid "Courthouse"
+msgstr "Дом суда"
+
+msgctxt "buildings.description"
+msgid "Provides 1 public order per second. A [ref:professions:judge|judge] with writing materials adds 3 more."
+msgstr "Даёт 1 единицу правопорядка в секунду. [ref:professions:judge] при наличии письменных принадлежностей даёт ещё 3."
+
+msgctxt "buildings.flavor"
+msgid "The court hears disputes, keeps the peace and sees that its rulings are carried out. A creditor who wins a case still needs someone to collect the debt."
+msgstr "Суд разбирает споры, охраняет порядок и следит за исполнением своих решений. Даже выиграв дело, заимодавец ещё должен получить долг обратно."
+
+msgctxt "professions.name"
+msgid "Judge"
+msgstr "Судья"
+
+msgctxt "professions.description"
+msgid "Hears cases at the [ref:buildings:courthouse|courthouse] and records rulings using writing materials."
+msgstr "Разбирает дела в [ref:buildings:courthouse|доме суда] и расходует письменные принадлежности, чтобы записывать решения."
+
+msgctxt "professions.flavor"
+msgid "Witnesses forget, and a boundary stone can be moved. A written ruling can settle the same dispute a generation later."
+msgstr "Свидетелей подводит память, а межевой камень можно передвинуть. Записанное решение поможет разрешить тот же спор и поколение спустя."
+
+msgctxt "crafts.name"
+msgid "Court Hearings"
+msgstr "Судебные заседания"
+
+msgctxt "crafts.description"
+msgid "The [ref:professions:judge|judge] records testimony and rulings to maintain public order."
+msgstr "[ref:professions:judge] записывает показания и решения суда, поддерживая правопорядок."
+
+msgctxt "technologies.name"
+msgid "Recordkeeping"
+msgstr "Делопроизводство"
+
+msgctxt "technologies.description"
+msgid "City officials register, sort and preserve documents for future reference."
+msgstr "Городские служащие регистрируют, упорядочивают и хранят документы."
+
+msgctxt "technologies.flavor"
+msgid "A farmer paid his dues at harvest. By spring the man who took the grain was gone. Could anyone find the receipt? A date, a district and a place on a shelf made the record useful long after the clerk had left."
+msgstr "Земледелец уплатил подать осенью, а к весне тот, кто принял зерно, уже уехал. Где искать расписку? Стоило указать дату и округ и отвести каждой записи своё место на полке, и найти её мог уже другой служащий."
+
+msgctxt "technologies.name"
+msgid "Professional Schools"
+msgstr "Училища"
+
+msgctxt "technologies.description"
+msgid "Schools train pupils for a particular occupation through practical exercises."
+msgstr "В училищах будущие специалисты осваивают профессию на практических занятиях."
+
+msgctxt "technologies.flavor"
+msgid "The teacher wrote a line of signs. The pupil copied it beneath the model. In the schools of Mesopotamia, lessons that began with a single wedge led to lists of wages, contracts and calculations of field areas."
+msgstr "Учитель выводил строчку знаков. Ученик повторял её под образцом. В училищах Месопотамии занятия начинались с одного клина, а со временем ученики составляли ведомости жалованья, писали договоры и вычисляли площадь полей."
+
+msgctxt "technologies.name"
+msgid "Civil Service"
+msgstr "Государственная служба"
+
+msgctxt "technologies.description"
+msgid "Trained officials make a career of administering public affairs."
+msgstr "Управление государственными делами становится профессией специально подготовленных чиновников."
+
+msgctxt "technologies.flavor"
+msgid "A governor might leave his post before the next harvest. The people who kept the land registers, checked the accounts and drafted his orders often stayed to serve his successor. In Han China the Imperial Academy prepared students for careers in government."
+msgstr "Наместник мог покинуть свой пост ещё до следующего урожая. Те, кто вёл земельные реестры, проверял счета и составлял распоряжения, часто оставались служить его преемнику. В Китае эпохи Хань будущих чиновников готовили в Императорской академии."
+
+msgid "Petty theft and bribery: −15% treasury income."
+msgstr "Мелкие кражи и взятки: −15% поступлений в казну."
+
+msgid "Fraud and widespread corruption: −30% treasury income, −15% goods, −20% happiness growth."
+msgstr "Махинации, кумовство и повсеместная коррупция: −30% поступлений в казну, −15% выпуска товаров, −20% прироста счастья."
+
+msgid "Lawlessness: −50% treasury income, −30% goods. No happiness growth or celebrations."
+msgstr "Беззаконие: −50% поступлений в казну, −30% выпуска товаров. Счастье не растёт, празднества невозможны."
+
+msgid "Food and virtual resources are exempt."
+msgstr "Штраф не затрагивает еду и виртуальные ресурсы."

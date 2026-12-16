@@ -188,6 +188,8 @@ func _group_title(group: String) -> String:
             return tr("Production mastery")
         "celebration":
             return tr("Celebration")
+        "public_order":
+            return tr("Public Order")
         "entertainment":
             return tr("Entertainment")
     return group

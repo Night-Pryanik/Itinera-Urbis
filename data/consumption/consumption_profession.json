@@ -167,9 +167,9 @@
     },
     {
       // Work tools are a consumable for everyone who digs, fells, mines, cuts or shapes:
-      // the knife and the hook of the butcher wear out like the pick and the axe. The
-      // rule prefers the strongest tool material in stock. All materials wear out
-      // at the same rate.
+      // the knife and the hook of the butcher wear out like the pick and the axe; instrument
+      // and rope makers need tools to shape materials and prepare fibres. The rule prefers the
+      // strongest tool material in stock. All materials wear out at the same rate.
       "resource": "@instruments",
       "profession": [ 
         "butcher",
@@ -189,7 +189,9 @@
         "boatbuilder",
         "artist",
         "cheesemaker",
-        "baker"
+        "baker",
+        "instrument_maker",
+        "ropemaker"
       ],
       "amount": 10,
       "interval": 10,
