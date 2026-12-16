@@ -414,6 +414,9 @@ msgstr ""
 msgid "+%d%% food variety"
 msgstr ""
 
+msgid "+%s happiness per second"
+msgstr ""
+
 msgid "+50% production"
 msgstr ""
 
@@ -1209,6 +1212,9 @@ msgstr ""
 msgid "Creating a new world..."
 msgstr ""
 
+msgid "Crime"
+msgstr ""
+
 msgid "Culture:"
 msgstr ""
 
@@ -1479,6 +1485,9 @@ msgstr ""
 msgid "Frame rate limit"
 msgstr ""
 
+msgid "Fraud and widespread corruption: −30% treasury income, −15% goods, −20% happiness growth."
+msgstr ""
+
 msgid "Free citizens: %d"
 msgstr ""
 
@@ -1545,6 +1554,9 @@ msgstr ""
 msgid "Godot Engine — MIT License"
 msgstr ""
 
+msgid "Goods diversity"
+msgstr ""
+
 msgid "Goods group \"%s\" contains itself through \"%s\"."
 msgstr ""
 
@@ -1564,6 +1576,9 @@ msgid "HUD message display time"
 msgstr ""
 
 msgid "Happiness"
+msgstr ""
+
+msgid "Happiness sources"
 msgstr ""
 
 msgid "Happiness: %d / %d"
@@ -1747,6 +1762,9 @@ msgid "Language of the interface and of the game data. The option \"System Langu
 msgstr ""
 
 msgid "Large (100×100)"
+msgstr ""
+
+msgid "Lawlessness: −50% treasury income, −30% goods. No happiness growth or celebrations."
 msgstr ""
 
 msgid "Left-click on a hex to place: %s"
@@ -2145,6 +2163,9 @@ msgstr ""
 msgid "Permanent"
 msgstr ""
 
+msgid "Petty theft and bribery: −15% treasury income."
+msgstr ""
+
 msgid "Pick a specialization to continue."
 msgstr ""
 
@@ -2232,6 +2253,9 @@ msgstr ""
 msgid "Production mastery of %s: rank %d, +%s to quality"
 msgstr ""
 
+msgid "Production penalties exclude food and virtual resources."
+msgstr ""
+
 msgid "Production slots:"
 msgstr ""
 
@@ -2254,6 +2278,12 @@ msgid "Project"
 msgstr ""
 
 msgid "Proportional to the map size"
+msgstr ""
+
+msgid "Public Order"
+msgstr ""
+
+msgid "Public Safety"
 msgstr ""
 
 msgid "Purchase"
@@ -3339,6 +3369,12 @@ msgstr ""
 msgid "Upgrading to \"%s\""
 msgstr ""
 
+msgid "Vandalism"
+msgstr ""
+
+msgid "Vandalism: +%d%% upkeep for all buildings and improvements."
+msgstr ""
+
 msgid "Varieties: %d"
 msgstr ""
 
@@ -3442,6 +3478,9 @@ msgid "[9] Sell a product to towns"
 msgstr ""
 
 msgid "[color=#c9c9c9]Advance requirement:[/color]"
+msgstr ""
+
+msgid "above"
 msgstr ""
 
 msgid "at least 1 citizen is needed to build"
@@ -3778,6 +3817,10 @@ msgstr ""
 
 msgctxt "buildings.description"
 msgid "Produces wine from grapes or fruit."
+msgstr ""
+
+msgctxt "buildings.description"
+msgid "Provides 1 public order per second. A [ref:professions:judge|judge] with writing materials adds 3 more."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -4121,6 +4164,10 @@ msgid "Tar and pitch are made by heating resinous wood until the tar runs out. T
 msgstr ""
 
 msgctxt "buildings.flavor"
+msgid "The court hears disputes, keeps the peace and sees that its rulings are carried out. A creditor who wins a case still needs someone to collect the debt."
+msgstr ""
+
+msgctxt "buildings.flavor"
 msgid "The glass workshop takes the melt a step beyond blowing vessels. A worker gathers a gob, blows it into a globe, transfers it to a pontil rod and sets it spinning in the furnace until centrifugal force opens it into a great flat disc. Radial cuts turn the disc into a stack of clear window panes. The craft needs a steady furnace and a steady hand, and it gives the town the glass that lets daylight into the walls of its buildings."
 msgstr ""
 
@@ -4222,6 +4269,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Cooper's House"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Courthouse"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -5839,6 +5890,10 @@ msgid "Tempers and grinds the watered bar of the city into master pivots, divide
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "The [ref:professions:judge|judge] records testimony and rulings to maintain public order."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "The builders keep the city's sites supplied and organised, speeding up every build."
 msgstr ""
 
@@ -6304,6 +6359,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Cordial"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Court Hearings"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -8079,6 +8138,10 @@ msgid "Glass is a melt of silica given fluidity by an alkali and hardened by hea
 msgstr ""
 
 msgctxt "professions.description"
+msgid "Hears cases at the [ref:buildings:courthouse|courthouse] and records rulings using writing materials."
+msgstr ""
+
+msgctxt "professions.description"
 msgid "Kneads the dough and bakes bread in the oven."
 msgstr ""
 
@@ -8479,6 +8542,10 @@ msgid "Wild nests were robbed before bees were kept, and keeping arose independe
 msgstr ""
 
 msgctxt "professions.flavor"
+msgid "Witnesses forget, and a boundary stone can be moved. A written ruling can settle the same dispute a generation later."
+msgstr ""
+
+msgctxt "professions.flavor"
 msgid "Woodworking is among the oldest crafts: chopping, splitting and joining timber needed only stone and copper tools. Carpenters raised frames, bridges, boats and tools in every region where trees grew, from the Nile to the forests of East Asia and the Americas.\n\nThe toolkit changed slowly — axes, adzes, saws, chisels and pegs did most of the work for millennia. Joinery that locked pieces without nails let serious structures stand. Carpenter's work was the framework beneath nearly every other trade: houses, carts, looms, ploughs and the hulls of ships."
 msgstr ""
 
@@ -8596,6 +8663,10 @@ msgstr ""
 
 msgctxt "professions.name"
 msgid "Jeweler"
+msgstr ""
+
+msgctxt "professions.name"
+msgid "Judge"
 msgstr ""
 
 msgctxt "professions.name"
@@ -9780,6 +9851,10 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "Mahogany is the fine red-brown timber of the genus Swietenia, the large-leafed trees of the tropical forest of Central America, of the Caribbean islands and of the northern part of South America. The wood is stable in the damp and it does not twist or split, which for a cabinetmaker was worth more than any beauty of figure: a door or a table made of it would hold its shape in the heat of the room and in the wet of the coast. The colour is a warm red-brown, deepening with age, and the grain, cut straight from the trunk, is broad and plain, with a figured variety that appears when the boards are taken from the crotch of the tree.\n\nThe name travelled with the timber and attached to more than one tree, which is a caution that should be kept. The true mahogany of the Swietenia came to Europe out of the Caribbean and the Spanish mainland, and it was soon in demand for the cabinet work of the eighteenth century, the mahogany bureau and the mahogany dining table; it was also the wood of the West Indian islands, where it grew under names of its own and was shipped out to the northern yards. Separate woods were sold under the same name, and the buyers of the century learned to ask after the origin rather than the name. China and Japan had their own fine furniture woods of deep colour, cut in the same way and with the same care, and the craftsmen of the eastern workshops were as exacting about the figure of the grain as the cabinetmakers of the west.\n\nIn the town the mahogany is brought down by the [ref:professions:lumberjack|lumberjack] at the [ref:improvements:lumberjack_hut|woodcutter's camp]. The [ref:buildings:furniture_maker_house|furniture maker's house] takes it for the [ref:products:luxury_furniture|fine furniture] of the [ref:professions:furniture_maker|furniture maker], and the [ref:buildings:carpenter_workshop|carpenter's workshop] for the finer work of the [ref:professions:carpenter|carpenter]."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Maintaining public order takes more effort as the city grows."
 msgstr ""
 
 msgctxt "resources.description"
@@ -13059,6 +13134,10 @@ msgid "Processed Building Stone"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Public Order"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Pulque"
 msgstr ""
 
@@ -14343,6 +14422,10 @@ msgid "Allows you to upgrade [ref:buildings:scriptorium|scriptoriums] into [ref:
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "City officials register, sort and preserve documents for future reference."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Enables water-powered upgrades for the [ref:buildings:paper_workshop] and [ref:buildings:forge]. +25% production for [ref:improvements:mine|mines], [ref:improvements:quarry|quarries], [ref:buildings:bloomery|bloomeries] and [ref:buildings:smelter|smelters] only where fresh water is available."
 msgstr ""
 
@@ -14367,6 +14450,10 @@ msgid "Reveals coal seams in hills and mountains and allows [ref:improvements:mi
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Schools train pupils for a particular occupation through practical exercises."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Specialized farming: growing cash crops. Allows you to build [ref:improvements:plantation|plantations]."
 msgstr ""
 
@@ -14380,6 +14467,10 @@ msgstr ""
 
 msgctxt "technologies.description"
 msgid "The master of the [ref:buildings:mint] now tests the metal as well as strikes it: +50% to the seigniorage of the coins.\nConsumes precision instruments."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Trained officials make a career of administering public affairs."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -14456,6 +14547,10 @@ msgstr ""
 
 msgctxt "technologies.description"
 msgid "Unlocks recipes for making jewelry out of metals."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Unlocks the [ref:buildings:courthouse]."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -14543,11 +14638,19 @@ msgid "A drop of glass bends a ray as surely as a lever lifts a stone. Grinders 
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "A farmer paid his dues at harvest. By spring the man who took the grain was gone. Could anyone find the receipt? A date, a district and a place on a shelf made the record useful long after the clerk had left."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "A field sown with the same grain year after year gives less with every harvest until the earth lies spent. Alternating winter and spring cereals with pulses, fodder and rested fallow — practiced across Chinese bean-and-millet fields, the irrigated gardens of the Islamic world and the three-field manors of medieval Europe — returned strength to the soil and raised more from the same land."
 msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "A firm bed of rubble carries the weight; fitted stones hold the surface together. When the rains come, loaded carts can still reach the city."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "A governor might leave his post before the next harvest. The people who kept the land registers, checked the accounts and drafted his orders often stayed to serve his successor. In Han China the Imperial Academy prepared students for careers in government."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -14887,6 +14990,10 @@ msgid "The skill of laying stone made it possible to build sturdy buildings that
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "The teacher wrote a line of signs. The pupil copied it beneath the model. In the schools of Mesopotamia, lessons that began with a single wedge led to lists of wages, contracts and calculations of field areas."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "The water wheel became an important source of power in the ancient world, automating the processing of grain and other materials."
 msgstr ""
 
@@ -14912,6 +15019,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "Turning a millstone was only the first errand given to a river. Once cams and levers were fitted to the axle of the wheel, steady rotation became a measured stroke: Han ironmasters led streams to push the bellows of their furnaces day and night, ore stamps pounded vein-rock beside mountain sluices, and heavy trip hammers beat glowing blooms on the anvil without tiring."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "Two neighbours lay claim to the same field. The law says who may inherit it, but someone must hear the witnesses, examine the seals and decide whose claim holds."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -15047,6 +15158,10 @@ msgid "Chinampas"
 msgstr ""
 
 msgctxt "technologies.name"
+msgid "Civil Service"
+msgstr ""
+
+msgctxt "technologies.name"
 msgid "Clockwork"
 msgstr ""
 
@@ -15171,6 +15286,10 @@ msgid "Jewelry"
 msgstr ""
 
 msgctxt "technologies.name"
+msgid "Judiciary"
+msgstr ""
+
+msgctxt "technologies.name"
 msgid "Leatherworking"
 msgstr ""
 
@@ -15271,7 +15390,15 @@ msgid "Printing"
 msgstr ""
 
 msgctxt "technologies.name"
+msgid "Professional Schools"
+msgstr ""
+
+msgctxt "technologies.name"
 msgid "Raised Fields"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Recordkeeping"
 msgstr ""
 
 msgctxt "technologies.name"
@@ -15884,134 +16011,4 @@ msgstr ""
 
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
-msgstr ""
-
-msgid "Public Order"
-msgstr ""
-
-msgctxt "resources.name"
-msgid "Public Order"
-msgstr ""
-
-msgctxt "resources.description"
-msgid "Maintaining public order takes more effort as the city grows."
-msgstr ""
-
-msgctxt "technologies.name"
-msgid "Judiciary"
-msgstr ""
-
-msgctxt "technologies.description"
-msgid "Unlocks the [ref:buildings:courthouse]."
-msgstr ""
-
-msgctxt "technologies.flavor"
-msgid "Two neighbours lay claim to the same field. The law says who may inherit it, but someone must hear the witnesses, examine the seals and decide whose claim holds."
-msgstr ""
-
-msgctxt "buildings.name"
-msgid "Courthouse"
-msgstr ""
-
-msgctxt "buildings.description"
-msgid "Provides 1 public order per second. A [ref:professions:judge|judge] with writing materials adds 3 more."
-msgstr ""
-
-msgctxt "buildings.flavor"
-msgid "The court hears disputes, keeps the peace and sees that its rulings are carried out. A creditor who wins a case still needs someone to collect the debt."
-msgstr ""
-
-msgctxt "professions.name"
-msgid "Judge"
-msgstr ""
-
-msgctxt "professions.description"
-msgid "Hears cases at the [ref:buildings:courthouse|courthouse] and records rulings using writing materials."
-msgstr ""
-
-msgctxt "professions.flavor"
-msgid "Witnesses forget, and a boundary stone can be moved. A written ruling can settle the same dispute a generation later."
-msgstr ""
-
-msgctxt "crafts.name"
-msgid "Court Hearings"
-msgstr ""
-
-msgctxt "crafts.description"
-msgid "The [ref:professions:judge|judge] records testimony and rulings to maintain public order."
-msgstr ""
-
-msgctxt "technologies.name"
-msgid "Recordkeeping"
-msgstr ""
-
-msgctxt "technologies.description"
-msgid "City officials register, sort and preserve documents for future reference."
-msgstr ""
-
-msgctxt "technologies.flavor"
-msgid "A farmer paid his dues at harvest. By spring the man who took the grain was gone. Could anyone find the receipt? A date, a district and a place on a shelf made the record useful long after the clerk had left."
-msgstr ""
-
-msgctxt "technologies.name"
-msgid "Professional Schools"
-msgstr ""
-
-msgctxt "technologies.description"
-msgid "Schools train pupils for a particular occupation through practical exercises."
-msgstr ""
-
-msgctxt "technologies.flavor"
-msgid "The teacher wrote a line of signs. The pupil copied it beneath the model. In the schools of Mesopotamia, lessons that began with a single wedge led to lists of wages, contracts and calculations of field areas."
-msgstr ""
-
-msgctxt "technologies.name"
-msgid "Civil Service"
-msgstr ""
-
-msgctxt "technologies.description"
-msgid "Trained officials make a career of administering public affairs."
-msgstr ""
-
-msgctxt "technologies.flavor"
-msgid "A governor might leave his post before the next harvest. The people who kept the land registers, checked the accounts and drafted his orders often stayed to serve his successor. In Han China the Imperial Academy prepared students for careers in government."
-msgstr ""
-
-msgid "Petty theft and bribery: −15% treasury income."
-msgstr ""
-
-msgid "Fraud and widespread corruption: −30% treasury income, −15% goods, −20% happiness growth."
-msgstr ""
-
-msgid "Lawlessness: −50% treasury income, −30% goods. No happiness growth or celebrations."
-msgstr ""
-
-msgid "Production penalties exclude food and virtual resources."
-msgstr ""
-
-msgid "Vandalism"
-msgstr ""
-
-msgid "Vandalism: +%d%% upkeep for all buildings and improvements."
-msgstr ""
-
-msgid "Public Safety"
-msgstr ""
-
-msgid "Goods diversity"
-msgstr ""
-
-msgid "Crime"
-msgstr ""
-
-msgid "Happiness sources"
-msgstr ""
-
-msgid "+%s happiness per second"
-msgstr ""
-
-msgid "%s entertainment = 1 happiness"
-msgstr ""
-
-msgid "%s public order above %s = 1 happiness"
 msgstr ""

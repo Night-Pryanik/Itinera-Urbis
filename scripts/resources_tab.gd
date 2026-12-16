@@ -1,11 +1,13 @@
 # resources_tab.gd
 #
-# The tab "Resources" of the city. It is split into three sections, which are
+# The tab "Resources" of the city. It is split into five sections, which are
 # switched by a row of small icon buttons — the same idiom as the sections of the
 # foreign trade (see external_trade_tab.gd):
-#   · "storage"   — the warehouse of the city: the goods by the categories;
-#   · "tamed"     — the resources the city has domesticated, by the subgroups;
-#   · "culture"   — the entertainment of the city: the pool and its flows by source.
+#   · "storage"      — the warehouse of the city: the goods by the categories;
+#   · "tamed"        — the resources the city has domesticated, by the subgroups;
+#   · "happiness"    — the mood of the city and the rates that feed it;
+#   · "culture"      — the entertainment of the city: its flows by source;
+#   · "public_order" — the order of the city: income, expense and crime.
 #
 # The bonuses for the variety of the resources live on the tab "Effects" (see effects_tab.gd):
 # they act on the city as a whole, like the other effects, and not on its warehouse.
@@ -930,12 +932,16 @@ func _fill_happiness_section() -> void:
     happiness_section.add_child(_culture_group_header(tr("Happiness sources"), true))
     happiness_sources = Label.new()
     happiness_section.add_child(happiness_sources)
+    # The conversion notes read "<count> <source icon> = 1 <happiness icon>": the icons
+    # stand for the resources, and their tooltips name them.
     var ratio := float(GameData.game_balance.get("happiness_entertainment_ratio", 2.0))
+    happiness_section.add_child(_culture_conversion_row(
+            ratio, CULTURE_ENTERTAINMENT_ICON, tr("Entertainment")))
     var threshold := float(GameData.game_balance.get("public_order_happiness_threshold", 10.0))
     var order_ratio := float(GameData.game_balance.get("happiness_public_order_ratio", 2.0))
-    happiness_section.add_child(_culture_group_header(tr("%s entertainment = 1 happiness") % _format_flow_rate(ratio)))
-    happiness_section.add_child(_culture_group_header(tr("%s public order above %s = 1 happiness") % [
-            _format_flow_rate(order_ratio), _format_flow_rate(threshold)]))
+    happiness_section.add_child(_culture_conversion_row(
+            order_ratio, CULTURE_PUBLIC_ORDER_ICON, tr("Public Order"),
+            "%s %s" % [tr("above"), _format_flow_rate(threshold)]))
     _update_happiness_ui()
 
 func _update_entertainment_title() -> void:
@@ -1037,8 +1043,11 @@ func _source_label(source: String) -> String:
 
 # The bullet of a source row: the income/expense sources read as a list.
 const CULTURE_BULLET := "• "
-# The icons that stand for the words "happiness" and "entertainment" in the culture section.
+# The icons that stand for the words "happiness", "entertainment" and "public order"
+# in the rows of the resources tab.
 const CULTURE_HAPPINESS_ICON := "happiness.png"
+const CULTURE_ENTERTAINMENT_ICON := "entertainment_product.png"
+const CULTURE_PUBLIC_ORDER_ICON := "public_order.png"
 # The inline size of these icons in the rows.
 const CULTURE_ICON_SIZE := 24
 
@@ -1055,6 +1064,35 @@ func _culture_icon(icon_name: String, tooltip_text: String, size := CULTURE_ICON
     if not tooltip_text.is_empty():
         rect.tooltip_text = tooltip_text
     return rect
+
+# A conversion note: "<count> <source icon> [condition] = 1 <happiness icon>".
+# The icons carry the names in their tooltips, so the row stays compact without
+# repeating the words beside every picture.
+func _culture_conversion_row(count: float, icon_name: String, icon_tooltip: String, condition: String = "") -> HBoxContainer:
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 0)
+    var count_label := Label.new()
+    count_label.text = _format_flow_rate(count) + " "
+    count_label.add_theme_color_override("font_color", UI_THEME.color("text_muted"))
+    count_label.mouse_filter = Control.MOUSE_FILTER_PASS
+    row.add_child(count_label)
+    row.add_child(_culture_icon(icon_name, icon_tooltip))
+    if not condition.is_empty():
+        var condition_label := Label.new()
+        condition_label.text = " " + condition + " "
+        condition_label.add_theme_color_override("font_color", UI_THEME.color("text_muted"))
+        condition_label.mouse_filter = Control.MOUSE_FILTER_PASS
+        row.add_child(condition_label)
+    var equals_label := Label.new()
+    equals_label.text = " = "
+    equals_label.mouse_filter = Control.MOUSE_FILTER_PASS
+    row.add_child(equals_label)
+    var one_label := Label.new()
+    one_label.text = "1 "
+    one_label.mouse_filter = Control.MOUSE_FILTER_PASS
+    row.add_child(one_label)
+    row.add_child(_culture_icon(CULTURE_HAPPINESS_ICON, tr("Happiness")))
+    return row
 
 # A row of one source of the flow: the source name and its signed rate, bulleted as a list
 # item. The label is kept in culture_income_row_labels / culture_expense_row_labels for an
