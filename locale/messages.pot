@@ -15989,5 +15989,11 @@ msgstr ""
 msgid "Lawlessness: −50% treasury income, −30% goods. No happiness growth or celebrations."
 msgstr ""
 
-msgid "Food and virtual resources are exempt."
+msgid "Production penalties exclude food and virtual resources."
+msgstr ""
+
+msgid "Vandalism"
+msgstr ""
+
+msgid "Vandalism: +%d%% upkeep for all buildings and improvements."
 msgstr ""

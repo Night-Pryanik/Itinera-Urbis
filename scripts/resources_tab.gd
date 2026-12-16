@@ -891,7 +891,7 @@ func _update_order_values() -> void:
     order_warning.text = CityData.crime_description()
     order_warning.visible = not order_warning.text.is_empty()
     if CityData.crime_tier() >= 2:
-        order_warning.text += " " + tr("Food and virtual resources are exempt.")
+        order_warning.text += " " + tr("Production penalties exclude food and virtual resources.")
     var rate := CityData.get_public_order_balance()
     var sign_prefix := "+" if rate > 0 else ""
     order_total.text = tr("Public Order") + ": " + sign_prefix + _format_flow_rate(rate)

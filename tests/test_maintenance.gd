@@ -73,6 +73,20 @@ func _run() -> void:
     check(is_equal_approx(city.get_maintenance_per_sec(), 54.2),
             "the farm and the plantation must cost 54.2/sec (got %f)"
                     % city.get_maintenance_per_sec(), state)
+    # Include food production and an unstaffed building in the same surcharge.
+    var initial_population: int = city.total_population
+    city.city_built_buildings.append({"id": "hand_mill"})
+    for sample in [[21, 0], [22, 10], [30, 25], [40, 50]]:
+        city.total_population = sample[0]
+        var extra: float = 57.8 * sample[1] / 100.0
+        check(is_equal_approx(city.get_maintenance_per_sec(), 57.8 + extra),
+                "vandalism must apply to the mill, farm and plantation", state)
+    city.treasury = 1000
+    city.tick_maintenance()
+    check(city.treasury == 915 and city.treasury_expense_accum.get(gdata.SRC_VANDALISM) == 28,
+            "charge 54 + 3 base coins and report 28 separately for vandalism", state)
+    city.city_built_buildings.pop_back()
+    city.total_population = initial_population
     # Changing the crop on the plantation does not change the cost.
     main_map.tile_data[row][3]["improvement"] = "plantation"
     main_map.tile_data[row][4]["improvement"] = "plantation"

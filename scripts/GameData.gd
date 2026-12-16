@@ -1732,6 +1732,7 @@ const SRC_POP_FOOD := "@pop_food"
 const SRC_TOWN_TRADE := "@town_trade"
 const SRC_SCOUTING := "@scouting"
 const SRC_CLAIMING := "@claim"
+const SRC_VANDALISM := "@vandalism"
 const SRC_OUTPOST := "@outpost"
 
     # The source identifier for a data entity. An empty id gives an empty key —
@@ -1759,6 +1760,8 @@ func get_source_display_name(source_id: String) -> String:
         return tr("Scouting")
     if source_id == SRC_CLAIMING:
         return tr("Claiming land chunks")
+    if source_id == SRC_VANDALISM:
+        return tr("Vandalism")
     if source_id == SRC_OUTPOST:
         return tr("Outposts")
     if source_id.begins_with(SRC_PREFIX_PROFESSION):
