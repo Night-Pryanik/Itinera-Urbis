@@ -94,16 +94,29 @@ func _run() -> void:
 
     city.happiness_amount = 140.0
     city.happiness_next_threshold = 1000.0
-    bar._show_happiness_tooltip(Vector2(100, 100))
-    var happiness_title: Label = bar._happiness_tooltip_content.get_child(0) as Label
+    bar._show_flow_tooltip(Vector2(100, 100))
+    var happiness_title: Label = bar._flow_tooltip_content.get_child(0) as Label
     _check(happiness_title != null and happiness_title.text.contains("140 / 1000"),
         "the happiness tooltip shows the current amount and threshold", state)
     city.happiness_amount = 141.0
-    bar._happiness_locked = true
+    bar._flow_locked = true
     bar._process_tooltips(0.1, bar.segment_global_rect("happiness").get_center())
-    happiness_title = bar._happiness_tooltip_content.get_child(0) as Label
+    happiness_title = bar._flow_tooltip_content.get_child(0) as Label
     _check(happiness_title != null and happiness_title.text.contains("141 / 1000"),
         "the open happiness tooltip refreshes when the amount changes", state)
+
+    city.total_population = 21
+    city.public_order_building_income = 1.0
+    city.public_order_worker_income = 3.0
+    var order_pos = bar.segment_global_rect("public_order").get_center()
+    bar._process_tooltips(10.0, order_pos)
+    var rows = bar._flow_tooltip_content
+    _check(rows.get_child_count() == 7 and rows.get_child(0).text.contains("+3.5")
+        and rows.get_child(6).text.contains("-10.5"), "order shows income sources and citizens", state)
+    city.public_order_worker_income = 0.0
+    bar._process_tooltips(0.1, order_pos)
+    _check(rows.get_child_count() == 6 and rows.get_child(0).text.contains("+0.5"),
+        "order refreshes when the judge stops working", state)
 
     bar.queue_free()
     if state["failed"]:
