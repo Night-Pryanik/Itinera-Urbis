@@ -1030,6 +1030,21 @@
       "production_slots": 1.0,
       "unlock_tech": "art_patronage",
       "default_recipes": [ "string_instruments" ]
+    },
+    {
+      "id": "courthouse",
+      "name": "Courthouse",
+      "description": "Provides 1 public order per second. A [ref:professions:judge|judge] with writing materials adds 3 more.",
+      "flavor": "The court hears disputes, keeps the peace and sees that its rulings are carried out. A creditor who wins a case still needs someone to collect the debt.",
+      "work_cost": 60,
+      "maintenance_cost": 2.0,
+      "additional_cost": [{"planks": 100}, {"@processed_construction_materials": 80}],
+      "icon": "courthouse.png",
+      "profession": "judge",
+      "production_slots": 1.0,
+      "unlock_tech": "judiciary",
+      "default_recipes": ["court_hearing"],
+      "additional_yield": {"public_order": 1}
     }
   ]
 }

@@ -252,6 +252,17 @@
       "time": 5.0,
       "unlock_tech": "alchemy",
       "description": "Fires painted enamel onto a metal plaque, adding to the city's entertainment."
+    },
+    {
+      "id": "court_hearing",
+      "name": "Court Hearings",
+      "description": "The [ref:professions:judge|judge] records testimony and rulings to maintain public order.",
+      "produced_in": ["courthouse"],
+      "resources": {"@writing_materials": 5},
+      "result": {},
+      "display_result": {"public_order": 3},
+      "time": 5.0,
+      "unlock_tech": "judiciary"
     }
   ]
 }

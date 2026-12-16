@@ -15893,3 +15893,47 @@ msgstr ""
 msgctxt "resources.description"
 msgid "The city maintains public order. Each citizen consumes a share of it."
 msgstr ""
+
+msgctxt "technologies.name"
+msgid "Judiciary"
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Unlocks the [ref:buildings:courthouse]."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "Two neighbours lay claim to the same field. The law says who may inherit it, but someone must hear the witnesses, examine the seals and decide whose claim holds."
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Courthouse"
+msgstr ""
+
+msgctxt "buildings.description"
+msgid "Provides 1 public order per second. A [ref:professions:judge|judge] with writing materials adds 3 more."
+msgstr ""
+
+msgctxt "buildings.flavor"
+msgid "The court hears disputes, keeps the peace and sees that its rulings are carried out. A creditor who wins a case still needs someone to collect the debt."
+msgstr ""
+
+msgctxt "professions.name"
+msgid "Judge"
+msgstr ""
+
+msgctxt "professions.description"
+msgid "Hears cases at the [ref:buildings:courthouse|courthouse] and records rulings using writing materials."
+msgstr ""
+
+msgctxt "professions.flavor"
+msgid "Witnesses forget, and a boundary stone can be moved. A written ruling can settle the same dispute a generation later."
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Court Hearings"
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "The [ref:professions:judge|judge] records testimony and rulings to maintain public order."
+msgstr ""

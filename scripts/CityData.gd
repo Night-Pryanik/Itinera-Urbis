@@ -523,7 +523,13 @@ var science_breakdown: Dictionary = {}
 
 var public_order_amount: float = 0.0
 
+var public_order_building_income := 0.0
+var public_order_worker_income := 0.0
+
 func get_public_order_income() -> float:
+    return get_public_order_base_income() + public_order_building_income + public_order_worker_income
+
+func get_public_order_base_income() -> float:
     return float(GameData.game_balance.get("public_order_base_growth", 10.0))
 
 func get_public_order_expense() -> float:
@@ -653,6 +659,8 @@ func setup():
     science_buildings_rate_per_sec = 0.0
     science_breakdown = {}
     public_order_amount = 0.0
+    public_order_building_income = 0.0
+    public_order_worker_income = 0.0
     entertainment_amount = 0.0
     entertainment_income_sources = {}
     entertainment_expense_sources = {}
@@ -2144,6 +2152,8 @@ func do_tick():
     science_buildings_rate_per_sec = 0.0
     var science_breakdown_buildings: Array = []
     entertainment_buildings_income.clear()
+    public_order_building_income = 0.0
+    public_order_worker_income = 0.0
     tax_collector_share = 0.0
     builder_construction_share = 0.0
 
@@ -2171,6 +2181,9 @@ func do_tick():
         # recipes (it shows "Hand mill", "Brewer's house" in the tooltip of the
         # resources; the label is resolved by ui_helpers by the id).
         var building_source = GameData.building_source_id(str(bld.get("id", "")))
+
+        var fixed_yields := GameData.get_building_additional_yield(str(bld.get("id", "")))
+        public_order_building_income += float(fixed_yields.get("public_order", 0))
 
         # We check whether there is a citizen on this building
         var has_worker = false
@@ -2345,6 +2358,9 @@ func do_tick():
             # every other building.
             var recipe_data := GameData.get_craft(recipe_id)
             var recipe_yield: Dictionary = recipe_data.get("display_result", {})
+
+            if recipe_yield.has("public_order") and tick_res.get("missing", []).is_empty():
+                public_order_worker_income += float(recipe_yield["public_order"])
 
             # THE RECIPE "TAX COLLECTION": a staffed Tax Yard raises the poll tax.
             # One unit of "coinage" is +1% of the tax, not a good in storage. The share is
