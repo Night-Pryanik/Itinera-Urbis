@@ -14086,6 +14086,10 @@ msgid "-10% to the work cost of construction."
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "A written collection of laws defining offences, penalties and compensation for harm."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Adds one production slot to the [ref:buildings:animal_mill] and the [ref:buildings:water_mill].\n+10% to the production of the [ref:improvements:lumberjack_hut]."
 msgstr ""
 
@@ -14562,6 +14566,10 @@ msgid "A market at the edge of the known world is not the end of trade. Merchant
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "A neighbour's ox strays into a field. A borrowed measure of grain is never returned. A wall falls and kills the man who paid to have it built. The elders had settled such matters for generations, but one elder remembered the custom differently from the next. A law cut into stone outlived the men who made it. It told the injured what they were owed, the offender what he must pay, and the judge what had been decided before he took his seat."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "A page cut in wood or cast in metal gives as many copies as the press can pull, and no copy argues with another. The woodblock came first in China, movable type followed there and in Korea, where the letters were cast in bronze; Gutenberg set the same idea in lead and gave it the screw press and paper. A scribe copies a book in a year, a workshop prints it in a season."
 msgstr ""
 
@@ -15035,6 +15043,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Coal Mining"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Code of Laws"
 msgstr ""
 
 msgctxt "technologies.name"
@@ -15863,4 +15875,21 @@ msgstr ""
 
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
+msgstr ""
+
+msgid "Public Order"
+msgstr ""
+
+msgid ": %s (%s/sec)"
+msgstr ""
+
+msgid "%s  %s/s"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Public Order"
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The city maintains public order. Each citizen consumes a share of it."
 msgstr ""
