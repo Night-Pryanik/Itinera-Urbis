@@ -156,12 +156,12 @@ func write_slot(slot_id: String, data: Dictionary) -> bool:
 
 func make_meta(slot_id: String, save_name: String, data: Dictionary) -> Dictionary:
     var city := str(data.get("city_name", ""))
-    var name := save_name.strip_edges()
-    if name.is_empty():
-        name = city if not city.is_empty() else tr("Save")
+    var display_name := save_name.strip_edges()
+    if display_name.is_empty():
+        display_name = city if not city.is_empty() else tr("Save")
     return {
         "id": slot_id,
-        "name": name,
+        "name": display_name,
         "city_name": city,
         "saved_at": int(Time.get_unix_time_from_system()),
         "era_index": int(data.get("current_era_index", 0)),
@@ -355,7 +355,8 @@ func _collect_data(main_map: Node) -> Dictionary:
         # "profession" field in data/buildings.json): the key is the building index,
         # we store only the fractional remainders (the intervals are recalculated
         # from the data).
-        "building_profession_consumption_timers": main_map.worker_manager.serialize_building_consumption_timers(),
+        "building_profession_consumption_timers":
+                main_map.worker_manager.serialize_building_consumption_timers(),
         "townsfolk_assignments": main_map.townsfolk_manager.serialize_assignments(),
         "active_builds": build_manager.active_builds if build_manager else {},
         "active_building_builds": build_manager.active_building_builds if build_manager else {},
@@ -376,12 +377,16 @@ func _collect_data(main_map: Node) -> Dictionary:
         # The standing contracts with the towns (see town_trade_manager.gd): what the
         # city buys from which town every tick and for how much. The route of a deal
         # is not saved — it is recomputed from the road network like the cargo.
-        "town_contracts": main_map.town_trade_manager.serialize() if main_map.town_trade_manager else [],
+        "town_contracts":
+                main_map.town_trade_manager.serialize()
+                if main_map.town_trade_manager else [],
         # The one-time purchases still on the road (see town_trade_manager.gd): what of a
         # purchase has not been shipped and is therefore still cancellable. It is a key of its
         # own and not a part of "town_contracts", so that a save written before the ledger
         # existed still loads — it simply carries no purchase on the way.
-        "town_deliveries": main_map.town_trade_manager.serialize_deliveries() if main_map.town_trade_manager else {},
+        "town_deliveries":
+                main_map.town_trade_manager.serialize_deliveries()
+                if main_map.town_trade_manager else {},
         # The journal of the important messages (see journal.gd): the text as it was
         # shown to the player, and whether it has been read. The entries are restored by
         # main_map itself, which owns the history node.
@@ -464,18 +469,25 @@ func apply_loaded_data():
     CityData.idle_population = saved_data.get("idle_population", CityData.idle_population)
     # Before the first tick (the simulation may be paused right after a load) the display flow
     # of the entertainment is seeded with the constant sources, so the section is not empty.
-    CityData._seed_entertainment_display_sources()
-    CityData.food_for_new_settler = saved_data.get("food_for_new_settler", CityData.food_for_new_settler)
+    CityData.seed_entertainment_display_sources()
+    CityData.food_for_new_settler = saved_data.get(
+            "food_for_new_settler", CityData.food_for_new_settler)
     CityData.food_per_citizen = saved_data.get("food_per_citizen", CityData.food_per_citizen)
     # The city treasury. If the field is absent, the starting
     # amount is restored from game_balance.json (initial_treasury), just as on a new game.
-    CityData.treasury = int(saved_data.get("treasury", int(GameData.game_balance.get("initial_treasury", 10))))
+    var saved_treasury = saved_data.get(
+            "treasury",
+            int(GameData.game_balance.get("initial_treasury", 10)))
+    CityData.treasury = int(saved_treasury)
     var saved_remainders = saved_data.get("maintenance_source_accum", {})
     CityData.maintenance_source_accum = saved_remainders if saved_remainders is Dictionary else {}
     # Public-order fields are absent from saves that predate the mechanic.
     var saved_crime_remainders = saved_data.get("crime_loss_remainders", {})
-    CityData.crime_loss_remainders = saved_crime_remainders if saved_crime_remainders is Dictionary else {}
-    CityData.public_order_building_income = float(saved_data.get("public_order_building_income", 0.0))
+    CityData.crime_loss_remainders = (
+            saved_crime_remainders
+            if saved_crime_remainders is Dictionary else {})
+    CityData.public_order_building_income = float(
+            saved_data.get("public_order_building_income", 0.0))
     CityData.public_order_worker_income = float(saved_data.get("public_order_worker_income", 0.0))
     CityData.entertainment_amount = float(saved_data.get("entertainment_amount", 0.0))
     # The happiness of the city. A save before the mechanic starts from the base threshold; a
@@ -493,7 +505,8 @@ func apply_loaded_data():
     var saved_chosen = saved_data.get("chosen_specializations", [])
     CityData.chosen_specialization_ids = saved_chosen if saved_chosen is Array else []
     CityData.specialization_claimed = int(saved_data.get("specialization_claimed", 0))
-    CityData.specialization_challenge_picks = int(saved_data.get("specialization_challenge_picks", 0))
+    CityData.specialization_challenge_picks = int(
+            saved_data.get("specialization_challenge_picks", 0))
     # The fame of the goods. A save without the block carries no counters: the city has earned
     # nothing, which is what the data of an old game says.
     var map_for_challenges = get_node_or_null("/root/MainMap")
@@ -615,7 +628,8 @@ func _serialize_tile_data(main_map: Node) -> Array:
                 # loading. The old production_progress key is no longer
                 # written — it was for the batch model.
                 if tile.get("production_fractional_remainder", 0.0) != 0.0:
-                    record["production_fractional_remainder"] = tile.get("production_fractional_remainder", 0.0)
+                    record["production_fractional_remainder"] = tile.get(
+                            "production_fractional_remainder", 0.0)
                 # feed_fractional_remainder — the fractional remainder of the feed
                 # (see main_map._consume_feed_continuous). It is saved
                 # for the same reason.

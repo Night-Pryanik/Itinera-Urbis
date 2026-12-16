@@ -738,7 +738,7 @@ func setup():
 
     total_population = 1
     idle_population = 1 # one citizen, while he is busy nowhere
-    _seed_entertainment_display_sources()
+    seed_entertainment_display_sources()
     # A new game starts without a branch and with no pick spent.
     chosen_specialization_ids.clear()
     specialization_claimed = 0
@@ -2562,7 +2562,7 @@ func _planned_food_production_per_sec() -> int:
 # citizens). It is used before the first tick — right after a new game or a load, while the
 # simulation is paused — so the section "Happiness and entertainment" is never empty. The tick
 # overwrites it with the full breakdown (buildings, improvements) as soon as it runs.
-func _seed_entertainment_display_sources() -> void:
+func seed_entertainment_display_sources() -> void:
     entertainment_income_sources = {
         ENTERTAINMENT_SOURCE_CITY: float(GameData.game_balance.get("entertainment_base_growth", 10))
     }
