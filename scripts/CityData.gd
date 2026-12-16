@@ -521,8 +521,6 @@ var science_buildings_rate_per_sec: float = 0.0
 # Before the first tick — an empty dictionary (the tooltip shows only the base).
 var science_breakdown: Dictionary = {}
 
-var public_order_amount: float = 0.0
-
 var public_order_building_income := 0.0
 var public_order_worker_income := 0.0
 
@@ -538,8 +536,52 @@ func get_public_order_expense() -> float:
 func get_public_order_balance() -> float:
     return get_public_order_income() - get_public_order_expense()
 
-func _tick_public_order() -> void:
-    public_order_amount = maxf(0.0, public_order_amount + get_public_order_balance())
+# Uncollected fractions of lost coins and goods, in hundredths of a unit.
+var crime_loss_remainders: Dictionary = {}
+
+func crime_tier() -> int:
+    var balance := get_public_order_balance()
+    if balance <= -10.0:
+        return 3
+    if balance <= -5.0:
+        return 2
+    return 1 if balance <= -1.0 else 0
+
+func crime_income_loss() -> int:
+    return [0, 15, 30, 50][crime_tier()]
+
+func crime_goods_loss(pid: String) -> int:
+    if is_food_product(pid) or GameData.is_virtual_product(pid):
+        return 0
+    return [0, 0, 15, 30][crime_tier()]
+
+func _after_crime(key: String, amount: int, percent: int, commit: bool) -> int:
+    if percent == 0 or amount <= 0:
+        return amount
+    var loss := int(crime_loss_remainders.get(key, 0)) + amount * percent
+    if commit:
+        crime_loss_remainders[key] = loss % 100
+    return amount - floori(loss / 100.0)
+
+func goods_after_crime(pid: String, amount: int) -> int:
+    return _after_crime("goods:" + pid, amount, crime_goods_loss(pid), true)
+
+# Refunds use add_treasury directly. Only earned income passes through this gate.
+func credit_income(source: String, gross: int, pid: String = "") -> int:
+    var net := _after_crime("income:" + source, gross, crime_income_loss(), true)
+    add_treasury(net)
+    record_treasury_income(source, net, pid)
+    return net
+
+func crime_description() -> String:
+    match crime_tier():
+        1:
+            return tr("Petty theft and bribery: −15% treasury income.")
+        2:
+            return tr("Fraud and widespread corruption: −30% treasury income, −15% goods, −20% happiness growth.")
+        3:
+            return tr("Lawlessness: −50% treasury income, −30% goods. No happiness growth or celebrations.")
+    return ""
 
 # --- THE ENTERTAINMENT (culture) ---
 # The culture of the city: a pool the citizens consume, shown on the tab "Resources" in the
@@ -658,7 +700,7 @@ func setup():
     research_science_accumulated = 0.0
     science_buildings_rate_per_sec = 0.0
     science_breakdown = {}
-    public_order_amount = 0.0
+    crime_loss_remainders.clear()
     public_order_building_income = 0.0
     public_order_worker_income = 0.0
     entertainment_amount = 0.0
@@ -842,6 +884,9 @@ func get_tax_income_technology_multiplier() -> float:
 # The single source of truth for the collection (collect_taxes) and for the row "Taxes" in the
 # tooltip of the treasury (worker_manager._fill_tax_income). Zero until Taxation is learned.
 func get_tax_income_per_tick() -> int:
+    return _after_crime("income:" + TAX_INCOME_SOURCE, _gross_tax_income(), crime_income_loss(), false)
+
+func _gross_tax_income() -> int:
     if not are_taxes_enabled():
         return 0
     var base: int = get_base_tax_per_citizen() * total_population
@@ -852,12 +897,7 @@ func get_tax_income_per_tick() -> int:
 # It returns the actually collected amount (0 — there is no one to pay, or the city has not
 # learned Taxation yet).
 func collect_taxes() -> int:
-    var amount: int = get_tax_income_per_tick()
-    if amount <= 0:
-        return 0
-    add_treasury(amount)
-    record_treasury_income(TAX_INCOME_SOURCE, amount)
-    return amount
+    return credit_income(TAX_INCOME_SOURCE, _gross_tax_income())
 
 # --- THE SEIGNIORAGE OF THE MINT ---
 # The Mint does not sell a good: it melts metal into coin, and the treasury keeps the
@@ -906,9 +946,7 @@ func tick_mint_seigniorage(container: CraftContainer, per_cycle: int, complete: 
     if amount <= 0:
         return 0
     container.add_virtual_paid(SEIGNIORAGE_YIELD_KEY, amount)
-    add_treasury(amount)
-    record_treasury_income(SEIGNIORAGE_INCOME_TYPE, amount)
-    return amount
+    return credit_income(SEIGNIORAGE_INCOME_TYPE, amount)
 
 # --- THE UPKEEP OF THE BUILT ENTITIES ---
 # Every built building and improvement has a FIXED upkeep in its data record (maintenance_cost,
@@ -1573,6 +1611,7 @@ func get_building_planned_production() -> Dictionary:
                         * GameData.product_output_multiplier(production_multipliers, str(res))
                 if not is_food_product(str(res)):
                     good_multiplier *= get_entertainment_production_multiplier()
+                    good_multiplier *= 1.0 - crime_goods_loss(str(res)) / 100.0
                 if good_multiplier != 1.0:
                     amount = int(round(float(amount) * good_multiplier))
                     if amount <= 0:
@@ -2152,8 +2191,8 @@ func do_tick():
     science_buildings_rate_per_sec = 0.0
     var science_breakdown_buildings: Array = []
     entertainment_buildings_income.clear()
-    public_order_building_income = 0.0
-    public_order_worker_income = 0.0
+    var building_order := 0.0
+    var worker_order := 0.0
     tax_collector_share = 0.0
     builder_construction_share = 0.0
 
@@ -2183,7 +2222,7 @@ func do_tick():
         var building_source = GameData.building_source_id(str(bld.get("id", "")))
 
         var fixed_yields := GameData.get_building_additional_yield(str(bld.get("id", "")))
-        public_order_building_income += float(fixed_yields.get("public_order", 0))
+        building_order += float(fixed_yields.get("public_order", 0))
 
         # We check whether there is a citizen on this building
         var has_worker = false
@@ -2360,7 +2399,7 @@ func do_tick():
             var recipe_yield: Dictionary = recipe_data.get("display_result", {})
 
             if recipe_yield.has("public_order") and tick_res.get("missing", []).is_empty():
-                public_order_worker_income += float(recipe_yield["public_order"])
+                worker_order += float(recipe_yield["public_order"])
 
             # THE RECIPE "TAX COLLECTION": a staffed Tax Yard raises the poll tax.
             # One unit of "coinage" is +1% of the tax, not a good in storage. The share is
@@ -2406,6 +2445,9 @@ func do_tick():
                     var penalty := get_entertainment_production_multiplier()
                     if penalty != 1.0:
                         rel_amount = maxi(1, int(round(float(rel_amount) * penalty)))
+                rel_amount = goods_after_crime(rel_pid, rel_amount)
+                if rel_amount <= 0:
+                    continue
                 var mastery_pid: String = mastery.mastery_product_id(rel_pid) \
                         if mastery != null else rel_pid
                 rel_quality = apply_mastery_to_quality(mastery_pid, rel_quality)
@@ -2477,7 +2519,9 @@ func do_tick():
     # The pool and the flows are updated here, after the food and before the taxes, so the
     # citizen count is the one of this tick (the growth/decline shows up from the next tick).
     _tick_entertainment()
-    _tick_public_order()
+    # Publish the complete flow together; workshop order must not affect the penalty.
+    public_order_building_income = building_order
+    public_order_worker_income = worker_order
     # The happiness of the city, converted from its sources (entertainment today). It runs
     # after the entertainment flows, so the balance of this tick feeds the pool.
     _tick_happiness()
@@ -2491,6 +2535,7 @@ func do_tick():
     collect_taxes()
     tick_maintenance()
     _check_population_change()
+    _cancel_celebration_if_lawless()
     emit_signal("city_updated")
 
 # The planned food output per second, summed over the food pool: the same reduction the top bar
@@ -2591,27 +2636,32 @@ func _happiness_source_rates() -> Dictionary:
 
 # Advances the happiness pool by one tick. During a celebration the pool is frozen; on the
 # end of the celebration it resets and the next threshold grows geometrically.
+func _cancel_celebration_if_lawless() -> void:
+    if celebration_active and crime_tier() == 3:
+        _end_celebration()
+
 func _tick_happiness() -> void:
+    _cancel_celebration_if_lawless()
     if celebration_active:
         celebration_timer -= SIMULATION_TICK
         if celebration_timer <= 0.0:
             _end_celebration()
         return
-    var total := 0.0
-    for rate in _happiness_source_rates().values():
-        total += float(rate)
-    happiness_amount += total * SIMULATION_TICK
+    happiness_amount += get_happiness_rate_per_sec() * SIMULATION_TICK
     # A zero threshold means the pool is not initialized (setup() has not run — the headless
     # tests that call do_tick without new_game); a celebration must not fire before that.
     if happiness_next_threshold > 0.0 and happiness_amount >= happiness_next_threshold:
         _start_celebration()
 
 func _start_celebration() -> void:
+    if crime_tier() == 3:
+        return
     celebration_active = true
     celebration_timer = float(GameData.game_balance.get("celebration_duration_sec", 30))
     emit_signal("celebration_started", happiness_next_threshold)
 
 func _end_celebration() -> void:
+    celebration_timer = 0.0
     celebration_active = false
     happiness_amount = 0.0
     happiness_next_threshold = round(happiness_next_threshold \
@@ -2651,6 +2701,10 @@ func get_happiness_rate_per_sec() -> float:
     var total := 0.0
     for rate in _happiness_source_rates().values():
         total += float(rate)
+    if total > 0.0:
+        match crime_tier():
+            2: return total * 0.8
+            3: return 0.0
     return total
 
 # The positive threshold that triggers the next celebration.
@@ -3248,6 +3302,13 @@ func get_city_effects() -> Array:
             "name": tr("Celebration"),
             "value": tr("+50% production"),
             "source": tr("%ds left") % int(ceil(celebration_timer)),
+        })
+
+    if crime_tier() > 0:
+        effects.append({
+            "group": "public_order", "icon": "public_order.png",
+            "name": tr("Public Order"), "value": crime_description(),
+            "source": tr("Food and virtual resources are exempt.") if crime_tier() >= 2 else "",
         })
 
     # A deficit in the entertainment dynamics slows every workshop; food is not affected.

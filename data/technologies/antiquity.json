@@ -329,6 +329,16 @@
       "prerequisites": [ [ "astronomy", "coinage" ], [ "navigation", "coinage" ] ],
       "description": "The knowledge that opens the way to markets beyond the known world.",
       "flavor": "A market at the edge of the known world is not the end of trade. Merchants who knew the stars and the carry of a hull sent their wares past the last road, to ports and courts no map of the region showed: the bargain was written in the ledger of the city, not on its fields. The caravanserai of the steppe and the counting houses of the monsoon coast kept the same book."
+    },
+    {
+      "id": "civil_service",
+      "name": "Civil Service",
+      "era": "antiquity",
+      "science_cost": 7.0,
+      "prerequisites": [["recordkeeping", "professional_schools"]],
+      "icon": "civil_service.png",
+      "description": "Trained officials make a career of administering public affairs.",
+      "flavor": "A governor might leave his post before the next harvest. The people who kept the land registers, checked the accounts and drafted his orders often stayed to serve his successor. In Han China the Imperial Academy prepared students for careers in government."
     }
   ]
 }

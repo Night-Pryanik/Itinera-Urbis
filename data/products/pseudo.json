@@ -67,7 +67,7 @@
     {
       "id": "public_order",
       "name": "Public Order",
-      "description": "The city maintains public order. Each citizen consumes a share of it.",
+      "description": "Maintaining public order takes more effort as the city grows.",
       "type": "product",
       "category": "other",
       "icon": "public_order.png",

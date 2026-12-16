@@ -15892,18 +15892,12 @@ msgstr ""
 msgid "Public Order"
 msgstr ""
 
-msgid ": %s (%s/sec)"
-msgstr ""
-
-msgid "%s  %s/s"
-msgstr ""
-
 msgctxt "resources.name"
 msgid "Public Order"
 msgstr ""
 
 msgctxt "resources.description"
-msgid "The city maintains public order. Each citizen consumes a share of it."
+msgid "Maintaining public order takes more effort as the city grows."
 msgstr ""
 
 msgctxt "technologies.name"
@@ -15948,4 +15942,52 @@ msgstr ""
 
 msgctxt "crafts.description"
 msgid "The [ref:professions:judge|judge] records testimony and rulings to maintain public order."
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Recordkeeping"
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "City officials register, sort and preserve documents for future reference."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "A farmer paid his dues at harvest. By spring the man who took the grain was gone. Could anyone find the receipt? A date, a district and a place on a shelf made the record useful long after the clerk had left."
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Professional Schools"
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Schools train pupils for a particular occupation through practical exercises."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "The teacher wrote a line of signs. The pupil copied it beneath the model. In the schools of Mesopotamia, lessons that began with a single wedge led to lists of wages, contracts and calculations of field areas."
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Civil Service"
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Trained officials make a career of administering public affairs."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "A governor might leave his post before the next harvest. The people who kept the land registers, checked the accounts and drafted his orders often stayed to serve his successor. In Han China the Imperial Academy prepared students for careers in government."
+msgstr ""
+
+msgid "Petty theft and bribery: −15% treasury income."
+msgstr ""
+
+msgid "Fraud and widespread corruption: −30% treasury income, −15% goods, −20% happiness growth."
+msgstr ""
+
+msgid "Lawlessness: −50% treasury income, −30% goods. No happiness growth or celebrations."
+msgstr ""
+
+msgid "Food and virtual resources are exempt."
 msgstr ""

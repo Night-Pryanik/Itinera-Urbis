@@ -218,8 +218,7 @@ func update_happiness() -> void:
     var order_label: Label = _value_labels.get("public_order")
     if order_label != null:
         var balance := CityData.get_public_order_balance()
-        order_label.text = tr("%s  %s/s") % [str(CityData.public_order_amount),
-                ("+" if balance > 0 else "") + _fmt_flow_rate(balance)]
+        order_label.text = ("+" if balance > 0 else "") + str(balance).trim_suffix(".0")
     var amount := CityData.get_happiness_amount()
     if CityData.is_celebration_active():
         var left := int(ceil(CityData.get_celebration_timer()))

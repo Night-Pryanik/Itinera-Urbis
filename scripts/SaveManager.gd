@@ -332,7 +332,9 @@ func _collect_data(main_map: Node) -> Dictionary:
         "food_per_citizen": CityData.food_per_citizen,
         "treasury": CityData.treasury,
         "maintenance_source_accum": CityData.maintenance_source_accum,
-        "public_order_amount": CityData.public_order_amount,
+        "crime_loss_remainders": CityData.crime_loss_remainders,
+        "public_order_building_income": CityData.public_order_building_income,
+        "public_order_worker_income": CityData.public_order_worker_income,
         "entertainment_amount": CityData.entertainment_amount,
         "happiness_amount": CityData.happiness_amount,
         "happiness_next_threshold": CityData.happiness_next_threshold,
@@ -472,7 +474,9 @@ func apply_loaded_data():
     CityData.maintenance_source_accum = saved_remainders if saved_remainders is Dictionary else {}
     # The entertainment of the city. A save written before the mechanic carries no pool, and the
     # city starts from zero (there is no migration of an old save).
-    CityData.public_order_amount = float(saved_data["public_order_amount"])
+    CityData.crime_loss_remainders = saved_data["crime_loss_remainders"]
+    CityData.public_order_building_income = saved_data["public_order_building_income"]
+    CityData.public_order_worker_income = saved_data["public_order_worker_income"]
     CityData.entertainment_amount = float(saved_data.get("entertainment_amount", 0.0))
     # The happiness of the city. A save before the mechanic starts from the base threshold; a
     # celebration in progress is carried over, so the restored pool keeps running until its timer
