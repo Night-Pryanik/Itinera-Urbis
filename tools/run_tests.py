@@ -206,6 +206,7 @@ def find_godot() -> str:
         return env
     # Local install first: it is the version the project is developed against.
     for candidate in (
+        Path("D:/Program Files/Godot/Godot_v4.8-stable_win64.exe"),
         Path("D:/Program Files/Godot/godot.exe"),
         Path("C:/Program Files/Godot/godot.exe"),
         Path("/d/Program Files/Godot/godot.exe"),
