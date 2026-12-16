@@ -573,7 +573,15 @@ func credit_income(source: String, gross: int, pid: String = "") -> int:
     record_treasury_income(source, net, pid)
     return net
 
+func vandalism_percent() -> int:
+    return [0, 10, 25, 50][crime_tier()]
+
 func crime_description() -> String:
+    if crime_tier() == 0:
+        return ""
+    return _crime_summary() + " " + tr("Vandalism: +%d%% upkeep for all buildings and improvements.") % vandalism_percent()
+
+func _crime_summary() -> String:
     match crime_tier():
         1:
             return tr("Petty theft and bribery: −15% treasury income.")
@@ -974,6 +982,13 @@ func get_maintenance_sources() -> Dictionary:
             if cost > 0.0:
                 var source := GameData.improvement_source_id(improvement_id)
                 sources[source] = float(sources.get(source, 0.0)) + cost
+    # Charge the surcharge once on combined upkeep, keeping base rates identifiable.
+    var percent := vandalism_percent()
+    if percent > 0 and not sources.is_empty():
+        var base := 0.0
+        for cost in sources.values():
+            base += float(cost)
+        sources[GameData.SRC_VANDALISM] = base * percent / 100.0
     return sources
 
 func get_maintenance_per_sec() -> float:
@@ -1005,6 +1020,9 @@ func tick_maintenance() -> void:
             spend_treasury(paid)
             record_treasury_expense(str(source), paid)
         missed_total += due - paid
+    # A temporary recovery must not erase a fraction already incurred.
+    if not remainders.has(GameData.SRC_VANDALISM) and maintenance_source_accum.has(GameData.SRC_VANDALISM):
+        remainders[GameData.SRC_VANDALISM] = maintenance_source_accum[GameData.SRC_VANDALISM]
     maintenance_source_accum = remainders
     if missed_total > 0 and maintenance_warning_cooldown <= 0.0:
         maintenance_warning_cooldown = float(GameData.game_balance.get("maintenance_warning_interval_sec", 15))
@@ -3308,7 +3326,7 @@ func get_city_effects() -> Array:
         effects.append({
             "group": "public_order", "icon": "public_order.png",
             "name": tr("Public Order"), "value": crime_description(),
-            "source": tr("Food and virtual resources are exempt.") if crime_tier() >= 2 else "",
+            "source": tr("Production penalties exclude food and virtual resources.") if crime_tier() >= 2 else "",
         })
 
     # A deficit in the entertainment dynamics slows every workshop; food is not affected.

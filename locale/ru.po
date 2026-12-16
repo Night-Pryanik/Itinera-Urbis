@@ -15975,5 +15975,11 @@ msgstr "Махинации, кумовство и повсеместная ко�
 msgid "Lawlessness: −50% treasury income, −30% goods. No happiness growth or celebrations."
 msgstr "Беззаконие: −50% поступлений в казну, −30% выпуска товаров. Счастье не растёт, празднества невозможны."
 
-msgid "Food and virtual resources are exempt."
-msgstr "Штраф не затрагивает еду и виртуальные ресурсы."
+msgid "Production penalties exclude food and virtual resources."
+msgstr "Штраф к производству не затрагивает еду и виртуальные ресурсы."
+
+msgid "Vandalism"
+msgstr "Вандализм"
+
+msgid "Vandalism: +%d%% upkeep for all buildings and improvements."
+msgstr "Вандализм: +%d%% к расходам на содержание всех зданий и улучшений."

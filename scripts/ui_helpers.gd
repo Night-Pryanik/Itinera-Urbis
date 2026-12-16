@@ -1676,7 +1676,8 @@ func show_treasury_tooltip(mouse_pos: Vector2, balance: int, planned_income: Dic
             continue
         var source_id := str(src)
         var type_key := tr("Map actions")
-        if source_id.begins_with(GameData.SRC_PREFIX_BUILDING) or source_id.begins_with(GameData.SRC_PREFIX_IMPROVEMENT):
+        if source_id == GameData.SRC_VANDALISM or source_id.begins_with(GameData.SRC_PREFIX_BUILDING) \
+                or source_id.begins_with(GameData.SRC_PREFIX_IMPROVEMENT):
             type_key = tr("Maintenance")
         expense_by_type[type_key][source_id] = amt
 
