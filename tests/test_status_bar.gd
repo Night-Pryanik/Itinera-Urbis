@@ -44,7 +44,7 @@ func _run() -> void:
     await process_frame
     await process_frame
 
-    _check(segments_box.get_child_count() == 4, "four segments", state)
+    _check(segments_box.get_child_count() == 5, "five segments", state)
     var health: Control = bar.get_node_or_null("StatusBarBox/SegmentsBox/SegmentHealth")
     _check(health != null and not health.visible, "health segment is hidden", state)
 

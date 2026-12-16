@@ -472,11 +472,11 @@ func apply_loaded_data():
     CityData.treasury = int(saved_data.get("treasury", int(GameData.game_balance.get("initial_treasury", 10))))
     var saved_remainders = saved_data.get("maintenance_source_accum", {})
     CityData.maintenance_source_accum = saved_remainders if saved_remainders is Dictionary else {}
-    # The entertainment of the city. A save written before the mechanic carries no pool, and the
-    # city starts from zero (there is no migration of an old save).
-    CityData.crime_loss_remainders = saved_data["crime_loss_remainders"]
-    CityData.public_order_building_income = saved_data["public_order_building_income"]
-    CityData.public_order_worker_income = saved_data["public_order_worker_income"]
+    # Public-order fields are absent from saves that predate the mechanic.
+    var saved_crime_remainders = saved_data.get("crime_loss_remainders", {})
+    CityData.crime_loss_remainders = saved_crime_remainders if saved_crime_remainders is Dictionary else {}
+    CityData.public_order_building_income = float(saved_data.get("public_order_building_income", 0.0))
+    CityData.public_order_worker_income = float(saved_data.get("public_order_worker_income", 0.0))
     CityData.entertainment_amount = float(saved_data.get("entertainment_amount", 0.0))
     # The happiness of the city. A save before the mechanic starts from the base threshold; a
     # celebration in progress is carried over, so the restored pool keeps running until its timer

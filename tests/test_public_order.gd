@@ -79,4 +79,5 @@ func _run() -> void:
         push_error("Expected one tablet consumed and four public order from the staffed court")
         quit(1)
         return
+    print("PUBLIC ORDER TEST OK")
     quit(0)

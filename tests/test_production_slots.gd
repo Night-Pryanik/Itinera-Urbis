@@ -406,8 +406,11 @@ func _test_buttresses(gdata: Node, cdata: Node, state: Dictionary) -> void:
     for modifier in gdata.modifiers.get("tech_modifiers", []):
         if str(modifier.get("tech_id", "")) == "buttresses":
             grants = modifier.get("building_production_slots", {})
-    check(grants == {"builders_yard": 1, "mason_workshop": 1},
-            "buttresses grant one slot to each of the two buildings only", state)
+    check(grants.size() == 2
+            and int(grants.get("builders_yard", 0)) == 1
+            and int(grants.get("mason_workshop", 0)) == 1,
+            "buttresses grant one slot to each of the two buildings only (got %s)" % [grants],
+            state)
     cdata.unlocked_technologies.clear()
     cdata.building_construction.clear()
     cdata.city_built_buildings = [
