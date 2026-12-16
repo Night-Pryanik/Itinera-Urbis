@@ -20,6 +20,7 @@ const UI_THEME = preload("res://scripts/ui_theme.gd")
 # The segments of the bar, keyed for the hover polling.
 const SEG_POPULATION := "population"
 const SEG_TREASURY := "treasury"
+const SEG_ORDER := "public_order"
 const SEG_HAPPINESS := "happiness"
 const SEG_HEALTH := "health"
 
@@ -55,14 +56,15 @@ var _health_root: Control = null
 # reuses ui_helpers.treasury_tooltip_panel.
 var _population_tooltip_panel: Panel = null
 var _population_tooltip_label: Label = null
-var _happiness_tooltip_panel: Panel = null
-var _happiness_tooltip_content: VBoxContainer = null
-var _happiness_tooltip_snapshot: Dictionary = {}
+var _flow_tooltip_panel: Panel = null
+var _flow_tooltip_content: VBoxContainer = null
+var _flow_tooltip_snapshot: Dictionary = {}
 
 # --- hover/breakdown state ------------------------------------------------
 
-var _happiness_hover_timer := 0.0
-var _happiness_locked := false
+var _flow_segment := SEG_HAPPINESS
+var _flow_hover_timer := 0.0
+var _flow_locked := false
 var _population_hover_timer := 0.0
 var _population_locked := false
 var _hover_leave_timer := 0.0
@@ -109,8 +111,7 @@ func _build_ui() -> void:
     _build_population_segment(segments_box)
     _build_treasury_segment(segments_box)
     _build_happiness_segment(segments_box)
-    var order := _make_segment("public_order", "public_order.png", false)
-    order.tooltip_text = tr("Public Order")
+    var order := _make_segment(SEG_ORDER, "public_order.png", false)
     segments_box.add_child(order)
     _build_health_segment(segments_box)
     _build_tooltip_panels()
@@ -175,11 +176,11 @@ func _build_tooltip_panels() -> void:
     _population_tooltip_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
     _population_tooltip_panel.add_child(_population_tooltip_label)
 
-    _happiness_tooltip_panel = _make_tooltip_panel("HappinessTooltip")
-    _happiness_tooltip_content = VBoxContainer.new()
-    _happiness_tooltip_content.add_theme_constant_override("separation", 4)
-    _happiness_tooltip_content.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    _happiness_tooltip_panel.add_child(_happiness_tooltip_content)
+    _flow_tooltip_panel = _make_tooltip_panel("FlowTooltip")
+    _flow_tooltip_content = VBoxContainer.new()
+    _flow_tooltip_content.add_theme_constant_override("separation", 4)
+    _flow_tooltip_content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _flow_tooltip_panel.add_child(_flow_tooltip_content)
 
 func _make_tooltip_panel(name: String) -> Panel:
     var panel := Panel.new()
@@ -215,7 +216,7 @@ func update_happiness() -> void:
         return
     if CityData == null:
         return
-    var order_label: Label = _value_labels.get("public_order")
+    var order_label: Label = _value_labels.get(SEG_ORDER)
     if order_label != null:
         var balance := CityData.get_public_order_balance()
         order_label.text = ("+" if balance > 0 else "") + str(balance).trim_suffix(".0")
@@ -278,8 +279,15 @@ func _process_tooltips(delta: float, mouse_pos: Vector2) -> void:
     if main_map != null and is_instance_valid(main_map) and main_map.has_method("_process_treasury_tooltip"):
         main_map._process_treasury_tooltip(delta)
     _poll_segment_tooltip(delta, mouse_pos, SEG_POPULATION, _population_tooltip_panel)
-    _poll_segment_tooltip(delta, mouse_pos, SEG_HAPPINESS, _happiness_tooltip_panel)
-    _refresh_happiness_tooltip()
+    # Happiness and public order share one breakdown panel and hover delay.
+    var hovered := _is_segment_hovered(mouse_pos)
+    if hovered in [SEG_HAPPINESS, SEG_ORDER] and hovered != _flow_segment:
+        _flow_segment = hovered
+        _flow_hover_timer = 0.0
+        _flow_locked = false
+        _flow_tooltip_panel.hide()
+    _poll_segment_tooltip(delta, mouse_pos, _flow_segment, _flow_tooltip_panel)
+    _refresh_flow_tooltip()
 
 func _poll_segment_tooltip(delta: float, mouse_pos: Vector2, seg_key: String, panel: Panel) -> void:
     if panel == null or not is_instance_valid(panel):
@@ -287,16 +295,16 @@ func _poll_segment_tooltip(delta: float, mouse_pos: Vector2, seg_key: String, pa
     var hovered := _is_segment_hovered(mouse_pos) == seg_key
     if hovered:
         _hover_leave_timer = 0.0
-        if seg_key == SEG_HAPPINESS:
-            _happiness_hover_timer += delta
-            if _happiness_hover_timer >= _hover_delay() and not _happiness_locked:
-                _happiness_locked = _show_happiness_tooltip(mouse_pos)
+        if seg_key == _flow_segment:
+            _flow_hover_timer += delta
+            if _flow_hover_timer >= _hover_delay() and not _flow_locked:
+                _flow_locked = _show_flow_tooltip(mouse_pos)
         else:
             _population_hover_timer += delta
             if _population_hover_timer >= _hover_delay() and not _population_locked:
                 _population_locked = _show_population_tooltip(mouse_pos)
     else:
-        var locked := _population_locked if seg_key == SEG_POPULATION else _happiness_locked
+        var locked := _population_locked if seg_key == SEG_POPULATION else _flow_locked
         _hover_leave_timer += delta
         if not locked or _hover_leave_timer >= TOOLTIP_LEAVE_GRACE:
             panel.hide()
@@ -304,8 +312,8 @@ func _poll_segment_tooltip(delta: float, mouse_pos: Vector2, seg_key: String, pa
                 _population_locked = false
                 _population_hover_timer = 0.0
             else:
-                _happiness_locked = false
-                _happiness_hover_timer = 0.0
+                _flow_locked = false
+                _flow_hover_timer = 0.0
 
 func _hover_delay() -> float:
     if main_map != null and is_instance_valid(main_map) and main_map.has_method("get_hover_delay"):
@@ -372,59 +380,69 @@ static func _planned_food_rate(map: Dictionary, pool: Dictionary) -> float:
             total += float(map.get(pid, 0.0))
     return total
 
-func _show_happiness_tooltip(mouse_pos: Vector2) -> bool:
-    if _happiness_tooltip_panel == null or CityData == null:
+func _show_flow_tooltip(mouse_pos: Vector2) -> bool:
+    if _flow_tooltip_panel == null or CityData == null:
         return false
-    _rebuild_happiness_tooltip(_get_happiness_tooltip_snapshot())
-    return _place_panel(_happiness_tooltip_panel, mouse_pos)
+    _rebuild_flow_tooltip(_get_flow_tooltip_snapshot())
+    return _place_panel(_flow_tooltip_panel, mouse_pos)
 
-func _get_happiness_tooltip_snapshot() -> Dictionary:
+func _get_flow_tooltip_snapshot() -> Dictionary:
+    if _flow_segment == SEG_ORDER:
+        var income := {"City": CityData.get_public_order_base_income()}
+        if CityData.public_order_building_income > 0:
+            income[GameData.building_source_id("courthouse")] = CityData.public_order_building_income
+        if CityData.public_order_worker_income > 0:
+            income[GameData.profession_source_id("judge")] = CityData.public_order_worker_income
+        var balance := CityData.get_public_order_balance()
+        return {
+            "title": tr("Public Order") + ": " + ("+" if balance > 0 else "") + _fmt_flow_rate(balance),
+            "income": income,
+            "expense": {"Citizens": CityData.get_public_order_expense()},
+        }
     return {
-        "amount": int(round(CityData.get_happiness_amount())),
-        "threshold": int(round(CityData.get_happiness_next_threshold())),
+        "title": tr("Happiness: %d / %d") % [int(round(CityData.get_happiness_amount())),
+                int(round(CityData.get_happiness_next_threshold()))],
         "income": CityData.get_entertainment_income_sources().duplicate(true),
         "expense": CityData.get_entertainment_expense_sources().duplicate(true),
     }
 
-func _refresh_happiness_tooltip() -> void:
-    if _happiness_tooltip_panel == null or not _happiness_tooltip_panel.visible or CityData == null:
+func _refresh_flow_tooltip() -> void:
+    if _flow_tooltip_panel == null or not _flow_tooltip_panel.visible or CityData == null:
         return
-    var snapshot := _get_happiness_tooltip_snapshot()
-    if snapshot == _happiness_tooltip_snapshot:
+    var snapshot := _get_flow_tooltip_snapshot()
+    if snapshot == _flow_tooltip_snapshot:
         return
-    _rebuild_happiness_tooltip(snapshot)
+    _rebuild_flow_tooltip(snapshot)
     var viewport_size := get_viewport().get_visible_rect().size
-    _happiness_tooltip_panel.position.x = clampf(
-            _happiness_tooltip_panel.position.x, 0.0,
-            maxf(0.0, viewport_size.x - _happiness_tooltip_panel.size.x))
-    _happiness_tooltip_panel.position.y = clampf(
-            _happiness_tooltip_panel.position.y, 0.0,
-            maxf(0.0, viewport_size.y - _happiness_tooltip_panel.size.y))
+    _flow_tooltip_panel.position.x = clampf(
+            _flow_tooltip_panel.position.x, 0.0,
+            maxf(0.0, viewport_size.x - _flow_tooltip_panel.size.x))
+    _flow_tooltip_panel.position.y = clampf(
+            _flow_tooltip_panel.position.y, 0.0,
+            maxf(0.0, viewport_size.y - _flow_tooltip_panel.size.y))
 
-func _rebuild_happiness_tooltip(snapshot: Dictionary) -> void:
-    for child in _happiness_tooltip_content.get_children():
-        _happiness_tooltip_content.remove_child(child)
+func _rebuild_flow_tooltip(snapshot: Dictionary) -> void:
+    for child in _flow_tooltip_content.get_children():
+        _flow_tooltip_content.remove_child(child)
         child.queue_free()
     var title := Label.new()
-    title.text = tr("Happiness: %d / %d") % [
-        int(snapshot["amount"]),
-        int(snapshot["threshold"])]
+    title.text = snapshot["title"]
     title.add_theme_font_size_override("font_size", 16)
     title.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    _happiness_tooltip_content.add_child(title)
-    _add_happiness_sources(_happiness_tooltip_content, tr("Income"), snapshot["income"], true)
-    _add_happiness_sources(_happiness_tooltip_content, tr("Expense"), snapshot["expense"], false)
-    _happiness_tooltip_content.reset_size()
-    var content_min := _happiness_tooltip_content.get_minimum_size()
-    _happiness_tooltip_panel.size = content_min + Vector2(12, 10)
-    _happiness_tooltip_content.set_anchors_preset(Control.PRESET_FULL_RECT)
-    _happiness_tooltip_content.offset_left = 6
-    _happiness_tooltip_content.offset_top = 5
-    _happiness_tooltip_content.offset_right = -6
-    _happiness_tooltip_content.offset_bottom = -5
-    _happiness_tooltip_snapshot = snapshot
+    _flow_tooltip_content.add_child(title)
+    _add_flow_sources(_flow_tooltip_content, tr("Income"), snapshot["income"], true)
+    _add_flow_sources(_flow_tooltip_content, tr("Expense"), snapshot["expense"], false)
+    _flow_tooltip_content.reset_size()
+    var content_min := _flow_tooltip_content.get_minimum_size()
+    _flow_tooltip_panel.size = content_min + Vector2(12, 10)
+    _flow_tooltip_content.set_anchors_preset(Control.PRESET_FULL_RECT)
+    _flow_tooltip_content.offset_left = 6
+    _flow_tooltip_content.offset_top = 5
+    _flow_tooltip_content.offset_right = -6
+    _flow_tooltip_content.offset_bottom = -5
+    _flow_tooltip_snapshot = snapshot
 
-func _add_happiness_sources(container: VBoxContainer, header: String, sources: Dictionary, is_income: bool) -> void:
+func _add_flow_sources(container: VBoxContainer, header: String, sources: Dictionary, is_income: bool) -> void:
     if sources.is_empty():
         return
     var head := Label.new()
@@ -465,11 +483,11 @@ func _place_panel(panel: Panel, mouse_pos: Vector2) -> bool:
 
 func hide_all_tooltips() -> void:
     _population_locked = false
-    _happiness_locked = false
+    _flow_locked = false
     if is_instance_valid(_population_tooltip_panel):
         _population_tooltip_panel.hide()
-    if is_instance_valid(_happiness_tooltip_panel):
-        _happiness_tooltip_panel.hide()
+    if is_instance_valid(_flow_tooltip_panel):
+        _flow_tooltip_panel.hide()
     if main_map != null and is_instance_valid(main_map) and main_map.has_method("hide_map_treasury_tooltip"):
         main_map.hide_map_treasury_tooltip()
 
@@ -482,7 +500,7 @@ func _on_segment_clicked(seg_key: String) -> void:
         return
     if main_map.has_method("is_city_ui_visible") and main_map.is_city_ui_visible():
         return
-    if seg_key == SEG_HAPPINESS or seg_key == SEG_HEALTH or seg_key == "public_order":
+    if seg_key == SEG_HAPPINESS or seg_key == SEG_HEALTH or seg_key == SEG_ORDER:
         if main_map.has_method("open_city_resources"):
             main_map.open_city_resources()
     else:
