@@ -715,6 +715,8 @@ const GAME_BALANCE_BLOCKS := {
         "entertainment_base_growth": LEAF,
         "public_order_base_growth": LEAF,
         "public_order_per_citizen": LEAF,
+        "public_order_happiness_threshold": LEAF,
+        "happiness_public_order_ratio": LEAF,
         "happiness_entertainment_ratio": LEAF,
         "happiness_base_threshold": LEAF,
         "happiness_growth_factor": LEAF,

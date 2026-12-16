@@ -1566,9 +1566,6 @@ msgstr ""
 msgid "Happiness"
 msgstr ""
 
-msgid "Happiness and Entertainment"
-msgstr ""
-
 msgid "Happiness: %d / %d"
 msgstr ""
 
@@ -15996,4 +15993,25 @@ msgid "Vandalism"
 msgstr ""
 
 msgid "Vandalism: +%d%% upkeep for all buildings and improvements."
+msgstr ""
+
+msgid "Public Safety"
+msgstr ""
+
+msgid "Goods diversity"
+msgstr ""
+
+msgid "Crime"
+msgstr ""
+
+msgid "Happiness sources"
+msgstr ""
+
+msgid "+%s happiness per second"
+msgstr ""
+
+msgid "%s entertainment = 1 happiness"
+msgstr ""
+
+msgid "%s public order above %s = 1 happiness"
 msgstr ""

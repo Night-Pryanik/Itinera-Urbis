@@ -1563,9 +1563,6 @@ msgstr "Время показа сообщений в верхней панел�
 msgid "Happiness"
 msgstr "Счастье"
 
-msgid "Happiness and Entertainment"
-msgstr "Счастье и развлечения"
-
 msgid "Happiness: %d / %d"
 msgstr "Счастье: %d / %d"
 
@@ -15995,3 +15992,24 @@ msgstr "Вандализм"
 
 msgid "Vandalism: +%d%% upkeep for all buildings and improvements."
 msgstr "Вандализм: +%d%% к расходам на содержание всех зданий и улучшений."
+
+msgid "Public Safety"
+msgstr "Общественная безопасность"
+
+msgid "Goods diversity"
+msgstr "Разнообразие товаров"
+
+msgid "Crime"
+msgstr "Преступность"
+
+msgid "Happiness sources"
+msgstr "Источники счастья"
+
+msgid "+%s happiness per second"
+msgstr "+%s счастья в секунду"
+
+msgid "%s entertainment = 1 happiness"
+msgstr "%s ед. развлечений = 1 ед. счастья"
+
+msgid "%s public order above %s = 1 happiness"
+msgstr "%s ед. правопорядка сверх %s = 1 ед. счастья"

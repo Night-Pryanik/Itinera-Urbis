@@ -10,6 +10,15 @@ func _run() -> void:
     root.get_node("GameData").load_all_data()
     var city = root.get_node("CityData")
     city.setup()
+    city.total_population = 1
+    var baseline: float = city.get_happiness_rate_per_sec()
+    for sample in [[0.0, 0.0], [0.5, 0.0], [1.0, 0.25], [8.5, 4.0], [90.5, 45.0]]:
+        city.public_order_building_income = sample[0]
+        if not is_equal_approx(city.get_happiness_rate_per_sec(), baseline + sample[1]):
+            push_error("Incorrect safety bonus at balance %s" % city.get_public_order_balance())
+            quit(1)
+            return
+    city.public_order_building_income = 0.0
     for sample in [[19, 0.5], [20, 0.0], [21, -0.5], [22, -1.0]]:
         city.total_population = sample[0]
         if city.get_public_order_balance() != sample[1]:

@@ -630,7 +630,7 @@ var entertainment_balance: float = 0.0
 # --- THE HAPPINESS ---
 # The happiness of the city is an extensible pool fed by several sources (entertainment today,
 # health, diversity and random events later). Every source contributes a rate to
-# _happiness_source_rates(); the sum changes the pool each tick. The pool is NOT clamped: it
+# get_happiness_source_rates(); the sum changes the pool each tick. The pool is NOT clamped: it
 # may go negative, and strongly negative values will carry penalties (a separate mechanic).
 # When the pool reaches the current positive threshold, a celebration starts: the pool freezes,
 # production gets +50%, and on its end the pool resets and the threshold grows geometrically.
@@ -2640,16 +2640,26 @@ func accumulate_improvement_entertainment(source: String, amount: float) -> void
 
 # --- THE HAPPINESS: accumulation, celebrations and the production bonus ---
 
-# The happiness rates of all the sources of the current tick, by source id. This is the
-# extensible frame: every future source (health, diversity, random events) registers its own
-# entry here, and the pool just sums them.
-func _happiness_source_rates() -> Dictionary:
-    var rates := {}
-    # Entertainment is converted to happiness at a fixed ratio (2:1 by default).
-    rates["entertainment"] = entertainment_balance \
-            / float(GameData.game_balance.get("happiness_entertainment_ratio", 2.0))
-    # A well-stocked variety of household goods adds its own, smaller rate.
-    rates["diversity"] = get_diversity_happiness_rate()
+func get_public_order_happiness_rate() -> float:
+    var threshold := float(GameData.game_balance.get("public_order_happiness_threshold", 10.0))
+    var ratio := float(GameData.game_balance.get("happiness_public_order_ratio", 2.0))
+    return maxf(0.0, get_public_order_balance() - threshold) / ratio if ratio > 0.0 else 0.0
+
+# Signed contributions in happiness per second. Show crime as a separate deduction
+# so the breakdown adds up to the net rate even when growth is blocked.
+func get_happiness_source_rates() -> Dictionary:
+    var rates := {
+        "Entertainment": entertainment_balance / float(GameData.game_balance.get("happiness_entertainment_ratio", 2.0)),
+        "Goods diversity": get_diversity_happiness_rate(),
+        "Public Safety": get_public_order_happiness_rate(),
+    }
+    var total := 0.0
+    for rate in rates.values():
+        total += float(rate)
+    if total > 0.0:
+        match crime_tier():
+            2: rates["Crime"] = -total * 0.2
+            3: rates["Crime"] = -total
     return rates
 
 # Advances the happiness pool by one tick. During a celebration the pool is frozen; on the
@@ -2717,12 +2727,8 @@ func get_happiness_amount() -> float:
 # The current net happiness rate (units/sec) from all sources; may be negative.
 func get_happiness_rate_per_sec() -> float:
     var total := 0.0
-    for rate in _happiness_source_rates().values():
+    for rate in get_happiness_source_rates().values():
         total += float(rate)
-    if total > 0.0:
-        match crime_tier():
-            2: return total * 0.8
-            3: return 0.0
     return total
 
 # The positive threshold that triggers the next celebration.
@@ -3322,6 +3328,14 @@ func get_city_effects() -> Array:
             "source": tr("%ds left") % int(ceil(celebration_timer)),
         })
 
+    var safety := get_public_order_happiness_rate()
+    if safety > 0.0:
+        effects.append({
+            "group": "public_order", "icon": "public_order.png",
+            "name": tr("Public Safety"),
+            "value": tr("+%s happiness per second") % str(safety).trim_suffix(".0"),
+            "source": tr("Public Order"),
+        })
     if crime_tier() > 0:
         effects.append({
             "group": "public_order", "icon": "public_order.png",
