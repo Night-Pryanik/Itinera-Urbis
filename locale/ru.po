@@ -15891,3 +15891,47 @@ msgstr "Правопорядок"
 msgctxt "resources.description"
 msgid "The city maintains public order. Each citizen consumes a share of it."
 msgstr "Город поддерживает правопорядок. Каждый житель расходует часть этого запаса."
+
+msgctxt "technologies.name"
+msgid "Judiciary"
+msgstr "Судопроизводство"
+
+msgctxt "technologies.description"
+msgid "Unlocks the [ref:buildings:courthouse]."
+msgstr "Позволяет построить [ref:buildings:courthouse|дом суда]."
+
+msgctxt "technologies.flavor"
+msgid "Two neighbours lay claim to the same field. The law says who may inherit it, but someone must hear the witnesses, examine the seals and decide whose claim holds."
+msgstr "Двое соседей претендуют на одно поле. Закон гласит, кто вправе его унаследовать, но кому-то нужно выслушать свидетелей, сверить печати и решить, чьи притязания обоснованны."
+
+msgctxt "buildings.name"
+msgid "Courthouse"
+msgstr "Дом суда"
+
+msgctxt "buildings.description"
+msgid "Provides 1 public order per second. A [ref:professions:judge|judge] with writing materials adds 3 more."
+msgstr "Даёт 1 единицу правопорядка в секунду. [ref:professions:judge] при наличии письменных принадлежностей даёт ещё 3."
+
+msgctxt "buildings.flavor"
+msgid "The court hears disputes, keeps the peace and sees that its rulings are carried out. A creditor who wins a case still needs someone to collect the debt."
+msgstr "Суд разбирает споры, охраняет порядок и следит за исполнением своих решений. Даже выиграв дело, заимодавец ещё должен получить долг обратно."
+
+msgctxt "professions.name"
+msgid "Judge"
+msgstr "Судья"
+
+msgctxt "professions.description"
+msgid "Hears cases at the [ref:buildings:courthouse|courthouse] and records rulings using writing materials."
+msgstr "Разбирает дела в [ref:buildings:courthouse|доме суда] и расходует письменные принадлежности, чтобы записывать решения."
+
+msgctxt "professions.flavor"
+msgid "Witnesses forget, and a boundary stone can be moved. A written ruling can settle the same dispute a generation later."
+msgstr "Свидетелей подводит память, а межевой камень можно передвинуть. Записанное решение поможет разрешить тот же спор и поколение спустя."
+
+msgctxt "crafts.name"
+msgid "Court Hearings"
+msgstr "Судебные заседания"
+
+msgctxt "crafts.description"
+msgid "The [ref:professions:judge|judge] records testimony and rulings to maintain public order."
+msgstr "[ref:professions:judge] записывает показания и решения суда, поддерживая правопорядок."

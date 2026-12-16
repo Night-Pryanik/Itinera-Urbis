@@ -481,6 +481,13 @@
       "name": "Healer",
       "icon": "profession_healer.png",
       "description": "The healer is the attendant of the mineral spring. Hot and cold waters that rise from the ground have been used for bathing and for drinking since before written history, and the custom of visiting them grew out of the observation that a person who bathed in a particular water felt better for it. Such places are found in many lands, and in all of them the reasoning is the same: the water is tasted and the taste read, the properties are compared between one spring and the next, and the bathing house, the well and the lodging are built where the water comes up. The practice of the mineral bath spread with the pilgrim roads and with the physicians, who wrote of the waters in their treatises and sent their patients to them; the ancient world built its great bathing halls on them, the Islamic world made them a part of the town, and East Asia gave them a tradition of its own in the hot spring and in the medicine taken beside it.\n\nThe attendant of the spring has always been more than a caretaker. Where the water was held in the hands of the temples, the priest of the spring dispensed it, told the sick what to expect and kept the rules of the cure; where the physicians took the practice over, the keeper of the bath learned the composition of the water, the season of its flow and the use of the waters that came up beside it. The knowledge was empirical and local: an account of the waters of one spring, its taste and its effects, was a practical thing and not a theory, and it was carried from one bathing house to another by word of mouth and by the printed list of the waters, which is among the earliest kinds of printed information about a place. Around the bathing house grew the rest — the lodging, the market, the walk, and the society of the people who come to it.\n\nIn the city the healer tends the [ref:improvements:resort|resort], the bathing place the town keeps for its visitors, where the [ref:products:mineral_water|mineral water] of the [ref:improvements:spring_catchment|spring catchment] is drawn by the [ref:professions:water_drawer|water drawer] and where the healer keeps the baths, advises the guests on the waters and on the hours of the day. The resort is one of the entertainments of the town."
+    },
+    {
+      "id": "judge",
+      "name": "Judge",
+      "description": "Hears cases at the [ref:buildings:courthouse|courthouse] and records rulings using writing materials.",
+      "flavor": "Witnesses forget, and a boundary stone can be moved. A written ruling can settle the same dispute a generation later.",
+      "icon": "public_order.png"
     }
   ]
 }

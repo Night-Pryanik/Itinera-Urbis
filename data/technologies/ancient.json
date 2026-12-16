@@ -513,6 +513,16 @@
       "prerequisites": [ [ "mining" ], [ "irrigation" ] ],
       "description": "Allows you to build [ref:improvements:peat_pit|peat pits] on swamp bogs to cut and dry [ref:products:peat] for domestic hearths and workshop kilns.",
       "flavor": "Where cold water stands year after year, fallen moss and sedge do not rot away: they pack layer upon layer into dark, fibrous earth. Cut into wet bricks with a flat spade and stacked in the wind through summer, bog turf kept northern hearths warm and fired pots, brew-kettles and smokehouses wherever timber grew sparse."
+    },
+    {
+      "id": "judiciary",
+      "name": "Judiciary",
+      "description": "Unlocks the [ref:buildings:courthouse].",
+      "flavor": "Two neighbours lay claim to the same field. The law says who may inherit it, but someone must hear the witnesses, examine the seals and decide whose claim holds.",
+      "era": "ancient",
+      "science_cost": 5.0,
+      "prerequisites": [["code_of_laws"]],
+      "icon": "judiciary.png"
     }
   ]
 }

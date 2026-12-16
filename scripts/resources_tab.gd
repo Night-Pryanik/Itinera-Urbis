@@ -888,7 +888,11 @@ func _update_order_values() -> void:
     order_total.text = tr("Public Order") + tr(": %s (%s/sec)") % [
             _format_flow_rate(CityData.public_order_amount),
             ("+" if rate > 0 else "") + _format_flow_rate(rate)]
-    order_income.text = CULTURE_BULLET + tr("City") + ": +" + _format_flow_rate(CityData.get_public_order_income())
+    order_income.text = CULTURE_BULLET + tr("City") + ": +" + _format_flow_rate(CityData.get_public_order_base_income())
+    if CityData.public_order_building_income > 0:
+        order_income.text += "\n" + CULTURE_BULLET + GameData.get_building_display_name("courthouse") + ": +" + _format_flow_rate(CityData.public_order_building_income)
+    if CityData.public_order_worker_income > 0:
+        order_income.text += "\n" + CULTURE_BULLET + GameData.get_profession_name("judge") + ": +" + _format_flow_rate(CityData.public_order_worker_income)
     order_expense.text = CULTURE_BULLET + tr("Citizens") + ": -" + _format_flow_rate(CityData.get_public_order_expense())
 
 # --- The section "Culture and entertainment" ---
