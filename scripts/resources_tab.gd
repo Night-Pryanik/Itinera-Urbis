@@ -92,6 +92,7 @@ var happiness_section: VBoxContainer
 var happiness_sources: Label
 var entertainment_title: Label
 var order_section: VBoxContainer
+var order_list: Node = null
 var order_warning: Label
 var order_total: Label
 var order_income: Label
@@ -121,7 +122,8 @@ func setup(panel: Control, helpers: Node):
     culture_section = panel.get_node_or_null("CultureSection")
     storage_list = panel.get_node_or_null("StorageSection/ScrollContainer/StorageList")
     tamed_list = panel.get_node_or_null("TamedSection/ScrollContainer/TamedList")
-    culture_list = panel.get_node_or_null("CultureSection/ScrollContainer/CultureMargin/CultureList")
+    culture_list = _flow_list(culture_section)
+    order_list = _flow_list(order_section)
     section_buttons = [
         {"button": panel.get_node_or_null("SectionsBar/StorageButton"), "id": SECTION_STORAGE},
         {"button": panel.get_node_or_null("SectionsBar/TamedButton"), "id": SECTION_TAMED},
@@ -881,20 +883,20 @@ func get_consumption_rates() -> Dictionary:
     return consumption_rates
 
 func _fill_order_section() -> void:
-    if order_section == null:
+    if order_list == null or not is_instance_valid(order_list):
         return
-    _clear_list(order_section)
+    _clear_list(order_list)
     order_total = _culture_group_header("", true)
-    order_income = Label.new()
-    order_expense = Label.new()
-    order_section.add_child(order_total)
+    order_income = _flow_label(true)
+    order_expense = _flow_label(false)
+    order_list.add_child(order_total)
     order_warning = Label.new()
     order_warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    order_section.add_child(order_warning)
-    order_section.add_child(_culture_group_header(tr("Income")))
-    order_section.add_child(order_income)
-    order_section.add_child(_culture_group_header(tr("Expense")))
-    order_section.add_child(order_expense)
+    order_list.add_child(order_warning)
+    order_list.add_child(_culture_group_header(tr("Income")))
+    order_list.add_child(order_income)
+    order_list.add_child(_culture_group_header(tr("Expense")))
+    order_list.add_child(order_expense)
     _update_order_values()
 
 func _update_order_values() -> void:
@@ -907,12 +909,17 @@ func _update_order_values() -> void:
     var rate := CityData.get_public_order_balance()
     var sign_prefix := "+" if rate > 0 else ""
     order_total.text = tr("Public Order") + ": " + sign_prefix + _format_flow_rate(rate)
-    order_income.text = CULTURE_BULLET + tr("City") + ": +" + _format_flow_rate(CityData.get_public_order_base_income())
+    var income_lines := PackedStringArray()
+    income_lines.append(_flow_source_text(tr("City"), CityData.get_public_order_base_income(), true))
     if CityData.public_order_building_income > 0:
-        order_income.text += "\n" + CULTURE_BULLET + GameData.get_building_display_name("courthouse") + ": +" + _format_flow_rate(CityData.public_order_building_income)
+        income_lines.append(_flow_source_text(GameData.get_building_display_name("courthouse"),
+                CityData.public_order_building_income, true))
     if CityData.public_order_worker_income > 0:
-        order_income.text += "\n" + CULTURE_BULLET + GameData.get_profession_name("judge") + ": +" + _format_flow_rate(CityData.public_order_worker_income)
-    order_expense.text = CULTURE_BULLET + tr("Citizens") + ": -" + _format_flow_rate(CityData.get_public_order_expense())
+        income_lines.append(_flow_source_text(GameData.get_profession_name("judge"),
+                CityData.public_order_worker_income, true))
+    order_income.text = "\n".join(income_lines)
+    order_expense.text = _flow_source_text(tr("Citizens"),
+            CityData.get_public_order_expense(), false)
 
 func _fill_happiness_section() -> void:
     if happiness_section == null:
@@ -983,11 +990,13 @@ func _update_culture_values() -> void:
     for source in income_sources:
         var lbl: Label = culture_income_row_labels.get(str(source))
         if lbl != null and is_instance_valid(lbl):
-            lbl.text = CULTURE_BULLET + "%s: +%s" % [_source_label(str(source)), _format_flow_rate(float(income_sources[source]))]
+            lbl.text = _flow_source_text(_source_label(str(source)),
+                    float(income_sources[source]), true)
     for source in expense_sources:
         var lbl: Label = culture_expense_row_labels.get(str(source))
         if lbl != null and is_instance_valid(lbl):
-            lbl.text = CULTURE_BULLET + "%s: -%s" % [_source_label(str(source)), _format_flow_rate(float(expense_sources[source]))]
+            lbl.text = _flow_source_text(_source_label(str(source)),
+                    float(expense_sources[source]), false)
 
 # A header of the culture section. A block header (the "Entertainment" block) is drawn larger
 # and in the accent colour so it reads as a title; the sub-headers ("Income"/"Expense") stay
@@ -1040,6 +1049,54 @@ func _source_label(source: String) -> String:
     if source.begins_with("@"):
         return GameData.get_source_display_name(source)
     return tr(source)
+
+# --- The shared look of the sections that list sources of a flow ---
+# Entertainment, public order and health all show their sources in the same column:
+# a small indent, green income and red expense. These helpers own that look, so a
+# new section only needs an empty container and one call to _flow_list.
+
+const FLOW_MARGIN_LEFT := 8
+const FLOW_ROW_SEPARATION := 4
+
+# The scrollable, slightly indented list of a section. The scene may provide the nodes
+# (the entertainment and public order sections do); a section with only an empty
+# container gets the same nodes here.
+func _flow_list(section: Control) -> Node:
+    if section == null or not is_instance_valid(section):
+        return null
+    var scroll: ScrollContainer = null
+    for child in section.get_children():
+        if child is ScrollContainer:
+            scroll = child as ScrollContainer
+            break
+    if scroll == null:
+        scroll = ScrollContainer.new()
+        scroll.name = "ScrollContainer"
+        section.add_child(scroll)
+    scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+
+    var margin: MarginContainer = null
+    for child in scroll.get_children():
+        if child is MarginContainer:
+            margin = child as MarginContainer
+            break
+    if margin == null:
+        margin = MarginContainer.new()
+        margin.name = "SectionMargin"
+        scroll.add_child(margin)
+    margin.add_theme_constant_override("margin_left", FLOW_MARGIN_LEFT)
+
+    var list: VBoxContainer = null
+    for child in margin.get_children():
+        if child is VBoxContainer:
+            list = child as VBoxContainer
+            break
+    if list == null:
+        list = VBoxContainer.new()
+        list.name = "SectionList"
+        margin.add_child(list)
+    list.add_theme_constant_override("separation", FLOW_ROW_SEPARATION)
+    return list
 
 # The bullet of a source row: the income/expense sources read as a list.
 const CULTURE_BULLET := "• "
@@ -1094,17 +1151,26 @@ func _culture_conversion_row(count: float, icon_name: String, icon_tooltip: Stri
     row.add_child(_culture_icon(CULTURE_HAPPINESS_ICON, tr("Happiness")))
     return row
 
+# A label of a flow source: green for income, red for expense. Every section that lists
+# sources uses it, so a palette change colours them the same way.
+func _flow_label(is_income: bool) -> Label:
+    var label := Label.new()
+    label.add_theme_color_override("font_color",
+            UI_THEME.color("income") if is_income else UI_THEME.color("expense"))
+    label.mouse_filter = Control.MOUSE_FILTER_PASS
+    return label
+
+# One line of a source of a flow: a bulleted "<name>: +<rate>" / "<name>: -<rate>".
+func _flow_source_text(source: String, amount: float, is_income: bool) -> String:
+    return CULTURE_BULLET + "%s: %s%s" % [source,
+            "+" if is_income else "-", _format_flow_rate(absf(amount))]
+
 # A row of one source of the flow: the source name and its signed rate, bulleted as a list
 # item. The label is kept in culture_income_row_labels / culture_expense_row_labels for an
 # in-place update.
 func _culture_flow_row(source: String, amount: float, is_income: bool) -> void:
-    var label := Label.new()
-    var rate := _format_flow_rate(amount)
-    label.text = (CULTURE_BULLET + "%s: +%s" % [_source_label(source), rate]) if is_income \
-            else (CULTURE_BULLET + "%s: -%s" % [_source_label(source), rate])
-    label.add_theme_color_override("font_color",
-            UI_THEME.color("income") if is_income else UI_THEME.color("expense"))
-    label.mouse_filter = Control.MOUSE_FILTER_PASS
+    var label := _flow_label(is_income)
+    label.text = _flow_source_text(_source_label(source), amount, is_income)
     culture_list.add_child(label)
     if is_income:
         culture_income_row_labels[source] = label

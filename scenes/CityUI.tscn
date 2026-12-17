@@ -260,17 +260,25 @@ offset_top = 90.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="ScrollContainer" type="ScrollContainer" parent="ContentPanel/ResourcesPanel/OrderSection"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="OrderMargin" type="MarginContainer" parent="ContentPanel/ResourcesPanel/OrderSection/ScrollContainer"]
+layout_mode = 2
+
+[node name="OrderList" type="VBoxContainer" parent="ContentPanel/ResourcesPanel/OrderSection/ScrollContainer/OrderMargin"]
+layout_mode = 2
+
 [node name="ScrollContainer" type="ScrollContainer" parent="ContentPanel/ResourcesPanel/CultureSection" unique_id=1900000313]
 layout_mode = 2
 size_flags_vertical = 3
 
 [node name="CultureMargin" type="MarginContainer" parent="ContentPanel/ResourcesPanel/CultureSection/ScrollContainer" unique_id=1900000315]
 layout_mode = 2
-theme_override_constants/margin_left = 8
 
 [node name="CultureList" type="VBoxContainer" parent="ContentPanel/ResourcesPanel/CultureSection/ScrollContainer/CultureMargin" unique_id=1900000314]
 layout_mode = 2
-theme_override_constants/separation = 4
 
 [node name="BuildingsPanel" type="Control" parent="ContentPanel" unique_id=1411062318]
 layout_mode = 1
