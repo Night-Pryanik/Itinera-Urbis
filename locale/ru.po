@@ -3871,8 +3871,8 @@ msgid "Produces wine from grapes or fruit."
 msgstr "Производство вина из винограда или фруктов."
 
 msgctxt "buildings.description"
-msgid "Provides 1 public order per second. A [ref:professions:lawkeeper|lawkeeper] adds 2 more with ordinary powers. Writing materials increase lawkeeper output by 20%."
-msgstr "Даёт 1 единицу правопорядка в секунду. [ref:professions:lawkeeper] с обычными полномочиями даёт ещё 2. Письменные принадлежности повышают выработку законника на 20%."
+msgid "Provides 1 public order per second. A [ref:professions:lawkeeper|lawkeeper] adds 2 more with ordinary powers. [ref:products:writing_set|Writing sets] increase lawkeeper output by 20%."
+msgstr "Даёт 1 единицу правопорядка в секунду. [ref:professions:lawkeeper] с обычными полномочиями даёт ещё 2. [ref:products:writing_set|Письменные наборы] повышают выработку законника на 20%."
 
 msgctxt "buildings.description"
 msgid "Raises the price of goods sold on the internal market by 10%."
@@ -8190,8 +8190,8 @@ msgid "Glass is a melt of silica given fluidity by an alkali and hardened by hea
 msgstr "Стекло — расплав кремнезёма, которому подвижность придаёт щёлочь, а твёрдость — жар, и ремесло стеклодела состоит в управлении этим расплавом: завал из песка и соды или поташа топится, пока он не перестанет бурлить и не прояснеет, а горячее стекло снимают с горшка и формуют, пока оно мягко. Формы бесконечны — сосуд, намотанный на оправку, отливка, ком, снятый на дудку и раздутый в шар, — но порядок у горчка неизменен: набрать, раздуть, пересадить на понтию и вращать в форме или на круге.\n\nСтекло — одно из древнейших ремёсел человечества. Первые сосуды и бусы Египта и Мессопотамии относятся к эпохе пирамид: песок и натрон плавили в открытых тиглях, а ремесло самостоятельно возникло в Китае, где сложились свои печи и свои рецепты, богатые свинцом. Дудка распространила стекло по Средиземноморью и Шёлковому пути, и мастерские путешествовали вместе с мастерами. Поздние века не отменили рецепт, а уточнили его: поташное стекло, затем прозрачное свинцовое стекло европейских и английских печей, венецианские зеркала и, наконец, стекло, которое можно резать, шлифовать и полировать для мастеров приборов.\n\nВ городе стеклодей работает в [ref:buildings:glassmaker_house|доме стеклодела] и в следующей за ним, более крупной [ref:buildings:glass_workshop|стекольной мастерской]. Там [ref:products:quartz_sand|кварцевый песок] и [ref:products:soda|сода] дают [ref:products:glassware|стеклянную посуду] и [ref:products:glass_bottle|стеклянные бутылки]; [ref:technologies:glassmaking|стекловарение] и [ref:technologies:glassblowing|выдувание стекла] открывают горчок, а с ними приходят и цветные стёкла, и тонкие: [ref:products:fine_clear_glass|чистое прозрачное стекло] для шлифовщика линз, [ref:products:crystal_glassware|хрустальную посуду] для стола, [ref:products:crown_glass|оконное стекло] для окон, [ref:products:enamel|эмаль] и [ref:products:glass_mirror|стеклянные зеркала] для стен."
 
 msgctxt "professions.description"
-msgid "Hears cases at the [ref:buildings:courthouse|courthouse], keeps the peace and enforces rulings. Uses writing materials to record decisions."
-msgstr "Разбирает дела в [ref:buildings:courthouse|доме суда], охраняет порядок и следит за исполнением решений. Для записи решений расходует письменные принадлежности."
+msgid "Hears cases at the [ref:buildings:courthouse|courthouse], keeps the peace and enforces rulings. Uses [ref:products:writing_set|writing sets] to record decisions."
+msgstr "Разбирает дела в [ref:buildings:courthouse|доме суда], охраняет порядок и следит за исполнением решений. Для записи решений использует [ref:products:writing_set|письменные наборы]."
 
 msgctxt "professions.description"
 msgid "Kneads the dough and bakes bread in the oven."

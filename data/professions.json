@@ -491,7 +491,7 @@
     {
       "id": "lawkeeper",
       "name": "Lawkeeper",
-      "description": "Hears cases at the [ref:buildings:courthouse|courthouse], keeps the peace and enforces rulings. Uses writing materials to record decisions.",
+      "description": "Hears cases at the [ref:buildings:courthouse|courthouse], keeps the peace and enforces rulings. Uses [ref:products:writing_set|writing sets] to record decisions.",
       "flavor": "Witnesses forget, and a boundary stone can be moved. A written ruling can settle the same dispute a generation later.",
       "icon": "public_order.png"
     }

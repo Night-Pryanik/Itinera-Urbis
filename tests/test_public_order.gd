@@ -70,8 +70,9 @@ func _run() -> void:
     city.idle_population = 5
     city.unlocked_technologies.append_array(["code_of_laws", "judiciary"])
     tm.assigned_buildings.clear()
-    for pid in root.get_node("GameData").product_groups["writing_materials"]:
-        city.remove_from_storage(pid, city.get_storage_amount(pid))
+    city.remove_from_storage("writing_set", city.get_storage_amount("writing_set"))
+    city.add_to_storage("clay_tablets", 20)
+    var tablets: int = city.get_storage_amount("clay_tablets")
     var base: float = city.get_public_order_base_income()
     city.do_tick()
     if city.working_lawkeepers != 0 or city.get_public_order_income() != base + 1 or not tm.assign_townsfolk(0):
@@ -79,8 +80,8 @@ func _run() -> void:
         quit(1)
         return
     city.do_tick()
-    if city.get_public_order_income() != base + 3:
-        push_error("Lawkeeper should produce two public order without writing materials")
+    if city.get_public_order_income() != base + 3 or city.get_storage_amount("clay_tablets") != tablets:
+        push_error("Clay tablets should neither be consumed nor boost lawkeeper output")
         quit(1)
         return
     var penalty: float = city.lawkeeper_happiness("extended")
@@ -88,14 +89,14 @@ func _run() -> void:
         push_error("One active lawkeeper should affect happiness in either direction")
         quit(1)
         return
-    city.add_to_storage("clay_tablets", 5)
+    city.add_to_storage("writing_set", 20)
     city.do_tick()
-    if not is_equal_approx(city.get_public_order_income(), base + 3.4) or city.get_storage_amount("clay_tablets") != 4:
-        push_error("Expected one tablet consumed and a 20% lawkeeper bonus from the staffed court")
+    if not is_equal_approx(city.get_public_order_income(), base + 3.4) or city.get_storage_amount("writing_set") != 19:
+        push_error("Expected one writing set consumed and a 20% lawkeeper bonus from the staffed court")
         quit(1)
         return
     if city.lawkeeper_happiness("extended") != penalty:
-        push_error("Writing materials must not change the happiness penalty")
+        push_error("Writing sets must not change the happiness penalty")
         quit(1)
         return
     print("PUBLIC ORDER TEST OK")

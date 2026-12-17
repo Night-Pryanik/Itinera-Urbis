@@ -3874,7 +3874,7 @@ msgid "Produces wine from grapes or fruit."
 msgstr ""
 
 msgctxt "buildings.description"
-msgid "Provides 1 public order per second. A [ref:professions:lawkeeper|lawkeeper] adds 2 more with ordinary powers. Writing materials increase lawkeeper output by 20%."
+msgid "Provides 1 public order per second. A [ref:professions:lawkeeper|lawkeeper] adds 2 more with ordinary powers. [ref:products:writing_set|Writing sets] increase lawkeeper output by 20%."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -8192,7 +8192,7 @@ msgid "Glass is a melt of silica given fluidity by an alkali and hardened by hea
 msgstr ""
 
 msgctxt "professions.description"
-msgid "Hears cases at the [ref:buildings:courthouse|courthouse], keeps the peace and enforces rulings. Uses writing materials to record decisions."
+msgid "Hears cases at the [ref:buildings:courthouse|courthouse], keeps the peace and enforces rulings. Uses [ref:products:writing_set|writing sets] to record decisions."
 msgstr ""
 
 msgctxt "professions.description"
