@@ -20,9 +20,11 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-    seed(31415)
-    get_root().get_node("SaveManager").new_game()
     var city = get_root().get_node("CityData")
+    # World generation re-seeds the global RNG from this field; seed() alone
+    # would still leave the generated map (and the towns on it) random.
+    city.world_seed = 31415
+    get_root().get_node("SaveManager").new_game()
     var gdata = get_root().get_node("GameData")
     gdata.load_all_data()
     city.unlocked_technologies.append_array(["farming", "chinampas", "plantations"])
@@ -124,6 +126,8 @@ func _find_scenario_hexes(main_map) -> Dictionary:
                 continue
             if bool(t.get("has_town", false)) or bool(t.get("decorative", false)):
                 continue
+            if bool(t.get("in_town_influence", false)):
+                continue
             if r == main_map.city_row and c == main_map.city_col:
                 continue
             t["in_influence"] = true
@@ -133,7 +137,10 @@ func _find_scenario_hexes(main_map) -> Dictionary:
                     continue
                 if n.row == main_map.city_row and n.col == main_map.city_col:
                     continue
-                if bool(nt.get("has_town", false)):
+                if bool(nt.get("has_town", false)) or bool(nt.get("decorative", false)):
+                    continue
+                # The panel offers no builds inside a foreign town's influence ring.
+                if bool(nt.get("in_town_influence", false)):
                     continue
                 nt["terrain"] = "lake"
                 nt["cover"] = "none"
