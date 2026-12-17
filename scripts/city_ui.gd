@@ -1080,7 +1080,7 @@ func _setup_tab_bar_icons() -> void:
     var icons = {
         resources_tab_button: "bread.png",
         buildings_tab_button: "market.png",
-        management_button: "civil_service.png",
+        management_button: "city_management.png",
         trade_tab_button: "pottery.png",
         technologies_tab_button: "wheel.png",
         effects_tab_button: "city.png",
