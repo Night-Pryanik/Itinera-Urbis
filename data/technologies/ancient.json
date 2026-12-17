@@ -494,7 +494,6 @@
       "flavor": "A granary means a surplus, and a surplus means an argument about whose it is. The tally of the fields and the herd turned a shared store into a due: a share set aside before the grain is divided, kept by those who count it and defended by those who no longer plough. Every settled people found the same answer — the levy in grain, in heads, in days of work — and with it the first office of the city.",
       "unlock_effects": [
         { "icon": "coin_stack.png", "name": "Automatically collects a poll tax from every citizen." },
-        { "icon": "money_bonus.png", "name": "Tax Yard: +5% to the poll tax per yard" }
       ]
     },
     {
