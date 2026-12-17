@@ -33,7 +33,7 @@ const SECTION_CULTURE := "culture"
 
 # The icons of the section buttons. They are taken from the common registry
 # IconRegistry (autoload), the same way the buttons of the foreign trade take theirs.
-const ICON_SECTION_STORAGE := "resource.png"
+const ICON_SECTION_STORAGE := "warehouse_crane.png"
 const ICON_SECTION_TAMED := "animal_husbandry.png"
 const ICON_SECTION_CULTURE := "entertainment.png"
 
