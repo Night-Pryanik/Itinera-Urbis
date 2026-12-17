@@ -1082,7 +1082,7 @@ func _setup_tab_bar_icons() -> void:
         buildings_tab_button: "market.png",
         management_button: "city_management.png",
         trade_tab_button: "pottery.png",
-        technologies_tab_button: "wheel.png",
+        technologies_tab_button: "technologies.png",
         effects_tab_button: "city.png",
         era_challenges_button: "era_challenges.svg",
         reputation_specialization_button: "reputation_specialization.svg",
