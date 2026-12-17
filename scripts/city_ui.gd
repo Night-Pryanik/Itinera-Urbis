@@ -191,6 +191,7 @@ func _ready():
     buildings_tab.build_requested.connect(_on_build_requested)
     buildings_tab.building_detail_requested.connect(_on_building_detail_requested)
     buildings_tab.profession_link_clicked.connect(open_encyclopedia_profession)
+    buildings_tab.encyclopedia_link_clicked.connect(open_encyclopedia_page)
     add_child(buildings_tab)
 
     building_panel = load("res://scripts/building_panel.gd").new()

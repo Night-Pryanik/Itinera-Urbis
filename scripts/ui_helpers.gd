@@ -2,6 +2,7 @@
 extends Node
 
 const UI_THEME = preload("res://scripts/ui_theme.gd")
+const EntityRefs = preload("res://scripts/entity_refs.gd")
 
 var tooltip_panel: Panel
 var tooltip_label: Label
@@ -31,6 +32,10 @@ var quality_tooltip_vbox: VBoxContainer
 var detail_tooltip_panel: Panel
 var detail_tooltip_content: VBoxContainer
 var detail_tooltip_scroll: ScrollContainer
+
+# The parser of the [ref:...] markup of authored texts. Shared by every UI that
+# renders a description outside the encyclopedia (the building details tooltip).
+var _entity_refs: EntityRefs = EntityRefs.new()
 
 # The tooltip of the buttons of the list of the built buildings: the states with
 # a colour coding (the plain tooltip_text does not support the colours). The
@@ -985,6 +990,73 @@ func make_profession_link(prof_id: String, on_click: Callable) -> Control:
     link.text = "[url=%s][color=%s][u]%s[/u][/color][/url]" % [
             prof_id, UI_THEME.color("info").to_html(false), escaped]
     return link
+
+# An authored text (a description or a flavor) rendered with its [ref:...]
+# markup as clickable encyclopedia links. The callback receives the collection
+# and the id of the clicked entity; the surrounding prose stays escaped, and a
+# reference that does not resolve remains literal. The parser and the link style
+# are the same as in the encyclopedia and the technology tooltip.
+func make_entity_link_text(text: String, on_link_clicked: Callable) -> RichTextLabel:
+    var label := RichTextLabel.new()
+    label.bbcode_enabled = true
+    label.fit_content = true
+    label.scroll_active = false
+    label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    # The underline is drawn by [u], so only a link carries a line.
+    label.meta_underlined = false
+    label.meta_clicked.connect(func(meta):
+            var parts := str(meta).split(":", false, 1)
+            if parts.size() == 2:
+                    on_link_clicked.call(parts[0], parts[1]))
+    label.text = _entity_ref_bbcode(text)
+    return label
+
+func _entity_ref_bbcode(value: String) -> String:
+    if value.is_empty():
+        return ""
+    var out := ""
+    var cursor := 0
+    for ref in _entity_refs.parse_refs(value):
+        var start: int = ref["start"]
+        var end: int = ref["end"]
+        out += _escape_bbcode(value.substr(cursor, start - cursor))
+        var collection := str(ref["collection"])
+        var id := str(ref["id"])
+        var resolved := _entity_ref_name(collection, id)
+        if resolved.is_empty():
+            out += _escape_bbcode(value.substr(start, end - start))
+        else:
+            var label := str(ref.get("label", ""))
+            var link_text := label if not label.is_empty() else resolved
+            out += "[url=%s:%s][color=%s][u]%s[/u][/color][/url]" % [
+                    collection, id, UI_THEME.color("info").to_html(false),
+                    _escape_bbcode(link_text)]
+        cursor = end
+    out += _escape_bbcode(value.substr(cursor))
+    return out
+
+func _entity_ref_name(collection: String, id: String) -> String:
+    match collection:
+        "resources":
+            return GameData.get_product_name(id) if GameData.raw_resources.has(id) else ""
+        "products":
+            return GameData.get_product_name(id) if GameData.products.has(id) else ""
+        "technologies":
+            for record in GameData.technologies:
+                if str(record.get("id", "")) == id:
+                    return str(record.get("name", ""))
+        "buildings":
+            return GameData.get_building_display_name(id) \
+                    if not GameData.get_building_data(id).is_empty() else ""
+        "improvements":
+            return GameData.get_improvement_display_name(id) \
+                    if GameData.improvements.has(id) else ""
+        "professions":
+            return GameData.get_profession_name(id) if GameData.professions.has(id) else ""
+    return ""
+
+func _escape_bbcode(value: String) -> String:
+    return value.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
 
 # Shows the tooltip with the composition of the group on hovering the row of a
 # resource

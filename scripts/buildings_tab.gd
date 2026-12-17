@@ -59,6 +59,7 @@ var _hovered_built_group_index: int = -1
 signal build_requested(building_id: String)
 signal building_detail_requested(building_id: String)
 signal profession_link_clicked(prof_id: String)
+signal encyclopedia_link_clicked(section: String, id: String)
 
 func setup(list: Node, btn: Button, built_list: Node, food_lbl: Label, helpers: Node):
     buildings_list = list as VBoxContainer
@@ -832,18 +833,20 @@ func _show_building_details(bdata: Dictionary):
     title.mouse_filter = Control.MOUSE_FILTER_IGNORE
     content.add_child(title)
 
-    # The description of the building
-    var desc = bdata.get("description", "")
+    # The description of the building. The [ref:...] markup of the authored text
+    # becomes encyclopedia links; the click is routed by city_ui.
+    var desc := str(bdata.get("description", ""))
     if desc != "":
-        var desc_label = Label.new()
-        desc_label.text = desc
+        var desc_label = ui_helpers.make_entity_link_text(desc,
+                func(section: String, id: String):
+                        encyclopedia_link_clicked.emit(section, id))
         desc_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         # The fixed width: without it the min-height of the text with autowrap
         # is computed at a width of ~0 (huge), the tooltip jumps to the top edge
         # and "falls" to the cursor on the following frames of the layout.
         desc_label.custom_minimum_size = Vector2(420, 0)
-        desc_label.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
-        desc_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        desc_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        desc_label.add_theme_color_override("default_color", UI_THEME.color("text_secondary"))
         content.add_child(desc_label)
 
     # The profession that will work in the building: a property of the type (the
