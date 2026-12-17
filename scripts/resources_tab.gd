@@ -118,6 +118,10 @@ func setup(panel: Control, helpers: Node):
     storage_section = panel.get_node_or_null("StorageSection")
     tamed_section = panel.get_node_or_null("TamedSection")
     happiness_section = panel.get_node_or_null("HappinessSection")
+    # The happiness section has no margin node: its rows are placed directly in the
+    # section, so the section itself carries the same inset as the flow lists.
+    if happiness_section != null:
+        happiness_section.offset_left = FLOW_MARGIN_LEFT
     order_section = panel.get_node_or_null("OrderSection")
     culture_section = panel.get_node_or_null("CultureSection")
     storage_list = panel.get_node_or_null("StorageSection/ScrollContainer/StorageList")

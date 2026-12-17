@@ -48,6 +48,13 @@ func _run() -> void:
         check(order_indent == culture_indent and order_indent > 0,
             "the order rows must be indented by %d px like the entertainment rows (got %d)"
                 % [culture_indent, order_indent], state)
+    var happiness_section = panel.get_node_or_null("HappinessSection")
+    var happiness_indent := -1
+    if happiness_section is Control:
+        happiness_indent = int(happiness_section.offset_left)
+    check(happiness_indent == culture_indent and culture_indent > 0,
+        "the happiness rows must be indented by %d px like the entertainment rows (got %d)"
+            % [culture_indent, happiness_indent], state)
 
     # A section with no scaffolding gets the same list from the shared helper.
     var bare_section := VBoxContainer.new()
