@@ -12,9 +12,13 @@ var fingerprint: Array = []
 
 func _ready() -> void:
     add_theme_constant_override("separation", 14)
+    var header := VBoxContainer.new()
+    header.add_theme_constant_override("separation", 4)
+    add_child(header)
+    _label(header, "City management")
     var tabs := HBoxContainer.new()
     tabs.add_theme_constant_override("separation", 4)
-    add_child(tabs)
+    header.add_child(tabs)
     for key in PAGES:
         var button := Button.new()
         button.custom_minimum_size = Vector2(54, 54)
