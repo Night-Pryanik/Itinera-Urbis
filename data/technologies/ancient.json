@@ -534,7 +534,7 @@
       "science_cost": 4.0,
       "prerequisites": [["writing", "taxation"]],
       "icon": "recordkeeping.png",
-      "unlock_effects": [ { "icon": "recordkeeping.png", "name": "Unlocks decrees in City management." } ],
+      "unlock_effects": [ { "icon": "recordkeeping.png", "name": "Unlocks adopting decrees." } ],
       "description": "City officials register, sort and preserve documents for future reference.",
       "flavor": "A farmer paid his dues at harvest. By spring the man who took the grain was gone. Could anyone find the receipt? A date, a district and a place on a shelf made the record useful long after the clerk had left."
     },
