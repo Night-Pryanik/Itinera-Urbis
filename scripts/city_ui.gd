@@ -1084,9 +1084,9 @@ func _setup_tab_bar_icons() -> void:
         trade_tab_button: "pottery.png",
         technologies_tab_button: "technologies.png",
         effects_tab_button: "city_effects.png",
-        era_challenges_button: "era_challenges.svg",
-        reputation_specialization_button: "reputation_specialization.svg",
-        encyclopedia_button: "encyclopedia.svg"
+        era_challenges_button: "challenges_tab.png",
+        reputation_specialization_button: "specialization_tab.png",
+        encyclopedia_button: "encyclopedia_tab.png"
     }
     for btn in icons:
         if btn == null:
