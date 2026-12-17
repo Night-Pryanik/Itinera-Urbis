@@ -686,7 +686,7 @@ const LAW_CATEGORIES := {
     "taxes": {"name": "Taxes", "tech": "taxation"},
 }
 const LAWS := {
-    "poll_tax": {"name": "Poll tax", "category": "taxes", "kind": "number", "min": 0, "max": 90, "unit": "%"},
+    "poll_tax": {"name": "Poll tax", "category": "taxes", "kind": "number", "min": 0, "max": 90, "step": 5, "unit": "%"},
 }
 var enacted_laws: Dictionary = {}
 var law_cooldowns: Dictionary = {}
@@ -716,6 +716,8 @@ func enact_law(id: String, value: Variant) -> bool:
     match law.kind:
         "number":
             if typeof(value) != TYPE_INT or value < law.min or value > law.max:
+                return false
+            if (value - law.min) % law.get("step", 1) != 0:
                 return false
         "binary":
             if typeof(value) != TYPE_BOOL:

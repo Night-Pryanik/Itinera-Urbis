@@ -40,6 +40,7 @@ func _run() -> void:
     check(city.get_happiness_rate_per_sec(90) < city.get_happiness_rate_per_sec(), "Tax burden")
     check(city.get_public_order_balance(90) < city.get_public_order_balance(), "Tax pressure")
     check(not city.enact_law("poll_tax", 91) and not city.enact_law("poll_tax", -1), "Bounds")
+    check(not city.enact_law("poll_tax", 23), "Tax rates must use five-point increments")
     panel._confirm("poll_tax")
     check(city.tax_percent() == 90 and city.collect_taxes() == 90, "Confirmed rate")
     city.law_cooldowns["justice"] = 60.0

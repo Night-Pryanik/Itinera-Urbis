@@ -12,9 +12,13 @@ var fingerprint: Array = []
 
 func _ready() -> void:
     add_theme_constant_override("separation", 14)
+    var header := VBoxContainer.new()
+    header.add_theme_constant_override("separation", 4)
+    add_child(header)
+    _label(header, tr("City management"))
     var tabs := HBoxContainer.new()
     tabs.add_theme_constant_override("separation", 4)
-    add_child(tabs)
+    header.add_child(tabs)
     for key in PAGES:
         var button := Button.new()
         button.custom_minimum_size = Vector2(54, 54)
@@ -118,7 +122,7 @@ func _editor(id: String, law: Dictionary) -> void:
             var slider := HSlider.new()
             slider.min_value = law.min
             slider.max_value = law.max
-            slider.step = 1
+            slider.step = law.get("step", 1)
             slider.value = initial
             slider.value_changed.connect(func(v: float): _draft(int(v), id))
             input = slider
@@ -137,20 +141,38 @@ func _editor(id: String, law: Dictionary) -> void:
             input = options
         _:
             return
-    content.add_child(input)
+    if id != "poll_tax":
+        content.add_child(input)
     var grid := GridContainer.new()
-    grid.columns = 3
+    # Equal expanding outer columns center the two value columns as a pair.
+    grid.columns = 4
     grid.add_theme_constant_override("h_separation", 24)
     grid.add_theme_constant_override("v_separation", 8)
     content.add_child(grid)
+    if id == "poll_tax":
+        # Extend the first cell across the gap to the start of the Current column.
+        var cell := _comparison_spacer(grid)
+        cell.custom_minimum_size = input.get_combined_minimum_size()
+        cell.add_child(input)
+        input.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+        input.offset_right = grid.get_theme_constant("h_separation")
+        for i in range(3):
+            grid.add_child(Control.new())
     _label(grid, "").size_flags_horizontal = Control.SIZE_EXPAND_FILL
     _label(grid, tr("Current"))
     _label(grid, tr("Proposed"))
+    _comparison_spacer(grid)
     var rows := []
     if id == "poll_tax":
         for caption in [tr("Tax rate"), tr("Coins per citizen"), tr("Tax revenue per second"), tr("Happiness per second"), tr("Public Order"), tr("Crime losses on income")]:
-            _label(grid, caption)
+            var metric := HBoxContainer.new()
+            metric.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            grid.add_child(metric)
+            _label(metric, caption)
+            var dots := _comparison_spacer(metric)
+            dots.draw.connect(_draw_leader.bind(dots))
             rows.append([_label(grid, ""), _label(grid, "")])
+            _comparison_spacer(grid)
     grid.visible = not rows.is_empty()
     var warning := _label(content, "")
     warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -168,6 +190,20 @@ func _editor(id: String, law: Dictionary) -> void:
     var timer := _label(actions, "")
     editors[id] = {"value": initial, "title": title, "rows": rows, "warning": warning,
             "confirm": confirm, "cancel": cancel, "timer": timer}
+
+func _comparison_spacer(parent: Container) -> Control:
+    var spacer := Control.new()
+    spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    parent.add_child(spacer)
+    return spacer
+
+func _draw_leader(dots: Control) -> void:
+    var color := dots.get_theme_color("font_color", "Label")
+    color.a *= 0.65
+    var y := floorf(dots.size.y * 0.7)
+    for x in range(4, int(dots.size.x), 6):
+        dots.draw_circle(Vector2(x, y), 1.0, color)
 
 func _draft(value: Variant, id: String) -> void:
     editors[id].value = value
