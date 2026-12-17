@@ -16,12 +16,23 @@ func _run() -> void:
     root.get_node("GameData").load_all_data()
     var city = root.get_node("CityData")
     city.setup()
+    city.unlocked_technologies.append("code_of_laws")
+    check(not city.law_available("poll_tax") and not city.enact_law("poll_tax", 80),
+            "Unlocking laws alone must not enable an ineffective tax slider")
+    city.unlocked_technologies.erase("code_of_laws")
     city.total_population = 10
     check(city.collect_taxes() == 0, "No taxes before Taxation")
     city.unlocked_technologies.append("taxation")
     check(city.collect_taxes() == 20, "Taxation alone collects the base tax")
     check(not city.enact_law("poll_tax", 0), "Code of Laws is required")
     city.unlocked_technologies.append("code_of_laws")
+    city.total_population = 1
+    check(city.tax_forecast(80) == 8.0 and city.tax_forecast(20) == 2.0, "Single citizen tax preview")
+    check(is_equal_approx(city.get_public_order_balance(80), 9.35), "Single citizen order preview")
+    check(is_equal_approx(city.get_happiness_rate_per_sec(20) - city.get_happiness_rate_per_sec(80), 0.6),
+            "Single citizen happiness preview")
+    check(city.crime_income_loss(80) == 0, "Positive order prevents crime losses")
+    city.total_population = 10
     var panel = load("res://scripts/management_tab.gd").new()
     root.add_child(panel)
     panel._draft(90, "poll_tax")

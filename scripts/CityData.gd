@@ -683,7 +683,7 @@ signal building_upgrade_started(idx: int, upgrade_to: String, build_key: String)
 
 # Every law belongs to a category with its own simulation-time cooldown.
 const LAW_CATEGORIES := {
-    "taxes": {"name": "Taxes", "tech": "code_of_laws"},
+    "taxes": {"name": "Taxes", "tech": "taxation"},
 }
 const LAWS := {
     "poll_tax": {"name": "Poll tax", "category": "taxes", "kind": "number", "min": 0, "max": 90, "unit": "%"},
