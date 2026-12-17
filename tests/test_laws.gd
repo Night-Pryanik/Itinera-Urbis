@@ -41,4 +41,5 @@ func _run() -> void:
     city.setup()
     check(city.enacted_laws.is_empty() and city.law_cooldowns.is_empty(), "New game clears legislation")
     panel.queue_free()
+    print("LAWS TEST FAILED" if failed else "LAWS TEST OK")
     quit(1 if failed else 0)
