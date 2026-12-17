@@ -3871,8 +3871,8 @@ msgid "Produces wine from grapes or fruit."
 msgstr "Производство вина из винограда или фруктов."
 
 msgctxt "buildings.description"
-msgid "Provides 1 public order per second. A [ref:professions:lawkeeper|lawkeeper] adds 2 more under moderate sentencing. Writing materials increase lawkeeper output by 20%."
-msgstr "Даёт 1 единицу правопорядка в секунду. [ref:professions:lawkeeper] при умеренных мерах наказания даёт ещё 2. Письменные принадлежности повышают выработку законника на 20%."
+msgid "Provides 1 public order per second. A [ref:professions:lawkeeper|lawkeeper] adds 2 more with ordinary powers. Writing materials increase lawkeeper output by 20%."
+msgstr "Даёт 1 единицу правопорядка в секунду. [ref:professions:lawkeeper] с обычными полномочиями даёт ещё 2. Письменные принадлежности повышают выработку законника на 20%."
 
 msgctxt "buildings.description"
 msgid "Raises the price of goods sold on the internal market by 10%."
@@ -16076,23 +16076,23 @@ msgstr "Триггер славы"
 msgid "Justice"
 msgstr "Правосудие"
 
-msgid "Sentencing"
-msgstr "Меры наказания"
+msgid "Lawkeeper powers"
+msgstr "Полномочия законников"
 
-msgid "Very lenient"
-msgstr "Крайне мягкие"
+msgid "Minimal"
+msgstr "Минимальные"
 
-msgid "Lenient"
-msgstr "Мягкие"
+msgid "Limited"
+msgstr "Ограниченные"
 
-msgid "Moderate"
-msgstr "Умеренные"
+msgid "Ordinary"
+msgstr "Обычные"
 
-msgid "Severe"
-msgstr "Суровые"
+msgid "Extended"
+msgstr "Расширенные"
 
-msgid "Draconian"
-msgstr "Драконовские"
+msgid "Unlimited"
+msgstr "Неограниченные"
 
 msgid "Lawkeeper efficiency"
 msgstr "Эффективность законников"
@@ -16101,5 +16101,32 @@ msgid "Order from lawkeepers"
 msgstr "Правопорядок от законников"
 
 msgctxt "technologies.unlock_effects.name"
-msgid "Unlocks sentencing laws."
-msgstr "Позволяет устанавливать меры наказания."
+msgid "Lets you set lawkeeper powers."
+msgstr "Позволяет определять полномочия законников."
+
+msgid "Lawkeepers may intervene only when they witness an offense. Suspicion alone is not grounds for detention."
+msgstr "Законники вправе вмешиваться, только если сами стали свидетелями правонарушения. Одних подозрений для задержания недостаточно."
+
+msgid "Lawkeepers must present convincing evidence before detaining a suspect. This protects the innocent but slows investigations."
+msgstr "Для задержания подозреваемого законник обязан представить убедительные доказательства. Это защищает невиновных, но замедляет расследования."
+
+msgid "Lawkeepers may detain suspects, question witnesses and rule on cases according to the law."
+msgstr "Законники вправе задерживать подозреваемых, опрашивать свидетелей и выносить решения в соответствии с законом."
+
+msgid "Lawkeepers may search homes and detain people on suspicion alone. Residents fear unjust accusations."
+msgstr "Законники вправе проводить обыски и задерживать людей по одному лишь подозрению. Жители опасаются необоснованных обвинений."
+
+msgid "A lawkeeper may decide guilt, pass sentence and carry it out immediately. There is no right of appeal."
+msgstr "Законник вправе единолично установить вину, вынести приговор и немедленно привести его в исполнение. Обжаловать решение нельзя."
+
+msgid "Working lawkeepers"
+msgstr "Работающих законников"
+
+msgid "Happiness per lawkeeper"
+msgstr "Счастье от одного законника"
+
+msgid "Happiness from powers"
+msgstr "Счастье от полномочий"
+
+msgid "Without working lawkeepers, powers have no effect on public order or happiness."
+msgstr "В городе нет работающих законников. Полномочия не влияют на правопорядок и счастье."

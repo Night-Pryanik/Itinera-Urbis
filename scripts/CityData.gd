@@ -523,14 +523,22 @@ var science_breakdown: Dictionary = {}
 
 var public_order_building_income := 0.0
 var public_order_worker_income := 0.0
+var working_lawkeepers := 0
 
-func sentencing_level(policy := "") -> int:
-    if not law_available("sentencing"):
+func happiness_per_lawkeeper(policy := "") -> float:
+    return -lawkeeper_powers_level(policy) * float(GameData.game_balance.get("lawkeeper_powers_happiness_step", 0.4))
+
+func lawkeeper_happiness(policy := "") -> float:
+    return working_lawkeepers * happiness_per_lawkeeper(policy)
+
+
+func lawkeeper_powers_level(policy := "") -> int:
+    if not law_available("lawkeeper_powers"):
         return 0
-    return SENTENCE_LEVELS.get(law_value("sentencing") if policy.is_empty() else policy, 0)
+    return POWER_LEVELS.get(law_value("lawkeeper_powers") if policy.is_empty() else policy, 0)
 
 func lawkeeper_efficiency(policy := "") -> float:
-    return 1.0 + sentencing_level(policy) * float(GameData.game_balance.get("sentencing_efficiency_step", 0.2))
+    return 1.0 + lawkeeper_powers_level(policy) * float(GameData.game_balance.get("lawkeeper_powers_efficiency_step", 0.2))
 
 # Keep the raw yield in saves so a change of policy never compounds the multiplier.
 func lawkeeper_income(policy := "") -> float:
@@ -698,11 +706,11 @@ const LAW_CATEGORIES := {
     "taxes": {"name": "Taxes", "tech": "taxation"},
     "justice": {"name": "Justice", "tech": "judiciary"},
 }
-const SENTENCE_LEVELS := {"very_lenient": -2, "lenient": -1, "moderate": 0, "severe": 1, "draconian": 2}
+const POWER_LEVELS := {"minimal": -2, "limited": -1, "ordinary": 0, "extended": 1, "unlimited": 2}
 const LAWS := {
-    "sentencing": {"name": "Sentencing", "category": "justice", "kind": "choice", "default": "moderate",
-        "options": {"very_lenient": "Very lenient", "lenient": "Lenient", "moderate": "Moderate",
-                "severe": "Severe", "draconian": "Draconian"}},
+    "lawkeeper_powers": {"name": "Lawkeeper powers", "category": "justice", "kind": "choice", "default": "ordinary",
+        "options": {"minimal": "Minimal", "limited": "Limited", "ordinary": "Ordinary",
+                "extended": "Extended", "unlimited": "Unlimited"}},
     "poll_tax": {"name": "Poll tax", "category": "taxes", "kind": "number", "min": 0, "max": 90, "step": 5, "unit": "%"},
 }
 var enacted_laws: Dictionary = {}
@@ -799,6 +807,7 @@ func setup():
     science_breakdown = {}
     crime_loss_remainders.clear()
     public_order_building_income = 0.0
+    working_lawkeepers = 0
     public_order_worker_income = 0.0
     entertainment_amount = 0.0
     entertainment_income_sources = {}
@@ -2318,6 +2327,7 @@ func do_tick():
     var science_breakdown_buildings: Array = []
     entertainment_buildings_income.clear()
     var building_order := 0.0
+    var lawkeeper_count := 0
     var worker_order := 0.0
     tax_collector_share = 0.0
     builder_construction_share = 0.0
@@ -2373,6 +2383,8 @@ func do_tick():
         # best member of every group contribute their bonus (see
         # worker_manager._aggregate_production_bonus).
         var prof_multiplier := 1.0
+        if not are_all_slots_empty(i) and GameData.get_profession_for_building(str(bld.get("id", ""))) == "lawkeeper":
+            lawkeeper_count += 1
         if wm != null and not are_all_slots_empty(i):
             prof_multiplier = wm.tick_building_consumption(i, SIMULATION_TICK)
 
@@ -2647,6 +2659,7 @@ func do_tick():
     _tick_entertainment()
     # Publish the complete flow together; workshop order must not affect the penalty.
     public_order_building_income = building_order
+    working_lawkeepers = lawkeeper_count
     public_order_worker_income = worker_order
     # The happiness of the city, converted from its sources (entertainment today). It runs
     # after the entertainment flows, so the balance of this tick feeds the pool.
@@ -2761,9 +2774,9 @@ func get_happiness_source_rates(proposed := -1, policy := "") -> Dictionary:
         "Goods diversity": get_diversity_happiness_rate(),
         "Public Safety": get_public_order_happiness_rate(proposed, policy),
     }
-    var level := sentencing_level(policy)
-    if level != 0:
-        rates["Sentencing"] = -level * total_population * float(GameData.game_balance.get("sentencing_happiness_step", 0.1))
+    var powers_effect := lawkeeper_happiness(policy)
+    if powers_effect != 0.0:
+        rates["Lawkeeper powers"] = powers_effect
     var tax_effect := -_tax_pressure(proposed) * float(GameData.game_balance.get("tax_happiness_per_point", 0.01))
     if tax_effect != 0.0:
         rates["Tax relief" if tax_effect > 0 else "Tax burden"] = tax_effect

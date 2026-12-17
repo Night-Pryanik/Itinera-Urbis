@@ -43,21 +43,25 @@ func _run() -> void:
     check(not city.enact_law("poll_tax", 23), "Tax rates must use five-point increments")
     panel._confirm("poll_tax")
     check(city.tax_percent() == 90 and city.collect_taxes() == 90, "Confirmed rate")
-    check(not city.enact_law("sentencing", "severe"), "Sentencing requires Judiciary")
+    check(not city.enact_law("lawkeeper_powers", "extended"), "Lawkeeper powers require Judiciary")
     city.unlocked_technologies.append("judiciary")
     panel._refresh()
     city.public_order_building_income = 1.0
-    check(city.get_public_order_income("draconian") == 11.0, "No bonus for an empty court")
+    check(city.get_public_order_income("unlimited") == 11.0, "No bonus for an empty court")
+    check(city.lawkeeper_happiness("unlimited") == 0 and city.lawkeeper_happiness("minimal") == 0, "Empty courts have no happiness effect")
+    city.working_lawkeepers = 1
     city.public_order_worker_income = 2.0
-    check(not city.enact_law("sentencing", "invalid"), "Reject unknown sentencing options")
-    for sample in [["very_lenient", 1.2], ["lenient", 1.6], ["moderate", 2.0], ["severe", 2.4], ["draconian", 2.8]]:
+    check(not city.enact_law("lawkeeper_powers", "invalid"), "Reject unknown powers")
+    for sample in [["minimal", 1.2], ["limited", 1.6], ["ordinary", 2.0], ["extended", 2.4], ["unlimited", 2.8]]:
         check(is_equal_approx(city.lawkeeper_income(sample[0]), sample[1]), "Lawkeeper efficiency")
-    panel._draft("severe", "sentencing")
+    panel._draft("extended", "lawkeeper_powers")
     check(city.get_public_order_income() == 13.0, "Draft must not affect output")
-    panel._confirm("sentencing")
+    panel._confirm("lawkeeper_powers")
     check(is_equal_approx(city.get_public_order_income(), 13.4), "Justice is independent of tax cooldown")
-    check(city.get_happiness_source_rates()["Sentencing"] == -1.0, "Severity affects happiness")
-    check(not city.enact_law("sentencing", "moderate"), "Justice cooldown")
+    check(city.get_happiness_source_rates()["Lawkeeper powers"] == city.happiness_per_lawkeeper(), "Powers affect happiness per worker")
+    city.working_lawkeepers = 2
+    check(city.lawkeeper_happiness() == 2 * city.happiness_per_lawkeeper(), "Each worker counts once")
+    check(not city.enact_law("lawkeeper_powers", "ordinary"), "Justice cooldown")
     for i in range(29):
         city._tick_laws()
     check(not city.enact_law("poll_tax", 0), "Taxes still on cooldown")

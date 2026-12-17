@@ -1036,7 +1036,7 @@
     {
       "id": "courthouse",
       "name": "Courthouse",
-      "description": "Provides 1 public order per second. A [ref:professions:lawkeeper|lawkeeper] adds 2 more under moderate sentencing. Writing materials increase lawkeeper output by 20%.",
+      "description": "Provides 1 public order per second. A [ref:professions:lawkeeper|lawkeeper] adds 2 more with ordinary powers. Writing materials increase lawkeeper output by 20%.",
       "flavor": "The court hears disputes, keeps the peace and sees that its rulings are carried out. A creditor who wins a case still needs someone to collect the debt.",
       "work_cost": 60,
       "maintenance_cost": 2.0,

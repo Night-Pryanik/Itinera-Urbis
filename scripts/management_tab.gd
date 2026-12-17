@@ -145,6 +145,9 @@ func _editor(id: String, law: Dictionary) -> void:
         input.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
     if id != "poll_tax":
         content.add_child(input)
+    var description := _label(content, "")
+    description.visible = id == "lawkeeper_powers"
+    description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     var grid := GridContainer.new()
     # Equal expanding outer columns center the two value columns as a pair.
     grid.columns = 4
@@ -168,8 +171,9 @@ func _editor(id: String, law: Dictionary) -> void:
     var captions := []
     if id == "poll_tax":
         captions = [tr("Tax rate"), tr("Coins per citizen"), tr("Tax revenue per second"), tr("Happiness per second"), tr("Public Order"), tr("Crime losses on income")]
-    elif id == "sentencing":
-        captions = [tr("Sentencing"), tr("Lawkeeper efficiency"), tr("Order from lawkeepers"),
+    elif id == "lawkeeper_powers":
+        captions = [tr("Lawkeeper powers"), tr("Lawkeeper efficiency"), tr("Happiness per lawkeeper"),
+                tr("Working lawkeepers"), tr("Order from lawkeepers"), tr("Happiness from powers"),
                 tr("Happiness per second"), tr("Public Order"), tr("Crime losses on income")]
     for caption in captions:
         var metric := HBoxContainer.new()
@@ -195,7 +199,7 @@ func _editor(id: String, law: Dictionary) -> void:
     cancel.pressed.connect(_reset)
     actions.add_child(cancel)
     var timer := _label(actions, "")
-    editors[id] = {"value": initial, "title": title, "rows": rows, "warning": warning,
+    editors[id] = {"description": description, "value": initial, "title": title, "rows": rows, "warning": warning,
             "confirm": confirm, "cancel": cancel, "timer": timer}
 
 func _comparison_spacer(parent: Container) -> Control:
@@ -240,19 +244,34 @@ func _preview(id: String) -> void:
         current = _forecast(CityData.tax_percent())
         proposal = _forecast(editor.value)
         editor.warning.text = CityData.crime_description(editor.value)
-    elif id == "sentencing":
+    elif id == "lawkeeper_powers":
+        editor.description.text = _powers_description(editor.value)
         current = _justice_forecast(CityData.law_value(id))
         proposal = _justice_forecast(editor.value)
         editor.warning.text = CityData.crime_description(-1, editor.value)
+        if CityData.working_lawkeepers == 0:
+            editor.warning.text = (tr("Without working lawkeepers, powers have no effect on public order or happiness.") + "\n" + editor.warning.text).strip_edges()
     for i in current.size():
         editor.rows[i][0].text = current[i]
         editor.rows[i][1].text = proposal[i]
     editor.warning.visible = not editor.warning.text.is_empty()
 
+func _powers_description(policy: String) -> String:
+    match policy:
+        "minimal": return tr("Lawkeepers may intervene only when they witness an offense. Suspicion alone is not grounds for detention.")
+        "limited": return tr("Lawkeepers must present convincing evidence before detaining a suspect. This protects the innocent but slows investigations.")
+        "ordinary": return tr("Lawkeepers may detain suspects, question witnesses and rule on cases according to the law.")
+        "extended": return tr("Lawkeepers may search homes and detain people on suspicion alone. Residents fear unjust accusations.")
+        "unlimited": return tr("A lawkeeper may decide guilt, pass sentence and carry it out immediately. There is no right of appeal.")
+    return ""
+
 func _justice_forecast(policy: String) -> Array:
-    return [tr(CityData.LAWS.sentencing.options[policy]),
+    return [tr(CityData.LAWS.lawkeeper_powers.options[policy]),
             "%d%%" % roundi(CityData.lawkeeper_efficiency(policy) * 100),
+            str(snappedf(CityData.happiness_per_lawkeeper(policy), 0.001)),
+            str(CityData.working_lawkeepers),
             str(snappedf(CityData.lawkeeper_income(policy), 0.001)),
+            str(snappedf(CityData.lawkeeper_happiness(policy), 0.001)),
             str(snappedf(CityData.get_happiness_rate_per_sec(-1, policy), 0.001)),
             str(snappedf(CityData.get_public_order_balance(-1, policy), 0.001)),
             str(CityData.crime_income_loss(-1, policy)) + "%"]

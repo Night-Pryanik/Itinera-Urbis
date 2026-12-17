@@ -708,8 +708,8 @@ const GAME_BALANCE_BLOCKS := {
     "city": {
         "base_tax_per_citizen": LEAF,
         "law_cooldown_sec": LEAF,
-        "sentencing_efficiency_step": LEAF,
-        "sentencing_happiness_step": LEAF,
+        "lawkeeper_powers_efficiency_step": LEAF,
+        "lawkeeper_powers_happiness_step": LEAF,
         "tax_neutral_percent": LEAF,
         "tax_happiness_per_point": LEAF,
         "tax_order_per_point": LEAF,

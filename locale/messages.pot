@@ -3874,7 +3874,7 @@ msgid "Produces wine from grapes or fruit."
 msgstr ""
 
 msgctxt "buildings.description"
-msgid "Provides 1 public order per second. A [ref:professions:lawkeeper|lawkeeper] adds 2 more under moderate sentencing. Writing materials increase lawkeeper output by 20%."
+msgid "Provides 1 public order per second. A [ref:professions:lawkeeper|lawkeeper] adds 2 more with ordinary powers. Writing materials increase lawkeeper output by 20%."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -16078,22 +16078,22 @@ msgstr ""
 msgid "Justice"
 msgstr ""
 
-msgid "Sentencing"
+msgid "Lawkeeper powers"
 msgstr ""
 
-msgid "Very lenient"
+msgid "Minimal"
 msgstr ""
 
-msgid "Lenient"
+msgid "Limited"
 msgstr ""
 
-msgid "Moderate"
+msgid "Ordinary"
 msgstr ""
 
-msgid "Severe"
+msgid "Extended"
 msgstr ""
 
-msgid "Draconian"
+msgid "Unlimited"
 msgstr ""
 
 msgid "Lawkeeper efficiency"
@@ -16103,5 +16103,32 @@ msgid "Order from lawkeepers"
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
-msgid "Unlocks sentencing laws."
+msgid "Lets you set lawkeeper powers."
+msgstr ""
+
+msgid "Lawkeepers may intervene only when they witness an offense. Suspicion alone is not grounds for detention."
+msgstr ""
+
+msgid "Lawkeepers must present convincing evidence before detaining a suspect. This protects the innocent but slows investigations."
+msgstr ""
+
+msgid "Lawkeepers may detain suspects, question witnesses and rule on cases according to the law."
+msgstr ""
+
+msgid "Lawkeepers may search homes and detain people on suspicion alone. Residents fear unjust accusations."
+msgstr ""
+
+msgid "A lawkeeper may decide guilt, pass sentence and carry it out immediately. There is no right of appeal."
+msgstr ""
+
+msgid "Working lawkeepers"
+msgstr ""
+
+msgid "Happiness per lawkeeper"
+msgstr ""
+
+msgid "Happiness from powers"
+msgstr ""
+
+msgid "Without working lawkeepers, powers have no effect on public order or happiness."
 msgstr ""

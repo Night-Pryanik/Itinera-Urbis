@@ -526,7 +526,7 @@
       "science_cost": 5.0,
       "prerequisites": [["code_of_laws"]],
       "icon": "judiciary.png",
-      "unlock_effects": [ { "icon": "legislation.png", "name": "Unlocks sentencing laws." } ]
+      "unlock_effects": [ { "icon": "legislation.png", "name": "Lets you set lawkeeper powers." } ]
     },
     {
       "id": "recordkeeping",
