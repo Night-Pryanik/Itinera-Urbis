@@ -1078,7 +1078,7 @@ func _setup_tab_bar_icons() -> void:
     # The icons for the small tab buttons in the top left corner. They are taken from the
     # common registry, so a tileset replaces them together with the icons of their type.
     var icons = {
-        resources_tab_button: "bread.png",
+        resources_tab_button: "resource.png",
         buildings_tab_button: "market.png",
         management_button: "city_management.png",
         trade_tab_button: "pottery.png",
