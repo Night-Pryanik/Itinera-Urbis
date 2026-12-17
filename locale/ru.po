@@ -318,6 +318,9 @@ msgstr "Производство %s: +%s"
 msgid "%s with the identifier \"%s\" does not exist."
 msgstr "%s с идентификатором «%s» не существует."
 
+msgid "%s × %d people"
+msgstr "%s × %d жителей"
+
 msgid "%s — no land route to the city"
 msgstr "%s — от города нет сухопутного пути"
 
@@ -930,6 +933,9 @@ msgstr "Эффекты города"
 msgid "City hex"
 msgstr "Клетка города"
 
+msgid "City management"
+msgstr "Управление городом"
+
 msgid "City territory"
 msgstr "Территория города"
 
@@ -1022,6 +1028,9 @@ msgstr "Берега — полосы с бухтами вдоль краёв к
 
 msgid "Coins earned"
 msgstr "Монет заработано"
+
+msgid "Coins per citizen"
+msgstr "Монет с жителя"
 
 msgid "Collapse panel"
 msgstr "Свернуть панель"
@@ -1176,6 +1185,9 @@ msgstr "Контракт изменён: город поставляет %d ед
 msgid "Contract: %d units/sec"
 msgstr "Контракт: %d ед/сек"
 
+msgid "Cooldown: %d s"
+msgstr "Между изменениями: %d с"
+
 msgid "Copy the list"
 msgstr "Скопировать список"
 
@@ -1212,8 +1224,14 @@ msgstr "Создание нового мира..."
 msgid "Crime"
 msgstr "Преступность"
 
+msgid "Crime losses on income"
+msgstr "Потери доходов из-за преступности"
+
 msgid "Culture:"
 msgstr "Культура:"
+
+msgid "Current"
+msgstr "Сейчас"
 
 msgid "Custom size"
 msgstr "Свой размер"
@@ -1334,6 +1352,9 @@ msgstr "Эффекты"
 
 msgid "Enabled"
 msgstr "Включена"
+
+msgid "Enact law"
+msgstr "Принять закон"
 
 msgid "Encyclopedia"
 msgstr "Энциклопедия"
@@ -1574,6 +1595,9 @@ msgstr "Время показа сообщений в верхней панел�
 
 msgid "Happiness"
 msgstr "Счастье"
+
+msgid "Happiness per second"
+msgstr "Счастье в секунду"
 
 msgid "Happiness sources"
 msgstr "Источники счастья"
@@ -1908,6 +1932,9 @@ msgstr "Новых участков трассы: %d"
 msgid "New save"
 msgstr "Новое сохранение"
 
+msgid "Next change in %d s"
+msgstr "До следующего изменения: %d с"
+
 msgid "Next choice at %d citizens (population: %d)"
 msgstr "Следующий выбор — при %d жителях (население: %d)"
 
@@ -1919,6 +1946,9 @@ msgstr "Нет доступа к пресной воде"
 
 msgid "No addition"
 msgstr "Без добавки"
+
+msgid "No administrative actions available."
+msgstr "Административные действия пока недоступны."
 
 msgid "No building selected"
 msgstr "Не выбрано здание"
@@ -1994,6 +2024,9 @@ msgstr "Специализация ещё не выбрана."
 
 msgid "No technology is being researched. Click to select a technology"
 msgstr "Никакая технология не изучается. Нажмите, чтобы выбрать технологию"
+
+msgid "No temporary decrees available."
+msgstr "Доступных временных указов пока нет."
 
 msgid "No towns discovered yet"
 msgstr "Разведанных городков пока нет"
@@ -2277,6 +2310,9 @@ msgstr "Проект"
 msgid "Proportional to the map size"
 msgstr "Пропорционально размеру карты"
 
+msgid "Proposed"
+msgstr "После принятия"
+
 msgid "Public Order"
 msgstr "Правопорядок"
 
@@ -2411,6 +2447,9 @@ msgstr "Не выполнены требования: "
 
 msgid "Requires a harbor on this water body"
 msgstr "Требуется гавань на этом водоёме"
+
+msgid "Requires research: %s"
+msgstr "Требуется технология: %s"
 
 msgid "Requires technology: %s"
 msgstr "Требуется технология: %s"
@@ -2834,6 +2873,12 @@ msgstr "Одомашненные ресурсы"
 
 msgid "Tamed resources:"
 msgstr "Одомашненные ресурсы:"
+
+msgid "Tax rate"
+msgstr "Ставка налога"
+
+msgid "Tax revenue per second"
+msgstr "Налоговые поступления в секунду"
 
 msgid "Taxes"
 msgstr "Налоги"
@@ -15560,6 +15605,10 @@ msgid "Astronomy: +15% scholar output"
 msgstr "Астрономия: +15% к выработке учёных"
 
 msgctxt "technologies.unlock_effects.name"
+msgid "Automatically collects a poll tax from every citizen."
+msgstr "С каждого жителя автоматически взимается подушный налог."
+
+msgctxt "technologies.unlock_effects.name"
 msgid "Mint: coins struck from copper, silver or gold pay a seigniorage"
 msgstr "Монетный двор: монета из меди, серебра или золота приносит сеньораж"
 
@@ -15572,12 +15621,12 @@ msgid "Reveals mountain springs and allows you to build aqueducts to the city."
 msgstr "Выявляет горные источники и позволяет строить акведуки к городу."
 
 msgctxt "technologies.unlock_effects.name"
-msgid "Automatically collects a poll tax from every citizen."
-msgstr "С каждого жителя автоматически взимается подушный налог."
+msgid "Unlocks adopting decrees."
+msgstr "Открывает возможность издавать указы."
 
 msgctxt "technologies.unlock_effects.name"
-msgid "Tax Yard: +5% to the poll tax per yard"
-msgstr "Податный двор: +5% к подушному налогу за двор"
+msgid "Unlocks adopting laws."
+msgstr "Открывает возможность принимать законы."
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Unlocks spring catchments for collecting mineral spring water."
@@ -16014,71 +16063,3 @@ msgstr "Семейство местности"
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
 msgstr "Триггер славы"
-
-msgid "City management"
-msgstr "Управление городом"
-
-msgid "Laws"
-msgstr "Законы"
-
-msgid "Decrees"
-msgstr "Указы"
-
-msgid "Administration"
-msgstr "Администрация"
-
-msgid "Requires research: %s"
-msgstr "Требуется технология: %s"
-
-msgid "No temporary decrees available."
-msgstr "Доступных временных указов пока нет."
-
-msgid "No administrative actions available."
-msgstr "Административные действия пока недоступны."
-
-msgid "Current"
-msgstr "Сейчас"
-
-msgid "Proposed"
-msgstr "После принятия"
-
-msgid "Tax rate"
-msgstr "Ставка налога"
-
-msgid "Coins per citizen"
-msgstr "Монет с жителя"
-
-msgid "Tax revenue per second"
-msgstr "Налоговые поступления в секунду"
-
-msgid "Happiness per second"
-msgstr "Счастье в секунду"
-
-msgid "Crime losses on income"
-msgstr "Потери доходов из-за преступности"
-
-msgid "Enact law"
-msgstr "Принять закон"
-
-msgid "Next change in %d s"
-msgstr "До следующего изменения: %d с"
-
-msgid "Cooldown: %d s"
-msgstr "Между изменениями: %d с"
-
-msgid "Tax burden"
-msgstr "Налоговое бремя"
-
-msgid "Tax relief"
-msgstr "Налоговые льготы"
-
-msgid "%s × %d people"
-msgstr "%s × %d жителей"
-
-msgctxt "technologies.unlock_effects.name"
-msgid "Unlocks adopting laws."
-msgstr "Открывает возможность принимать законы."
-
-msgctxt "technologies.unlock_effects.name"
-msgid "Unlocks adopting decrees."
-msgstr "Открывает возможность издавать указы."

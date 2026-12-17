@@ -321,6 +321,9 @@ msgstr ""
 msgid "%s with the identifier \"%s\" does not exist."
 msgstr ""
 
+msgid "%s × %d people"
+msgstr ""
+
 msgid "%s — no land route to the city"
 msgstr ""
 
@@ -933,6 +936,9 @@ msgstr ""
 msgid "City hex"
 msgstr ""
 
+msgid "City management"
+msgstr ""
+
 msgid "City territory"
 msgstr ""
 
@@ -1024,6 +1030,9 @@ msgid "Coasts — strips with bays along the map edges; Noise — the sea comes 
 msgstr ""
 
 msgid "Coins earned"
+msgstr ""
+
+msgid "Coins per citizen"
 msgstr ""
 
 msgid "Collapse panel"
@@ -1179,6 +1188,9 @@ msgstr ""
 msgid "Contract: %d units/sec"
 msgstr ""
 
+msgid "Cooldown: %d s"
+msgstr ""
+
 msgid "Copy the list"
 msgstr ""
 
@@ -1215,7 +1227,13 @@ msgstr ""
 msgid "Crime"
 msgstr ""
 
+msgid "Crime losses on income"
+msgstr ""
+
 msgid "Culture:"
+msgstr ""
+
+msgid "Current"
 msgstr ""
 
 msgid "Custom size"
@@ -1336,6 +1354,9 @@ msgid "Effects"
 msgstr ""
 
 msgid "Enabled"
+msgstr ""
+
+msgid "Enact law"
 msgstr ""
 
 msgid "Encyclopedia"
@@ -1576,6 +1597,9 @@ msgid "HUD message display time"
 msgstr ""
 
 msgid "Happiness"
+msgstr ""
+
+msgid "Happiness per second"
 msgstr ""
 
 msgid "Happiness sources"
@@ -1911,6 +1935,9 @@ msgstr ""
 msgid "New save"
 msgstr ""
 
+msgid "Next change in %d s"
+msgstr ""
+
 msgid "Next choice at %d citizens (population: %d)"
 msgstr ""
 
@@ -1921,6 +1948,9 @@ msgid "No access to fresh water"
 msgstr ""
 
 msgid "No addition"
+msgstr ""
+
+msgid "No administrative actions available."
 msgstr ""
 
 msgid "No building selected"
@@ -1996,6 +2026,9 @@ msgid "No specialization chosen yet."
 msgstr ""
 
 msgid "No technology is being researched. Click to select a technology"
+msgstr ""
+
+msgid "No temporary decrees available."
 msgstr ""
 
 msgid "No towns discovered yet"
@@ -2280,6 +2313,9 @@ msgstr ""
 msgid "Proportional to the map size"
 msgstr ""
 
+msgid "Proposed"
+msgstr ""
+
 msgid "Public Order"
 msgstr ""
 
@@ -2413,6 +2449,9 @@ msgid "Requirements not met: "
 msgstr ""
 
 msgid "Requires a harbor on this water body"
+msgstr ""
+
+msgid "Requires research: %s"
 msgstr ""
 
 msgid "Requires technology: %s"
@@ -2836,6 +2875,12 @@ msgid "Tamed resources"
 msgstr ""
 
 msgid "Tamed resources:"
+msgstr ""
+
+msgid "Tax rate"
+msgstr ""
+
+msgid "Tax revenue per second"
 msgstr ""
 
 msgid "Taxes"
@@ -15562,6 +15607,10 @@ msgid "Astronomy: +15% scholar output"
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
+msgid "Automatically collects a poll tax from every citizen."
+msgstr ""
+
+msgctxt "technologies.unlock_effects.name"
 msgid "Mint: coins struck from copper, silver or gold pay a seigniorage"
 msgstr ""
 
@@ -15574,11 +15623,11 @@ msgid "Reveals mountain springs and allows you to build aqueducts to the city."
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
-msgid "Automatically collects a poll tax from every citizen."
+msgid "Unlocks adopting decrees."
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
-msgid "Tax Yard: +5% to the poll tax per yard"
+msgid "Unlocks adopting laws."
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
@@ -16015,72 +16064,4 @@ msgstr ""
 
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
-msgstr ""
-
-msgid "City management"
-msgstr ""
-
-msgid "Laws"
-msgstr ""
-
-msgid "Decrees"
-msgstr ""
-
-msgid "Administration"
-msgstr ""
-
-msgid "Requires research: %s"
-msgstr ""
-
-msgid "No temporary decrees available."
-msgstr ""
-
-msgid "No administrative actions available."
-msgstr ""
-
-msgid "Current"
-msgstr ""
-
-msgid "Proposed"
-msgstr ""
-
-msgid "Tax rate"
-msgstr ""
-
-msgid "Coins per citizen"
-msgstr ""
-
-msgid "Tax revenue per second"
-msgstr ""
-
-msgid "Happiness per second"
-msgstr ""
-
-msgid "Crime losses on income"
-msgstr ""
-
-msgid "Enact law"
-msgstr ""
-
-msgid "Next change in %d s"
-msgstr ""
-
-msgid "Cooldown: %d s"
-msgstr ""
-
-msgid "Tax burden"
-msgstr ""
-
-msgid "Tax relief"
-msgstr ""
-
-msgid "%s × %d people"
-msgstr ""
-
-msgctxt "technologies.unlock_effects.name"
-msgid "Unlocks adopting laws."
-msgstr ""
-
-msgctxt "technologies.unlock_effects.name"
-msgid "Unlocks adopting decrees."
 msgstr ""
