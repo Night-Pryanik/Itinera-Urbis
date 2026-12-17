@@ -16076,9 +16076,9 @@ msgid "%s × %d people"
 msgstr "%s × %d жителей"
 
 msgctxt "technologies.unlock_effects.name"
-msgid "Unlocks laws and poll tax rate changes in City management."
-msgstr "Открывает законы и изменение ставки подушного налога в разделе «Управление городом»."
+msgid "Unlocks adopting laws."
+msgstr "Открывает возможность принимать законы."
 
 msgctxt "technologies.unlock_effects.name"
-msgid "Unlocks decrees in City management."
-msgstr "Открывает указы в разделе «Управление городом»."
+msgid "Unlocks adopting decrees."
+msgstr "Открывает возможность издавать указы."
