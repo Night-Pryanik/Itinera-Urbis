@@ -756,7 +756,6 @@ func _test_building_production(state: Dictionary) -> void:
         print("SKIP: the data has no building recipe to measure the industry branch with")
         return
     var industry := str(_branch_with_type("building_production", true).get("id", ""))
-    var step := _value_of(industry, "building_production")
     var townsfolk = _main_map.get_node("TownsfolkManager")
 
     _cdata.city_built_buildings = [
@@ -784,13 +783,12 @@ func _test_building_production(state: Dictionary) -> void:
     var plain := _released_over_cycle(pick)
     _cdata.chosen_specialization_ids.append(industry)
     var with_branch := _released_over_cycle(pick)
-    var expected := float(pick["amount"]) * (1.0 + step)
-    check(plain == int(pick["amount"]),
-        "one cycle without the branch must give exactly the result of the recipe (got %d, expected %d)"
-            % [plain, int(pick["amount"])], state)
-    check(absf(float(with_branch) - expected) <= 1.0,
-        "one cycle with the branch must give the result scaled by it (got %d, expected ~%d)"
-            % [with_branch, int(round(expected))], state)
+    check(plain == planned_plain,
+        "one cycle without the branch must give the planned output (got %d, expected %d)"
+            % [plain, planned_plain], state)
+    check(absf(float(with_branch) - float(planned_bonus)) <= 1.0,
+        "one cycle with the branch must give the planned output scaled by it (got %d, expected ~%d)"
+            % [with_branch, planned_bonus], state)
     check(with_branch > plain,
         "the industry branch must raise the units really released (%d -> %d)"
             % [plain, with_branch], state)
@@ -805,8 +803,11 @@ func _open_production(pick: Dictionary) -> void:
     _cdata.city_built_buildings = [
         {"id": pick["building"], "slots": [pick["recipe"]], "quality_priority": "best"},
     ]
-    _cdata.city_storage[str(pick["pid"])] = 0
-    _cdata.city_quality_detail[str(pick["pid"])] = {}
+    # Only the recipe's ingredient may affect the measurement: leftovers from the
+    # earlier checks can be consumables of the building's profession and raise its
+    # output, which has nothing to do with the branch under test.
+    _cdata.city_storage.clear()
+    _cdata.city_quality_detail.clear()
     _cdata.add_to_storage(str(pick["ingredient"]), int(pick["ingredient_amount"]) * 20)
 
 # Runs one full cycle of the recipe and returns how many units of the result arrived.
@@ -898,7 +899,11 @@ func _test_group_building_production(state: Dictionary) -> void:
 # limited to the goods of one line, with "skip" it avoids them; the two let the same measurement be
 # made over a good a branch names and over one it does not.
 func _pick_production_building(only: Array = [], skip: Array = []) -> Dictionary:
-    for recipe in _gdata.crafts:
+    # The data files are read in directory order, which differs between machines.
+    # Sorting by id keeps the measured recipe the same everywhere.
+    var recipes: Array = _gdata.crafts.duplicate()
+    recipes.sort_custom(func(a, b): return str(a.get("id", "")) < str(b.get("id", "")))
+    for recipe in recipes:
         if not (recipe is Dictionary):
             continue
         var result: Dictionary = recipe.get("result", {})
@@ -922,7 +927,9 @@ func _pick_production_building(only: Array = [], skip: Array = []) -> Dictionary
         if ingredient.begins_with("@"):
             continue
         var recipe_id := str(recipe.get("id", ""))
-        for building in _gdata.buildings:
+        var buildings: Array = _gdata.buildings.duplicate()
+        buildings.sort_custom(func(a, b): return str(a.get("id", "")) < str(b.get("id", "")))
+        for building in buildings:
             var building_id := str(building.get("id", ""))
             if not _cdata.can_craft_in(recipe_id, building_id):
                 continue
@@ -1283,4 +1290,4 @@ func check(condition: bool, message: String, state: Dictionary) -> void:
         print("OK: ", message)
     else:
         state["failed"] = true
-        push_error("FALL: " + message)
+        push_error("FAIL: " + message)
