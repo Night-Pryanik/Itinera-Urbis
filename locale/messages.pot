@@ -16082,5 +16082,5 @@ msgid "Unlocks adopting laws."
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
-msgid "Unlocks decrees in City management."
+msgid "Unlocks adopting decrees."
 msgstr ""
