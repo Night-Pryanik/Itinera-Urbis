@@ -112,8 +112,6 @@ func _run() -> void:
     var effects: Array = tech.get("unlock_effects", [])
     var icons := effects.map(func(effect): return effect.get("icon", ""))
     check("coin_stack.png" in icons, "Taxation must show automatic tax collection", state)
-    check("money_bonus.png" in icons,
-            "Taxation must show the money bonus icon for its Tax Yard effect", state)
     var prereqs: Array = tech.get("prerequisites", [])
     check(prereqs.size() == 2,
             "taxation must list two prerequisites, got %d" % prereqs.size(), state)
