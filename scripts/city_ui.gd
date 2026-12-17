@@ -1079,9 +1079,9 @@ func _setup_tab_bar_icons() -> void:
     # common registry, so a tileset replaces them together with the icons of their type.
     var icons = {
         resources_tab_button: "resource.png",
-        buildings_tab_button: "market.png",
+        buildings_tab_button: "buildings_tab.png",
         management_button: "city_management.png",
-        trade_tab_button: "pottery.png",
+        trade_tab_button: "trade_tab.png",
         technologies_tab_button: "technologies.png",
         effects_tab_button: "city_effects.png",
         era_challenges_button: "challenges_tab.png",
