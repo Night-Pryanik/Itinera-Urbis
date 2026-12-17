@@ -1,6 +1,8 @@
 extends VBoxContainer
 
 const UI_THEME = preload("res://scripts/ui_theme.gd")
+const UiHelpers = preload("res://scripts/ui_helpers.gd")
+const PAGE_ICONS := {"Laws": "laws.png", "Decrees": "decrees.png", "Administration": "administration.png"}
 const PAGES := {"Laws": "code_of_laws", "Decrees": "recordkeeping", "Administration": "civil_service"}
 var page := "Laws"
 var content := VBoxContainer.new()
@@ -11,15 +13,21 @@ var fingerprint: Array = []
 func _ready() -> void:
     add_theme_constant_override("separation", 14)
     var tabs := HBoxContainer.new()
+    tabs.add_theme_constant_override("separation", 4)
     add_child(tabs)
     for key in PAGES:
         var button := Button.new()
-        button.toggle_mode = true
-        button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        button.custom_minimum_size.y = 40
+        button.custom_minimum_size = Vector2(54, 54)
+        button.tooltip_text = _page_title(key)
+        button.expand_icon = true
+        button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        button.add_theme_constant_override("icon_max_width", 50)
+        button.add_theme_constant_override("icon_max_height", 50)
         button.pressed.connect(_select.bind(key))
         buttons[key] = button
         tabs.add_child(button)
+    _refresh_icons()
+    IconRegistry.overrides_changed.connect(_refresh_icons)
     var scroll := ScrollContainer.new()
     scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
     add_child(scroll)
@@ -30,6 +38,10 @@ func _ready() -> void:
     CityData.city_updated.connect(_refresh)
     ThemeManager.theme_applied.connect(_reset)
     _refresh()
+
+func _refresh_icons() -> void:
+    for key in buttons:
+        buttons[key].icon = IconRegistry.get_texture(PAGE_ICONS[key])
 
 func _select(key: String) -> void:
     page = key
@@ -68,8 +80,8 @@ func _page_title(key: String) -> String:
 
 func _rebuild() -> void:
     for key in buttons:
-        buttons[key].text = _page_title(key)
-        buttons[key].set_pressed_no_signal(page == key)
+        buttons[key].tooltip_text = _page_title(key)
+        UiHelpers.highlight_toggle_button(buttons[key], page == key)
     editors.clear()
     for child in content.get_children():
         content.remove_child(child)
