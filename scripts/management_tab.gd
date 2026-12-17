@@ -82,6 +82,10 @@ func _rebuild() -> void:
         _label(content, tr("No temporary decrees available.") if page == "Decrees" else tr("No administrative actions available."))
         return
     for category in CityData.LAW_CATEGORIES:
+        var required: String = CityData.LAW_CATEGORIES[category].tech
+        if not CityData.is_tech_unlocked(required):
+            _label(content, tr("Requires research: %s") % CityData.get_tech_name(required))
+            continue
         var first := true
         for id in CityData.LAWS:
             var law: Dictionary = CityData.LAWS[id]
