@@ -1370,6 +1370,9 @@ func _place_town_sea_harbors(tile_data: Array, rows: int, cols: int, town: Dicti
         if terrain_id == "mountain" or _is_sea_terrain(terrain_id) \
                 or _is_impassable_terrain(terrain_id):
             continue
+        # Floodplains stay free for raised fields, including in foreign town rings.
+        if GameData.terrain_family(terrain_id) == "floodplain":
+            continue
         var dist := HexUtils.hex_distance(candidate.row, candidate.col, town_row, town_col)
         for n in HexUtils.get_neighbors_odd_r(candidate.row, candidate.col, rows, cols):
             var nt = tile_data[n.row][n.col]

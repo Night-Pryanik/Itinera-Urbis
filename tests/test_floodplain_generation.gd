@@ -12,8 +12,8 @@
 #     is drawn instead of a flat coloured polygon);
 #   - carry a cover re-rolled for the floodplain (flooded forests, reeds), not
 #     the plain's old cover and not always "none".
-# The test generates a couple of maps from fixed seeds and checks the invariant,
-# so it is deterministic and independent of which river system happened to flood.
+# The test checks the invariants on a freshly generated map; which river system
+# floods does not matter. World generation seeds itself from CityData.world_seed.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -27,7 +27,6 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-    seed(42)
     get_root().get_node("SaveManager").new_game()
     var main_map = load("res://scenes/MainMap.tscn").instantiate()
     get_root().add_child(main_map)
