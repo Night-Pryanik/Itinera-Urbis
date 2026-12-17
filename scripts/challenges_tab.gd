@@ -21,7 +21,7 @@ extends Node
 const UI_THEME = preload("res://scripts/ui_theme.gd")
 
 const ICON_SIZE := 40
-const ICON_FALLBACK := "reputation_specialization.svg"
+const ICON_FALLBACK := "specialization_tab.png"
 
 # The mark of a fold: its contents stand under its name, hidden until the player asks.
 const FOLD_CLOSED := "▸"

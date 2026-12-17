@@ -21,7 +21,7 @@ const UI_THEME = preload("res://scripts/ui_theme.gd")
 const EntityRefs = preload("res://scripts/entity_refs.gd")
 
 const ICON_SIZE := 32
-const DETAIL_FALLBACK_ICON := "encyclopedia.svg"
+const DETAIL_FALLBACK_ICON := "encyclopedia_tab.png"
 
 # The flags of an improvement that say something about how it behaves. The order is the
 # order in which the properties are written in the encyclopedia.

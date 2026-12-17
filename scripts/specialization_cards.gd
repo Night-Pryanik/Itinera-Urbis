@@ -22,7 +22,7 @@
 const UI_THEME = preload("res://scripts/ui_theme.gd")
 
 const ICON_SIZE := 40
-const ICON_FALLBACK := "reputation_specialization.svg"
+const ICON_FALLBACK := "specialization_tab.png"
 
 # The plate of a branch the city cannot take yet is faded as a whole: one modulate keeps the icon,
 # the texts and the fill in step, and a line added to the plate later is dimmed without a second
