@@ -141,13 +141,23 @@ func _editor(id: String, law: Dictionary) -> void:
             input = options
         _:
             return
-    content.add_child(input)
+    if id != "poll_tax":
+        content.add_child(input)
     var grid := GridContainer.new()
     # Equal expanding outer columns center the two value columns as a pair.
     grid.columns = 4
     grid.add_theme_constant_override("h_separation", 24)
     grid.add_theme_constant_override("v_separation", 8)
     content.add_child(grid)
+    if id == "poll_tax":
+        # Extend the first cell across the gap to the start of the Current column.
+        var cell := _comparison_spacer(grid)
+        cell.custom_minimum_size = input.get_combined_minimum_size()
+        cell.add_child(input)
+        input.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+        input.offset_right = grid.get_theme_constant("h_separation")
+        for i in range(3):
+            grid.add_child(Control.new())
     _label(grid, "").size_flags_horizontal = Control.SIZE_EXPAND_FILL
     _label(grid, tr("Current"))
     _label(grid, tr("Proposed"))
