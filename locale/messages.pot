@@ -552,6 +552,9 @@ msgstr ""
 msgid "Additional properties:"
 msgstr ""
 
+msgid "Administration"
+msgstr ""
+
 msgid "Advance requirement met. Click to advance to the next era."
 msgstr ""
 
@@ -1254,6 +1257,9 @@ msgstr ""
 msgid "Debug: whole map revealed and inside the Influence Ring (%d×%d)"
 msgstr ""
 
+msgid "Decrees"
+msgstr ""
+
 msgid "Delete all messages"
 msgstr ""
 
@@ -1789,6 +1795,9 @@ msgid "Large (100×100)"
 msgstr ""
 
 msgid "Lawlessness: −50% treasury income, −30% goods. No happiness growth or celebrations."
+msgstr ""
+
+msgid "Laws"
 msgstr ""
 
 msgid "Left-click on a hex to place: %s"

@@ -549,6 +549,9 @@ msgstr "Дополнительные ингредиенты"
 msgid "Additional properties:"
 msgstr "Дополнительные свойства:"
 
+msgid "Administration"
+msgstr "Администрация"
+
 msgid "Advance requirement met. Click to advance to the next era."
 msgstr "Условие перехода выполнено. Нажмите, чтобы перейти в следующую эпоху."
 
@@ -1251,6 +1254,9 @@ msgstr "Дебаг: выполняется мгновенно и бесплат�
 msgid "Debug: whole map revealed and inside the Influence Ring (%d×%d)"
 msgstr "Дебаг: вся карта открыта и в Кольце Влияния (%d×%d)"
 
+msgid "Decrees"
+msgstr "Указы"
+
 msgid "Delete all messages"
 msgstr "Удалить все сообщения"
 
@@ -1787,6 +1793,9 @@ msgstr "Большая (100×100)"
 
 msgid "Lawlessness: −50% treasury income, −30% goods. No happiness growth or celebrations."
 msgstr "Беззаконие: −50% поступлений в казну, −30% выпуска товаров. Счастье не растёт, празднества невозможны."
+
+msgid "Laws"
+msgstr "Законы"
 
 msgid "Left-click on a hex to place: %s"
 msgstr "Кликните левой кнопкой по гексу, чтобы разместить: %s"

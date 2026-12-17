@@ -55,9 +55,20 @@ func _refresh() -> void:
     for id in editors:
         _preview(id)
 
+func _page_title(key: String) -> String:
+    match key:
+        "Laws":
+            return tr("Laws")
+        "Decrees":
+            return tr("Decrees")
+        "Administration":
+            return tr("Administration")
+        _:
+            return key
+
 func _rebuild() -> void:
     for key in buttons:
-        buttons[key].text = tr(key)
+        buttons[key].text = _page_title(key)
         buttons[key].set_pressed_no_signal(page == key)
     editors.clear()
     for child in content.get_children():
