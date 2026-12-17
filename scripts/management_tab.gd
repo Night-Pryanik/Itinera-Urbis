@@ -1,0 +1,182 @@
+extends VBoxContainer
+
+const UI_THEME = preload("res://scripts/ui_theme.gd")
+const PAGES := {"Laws": "code_of_laws", "Decrees": "recordkeeping", "Administration": "civil_service"}
+var page := "Laws"
+var content := VBoxContainer.new()
+var buttons: Dictionary = {}
+var editors: Dictionary = {}
+var fingerprint: Array = []
+
+func _ready() -> void:
+    add_theme_constant_override("separation", 14)
+    var tabs := HBoxContainer.new()
+    add_child(tabs)
+    for key in PAGES:
+        var button := Button.new()
+        button.toggle_mode = true
+        button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        button.custom_minimum_size.y = 40
+        button.pressed.connect(_select.bind(key))
+        buttons[key] = button
+        tabs.add_child(button)
+    var scroll := ScrollContainer.new()
+    scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    add_child(scroll)
+    content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    content.add_theme_constant_override("separation", 12)
+    scroll.add_child(content)
+    visibility_changed.connect(_refresh)
+    CityData.city_updated.connect(_refresh)
+    ThemeManager.theme_applied.connect(_reset)
+    _refresh()
+
+func _select(key: String) -> void:
+    page = key
+    _refresh()
+
+func _label(parent: Node, caption: String, heading := false) -> Label:
+    var label := Label.new()
+    label.text = caption
+    if heading:
+        label.add_theme_color_override("font_color", UI_THEME.color("accent"))
+        label.add_theme_font_size_override("font_size", 19)
+    parent.add_child(label)
+    return label
+
+func _refresh() -> void:
+    if not is_visible_in_tree() or buttons.is_empty():
+        fingerprint.clear()
+        return
+    var state := [page, TranslationServer.get_locale(), CityData.unlocked_technologies.duplicate(), CityData.enacted_laws.duplicate()]
+    if state != fingerprint:
+        fingerprint = state
+        _rebuild()
+    for id in editors:
+        _preview(id)
+
+func _rebuild() -> void:
+    for key in buttons:
+        buttons[key].text = tr(key)
+        buttons[key].set_pressed_no_signal(page == key)
+    editors.clear()
+    for child in content.get_children():
+        content.remove_child(child)
+        child.queue_free()
+    var tech: String = PAGES[page]
+    if not CityData.is_tech_unlocked(tech):
+        _label(content, tr("Requires research: %s") % CityData.get_tech_name(tech))
+        return
+    if page != "Laws":
+        _label(content, tr("No temporary decrees available.") if page == "Decrees" else tr("No administrative actions available."))
+        return
+    for category in CityData.LAW_CATEGORIES:
+        var first := true
+        for id in CityData.LAWS:
+            var law: Dictionary = CityData.LAWS[id]
+            if law.category != category or not CityData.law_available(id):
+                continue
+            if first:
+                _label(content, tr(CityData.LAW_CATEGORIES[category].name), true)
+                content.add_child(HSeparator.new())
+                first = false
+            _editor(id, law)
+
+func _editor(id: String, law: Dictionary) -> void:
+    var initial: Variant = CityData.law_value(id)
+    var title := _label(content, tr(law.name))
+    var input: Control
+    match law.kind:
+        "number":
+            var slider := HSlider.new()
+            slider.min_value = law.min
+            slider.max_value = law.max
+            slider.step = 1
+            slider.value = initial
+            slider.value_changed.connect(func(v: float): _draft(int(v), id))
+            input = slider
+        "binary":
+            var toggle := CheckButton.new()
+            toggle.button_pressed = initial
+            toggle.toggled.connect(_draft.bind(id))
+            input = toggle
+        "choice":
+            var options := OptionButton.new()
+            for key in law.options:
+                options.add_item(tr(law.options[key]))
+                if key == initial:
+                    options.select(options.item_count - 1)
+            options.item_selected.connect(func(index: int): _draft(law.options.keys()[index], id))
+            input = options
+        _:
+            return
+    content.add_child(input)
+    var grid := GridContainer.new()
+    grid.columns = 3
+    grid.add_theme_constant_override("h_separation", 24)
+    grid.add_theme_constant_override("v_separation", 8)
+    content.add_child(grid)
+    _label(grid, "").size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    _label(grid, tr("Current"))
+    _label(grid, tr("Proposed"))
+    var rows := []
+    if id == "poll_tax":
+        for caption in [tr("Tax rate"), tr("Coins per citizen"), tr("Tax revenue per second"), tr("Happiness per second"), tr("Public Order"), tr("Crime losses on income")]:
+            _label(grid, caption)
+            rows.append([_label(grid, ""), _label(grid, "")])
+    grid.visible = not rows.is_empty()
+    var warning := _label(content, "")
+    warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    warning.add_theme_color_override("font_color", UI_THEME.color("expense"))
+    var actions := HBoxContainer.new()
+    content.add_child(actions)
+    var confirm := Button.new()
+    confirm.text = tr("Enact law")
+    confirm.pressed.connect(_confirm.bind(id))
+    actions.add_child(confirm)
+    var cancel := Button.new()
+    cancel.text = tr("Cancel")
+    cancel.pressed.connect(_reset)
+    actions.add_child(cancel)
+    var timer := _label(actions, "")
+    editors[id] = {"value": initial, "title": title, "rows": rows, "warning": warning,
+            "confirm": confirm, "cancel": cancel, "timer": timer}
+
+func _draft(value: Variant, id: String) -> void:
+    editors[id].value = value
+    _preview(id)
+
+func _reset() -> void:
+    fingerprint.clear()
+    _refresh()
+
+func _confirm(id: String) -> void:
+    CityData.enact_law(id, editors[id].value)
+    _refresh()
+
+func _preview(id: String) -> void:
+    var editor: Dictionary = editors[id]
+    var law: Dictionary = CityData.LAWS[id]
+    var wait := ceili(float(CityData.law_cooldowns.get(law.category, 0)))
+    var changed: bool = editor.value != CityData.law_value(id)
+    editor.confirm.disabled = not changed or wait > 0
+    editor.cancel.disabled = not changed
+    editor.timer.text = tr("Next change in %d s") % wait if wait > 0 else tr("Cooldown: %d s") % int(GameData.game_balance.get("law_cooldown_sec", 30))
+    if law.kind == "number":
+        editor.title.text = tr(law.name) + ": " + str(editor.value) + law.get("unit", "")
+    if id == "poll_tax":
+        var rate: int = editor.value
+        var current := _forecast(CityData.tax_percent())
+        var proposal := _forecast(rate)
+        for i in current.size():
+            editor.rows[i][0].text = current[i]
+            editor.rows[i][1].text = proposal[i]
+        editor.warning.text = CityData.crime_description(rate)
+        editor.warning.visible = not editor.warning.text.is_empty()
+
+func _forecast(rate: int) -> Array:
+    return [str(rate) + "%", str(CityData.poll_tax_per_person(rate)),
+            str(snappedf(CityData.tax_forecast(rate), 0.001)),
+            str(snappedf(CityData.get_happiness_rate_per_sec(rate), 0.001)),
+            str(snappedf(CityData.get_public_order_balance(rate), 0.001)),
+            str(CityData.crime_income_loss(rate)) + "%"]

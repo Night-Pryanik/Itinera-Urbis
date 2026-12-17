@@ -530,25 +530,26 @@ func get_public_order_income() -> float:
 func get_public_order_base_income() -> float:
     return float(GameData.game_balance.get("public_order_base_growth", 10.0))
 
-func get_public_order_expense() -> float:
-    return total_population * float(GameData.game_balance.get("public_order_per_citizen", 0.5))
+func get_public_order_expense(rate := -1) -> float:
+    var base := total_population * float(GameData.game_balance.get("public_order_per_citizen", 0.5))
+    return maxf(0.0, base + _tax_pressure(rate) * float(GameData.game_balance.get("tax_order_per_point", 0.0025)))
 
-func get_public_order_balance() -> float:
-    return get_public_order_income() - get_public_order_expense()
+func get_public_order_balance(rate := -1) -> float:
+    return snappedf(get_public_order_income() - get_public_order_expense(rate), 0.000001)
 
 # Uncollected fractions of lost coins and goods, in hundredths of a unit.
 var crime_loss_remainders: Dictionary = {}
 
-func crime_tier() -> int:
-    var balance := get_public_order_balance()
+func crime_tier(rate := -1) -> int:
+    var balance := get_public_order_balance(rate)
     if balance <= -10.0:
         return 3
     if balance <= -5.0:
         return 2
     return 1 if balance <= -1.0 else 0
 
-func crime_income_loss() -> int:
-    return [0, 15, 30, 50][crime_tier()]
+func crime_income_loss(rate := -1) -> int:
+    return [0, 15, 30, 50][crime_tier(rate)]
 
 func crime_goods_loss(pid: String) -> int:
     if is_food_product(pid) or GameData.is_virtual_product(pid):
@@ -573,16 +574,16 @@ func credit_income(source: String, gross: int, pid: String = "") -> int:
     record_treasury_income(source, net, pid)
     return net
 
-func vandalism_percent() -> int:
-    return [0, 10, 25, 50][crime_tier()]
+func vandalism_percent(rate := -1) -> int:
+    return [0, 10, 25, 50][crime_tier(rate)]
 
-func crime_description() -> String:
-    if crime_tier() == 0:
+func crime_description(rate := -1) -> String:
+    if crime_tier(rate) == 0:
         return ""
-    return _crime_summary() + " " + tr("Vandalism: +%d%% upkeep for all buildings and improvements.") % vandalism_percent()
+    return _crime_summary(rate) + " " + tr("Vandalism: +%d%% upkeep for all buildings and improvements.") % vandalism_percent(rate)
 
-func _crime_summary() -> String:
-    match crime_tier():
+func _crime_summary(rate: int) -> String:
+    match crime_tier(rate):
         1:
             return tr("Petty theft and bribery: −15% treasury income.")
         2:
@@ -680,7 +681,76 @@ signal building_construction_started(building_id: String, build_key: String)
 # city_built_buildings, upgrade_to is the id of the improved version.
 signal building_upgrade_started(idx: int, upgrade_to: String, build_key: String)
 
+# Every law belongs to a category with its own simulation-time cooldown.
+const LAW_CATEGORIES := {
+    "taxes": {"name": "Taxes", "tech": "code_of_laws"},
+}
+const LAWS := {
+    "poll_tax": {"name": "Poll tax", "category": "taxes", "kind": "number", "min": 0, "max": 90, "unit": "%"},
+}
+var enacted_laws: Dictionary = {}
+var law_cooldowns: Dictionary = {}
+var tax_fraction := 0.0
+
+func neutral_tax_percent() -> int:
+    return clampi(int(GameData.game_balance.get("tax_neutral_percent", 20)), 1, 90)
+
+func law_value(id: String) -> Variant:
+    if id == "poll_tax":
+        return enacted_laws.get(id, neutral_tax_percent())
+    return enacted_laws.get(id, LAWS[id].get("default"))
+
+func law_available(id: String) -> bool:
+    if not LAWS.has(id):
+        return false
+    var law: Dictionary = LAWS[id]
+    return is_tech_unlocked("code_of_laws") and is_tech_unlocked(LAW_CATEGORIES[law.category].tech) \
+            and (not law.has("tech") or is_tech_unlocked(law.tech))
+
+func enact_law(id: String, value: Variant) -> bool:
+    if not law_available(id):
+        return false
+    var law: Dictionary = LAWS[id]
+    if law_cooldowns.get(law.category, 0.0) > 0.0:
+        return false
+    match law.kind:
+        "number":
+            if typeof(value) != TYPE_INT or value < law.min or value > law.max:
+                return false
+        "binary":
+            if typeof(value) != TYPE_BOOL:
+                return false
+        "choice":
+            if not law.options.has(value):
+                return false
+        _:
+            return false
+    if value == law_value(id):
+        return false
+    enacted_laws[id] = value
+    law_cooldowns[law.category] = float(GameData.game_balance.get("law_cooldown_sec", 30))
+    _cancel_celebration_if_lawless()
+    city_updated.emit()
+    return true
+
+func _tick_laws() -> void:
+    for category in law_cooldowns.keys():
+        law_cooldowns[category] -= SIMULATION_TICK
+        if law_cooldowns[category] <= 0.0:
+            law_cooldowns.erase(category)
+
+func tax_percent() -> int:
+    return int(law_value("poll_tax")) if law_available("poll_tax") else neutral_tax_percent()
+
+func _tax_pressure(rate: int) -> float:
+    if not are_taxes_enabled():
+        return 0.0
+    return float((tax_percent() if rate < 0 else rate) - neutral_tax_percent()) * total_population
+
 func setup():
+    enacted_laws.clear()
+    law_cooldowns.clear()
+    tax_fraction = 0.0
     city_storage.clear()
     city_quality_detail.clear()
     production_rates.clear()
@@ -894,18 +964,36 @@ func get_tax_income_technology_multiplier() -> float:
 func get_tax_income_per_tick() -> int:
     return _after_crime("income:" + TAX_INCOME_SOURCE, _gross_tax_income(), crime_income_loss(), false)
 
-func _gross_tax_income() -> int:
+func poll_tax_per_person(rate := -1) -> float:
+    var percent := tax_percent() if rate < 0 else rate
+    return float(get_base_tax_per_citizen() * percent) / neutral_tax_percent()
+
+func tax_forecast(rate: int) -> float:
+    var gross := _tax_rate(rate)
+    if rate == neutral_tax_percent():
+        gross = roundf(gross)
+    return gross * (1.0 - crime_income_loss(rate) / 100.0)
+
+func _tax_rate(rate: int) -> float:
     if not are_taxes_enabled():
-        return 0
-    var base: int = get_base_tax_per_citizen() * total_population
-    var tax_multiplier := get_tax_income_technology_multiplier()
-    return int(round(float(base) * (1.0 + tax_collector_share) * tax_multiplier))
+        return 0.0
+    return poll_tax_per_person(rate) * total_population * (1.0 + tax_collector_share) * get_tax_income_technology_multiplier()
+
+func _gross_tax_income(commit := false) -> int:
+    var rate := tax_percent()
+    var gross := _tax_rate(rate)
+    if rate == neutral_tax_percent():
+        return roundi(gross)
+    var due := floori(gross + tax_fraction + 1e-9)
+    if commit:
+        tax_fraction = maxf(0.0, gross + tax_fraction - due)
+    return due
 
 # The collection of the taxes for the tick: every citizen pays the base tax into the treasury.
 # It returns the actually collected amount (0 — there is no one to pay, or the city has not
 # learned Taxation yet).
 func collect_taxes() -> int:
-    return credit_income(TAX_INCOME_SOURCE, _gross_tax_income())
+    return credit_income(TAX_INCOME_SOURCE, _gross_tax_income(true))
 
 # --- THE SEIGNIORAGE OF THE MINT ---
 # The Mint does not sell a good: it melts metal into coin, and the treasury keeps the
@@ -2202,6 +2290,7 @@ func do_tick():
     if Engine.is_editor_hint():
         return
 
+    _tick_laws()
     # The contribution of the science buildings to the rate is recalculated from scratch on every tick
     # (see the block "THE RECIPE "SCIENCE"" in the loop of the buildings below). The records by the buildings
     # are collected into an intermediate list, after the loop the rate is assembled from it
@@ -2640,24 +2729,27 @@ func accumulate_improvement_entertainment(source: String, amount: float) -> void
 
 # --- THE HAPPINESS: accumulation, celebrations and the production bonus ---
 
-func get_public_order_happiness_rate() -> float:
+func get_public_order_happiness_rate(rate := -1) -> float:
     var threshold := float(GameData.game_balance.get("public_order_happiness_threshold", 10.0))
     var ratio := float(GameData.game_balance.get("happiness_public_order_ratio", 2.0))
-    return maxf(0.0, get_public_order_balance() - threshold) / ratio if ratio > 0.0 else 0.0
+    return maxf(0.0, get_public_order_balance(rate) - threshold) / ratio if ratio > 0.0 else 0.0
 
 # Signed contributions in happiness per second. Show crime as a separate deduction
 # so the breakdown adds up to the net rate even when growth is blocked.
-func get_happiness_source_rates() -> Dictionary:
+func get_happiness_source_rates(proposed := -1) -> Dictionary:
     var rates := {
         "Entertainment": entertainment_balance / float(GameData.game_balance.get("happiness_entertainment_ratio", 2.0)),
         "Goods diversity": get_diversity_happiness_rate(),
-        "Public Safety": get_public_order_happiness_rate(),
+        "Public Safety": get_public_order_happiness_rate(proposed),
     }
+    var tax_effect := -_tax_pressure(proposed) * float(GameData.game_balance.get("tax_happiness_per_point", 0.01))
+    if tax_effect != 0.0:
+        rates["Tax relief" if tax_effect > 0 else "Tax burden"] = tax_effect
     var total := 0.0
     for rate in rates.values():
         total += float(rate)
     if total > 0.0:
-        match crime_tier():
+        match crime_tier(proposed):
             2: rates["Crime"] = -total * 0.2
             3: rates["Crime"] = -total
     return rates
@@ -2725,9 +2817,9 @@ func get_happiness_amount() -> float:
     return happiness_amount
 
 # The current net happiness rate (units/sec) from all sources; may be negative.
-func get_happiness_rate_per_sec() -> float:
+func get_happiness_rate_per_sec(proposed := -1) -> float:
     var total := 0.0
-    for rate in get_happiness_source_rates().values():
+    for rate in get_happiness_source_rates(proposed).values():
         total += float(rate)
     return total
 

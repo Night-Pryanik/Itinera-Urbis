@@ -707,6 +707,10 @@ const MAP_CONFIG_FIELDS := {
 const GAME_BALANCE_BLOCKS := {
     "city": {
         "base_tax_per_citizen": LEAF,
+        "law_cooldown_sec": LEAF,
+        "tax_neutral_percent": LEAF,
+        "tax_happiness_per_point": LEAF,
+        "tax_order_per_point": LEAF,
         "maintenance_warning_interval_sec": LEAF,
         "food_per_citizen": LEAF,
         "food_for_new_settler": LEAF,

@@ -62,6 +62,11 @@ custom_minimum_size = Vector2(36, 34)
 layout_mode = 2
 tooltip_text = "Buildings"
 
+[node name="ManagementTabButton" type="Button" parent="TabBarPanel/TabBar"]
+custom_minimum_size = Vector2(36, 34)
+layout_mode = 2
+tooltip_text = "City management"
+
 [node name="TradeTabButton" type="Button" parent="TabBarPanel/TabBar" unique_id=390577073]
 custom_minimum_size = Vector2(36, 34)
 layout_mode = 2

@@ -492,7 +492,9 @@
       "prerequisites": [ [ "farming" ], [ "animal_husbandry" ] ],
       "description": "Allows you to collect taxes from the citizens and to build the [ref:buildings:tax_yard].\nA staffed tax yard adds +5% to the poll tax.",
       "flavor": "A granary means a surplus, and a surplus means an argument about whose it is. The tally of the fields and the herd turned a shared store into a due: a share set aside before the grain is divided, kept by those who count it and defended by those who no longer plough. Every settled people found the same answer — the levy in grain, in heads, in days of work — and with it the first office of the city.",
-      "unlock_effects": [ { "icon": "money_bonus.png", "name": "Tax Yard: +5% to the poll tax per yard" } ]
+      "unlock_effects": [
+        { "icon": "coin_stack.png", "name": "Automatically collects a poll tax from every citizen." }
+      ]
     },
     {
       "id": "code_of_laws",
@@ -501,6 +503,7 @@
       "science_cost": 4.0,
       "prerequisites": [ [ "writing", "taxation" ] ],
       "icon": "code_of_laws.png",
+      "unlock_effects": [ { "icon": "coin_stack.png", "name": "Unlocks adopting laws." } ],
       "description": "A written collection of laws defining offences, penalties and compensation for harm.",
       "flavor": "A neighbour's ox strays into a field. A borrowed measure of grain is never returned. A wall falls and kills the man who paid to have it built. The elders had settled such matters for generations, but one elder remembered the custom differently from the next. A law cut into stone outlived the men who made it. It told the injured what they were owed, the offender what he must pay, and the judge what had been decided before he took his seat."
     },
@@ -531,6 +534,7 @@
       "science_cost": 4.0,
       "prerequisites": [["writing", "taxation"]],
       "icon": "recordkeeping.png",
+      "unlock_effects": [ { "icon": "recordkeeping.png", "name": "Unlocks adopting decrees." } ],
       "description": "City officials register, sort and preserve documents for future reference.",
       "flavor": "A farmer paid his dues at harvest. By spring the man who took the grain was gone. Could anyone find the receipt? A date, a district and a place on a shelf made the record useful long after the clerk had left."
     },
