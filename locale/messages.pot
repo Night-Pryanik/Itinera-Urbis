@@ -16078,7 +16078,7 @@ msgid "%s × %d people"
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
-msgid "Unlocks laws and poll tax rate changes in City management."
+msgid "Unlocks adopting laws."
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
