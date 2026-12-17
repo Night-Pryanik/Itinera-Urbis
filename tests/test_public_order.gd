@@ -74,18 +74,18 @@ func _run() -> void:
     var base: float = city.get_public_order_base_income()
     city.do_tick()
     if city.get_public_order_income() != base + 1 or not tm.assign_townsfolk(0):
-        push_error("Expected a passive courthouse yield and a vacant judge position")
+        push_error("Expected a passive courthouse yield and a vacant lawkeeper position")
         quit(1)
         return
     city.do_tick()
-    if city.get_public_order_income() != base + 1:
-        push_error("Judge worked without writing materials")
+    if city.get_public_order_income() != base + 3:
+        push_error("Lawkeeper should produce two public order without writing materials")
         quit(1)
         return
     city.add_to_storage("clay_tablets", 5)
     city.do_tick()
-    if city.get_public_order_income() != base + 4 or city.get_storage_amount("clay_tablets") != 4:
-        push_error("Expected one tablet consumed and four public order from the staffed court")
+    if not is_equal_approx(city.get_public_order_income(), base + 3.4) or city.get_storage_amount("clay_tablets") != 4:
+        push_error("Expected one tablet consumed and a 20% lawkeeper bonus from the staffed court")
         quit(1)
         return
     print("PUBLIC ORDER TEST OK")

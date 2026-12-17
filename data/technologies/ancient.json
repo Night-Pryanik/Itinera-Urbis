@@ -525,7 +525,8 @@
       "era": "ancient",
       "science_cost": 5.0,
       "prerequisites": [["code_of_laws"]],
-      "icon": "judiciary.png"
+      "icon": "judiciary.png",
+      "unlock_effects": [ { "icon": "legislation.png", "name": "Unlocks sentencing laws." } ]
     },
     {
       "id": "recordkeeping",

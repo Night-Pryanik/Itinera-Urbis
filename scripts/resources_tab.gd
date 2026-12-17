@@ -914,9 +914,9 @@ func _update_order_values() -> void:
     if CityData.public_order_building_income > 0:
         income_lines.append(_flow_source_text(GameData.get_building_display_name("courthouse"),
                 CityData.public_order_building_income, true))
-    if CityData.public_order_worker_income > 0:
-        income_lines.append(_flow_source_text(GameData.get_profession_name("judge"),
-                CityData.public_order_worker_income, true))
+    if CityData.lawkeeper_income() > 0:
+        income_lines.append(_flow_source_text(GameData.get_profession_name("lawkeeper"),
+                CityData.lawkeeper_income(), true))
     order_income.text = "\n".join(income_lines)
     order_expense.text = _flow_source_text(tr("Citizens"),
             CityData.get_public_order_expense(), false)

@@ -141,6 +141,8 @@ func _editor(id: String, law: Dictionary) -> void:
             input = options
         _:
             return
+    if law.kind != "number":
+        input.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
     if id != "poll_tax":
         content.add_child(input)
     var grid := GridContainer.new()
@@ -163,16 +165,21 @@ func _editor(id: String, law: Dictionary) -> void:
     _label(grid, tr("Proposed"))
     _comparison_spacer(grid)
     var rows := []
+    var captions := []
     if id == "poll_tax":
-        for caption in [tr("Tax rate"), tr("Coins per citizen"), tr("Tax revenue per second"), tr("Happiness per second"), tr("Public Order"), tr("Crime losses on income")]:
-            var metric := HBoxContainer.new()
-            metric.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-            grid.add_child(metric)
-            _label(metric, caption)
-            var dots := _comparison_spacer(metric)
-            dots.draw.connect(_draw_leader.bind(dots))
-            rows.append([_label(grid, ""), _label(grid, "")])
-            _comparison_spacer(grid)
+        captions = [tr("Tax rate"), tr("Coins per citizen"), tr("Tax revenue per second"), tr("Happiness per second"), tr("Public Order"), tr("Crime losses on income")]
+    elif id == "sentencing":
+        captions = [tr("Sentencing"), tr("Lawkeeper efficiency"), tr("Order from lawkeepers"),
+                tr("Happiness per second"), tr("Public Order"), tr("Crime losses on income")]
+    for caption in captions:
+        var metric := HBoxContainer.new()
+        metric.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        grid.add_child(metric)
+        _label(metric, caption)
+        var dots := _comparison_spacer(metric)
+        dots.draw.connect(_draw_leader.bind(dots))
+        rows.append([_label(grid, ""), _label(grid, "")])
+        _comparison_spacer(grid)
     grid.visible = not rows.is_empty()
     var warning := _label(content, "")
     warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -227,15 +234,28 @@ func _preview(id: String) -> void:
     editor.timer.text = tr("Next change in %d s") % wait if wait > 0 else tr("Cooldown: %d s") % int(GameData.game_balance.get("law_cooldown_sec", 30))
     if law.kind == "number":
         editor.title.text = tr(law.name) + ": " + str(editor.value) + law.get("unit", "")
+    var current := []
+    var proposal := []
     if id == "poll_tax":
-        var rate: int = editor.value
-        var current := _forecast(CityData.tax_percent())
-        var proposal := _forecast(rate)
-        for i in current.size():
-            editor.rows[i][0].text = current[i]
-            editor.rows[i][1].text = proposal[i]
-        editor.warning.text = CityData.crime_description(rate)
-        editor.warning.visible = not editor.warning.text.is_empty()
+        current = _forecast(CityData.tax_percent())
+        proposal = _forecast(editor.value)
+        editor.warning.text = CityData.crime_description(editor.value)
+    elif id == "sentencing":
+        current = _justice_forecast(CityData.law_value(id))
+        proposal = _justice_forecast(editor.value)
+        editor.warning.text = CityData.crime_description(-1, editor.value)
+    for i in current.size():
+        editor.rows[i][0].text = current[i]
+        editor.rows[i][1].text = proposal[i]
+    editor.warning.visible = not editor.warning.text.is_empty()
+
+func _justice_forecast(policy: String) -> Array:
+    return [tr(CityData.LAWS.sentencing.options[policy]),
+            "%d%%" % roundi(CityData.lawkeeper_efficiency(policy) * 100),
+            str(snappedf(CityData.lawkeeper_income(policy), 0.001)),
+            str(snappedf(CityData.get_happiness_rate_per_sec(-1, policy), 0.001)),
+            str(snappedf(CityData.get_public_order_balance(-1, policy), 0.001)),
+            str(CityData.crime_income_loss(-1, policy)) + "%"]
 
 func _forecast(rate: int) -> Array:
     return [str(rate) + "%", str(CityData.poll_tax_per_person(rate)),

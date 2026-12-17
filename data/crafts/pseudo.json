@@ -256,11 +256,11 @@
     {
       "id": "court_hearing",
       "name": "Court Hearings",
-      "description": "The [ref:professions:judge|judge] records testimony and rulings to maintain public order.",
+      "description": "The [ref:professions:lawkeeper|lawkeeper] settles disputes and enforces rulings to maintain public order.",
       "produced_in": ["courthouse"],
-      "resources": {"@writing_materials": 5},
+      "resources": {},
       "result": {},
-      "display_result": {"public_order": 3},
+      "display_result": {"public_order": 2},
       "time": 5.0,
       "unlock_tech": "judiciary"
     }

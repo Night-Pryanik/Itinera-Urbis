@@ -30,6 +30,8 @@
       // citizen by the coefficients below. Below neutral the effects reverse.
       "base_tax_per_citizen": 2,
       "law_cooldown_sec": 30,
+      "sentencing_efficiency_step": 0.2,
+      "sentencing_happiness_step": 0.1,
       "tax_neutral_percent": 20,
       "tax_happiness_per_point": 0.01,
       "tax_order_per_point": 0.0025,

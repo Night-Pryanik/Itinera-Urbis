@@ -43,7 +43,21 @@ func _run() -> void:
     check(not city.enact_law("poll_tax", 23), "Tax rates must use five-point increments")
     panel._confirm("poll_tax")
     check(city.tax_percent() == 90 and city.collect_taxes() == 90, "Confirmed rate")
-    city.law_cooldowns["justice"] = 60.0
+    check(not city.enact_law("sentencing", "severe"), "Sentencing requires Judiciary")
+    city.unlocked_technologies.append("judiciary")
+    panel._refresh()
+    city.public_order_building_income = 1.0
+    check(city.get_public_order_income("draconian") == 11.0, "No bonus for an empty court")
+    city.public_order_worker_income = 2.0
+    check(not city.enact_law("sentencing", "invalid"), "Reject unknown sentencing options")
+    for sample in [["very_lenient", 1.2], ["lenient", 1.6], ["moderate", 2.0], ["severe", 2.4], ["draconian", 2.8]]:
+        check(is_equal_approx(city.lawkeeper_income(sample[0]), sample[1]), "Lawkeeper efficiency")
+    panel._draft("severe", "sentencing")
+    check(city.get_public_order_income() == 13.0, "Draft must not affect output")
+    panel._confirm("sentencing")
+    check(is_equal_approx(city.get_public_order_income(), 13.4), "Justice is independent of tax cooldown")
+    check(city.get_happiness_source_rates()["Sentencing"] == -1.0, "Severity affects happiness")
+    check(not city.enact_law("sentencing", "moderate"), "Justice cooldown")
     for i in range(29):
         city._tick_laws()
     check(not city.enact_law("poll_tax", 0), "Taxes still on cooldown")

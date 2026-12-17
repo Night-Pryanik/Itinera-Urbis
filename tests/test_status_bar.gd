@@ -116,7 +116,7 @@ func _run() -> void:
     city.public_order_worker_income = 0.0
     bar._process_tooltips(0.1, order_pos)
     _check(rows.get_child_count() == 6 and rows.get_child(0).text.contains("+0.5"),
-        "order refreshes when the judge stops working", state)
+        "order refreshes when the lawkeeper stops working", state)
 
     bar.queue_free()
     if state["failed"]:
