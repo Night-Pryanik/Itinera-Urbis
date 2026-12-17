@@ -1194,12 +1194,14 @@ func get_actual_treasury_income_map() -> Dictionary:
 # part before the sign "=" (the rate × the number of payers, Tax Yard share and researched
 # technology factor), the rate is formatted and added by the renderer (ui_helpers.show_treasury_tooltip).
 func _fill_tax_income(result: Dictionary) -> void:
-    var per_tick: int = CityData.get_tax_income_per_tick()
+    var per_tick := CityData.tax_forecast(CityData.tax_percent())
     if per_tick <= 0:
         return
     var label: String = tr("%d × %d people") % [
         CityData.get_base_tax_per_citizen(), CityData.total_population
     ]
+    if CityData.tax_percent() != CityData.neutral_tax_percent():
+        label = tr("%s × %d people") % [str(CityData.poll_tax_per_person()), CityData.total_population]
     # The share of the working Tax Yards. The whole phrase is one translatable format, so
     # that every language keeps its own word order around the percent.
     if CityData.tax_collector_share > 0.0:

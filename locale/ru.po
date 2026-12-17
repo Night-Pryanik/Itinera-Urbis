@@ -15572,6 +15572,10 @@ msgid "Reveals mountain springs and allows you to build aqueducts to the city."
 msgstr "Выявляет горные источники и позволяет строить акведуки к городу."
 
 msgctxt "technologies.unlock_effects.name"
+msgid "Automatically collects a poll tax from every citizen."
+msgstr "С каждого жителя автоматически взимается подушный налог."
+
+msgctxt "technologies.unlock_effects.name"
 msgid "Tax Yard: +5% to the poll tax per yard"
 msgstr "Податный двор: +5% к подушному налогу за двор"
 
@@ -16010,3 +16014,71 @@ msgstr "Семейство местности"
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
 msgstr "Триггер славы"
+
+msgid "City management"
+msgstr "Управление городом"
+
+msgid "Laws"
+msgstr "Законы"
+
+msgid "Decrees"
+msgstr "Указы"
+
+msgid "Administration"
+msgstr "Администрация"
+
+msgid "Requires research: %s"
+msgstr "Требуется технология: %s"
+
+msgid "No temporary decrees available."
+msgstr "Доступных временных указов пока нет."
+
+msgid "No administrative actions available."
+msgstr "Административные действия пока недоступны."
+
+msgid "Current"
+msgstr "Сейчас"
+
+msgid "Proposed"
+msgstr "После принятия"
+
+msgid "Tax rate"
+msgstr "Ставка налога"
+
+msgid "Coins per citizen"
+msgstr "Монет с жителя"
+
+msgid "Tax revenue per second"
+msgstr "Налоговые поступления в секунду"
+
+msgid "Happiness per second"
+msgstr "Счастье в секунду"
+
+msgid "Crime losses on income"
+msgstr "Потери доходов из-за преступности"
+
+msgid "Enact law"
+msgstr "Принять закон"
+
+msgid "Next change in %d s"
+msgstr "До следующего изменения: %d с"
+
+msgid "Cooldown: %d s"
+msgstr "Между изменениями: %d с"
+
+msgid "Tax burden"
+msgstr "Налоговое бремя"
+
+msgid "Tax relief"
+msgstr "Налоговые льготы"
+
+msgid "%s × %d people"
+msgstr "%s × %d жителей"
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Unlocks laws and poll tax rate changes in City management."
+msgstr "Открывает законы и изменение ставки подушного налога в разделе «Управление городом»."
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Unlocks decrees in City management."
+msgstr "Открывает указы в разделе «Управление городом»."

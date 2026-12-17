@@ -17,6 +17,8 @@ const UiHelpers = preload("res://scripts/ui_helpers.gd")
 
 # The tab buttons
 @onready var resources_tab_button = $TabBarPanel/TabBar/ResourcesTabButton
+@onready var management_button = $TabBarPanel/TabBar/ManagementTabButton
+var management_panel := preload("res://scripts/management_tab.gd").new()
 @onready var buildings_tab_button = $TabBarPanel/TabBar/BuildingsTabButton
 @onready var trade_tab_button = $TabBarPanel/TabBar/TradeTabButton
 @onready var technologies_tab_button = $TabBarPanel/TabBar/TechnologiesTabButton
@@ -170,6 +172,10 @@ func _ready():
     get_viewport().size_changed.connect(_layout_ui)
     IconRegistry.overrides_changed.connect(_on_icons_changed)
 
+    management_panel.name = "ManagementPanel"
+    management_panel.hide()
+    $ContentPanel.add_child(management_panel)
+    management_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     resources_tab = load("res://scripts/resources_tab.gd").new()
     resources_tab.setup($ContentPanel/ResourcesPanel, ui_helpers)
     add_child(resources_tab)
@@ -251,7 +257,7 @@ func _ready():
     encyclopedia_tab.set_return_origin(_next_encyclopedia_return_origin)
 
     # The signals of the buttons
-    for btn in [resources_tab_button, buildings_tab_button, trade_tab_button, technologies_tab_button, effects_tab_button, era_challenges_button, specialization_tab_button, encyclopedia_button]:
+    for btn in [resources_tab_button, buildings_tab_button, management_button, trade_tab_button, technologies_tab_button, effects_tab_button, era_challenges_button, specialization_tab_button, encyclopedia_button]:
         if not btn.pressed.is_connected(_on_tab_button_pressed):
             btn.pressed.connect(_on_tab_button_pressed.bind(btn))
     stub_buttons = []
@@ -272,6 +278,7 @@ func _ready():
     tab_buttons = [
         {"button": resources_tab_button, "id": "resources"},
         {"button": buildings_tab_button, "id": "buildings"},
+        {"button": management_button, "id": "management"},
         {"button": trade_tab_button, "id": "trade"},
         {"button": technologies_tab_button, "id": "technologies"},
         {"button": effects_tab_button, "id": "effects"},
@@ -579,6 +586,7 @@ func _refresh_all():
 func _switch_tab(tab_id: String):
     active_tab = tab_id
     resources_panel.visible = (tab_id == "resources")
+    management_panel.visible = tab_id == "management"
     buildings_panel.visible = (tab_id == "buildings")
     trade_panel.visible = (tab_id == "trade")
     technologies_panel.visible = (tab_id == "technologies")
@@ -1072,6 +1080,7 @@ func _setup_tab_bar_icons() -> void:
     var icons = {
         resources_tab_button: "bread.png",
         buildings_tab_button: "market.png",
+        management_button: "civil_service.png",
         trade_tab_button: "pottery.png",
         technologies_tab_button: "wheel.png",
         effects_tab_button: "city.png",

@@ -334,6 +334,9 @@ func _collect_data(main_map: Node) -> Dictionary:
         "maintenance_source_accum": CityData.maintenance_source_accum,
         "crime_loss_remainders": CityData.crime_loss_remainders,
         "public_order_building_income": CityData.public_order_building_income,
+        "enacted_laws": CityData.enacted_laws,
+        "law_cooldowns": CityData.law_cooldowns,
+        "tax_fraction": CityData.tax_fraction,
         "public_order_worker_income": CityData.public_order_worker_income,
         "entertainment_amount": CityData.entertainment_amount,
         "happiness_amount": CityData.happiness_amount,
@@ -488,6 +491,9 @@ func apply_loaded_data():
             if saved_crime_remainders is Dictionary else {})
     CityData.public_order_building_income = float(
             saved_data.get("public_order_building_income", 0.0))
+    CityData.enacted_laws = saved_data.get("enacted_laws", {})
+    CityData.law_cooldowns = saved_data.get("law_cooldowns", {})
+    CityData.tax_fraction = saved_data.get("tax_fraction", 0.0)
     CityData.public_order_worker_income = float(saved_data.get("public_order_worker_income", 0.0))
     CityData.entertainment_amount = float(saved_data.get("entertainment_amount", 0.0))
     # The happiness of the city. A save before the mechanic starts from the base threshold; a

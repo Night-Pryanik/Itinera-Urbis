@@ -15574,6 +15574,10 @@ msgid "Reveals mountain springs and allows you to build aqueducts to the city."
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
+msgid "Automatically collects a poll tax from every citizen."
+msgstr ""
+
+msgctxt "technologies.unlock_effects.name"
 msgid "Tax Yard: +5% to the poll tax per yard"
 msgstr ""
 
@@ -16011,4 +16015,72 @@ msgstr ""
 
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
+msgstr ""
+
+msgid "City management"
+msgstr ""
+
+msgid "Laws"
+msgstr ""
+
+msgid "Decrees"
+msgstr ""
+
+msgid "Administration"
+msgstr ""
+
+msgid "Requires research: %s"
+msgstr ""
+
+msgid "No temporary decrees available."
+msgstr ""
+
+msgid "No administrative actions available."
+msgstr ""
+
+msgid "Current"
+msgstr ""
+
+msgid "Proposed"
+msgstr ""
+
+msgid "Tax rate"
+msgstr ""
+
+msgid "Coins per citizen"
+msgstr ""
+
+msgid "Tax revenue per second"
+msgstr ""
+
+msgid "Happiness per second"
+msgstr ""
+
+msgid "Crime losses on income"
+msgstr ""
+
+msgid "Enact law"
+msgstr ""
+
+msgid "Next change in %d s"
+msgstr ""
+
+msgid "Cooldown: %d s"
+msgstr ""
+
+msgid "Tax burden"
+msgstr ""
+
+msgid "Tax relief"
+msgstr ""
+
+msgid "%s × %d people"
+msgstr ""
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Unlocks laws and poll tax rate changes in City management."
+msgstr ""
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Unlocks decrees in City management."
 msgstr ""
