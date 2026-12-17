@@ -40,55 +40,55 @@ layout_mode = 2
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 50.0
+offset_bottom = 64.0
 grow_horizontal = 2
 theme_type_variation = &"SurfaceRaised"
 
 [node name="TabBar" type="HBoxContainer" parent="TabBarPanel" unique_id=388558789]
 layout_mode = 1
 offset_left = 8.0
-offset_top = 8.0
+offset_top = 4.0
 offset_right = 200.0
-offset_bottom = 42.0
+offset_bottom = 60.0
 theme_override_constants/separation = 4
 
 [node name="ResourcesTabButton" type="Button" parent="TabBarPanel/TabBar" unique_id=1545388005]
-custom_minimum_size = Vector2(36, 34)
+custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 tooltip_text = "Resources"
 
 [node name="BuildingsTabButton" type="Button" parent="TabBarPanel/TabBar" unique_id=1963724598]
-custom_minimum_size = Vector2(36, 34)
+custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 tooltip_text = "Buildings"
 
 [node name="ManagementTabButton" type="Button" parent="TabBarPanel/TabBar"]
-custom_minimum_size = Vector2(36, 34)
+custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 tooltip_text = "City management"
 
 [node name="TradeTabButton" type="Button" parent="TabBarPanel/TabBar" unique_id=390577073]
-custom_minimum_size = Vector2(36, 34)
+custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 tooltip_text = "Trade"
 
 [node name="TechnologiesTabButton" type="Button" parent="TabBarPanel/TabBar" unique_id=1779431610]
-custom_minimum_size = Vector2(36, 34)
+custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 tooltip_text = "Technologies"
 
 [node name="EffectsTabButton" type="Button" parent="TabBarPanel/TabBar" unique_id=1900000501]
-custom_minimum_size = Vector2(36, 34)
+custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 tooltip_text = "Effects"
 
 [node name="EraChallengesButton" type="Button" parent="TabBarPanel/TabBar" unique_id=1900000401]
-custom_minimum_size = Vector2(36, 34)
+custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 tooltip_text = "Challenges"
 
 [node name="ReputationSpecializationButton" type="Button" parent="TabBarPanel/TabBar" unique_id=1900000402]
-custom_minimum_size = Vector2(36, 34)
+custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 tooltip_text = "Specialization"
 
@@ -107,7 +107,7 @@ mouse_filter = 2
 script = ExtResource("2_dot")
 
 [node name="EncyclopediaButton" type="Button" parent="TabBarPanel/TabBar" unique_id=1900000403]
-custom_minimum_size = Vector2(36, 34)
+custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 tooltip_text = "Encyclopedia"
 
@@ -116,9 +116,9 @@ layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_left = 300.0
-offset_top = 8.0
+offset_top = 15.0
 offset_right = -60.0
-offset_bottom = 42.0
+offset_bottom = 49.0
 theme_override_constants/separation = 8
 
 [node name="FoodLabel" type="Label" parent="TabBarPanel/TopFoodLabel" unique_id=1528058810]
@@ -144,7 +144,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 50.0
+offset_top = 64.0
 offset_right = 824.0
 offset_bottom = 768.0
 grow_horizontal = 2

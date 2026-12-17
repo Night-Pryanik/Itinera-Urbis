@@ -1096,8 +1096,8 @@ func _setup_tab_bar_icons() -> void:
             btn.icon = tex
             btn.expand_icon = true
             btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-            btn.add_theme_constant_override("icon_max_width", 32)
-            btn.add_theme_constant_override("icon_max_height", 32)
+            btn.add_theme_constant_override("icon_max_width", 56)
+            btn.add_theme_constant_override("icon_max_height", 56)
 
 # A tileset replaced some icons: the tab buttons and the open tab are built from the old
 # pictures, so both are rebuilt.
@@ -1122,10 +1122,10 @@ func _layout_ui() -> void:
         tab_bar_panel.offset_left = 0
         tab_bar_panel.offset_right = w
         tab_bar_panel.offset_top = 0.0
-        tab_bar_panel.offset_bottom = 50.0
+        tab_bar_panel.offset_bottom = 64.0
     var tab_bar = $TabBarPanel/TabBar
     if tab_bar:
-        tab_bar.position = Vector2(8, 8)
+        tab_bar.position = Vector2(8, 4)
         # The top row of the values follows the actual width of the buttons, so a change of
         # their number does not leave a gap or an overlap.
         var top_food = $TabBarPanel/TopFoodLabel
@@ -1147,17 +1147,17 @@ func _layout_ui() -> void:
     if show_right:
         var half: float = w / 2.0
         $ContentPanel.offset_right = half
-        $ContentPanel.offset_top = 50.0
+        $ContentPanel.offset_top = 64.0
         $ContentPanel.offset_bottom = h - 50.0
         $RightPanel.offset_left = half
         $RightPanel.offset_right = w
-        $RightPanel.offset_top = 50.0
+        $RightPanel.offset_top = 64.0
         # The same bottom edge as the content panel: the message strip is a veil over the map,
         # so a surface under it would make its own half of the strip darker.
         $RightPanel.offset_bottom = h - 50.0
     else:
         $ContentPanel.offset_right = w
-        $ContentPanel.offset_top = 50.0
+        $ContentPanel.offset_top = 64.0
         $ContentPanel.offset_bottom = h - 50.0
 
     # The tab "Trade" takes its plate from its two columns: two surfaces that touch in the
