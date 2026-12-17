@@ -523,9 +523,29 @@ var science_breakdown: Dictionary = {}
 
 var public_order_building_income := 0.0
 var public_order_worker_income := 0.0
+var working_lawkeepers := 0
 
-func get_public_order_income() -> float:
-    return get_public_order_base_income() + public_order_building_income + public_order_worker_income
+func happiness_per_lawkeeper(policy := "") -> float:
+    return -lawkeeper_powers_level(policy) * float(GameData.game_balance.get("lawkeeper_powers_happiness_step", 0.4))
+
+func lawkeeper_happiness(policy := "") -> float:
+    return working_lawkeepers * happiness_per_lawkeeper(policy)
+
+
+func lawkeeper_powers_level(policy := "") -> int:
+    if not law_available("lawkeeper_powers"):
+        return 0
+    return POWER_LEVELS.get(law_value("lawkeeper_powers") if policy.is_empty() else policy, 0)
+
+func lawkeeper_efficiency(policy := "") -> float:
+    return 1.0 + lawkeeper_powers_level(policy) * float(GameData.game_balance.get("lawkeeper_powers_efficiency_step", 0.2))
+
+# Keep the raw yield in saves so a change of policy never compounds the multiplier.
+func lawkeeper_income(policy := "") -> float:
+    return public_order_worker_income * lawkeeper_efficiency(policy)
+
+func get_public_order_income(policy := "") -> float:
+    return get_public_order_base_income() + public_order_building_income + lawkeeper_income(policy)
 
 func get_public_order_base_income() -> float:
     return float(GameData.game_balance.get("public_order_base_growth", 10.0))
@@ -534,22 +554,22 @@ func get_public_order_expense(rate := -1) -> float:
     var base := total_population * float(GameData.game_balance.get("public_order_per_citizen", 0.5))
     return maxf(0.0, base + _tax_pressure(rate) * float(GameData.game_balance.get("tax_order_per_point", 0.0025)))
 
-func get_public_order_balance(rate := -1) -> float:
-    return snappedf(get_public_order_income() - get_public_order_expense(rate), 0.000001)
+func get_public_order_balance(rate := -1, policy := "") -> float:
+    return snappedf(get_public_order_income(policy) - get_public_order_expense(rate), 0.000001)
 
 # Uncollected fractions of lost coins and goods, in hundredths of a unit.
 var crime_loss_remainders: Dictionary = {}
 
-func crime_tier(rate := -1) -> int:
-    var balance := get_public_order_balance(rate)
+func crime_tier(rate := -1, policy := "") -> int:
+    var balance := get_public_order_balance(rate, policy)
     if balance <= -10.0:
         return 3
     if balance <= -5.0:
         return 2
     return 1 if balance <= -1.0 else 0
 
-func crime_income_loss(rate := -1) -> int:
-    return [0, 15, 30, 50][crime_tier(rate)]
+func crime_income_loss(rate := -1, policy := "") -> int:
+    return [0, 15, 30, 50][crime_tier(rate, policy)]
 
 func crime_goods_loss(pid: String) -> int:
     if is_food_product(pid) or GameData.is_virtual_product(pid):
@@ -574,16 +594,16 @@ func credit_income(source: String, gross: int, pid: String = "") -> int:
     record_treasury_income(source, net, pid)
     return net
 
-func vandalism_percent(rate := -1) -> int:
-    return [0, 10, 25, 50][crime_tier(rate)]
+func vandalism_percent(rate := -1, policy := "") -> int:
+    return [0, 10, 25, 50][crime_tier(rate, policy)]
 
-func crime_description(rate := -1) -> String:
-    if crime_tier(rate) == 0:
+func crime_description(rate := -1, policy := "") -> String:
+    if crime_tier(rate, policy) == 0:
         return ""
-    return _crime_summary(rate) + " " + tr("Vandalism: +%d%% upkeep for all buildings and improvements.") % vandalism_percent(rate)
+    return _crime_summary(rate, policy) + " " + tr("Vandalism: +%d%% upkeep for all buildings and improvements.") % vandalism_percent(rate, policy)
 
-func _crime_summary(rate: int) -> String:
-    match crime_tier(rate):
+func _crime_summary(rate: int, policy := "") -> String:
+    match crime_tier(rate, policy):
         1:
             return tr("Petty theft and bribery: −15% treasury income.")
         2:
@@ -684,8 +704,13 @@ signal building_upgrade_started(idx: int, upgrade_to: String, build_key: String)
 # Every law belongs to a category with its own simulation-time cooldown.
 const LAW_CATEGORIES := {
     "taxes": {"name": "Taxes", "tech": "taxation"},
+    "justice": {"name": "Justice", "tech": "judiciary"},
 }
+const POWER_LEVELS := {"minimal": -2, "limited": -1, "ordinary": 0, "extended": 1, "unlimited": 2}
 const LAWS := {
+    "lawkeeper_powers": {"name": "Lawkeeper powers", "category": "justice", "kind": "choice", "default": "ordinary",
+        "options": {"minimal": "Minimal", "limited": "Limited", "ordinary": "Ordinary",
+                "extended": "Extended", "unlimited": "Unlimited"}},
     "poll_tax": {"name": "Poll tax", "category": "taxes", "kind": "number", "min": 0, "max": 90, "step": 5, "unit": "%"},
 }
 var enacted_laws: Dictionary = {}
@@ -782,6 +807,7 @@ func setup():
     science_breakdown = {}
     crime_loss_remainders.clear()
     public_order_building_income = 0.0
+    working_lawkeepers = 0
     public_order_worker_income = 0.0
     entertainment_amount = 0.0
     entertainment_income_sources = {}
@@ -2301,6 +2327,7 @@ func do_tick():
     var science_breakdown_buildings: Array = []
     entertainment_buildings_income.clear()
     var building_order := 0.0
+    var lawkeeper_count := 0
     var worker_order := 0.0
     tax_collector_share = 0.0
     builder_construction_share = 0.0
@@ -2356,6 +2383,8 @@ func do_tick():
         # best member of every group contribute their bonus (see
         # worker_manager._aggregate_production_bonus).
         var prof_multiplier := 1.0
+        if not are_all_slots_empty(i) and GameData.get_profession_for_building(str(bld.get("id", ""))) == "lawkeeper":
+            lawkeeper_count += 1
         if wm != null and not are_all_slots_empty(i):
             prof_multiplier = wm.tick_building_consumption(i, SIMULATION_TICK)
 
@@ -2508,7 +2537,7 @@ func do_tick():
             var recipe_yield: Dictionary = recipe_data.get("display_result", {})
 
             if recipe_yield.has("public_order") and tick_res.get("missing", []).is_empty():
-                worker_order += float(recipe_yield["public_order"])
+                worker_order += float(recipe_yield["public_order"]) * prof_multiplier
 
             # THE RECIPE "TAX COLLECTION": a staffed Tax Yard raises the poll tax.
             # One unit of "coinage" is +1% of the tax, not a good in storage. The share is
@@ -2630,6 +2659,7 @@ func do_tick():
     _tick_entertainment()
     # Publish the complete flow together; workshop order must not affect the penalty.
     public_order_building_income = building_order
+    working_lawkeepers = lawkeeper_count
     public_order_worker_income = worker_order
     # The happiness of the city, converted from its sources (entertainment today). It runs
     # after the entertainment flows, so the balance of this tick feeds the pool.
@@ -2731,19 +2761,22 @@ func accumulate_improvement_entertainment(source: String, amount: float) -> void
 
 # --- THE HAPPINESS: accumulation, celebrations and the production bonus ---
 
-func get_public_order_happiness_rate(rate := -1) -> float:
+func get_public_order_happiness_rate(rate := -1, policy := "") -> float:
     var threshold := float(GameData.game_balance.get("public_order_happiness_threshold", 10.0))
     var ratio := float(GameData.game_balance.get("happiness_public_order_ratio", 2.0))
-    return maxf(0.0, get_public_order_balance(rate) - threshold) / ratio if ratio > 0.0 else 0.0
+    return maxf(0.0, get_public_order_balance(rate, policy) - threshold) / ratio if ratio > 0.0 else 0.0
 
 # Signed contributions in happiness per second. Show crime as a separate deduction
 # so the breakdown adds up to the net rate even when growth is blocked.
-func get_happiness_source_rates(proposed := -1) -> Dictionary:
+func get_happiness_source_rates(proposed := -1, policy := "") -> Dictionary:
     var rates := {
         "Entertainment": entertainment_balance / float(GameData.game_balance.get("happiness_entertainment_ratio", 2.0)),
         "Goods diversity": get_diversity_happiness_rate(),
-        "Public Safety": get_public_order_happiness_rate(proposed),
+        "Public Safety": get_public_order_happiness_rate(proposed, policy),
     }
+    var powers_effect := lawkeeper_happiness(policy)
+    if powers_effect != 0.0:
+        rates["Lawkeeper powers"] = powers_effect
     var tax_effect := -_tax_pressure(proposed) * float(GameData.game_balance.get("tax_happiness_per_point", 0.01))
     if tax_effect != 0.0:
         rates["Tax relief" if tax_effect > 0 else "Tax burden"] = tax_effect
@@ -2751,7 +2784,7 @@ func get_happiness_source_rates(proposed := -1) -> Dictionary:
     for rate in rates.values():
         total += float(rate)
     if total > 0.0:
-        match crime_tier(proposed):
+        match crime_tier(proposed, policy):
             2: rates["Crime"] = -total * 0.2
             3: rates["Crime"] = -total
     return rates
@@ -2819,9 +2852,9 @@ func get_happiness_amount() -> float:
     return happiness_amount
 
 # The current net happiness rate (units/sec) from all sources; may be negative.
-func get_happiness_rate_per_sec(proposed := -1) -> float:
+func get_happiness_rate_per_sec(proposed := -1, policy := "") -> float:
     var total := 0.0
-    for rate in get_happiness_source_rates(proposed).values():
+    for rate in get_happiness_source_rates(proposed, policy).values():
         total += float(rate)
     return total
 

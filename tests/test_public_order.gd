@@ -68,24 +68,35 @@ func _run() -> void:
     city.city_built_buildings = [{"id": "courthouse", "slots": ["court_hearing"]}]
     city.total_population = 5
     city.idle_population = 5
+    city.unlocked_technologies.append_array(["code_of_laws", "judiciary"])
     tm.assigned_buildings.clear()
-    for pid in root.get_node("GameData").product_groups["writing_materials"]:
-        city.remove_from_storage(pid, city.get_storage_amount(pid))
+    city.remove_from_storage("writing_set", city.get_storage_amount("writing_set"))
+    city.add_to_storage("clay_tablets", 20)
+    var tablets: int = city.get_storage_amount("clay_tablets")
     var base: float = city.get_public_order_base_income()
     city.do_tick()
-    if city.get_public_order_income() != base + 1 or not tm.assign_townsfolk(0):
-        push_error("Expected a passive courthouse yield and a vacant judge position")
+    if city.working_lawkeepers != 0 or city.get_public_order_income() != base + 1 or not tm.assign_townsfolk(0):
+        push_error("Expected a passive courthouse yield and a vacant lawkeeper position")
         quit(1)
         return
     city.do_tick()
-    if city.get_public_order_income() != base + 1:
-        push_error("Judge worked without writing materials")
+    if city.get_public_order_income() != base + 3 or city.get_storage_amount("clay_tablets") != tablets:
+        push_error("Clay tablets should neither be consumed nor boost lawkeeper output")
         quit(1)
         return
-    city.add_to_storage("clay_tablets", 5)
+    var penalty: float = city.lawkeeper_happiness("extended")
+    if penalty >= 0 or city.working_lawkeepers != 1 or city.lawkeeper_happiness("limited") != -penalty:
+        push_error("One active lawkeeper should affect happiness in either direction")
+        quit(1)
+        return
+    city.add_to_storage("writing_set", 20)
     city.do_tick()
-    if city.get_public_order_income() != base + 4 or city.get_storage_amount("clay_tablets") != 4:
-        push_error("Expected one tablet consumed and four public order from the staffed court")
+    if not is_equal_approx(city.get_public_order_income(), base + 3.4) or city.get_storage_amount("writing_set") != 19:
+        push_error("Expected one writing set consumed and a 20% lawkeeper bonus from the staffed court")
+        quit(1)
+        return
+    if city.lawkeeper_happiness("extended") != penalty:
+        push_error("Writing sets must not change the happiness penalty")
         quit(1)
         return
     print("PUBLIC ORDER TEST OK")

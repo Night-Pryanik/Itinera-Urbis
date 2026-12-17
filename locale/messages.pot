@@ -3874,7 +3874,7 @@ msgid "Produces wine from grapes or fruit."
 msgstr ""
 
 msgctxt "buildings.description"
-msgid "Provides 1 public order per second. A [ref:professions:judge|judge] with writing materials adds 3 more."
+msgid "Provides 1 public order per second. A [ref:professions:lawkeeper|lawkeeper] adds 2 more with ordinary powers. [ref:products:writing_set|Writing sets] increase lawkeeper output by 20%."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -5944,7 +5944,7 @@ msgid "Tempers and grinds the watered bar of the city into master pivots, divide
 msgstr ""
 
 msgctxt "crafts.description"
-msgid "The [ref:professions:judge|judge] records testimony and rulings to maintain public order."
+msgid "The [ref:professions:lawkeeper|lawkeeper] settles disputes and enforces rulings to maintain public order."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -8192,7 +8192,7 @@ msgid "Glass is a melt of silica given fluidity by an alkali and hardened by hea
 msgstr ""
 
 msgctxt "professions.description"
-msgid "Hears cases at the [ref:buildings:courthouse|courthouse] and records rulings using writing materials."
+msgid "Hears cases at the [ref:buildings:courthouse|courthouse], keeps the peace and enforces rulings. Uses [ref:products:writing_set|writing sets] to record decisions."
 msgstr ""
 
 msgctxt "professions.description"
@@ -8720,7 +8720,7 @@ msgid "Jeweler"
 msgstr ""
 
 msgctxt "professions.name"
-msgid "Judge"
+msgid "Lawkeeper"
 msgstr ""
 
 msgctxt "professions.name"
@@ -16073,4 +16073,62 @@ msgstr ""
 
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
+msgstr ""
+
+msgid "Justice"
+msgstr ""
+
+msgid "Lawkeeper powers"
+msgstr ""
+
+msgid "Minimal"
+msgstr ""
+
+msgid "Limited"
+msgstr ""
+
+msgid "Ordinary"
+msgstr ""
+
+msgid "Extended"
+msgstr ""
+
+msgid "Unlimited"
+msgstr ""
+
+msgid "Lawkeeper efficiency"
+msgstr ""
+
+msgid "Order from lawkeepers"
+msgstr ""
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Lets you set lawkeeper powers."
+msgstr ""
+
+msgid "Lawkeepers may intervene only when they witness an offense. Suspicion alone is not grounds for detention."
+msgstr ""
+
+msgid "Lawkeepers must present convincing evidence before detaining a suspect. This protects the innocent but slows investigations."
+msgstr ""
+
+msgid "Lawkeepers may detain suspects, question witnesses and rule on cases according to the law."
+msgstr ""
+
+msgid "Lawkeepers may search homes and detain people on suspicion alone. Residents fear unjust accusations."
+msgstr ""
+
+msgid "A lawkeeper may decide guilt, pass sentence and carry it out immediately. There is no right of appeal."
+msgstr ""
+
+msgid "Working lawkeepers"
+msgstr ""
+
+msgid "Happiness per lawkeeper"
+msgstr ""
+
+msgid "Happiness from powers"
+msgstr ""
+
+msgid "Without working lawkeepers, powers have no effect on public order or happiness."
 msgstr ""

@@ -3871,8 +3871,8 @@ msgid "Produces wine from grapes or fruit."
 msgstr "Производство вина из винограда или фруктов."
 
 msgctxt "buildings.description"
-msgid "Provides 1 public order per second. A [ref:professions:judge|judge] with writing materials adds 3 more."
-msgstr "Даёт 1 единицу правопорядка в секунду. [ref:professions:judge] при наличии письменных принадлежностей даёт ещё 3."
+msgid "Provides 1 public order per second. A [ref:professions:lawkeeper|lawkeeper] adds 2 more with ordinary powers. [ref:products:writing_set|Writing sets] increase lawkeeper output by 20%."
+msgstr "Даёт 1 единицу правопорядка в секунду. [ref:professions:lawkeeper] с обычными полномочиями даёт ещё 2. [ref:products:writing_set|Письменные наборы] повышают выработку законника на 20%."
 
 msgctxt "buildings.description"
 msgid "Raises the price of goods sold on the internal market by 10%."
@@ -5942,8 +5942,8 @@ msgid "Tempers and grinds the watered bar of the city into master pivots, divide
 msgstr "Закаливает и шлифует узорчатую полосу города в эталонные оси, циркули, штихели и точные калибры."
 
 msgctxt "crafts.description"
-msgid "The [ref:professions:judge|judge] records testimony and rulings to maintain public order."
-msgstr "[ref:professions:judge] записывает показания и решения суда, поддерживая правопорядок."
+msgid "The [ref:professions:lawkeeper|lawkeeper] settles disputes and enforces rulings to maintain public order."
+msgstr "[ref:professions:lawkeeper] разрешает споры и следит за исполнением решений суда, поддерживая правопорядок."
 
 msgctxt "crafts.description"
 msgid "The builders keep the city's sites supplied and organised, speeding up every build."
@@ -8190,8 +8190,8 @@ msgid "Glass is a melt of silica given fluidity by an alkali and hardened by hea
 msgstr "Стекло — расплав кремнезёма, которому подвижность придаёт щёлочь, а твёрдость — жар, и ремесло стеклодела состоит в управлении этим расплавом: завал из песка и соды или поташа топится, пока он не перестанет бурлить и не прояснеет, а горячее стекло снимают с горшка и формуют, пока оно мягко. Формы бесконечны — сосуд, намотанный на оправку, отливка, ком, снятый на дудку и раздутый в шар, — но порядок у горчка неизменен: набрать, раздуть, пересадить на понтию и вращать в форме или на круге.\n\nСтекло — одно из древнейших ремёсел человечества. Первые сосуды и бусы Египта и Мессопотамии относятся к эпохе пирамид: песок и натрон плавили в открытых тиглях, а ремесло самостоятельно возникло в Китае, где сложились свои печи и свои рецепты, богатые свинцом. Дудка распространила стекло по Средиземноморью и Шёлковому пути, и мастерские путешествовали вместе с мастерами. Поздние века не отменили рецепт, а уточнили его: поташное стекло, затем прозрачное свинцовое стекло европейских и английских печей, венецианские зеркала и, наконец, стекло, которое можно резать, шлифовать и полировать для мастеров приборов.\n\nВ городе стеклодей работает в [ref:buildings:glassmaker_house|доме стеклодела] и в следующей за ним, более крупной [ref:buildings:glass_workshop|стекольной мастерской]. Там [ref:products:quartz_sand|кварцевый песок] и [ref:products:soda|сода] дают [ref:products:glassware|стеклянную посуду] и [ref:products:glass_bottle|стеклянные бутылки]; [ref:technologies:glassmaking|стекловарение] и [ref:technologies:glassblowing|выдувание стекла] открывают горчок, а с ними приходят и цветные стёкла, и тонкие: [ref:products:fine_clear_glass|чистое прозрачное стекло] для шлифовщика линз, [ref:products:crystal_glassware|хрустальную посуду] для стола, [ref:products:crown_glass|оконное стекло] для окон, [ref:products:enamel|эмаль] и [ref:products:glass_mirror|стеклянные зеркала] для стен."
 
 msgctxt "professions.description"
-msgid "Hears cases at the [ref:buildings:courthouse|courthouse] and records rulings using writing materials."
-msgstr "Разбирает дела в [ref:buildings:courthouse|доме суда] и расходует письменные принадлежности, чтобы записывать решения."
+msgid "Hears cases at the [ref:buildings:courthouse|courthouse], keeps the peace and enforces rulings. Uses [ref:products:writing_set|writing sets] to record decisions."
+msgstr "Разбирает дела в [ref:buildings:courthouse|доме суда], охраняет порядок и следит за исполнением решений. Для записи решений использует [ref:products:writing_set|письменные наборы]."
 
 msgctxt "professions.description"
 msgid "Kneads the dough and bakes bread in the oven."
@@ -8718,8 +8718,8 @@ msgid "Jeweler"
 msgstr "Ювелир"
 
 msgctxt "professions.name"
-msgid "Judge"
-msgstr "Судья"
+msgid "Lawkeeper"
+msgstr "Законник"
 
 msgctxt "professions.name"
 msgid "Lumberjack"
@@ -16072,3 +16072,61 @@ msgstr "Семейство местности"
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
 msgstr "Триггер славы"
+
+msgid "Justice"
+msgstr "Правосудие"
+
+msgid "Lawkeeper powers"
+msgstr "Полномочия законников"
+
+msgid "Minimal"
+msgstr "Минимальные"
+
+msgid "Limited"
+msgstr "Ограниченные"
+
+msgid "Ordinary"
+msgstr "Обычные"
+
+msgid "Extended"
+msgstr "Расширенные"
+
+msgid "Unlimited"
+msgstr "Неограниченные"
+
+msgid "Lawkeeper efficiency"
+msgstr "Эффективность законников"
+
+msgid "Order from lawkeepers"
+msgstr "Правопорядок от законников"
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Lets you set lawkeeper powers."
+msgstr "Позволяет определять полномочия законников."
+
+msgid "Lawkeepers may intervene only when they witness an offense. Suspicion alone is not grounds for detention."
+msgstr "Законники вправе вмешиваться, только если сами стали свидетелями правонарушения. Одних подозрений для задержания недостаточно."
+
+msgid "Lawkeepers must present convincing evidence before detaining a suspect. This protects the innocent but slows investigations."
+msgstr "Для задержания подозреваемого законник обязан представить убедительные доказательства. Это защищает невиновных, но замедляет расследования."
+
+msgid "Lawkeepers may detain suspects, question witnesses and rule on cases according to the law."
+msgstr "Законники вправе задерживать подозреваемых, опрашивать свидетелей и выносить решения в соответствии с законом."
+
+msgid "Lawkeepers may search homes and detain people on suspicion alone. Residents fear unjust accusations."
+msgstr "Законники вправе проводить обыски и задерживать людей по одному лишь подозрению. Жители опасаются необоснованных обвинений."
+
+msgid "A lawkeeper may decide guilt, pass sentence and carry it out immediately. There is no right of appeal."
+msgstr "Законник вправе единолично установить вину, вынести приговор и немедленно привести его в исполнение. Обжаловать решение нельзя."
+
+msgid "Working lawkeepers"
+msgstr "Работающих законников"
+
+msgid "Happiness per lawkeeper"
+msgstr "Счастье от одного законника"
+
+msgid "Happiness from powers"
+msgstr "Счастье от полномочий"
+
+msgid "Without working lawkeepers, powers have no effect on public order or happiness."
+msgstr "В городе нет работающих законников. Полномочия не влияют на правопорядок и счастье."

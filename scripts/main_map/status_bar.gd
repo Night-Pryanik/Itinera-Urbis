@@ -391,8 +391,8 @@ func _get_flow_tooltip_snapshot() -> Dictionary:
         var income := {"City": CityData.get_public_order_base_income()}
         if CityData.public_order_building_income > 0:
             income[GameData.building_source_id("courthouse")] = CityData.public_order_building_income
-        if CityData.public_order_worker_income > 0:
-            income[GameData.profession_source_id("judge")] = CityData.public_order_worker_income
+        if CityData.lawkeeper_income() > 0:
+            income[GameData.profession_source_id("lawkeeper")] = CityData.lawkeeper_income()
         var balance := CityData.get_public_order_balance()
         return {
             "title": tr("Public Order") + ": " + ("+" if balance > 0 else "") + _fmt_flow_rate(balance),

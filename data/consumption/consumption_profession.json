@@ -779,6 +779,13 @@
       "amount": 5,
       "interval": 15,
       "production_bonus": 0.05
+    },
+    {
+      "resource": "writing_set",
+      "profession": [ "lawkeeper" ],
+      "amount": 10,
+      "interval": 10,
+      "production_bonus": 0.2
     }
   ]
 }
