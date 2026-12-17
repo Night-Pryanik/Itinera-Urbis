@@ -154,6 +154,9 @@ func _run() -> void:
     for entry in available:
         var id := str(entry["id"])
         manager.apply_preset(id)
+        check(ThemeDB.get_project_theme().get_color("font_color", "PictureButton")
+                .is_equal_approx(Color(0.98, 0.94, 0.84)),
+            "%s: menu labels keep their photo contrast colour" % id, state)
         _check_contrast(manager, id, state)
         # The hovered item of a popup is the one band the code derives rather than reads
         # from the preset: check the wiring, not only the formula, on every palette.
@@ -222,8 +225,7 @@ func _run() -> void:
     check(theme.get_color("font_color", "Button").is_equal_approx(manager.color("text")),
         "the button label takes the text colour", state)
 
-    # The buttons of the main menu lie on the picture of the city: nothing is drawn
-    # around the label there, and the word carries a frame of its own.
+    # The main-menu labels use their own colour over the city picture.
     var picture_normal := theme.get_stylebox("normal", "PictureButton") as StyleBoxFlat
     check(picture_normal != null, "PictureButton/normal is styled by the palette", state)
     if picture_normal != null:

@@ -55,8 +55,10 @@ const DATA_TOKENS: Array[String] = [
     "price", "price_amount", "quality", "income", "expense", "warning"]
 const METRIC_TOKENS: Array[String] = ["panel_radius", "control_radius"]
 
-# The buttons of the main menu lie on the picture of the city: only the word is
-# drawn there, with a frame of its own, so that it is read on any part of the picture.
+# The menu labels sit over a photograph, so their light colour and dark outline stay fixed
+# instead of following the selected palette.
+const MENU_BUTTON_TEXT := Color(0.98, 0.94, 0.84)
+const MENU_BUTTON_DISABLED_TEXT := Color(0.72, 0.69, 0.62)
 const MENU_BUTTON_OUTLINE := Color(0.05, 0.04, 0.03, 0.85)
 const MENU_BUTTON_OUTLINE_SIZE := 5
 # The plate under the item the pointer is on.
@@ -314,21 +316,19 @@ func _style_buttons(theme: Theme) -> void:
         theme.set_color("font_pressed_color", type, color("text"))
         theme.set_color("font_focus_color", type, color("text"))
         theme.set_color("font_disabled_color", type, color("text_muted"))
-    # The buttons of the main menu lie on the picture of the city, so nothing is drawn
-    # around the label there: the picture is seen through the item, and the word is
-    # the whole of the button. The label carries a frame of its own, for the words to
-    # be read on any part of the picture.
+    # PictureButton is used by the main menu, where its label colour must contrast with
+    # the photograph rather than the palette's panels.
     theme.set_type_variation("PictureButton", "Button")
     theme.set_stylebox("normal", "PictureButton", _bare_plate())
     theme.set_stylebox("hover", "PictureButton", _faint_plate(UI_THEME.control_hover()))
     theme.set_stylebox("pressed", "PictureButton", _faint_plate(UI_THEME.control_pressed()))
     theme.set_stylebox("disabled", "PictureButton", _bare_plate())
     theme.set_stylebox("focus", "PictureButton", _focus_frame())
-    theme.set_color("font_color", "PictureButton", color("text"))
-    theme.set_color("font_hover_color", "PictureButton", color("text"))
-    theme.set_color("font_pressed_color", "PictureButton", color("text"))
-    theme.set_color("font_focus_color", "PictureButton", color("text"))
-    theme.set_color("font_disabled_color", "PictureButton", color("text_muted"))
+    theme.set_color("font_color", "PictureButton", MENU_BUTTON_TEXT)
+    theme.set_color("font_hover_color", "PictureButton", MENU_BUTTON_TEXT)
+    theme.set_color("font_pressed_color", "PictureButton", MENU_BUTTON_TEXT)
+    theme.set_color("font_focus_color", "PictureButton", MENU_BUTTON_TEXT)
+    theme.set_color("font_disabled_color", "PictureButton", MENU_BUTTON_DISABLED_TEXT)
     theme.set_color("font_outline_color", "PictureButton", MENU_BUTTON_OUTLINE)
     theme.set_constant("outline_size", "PictureButton", MENU_BUTTON_OUTLINE_SIZE)
     # A checkbox draws its glyph on a transparent background: only the label follows the
