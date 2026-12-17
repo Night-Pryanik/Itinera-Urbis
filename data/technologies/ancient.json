@@ -503,7 +503,7 @@
       "science_cost": 4.0,
       "prerequisites": [ [ "writing", "taxation" ] ],
       "icon": "code_of_laws.png",
-      "unlock_effects": [ { "icon": "coin_stack.png", "name": "Unlocks laws and poll tax rate changes in City management." } ],
+      "unlock_effects": [ { "icon": "coin_stack.png", "name": "Unlocks adopting laws." } ],
       "description": "A written collection of laws defining offences, penalties and compensation for harm.",
       "flavor": "A neighbour's ox strays into a field. A borrowed measure of grain is never returned. A wall falls and kills the man who paid to have it built. The elders had settled such matters for generations, but one elder remembered the custom differently from the next. A law cut into stone outlived the men who made it. It told the injured what they were owed, the offender what he must pay, and the judge what had been decided before he took his seat."
     },
