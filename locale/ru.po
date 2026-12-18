@@ -471,8 +471,8 @@ msgstr "300 пикс/с"
 msgid ": %d / %d (%s/sec)"
 msgstr ": %d / %d (%s/сек)"
 
-msgid "A citizen has died of starvation. Population: %d"
-msgstr "Житель погиб от голода. Население: %d"
+msgid "A lawkeeper may decide guilt, pass sentence and carry it out immediately. There is no right of appeal."
+msgstr "Законник вправе единолично установить вину, вынести приговор и немедленно привести его в исполнение. Обжаловать решение нельзя."
 
 msgid "A mod lower in the list overrides the mods above it."
 msgstr "Модификация ниже в списке перекрывает данные модификаций выше."
@@ -599,9 +599,6 @@ msgstr "Появляется на местности:"
 
 msgid "Applying climate..."
 msgstr "Применение климата..."
-
-msgid "Aqueduct built! The city now has fresh water."
-msgstr "Акведук построен! В городе теперь есть пресная вода."
 
 msgid "Aqueduct sections: %d"
 msgstr "Секций акведука: %d"
@@ -1206,12 +1203,6 @@ msgstr "Стоимость: %s"
 msgid "Could not find a path to the town"
 msgstr "Не удалось найти путь до городка"
 
-msgid "Could not load the game."
-msgstr "Не удалось загрузить игру."
-
-msgid "Could not save the game."
-msgstr "Не удалось сохранить игру."
-
 msgid "Craft a product"
 msgstr "Изготовить товар"
 
@@ -1410,6 +1401,9 @@ msgstr "Расход по покупателям:"
 msgid "Experimental"
 msgstr "Экспериментально"
 
+msgid "Extended"
+msgstr "Расширенные"
+
 msgid "Extended map tooltip delay"
 msgstr "Задержка появления расширенной подсказки на карте"
 
@@ -1551,9 +1545,6 @@ msgstr "Код игры"
 msgid "Game concepts"
 msgstr "Игровые концепции"
 
-msgid "Game saved."
-msgstr "Игра сохранена."
-
 msgid "Generate islands"
 msgstr "Генерировать острова"
 
@@ -1601,6 +1592,12 @@ msgstr "Время показа сообщений в верхней панел�
 
 msgid "Happiness"
 msgstr "Счастье"
+
+msgid "Happiness from powers"
+msgstr "Счастье от полномочий"
+
+msgid "Happiness per lawkeeper"
+msgstr "Счастье от одного законника"
 
 msgid "Happiness per second"
 msgstr "Счастье в секунду"
@@ -1770,6 +1767,9 @@ msgstr "Похоже, в вашем регионе %s отсутствует."
 msgid "Journal"
 msgstr "Журнал"
 
+msgid "Justice"
+msgstr "Правосудие"
+
 msgid "Keep the deal"
 msgstr "Оставить сделку"
 
@@ -1791,6 +1791,24 @@ msgstr "Язык интерфейса и игровых данных. Пункт
 msgid "Large (100×100)"
 msgstr "Большая (100×100)"
 
+msgid "Lawkeeper efficiency"
+msgstr "Эффективность законников"
+
+msgid "Lawkeeper powers"
+msgstr "Полномочия законников"
+
+msgid "Lawkeepers may detain suspects, question witnesses and rule on cases according to the law."
+msgstr "Законники вправе задерживать подозреваемых, опрашивать свидетелей и выносить решения в соответствии с законом."
+
+msgid "Lawkeepers may intervene only when they witness an offense. Suspicion alone is not grounds for detention."
+msgstr "Законники вправе вмешиваться, только если сами стали свидетелями правонарушения. Одних подозрений для задержания недостаточно."
+
+msgid "Lawkeepers may search homes and detain people on suspicion alone. Residents fear unjust accusations."
+msgstr "Законники вправе проводить обыски и задерживать людей по одному лишь подозрению. Жители опасаются необоснованных обвинений."
+
+msgid "Lawkeepers must present convincing evidence before detaining a suspect. This protects the innocent but slows investigations."
+msgstr "Для задержания подозреваемого законник обязан представить убедительные доказательства. Это защищает невиновных, но замедляет расследования."
+
 msgid "Lawlessness: −50% treasury income, −30% goods. No happiness growth or celebrations."
 msgstr "Беззаконие: −50% поступлений в казну, −30% выпуска товаров. Счастье не растёт, празднества невозможны."
 
@@ -1802,6 +1820,9 @@ msgstr "Кликните левой кнопкой по гексу, чтобы �
 
 msgid "Licenses"
 msgstr "Лицензии"
+
+msgid "Limited"
+msgstr "Ограниченные"
 
 msgid "Link in an authored text names a nonexistent entity"
 msgstr "Ссылка в авторском тексте называет несуществующую сущность"
@@ -1889,6 +1910,9 @@ msgstr "Средняя (60×60)"
 
 msgid "Menu"
 msgstr "Меню"
+
+msgid "Minimal"
+msgstr "Минимальные"
 
 msgid "Miscellaneous"
 msgstr "Прочее"
@@ -2070,9 +2094,6 @@ msgstr "Недостаточно монет для контракта: %d в с�
 msgid "Not enough coins for the outpost fee: %d needed"
 msgstr "Недостаточно монет на плату за факторию: нужно %d"
 
-msgid "Not enough coins for the upkeep (%d unpaid)! Grow the population or demolish a building/improvement."
-msgstr "Не хватает монет на содержание (%d не оплачено)! Увеличьте население или снесите здание/улучшение."
-
 msgid "Not enough coins in the treasury! Need %d, treasury has %d"
 msgstr "Недостаточно монет в казне! Нужно %d, в казне %d"
 
@@ -2147,6 +2168,12 @@ msgstr "Перейти в интерфейс городка «%s»"
 
 msgid "Open town"
 msgstr "Открыть городок"
+
+msgid "Order from lawkeepers"
+msgstr "Правопорядок от законников"
+
+msgid "Ordinary"
+msgstr "Обычные"
 
 msgid "Original icons"
 msgstr "Исходные иконки"
@@ -2490,9 +2517,6 @@ msgstr "Исследование уже идёт"
 msgid "Research already in progress: "
 msgstr "Уже идёт исследование: "
 
-msgid "Research complete: "
-msgstr "Исследование завершено: "
-
 msgid "Research the technology that unlocks \"%s\" first"
 msgstr "Сначала изучите технологию, открывающую «%s»"
 
@@ -2580,9 +2604,6 @@ msgstr "Реки"
 msgid "Road"
 msgstr "Дорога"
 
-msgid "Road built!"
-msgstr "Дорога построена!"
-
 msgid "Road level %d requires a technology"
 msgstr "Для уровня дороги %d нужна технология"
 
@@ -2609,9 +2630,6 @@ msgstr "Дорога до города: не нужна"
 
 msgid "Road to town \"%s\""
 msgstr "Дорога до городка «%s»"
-
-msgid "Road to town \"%s\" built — trade available!"
-msgstr "Дорога до городка «%s» построена — торговля доступна!"
 
 msgid "Road work cost cannot be negative"
 msgstr "Цена участка дороги не может быть отрицательной"
@@ -3363,6 +3381,9 @@ msgstr "Неизвестное поле \"%s\" в %s."
 msgid "Unknown trade direction — the order was not placed."
 msgstr "Неизвестное направление сделки — заказ не размещён."
 
+msgid "Unlimited"
+msgstr "Неограниченные"
+
 msgid "Unlock the recipe of %s"
 msgstr "Открывает рецепт: %s"
 
@@ -3465,6 +3486,9 @@ msgstr "Оконный"
 msgid "Withdraw the un-shipped part of the deal"
 msgstr "Отозвать неотправленную часть сделки"
 
+msgid "Without working lawkeepers, powers have no effect on public order or happiness."
+msgstr "В городе нет работающих законников. Полномочия не влияют на правопорядок и счастье."
+
 msgid "Wood"
 msgstr "Древесина"
 
@@ -3476,6 +3500,9 @@ msgstr "Труд: %d"
 
 msgid "Work: %d (%.0f sec)"
 msgstr "Труд: %d (%.0f сек)"
+
+msgid "Working lawkeepers"
+msgstr "Работающих законников"
 
 msgid "Workmanship"
 msgstr "Работа мастера"
@@ -7692,6 +7719,126 @@ msgstr "Лесная делянка"
 msgctxt "language.name"
 msgid "ru"
 msgstr "Русский"
+
+msgctxt "messages.text"
+msgid "%s"
+msgstr "%s"
+
+msgctxt "messages.text"
+msgid "%s is domesticated — %d heads of livestock are in the storage"
+msgstr "%s одомашнены — %d голов теперь в хранилище"
+
+msgctxt "messages.text"
+msgid "%s: quality priority — %s"
+msgstr "%s: приоритет качества — %s"
+
+msgctxt "messages.text"
+msgid "A citizen has died of starvation. Population: %d"
+msgstr "Житель погиб от голода. Население: %d"
+
+msgctxt "messages.text"
+msgid "A mountain spring is revealed — an aqueduct can bring its water to the city."
+msgstr "Обнаружен горный источник — акведук может принести его воду в город."
+
+msgctxt "messages.text"
+msgid "Aqueduct built! The city now has fresh water."
+msgstr "Акведук построен! В городе теперь есть пресная вода."
+
+msgctxt "messages.text"
+msgid "Cannot build: %s"
+msgstr "Нельзя построить: %s"
+
+msgctxt "messages.text"
+msgid "Cannot scout: %s"
+msgstr "Нельзя провести разведку: %s"
+
+msgctxt "messages.text"
+msgid "Challenge completed: %s"
+msgstr "Испытание выполнено: %s"
+
+msgctxt "messages.text"
+msgid "Collected %d %s!"
+msgstr "Собрано %d %s!"
+
+msgctxt "messages.text"
+msgid "Completed: %s"
+msgstr "Завершено: %s"
+
+msgctxt "messages.text"
+msgid "Construction cancelled"
+msgstr "Строительство отменено"
+
+msgctxt "messages.text"
+msgid "Could not load the game."
+msgstr "Не удалось загрузить игру."
+
+msgctxt "messages.text"
+msgid "Could not save the game."
+msgstr "Не удалось сохранить игру."
+
+msgctxt "messages.text"
+msgid "Game saved."
+msgstr "Игра сохранена."
+
+msgctxt "messages.text"
+msgid "Mods from this save are missing and were not loaded: %s"
+msgstr "Модификации из этого сохранения отсутствуют и не были загружены: %s"
+
+msgctxt "messages.text"
+msgid "New era! City borders expanded. Influence ring: %d×%d"
+msgstr "Новая эпоха! Границы города расширены. Кольцо влияния: %d×%d"
+
+msgctxt "messages.text"
+msgid "No free workers!"
+msgstr "Нет свободных рабочих!"
+
+msgctxt "messages.text"
+msgid "Not enough coins for the upkeep (%d unpaid)! Grow the population or demolish a building/improvement."
+msgstr "Не хватает монет на содержание (%d не оплачено)! Увеличьте население или снесите здание/улучшение."
+
+msgctxt "messages.text"
+msgid "Not enough coins in the treasury! Need %d, treasury has %d"
+msgstr "Недостаточно монет в казне! Нужно %d, в казне %d"
+
+msgctxt "messages.text"
+msgid "Production mastery of %s: rank %d, +%s to quality"
+msgstr "Мастерство производства %s: ранг %d, +%s к качеству"
+
+msgctxt "messages.text"
+msgid "Research complete: %s"
+msgstr "Исследование завершено: %s"
+
+msgctxt "messages.text"
+msgid "Road built!"
+msgstr "Дорога построена!"
+
+msgctxt "messages.text"
+msgid "Road to town \"%s\" built — trade available!"
+msgstr "Дорога до городка «%s» построена — торговля доступна!"
+
+msgctxt "messages.text"
+msgid "Scouting cancelled"
+msgstr "Разведка отменена"
+
+msgctxt "messages.text"
+msgid "Scouting complete! %s"
+msgstr "Разведка завершена! %s"
+
+msgctxt "messages.text"
+msgid "Scouts sent... (%d coins paid from the treasury)"
+msgstr "Разведчики отправлены... (оплачено %d монет из казны)"
+
+msgctxt "messages.text"
+msgid "Territory expanded! (%d work spent)"
+msgstr "Территория расширена! (затрачено %d труда)"
+
+msgctxt "messages.text"
+msgid "The celebration is over — the citizens return to their daily work."
+msgstr "Празднество окончено — жители возвращаются к повседневному труду."
+
+msgctxt "messages.text"
+msgid "The citizens celebrate! +50% production."
+msgstr "Жители празднуют! +50% к производству."
 
 msgctxt "modifiers.tech_modifiers.name"
 msgid "Assaying: +50% to the mint worker's output"
@@ -15618,6 +15765,10 @@ msgid "Automatically collects a poll tax from every citizen."
 msgstr "С каждого жителя автоматически взимается подушный налог."
 
 msgctxt "technologies.unlock_effects.name"
+msgid "Lets you set lawkeeper powers."
+msgstr "Позволяет определять полномочия законников."
+
+msgctxt "technologies.unlock_effects.name"
 msgid "Mint: coins struck from copper, silver or gold pay a seigniorage"
 msgstr "Монетный двор: монета из меди, серебра или золота приносит сеньораж"
 
@@ -16072,64 +16223,6 @@ msgstr "Семейство местности"
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
 msgstr "Триггер славы"
-
-msgid "Justice"
-msgstr "Правосудие"
-
-msgid "Lawkeeper powers"
-msgstr "Полномочия законников"
-
-msgid "Minimal"
-msgstr "Минимальные"
-
-msgid "Limited"
-msgstr "Ограниченные"
-
-msgid "Ordinary"
-msgstr "Обычные"
-
-msgid "Extended"
-msgstr "Расширенные"
-
-msgid "Unlimited"
-msgstr "Неограниченные"
-
-msgid "Lawkeeper efficiency"
-msgstr "Эффективность законников"
-
-msgid "Order from lawkeepers"
-msgstr "Правопорядок от законников"
-
-msgctxt "technologies.unlock_effects.name"
-msgid "Lets you set lawkeeper powers."
-msgstr "Позволяет определять полномочия законников."
-
-msgid "Lawkeepers may intervene only when they witness an offense. Suspicion alone is not grounds for detention."
-msgstr "Законники вправе вмешиваться, только если сами стали свидетелями правонарушения. Одних подозрений для задержания недостаточно."
-
-msgid "Lawkeepers must present convincing evidence before detaining a suspect. This protects the innocent but slows investigations."
-msgstr "Для задержания подозреваемого законник обязан представить убедительные доказательства. Это защищает невиновных, но замедляет расследования."
-
-msgid "Lawkeepers may detain suspects, question witnesses and rule on cases according to the law."
-msgstr "Законники вправе задерживать подозреваемых, опрашивать свидетелей и выносить решения в соответствии с законом."
-
-msgid "Lawkeepers may search homes and detain people on suspicion alone. Residents fear unjust accusations."
-msgstr "Законники вправе проводить обыски и задерживать людей по одному лишь подозрению. Жители опасаются необоснованных обвинений."
-
-msgid "A lawkeeper may decide guilt, pass sentence and carry it out immediately. There is no right of appeal."
-msgstr "Законник вправе единолично установить вину, вынести приговор и немедленно привести его в исполнение. Обжаловать решение нельзя."
-
-msgid "Working lawkeepers"
-msgstr "Работающих законников"
-
-msgid "Happiness per lawkeeper"
-msgstr "Счастье от одного законника"
-
-msgid "Happiness from powers"
-msgstr "Счастье от полномочий"
-
-msgid "Without working lawkeepers, powers have no effect on public order or happiness."
-msgstr "В городе нет работающих законников. Полномочия не влияют на правопорядок и счастье."
 
 msgctxt "buildings.name"
 msgid "School"

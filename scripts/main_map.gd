@@ -433,8 +433,9 @@ func _ready():
     city_button.pressed.connect(_on_city_button_pressed)
     expansion_button.pressed.connect(_on_expansion_button_pressed)
     city_ui.build_requested.connect(CityData.request_build)
+    # _on_research_error already routes to the HUD (or to the city window when it is open).
+    # A second, direct connection would show every research notice twice.
     CityData.research_error.connect(_on_research_error)
-    CityData.research_error.connect(hud.show_message)
     CityData.population_changed.connect(_on_population_changed)
     CityData.famine_death.connect(_on_famine_death)
     CityData.maintenance_shortfall.connect(_on_maintenance_shortfall)

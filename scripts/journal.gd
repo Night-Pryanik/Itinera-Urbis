@@ -28,7 +28,9 @@ signal changed
 # journal is a record of the recent events, not an archive.
 const MAX_ENTRIES := 200
 
-# Newest first. A record: {"id": int, "text": String, "unread": bool}.
+# Newest first: {"id": int, "text": String, "type_id": String, "icon": String,
+# "unread": bool}. The icon is resolved when the message arrives: a type may draw an
+# entity's picture (a farm, a bakery), and the journal must keep that same picture.
 var entries: Array = []
 
 # The id of the next entry. Ids are not reused within a game: the window addresses an
@@ -37,10 +39,13 @@ var entries: Array = []
 var _next_id: int = 1
 
 
-func add_message(text: String) -> void:
+func add_message(text: String, type_id: String = "", icon_name: String = "") -> void:
     if text.strip_edges().is_empty():
         return
-    entries.push_front({"id": _next_id, "text": text, "unread": true})
+    entries.push_front({
+        "id": _next_id, "text": text, "type_id": type_id,
+        "icon": icon_name, "unread": true,
+    })
     _next_id += 1
     while entries.size() > MAX_ENTRIES:
         entries.pop_back()
@@ -113,6 +118,8 @@ func serialize() -> Array:
         out.append({
             "id": int(entry["id"]),
             "text": str(entry["text"]),
+            "type_id": str(entry.get("type_id", "")),
+            "icon": str(entry.get("icon", "")),
             "unread": bool(entry["unread"]),
         })
     return out
@@ -136,6 +143,8 @@ func restore(data: Variant) -> void:
             entries.append({
                 "id": id,
                 "text": text,
+                "type_id": str(raw.get("type_id", "")),
+                "icon": str(raw.get("icon", "")),
                 "unread": bool(raw.get("unread", true)),
             })
             highest = maxi(highest, id)

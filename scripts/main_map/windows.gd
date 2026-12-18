@@ -229,6 +229,14 @@ func _on_town_delivery_cancel_requested(town_id: String, product_id: String) -> 
         hud.show_message(message, msg_type)
 
 func _on_research_completed(tech_id: String):
+    # A successful research is not an error: it is announced from its own signal, so the
+    # registry supplies the text and the technologies icon. When the city window is open,
+    # its own message line is used instead of a HUD button hidden behind the window.
+    var tech_name := CityData.get_tech_name(tech_id)
+    if city_ui.visible:
+        city_ui.set_message(str(GameData.message_text("research_completed", [tech_name])))
+    else:
+        hud.show_message_type("research_completed", [tech_name])
     map_renderer.queue_redraw()
     if tech_id == CONCRETE_TECH_ID:
         # The hidden flag becomes a visible cover on the mountain. No water is
@@ -479,10 +487,10 @@ func _on_pause_load():
 
 func _on_save_requested(slot_id: String, save_name: String):
     if not SaveManager.save_game(slot_id, save_name):
-        hud.show_message(tr("Could not save the game."), GameData.HUD_MESSAGE_IMPORTANT)
+        hud.show_message_type("save_failed")
         return
     save_load_window.close()
-    hud.show_message(tr("Game saved."), GameData.HUD_MESSAGE_NORMAL)
+    hud.show_message_type("save_succeeded")
 
 func _on_load_requested(slot_id: String):
     # The screen goes up before the read: restoring the save freezes the tree for a
@@ -495,7 +503,7 @@ func _on_load_requested(slot_id: String):
     await get_tree().process_frame
     if not SaveManager.load_game(slot_id):
         overlay.queue_free()
-        hud.show_message(tr("Could not load the game."), GameData.HUD_MESSAGE_IMPORTANT)
+        hud.show_message_type("load_failed")
         return
     save_load_window.close()
     # The scene is replaced right away: the menu must not keep the tree stopped.

@@ -1,0 +1,239 @@
+{
+    "messages": [
+        {
+            "id": "info",
+            "text": "%s",
+            "importance": "normal",
+            "icon": "additional_info.png",
+            "category": "system"
+        },
+        {
+            "id": "citizen_died",
+            "text": "A citizen has died of starvation. Population: %d",
+            "importance": "important",
+            "icon": "population.png",
+            "category": "population"
+        },
+        {
+            "id": "no_free_workers",
+            "text": "No free workers!",
+            "importance": "important",
+            "icon": "population.png",
+            "category": "population"
+        },
+        {
+            "id": "upkeep_shortfall",
+            "text": "Not enough coins for the upkeep (%d unpaid)! Grow the population or demolish a building/improvement.",
+            "importance": "important",
+            "icon": "coin_stack.png",
+            "category": "treasury"
+        },
+        {
+            "id": "insufficient_funds",
+            "text": "Not enough coins in the treasury! Need %d, treasury has %d",
+            "importance": "important",
+            "icon": "coin_stack.png",
+            "category": "treasury"
+        },
+        {
+            "id": "improvement_completed",
+            "text": "Completed: %s",
+            "importance": "normal",
+            "icon": "building_upgrade.png",
+            "icon_from": "improvement",
+            "icon_collection": "improvements",
+            "category": "construction"
+        },
+        {
+            "id": "building_completed",
+            "text": "Completed: %s",
+            "importance": "normal",
+            "icon": "buildings_tab.png",
+            "icon_from": "building",
+            "icon_collection": "buildings",
+            "category": "construction"
+        },
+        {
+            "id": "road_built",
+            "text": "Road built!",
+            "importance": "normal",
+            "icon": "road.png",
+            "category": "construction"
+        },
+        {
+            "id": "road_to_town_built",
+            "text": "Road to town \"%s\" built — trade available!",
+            "importance": "normal",
+            "icon": "road.png",
+            "category": "trade"
+        },
+        {
+            "id": "aqueduct_built",
+            "text": "Aqueduct built! The city now has fresh water.",
+            "importance": "normal",
+            "icon": "aqueduct.png",
+            "category": "construction"
+        },
+        {
+            "id": "construction_cancelled",
+            "text": "Construction cancelled",
+            "importance": "normal",
+            "icon": "demolish.svg",
+            "category": "construction"
+        },
+        {
+            "id": "construction_rejected",
+            "text": "Cannot build: %s",
+            "importance": "important",
+            "icon": "lock.png",
+            "category": "construction"
+        },
+        {
+            "id": "resource_collected",
+            "text": "Collected %d %s!",
+            "importance": "normal",
+            "icon": "resource.png",
+            "category": "resources"
+        },
+        {
+            "id": "livestock_domesticated",
+            "text": "%s is domesticated — %d heads of livestock are in the storage",
+            "importance": "normal",
+            "icon": "pasture.png",
+            "category": "resources"
+        },
+        {
+            "id": "scouting_started",
+            "text": "Scouts sent... (%d coins paid from the treasury)",
+            "importance": "normal",
+            "icon": "visibility.png",
+            "category": "exploration"
+        },
+        {
+            "id": "scouting_completed",
+            "text": "Scouting complete! %s",
+            "importance": "normal",
+            "icon": "visibility.png",
+            "category": "exploration"
+        },
+        {
+            "id": "scouting_cancelled",
+            "text": "Scouting cancelled",
+            "importance": "normal",
+            "icon": "visibility.png",
+            "category": "exploration"
+        },
+        {
+            "id": "scouting_rejected",
+            "text": "Cannot scout: %s",
+            "importance": "important",
+            "icon": "lock.png",
+            "category": "exploration"
+        },
+        {
+            "id": "territory_expanded",
+            "text": "Territory expanded! (%d work spent)",
+            "importance": "normal",
+            "icon": "city.png",
+            "category": "expansion"
+        },
+        {
+            "id": "era_advanced",
+            "text": "New era! City borders expanded. Influence ring: %d×%d",
+            "importance": "normal",
+            "icon": "city_effects.png",
+            "category": "expansion"
+        },
+        {
+            "id": "spring_revealed",
+            "text": "A mountain spring is revealed — an aqueduct can bring its water to the city.",
+            "importance": "important",
+            "icon": "water_chain.png",
+            "category": "exploration"
+        },
+        {
+            "id": "research_completed",
+            "text": "Research complete: %s",
+            "importance": "important",
+            "icon": "technologies.png",
+            "category": "research"
+        },
+        {
+            "id": "challenge_completed",
+            "text": "Challenge completed: %s",
+            "importance": "important",
+            "icon": "challenges_tab.png",
+            "category": "challenges"
+        },
+        {
+            "id": "celebration_started",
+            "text": "The citizens celebrate! +50% production.",
+            "importance": "important",
+            "icon": "celebration.png",
+            "category": "celebration"
+        },
+        {
+            "id": "celebration_ended",
+            "text": "The celebration is over — the citizens return to their daily work.",
+            "importance": "important",
+            "icon": "celebration.png",
+            "category": "celebration"
+        },
+        {
+            "id": "production_mastery",
+            "text": "Production mastery of %s: rank %d, +%s to quality",
+            "importance": "important",
+            "icon": "production_bonus.png",
+            "category": "production"
+        },
+        {
+            "id": "quality_priority",
+            "text": "%s: quality priority — %s",
+            "importance": "normal",
+            "icon": "proportional.png",
+            "category": "production"
+        },
+        {
+            "id": "town_trade",
+            "text": "%s",
+            "importance": "important",
+            "icon": "trade_tab.png",
+            "category": "trade"
+        },
+        {
+            "id": "save_succeeded",
+            "text": "Game saved.",
+            "importance": "normal",
+            "icon": "check.svg",
+            "category": "system"
+        },
+        {
+            "id": "save_failed",
+            "text": "Could not save the game.",
+            "importance": "important",
+            "icon": "cross.svg",
+            "category": "system"
+        },
+        {
+            "id": "load_failed",
+            "text": "Could not load the game.",
+            "importance": "important",
+            "icon": "cross.svg",
+            "category": "system"
+        },
+        {
+            "id": "mods_missing",
+            "text": "Mods from this save are missing and were not loaded: %s",
+            "importance": "important",
+            "icon": "additional_info.png",
+            "category": "system"
+        },
+        {
+            "id": "debug",
+            "text": "%s",
+            "importance": "normal",
+            "icon": "dice.svg",
+            "category": "system"
+        }
+    ]
+}

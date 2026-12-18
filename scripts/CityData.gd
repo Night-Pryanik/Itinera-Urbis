@@ -3177,8 +3177,8 @@ func _complete_research():
     var completed_tech_id = current_research_tech_id
     unlocked_technologies.append(current_research_tech_id)
     sync_production_slots()
-    var tech_name = get_tech_name(current_research_tech_id)
-    emit_signal("research_error", tr("Research complete: ") + tech_name, 0)
+    # The completion notice is shown by the handler of research_completed, which knows
+    # the technology id and can use the typed message (icon, importance and text template).
     # The technology can open the new kinds of the resources — we spawn them on the map.
     # We prepare the messages BEFORE the signal research_completed, so that the popup
     # can display the found resources at once.

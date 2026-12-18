@@ -941,6 +941,17 @@ const SPECIALIZATION_CONFIG_FIELDS := {
     "thresholds": {"array": LEAF},
 }
 
+const MESSAGE_FIELDS := {
+    "id": LEAF,
+    "text": LEAF,
+    "importance": LEAF,
+    "icon": LEAF,
+    # An optional entity id in the call context; its picture wins over "icon".
+    "icon_from": LEAF,
+    "icon_collection": LEAF,
+    "category": LEAF,
+}
+
 # The kind of the entity a blacklisted identifier names — for the text of the problem of
 # _validate_blacklist. The whitelist reports an unknown COLLECTION, that check an unknown
 # ENTITY inside a known one, and the author has to read which of the two it is.
@@ -995,6 +1006,7 @@ const SCHEMA := {
     "specializations": {"array": SPECIALIZATION_FIELDS},
     "challenges": {"array": CHALLENGE_FIELDS},
     "fame_groups": {"array": FAME_GROUP_FIELDS},
+    "messages": {"array": MESSAGE_FIELDS},
     "specialization_config": SPECIALIZATION_CONFIG_FIELDS,
     "city_names": {"array": LEAF},
     "priority_default": LEAF,
