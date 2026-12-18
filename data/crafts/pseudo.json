@@ -263,6 +263,111 @@
       "display_result": {"public_order": 2},
       "time": 5.0,
       "unlock_tech": "judiciary"
+    },
+    {
+      "id": "general_school",
+      "name": "General School",
+      "description": "Reading, writing and arithmetic benefit every profession except teaching itself.",
+      "produced_in": [
+        "school"
+      ],
+      "resources": {},
+      "result": {},
+      "display_result": {
+        "general_education": 10
+      },
+      "time": 1.0,
+      "unlock_tech": "professional_schools"
+    },
+    {
+      "id": "labor_school",
+      "name": "School for Workers",
+      "description": "Training in extraction, harvesting and construction improves manual work.",
+      "produced_in": [
+        "school"
+      ],
+      "resources": {},
+      "result": {},
+      "display_result": {
+        "labor_education": 25
+      },
+      "time": 1.0,
+      "unlock_tech": "professional_schools"
+    },
+    {
+      "id": "craft_school",
+      "name": "School of Crafts",
+      "description": "Practical lessons in processing materials and making goods improve workshop productivity.",
+      "produced_in": [
+        "school"
+      ],
+      "resources": {},
+      "result": {},
+      "display_result": {
+        "craft_education": 25
+      },
+      "time": 1.0,
+      "unlock_tech": "professional_schools"
+    },
+    {
+      "id": "agricultural_school",
+      "name": "Agricultural School",
+      "description": "Lessons in crop care and animal husbandry raise agricultural output.",
+      "produced_in": [
+        "school"
+      ],
+      "resources": {},
+      "result": {},
+      "display_result": {
+        "agricultural_education": 25
+      },
+      "time": 1.0,
+      "unlock_tech": "professional_schools"
+    },
+    {
+      "id": "arts_school",
+      "name": "School of Arts",
+      "description": "Practice in music, painting and acting improves artistic work.",
+      "produced_in": [
+        "school"
+      ],
+      "resources": {},
+      "result": {},
+      "display_result": {
+        "arts_education": 25
+      },
+      "time": 1.0,
+      "unlock_tech": "art_patronage"
+    },
+    {
+      "id": "administrative_school",
+      "name": "School of Administration",
+      "description": "Lessons in law and accounting improve tax collection and public order.",
+      "produced_in": [
+        "school"
+      ],
+      "resources": {},
+      "result": {},
+      "display_result": {
+        "administrative_education": 25
+      },
+      "time": 1.0,
+      "unlock_tech": "civil_service"
+    },
+    {
+      "id": "scientific_school",
+      "name": "School of Science",
+      "description": "Mathematical reasoning and systematic observation improve research.",
+      "produced_in": [
+        "school"
+      ],
+      "resources": {},
+      "result": {},
+      "display_result": {
+        "scientific_education": 25
+      },
+      "time": 1.0,
+      "unlock_tech": "mathematics"
     }
   ]
 }

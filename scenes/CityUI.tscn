@@ -171,7 +171,7 @@ text = "Resource list"
 layout_mode = 0
 offset_left = 4.0
 offset_top = 32.0
-offset_right = 290.0
+offset_right = 348.0
 offset_bottom = 86.0
 theme_override_constants/separation = 4
 
@@ -199,6 +199,11 @@ tooltip_text = "Entertainment"
 custom_minimum_size = Vector2(54, 54)
 layout_mode = 2
 tooltip_text = "Public Order"
+
+[node name="EducationButton" type="Button" parent="ContentPanel/ResourcesPanel/SectionsBar"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+tooltip_text = "Education"
 
 [node name="StorageSection" type="VBoxContainer" parent="ContentPanel/ResourcesPanel" unique_id=1900000305]
 layout_mode = 1
@@ -256,6 +261,16 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="OrderSection" type="VBoxContainer" parent="ContentPanel/ResourcesPanel"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EducationSection" type="VBoxContainer" parent="ContentPanel/ResourcesPanel"]
 visible = false
 layout_mode = 1
 anchors_preset = 15

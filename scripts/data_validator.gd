@@ -341,6 +341,7 @@ const RESOURCE_FIELDS := {
     # tax, the seigniorage of the struck coin. They are counted per craft cycle and are never
     # stored, so a recipe declaring one of them skips the check of the stockable result.
     "virtual": LEAF,
+    "education_professions": LEAF,
     # The fame of a good: the three optional tiers and the base good of a prestige one.
     "reputation": PRODUCT_FAME_TIER_FIELDS,
     "brand": PRODUCT_FAME_TIER_FIELDS,
@@ -708,6 +709,7 @@ const GAME_BALANCE_BLOCKS := {
     "city": {
         "base_tax_per_citizen": LEAF,
         "law_cooldown_sec": LEAF,
+        "education_productivity_per_unit": LEAF,
         "lawkeeper_powers_efficiency_step": LEAF,
         "lawkeeper_powers_happiness_step": LEAF,
         "tax_neutral_percent": LEAF,
@@ -1424,6 +1426,11 @@ func validate(gd: Object) -> Array:
     _validate_buildings(gd.buildings, technologies, professions, problems)
     _validate_improvements(improvements, technologies, professions, problems)
     _validate_resources(products, raw_resources, categories, technologies, improvements, problems)
+    for pid in products:
+        var product: Dictionary = products[pid]
+        if product.has("education_professions"):
+            _check_profession_ref(product.education_professions, professions, problems,
+                    "product", str(product.get("name", pid)), pid, "education_professions")
     _validate_product_sources(products, _produced_ids(gd, all_resources), problems)
     _validate_product_groups(declared_groups, group_names, products, problems)
     _validate_consumption(gd.consumption_rules, products, product_groups, professions,

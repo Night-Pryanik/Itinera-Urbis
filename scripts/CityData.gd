@@ -807,6 +807,7 @@ func setup():
     science_breakdown = {}
     crime_loss_remainders.clear()
     public_order_building_income = 0.0
+    education = {}
     working_lawkeepers = 0
     public_order_worker_income = 0.0
     entertainment_amount = 0.0
@@ -2314,6 +2315,44 @@ func reset_slot_progress(b_index: int, slot_idx: int) -> void:
     if c != null:
         c.reset()
 
+# One snapshot per simulation step, shared by map and city producers. Never stockpiled.
+var education: Dictionary = {}
+
+func _record_education(snapshot: Dictionary, yields: Dictionary, taught: bool, multiplier := 1.0) -> void:
+    for pid in yields:
+        if not GameData.education_types.has(pid):
+            continue
+        if not snapshot.has(pid):
+            snapshot[pid] = {"schools": 0, "teachers": 0, "passive": 0.0, "taught": 0.0}
+        var row: Dictionary = snapshot[pid]
+        row["teachers" if taught else "schools"] += 1
+        row["taught" if taught else "passive"] += float(yields[pid]) * multiplier
+
+func education_points(pid: String) -> float:
+    var row: Dictionary = education.get(pid, {})
+    return float(row.get("passive", 0)) + float(row.get("taught", 0))
+
+func education_unit_bonus() -> float:
+    return float(GameData.game_balance.get("education_productivity_per_unit", 0.01))
+
+func education_bonus(profession: String, only_type := "") -> float:
+    # Teaching must never amplify its own output, even through another curriculum.
+    if profession in ["", "all", "teacher"]:
+        return 0.0
+    var points := 0.0
+    for pid in education:
+        if not only_type.is_empty() and pid != only_type:
+            continue
+        var targets: Array = GameData.education_types.get(pid, [])
+        if "all" in targets or profession in targets:
+            points += education_points(pid)
+    return points * education_unit_bonus()
+
+func _append_education_modifier(rows: Array, profession: String) -> void:
+    var bonus := education_bonus(profession)
+    if bonus > 0:
+        rows.append({"label": tr("Education") + ": " + format_signed_percent(bonus), "multiplier": 1.0 + bonus})
+
 func do_tick():
     if Engine.is_editor_hint():
         return
@@ -2328,6 +2367,7 @@ func do_tick():
     entertainment_buildings_income.clear()
     var building_order := 0.0
     var lawkeeper_count := 0
+    var next_education := {}
     var worker_order := 0.0
     tax_collector_share = 0.0
     builder_construction_share = 0.0
@@ -2358,6 +2398,7 @@ func do_tick():
         var building_source = GameData.building_source_id(str(bld.get("id", "")))
 
         var fixed_yields := GameData.get_building_additional_yield(str(bld.get("id", "")))
+        _record_education(next_education, fixed_yields, false)
         building_order += float(fixed_yields.get("public_order", 0))
 
         # We check whether there is a citizen on this building
@@ -2491,7 +2532,9 @@ func do_tick():
                         if qty_sum > 0:
                             building_mediums += yield_sum / float(qty_sum)
                 var scholar_mult := get_scholar_production_mult()
-                var science_instant := (building_fixed + building_mediums) * prof_multiplier * scholar_mult
+                # Scholars and lawkeepers bypass the ordinary workshop output multiplier.
+                var training := education_bonus("scientist")
+                var science_instant := (building_fixed + building_mediums) * prof_multiplier * scholar_mult * (1.0 + training)
                 science_buildings_rate_per_sec += science_instant
                 # The breakdown for the tooltip: fixed/mediums are written WITHOUT the bonus —
                 # the multiplier is applied to the sum at the output. bonus_names are the
@@ -2512,6 +2555,7 @@ func do_tick():
                     "mediums": building_mediums,
                     "bonus": prof_multiplier,
                     "tech_bonus": scholar_mult,
+                    "education_bonus": training,
                     "mediums_names": mediums_names,
                     "bonus_names": bonus_names
                 }
@@ -2536,8 +2580,10 @@ func do_tick():
             var recipe_data := GameData.get_craft(recipe_id)
             var recipe_yield: Dictionary = recipe_data.get("display_result", {})
 
+            if not recipe_yield.is_empty() and tick_res.get("missing", []).is_empty() and is_craft_available(recipe_data):
+                _record_education(next_education, recipe_yield, true, prof_multiplier)
             if recipe_yield.has("public_order") and tick_res.get("missing", []).is_empty():
-                worker_order += float(recipe_yield["public_order"]) * prof_multiplier
+                worker_order += float(recipe_yield["public_order"]) * prof_multiplier * (1.0 + education_bonus("lawkeeper"))
 
             # THE RECIPE "TAX COLLECTION": a staffed Tax Yard raises the poll tax.
             # One unit of "coinage" is +1% of the tax, not a good in storage. The share is
@@ -2659,6 +2705,7 @@ func do_tick():
     _tick_entertainment()
     # Publish the complete flow together; workshop order must not affect the penalty.
     public_order_building_income = building_order
+    education = next_education
     working_lawkeepers = lawkeeper_count
     public_order_worker_income = worker_order
     # The happiness of the city, converted from its sources (entertainment today). It runs
@@ -4504,6 +4551,7 @@ func get_improvement_production_modifiers(imp_id: String, has_fresh_water: bool,
     if imp_id == null or imp_id == "":
         return result
 
+    _append_education_modifier(result, GameData.get_profession_for_improvement(imp_id))
     # The water bonuses: irrigation (fresh_water). The very same resolver serves
     # the city buildings, so a hex and a workshop cannot drift apart.
     result.append_array(get_water_production_modifiers(imp_id, false, has_fresh_water))
@@ -4564,6 +4612,7 @@ func get_building_production_modifiers(building_id: String, has_fresh_water: boo
     var result: Array = []
     if building_id == "":
         return result
+    _append_education_modifier(result, GameData.get_profession_for_building(building_id))
     result.append_array(get_water_production_modifiers(building_id, true, has_fresh_water))
     result.append_array(get_tech_production_modifiers(building_id, true, has_fresh_water))
     return result

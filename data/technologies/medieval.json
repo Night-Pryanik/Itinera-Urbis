@@ -249,10 +249,10 @@
     },
     {
       "id": "education",
-      "name": "Education",
+      "name": "Higher Education",
       "era": "medieval",
       "science_cost": 6.0,
-      "prerequisites": [ [ "mathematics", "scriptoriums" ] ],
+      "prerequisites": [ [ "professional_schools", "scriptoriums" ] ],
       "icon": "education.png",
       "description": "Allows you to upgrade [ref:buildings:scriptorium|scriptoriums] into [ref:buildings:university|universities].",
       "flavor": "Knowledge kept on one shelf dies with the man who read it. Teaching makes it survive: a master reads aloud, pupils copy, question and correct, and the next generation begins where the last one stopped. Academies in China, madrasas, monastery schools and houses of learning in Africa and India kept that same cycle in their own way. A university is what a scriptorium becomes when copying gives way to teaching."

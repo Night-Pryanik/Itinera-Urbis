@@ -541,12 +541,12 @@
     },
     {
       "id": "professional_schools",
-      "name": "Professional Schools",
+      "name": "Schools",
       "era": "ancient",
       "science_cost": 4.0,
       "prerequisites": [["writing"]],
       "icon": "professional_schools.png",
-      "description": "Schools train pupils for a particular occupation through practical exercises.",
+      "description": "Allows construction of [ref:buildings:school|schools] to improve worker productivity.",
       "flavor": "The teacher wrote a line of signs. The pupil copied it beneath the model. In the schools of Mesopotamia, lessons that began with a single wedge led to lists of wages, contracts and calculations of field areas."
     }
   ]

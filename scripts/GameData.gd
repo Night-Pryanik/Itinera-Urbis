@@ -18,6 +18,7 @@ var vanilla_entities: Dictionary = {}
 var climate_zones: Dictionary = {} # id -> the climate zone (data/climate.json)
 var raw_resources: Dictionary = {}
 var products: Dictionary = {}
+var education_types: Dictionary = {}
 var improvements: Dictionary = {}
 var crafts: Array = []
 # The additional ingredients of recipes (data/craft_extras.json), by the product they spend:
@@ -168,6 +169,10 @@ func _assign_from(loader) -> void:
     climate_zones = loader.climate_zones
     raw_resources = loader.raw_resources
     products = loader.products
+    education_types = {}
+    for pid in products:
+        if products[pid].has("education_professions"):
+            education_types[pid] = products[pid].education_professions
     improvements = loader.improvements
     crafts = loader.crafts
     craft_extras = loader.craft_extras
