@@ -34,6 +34,8 @@ func _run() -> void:
         check(not city.is_craft_available(recipe), "Advanced curriculum should be locked")
         city.unlocked_technologies.append(pair[1])
         check(city.is_craft_available(recipe), "Missing curriculum: " + str(pair[0]))
+    # Repeated ticks without farms must not starve the teachers or the idle recruits.
+    city.food_consumption_enabled = false
     city.total_population = 8
     city.idle_population = 8
     city.city_built_buildings = [{"id": "school", "slots": ["general_school"]}]
