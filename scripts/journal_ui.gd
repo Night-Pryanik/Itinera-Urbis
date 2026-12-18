@@ -30,6 +30,7 @@ const BOLD_VARIATION := &"BoldLabel"
 
 const ROW_BUTTON_SIZE := Vector2(24, 24)
 const ROW_ICON_SIZE := 16
+const ROW_TYPE_ICON_SIZE := 18
 const HEADER_ICON_SIZE := 18
 
 var journal: Node = null
@@ -121,12 +122,33 @@ func _rebuild() -> void:
     mark_all_button.disabled = journal == null or journal.unread_count() == 0
     clear_all_button.disabled = entries.is_empty()
 
+# The icon is resolved when the message arrives and saved with it: a message about a
+# farm keeps the farm picture even though the journal only knows the type id.
+func _type_icon_texture(entry: Dictionary) -> Texture2D:
+    var icon_name := str(entry.get("icon", ""))
+    if icon_name.is_empty():
+        return null
+    return IconRegistry.get_texture(icon_name)
+
+
 func _make_row(entry: Dictionary) -> Control:
     var id := int(entry["id"])
     var unread := bool(entry["unread"])
     var row := HBoxContainer.new()
     row.name = "Entry%d" % id
     row.add_theme_constant_override("separation", 6)
+
+    var type_icon := _type_icon_texture(entry)
+    if type_icon != null:
+        var icon_rect := TextureRect.new()
+        icon_rect.name = "TypeIcon"
+        icon_rect.texture = type_icon
+        icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        icon_rect.custom_minimum_size = Vector2(ROW_TYPE_ICON_SIZE, ROW_TYPE_ICON_SIZE)
+        icon_rect.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+        icon_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        row.add_child(icon_rect)
 
     var text := Label.new()
     text.name = "Text"

@@ -65,6 +65,8 @@ var specialization_config: Dictionary = {}
 # the code (see ChallengeManager).
 var challenges: Array = []
 var fame_groups: Array = []
+# The message types (data/messages.json): id -> {text, importance, icon, ...}.
+var message_types: Dictionary = {}
 # The diversity bonuses of data/bonuses.json (see data_loader.gd).
 var diversity_bonuses: Array = []
 # The road levels (data/roads.json). roads_by_level — level -> level data:
@@ -106,6 +108,66 @@ var active_mod_dirs: Array = []
 # or a language change. UI that caches layout derived from the data (the tech tree)
 # must invalidate the cache so the next rebuild() recomputes it.
 signal data_reloaded
+
+# --- THE MESSAGE TYPES -----------------------------------------------------------
+# A HUD message is drawn with the icon of its type; the type also carries the English
+# template and the importance. The templates are translated with the rest of the data
+# (data_loader.DISPLAY_FIELDS), so message_text() returns a ready-to-format local string.
+func get_message_type(id: String) -> Dictionary:
+    var record = message_types.get(id, {})
+    return record if record is Dictionary else {}
+
+
+func has_message_type(id: String) -> bool:
+    return message_types.has(id)
+
+
+func message_importance(id: String) -> int:
+    var value = get_message_type(id).get("importance", "normal")
+    if value is int:
+        return HUD_MESSAGE_IMPORTANT if int(value) == HUD_MESSAGE_IMPORTANT else HUD_MESSAGE_NORMAL
+    if value is bool:
+        return HUD_MESSAGE_IMPORTANT if bool(value) else HUD_MESSAGE_NORMAL
+    return HUD_MESSAGE_IMPORTANT if str(value) == "important" else HUD_MESSAGE_NORMAL
+
+
+func message_text(id: String, args: Array = []) -> String:
+    var template := str(get_message_type(id).get("text", ""))
+    if template.is_empty():
+        return ""
+    # A template with a placeholder needs the caller to supply the missing detail. Showing
+    # "Cannot build: %s" literally would be worse than dropping the half-written message.
+    if args.is_empty():
+        return "" if template.contains("%") else template
+    return template % args
+
+
+# A type may take its icon from an entity named by the caller ("improvement": "farm"):
+# every farm then draws the farm picture, while the type's own icon stays the fallback.
+func message_icon(id: String, context: Dictionary = {}) -> String:
+    var record := get_message_type(id)
+    var from_field := str(record.get("icon_from", ""))
+    if not from_field.is_empty() and context.has(from_field):
+        var entity_id := str(context[from_field])
+        var entity: Dictionary = {}
+        match str(record.get("icon_collection", "")):
+            "improvements":
+                entity = improvements.get(entity_id, {})
+            "buildings":
+                entity = get_building_data(entity_id)
+            "products":
+                entity = products.get(entity_id, {})
+            "raw_resources":
+                entity = raw_resources.get(entity_id, {})
+            "resources":
+                entity = products.get(entity_id, raw_resources.get(entity_id, {}))
+            "special_actions":
+                entity = special_actions.get(entity_id, {})
+        var dynamic_icon := str(entity.get("icon", ""))
+        if not dynamic_icon.is_empty():
+            return dynamic_icon
+    return str(record.get("icon", ""))
+
 
 func load_all_data():
     var loader = load("res://scripts/data_loader.gd").new()
@@ -197,6 +259,7 @@ func _assign_from(loader) -> void:
     specialization_config = loader.specialization_config
     challenges = loader.challenges
     fame_groups = loader.fame_groups
+    message_types = loader.message_types
     diversity_bonuses = loader.diversity_bonuses
     roads = loader.roads
     roads_by_level = loader.roads_by_level

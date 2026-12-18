@@ -668,7 +668,8 @@ func _on_project_step_completed(_project_id: String, kind: String, step: Diction
         if imp_row < 0 or imp_col < 0:
             return
         _apply_improvement(imp_row, imp_col, imp_id, data.get("target_res_id", null))
-        hud.show_message(tr("Completed: %s") % str(data.get("imp_name", imp_id)), GameData.HUD_MESSAGE_NORMAL)
+        hud.show_message_type("improvement_completed", [str(data.get("imp_name", imp_id))],
+                {"improvement": imp_id})
         control_panel.refresh()
         return
 
@@ -735,8 +736,7 @@ func _on_project_completed(_project_id: String, kind: String, meta: Dictionary) 
         if city_row >= 0 and city_row < tile_data.size() \
                 and city_col >= 0 and city_col < tile_data[city_row].size():
             tile_data[city_row][city_col]["aqueduct_water"] = true
-        hud.show_message(tr("Aqueduct built! The city now has fresh water."),
-                GameData.HUD_MESSAGE_NORMAL)
+        hud.show_message_type("aqueduct_built")
         CityData.emit_signal("city_updated")
     if kind == "road":
         # The project has already been thrown out of the manager by this moment, therefore we take the target
@@ -783,15 +783,14 @@ func _mark_road_built(row: int, col: int, plan: Dictionary,
     tile_data[row][col]["road_built"] = true
     if not bool(plan.get("is_town", false)):
         if show_message:
-            hud.show_message(tr("Road built!"), GameData.HUD_MESSAGE_NORMAL)
+            hud.show_message_type("road_built")
         return
     var town = find_town_at(row, col)
     if town == null:
         return
     town["road_linked"] = true
     if show_message:
-        hud.show_message(tr("Road to town \"%s\" built — trade available!")
-                % str(town.get("name", tr("Town"))), GameData.HUD_MESSAGE_NORMAL)
+        hud.show_message_type("road_to_town_built", [str(town.get("name", tr("Town")))])
 
 func _on_building_build_completed(building_id: String, build_key: String):
     # The construction of the building is complete - we add it to the city

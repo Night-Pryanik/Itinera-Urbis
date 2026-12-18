@@ -332,11 +332,11 @@ func _on_population_changed(_new_pop: int):
 
 func _on_famine_death(new_pop: int) -> void:
     if hud != null:
-        hud.show_message(tr("A citizen has died of starvation. Population: %d") % new_pop, GameData.HUD_MESSAGE_IMPORTANT)
+        hud.show_message_type("citizen_died", [new_pop])
 
 func _on_maintenance_shortfall(missed: int) -> void:
     if hud != null:
-        hud.show_message(tr("Not enough coins for the upkeep (%d unpaid)! Grow the population or demolish a building/improvement.") % missed, GameData.HUD_MESSAGE_IMPORTANT)
+        hud.show_message_type("upkeep_shortfall", [missed])
 
 func _update_population_hud():
     if top_right_panel != null and is_instance_valid(top_right_panel) \

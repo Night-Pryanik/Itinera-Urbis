@@ -474,7 +474,7 @@ msgstr ""
 msgid ": %d / %d (%s/sec)"
 msgstr ""
 
-msgid "A citizen has died of starvation. Population: %d"
+msgid "A lawkeeper may decide guilt, pass sentence and carry it out immediately. There is no right of appeal."
 msgstr ""
 
 msgid "A mod lower in the list overrides the mods above it."
@@ -601,9 +601,6 @@ msgid "Appears on terrain:"
 msgstr ""
 
 msgid "Applying climate..."
-msgstr ""
-
-msgid "Aqueduct built! The city now has fresh water."
 msgstr ""
 
 msgid "Aqueduct sections: %d"
@@ -1209,12 +1206,6 @@ msgstr ""
 msgid "Could not find a path to the town"
 msgstr ""
 
-msgid "Could not load the game."
-msgstr ""
-
-msgid "Could not save the game."
-msgstr ""
-
 msgid "Craft a product"
 msgstr ""
 
@@ -1413,6 +1404,9 @@ msgstr ""
 msgid "Experimental"
 msgstr ""
 
+msgid "Extended"
+msgstr ""
+
 msgid "Extended map tooltip delay"
 msgstr ""
 
@@ -1554,9 +1548,6 @@ msgstr ""
 msgid "Game concepts"
 msgstr ""
 
-msgid "Game saved."
-msgstr ""
-
 msgid "Generate islands"
 msgstr ""
 
@@ -1603,6 +1594,12 @@ msgid "HUD message display time"
 msgstr ""
 
 msgid "Happiness"
+msgstr ""
+
+msgid "Happiness from powers"
+msgstr ""
+
+msgid "Happiness per lawkeeper"
 msgstr ""
 
 msgid "Happiness per second"
@@ -1773,6 +1770,9 @@ msgstr ""
 msgid "Journal"
 msgstr ""
 
+msgid "Justice"
+msgstr ""
+
 msgid "Keep the deal"
 msgstr ""
 
@@ -1794,6 +1794,24 @@ msgstr ""
 msgid "Large (100×100)"
 msgstr ""
 
+msgid "Lawkeeper efficiency"
+msgstr ""
+
+msgid "Lawkeeper powers"
+msgstr ""
+
+msgid "Lawkeepers may detain suspects, question witnesses and rule on cases according to the law."
+msgstr ""
+
+msgid "Lawkeepers may intervene only when they witness an offense. Suspicion alone is not grounds for detention."
+msgstr ""
+
+msgid "Lawkeepers may search homes and detain people on suspicion alone. Residents fear unjust accusations."
+msgstr ""
+
+msgid "Lawkeepers must present convincing evidence before detaining a suspect. This protects the innocent but slows investigations."
+msgstr ""
+
 msgid "Lawlessness: −50% treasury income, −30% goods. No happiness growth or celebrations."
 msgstr ""
 
@@ -1804,6 +1822,9 @@ msgid "Left-click on a hex to place: %s"
 msgstr ""
 
 msgid "Licenses"
+msgstr ""
+
+msgid "Limited"
 msgstr ""
 
 msgid "Link in an authored text names a nonexistent entity"
@@ -1891,6 +1912,9 @@ msgid "Medium (60×60)"
 msgstr ""
 
 msgid "Menu"
+msgstr ""
+
+msgid "Minimal"
 msgstr ""
 
 msgid "Miscellaneous"
@@ -2073,9 +2097,6 @@ msgstr ""
 msgid "Not enough coins for the outpost fee: %d needed"
 msgstr ""
 
-msgid "Not enough coins for the upkeep (%d unpaid)! Grow the population or demolish a building/improvement."
-msgstr ""
-
 msgid "Not enough coins in the treasury! Need %d, treasury has %d"
 msgstr ""
 
@@ -2149,6 +2170,12 @@ msgid "Open the town interface \"%s\""
 msgstr ""
 
 msgid "Open town"
+msgstr ""
+
+msgid "Order from lawkeepers"
+msgstr ""
+
+msgid "Ordinary"
 msgstr ""
 
 msgid "Original icons"
@@ -2493,9 +2520,6 @@ msgstr ""
 msgid "Research already in progress: "
 msgstr ""
 
-msgid "Research complete: "
-msgstr ""
-
 msgid "Research the technology that unlocks \"%s\" first"
 msgstr ""
 
@@ -2583,9 +2607,6 @@ msgstr ""
 msgid "Road"
 msgstr ""
 
-msgid "Road built!"
-msgstr ""
-
 msgid "Road level %d requires a technology"
 msgstr ""
 
@@ -2611,9 +2632,6 @@ msgid "Road to the city: not needed"
 msgstr ""
 
 msgid "Road to town \"%s\""
-msgstr ""
-
-msgid "Road to town \"%s\" built — trade available!"
 msgstr ""
 
 msgid "Road work cost cannot be negative"
@@ -3366,6 +3384,9 @@ msgstr ""
 msgid "Unknown trade direction — the order was not placed."
 msgstr ""
 
+msgid "Unlimited"
+msgstr ""
+
 msgid "Unlock the recipe of %s"
 msgstr ""
 
@@ -3468,6 +3489,9 @@ msgstr ""
 msgid "Withdraw the un-shipped part of the deal"
 msgstr ""
 
+msgid "Without working lawkeepers, powers have no effect on public order or happiness."
+msgstr ""
+
 msgid "Wood"
 msgstr ""
 
@@ -3478,6 +3502,9 @@ msgid "Work: %d"
 msgstr ""
 
 msgid "Work: %d (%.0f sec)"
+msgstr ""
+
+msgid "Working lawkeepers"
 msgstr ""
 
 msgid "Workmanship"
@@ -7693,6 +7720,126 @@ msgstr ""
 
 msgctxt "language.name"
 msgid "ru"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "%s"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "%s is domesticated — %d heads of livestock are in the storage"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "%s: quality priority — %s"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "A citizen has died of starvation. Population: %d"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "A mountain spring is revealed — an aqueduct can bring its water to the city."
+msgstr ""
+
+msgctxt "messages.text"
+msgid "Aqueduct built! The city now has fresh water."
+msgstr ""
+
+msgctxt "messages.text"
+msgid "Cannot build: %s"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "Cannot scout: %s"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "Challenge completed: %s"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "Collected %d %s!"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "Completed: %s"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "Construction cancelled"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "Could not load the game."
+msgstr ""
+
+msgctxt "messages.text"
+msgid "Could not save the game."
+msgstr ""
+
+msgctxt "messages.text"
+msgid "Game saved."
+msgstr ""
+
+msgctxt "messages.text"
+msgid "Mods from this save are missing and were not loaded: %s"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "New era! City borders expanded. Influence ring: %d×%d"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "No free workers!"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "Not enough coins for the upkeep (%d unpaid)! Grow the population or demolish a building/improvement."
+msgstr ""
+
+msgctxt "messages.text"
+msgid "Not enough coins in the treasury! Need %d, treasury has %d"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "Production mastery of %s: rank %d, +%s to quality"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "Research complete: %s"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "Road built!"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "Road to town \"%s\" built — trade available!"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "Scouting cancelled"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "Scouting complete! %s"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "Scouts sent... (%d coins paid from the treasury)"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "Territory expanded! (%d work spent)"
+msgstr ""
+
+msgctxt "messages.text"
+msgid "The celebration is over — the citizens return to their daily work."
+msgstr ""
+
+msgctxt "messages.text"
+msgid "The citizens celebrate! +50% production."
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
@@ -15620,6 +15767,10 @@ msgid "Automatically collects a poll tax from every citizen."
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
+msgid "Lets you set lawkeeper powers."
+msgstr ""
+
+msgctxt "technologies.unlock_effects.name"
 msgid "Mint: coins struck from copper, silver or gold pay a seigniorage"
 msgstr ""
 
@@ -16073,62 +16224,4 @@ msgstr ""
 
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
-msgstr ""
-
-msgid "Justice"
-msgstr ""
-
-msgid "Lawkeeper powers"
-msgstr ""
-
-msgid "Minimal"
-msgstr ""
-
-msgid "Limited"
-msgstr ""
-
-msgid "Ordinary"
-msgstr ""
-
-msgid "Extended"
-msgstr ""
-
-msgid "Unlimited"
-msgstr ""
-
-msgid "Lawkeeper efficiency"
-msgstr ""
-
-msgid "Order from lawkeepers"
-msgstr ""
-
-msgctxt "technologies.unlock_effects.name"
-msgid "Lets you set lawkeeper powers."
-msgstr ""
-
-msgid "Lawkeepers may intervene only when they witness an offense. Suspicion alone is not grounds for detention."
-msgstr ""
-
-msgid "Lawkeepers must present convincing evidence before detaining a suspect. This protects the innocent but slows investigations."
-msgstr ""
-
-msgid "Lawkeepers may detain suspects, question witnesses and rule on cases according to the law."
-msgstr ""
-
-msgid "Lawkeepers may search homes and detain people on suspicion alone. Residents fear unjust accusations."
-msgstr ""
-
-msgid "A lawkeeper may decide guilt, pass sentence and carry it out immediately. There is no right of appeal."
-msgstr ""
-
-msgid "Working lawkeepers"
-msgstr ""
-
-msgid "Happiness per lawkeeper"
-msgstr ""
-
-msgid "Happiness from powers"
-msgstr ""
-
-msgid "Without working lawkeepers, powers have no effect on public order or happiness."
 msgstr ""

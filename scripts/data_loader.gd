@@ -43,6 +43,8 @@ var specialization_config: Dictionary = {}
 # the code, in the order of the file.
 var challenges: Array = []
 var fame_groups: Array = []
+# The message types (data/messages.json): id -> the text, importance and icon of a HUD message.
+var message_types: Dictionary = {}
 # The diversity bonuses (data/bonuses.json): product group id -> tiers of varieties.
 var diversity_bonuses: Array = []
 
@@ -86,8 +88,8 @@ var removed_challenge_ids: Dictionary = {}
 # not need to know about localization — it still reads "name"/"description".
 # "full_name" is the name as a phrase of its own (a specialization is "Raw Materials
 # specialization" but "Specialization of the domestic market"), see
-# CityData.get_specialization_full_name.
-const DISPLAY_FIELDS := ["name", "description", "flavor", "effects", "full_name"]
+# CityData.get_specialization_full_name. "text" is the template of a message type.
+const DISPLAY_FIELDS := ["name", "description", "flavor", "effects", "full_name", "text"]
 
 # The dictionary fields where the player label is in the VALUE, and the key is a service
 # identifier (see _localize_display_fields).
@@ -166,6 +168,7 @@ const SOURCE_COLLECTIONS := [
     "quality_levels",
     "special_actions",
     "specializations",
+    "messages",
 ]
 
 # The collections of the raw data whose records may be drawn by several pictures. The names
@@ -378,6 +381,11 @@ func load_all_data(mod_dirs: Array = []):
     for challenge in merged_data.get("challenges", []):
         if challenge is Dictionary and not str(challenge.get("id", "")).is_empty():
             challenges.append(challenge)
+
+    message_types = {}
+    for message in merged_data.get("messages", []):
+        if message is Dictionary and not str(message.get("id", "")).is_empty():
+            message_types[str(message["id"])] = message
 
 # A group may name another group as "@<id>". The registry the game reads holds only concrete
 # products, so the lists are expanded once here and every consumer sees the same flat set. The

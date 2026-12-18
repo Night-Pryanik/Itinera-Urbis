@@ -11,7 +11,9 @@ enum MessageType { NORMAL, IMPORTANT }
 
 # Messages are shown as round icon buttons in a grid to the right of the HUD panel,
 # under the status bar. When the available width runs out, later buttons continue
-# on the next row. Every message gets its own button and timer.
+# on the next row. Every message gets its own button and timer. A type from
+# data/messages.json replaces the generic icon, so the event is recognizable
+# without opening the tooltip.
 const MESSAGE_ICON := "additional_info.png"
 const MESSAGE_ICON_PATH := "res://icons/additional_info.png"
 const BUTTON_SIZE := 64.0
@@ -134,15 +136,18 @@ func _fit_tray_height() -> void:
     _tray.offset_bottom = float(row_count) * BUTTON_SIZE \
             + float(maxi(0, row_count - 1)) * BUTTON_GAP
 
-func _message_icon_texture() -> Texture2D:
+func _message_icon_texture(icon_name: String = MESSAGE_ICON) -> Texture2D:
+    var name_to_load := icon_name if not icon_name.is_empty() else MESSAGE_ICON
     var tree := Engine.get_main_loop() as SceneTree
     if tree != null and tree.root != null:
         var registry := tree.root.get_node_or_null("IconRegistry")
         if registry != null and registry.has_method("get_texture"):
-            var tex: Texture2D = registry.get_texture(MESSAGE_ICON)
+            var tex: Texture2D = registry.get_texture(name_to_load)
             if tex != null:
                 return tex
-    return load(MESSAGE_ICON_PATH) as Texture2D
+    if name_to_load == MESSAGE_ICON:
+        return load(MESSAGE_ICON_PATH) as Texture2D
+    return null
 
 func _round_style(fill: Color, border: Color) -> StyleBoxFlat:
     var style := StyleBoxFlat.new()
@@ -163,7 +168,7 @@ func _apply_button_style(button: Button) -> void:
     button.add_theme_stylebox_override("pressed", _round_style(UI_THEME.color("control_pressed"), border))
     button.add_theme_stylebox_override("focus", _round_style(UI_THEME.color("control_bg"), UI_THEME.color("focus_border")))
 
-func _make_message_button(text: String) -> Button:
+func _make_message_button(text: String, icon_name: String) -> Button:
     var button := Button.new()
     button.name = "MessageButton"
     button.custom_minimum_size = Vector2(BUTTON_SIZE, BUTTON_SIZE)
@@ -173,7 +178,7 @@ func _make_message_button(text: String) -> Button:
 
     var icon := TextureRect.new()
     icon.name = "Icon"
-    icon.texture = _message_icon_texture()
+    icon.texture = _message_icon_texture(icon_name)
     icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
     icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
     icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -190,22 +195,53 @@ func _make_message_button(text: String) -> Button:
 func _target_x(index: int) -> float:
     return _target_position(index).x
 
-func show_message(text: String, type: MessageType = MessageType.NORMAL):
+func _game_data() -> Node:
+    var tree := Engine.get_main_loop() as SceneTree
+    if tree != null and tree.root != null:
+        return tree.root.get_node_or_null("GameData")
+    return null
+
+# The ordinary calls keep working: without a type id the message keeps the generic icon.
+# A typed call carries the id into the icon lookup and into the journal record.
+func show_message(text: String, type: MessageType = MessageType.NORMAL,
+        type_id: String = "", context: Dictionary = {}):
+    if text.strip_edges().is_empty():
+        return
+    var icon_name := MESSAGE_ICON
+    var gd := _game_data()
+    if gd != null and not type_id.is_empty() and gd.has_method("message_icon"):
+        var resolved := str(gd.message_icon(type_id, context))
+        if not resolved.is_empty():
+            icon_name = resolved
     # Only the important messages are worth keeping: the ordinary ones report routine
     # actions (a road built, a road cancelled) and would bury the journal under noise.
     if type == MessageType.IMPORTANT and journal != null:
-        journal.add_message(text)
+        journal.add_message(text, type_id, icon_name)
     _build_tray()
     if _tray == null:
         return
-    var button := _make_message_button(text)
+    var button := _make_message_button(text, icon_name)
     _tray.add_child(button)
-    var index := _messages.size()
-    var entry := {"button": button, "text": text, "age": 0.0, "tween": null, "blink_tween": null}
+    var entry := {
+        "button": button, "text": text, "type_id": type_id,
+        "age": 0.0, "tween": null, "blink_tween": null,
+    }
     button.gui_input.connect(_on_message_button_gui_input.bind(entry))
     _messages.append(entry)
     _relayout(false)
     _update_blink(entry)
+
+# A caller that wants the registry to own the text and the importance uses this entry point.
+# The template is already localized by the data loader; args only substitute the numbers.
+func show_message_type(type_id: String, args: Array = [], context: Dictionary = {}) -> void:
+    var gd := _game_data()
+    if gd == null or not gd.has_method("message_text"):
+        return
+    var text := str(gd.message_text(type_id, args))
+    if text.is_empty():
+        return
+    var importance: int = int(gd.message_importance(type_id))
+    show_message(text, importance, type_id, context)
 
 func _on_message_button_gui_input(event: InputEvent, entry: Dictionary) -> void:
     if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
@@ -228,6 +264,12 @@ func get_message_texts() -> Array:
     for entry in _messages:
         texts.append(str(entry["text"]))
     return texts
+
+func get_message_type_ids() -> Array:
+    var ids: Array = []
+    for entry in _messages:
+        ids.append(str(entry.get("type_id", "")))
+    return ids
 
 # Whether the point lies on the row of message buttons (including the gaps between
 # them). The map handler asks this so that the map under the buttons does not react
