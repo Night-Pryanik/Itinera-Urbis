@@ -16363,12 +16363,6 @@ msgstr "Математические рассуждения и системат�
 msgid "Education"
 msgstr "Образование"
 
-msgid "Education output"
-msgstr "Выработка образования"
-
-msgid "Each point adds %s%% to productivity in the listed professions. Teaching is not boosted."
-msgstr "Каждая единица повышает производительность указанных профессий на %s%%. На само обучение бонус не действует."
-
 msgid "Schools (%d)"
 msgstr "Школы (%d)"
 
@@ -16387,8 +16381,50 @@ msgstr "Профессия"
 msgid "Bonus"
 msgstr "Бонус"
 
-msgid "All professions except teachers"
-msgstr "Все профессии, кроме учителей"
-
 msgid "Research Schools to unlock education."
 msgstr "Изучите технологию «Школы», чтобы открыть образование."
+
+msgid "Only active workplaces count. Vacant or idle workplaces add no professions."
+msgstr "Учитываются только работающие жители. Пустые и простаивающие здания и улучшения не дают бонуса."
+
+msgid "More professions raise teaching capacity and the ceiling. More workers share that capacity."
+msgstr "Разные профессии повышают мощность обучения и предел бонуса. Мощность делится между работниками отрасли."
+
+msgid "Forecast: one new teacher without writing sets. Each school also adds %s general bonus."
+msgstr "Прогноз: новый учитель без письменных наборов. Каждое здание школы дополнительно даёт %s к общему бонусу."
+
+msgid "General education: %s"
+msgstr "Общее образование: %s"
+
+msgid "With one more general school"
+msgstr "С ещё одной общеобразовательной школой"
+
+msgid "Specialized bonuses (excluding general education)"
+msgstr "Бонусы направлений (без общего образования)"
+
+msgid "Curriculum"
+msgstr "Направление"
+
+msgid "Teachers"
+msgstr "Учителей"
+
+msgid "+1 school"
+msgstr "+1 школа"
+
+msgid "Teaching capacity: %s → %s"
+msgstr "Мощность обучения: %s → %s"
+
+msgid "Worker load: %s"
+msgstr "Нагрузка от работников: %s"
+
+msgid "Gain: %s percentage points"
+msgstr "Прирост: %s п. п."
+
+msgid "No active workers in this field."
+msgstr "По этому направлению пока никто не работает."
+
+msgid "Teacher efficiency from diversity: %s%%"
+msgstr "Эффективность учителя с учётом разнообразия: %s%%"
+
+msgid "If the new teacher uses writing sets: %s"
+msgstr "Если новый учитель использует письменные наборы: %s"

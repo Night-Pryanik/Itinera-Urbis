@@ -16365,12 +16365,6 @@ msgstr ""
 msgid "Education"
 msgstr ""
 
-msgid "Education output"
-msgstr ""
-
-msgid "Each point adds %s%% to productivity in the listed professions. Teaching is not boosted."
-msgstr ""
-
 msgid "Schools (%d)"
 msgstr ""
 
@@ -16389,8 +16383,50 @@ msgstr ""
 msgid "Bonus"
 msgstr ""
 
-msgid "All professions except teachers"
+msgid "Research Schools to unlock education."
 msgstr ""
 
-msgid "Research Schools to unlock education."
+msgid "Only active workplaces count. Vacant or idle workplaces add no professions."
+msgstr ""
+
+msgid "More professions raise teaching capacity and the ceiling. More workers share that capacity."
+msgstr ""
+
+msgid "Forecast: one new teacher without writing sets. Each school also adds %s general bonus."
+msgstr ""
+
+msgid "General education: %s"
+msgstr ""
+
+msgid "With one more general school"
+msgstr ""
+
+msgid "Specialized bonuses (excluding general education)"
+msgstr ""
+
+msgid "Curriculum"
+msgstr ""
+
+msgid "Teachers"
+msgstr ""
+
+msgid "+1 school"
+msgstr ""
+
+msgid "Teaching capacity: %s → %s"
+msgstr ""
+
+msgid "Worker load: %s"
+msgstr ""
+
+msgid "Gain: %s percentage points"
+msgstr ""
+
+msgid "No active workers in this field."
+msgstr ""
+
+msgid "Teacher efficiency from diversity: %s%%"
+msgstr ""
+
+msgid "If the new teacher uses writing sets: %s"
 msgstr ""

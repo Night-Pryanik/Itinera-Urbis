@@ -654,11 +654,7 @@ func _education_percent(value: float) -> String:
 func _update_education() -> void:
     if active_section != "education" or not is_instance_valid(education_list):
         return
-    var counts := CityData.get_townsfolk_professions_count()
-    if is_instance_valid(worker_manager):
-        var outdoor: Dictionary = worker_manager.count_workers_by_profession()
-        for prof in outdoor:
-            counts[prof] = int(counts.get(prof, 0)) + int(outdoor[prof])
+    var counts := CityData.education_workers
     var state := [CityData.education, counts, CityData.unlocked_technologies.duplicate(), TranslationServer.get_locale()]
     if education_state == state:
         return
@@ -668,28 +664,55 @@ func _update_education() -> void:
     if not CityData.is_tech_unlocked("professional_schools"):
         education_list.add_child(_culture_group_header(tr("Research Schools to unlock education.")))
         return
-    education_list.add_child(_culture_group_header(tr("Each point adds %s%% to productivity in the listed professions. Teaching is not boosted.") % _format_flow_rate(CityData.education_unit_bonus() * 100.0)))
-    education_list.add_child(_culture_group_header(tr("Education output"), true))
-    var output := _education_grid(2)
+    education_list.add_child(_culture_group_header(tr("Only active workplaces count. Vacant or idle workplaces add no professions.")))
+    education_list.add_child(_culture_group_header(tr("More professions raise teaching capacity and the ceiling. More workers share that capacity.")))
+    var passive := float(GameData.get_building_additional_yield("school").get("general_education", 0))
+    education_list.add_child(_culture_group_header(tr("Forecast: one new teacher without writing sets. Each school also adds %s general bonus.") % _education_percent(passive * CityData.education_unit_bonus())))
+    var general: Dictionary = CityData.education.get("general_education", {})
+    education_list.add_child(_culture_group_header(tr("General education: %s") % _education_percent(float(general.get("bonus", 0))), true))
+    var summary := _education_grid(2)
+    _education_cell(summary, tr("Schools (%d)") % int(general.get("schools", 0)))
+    _education_cell(summary, _format_flow_rate(float(general.get("passive", 0))))
+    _education_cell(summary, tr("Teachers (%d)") % int(general.get("teachers", 0)))
+    _education_cell(summary, _format_flow_rate(float(general.get("taught", 0))))
+    _education_cell(summary, tr("With one more general school"))
+    _education_cell(summary, _education_percent(float(CityData.education_effect("general_education", passive + CityData.school_yield("general_education")).bonus)))
+    education_list.add_child(_culture_group_header(tr("Specialized bonuses (excluding general education)"), true))
+    var supplies: Dictionary = GameData.get_profession_consumption_summary("teacher", "school").get("writing_set", {})
+    var supplied_multiplier := 1.0 + float(supplies.get("production_bonus", 0.0))
+    var output := _education_grid(7)
+    output.add_theme_constant_override("h_separation", 16)
+    for caption in [tr("Curriculum"), tr("Teachers"), tr("Professions"), tr("Workers"), tr("Ceiling"), tr("Current"), tr("+1 school")]:
+        _education_cell(output, caption, "", true)
     for pid in GameData.education_types:
-        if not CityData.is_tech_unlocked(GameData.products[pid].unlock_tech):
+        var targets: Array = GameData.education_types[pid]
+        if "all" in targets or not CityData.is_tech_unlocked(GameData.products[pid].unlock_tech):
             continue
-        var names := PackedStringArray()
-        for target in GameData.education_types[pid]:
-            names.append(tr("All professions except teachers") if target == "all" else GameData.get_profession_name(target))
+        var current := CityData.education_effect(pid)
+        var extra := CityData.school_yield(pid)
+        var forecast := CityData.education_effect(pid, extra)
+        var supplied := CityData.education_effect(pid, extra * supplied_multiplier)
         var lines := PackedStringArray()
+        lines.append(tr("Teacher efficiency from diversity: %s%%") % _format_flow_rate(current.efficiency * 100.0))
+        lines.append(tr("Teaching capacity: %s → %s") % [_format_flow_rate(current.capacity), _format_flow_rate(forecast.capacity)])
+        lines.append(tr("Worker load: %s") % _format_flow_rate(current.load))
+        lines.append(tr("Gain: %s percentage points") % _format_flow_rate((forecast.bonus - current.bonus) * 100.0))
+        lines.append(tr("If the new teacher uses writing sets: %s") % _education_percent(supplied.bonus))
+        if current.workers == 0:
+            lines.append(tr("No active workers in this field."))
+        var names := PackedStringArray()
+        for target in targets:
+            names.append("%s: %d" % [GameData.get_profession_name(target), int(counts.get(target, 0))])
         for i in range(0, names.size(), 3):
-            lines.append(", ".join(names.slice(i, mini(i + 3, names.size()))))
+            lines.append(" · ".join(names.slice(i, mini(i + 3, names.size()))))
         var hint := "\n".join(lines)
         _education_cell(output, GameData.format_resource_name(pid), hint)
-        _education_cell(output, _format_flow_rate(CityData.education_points(pid)), hint, true)
-        var row: Dictionary = CityData.education.get(pid, {})
-        if row.get("schools", 0) > 0:
-            _education_cell(output, "    • " + tr("Schools (%d)") % row.schools)
-            _education_cell(output, "+" + _format_flow_rate(row.passive))
-        if row.get("teachers", 0) > 0:
-            _education_cell(output, "    • " + tr("Teachers (%d)") % row.teachers)
-            _education_cell(output, "+" + _format_flow_rate(row.taught))
+        _education_cell(output, str(int(CityData.education.get(pid, {}).get("teachers", 0))), hint)
+        _education_cell(output, "%d/%d" % [current.professions, targets.size()], hint)
+        _education_cell(output, str(current.workers), hint)
+        _education_cell(output, _education_percent(current.ceiling), hint)
+        _education_cell(output, _education_percent(current.bonus), hint)
+        _education_cell(output, _education_percent(forecast.bonus), hint, true)
     education_list.add_child(HSeparator.new())
     education_list.add_child(_culture_group_header(tr("Productivity by profession"), true))
     var table := _education_grid(3)

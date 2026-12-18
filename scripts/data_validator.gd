@@ -709,6 +709,10 @@ const GAME_BALANCE_BLOCKS := {
     "city": {
         "base_tax_per_citizen": LEAF,
         "law_cooldown_sec": LEAF,
+        "education_base_ceiling": LEAF,
+        "education_ceiling_per_profession": LEAF,
+        "education_teacher_per_profession": LEAF,
+        "education_load_per_worker": LEAF,
         "education_productivity_per_unit": LEAF,
         "lawkeeper_powers_efficiency_step": LEAF,
         "lawkeeper_powers_happiness_step": LEAF,

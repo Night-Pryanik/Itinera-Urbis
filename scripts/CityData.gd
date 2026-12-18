@@ -808,6 +808,7 @@ func setup():
     crime_loss_remainders.clear()
     public_order_building_income = 0.0
     education = {}
+    education_workers = {}
     working_lawkeepers = 0
     public_order_worker_income = 0.0
     entertainment_amount = 0.0
@@ -2317,6 +2318,38 @@ func reset_slot_progress(b_index: int, slot_idx: int) -> void:
 
 # One snapshot per simulation step, shared by map and city producers. Never stockpiled.
 var education: Dictionary = {}
+var education_workers: Dictionary = {}
+
+func count_education_worker(counts: Dictionary, profession: String) -> void:
+    if not profession.is_empty():
+        counts[profession] = int(counts.get(profession, 0)) + 1
+
+# Marginal forecast and production use the same curve. Extra points describe a
+# new teacher before the diversity multiplier, not a change to the workforce.
+func education_effect(pid: String, extra_points := 0.0) -> Dictionary:
+    var targets: Array = GameData.education_types.get(pid, [])
+    var points := education_points(pid) + extra_points
+    if "all" in targets:
+        return {"bonus": points * education_unit_bonus(), "capacity": points}
+    var professions := 0
+    var workers := 0
+    for prof in targets:
+        var count := int(education_workers.get(prof, 0))
+        if count > 0:
+            professions += 1
+            workers += count
+    var diversity := maxi(0, professions - 1)
+    var balance: Dictionary = GameData.game_balance
+    var ceiling := float(balance.get("education_base_ceiling", 0.3)) + diversity * float(balance.get("education_ceiling_per_profession", 0.1))
+    var efficiency := 1.0 + diversity * float(balance.get("education_teacher_per_profession", 0.2))
+    var capacity := points * efficiency
+    var load_points := workers * float(balance.get("education_load_per_worker", 5.0))
+    var bonus := 0.0
+    if workers > 0 and capacity > 0:
+        bonus = ceiling * capacity / (capacity + load_points)
+    return {"professions": professions, "workers": workers, "ceiling": ceiling if workers > 0 else 0.0,
+            "capacity": capacity, "load": load_points, "efficiency": efficiency, "bonus": bonus}
+
 
 func _record_education(snapshot: Dictionary, yields: Dictionary, taught: bool, multiplier := 1.0) -> void:
     for pid in yields:
@@ -2332,6 +2365,12 @@ func education_points(pid: String) -> float:
     var row: Dictionary = education.get(pid, {})
     return float(row.get("passive", 0)) + float(row.get("taught", 0))
 
+func school_yield(pid: String) -> float:
+    for craft in GameData.crafts:
+        if "school" in craft.get("produced_in", []) and craft.get("display_result", {}).has(pid):
+            return float(craft.display_result[pid])
+    return 0.0
+
 func education_unit_bonus() -> float:
     return float(GameData.game_balance.get("education_productivity_per_unit", 0.01))
 
@@ -2339,21 +2378,24 @@ func education_bonus(profession: String, only_type := "") -> float:
     # Teaching must never amplify its own output, even through another curriculum.
     if profession in ["", "all", "teacher"]:
         return 0.0
-    var points := 0.0
+    if int(education_workers.get(profession, 0)) == 0:
+        return 0.0
+    var total := 0.0
     for pid in education:
         if not only_type.is_empty() and pid != only_type:
             continue
         var targets: Array = GameData.education_types.get(pid, [])
         if "all" in targets or profession in targets:
-            points += education_points(pid)
-    return points * education_unit_bonus()
+            total += float(education[pid].get("bonus", 0.0))
+    return total
 
 func _append_education_modifier(rows: Array, profession: String) -> void:
     var bonus := education_bonus(profession)
     if bonus > 0:
         rows.append({"label": tr("Education") + ": " + format_signed_percent(bonus), "multiplier": 1.0 + bonus})
 
-func do_tick():
+func do_tick(outdoor_workers: Dictionary = {}):
+    var active_workers := outdoor_workers.duplicate()
     if Engine.is_editor_hint():
         return
 
@@ -2450,6 +2492,7 @@ func do_tick():
         # for the write-off and affects the choice of the quality inside the "@"-group.
         var priority = bld.get("quality_priority", GameData.get_quality_priority_default())
 
+        var worker_counted := false
         for slot_idx in range(slots.size()):
             var recipe_id = slots[slot_idx]
             if recipe_id == "" or recipe_id == "empty":
@@ -2580,7 +2623,11 @@ func do_tick():
             var recipe_data := GameData.get_craft(recipe_id)
             var recipe_yield: Dictionary = recipe_data.get("display_result", {})
 
-            if not recipe_yield.is_empty() and tick_res.get("missing", []).is_empty() and is_craft_available(recipe_data):
+            # A staffed science slot still produces its fixed yield without writing media.
+            if (recipe_id == "science" or tick_res.get("missing", []).is_empty()) and is_craft_available(recipe_data):
+                if not worker_counted:
+                    count_education_worker(active_workers, GameData.get_profession_for_building(str(bld.id)))
+                    worker_counted = true
                 _record_education(next_education, recipe_yield, true, prof_multiplier)
             if recipe_yield.has("public_order") and tick_res.get("missing", []).is_empty():
                 worker_order += float(recipe_yield["public_order"]) * prof_multiplier * (1.0 + education_bonus("lawkeeper"))
@@ -2706,6 +2753,9 @@ func do_tick():
     # Publish the complete flow together; workshop order must not affect the penalty.
     public_order_building_income = building_order
     education = next_education
+    education_workers = active_workers
+    for pid in education:
+        education[pid].bonus = education_effect(pid).bonus
     working_lawkeepers = lawkeeper_count
     public_order_worker_income = worker_order
     # The happiness of the city, converted from its sources (entertainment today). It runs
