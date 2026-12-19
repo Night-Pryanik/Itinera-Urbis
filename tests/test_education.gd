@@ -56,7 +56,7 @@ func _run() -> void:
     city.total_population = 40
     city.idle_population = 39
     city.do_tick({"farmer": 1})
-    check(is_equal_approx(city.education_bonus("farmer"), 0.00575), "Idle residents count toward general demand")
+    check(is_equal_approx(city.education_bonus("farmer"), 0.10 * 11.0 / 40.0), "Idle residents count toward general demand")
     check(is_equal_approx(city.education_effect(general, 11).bonus, 0.055), "Forecast includes the new building and teacher")
     city.add_to_storage("writing_set", 30)
     city.do_tick()
