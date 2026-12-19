@@ -2330,7 +2330,10 @@ func education_effect(pid: String, extra_points := 0.0) -> Dictionary:
     var targets: Array = GameData.education_types.get(pid, [])
     var points := education_points(pid) + extra_points
     if "all" in targets:
-        return {"bonus": points * education_unit_bonus(), "capacity": points}
+        # One point covers one resident, including residents without a job.
+        var coverage := clampf(points / total_population, 0.0, 1.0) if total_population > 0 else 0.0
+        var maximum := float(GameData.game_balance.get("general_education_max_bonus", 0.1))
+        return {"bonus": maximum * coverage, "capacity": points, "coverage": coverage, "ceiling": maximum}
     var professions := 0
     var workers := 0
     for prof in targets:
@@ -2370,9 +2373,6 @@ func school_yield(pid: String) -> float:
         if "school" in craft.get("produced_in", []) and craft.get("display_result", {}).has(pid):
             return float(craft.display_result[pid])
     return 0.0
-
-func education_unit_bonus() -> float:
-    return float(GameData.game_balance.get("education_productivity_per_unit", 0.01))
 
 func education_bonus(profession: String, only_type := "") -> float:
     # Teaching must never amplify its own output, even through another curriculum.
@@ -2754,8 +2754,6 @@ func do_tick(outdoor_workers: Dictionary = {}):
     public_order_building_income = building_order
     education = next_education
     education_workers = active_workers
-    for pid in education:
-        education[pid].bonus = education_effect(pid).bonus
     working_lawkeepers = lawkeeper_count
     public_order_worker_income = worker_order
     # The happiness of the city, converted from its sources (entertainment today). It runs
@@ -2771,6 +2769,8 @@ func do_tick(outdoor_workers: Dictionary = {}):
     collect_taxes()
     tick_maintenance()
     _check_population_change()
+    for pid in education:
+        education[pid].bonus = education_effect(pid).bonus
     _cancel_celebration_if_lawless()
     emit_signal("city_updated")
 
