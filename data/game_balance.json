@@ -34,7 +34,7 @@
       "education_ceiling_per_profession": 0.1,
       "education_teacher_per_profession": 0.2,
       "education_load_per_worker": 5.0,
-      "education_productivity_per_unit": 0.01,
+      "general_education_max_bonus": 0.1,
       "lawkeeper_powers_efficiency_step": 0.2,
       "lawkeeper_powers_happiness_step": 0.4,
       "tax_neutral_percent": 20,

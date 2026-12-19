@@ -655,7 +655,7 @@ func _update_education() -> void:
     if active_section != "education" or not is_instance_valid(education_list):
         return
     var counts := CityData.education_workers
-    var state := [CityData.education, counts, CityData.unlocked_technologies.duplicate(), TranslationServer.get_locale()]
+    var state := [CityData.education, CityData.total_population, counts, CityData.unlocked_technologies.duplicate(), TranslationServer.get_locale()]
     if education_state == state:
         return
     education_state = state
@@ -664,20 +664,33 @@ func _update_education() -> void:
     if not CityData.is_tech_unlocked("professional_schools"):
         education_list.add_child(_culture_group_header(tr("Research Schools to unlock education.")))
         return
-    education_list.add_child(_culture_group_header(tr("Only active workplaces count. Vacant or idle workplaces add no professions.")))
-    education_list.add_child(_culture_group_header(tr("More professions raise teaching capacity and the ceiling. More workers share that capacity.")))
     var passive := float(GameData.get_building_additional_yield("school").get("general_education", 0))
-    education_list.add_child(_culture_group_header(tr("Forecast: one new teacher without writing sets. Each school also adds %s general bonus.") % _education_percent(passive * CityData.education_unit_bonus())))
+    var effect := CityData.education_effect("general_education")
+    var forecast_general := CityData.education_effect("general_education", passive + CityData.school_yield("general_education"))
     var general: Dictionary = CityData.education.get("general_education", {})
-    education_list.add_child(_culture_group_header(tr("General education: %s") % _education_percent(float(general.get("bonus", 0))), true))
+    education_list.add_child(_culture_group_header(tr("General education: %s") % _education_percent(effect.bonus), true))
+    education_list.add_child(_culture_group_header(tr("Each point covers one resident, including those without a job.")))
+    education_list.add_child(_culture_group_header(tr("Forecast: one new teacher without writing sets. Each new school adds %s general capacity.") % _format_flow_rate(passive)))
     var summary := _education_grid(2)
+    _education_cell(summary, tr("Total population"))
+    _education_cell(summary, str(CityData.total_population))
     _education_cell(summary, tr("Schools (%d)") % int(general.get("schools", 0)))
     _education_cell(summary, _format_flow_rate(float(general.get("passive", 0))))
     _education_cell(summary, tr("Teachers (%d)") % int(general.get("teachers", 0)))
     _education_cell(summary, _format_flow_rate(float(general.get("taught", 0))))
+    _education_cell(summary, tr("Teaching capacity"))
+    _education_cell(summary, _format_flow_rate(effect.capacity))
+    _education_cell(summary, tr("Population covered"))
+    _education_cell(summary, _format_flow_rate(effect.coverage * 100.0) + "%")
+    _education_cell(summary, tr("Maximum bonus"))
+    _education_cell(summary, _education_percent(effect.ceiling))
+    _education_cell(summary, tr("Current bonus"))
+    _education_cell(summary, _education_percent(effect.bonus), "", true)
     _education_cell(summary, tr("With one more general school"))
-    _education_cell(summary, _education_percent(float(CityData.education_effect("general_education", passive + CityData.school_yield("general_education")).bonus)))
+    _education_cell(summary, _education_percent(forecast_general.bonus))
     education_list.add_child(_culture_group_header(tr("Specialized bonuses (excluding general education)"), true))
+    education_list.add_child(_culture_group_header(tr("Only active workplaces count. Vacant or idle workplaces add no professions.")))
+    education_list.add_child(_culture_group_header(tr("More professions raise teaching capacity and the ceiling. More workers share that capacity.")))
     var supplies: Dictionary = GameData.get_profession_consumption_summary("teacher", "school").get("writing_set", {})
     var supplied_multiplier := 1.0 + float(supplies.get("production_bonus", 0.0))
     var output := _education_grid(7)

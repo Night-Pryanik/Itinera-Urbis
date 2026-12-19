@@ -713,7 +713,7 @@ const GAME_BALANCE_BLOCKS := {
         "education_ceiling_per_profession": LEAF,
         "education_teacher_per_profession": LEAF,
         "education_load_per_worker": LEAF,
-        "education_productivity_per_unit": LEAF,
+        "general_education_max_bonus": LEAF,
         "lawkeeper_powers_efficiency_step": LEAF,
         "lawkeeper_powers_happiness_step": LEAF,
         "tax_neutral_percent": LEAF,

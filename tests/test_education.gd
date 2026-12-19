@@ -48,10 +48,20 @@ func _run() -> void:
         city.do_tick({"farmer": 1})
         check(city.education_points("general_education") == 11, "No education accumulation or feedback")
     check(city.education_bonus("teacher") == 0, "Teaching cannot amplify itself")
-    check(is_equal_approx(city.get_improvement_production_multiplier("farm", false), farm_base * 1.11), "Map production")
+    check(is_equal_approx(city.get_improvement_production_multiplier("farm", false), farm_base * 1.10), "Map production")
+    var general := "general_education"
+    check(is_equal_approx(city.education_effect(general, 1000).bonus, 0.10), "Surplus cannot exceed the ceiling")
+    city.total_population = 0
+    check(city.education_effect(general).bonus == 0, "No bonus in an empty city")
+    city.total_population = 40
+    city.idle_population = 39
+    city.do_tick({"farmer": 1})
+    check(is_equal_approx(city.education_bonus("farmer"), 0.00575), "Idle residents count toward general demand")
+    check(is_equal_approx(city.education_effect(general, 11).bonus, 0.055), "Forecast includes the new building and teacher")
     city.add_to_storage("writing_set", 30)
     city.do_tick()
     check(city.education_points("general_education") == 13, "Only taught output gains 20%")
+    check(is_equal_approx(city.education_effect(general).bonus, 0.0325), "Writing sets increase coverage")
     check(city.get_storage_amount("writing_set") == 29, "Standard professional consumption")
     city.remove_from_storage("writing_set", city.get_storage_amount("writing_set"))
     city.city_built_buildings = [{"id": "school", "slots": ["labor_school"]},
@@ -60,8 +70,8 @@ func _run() -> void:
     city.do_tick()
     check(city.education_bonus("mason") == 0.0, "Idle professions receive no bonus")
     city.do_tick({"mason": 1, "farmer": 10})
-    check(is_equal_approx(city.education_bonus("mason"), 0.52), "Two overlapping curricula plus passive output")
-    check(is_equal_approx(city.education_bonus("farmer"), 0.02), "Only the passive bonus reaches farmers")
+    check(is_equal_approx(city.education_bonus("mason"), 0.505), "Two overlapping curricula plus passive output")
+    check(is_equal_approx(city.education_bonus("farmer"), 0.005), "Only the passive bonus reaches farmers")
     var field := "agricultural_education"
     var extra: float = city.school_yield(field)
     check(is_equal_approx(city.education_effect(field, extra).bonus, 0.10), "Forecast before first school")

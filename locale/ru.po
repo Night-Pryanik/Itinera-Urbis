@@ -16390,8 +16390,6 @@ msgstr "Учитываются только работающие жители. �
 msgid "More professions raise teaching capacity and the ceiling. More workers share that capacity."
 msgstr "Разные профессии повышают мощность обучения и предел бонуса. Мощность делится между работниками отрасли."
 
-msgid "Forecast: one new teacher without writing sets. Each school also adds %s general bonus."
-msgstr "Прогноз: новый учитель без письменных наборов. Каждое здание школы дополнительно даёт %s к общему бонусу."
 
 msgid "General education: %s"
 msgstr "Общее образование: %s"
@@ -16428,3 +16426,24 @@ msgstr "Эффективность учителя с учётом разнооб
 
 msgid "If the new teacher uses writing sets: %s"
 msgstr "Если новый учитель использует письменные наборы: %s"
+
+msgid "Each point covers one resident, including those without a job."
+msgstr "Одна единица образования обеспечивает обучение одного жителя, в том числе безработного."
+
+msgid "Forecast: one new teacher without writing sets. Each new school adds %s general capacity."
+msgstr "Прогноз: новый учитель без письменных наборов. Каждая школа дополнительно даёт %s ед. общего образования."
+
+msgid "Total population"
+msgstr "Население города"
+
+msgid "Teaching capacity"
+msgstr "Образовательная мощность"
+
+msgid "Population covered"
+msgstr "Обеспеченность образованием"
+
+msgid "Maximum bonus"
+msgstr "Максимальный бонус"
+
+msgid "Current bonus"
+msgstr "Текущий бонус"
