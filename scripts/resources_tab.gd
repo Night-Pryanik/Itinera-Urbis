@@ -655,7 +655,7 @@ func _update_education() -> void:
     if active_section != "education" or not is_instance_valid(education_list):
         return
     var counts := CityData.education_workers
-    var state := [CityData.education, CityData.total_population, counts, CityData.unlocked_technologies.duplicate(), TranslationServer.get_locale()]
+    var state := [CityData.education, CityData.total_population, counts, CityData.enacted_laws.duplicate(), CityData.unlocked_technologies.duplicate(), TranslationServer.get_locale()]
     if education_state == state:
         return
     education_state = state
@@ -664,6 +664,21 @@ func _update_education() -> void:
     if not CityData.is_tech_unlocked("professional_schools"):
         education_list.add_child(_culture_group_header(tr("Research Schools to unlock education.")))
         return
+    var budget := CityData.education_budget()
+    var laws := _education_grid(2)
+    for id in ["education_access", "tuition"]:
+        var law: Dictionary = CityData.LAWS[id]
+        _education_cell(laws, tr(law.name))
+        _education_cell(laws, tr(law.options[CityData.law_value(id)]))
+    _education_cell(laws, tr("Maximum reach"))
+    _education_cell(laws, _format_flow_rate(budget.reach * 100) + "%")
+    _education_cell(laws, tr("Students"))
+    _education_cell(laws, _format_flow_rate(budget.students))
+    _education_cell(laws, tr("School upkeep per second"))
+    _education_cell(laws, _format_flow_rate(budget.upkeep))
+    _education_cell(laws, tr("Teaching expenses per second"))
+    _education_cell(laws, _format_flow_rate(budget.teaching))
+    education_list.add_child(_culture_group_header(tr("Students are counted per course. Passive education has no tuition or scholarships.")))
     var passive := float(GameData.get_building_additional_yield("school").get("general_education", 0))
     var effect := CityData.education_effect("general_education")
     var forecast_general := CityData.education_effect("general_education", passive + CityData.school_yield("general_education"))
@@ -678,12 +693,14 @@ func _update_education() -> void:
     _education_cell(summary, _format_flow_rate(float(general.get("passive", 0))))
     _education_cell(summary, tr("Teachers (%d)") % int(general.get("teachers", 0)))
     _education_cell(summary, _format_flow_rate(float(general.get("taught", 0))))
+    _education_cell(summary, tr("Students"))
+    _education_cell(summary, _format_flow_rate(effect.students))
     _education_cell(summary, tr("Teaching capacity"))
     _education_cell(summary, _format_flow_rate(effect.capacity))
     _education_cell(summary, tr("Population covered"))
     _education_cell(summary, _format_flow_rate(effect.coverage * 100.0) + "%")
     _education_cell(summary, tr("Maximum bonus"))
-    _education_cell(summary, _education_percent(effect.ceiling))
+    _education_cell(summary, _education_percent(effect.ceiling * budget.reach))
     _education_cell(summary, tr("Current bonus"))
     _education_cell(summary, _education_percent(effect.bonus), "", true)
     _education_cell(summary, tr("With one more general school"))
@@ -693,9 +710,9 @@ func _update_education() -> void:
     education_list.add_child(_culture_group_header(tr("More professions raise teaching capacity and the ceiling. More workers share that capacity.")))
     var supplies: Dictionary = GameData.get_profession_consumption_summary("teacher", "school").get("writing_set", {})
     var supplied_multiplier := 1.0 + float(supplies.get("production_bonus", 0.0))
-    var output := _education_grid(7)
+    var output := _education_grid(8)
     output.add_theme_constant_override("h_separation", 16)
-    for caption in [tr("Curriculum"), tr("Teachers"), tr("Professions"), tr("Workers"), tr("Ceiling"), tr("Current"), tr("+1 school")]:
+    for caption in [tr("Curriculum"), tr("Teachers"), tr("Professions"), tr("Workers"), tr("Students"), tr("Ceiling"), tr("Current"), tr("+1 school")]:
         _education_cell(output, caption, "", true)
     for pid in GameData.education_types:
         var targets: Array = GameData.education_types[pid]
@@ -723,7 +740,8 @@ func _update_education() -> void:
         _education_cell(output, str(int(CityData.education.get(pid, {}).get("teachers", 0))), hint)
         _education_cell(output, "%d/%d" % [current.professions, targets.size()], hint)
         _education_cell(output, str(current.workers), hint)
-        _education_cell(output, _education_percent(current.ceiling), hint)
+        _education_cell(output, _format_flow_rate(current.students), hint)
+        _education_cell(output, _education_percent(current.ceiling * budget.reach), hint)
         _education_cell(output, _education_percent(current.bonus), hint)
         _education_cell(output, _education_percent(forecast.bonus), hint, true)
     education_list.add_child(HSeparator.new())
