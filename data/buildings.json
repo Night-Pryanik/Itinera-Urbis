@@ -1054,7 +1054,7 @@
       "description": "Provides 1 point of [ref:products:general_education|general education]. Assign a [ref:professions:teacher|teacher] to train all workers or focus on a group of professions.",
       "flavor": "At dawn the pupils trace letters. By noon they are measuring plots and counting sacks of grain.",
       "work_cost": 60,
-      "maintenance_cost": 2.0,
+      "maintenance_cost": 50.0,
       "additional_cost": [
         {
           "planks": 100

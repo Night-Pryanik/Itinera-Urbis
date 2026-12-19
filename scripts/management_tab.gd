@@ -134,7 +134,13 @@ func _editor(id: String, law: Dictionary) -> void:
         "choice":
             var options := OptionButton.new()
             for key in law.options:
-                options.add_item(tr(law.options[key]))
+                var required := CityData.law_option_tech(id, key)
+                var locked := not required.is_empty() and not CityData.is_tech_unlocked(required)
+                var caption := tr(law.options[key])
+                if locked:
+                    caption += " — " + tr("Requires research: %s") % CityData.get_tech_name(required)
+                options.add_item(caption)
+                options.set_item_disabled(options.item_count - 1, locked)
                 if key == initial:
                     options.select(options.item_count - 1)
             options.item_selected.connect(func(index: int): _draft(law.options.keys()[index], id))
@@ -175,6 +181,12 @@ func _editor(id: String, law: Dictionary) -> void:
         captions = [tr("Lawkeeper powers"), tr("Lawkeeper efficiency"), tr("Happiness per lawkeeper"),
                 tr("Working lawkeepers"), tr("Order from lawkeepers"), tr("Happiness from powers"),
                 tr("Happiness per second"), tr("Public Order"), tr("Crime losses on income")]
+    elif law.category == "education":
+        captions = [tr(law.name), tr("Maximum reach"), tr("Students"), tr("School upkeep rate"),
+                tr("Cost per student per second"), tr("School upkeep per second"), tr("Teaching expenses per second"),
+                tr("Total education expenses per second"), tr("Happiness from scholarships")]
+        for pid in _education_fields():
+            captions.append(GameData.format_resource_name(pid))
     for caption in captions:
         var metric := HBoxContainer.new()
         metric.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -251,10 +263,30 @@ func _preview(id: String) -> void:
         editor.warning.text = CityData.crime_description(-1, editor.value)
         if CityData.working_lawkeepers == 0:
             editor.warning.text = (tr("Without working lawkeepers, powers have no effect on public order or happiness.") + "\n" + editor.warning.text).strip_edges()
+    elif law.category == "education":
+        current = _education_forecast(id, str(CityData.law_value(id)))
+        proposal = _education_forecast(id, str(editor.value))
     for i in current.size():
         editor.rows[i][0].text = current[i]
         editor.rows[i][1].text = proposal[i]
     editor.warning.visible = not editor.warning.text.is_empty()
+
+func _education_fields() -> Array:
+    var fields := []
+    for pid in GameData.education_types:
+        if CityData.is_tech_unlocked(GameData.products[pid].unlock_tech):
+            fields.append(pid)
+    return fields
+
+func _education_forecast(id: String, value: String) -> Array:
+    var budget := CityData.education_budget(id, value)
+    var rows := [tr(CityData.LAWS[id].options[value]), str(snappedf(budget.reach * 100, 0.01)) + "%",
+            str(snappedf(budget.students, 0.001)), str(snappedf(budget.upkeep_factor * 100, 0.01)) + "%",
+            str(budget.unit_cost), str(snappedf(budget.upkeep, 0.01)), str(snappedf(budget.teaching, 0.01)),
+            str(snappedf(budget.total, 0.01)), str(snappedf(budget.happiness, 0.001))]
+    for pid in _education_fields():
+        rows.append(str(snappedf(float(budget.bonuses.get(pid, 0.0)) * 100, 0.01)) + "%")
+    return rows
 
 func _powers_description(policy: String) -> String:
     match policy:

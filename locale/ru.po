@@ -16447,3 +16447,60 @@ msgstr "Максимальный бонус"
 
 msgid "Current bonus"
 msgstr "Текущий бонус"
+
+msgid "Access to education"
+msgstr "Доступность образования"
+
+msgid "Selected individuals"
+msgstr "Для избранных индивидуумов"
+
+msgid "The wealthy"
+msgstr "Для состоятельных"
+
+msgid "Privileged estates"
+msgstr "Для привилегированных сословий"
+
+msgid "Everyone"
+msgstr "Для всех"
+
+msgid "Tuition policy"
+msgstr "Оплата обучения"
+
+msgid "Paid tuition"
+msgstr "Платное"
+
+msgid "Free tuition"
+msgstr "Бесплатное"
+
+msgid "State scholarships"
+msgstr "Государственные стипендии"
+
+msgid "Teaching expenses"
+msgstr "Обучение"
+
+msgid "Maximum reach"
+msgstr "Максимальный охват"
+
+msgid "Students"
+msgstr "Обучающихся"
+
+msgid "School upkeep rate"
+msgstr "Содержание школ от базовой стоимости"
+
+msgid "Cost per student per second"
+msgstr "Расходы на одного учащегося в секунду"
+
+msgid "School upkeep per second"
+msgstr "Содержание школ в секунду"
+
+msgid "Teaching expenses per second"
+msgstr "Обучение в секунду"
+
+msgid "Total education expenses per second"
+msgstr "Всего на образование в секунду"
+
+msgid "Happiness from scholarships"
+msgstr "Счастье от стипендий"
+
+msgid "Students are counted per course. Passive education has no tuition or scholarships."
+msgstr "Учащихся считаем по каждому направлению. Пассивное образование не требует оплаты и не даёт стипендий."

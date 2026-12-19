@@ -1751,6 +1751,9 @@ func show_treasury_tooltip(mouse_pos: Vector2, balance: int, planned_income: Dic
         if source_id == GameData.SRC_VANDALISM or source_id.begins_with(GameData.SRC_PREFIX_BUILDING) \
                 or source_id.begins_with(GameData.SRC_PREFIX_IMPROVEMENT):
             type_key = tr("Maintenance")
+        if source_id == GameData.SRC_TUITION:
+            type_key = tr("Education")
+            expense_by_type[type_key] = {}
         expense_by_type[type_key][source_id] = amt
 
     var has_income: bool = not planned_income.is_empty()

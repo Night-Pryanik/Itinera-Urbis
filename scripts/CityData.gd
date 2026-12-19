@@ -705,9 +705,16 @@ signal building_upgrade_started(idx: int, upgrade_to: String, build_key: String)
 const LAW_CATEGORIES := {
     "taxes": {"name": "Taxes", "tech": "taxation"},
     "justice": {"name": "Justice", "tech": "judiciary"},
+    "education": {"name": "Education", "tech": "professional_schools"},
 }
 const POWER_LEVELS := {"minimal": -2, "limited": -1, "ordinary": 0, "extended": 1, "unlimited": 2}
 const LAWS := {
+    "education_access": {"name": "Access to education", "category": "education", "kind": "choice", "default": "selected",
+        "options": {"selected": "Selected individuals", "wealthy": "The wealthy", "privileged": "Privileged estates", "everyone": "Everyone"},
+        "requirements": {"wealthy": "civil_service", "privileged": "education", "everyone": "printing"}},
+    "tuition": {"name": "Tuition policy", "category": "education", "kind": "choice", "default": "free",
+        "options": {"paid": "Paid tuition", "free": "Free tuition", "scholarships": "State scholarships"},
+        "requirements": {"scholarships": "civil_service"}},
     "lawkeeper_powers": {"name": "Lawkeeper powers", "category": "justice", "kind": "choice", "default": "ordinary",
         "options": {"minimal": "Minimal", "limited": "Limited", "ordinary": "Ordinary",
                 "extended": "Extended", "unlimited": "Unlimited"}},
@@ -732,6 +739,9 @@ func law_available(id: String) -> bool:
     return is_tech_unlocked("code_of_laws") and is_tech_unlocked(LAW_CATEGORIES[law.category].tech) \
             and (not law.has("tech") or is_tech_unlocked(law.tech))
 
+func law_option_tech(id: String, option: String) -> String:
+    return str(LAWS[id].get("requirements", {}).get(option, ""))
+
 func enact_law(id: String, value: Variant) -> bool:
     if not law_available(id):
         return false
@@ -750,11 +760,16 @@ func enact_law(id: String, value: Variant) -> bool:
         "choice":
             if not law.options.has(value):
                 return false
+            var required := law_option_tech(id, value)
+            if not required.is_empty() and not is_tech_unlocked(required):
+                return false
         _:
             return false
     if value == law_value(id):
         return false
     enacted_laws[id] = value
+    if law.category == "education":
+        _refresh_education_bonuses()
     law_cooldowns[law.category] = float(GameData.game_balance.get("law_cooldown_sec", 30))
     _cancel_celebration_if_lawless()
     city_updated.emit()
@@ -1088,7 +1103,7 @@ func get_maintenance_sources() -> Dictionary:
     var sources: Dictionary = {}
     for bld in city_built_buildings:
         var building_id := str(bld.get("id", ""))
-        var cost := GameData.get_building_maintenance_cost(building_id)
+        var cost := building_upkeep(building_id)
         if cost > 0.0:
             var source := GameData.building_source_id(building_id)
             sources[source] = float(sources.get(source, 0.0)) + cost
@@ -1122,15 +1137,18 @@ func get_maintenance_per_sec() -> float:
 func tick_maintenance() -> void:
     maintenance_warning_cooldown = maxf(0.0, maintenance_warning_cooldown - SIMULATION_TICK)
     var sources := get_maintenance_sources()
+    # Tuition is not building upkeep and is not subject to vandalism.
+    if not education.is_empty() or maintenance_source_accum.has(GameData.SRC_TUITION):
+        sources[GameData.SRC_TUITION] = education_budget().teaching
     var remainders: Dictionary = {}
     var missed_total := 0
     for source in sources:
         var owed: float = float(maintenance_source_accum.get(source, 0.0)) \
                 + float(sources[source]) * SIMULATION_TICK
-        var due := int(floor(owed))
+        var due := int(floor(owed + 1e-9))
         # The whole amount that came due leaves the remainder even when it cannot be paid:
         # an unpaid upkeep is not a debt, so the following ticks do not dig a deeper hole.
-        remainders[source] = owed - float(due)
+        remainders[source] = maxf(0.0, owed - float(due))
         if due <= 0:
             continue
         var paid := mini(due, treasury)
@@ -2324,16 +2342,60 @@ func count_education_worker(counts: Dictionary, profession: String) -> void:
     if not profession.is_empty():
         counts[profession] = int(counts.get(profession, 0)) + 1
 
+func _refresh_education_bonuses() -> void:
+    for pid in education:
+        education[pid].bonus = education_effect(pid).bonus
+
+# A draft changes just one law. The other always uses its enacted value.
+func education_policy(id := "", option := "") -> Dictionary:
+    var access := option if id == "education_access" else str(law_value("education_access"))
+    var tuition := option if id == "tuition" else str(law_value("tuition"))
+    var balance := GameData.game_balance
+    var reach := float(balance.get("education_access_" + access, 0.25))
+    if tuition == "paid":
+        reach *= float(balance.get("education_paid_reach", 0.75))
+    return {"reach": clampf(reach, 0.0, 1.0),
+            "upkeep": float(balance.get("education_" + tuition + "_upkeep", 1.0)),
+            "cost": float(balance.get("education_" + tuition + "_cost", 0.0)),
+            "happiness": float(balance.get("scholarship_happiness_per_student", 0.1)) if tuition == "scholarships" else 0.0}
+
+func building_upkeep(building_id: String) -> float:
+    var base := GameData.get_building_maintenance_cost(building_id)
+    return base * float(education_policy().upkeep) if building_id == "school" else base
+
+# Each curriculum funds its own enrolments. Passive capacity never draws tuition or stipends.
+func education_budget(id := "", option := "") -> Dictionary:
+    var policy := education_policy(id, option)
+    var students := 0.0
+    var bonuses := {}
+    for pid in education:
+        var effect := education_effect(pid, 0.0, policy.reach)
+        students += float(effect.students)
+        bonuses[pid] = effect.bonus
+    var schools := 0
+    for building in city_built_buildings:
+        if building.get("id") == "school":
+            schools += 1
+    var upkeep := schools * GameData.get_building_maintenance_cost("school") * float(policy.upkeep)
+    var teaching := students * float(policy.cost)
+    return {"reach": policy.reach, "unit_cost": policy.cost, "upkeep_factor": policy.upkeep, "students": students, "upkeep": upkeep, "teaching": teaching,
+            "total": upkeep + teaching, "happiness": students * float(policy.happiness), "bonuses": bonuses}
+
 # Marginal forecast and production use the same curve. Extra points describe a
 # new teacher before the diversity multiplier, not a change to the workforce.
-func education_effect(pid: String, extra_points := 0.0) -> Dictionary:
+func education_effect(pid: String, extra_points := 0.0, reach := -1.0) -> Dictionary:
+    if reach < 0.0:
+        reach = education_policy().reach
     var targets: Array = GameData.education_types.get(pid, [])
     var points := education_points(pid) + extra_points
     if "all" in targets:
         # One point covers one resident, including residents without a job.
-        var coverage := clampf(points / total_population, 0.0, 1.0) if total_population > 0 else 0.0
+        var covered := minf(points, total_population * reach)
+        var passive := float(education.get(pid, {}).get("passive", 0.0))
+        var coverage := covered / total_population if total_population > 0 else 0.0
         var maximum := float(GameData.game_balance.get("general_education_max_bonus", 0.1))
-        return {"bonus": maximum * coverage, "capacity": points, "coverage": coverage, "ceiling": maximum}
+        return {"bonus": maximum * coverage, "capacity": points, "coverage": coverage, "ceiling": maximum,
+                "students": maxf(0.0, covered - passive)}
     var professions := 0
     var workers := 0
     for prof in targets:
@@ -2347,11 +2409,12 @@ func education_effect(pid: String, extra_points := 0.0) -> Dictionary:
     var efficiency := 1.0 + diversity * float(balance.get("education_teacher_per_profession", 0.2))
     var capacity := points * efficiency
     var load_points := workers * float(balance.get("education_load_per_worker", 5.0))
-    var bonus := 0.0
+    var fraction := 0.0
     if workers > 0 and capacity > 0:
-        bonus = ceiling * capacity / (capacity + load_points)
+        fraction = minf(reach, capacity / (capacity + load_points))
+    var bonus := ceiling * fraction
     return {"professions": professions, "workers": workers, "ceiling": ceiling if workers > 0 else 0.0,
-            "capacity": capacity, "load": load_points, "efficiency": efficiency, "bonus": bonus}
+            "students": workers * fraction, "capacity": capacity, "load": load_points, "efficiency": efficiency, "bonus": bonus}
 
 
 func _record_education(snapshot: Dictionary, yields: Dictionary, taught: bool, multiplier := 1.0) -> void:
@@ -2769,8 +2832,7 @@ func do_tick(outdoor_workers: Dictionary = {}):
     collect_taxes()
     tick_maintenance()
     _check_population_change()
-    for pid in education:
-        education[pid].bonus = education_effect(pid).bonus
+    _refresh_education_bonuses()
     _cancel_celebration_if_lawless()
     emit_signal("city_updated")
 
@@ -2871,6 +2933,8 @@ func get_happiness_source_rates(proposed := -1, policy := "") -> Dictionary:
         "Goods diversity": get_diversity_happiness_rate(),
         "Public Safety": get_public_order_happiness_rate(proposed, policy),
     }
+    if law_value("tuition") == "scholarships":
+        rates["State scholarships"] = education_budget().happiness
     var powers_effect := lawkeeper_happiness(policy)
     if powers_effect != 0.0:
         rates["Lawkeeper powers"] = powers_effect

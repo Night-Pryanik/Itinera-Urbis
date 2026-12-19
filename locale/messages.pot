@@ -16449,3 +16449,60 @@ msgstr ""
 
 msgid "Current bonus"
 msgstr ""
+
+msgid "Access to education"
+msgstr ""
+
+msgid "Selected individuals"
+msgstr ""
+
+msgid "The wealthy"
+msgstr ""
+
+msgid "Privileged estates"
+msgstr ""
+
+msgid "Everyone"
+msgstr ""
+
+msgid "Tuition policy"
+msgstr ""
+
+msgid "Paid tuition"
+msgstr ""
+
+msgid "Free tuition"
+msgstr ""
+
+msgid "State scholarships"
+msgstr ""
+
+msgid "Teaching expenses"
+msgstr ""
+
+msgid "Maximum reach"
+msgstr ""
+
+msgid "Students"
+msgstr ""
+
+msgid "School upkeep rate"
+msgstr ""
+
+msgid "Cost per student per second"
+msgstr ""
+
+msgid "School upkeep per second"
+msgstr ""
+
+msgid "Teaching expenses per second"
+msgstr ""
+
+msgid "Total education expenses per second"
+msgstr ""
+
+msgid "Happiness from scholarships"
+msgstr ""
+
+msgid "Students are counted per course. Passive education has no tuition or scholarships."
+msgstr ""

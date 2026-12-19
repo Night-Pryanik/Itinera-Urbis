@@ -34,6 +34,9 @@ func _run() -> void:
         check(not city.is_craft_available(recipe), "Advanced curriculum should be locked")
         city.unlocked_technologies.append(pair[1])
         check(city.is_craft_available(recipe), "Missing curriculum: " + str(pair[0]))
+    # The saturation and coverage checks below assume unrestricted access.
+    city.unlocked_technologies.append_array(["code_of_laws", "printing"])
+    check(city.enact_law("education_access", "everyone"), "Universal access after printing")
     # Repeated ticks without farms must not starve the teachers or the idle recruits.
     city.food_consumption_enabled = false
     city.total_population = 8

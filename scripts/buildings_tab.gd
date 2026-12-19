@@ -882,7 +882,7 @@ func _show_building_details(bdata: Dictionary):
 
     # The upkeep is a permanent cost, unlike the work and the materials above: it stays
     # after the construction and is charged even when the building has no worker.
-    var upkeep := GameData.get_building_maintenance_cost(str(bdata.get("id", "")))
+    var upkeep := CityData.building_upkeep(str(bdata.get("id", "")))
     if upkeep > 0.0:
         # A RichTextLabel is needed for the coin icon of the rate: the same helper the treasury and
         # the town window use for their sums of coins (ui_helpers.money_rate).
