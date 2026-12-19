@@ -494,6 +494,13 @@
       "description": "Hears cases at the [ref:buildings:courthouse|courthouse], keeps the peace and enforces rulings. Uses [ref:products:writing_set|writing sets] to record decisions.",
       "flavor": "Witnesses forget, and a boundary stone can be moved. A written ruling can settle the same dispute a generation later.",
       "icon": "public_order.png"
+    },
+    {
+      "id": "teacher",
+      "name": "Teacher",
+      "description": "Teaches at a [ref:buildings:school|school]. [ref:products:writing_set|Writing sets] improve teaching efficiency by 20%.",
+      "flavor": "A good lesson ends when the pupil can show a neighbour how it is done.",
+      "icon": "open_book.png"
     }
   ]
 }

@@ -337,7 +337,7 @@
       "science_cost": 7.0,
       "prerequisites": [["recordkeeping", "professional_schools"]],
       "icon": "civil_service.png",
-      "description": "Trained officials make a career of administering public affairs.",
+      "description": "Unlocks the School of Administration curriculum at the [ref:buildings:school|school].",
       "flavor": "A governor might leave his post before the next harvest. The people who kept the land registers, checked the accounts and drafted his orders often stayed to serve his successor. In Han China the Imperial Academy prepared students for careers in government."
     }
   ]

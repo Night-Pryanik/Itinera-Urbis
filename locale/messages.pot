@@ -14651,7 +14651,7 @@ msgid "Reveals coal seams in hills and mountains and allows [ref:improvements:mi
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Schools train pupils for a particular occupation through practical exercises."
+msgid "Allows construction of [ref:buildings:school|schools] to improve worker productivity."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -14671,7 +14671,7 @@ msgid "The master of the [ref:buildings:mint] now tests the metal as well as str
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Trained officials make a career of administering public affairs."
+msgid "Unlocks the School of Administration curriculum at the [ref:buildings:school|school]."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -15423,7 +15423,7 @@ msgid "Dyeing"
 msgstr ""
 
 msgctxt "technologies.name"
-msgid "Education"
+msgid "Higher Education"
 msgstr ""
 
 msgctxt "technologies.name"
@@ -15591,7 +15591,7 @@ msgid "Printing"
 msgstr ""
 
 msgctxt "technologies.name"
-msgid "Professional Schools"
+msgid "Schools"
 msgstr ""
 
 msgctxt "technologies.name"
@@ -16224,4 +16224,209 @@ msgstr ""
 
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "School"
+msgstr ""
+
+msgctxt "buildings.description"
+msgid "Provides 1 point of [ref:products:general_education|general education]. Assign a [ref:professions:teacher|teacher] to train all workers or focus on a group of professions."
+msgstr ""
+
+msgctxt "buildings.flavor"
+msgid "At dawn the pupils trace letters. By noon they are measuring plots and counting sacks of grain."
+msgstr ""
+
+msgctxt "professions.name"
+msgid "Teacher"
+msgstr ""
+
+msgctxt "professions.description"
+msgid "Teaches at a [ref:buildings:school|school]. [ref:products:writing_set|Writing sets] improve teaching efficiency by 20%."
+msgstr ""
+
+msgctxt "professions.flavor"
+msgid "A good lesson ends when the pupil can show a neighbour how it is done."
+msgstr ""
+
+msgctxt "resources.name"
+msgid "General Education"
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Reading, writing and arithmetic benefit every profession except teaching itself."
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "General School"
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Reading, writing and arithmetic benefit every profession except teaching itself."
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Labor Education"
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Training in extraction, harvesting and construction improves manual work."
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "School for Workers"
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Training in extraction, harvesting and construction improves manual work."
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Craft Education"
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Practical lessons in processing materials and making goods improve workshop productivity."
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "School of Crafts"
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Practical lessons in processing materials and making goods improve workshop productivity."
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Agricultural Education"
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Lessons in crop care and animal husbandry raise agricultural output."
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Agricultural School"
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Lessons in crop care and animal husbandry raise agricultural output."
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Arts Education"
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Practice in music, painting and acting improves artistic work."
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "School of Arts"
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Practice in music, painting and acting improves artistic work."
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Administrative Education"
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Lessons in law and accounting improve tax collection and public order."
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "School of Administration"
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Lessons in law and accounting improve tax collection and public order."
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Scientific Education"
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Mathematical reasoning and systematic observation improve research."
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "School of Science"
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Mathematical reasoning and systematic observation improve research."
+msgstr ""
+
+msgid "Education"
+msgstr ""
+
+msgid "Schools (%d)"
+msgstr ""
+
+msgid "Teachers (%d)"
+msgstr ""
+
+msgid "Productivity by profession"
+msgstr ""
+
+msgid "Workers"
+msgstr ""
+
+msgid "Profession"
+msgstr ""
+
+msgid "Bonus"
+msgstr ""
+
+msgid "Research Schools to unlock education."
+msgstr ""
+
+msgid "Only active workplaces count. Vacant or idle workplaces add no professions."
+msgstr ""
+
+msgid "More professions raise teaching capacity and the ceiling. More workers share that capacity."
+msgstr ""
+
+msgid "Forecast: one new teacher without writing sets. Each school also adds %s general bonus."
+msgstr ""
+
+msgid "General education: %s"
+msgstr ""
+
+msgid "With one more general school"
+msgstr ""
+
+msgid "Specialized bonuses (excluding general education)"
+msgstr ""
+
+msgid "Curriculum"
+msgstr ""
+
+msgid "Teachers"
+msgstr ""
+
+msgid "+1 school"
+msgstr ""
+
+msgid "Teaching capacity: %s → %s"
+msgstr ""
+
+msgid "Worker load: %s"
+msgstr ""
+
+msgid "Gain: %s percentage points"
+msgstr ""
+
+msgid "No active workers in this field."
+msgstr ""
+
+msgid "Teacher efficiency from diversity: %s%%"
+msgstr ""
+
+msgid "If the new teacher uses writing sets: %s"
 msgstr ""

@@ -72,6 +72,152 @@
       "category": "other",
       "icon": "public_order.png",
       "virtual": true
+    },
+    {
+      "id": "general_education",
+      "name": "General Education",
+      "description": "Reading, writing and arithmetic benefit every profession except teaching itself.",
+      "type": "product",
+      "category": "other",
+      "unlock_tech": "professional_schools",
+      "icon": "open_book.png",
+      "virtual": true,
+      "education_professions": [
+        "all"
+      ]
+    },
+    {
+      "id": "labor_education",
+      "name": "Labor Education",
+      "description": "Training in extraction, harvesting and construction improves manual work.",
+      "type": "product",
+      "category": "other",
+      "unlock_tech": "professional_schools",
+      "icon": "open_book.png",
+      "virtual": true,
+      "education_professions": [
+        "miner",
+        "quarryman",
+        "clay_digger",
+        "peat_cutter",
+        "water_drawer",
+        "tar_collector",
+        "soda_extractor",
+        "lumberjack",
+        "fisherman",
+        "builder",
+        "mason"
+      ]
+    },
+    {
+      "id": "craft_education",
+      "name": "Craft Education",
+      "description": "Practical lessons in processing materials and making goods improve workshop productivity.",
+      "type": "product",
+      "category": "other",
+      "unlock_tech": "professional_schools",
+      "icon": "open_book.png",
+      "virtual": true,
+      "education_professions": [
+        "potter",
+        "charcoal_burner",
+        "glassmaker",
+        "optician",
+        "watchmaker",
+        "smelter",
+        "blacksmith",
+        "mint_worker",
+        "winemaker",
+        "brewer",
+        "oilmaker",
+        "perfumer",
+        "dyer",
+        "weaver",
+        "silk_maker",
+        "paper_maker",
+        "parchment_maker",
+        "bookbinder",
+        "tanner",
+        "carpenter",
+        "cooper",
+        "furniture_maker",
+        "distiller",
+        "alchemist",
+        "jeweler",
+        "soap_maker",
+        "chandler",
+        "mason",
+        "miller",
+        "baker",
+        "confectioner",
+        "ropemaker",
+        "sailmaker",
+        "boatbuilder",
+        "butcher",
+        "cheesemaker",
+        "instrument_maker"
+      ]
+    },
+    {
+      "id": "agricultural_education",
+      "name": "Agricultural Education",
+      "description": "Lessons in crop care and animal husbandry raise agricultural output.",
+      "type": "product",
+      "category": "other",
+      "unlock_tech": "professional_schools",
+      "icon": "open_book.png",
+      "virtual": true,
+      "education_professions": [
+        "farmer",
+        "herder",
+        "stockman",
+        "swineherd",
+        "beekeeper",
+        "vinedresser",
+        "planter"
+      ]
+    },
+    {
+      "id": "arts_education",
+      "name": "Arts Education",
+      "description": "Practice in music, painting and acting improves artistic work.",
+      "type": "product",
+      "category": "other",
+      "unlock_tech": "art_patronage",
+      "icon": "open_book.png",
+      "virtual": true,
+      "education_professions": [
+        "musician",
+        "performer",
+        "artist"
+      ]
+    },
+    {
+      "id": "administrative_education",
+      "name": "Administrative Education",
+      "description": "Lessons in law and accounting improve tax collection and public order.",
+      "type": "product",
+      "category": "other",
+      "unlock_tech": "civil_service",
+      "icon": "open_book.png",
+      "virtual": true,
+      "education_professions": [
+        "tax_collector",
+        "lawkeeper"
+      ]
+    },
+    {
+      "id": "scientific_education",
+      "name": "Scientific Education",
+      "description": "Mathematical reasoning and systematic observation improve research.",
+      "type": "product",
+      "category": "other",
+      "unlock_tech": "mathematics",
+      "icon": "open_book.png",
+      "virtual": true,
+      "education_professions": [
+        "scientist"
+      ]
     }
   ]
 }

@@ -1,13 +1,14 @@
 # resources_tab.gd
 #
-# The tab "Resources" of the city. It is split into five sections, which are
+# The tab "Resources" of the city. It is split into six sections, which are
 # switched by a row of small icon buttons — the same idiom as the sections of the
 # foreign trade (see external_trade_tab.gd):
 #   · "storage"      — the warehouse of the city: the goods by the categories;
 #   · "tamed"        — the resources the city has domesticated, by the subgroups;
 #   · "happiness"    — the mood of the city and the rates that feed it;
 #   · "culture"      — the entertainment of the city: its flows by source;
-#   · "public_order" — the order of the city: income, expense and crime.
+#   · "public_order" — the order of the city: income, expense and crime;
+#   · "education" — school output and bonuses by profession.
 #
 # The bonuses for the variety of the resources live on the tab "Effects" (see effects_tab.gd):
 # they act on the city as a whole, like the other effects, and not on its warehouse.
@@ -91,6 +92,9 @@ var tamed_section: Control = null
 var happiness_section: VBoxContainer
 var happiness_sources: Label
 var entertainment_title: Label
+var education_section: VBoxContainer
+var education_list: Node
+var education_state: Array = []
 var order_section: VBoxContainer
 var order_list: Node = null
 var order_warning: Label
@@ -128,12 +132,16 @@ func setup(panel: Control, helpers: Node):
     tamed_list = panel.get_node_or_null("TamedSection/ScrollContainer/TamedList")
     culture_list = _flow_list(culture_section)
     order_list = _flow_list(order_section)
+    education_section = panel.get_node_or_null("EducationSection")
+    education_list = _flow_list(education_section)
+    education_state.clear()
     section_buttons = [
         {"button": panel.get_node_or_null("SectionsBar/StorageButton"), "id": SECTION_STORAGE},
         {"button": panel.get_node_or_null("SectionsBar/TamedButton"), "id": SECTION_TAMED},
         {"button": panel.get_node_or_null("SectionsBar/HappinessButton"), "id": "happiness"},
         {"button": panel.get_node_or_null("SectionsBar/CultureButton"), "id": SECTION_CULTURE},
         {"button": panel.get_node_or_null("SectionsBar/OrderButton"), "id": "public_order"},
+        {"button": panel.get_node_or_null("SectionsBar/EducationButton"), "id": "education"},
     ]
     _setup_section_icons()
     _connect_section_buttons()
@@ -146,6 +154,7 @@ func _setup_section_icons() -> void:
     _set_button_icon(_button_of(SECTION_TAMED), ICON_SECTION_TAMED, 50)
     _set_button_icon(_button_of("happiness"), CULTURE_HAPPINESS_ICON, 50)
     _set_button_icon(_button_of("public_order"), "public_order.png", 50)
+    _set_button_icon(_button_of("education"), "open_book.png", 50)
     _set_button_icon(_button_of(SECTION_CULTURE), ICON_SECTION_CULTURE, 50)
 
 func _set_button_icon(button: Button, icon_name: String, max_size: int) -> void:
@@ -186,6 +195,9 @@ func _switch_section(section_id: String) -> void:
         happiness_section.visible = section_id == "happiness"
     if order_section != null:
         order_section.visible = section_id == "public_order"
+    if education_section != null:
+        education_section.visible = section_id == "education"
+        _update_education()
     _update_section_buttons()
 
 func _on_section_pressed(section_id: String) -> void:
@@ -324,6 +336,7 @@ func refresh():
     # between two openings.
     _update_planned_consumption_map()
     if not _rebuild_required and _update_values_in_place():
+        _update_education()
         return
     _rebuild_required = false
 
@@ -351,6 +364,8 @@ func refresh():
     _fill_storage_section()
     _fill_culture_section()
     _fill_order_section()
+    education_state.clear()
+    _update_education()
     _fill_happiness_section()
     # The highlight of the buttons of the sections is a per-node override, so a rebuild of the
     # column re-asserts it together with the rows; on a change of the palette it is the only
@@ -609,6 +624,111 @@ func update_values():
     _update_happiness_ui()
     _update_culture_values()
     _update_order_values()
+    _update_education()
+
+# Education is a flow, not an inventory. Keep labels alive between ticks for tooltips.
+func _education_cell(grid: GridContainer, text: String, hint := "", heading := false) -> Label:
+    var cell := Label.new()
+    cell.text = text
+    if grid.get_child_count() % grid.columns != 0:
+        cell.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+    if heading:
+        cell.add_theme_color_override("font_color", UI_THEME.color("accent"))
+    if not hint.is_empty():
+        cell.tooltip_text = hint
+        cell.mouse_filter = Control.MOUSE_FILTER_PASS
+    grid.add_child(cell)
+    return cell
+
+func _education_grid(columns: int) -> GridContainer:
+    var grid := GridContainer.new()
+    grid.columns = columns
+    grid.add_theme_constant_override("h_separation", 32)
+    grid.add_theme_constant_override("v_separation", 6)
+    education_list.add_child(grid)
+    return grid
+
+func _education_percent(value: float) -> String:
+    return ("+" if value > 0 else "") + _format_flow_rate(value * 100.0) + "%"
+
+func _update_education() -> void:
+    if active_section != "education" or not is_instance_valid(education_list):
+        return
+    var counts := CityData.education_workers
+    var state := [CityData.education, counts, CityData.unlocked_technologies.duplicate(), TranslationServer.get_locale()]
+    if education_state == state:
+        return
+    education_state = state
+    _clear_list(education_list)
+    education_list.add_child(_culture_group_header(tr("Education"), true))
+    if not CityData.is_tech_unlocked("professional_schools"):
+        education_list.add_child(_culture_group_header(tr("Research Schools to unlock education.")))
+        return
+    education_list.add_child(_culture_group_header(tr("Only active workplaces count. Vacant or idle workplaces add no professions.")))
+    education_list.add_child(_culture_group_header(tr("More professions raise teaching capacity and the ceiling. More workers share that capacity.")))
+    var passive := float(GameData.get_building_additional_yield("school").get("general_education", 0))
+    education_list.add_child(_culture_group_header(tr("Forecast: one new teacher without writing sets. Each school also adds %s general bonus.") % _education_percent(passive * CityData.education_unit_bonus())))
+    var general: Dictionary = CityData.education.get("general_education", {})
+    education_list.add_child(_culture_group_header(tr("General education: %s") % _education_percent(float(general.get("bonus", 0))), true))
+    var summary := _education_grid(2)
+    _education_cell(summary, tr("Schools (%d)") % int(general.get("schools", 0)))
+    _education_cell(summary, _format_flow_rate(float(general.get("passive", 0))))
+    _education_cell(summary, tr("Teachers (%d)") % int(general.get("teachers", 0)))
+    _education_cell(summary, _format_flow_rate(float(general.get("taught", 0))))
+    _education_cell(summary, tr("With one more general school"))
+    _education_cell(summary, _education_percent(float(CityData.education_effect("general_education", passive + CityData.school_yield("general_education")).bonus)))
+    education_list.add_child(_culture_group_header(tr("Specialized bonuses (excluding general education)"), true))
+    var supplies: Dictionary = GameData.get_profession_consumption_summary("teacher", "school").get("writing_set", {})
+    var supplied_multiplier := 1.0 + float(supplies.get("production_bonus", 0.0))
+    var output := _education_grid(7)
+    output.add_theme_constant_override("h_separation", 16)
+    for caption in [tr("Curriculum"), tr("Teachers"), tr("Professions"), tr("Workers"), tr("Ceiling"), tr("Current"), tr("+1 school")]:
+        _education_cell(output, caption, "", true)
+    for pid in GameData.education_types:
+        var targets: Array = GameData.education_types[pid]
+        if "all" in targets or not CityData.is_tech_unlocked(GameData.products[pid].unlock_tech):
+            continue
+        var current := CityData.education_effect(pid)
+        var extra := CityData.school_yield(pid)
+        var forecast := CityData.education_effect(pid, extra)
+        var supplied := CityData.education_effect(pid, extra * supplied_multiplier)
+        var lines := PackedStringArray()
+        lines.append(tr("Teacher efficiency from diversity: %s%%") % _format_flow_rate(current.efficiency * 100.0))
+        lines.append(tr("Teaching capacity: %s → %s") % [_format_flow_rate(current.capacity), _format_flow_rate(forecast.capacity)])
+        lines.append(tr("Worker load: %s") % _format_flow_rate(current.load))
+        lines.append(tr("Gain: %s percentage points") % _format_flow_rate((forecast.bonus - current.bonus) * 100.0))
+        lines.append(tr("If the new teacher uses writing sets: %s") % _education_percent(supplied.bonus))
+        if current.workers == 0:
+            lines.append(tr("No active workers in this field."))
+        var names := PackedStringArray()
+        for target in targets:
+            names.append("%s: %d" % [GameData.get_profession_name(target), int(counts.get(target, 0))])
+        for i in range(0, names.size(), 3):
+            lines.append(" · ".join(names.slice(i, mini(i + 3, names.size()))))
+        var hint := "\n".join(lines)
+        _education_cell(output, GameData.format_resource_name(pid), hint)
+        _education_cell(output, str(int(CityData.education.get(pid, {}).get("teachers", 0))), hint)
+        _education_cell(output, "%d/%d" % [current.professions, targets.size()], hint)
+        _education_cell(output, str(current.workers), hint)
+        _education_cell(output, _education_percent(current.ceiling), hint)
+        _education_cell(output, _education_percent(current.bonus), hint)
+        _education_cell(output, _education_percent(forecast.bonus), hint, true)
+    education_list.add_child(HSeparator.new())
+    education_list.add_child(_culture_group_header(tr("Productivity by profession"), true))
+    var table := _education_grid(3)
+    for caption in [tr("Profession"), tr("Workers"), tr("Bonus")]:
+        _education_cell(table, caption, "", true)
+    for prof in counts:
+        var sources := PackedStringArray()
+        for pid in CityData.education:
+            var bonus := CityData.education_bonus(prof, pid)
+            if bonus > 0:
+                sources.append(GameData.format_resource_name(pid) + ": " + _education_percent(bonus))
+        var hint := "\n".join(sources)
+        _education_cell(table, GameData.get_profession_name(prof), hint)
+        _education_cell(table, str(counts[prof]))
+        _education_cell(table, _education_percent(CityData.education_bonus(prof)), hint)
+
 
 # Updates the values of the rows that are already on the screen. Returns false when the
 # composition of the list has changed — the rows have to be rebuilt then.

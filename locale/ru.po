@@ -14649,8 +14649,8 @@ msgid "Reveals coal seams in hills and mountains and allows [ref:improvements:mi
 msgstr "Открывает угольные пласты в холмах и горах и позволяет [ref:improvements:mine|шахтам] добывать [ref:products:coal|уголь] для домашнего топлива, печей и котлов."
 
 msgctxt "technologies.description"
-msgid "Schools train pupils for a particular occupation through practical exercises."
-msgstr "В училищах будущие специалисты осваивают профессию на практических занятиях."
+msgid "Allows construction of [ref:buildings:school|schools] to improve worker productivity."
+msgstr "Позволяет строить [ref:buildings:school|школы], повышающие производительность труда."
 
 msgctxt "technologies.description"
 msgid "Specialized farming: growing cash crops. Allows you to build [ref:improvements:plantation|plantations]."
@@ -14669,8 +14669,8 @@ msgid "The master of the [ref:buildings:mint] now tests the metal as well as str
 msgstr "Мастер [ref:buildings:mint|монетного двора] теперь не только чеканит, но и испытывает металл: +50% к сеньоражу монет.\nРасходует точные инструменты."
 
 msgctxt "technologies.description"
-msgid "Trained officials make a career of administering public affairs."
-msgstr "Управление государственными делами становится профессией специально подготовленных чиновников."
+msgid "Unlocks the School of Administration curriculum at the [ref:buildings:school|school]."
+msgstr "Открывает направление «Школа управления» в [ref:buildings:school|школе]."
 
 msgctxt "technologies.description"
 msgid "Unlocks Great Highways (road level 4): up to 80 units/sec per section."
@@ -15421,8 +15421,8 @@ msgid "Dyeing"
 msgstr "Красильное дело"
 
 msgctxt "technologies.name"
-msgid "Education"
-msgstr "Образование"
+msgid "Higher Education"
+msgstr "Высшее образование"
 
 msgctxt "technologies.name"
 msgid "Emporia"
@@ -15589,8 +15589,8 @@ msgid "Printing"
 msgstr "Книгопечатание"
 
 msgctxt "technologies.name"
-msgid "Professional Schools"
-msgstr "Училища"
+msgid "Schools"
+msgstr "Школы"
 
 msgctxt "technologies.name"
 msgid "Raised Fields"
@@ -16223,3 +16223,208 @@ msgstr "Семейство местности"
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
 msgstr "Триггер славы"
+
+msgctxt "buildings.name"
+msgid "School"
+msgstr "Школа"
+
+msgctxt "buildings.description"
+msgid "Provides 1 point of [ref:products:general_education|general education]. Assign a [ref:professions:teacher|teacher] to train all workers or focus on a group of professions."
+msgstr "Даёт 1 единицу [ref:products:general_education|общего образования]. Назначьте [ref:professions:teacher|учителя], чтобы обучать всех работников или выбрать группу профессий."
+
+msgctxt "buildings.flavor"
+msgid "At dawn the pupils trace letters. By noon they are measuring plots and counting sacks of grain."
+msgstr "На рассвете ученики выводят буквы. К полудню они уже измеряют участки земли и считают мешки зерна."
+
+msgctxt "professions.name"
+msgid "Teacher"
+msgstr "Учитель"
+
+msgctxt "professions.description"
+msgid "Teaches at a [ref:buildings:school|school]. [ref:products:writing_set|Writing sets] improve teaching efficiency by 20%."
+msgstr "Преподаёт в [ref:buildings:school|школе]. [ref:products:writing_set|Письменные наборы] повышают эффективность обучения на 20%."
+
+msgctxt "professions.flavor"
+msgid "A good lesson ends when the pupil can show a neighbour how it is done."
+msgstr "Хороший урок заканчивается, когда ученик уже сам может показать соседу, как это делается."
+
+msgctxt "resources.name"
+msgid "General Education"
+msgstr "Общее образование"
+
+msgctxt "resources.description"
+msgid "Reading, writing and arithmetic benefit every profession except teaching itself."
+msgstr "Чтение, письмо и счёт повышают производительность всех профессий, кроме самих учителей."
+
+msgctxt "crafts.name"
+msgid "General School"
+msgstr "Общеобразовательная школа"
+
+msgctxt "crafts.description"
+msgid "Reading, writing and arithmetic benefit every profession except teaching itself."
+msgstr "Чтение, письмо и счёт повышают производительность всех профессий, кроме самих учителей."
+
+msgctxt "resources.name"
+msgid "Labor Education"
+msgstr "Подготовка рабочих"
+
+msgctxt "resources.description"
+msgid "Training in extraction, harvesting and construction improves manual work."
+msgstr "Обучение добыче сырья, заготовке материалов и строительству повышает производительность рабочих."
+
+msgctxt "crafts.name"
+msgid "School for Workers"
+msgstr "Рабочая школа"
+
+msgctxt "crafts.description"
+msgid "Training in extraction, harvesting and construction improves manual work."
+msgstr "Обучение добыче сырья, заготовке материалов и строительству повышает производительность рабочих."
+
+msgctxt "resources.name"
+msgid "Craft Education"
+msgstr "Ремесленное образование"
+
+msgctxt "resources.description"
+msgid "Practical lessons in processing materials and making goods improve workshop productivity."
+msgstr "Практические занятия по обработке сырья и изготовлению изделий повышают производительность ремесленников."
+
+msgctxt "crafts.name"
+msgid "School of Crafts"
+msgstr "Школа ремесленников"
+
+msgctxt "crafts.description"
+msgid "Practical lessons in processing materials and making goods improve workshop productivity."
+msgstr "Практические занятия по обработке сырья и изготовлению изделий повышают производительность ремесленников."
+
+msgctxt "resources.name"
+msgid "Agricultural Education"
+msgstr "Сельскохозяйственное образование"
+
+msgctxt "resources.description"
+msgid "Lessons in crop care and animal husbandry raise agricultural output."
+msgstr "Обучение уходу за растениями и животными повышает производительность сельского хозяйства."
+
+msgctxt "crafts.name"
+msgid "Agricultural School"
+msgstr "Сельскохозяйственная школа"
+
+msgctxt "crafts.description"
+msgid "Lessons in crop care and animal husbandry raise agricultural output."
+msgstr "Обучение уходу за растениями и животными повышает производительность сельского хозяйства."
+
+msgctxt "resources.name"
+msgid "Arts Education"
+msgstr "Художественное образование"
+
+msgctxt "resources.description"
+msgid "Practice in music, painting and acting improves artistic work."
+msgstr "Занятия музыкой, живописью и сценическим мастерством повышают эффективность творческого труда."
+
+msgctxt "crafts.name"
+msgid "School of Arts"
+msgstr "Школа искусств"
+
+msgctxt "crafts.description"
+msgid "Practice in music, painting and acting improves artistic work."
+msgstr "Занятия музыкой, живописью и сценическим мастерством повышают эффективность творческого труда."
+
+msgctxt "resources.name"
+msgid "Administrative Education"
+msgstr "Административное образование"
+
+msgctxt "resources.description"
+msgid "Lessons in law and accounting improve tax collection and public order."
+msgstr "Изучение законов и ведения счетов повышает эффективность сбора налогов и поддержания правопорядка."
+
+msgctxt "crafts.name"
+msgid "School of Administration"
+msgstr "Школа управления"
+
+msgctxt "crafts.description"
+msgid "Lessons in law and accounting improve tax collection and public order."
+msgstr "Изучение законов и ведения счетов повышает эффективность сбора налогов и поддержания правопорядка."
+
+msgctxt "resources.name"
+msgid "Scientific Education"
+msgstr "Научное образование"
+
+msgctxt "resources.description"
+msgid "Mathematical reasoning and systematic observation improve research."
+msgstr "Математические рассуждения и систематические наблюдения повышают эффективность исследований."
+
+msgctxt "crafts.name"
+msgid "School of Science"
+msgstr "Научная школа"
+
+msgctxt "crafts.description"
+msgid "Mathematical reasoning and systematic observation improve research."
+msgstr "Математические рассуждения и систематические наблюдения повышают эффективность исследований."
+
+msgid "Education"
+msgstr "Образование"
+
+msgid "Schools (%d)"
+msgstr "Школы (%d)"
+
+msgid "Teachers (%d)"
+msgstr "Учителя (%d)"
+
+msgid "Productivity by profession"
+msgstr "Производительность по профессиям"
+
+msgid "Workers"
+msgstr "Работников"
+
+msgid "Profession"
+msgstr "Профессия"
+
+msgid "Bonus"
+msgstr "Бонус"
+
+msgid "Research Schools to unlock education."
+msgstr "Изучите технологию «Школы», чтобы открыть образование."
+
+msgid "Only active workplaces count. Vacant or idle workplaces add no professions."
+msgstr "Учитываются только работающие жители. Пустые и простаивающие здания и улучшения не дают бонуса."
+
+msgid "More professions raise teaching capacity and the ceiling. More workers share that capacity."
+msgstr "Разные профессии повышают мощность обучения и предел бонуса. Мощность делится между работниками отрасли."
+
+msgid "Forecast: one new teacher without writing sets. Each school also adds %s general bonus."
+msgstr "Прогноз: новый учитель без письменных наборов. Каждое здание школы дополнительно даёт %s к общему бонусу."
+
+msgid "General education: %s"
+msgstr "Общее образование: %s"
+
+msgid "With one more general school"
+msgstr "С ещё одной общеобразовательной школой"
+
+msgid "Specialized bonuses (excluding general education)"
+msgstr "Бонусы направлений (без общего образования)"
+
+msgid "Curriculum"
+msgstr "Направление"
+
+msgid "Teachers"
+msgstr "Учителей"
+
+msgid "+1 school"
+msgstr "+1 школа"
+
+msgid "Teaching capacity: %s → %s"
+msgstr "Мощность обучения: %s → %s"
+
+msgid "Worker load: %s"
+msgstr "Нагрузка от работников: %s"
+
+msgid "Gain: %s percentage points"
+msgstr "Прирост: %s п. п."
+
+msgid "No active workers in this field."
+msgstr "По этому направлению пока никто не работает."
+
+msgid "Teacher efficiency from diversity: %s%%"
+msgstr "Эффективность учителя с учётом разнообразия: %s%%"
+
+msgid "If the new teacher uses writing sets: %s"
+msgstr "Если новый учитель использует письменные наборы: %s"

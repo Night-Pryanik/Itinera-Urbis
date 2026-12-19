@@ -337,6 +337,8 @@ func _collect_data(main_map: Node) -> Dictionary:
         "enacted_laws": CityData.enacted_laws,
         "law_cooldowns": CityData.law_cooldowns,
         "tax_fraction": CityData.tax_fraction,
+        "education": CityData.education,
+        "education_workers": CityData.education_workers,
         "working_lawkeepers": CityData.working_lawkeepers,
         "public_order_worker_income": CityData.public_order_worker_income,
         "entertainment_amount": CityData.entertainment_amount,
@@ -495,6 +497,8 @@ func apply_loaded_data():
     CityData.enacted_laws = saved_data.get("enacted_laws", {})
     CityData.law_cooldowns = saved_data.get("law_cooldowns", {})
     CityData.tax_fraction = saved_data.get("tax_fraction", 0.0)
+    CityData.education = saved_data.get("education", {})
+    CityData.education_workers = saved_data.get("education_workers", {})
     CityData.working_lawkeepers = int(saved_data.get("working_lawkeepers", 0))
     CityData.public_order_worker_income = float(saved_data.get("public_order_worker_income", 0.0))
     CityData.entertainment_amount = float(saved_data.get("entertainment_amount", 0.0))

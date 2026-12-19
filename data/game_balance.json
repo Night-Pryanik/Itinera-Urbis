@@ -30,6 +30,11 @@
       // citizen by the coefficients below. Below neutral the effects reverse.
       "base_tax_per_citizen": 2,
       "law_cooldown_sec": 30,
+      "education_base_ceiling": 0.3,
+      "education_ceiling_per_profession": 0.1,
+      "education_teacher_per_profession": 0.2,
+      "education_load_per_worker": 5.0,
+      "education_productivity_per_unit": 0.01,
       "lawkeeper_powers_efficiency_step": 0.2,
       "lawkeeper_powers_happiness_step": 0.4,
       "tax_neutral_percent": 20,

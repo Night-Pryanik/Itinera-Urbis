@@ -633,7 +633,9 @@ func _rebuild_science_tooltip():
         var fixed: float = float(bld_entry.get("fixed", 0.0))
         var mediums: float = float(bld_entry.get("mediums", 0.0))
         var bonus: float = float(bld_entry.get("bonus", 1.0))
-        var bld_total := (fixed + mediums) * bonus
+        var training := float(bld_entry.get("education_bonus", 0.0))
+        var tech_bonus: float = float(bld_entry.get("tech_bonus", 1.0))
+        var bld_total := (fixed + mediums) * bonus * tech_bonus * (1.0 + training)
         science_tooltip_vbox.add_child(_make_bullet_row("•", tr("%s: %.1f/sec") % [bld_name, bld_total]))
         if fixed > 0.0:
             # The sub-item: the indent + "◦ text" (as the cost sub-items in the tooltip of a building).
@@ -646,7 +648,8 @@ func _rebuild_science_tooltip():
             var bonus_str := "+%d%%" % int(round((bonus - 1.0) * 100.0))
             var bonus_names_str := _join_unique_names(bld_entry.get("bonus_names", []))
             science_tooltip_vbox.add_child(_make_bullet_sub_row(tr("Consumption bonus: %s%s") % [bonus_str, bonus_names_str]))
-        var tech_bonus: float = float(bld_entry.get("tech_bonus", 1.0))
+        if training > 0:
+            science_tooltip_vbox.add_child(_make_bullet_sub_row(tr("Education") + ": " + CityData.format_signed_percent(training)))
         if abs(tech_bonus - 1.0) > 0.001:
             # The astronomy bonus is a separate line: folding it into the
             # consumption bonus would name the writing set as its source.

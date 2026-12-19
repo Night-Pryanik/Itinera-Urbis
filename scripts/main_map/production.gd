@@ -66,6 +66,7 @@ func _simulation_tick(delta: float) -> void:
         # the next assignment change.
         var overlay_flag_changed := false
         var breeding_resource_counts := {}
+        var outdoor_workers := {}
         # The whole map, and not only the Region: an outpost — an improvement outside the
         # Region, opened by "Emporia" — produces on this very tick. Only the hexes that carry
         # an improvement are visited; the index is rebuilt after any build or demolition.
@@ -135,6 +136,7 @@ func _simulation_tick(delta: float) -> void:
                 if tile.improvement == "lumberjack_hut":
                     var wood_yield: float = MapHelpers.get_cover_wood_yield(tile)
                     if wood_yield > 0.0:
+                        CityData.count_education_worker(outdoor_workers, worker_manager.get_profession(row, col))
                         var lj_consumption_mult: float = worker_manager.tick_consumption(
                             row, col, CityData.SIMULATION_TICK)
                         var lj_imp_mult: float = CityData.get_improvement_production_multiplier(
@@ -215,6 +217,8 @@ func _simulation_tick(delta: float) -> void:
                     production_multiplier *= MapHelpers.get_fill_fraction(tile, res_data)
             if herd_gone:
                 production_multiplier = 0.0
+            elif production_multiplier > 0.0:
+                CityData.count_education_worker(outdoor_workers, worker_manager.get_profession(row, col))
 
             # The quality of the resource on the hex is passed into the production.
             var tile_quality = tile.get("quality", "common")
@@ -288,7 +292,7 @@ func _simulation_tick(delta: float) -> void:
             delivery_manager.ship()
         if overlay_flag_changed:
             improvement_state_layer.queue_redraw()
-        CityData.do_tick()
+        CityData.do_tick(outdoor_workers)
         # The consumption of the city of the pseudo-profession "all" (all the citizens of the city,
         # including the employed ones): it writes off the resources per head by total_population
         # by the common city timer (see worker_manager.tick_city_consumption).
