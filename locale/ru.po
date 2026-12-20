@@ -1194,6 +1194,9 @@ msgstr "Скопировать список"
 msgid "Cost:"
 msgstr "Стоимость:"
 
+msgid "Cost: %d coins"
+msgstr "Цена: %d монет"
+
 msgid "Cost: %d work"
 msgstr "Стоимость: %d труда"
 
@@ -1335,6 +1338,9 @@ msgstr "Готово"
 msgid "Down"
 msgstr "Вниз"
 
+msgid "Duration: %d s"
+msgstr "Длительность: %d с"
+
 msgid "Edge scrolling speed"
 msgstr "Скорость прокрутки у краёв окна"
 
@@ -1349,6 +1355,9 @@ msgstr "Эффект: +50%% ко всему производству на %d с.
 
 msgid "Effects"
 msgstr "Эффекты"
+
+msgid "Emergency measures against an epidemic: the gates are shut, the sick are isolated and the infected things are burned. The population loses health far more slowly while the decree is in force."
+msgstr "Экстренные меры против эпидемии: ворота заперты, больные изолированы, заражённые вещи сожжены. Население теряет здоровье куда медленнее, пока указ действует."
 
 msgid "Enabled"
 msgstr "Включена"
@@ -1620,6 +1629,12 @@ msgstr "Пристань"
 msgid "Health"
 msgstr "Здоровье"
 
+msgid "Health drain of the population: −%d%%"
+msgstr "Расход здоровья населения: −%d%%"
+
+msgid "Health dynamics: +%s per second"
+msgstr "Динамика здоровья: +%s в секунду"
+
 msgid "Herd: extinct"
 msgstr "Поголовье: вымерло"
 
@@ -1716,6 +1731,9 @@ msgstr "Улучшения"
 msgid "Improvements on the map: %s to production"
 msgstr "Улучшения на карте: %s к производству"
 
+msgid "In force: %d s left"
+msgstr "Действует ещё: %d с"
+
 msgid "In storage: %d"
 msgstr "На складе: %d"
 
@@ -1760,6 +1778,9 @@ msgstr "Размер острова"
 
 msgid "Islands in the seas"
 msgstr "Острова в морях"
+
+msgid "Issue the decree"
+msgstr "Издать указ"
 
 msgid "It is a key of a dictionary: the game looks it up by name, finds nothing and silently ignores the value under the key. Check the spelling."
 msgstr "Это ключ словаря: игра ищет его по имени, ничего не находит и молча игнорирует значение под этим ключом. Проверьте написание."
@@ -2393,6 +2414,9 @@ msgstr "Качество: %s"
 
 msgid "Quality: %s (%s)"
 msgstr "Качество: %s (%s)"
+
+msgid "Quarantine"
+msgstr "Карантин"
 
 msgid "Quit"
 msgstr "Выйти"

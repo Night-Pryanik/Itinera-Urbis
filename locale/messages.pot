@@ -1197,6 +1197,9 @@ msgstr ""
 msgid "Cost:"
 msgstr ""
 
+msgid "Cost: %d coins"
+msgstr ""
+
 msgid "Cost: %d work"
 msgstr ""
 
@@ -1338,6 +1341,9 @@ msgstr ""
 msgid "Down"
 msgstr ""
 
+msgid "Duration: %d s"
+msgstr ""
+
 msgid "Edge scrolling speed"
 msgstr ""
 
@@ -1351,6 +1357,9 @@ msgid "Effect: +50%% to all production for %ds."
 msgstr ""
 
 msgid "Effects"
+msgstr ""
+
+msgid "Emergency measures against an epidemic: the gates are shut, the sick are isolated and the infected things are burned. The population loses health far more slowly while the decree is in force."
 msgstr ""
 
 msgid "Enabled"
@@ -1623,6 +1632,12 @@ msgstr ""
 msgid "Health"
 msgstr ""
 
+msgid "Health drain of the population: −%d%%"
+msgstr ""
+
+msgid "Health dynamics: +%s per second"
+msgstr ""
+
 msgid "Herd: extinct"
 msgstr ""
 
@@ -1719,6 +1734,9 @@ msgstr ""
 msgid "Improvements on the map: %s to production"
 msgstr ""
 
+msgid "In force: %d s left"
+msgstr ""
+
 msgid "In storage: %d"
 msgstr ""
 
@@ -1762,6 +1780,9 @@ msgid "Island size"
 msgstr ""
 
 msgid "Islands in the seas"
+msgstr ""
+
+msgid "Issue the decree"
 msgstr ""
 
 msgid "It is a key of a dictionary: the game looks it up by name, finds nothing and silently ignores the value under the key. Check the spelling."
@@ -2395,6 +2416,9 @@ msgid "Quality: %s"
 msgstr ""
 
 msgid "Quality: %s (%s)"
+msgstr ""
+
+msgid "Quarantine"
 msgstr ""
 
 msgid "Quit"

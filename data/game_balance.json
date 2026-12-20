@@ -124,6 +124,19 @@
       //                        boom the moment the epidemic ends.
       "population_birth_cooldown_sec": 10.0,
 
+      // quarantine_decree_cost_per_citizen — the price in coins the "Quarantine" decree
+      //                        costs per citizen (CityData.DECREES, the "Decrees" page of
+      //                        the city management). The decree of a big city is
+      //                        proportionally as expensive as one of a small town.
+      // quarantine_decree_duration_sec — how long the decree is in force after it is issued.
+      // quarantine_health_expense_factor — the multiplier of the health the population
+      //                        loses per tick while the decree is in force: the contagion
+      //                        is contained, so the citizens waste the health at the
+      //                        reduced rate (CityData.get_health_expense).
+      "quarantine_decree_cost_per_citizen": 100,
+      "quarantine_decree_duration_sec": 120.0,
+      "quarantine_health_expense_factor": 0.5,
+
       // happiness_entertainment_ratio — how many units of entertainment one unit of
       //                        happiness costs (2:1 by default). The entertainment source
       //                        is just one of several happiness sources; the frame for the

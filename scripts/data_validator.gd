@@ -753,6 +753,9 @@ const GAME_BALANCE_BLOCKS := {
         "health_death_rate_per_point": LEAF,
         "health_death_rate_max": LEAF,
         "population_birth_cooldown_sec": LEAF,
+        "quarantine_decree_cost_per_citizen": LEAF,
+        "quarantine_decree_duration_sec": LEAF,
+        "quarantine_health_expense_factor": LEAF,
     },
     "craft": {
         "craft_extra_synergy": LEAF,

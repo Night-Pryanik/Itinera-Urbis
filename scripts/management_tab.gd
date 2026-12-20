@@ -8,6 +8,7 @@ var page := "Laws"
 var content := VBoxContainer.new()
 var buttons: Dictionary = {}
 var editors: Dictionary = {}
+var decree_rows: Dictionary = {}
 var fingerprint: Array = []
 
 func _ready() -> void:
@@ -70,6 +71,8 @@ func _refresh() -> void:
         _rebuild()
     for id in editors:
         _preview(id)
+    for id in decree_rows:
+        _update_decree(id)
 
 func _page_title(key: String) -> String:
     match key:
@@ -87,6 +90,7 @@ func _rebuild() -> void:
         buttons[key].tooltip_text = _page_title(key)
         UiHelpers.highlight_toggle_button(buttons[key], page == key)
     editors.clear()
+    decree_rows.clear()
     for child in content.get_children():
         content.remove_child(child)
         child.queue_free()
@@ -94,8 +98,11 @@ func _rebuild() -> void:
     if not CityData.is_tech_unlocked(tech):
         _label(content, tr("Requires research: %s") % CityData.get_tech_name(tech))
         return
+    if page == "Decrees":
+        _build_decrees()
+        return
     if page != "Laws":
-        _label(content, tr("No temporary decrees available.") if page == "Decrees" else tr("No administrative actions available."))
+        _label(content, tr("No administrative actions available."))
         return
     for category in CityData.LAW_CATEGORIES:
         var required: String = CityData.LAW_CATEGORIES[category].tech
@@ -112,6 +119,52 @@ func _rebuild() -> void:
                 content.add_child(HSeparator.new())
                 first = false
             _editor(id, law)
+
+# --- THE DECREES PAGE ---
+#
+# A row per decree: the name, what it does, the price and the duration, and one button —
+# "Issue the decree" while it is silent, the countdown while it is in force. The rows are
+# built once per page state and are refreshed in place every tick (_update_decree).
+func _build_decrees() -> void:
+    if CityData.DECREES.is_empty():
+        _label(content, tr("No temporary decrees available."))
+        return
+    for id in CityData.DECREES:
+        var decree: Dictionary = CityData.DECREES[id]
+        _label(content, tr(decree.name), true)
+        content.add_child(HSeparator.new())
+        var description := _label(content, tr(decree.description))
+        description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        var effect := _label(content, "")
+        effect.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        var price := _label(content, "")
+        price.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        var actions := HBoxContainer.new()
+        content.add_child(actions)
+        var issue := Button.new()
+        issue.text = tr("Issue the decree")
+        issue.pressed.connect(_issue.bind(id))
+        actions.add_child(issue)
+        var timer := _label(actions, "")
+        decree_rows[id] = {"effect": effect, "price": price, "issue": issue, "timer": timer}
+    for id in decree_rows:
+        _update_decree(id)
+
+func _update_decree(id: String) -> void:
+    var row: Dictionary = decree_rows[id]
+    var saved := 1.0 - float(GameData.game_balance.get("quarantine_health_expense_factor", 0.5))
+    var gain := float(CityData.total_population) * float(GameData.game_balance.get("health_per_citizen", 1.0)) * saved
+    row.effect.text = tr("Health drain of the population: −%d%%") % roundi(saved * 100.0) \
+            + " · " + tr("Health dynamics: +%s per second") % str(snappedf(gain, 0.01))
+    row.price.text = tr("Cost: %d coins") % CityData.decree_cost(id) \
+            + " · " + tr("Duration: %d s") % int(CityData.decree_duration(id))
+    var left := ceili(float(CityData.decree_timers.get(id, 0.0)))
+    row.issue.disabled = left > 0 or CityData.treasury < CityData.decree_cost(id)
+    row.timer.text = tr("In force: %d s left") % left if left > 0 else ""
+
+func _issue(id: String) -> void:
+    CityData.issue_decree(id)
+    _refresh()
 
 func _editor(id: String, law: Dictionary) -> void:
     var initial: Variant = CityData.law_value(id)
