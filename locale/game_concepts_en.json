@@ -115,6 +115,75 @@
         treasury settles the difference. A city that educates widely and wisely multiplies the labour 
         of every workshop; a city that educates narrowly and cheaply keeps its learning, as the old 
         world did, for the few."
+    },
+    {
+      "id": "entertainment",
+      "name": "Entertainment",
+      "icon": "entertainment.png",
+      "description": "Entertainment is as old as mankind and, unlike education, needs neither compulsion nor school: 
+        let people finish their work, and they will sing, play and tell stories on their own. If 
+        education almost always had to be imposed, amusement people sought by themselves — and so, in 
+        every age, it has been everywhere.\n\n
+        The spectacle staged for the crowd is another matter. It has long been paid for by the powerful: 
+        the Roman bread and circuses were as much an instrument of rule as a pleasure of the mob, and a 
+        ruler generous with festivals held a city quieter than a garrison did. Refined amusements — 
+        music, painting, poetry — long remained the lot of the few, raised at courts and temples, in 
+        salons and circles, and paid for by patrons or the nobility.\n\n
+        In Greece the theatre was born of the feasts of Dionysus: tragedy and comedy became the 
+        business of a whole city, and the public filled the stone benches of the amphitheatres. Rome 
+        took up the stage and made the spectacle a colossal affair — circuses and amphitheatres held 
+        tens of thousands, and gladiatorial fights and chariot races ran on the state’s schedule.\n\n
+        Beyond the Mediterranean the world amused itself no less. In India the art of dance and drama 
+        was codified into a strict canon in deep antiquity; in China and Japan opera and the theatre of 
+        Noh flourished, where movement and song were honed to ritual; in Mesoamerica ball games were 
+        played on walled courts — both spectacle and ceremony; and in West Africa the griots kept 
+        tribal memory in song and word.\n\n
+        The Middle Ages knew no boredom: fairs, travelling minstrels, mystery plays in the squares and 
+        tavern music kept the town in cheer. And yet amusement was never quite trusted: philosophers 
+        denounced the stage, the church looked on actors with suspicion, and in some lands the lot of 
+        the singer and the dancer was counted shameful. What the powerful feared was not amusement 
+        itself, but the crowd it emboldens.\n\n
+        The early modern age brought entertainment onto the stage and onto the market: the commedia 
+        dell’arte wandered the roads of Italy, opera gathered noble listeners in its halls, and 
+        coffeehouses and salons made music and talk part of daily life. The theatre at last gained 
+        permanent houses, and with them a craft that fed actors, musicians and artists.\n\n
+        The nineteenth and twentieth centuries made entertainment an industry: circuses and music 
+        halls, then cinema, radio and television brought the spectacle into every home. From an affair 
+        the city staged on holidays, amusement became a commodity bought every day. Yet its nature 
+        never changed: people still seek diversion on their own — and pay for it more readily than for 
+        anything else.\n\n
+        The city in the game is built the same way. [ref:products:entertainment|Entertainment] there is 
+        a living flow: every citizen consumes it at every moment, and the demand grows with the city. 
+        The city yields a little amusement by itself — its everyday festivals and pastimes — but the 
+        business truly comes alive with [ref:buildings:theater|theatres], [ref:buildings:odeon|odeons] 
+        and [ref:buildings:art_workshop|art workshops]: even idle, they add to the city’s amusements, 
+        and with [ref:professions:performer|performers], [ref:professions:musician|musicians] and 
+        [ref:professions:artist|artists] at work the yield grows many times over. Surpluses of the 
+        flow pile up in store: the accumulated amusement feeds the city’s cultural growth and opens 
+        the way into new ages.\n\n
+        The land itself can entertain: where a mineral spring rises or simply a fine place is found, a 
+        [ref:improvements:resort|resort] may be built — and it brings the city amusement like any 
+        cultural house.\n\n
+        All of this affects happiness directly. A surplus of entertainment adds happiness outright, 
+        and its shortage takes happiness away just as directly.\n\n
+        Worst of all is to fall below zero. If the city produces less amusement than the citizens 
+        consume, the balance turns negative — and that is not an empty number but tiered penalties: 
+        the deeper the fall, the harder the tier. A shallow deficit slightly slows the workshops; a 
+        deep one visibly drags the whole city; and at the worst tier the work of the city almost grinds 
+        to a halt. The penalty never touches the making of food: people must eat even in bad times.\n\n
+        How to get the most from entertainment:\n
+        • Build cultural houses early: the city’s own festivals only stretch so far, and every new 
+        citizen raises the demand.\n
+        • Staff the cultural houses with performers, musicians and artists: an idle house yields a 
+        little, a working one many times more.\n
+        • Remember that the deficit is worse than the absence of surplus: it slows the whole city, 
+        while the surplus only adds happiness.\n
+        • Watch the flows on the Resources tab: its Entertainment section shows where amusement comes 
+        from and how much the citizens consume.\n
+        • Mind the land itself: resorts add their share of amusement on top of the city’s houses.\n\n
+        Seen whole, history repeats itself: amusement is what people never deny themselves. The city 
+        either provides it — and gains happiness and brisk work — or refuses, and pays in full, in 
+        slowdowns and discontent."
     }
   ]
 }
