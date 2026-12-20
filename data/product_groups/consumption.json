@@ -219,34 +219,34 @@
       "products": [ "floral_water", "perfume", "incense", "attar", "spirit_perfume", "branded_perfume" ]
     },
     {
-      // The apothecary chest: the household remedies and the imported rarities the healers
-      // mix into their salves and potions. Listed worst first — the plain staples before the
-      // precious resins and potent minerals; the consumption rule sets the bonus of each tier.
+      // The apothecary chest: the substances the healers mix into their salves and potions.
+      // Listed weakest first — the soft bases and mild remedies before the potent ones; the
+      // consumption rule sets the bonus of each tier by the strength of the actual effect.
       "id": "medicine_materials",
       "name": "Medicinal Materials",
       "icon": "myrrh.png",
       "products": [
-        "salt",
-        "vinegar",
-        "honey",
         "wax",
-        "resin",
-        "mustard",
+        "almond_oil",
         "chamomile",
-        "sulfur",
-        "alum",
-        "borax",
-        "sal_ammoniac",
-        "green_vitriol",
-        "antimony",
+        "vinegar",
+        "resin",
+        "salt",
+        "mustard",
         "ginger",
         "cloves",
         "cinnamon",
         "nutmeg",
-        "almond_oil",
+        "borax",
+        "alum",
+        "sal_ammoniac",
+        "storax",
+        "honey",
+        "sulfur",
+        "green_vitriol",
+        "antimony",
         "myrrh",
         "frankincense",
-        "storax",
         "camphor",
         "mercury"
       ]

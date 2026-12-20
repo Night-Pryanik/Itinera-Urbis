@@ -820,33 +820,34 @@
     },
     {
       // The apothecary chest: the remedies the healer mixes into salves and potions.
-      // The plain household staples give the smallest bonus, the imported rarities the largest.
+      // The bonus of each member follows the strength of its actual effect: the soft
+      // bases and mild remedies give the least, the potent substances the most.
       "resource": "@medicine_materials",
       "profession": [ "healer" ],
       "amount": 10,
       "interval": 10,
       "members": {
-        "salt": { "production_bonus": 0.05 },
-        "vinegar": { "production_bonus": 0.05 },
-        "honey": { "production_bonus": 0.05 },
         "wax": { "production_bonus": 0.05 },
-        "resin": { "production_bonus": 0.05 },
-        "mustard": { "production_bonus": 0.05 },
+        "almond_oil": { "production_bonus": 0.05 },
         "chamomile": { "production_bonus": 0.05 },
-        "sulfur": { "production_bonus": 0.10 },
-        "alum": { "production_bonus": 0.10 },
-        "borax": { "production_bonus": 0.10 },
-        "sal_ammoniac": { "production_bonus": 0.10 },
-        "green_vitriol": { "production_bonus": 0.10 },
-        "antimony": { "production_bonus": 0.10 },
+        "vinegar": { "production_bonus": 0.05 },
+        "resin": { "production_bonus": 0.05 },
+        "salt": { "production_bonus": 0.10 },
+        "mustard": { "production_bonus": 0.10 },
         "ginger": { "production_bonus": 0.10 },
         "cloves": { "production_bonus": 0.10 },
         "cinnamon": { "production_bonus": 0.10 },
         "nutmeg": { "production_bonus": 0.10 },
-        "almond_oil": { "production_bonus": 0.10 },
+        "borax": { "production_bonus": 0.10 },
+        "alum": { "production_bonus": 0.10 },
+        "sal_ammoniac": { "production_bonus": 0.10 },
+        "storax": { "production_bonus": 0.10 },
+        "honey": { "production_bonus": 0.15 },
+        "sulfur": { "production_bonus": 0.15 },
+        "green_vitriol": { "production_bonus": 0.15 },
+        "antimony": { "production_bonus": 0.15 },
         "myrrh": { "production_bonus": 0.15 },
         "frankincense": { "production_bonus": 0.15 },
-        "storax": { "production_bonus": 0.15 },
         "camphor": { "production_bonus": 0.15 },
         "mercury": { "production_bonus": 0.15 }
       }
