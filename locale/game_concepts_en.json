@@ -25,6 +25,95 @@
         • The Effects tab shows one row per mastered good. A building name carries one star when the 
         building makes any mastered good; the exact ranks are in the building tooltip. A new rank is 
         reported as an important message and kept in the journal."
+    },
+    {
+      "id": "education",
+      "name": "Education",
+      "icon": "open_book.png",
+      "description": "Part one: a short history of education\n\n
+        Education — the deliberate passing of knowledge and skill from those who have them to those 
+        who do not — is one of the oldest institutions of mankind and one of the most unevenly shared. 
+        For most of its history it was the occupation of the few: the many never sat at a school desk, 
+        but learned what they needed by doing, in the field, the workshop or the house.\n\n
+        The want of education is also rarely innate. Left alone, most people feel no inner need for 
+        teaching; where schooling spread, it was pulled by practical gain — a post in the administration, 
+        a better trade, a relief from taxes — not pushed by curiosity. Education had always to be paid 
+        for, imposed or commanded before it could hold its ground.\n\n
+        In the river valleys of Egypt and Mesopotamia the first schools were temple and palace schools 
+        of scribes: reading and writing were tools of priesthood and bureaucracy, and the pupil copied 
+        contracts, inventories and hymns in hope of a clerk's life. In China, from the Han dynasty 
+        onward, the imperial examinations made the Confucian classics a ladder to office, and for two 
+        thousand years the educated man was, above all, a candidate official.\n\n
+        The Greek city-states gave education its civic ideal: paideia shaped the free citizen, and the 
+        schools of Plato, Aristotle and the sophists turned philosophy into a teaching trade. Rome 
+        inherited the model and bent it toward rhetoric — the art that won courts and elections. In 
+        both worlds schooling remained the privilege of free men; slaves, women and the poor stood 
+        outside.\n\n
+        In the European Middle Ages learning withdrew into monasteries and cathedral schools and then 
+        into the first universities — Bologna, Paris, Oxford — which trained clerics, jurists and 
+        physicians. In the Islamic world madrasas and libraries preserved and extended the ancient 
+        sciences, while the courts of al-Andalus and Central Asia flourished on translation and 
+        astronomy. Everywhere the learned made a small estate set apart.\n\n
+        The printing press, the Reformation and the parish school slowly widened the circle; the 
+        Enlightenment proclaimed teaching a duty of the state, and the industrial age — which needed 
+        clerks, overseers and literate soldiers — at last built mass education: compulsory, graded, 
+        universal in form. The twentieth century extended it to secondary and higher schooling for the 
+        many, and the present age speaks of learning for life. Yet even now, when a school stands in 
+        every district, the old order is broken only halfway: education is common, but the inner 
+        appetite for it remains the lot of the few, and most of the educated still learn for a purpose 
+        outside knowledge itself.\n\n
+        Part two: education in the game\n\n
+        In the city education is not stored in warehouses and does not pile up with time: it is a 
+        living flow, produced by schools and turned directly into better work. A citizen employed in a 
+        trade that the city educates produces more of everything that trade makes. Education is thus 
+        one of the surest levers of prosperity — and, like its historical counterpart, it is bought 
+        with money and law rather than found.\n\n
+        The [ref:buildings:school|school] is the source of education. Even without lessons a school 
+        keeps its neighbourhood literate and gives every trade a small general benefit. Appoint a 
+        [ref:professions:teacher|teacher], choose a curriculum, and the school runs real courses: its 
+        output multiplies, and its lessons reach far more residents. Teaching thrives on supplies — 
+        [ref:products:writing_set|writing sets] raise the teacher's capacity, though no supply lifts 
+        the ceiling of what a curriculum may achieve.\n\n
+        Curricula are of two kinds. General education — reading, writing and arithmetic — reaches all 
+        professions at once (teaching itself excluded), and its benefit grows with the share of the 
+        population the schools cover: modest for each citizen, but broad across the city. Specialized 
+        courses — [ref:products:labor_education|labour], [ref:products:craft_education|craft], 
+        [ref:products:agricultural_education|agriculture], [ref:products:arts_education|arts], 
+        [ref:products:administrative_education|administration] and 
+        [ref:products:scientific_education|science] — strengthen only the professions they target, and 
+        only where such people actually work: an idle trade learns nothing, and education is never 
+        stockpiled for later. Where several educated professions work side by side, the course reaches 
+        a higher ceiling, and teachers serve more students.\n\n
+        Who studies and at whose cost is settled by law. Once 
+        [ref:technologies:professional_schools|professional schools] stand in the city, two education 
+        laws may be passed: access — from selected individuals up to everyone, with wider options 
+        unlocked by [ref:technologies:civil_service|civil service], 
+        [ref:technologies:education|education] and [ref:technologies:printing|printing] — and 
+        tuition: paid, free, or state scholarships. Together access and tuition set the reach of the 
+        schools: the wider the door and the cheaper the seat, the more residents actually study, and 
+        the greater the gain.\n\n
+        Every school demands upkeep whether it teaches or not. Beyond that, each actual student costs 
+        money — but only actual students: the quiet benefit of an idle school is never billed. Tuition 
+        policy decides who bears the cost: paid tuition shifts it to families and shrinks the number of 
+        seats; free tuition puts the bill on the treasury; state scholarships (available with civil 
+        service) are the dearest of the three, but scholarships are the one part of education that 
+        directly makes citizens happier.\n\n
+        How to get the most from education:\n
+        • Staff every school with a teacher and keep the writing sets coming: the difference between 
+        an idle school and a working one is the whole difference of the system.\n
+        • Match the curriculum to the professions that actually work in the city: specialized courses 
+        pay where their trades are busy, general education where the city is large and mixed.\n
+        • Widen access and soften tuition when the treasury can afford the students, narrow them in 
+        lean years: education costs follow the students, not the schools.\n
+        • Watch the flows on the Resources tab: its Education section shows what schools produce, who 
+        studies and what each curriculum brings.\n
+        • Remember that education is a flow, not a stock: a school closed today gives nothing tomorrow, 
+        and bonuses live only while the lessons last.\n\n
+        Seen whole, the system repeats the lesson of its own history: a city gets the education it is 
+        willing to pay for. Schools and teachers supply it, laws create the demand, and the treasury 
+        settles the difference. A city that educates widely and wisely multiplies the labour of every 
+        workshop; a city that educates narrowly and cheaply keeps its learning, as the old world did, 
+        for the few."
     }
   ]
 }
