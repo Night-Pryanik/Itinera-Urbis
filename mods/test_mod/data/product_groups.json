@@ -20,6 +20,35 @@
     {
       "id": "glass_goods",
       "products": [ "glassware", "crystal_glassware", "glass_jewelry", "branded_glassware" ]
+    },
+    {
+      // The medicinal materials group lists the removed vitriol among its members,
+      // so it is rewritten without it, like the groups above.
+      "id": "medicine_materials",
+      "products": [
+        "wax",
+        "almond_oil",
+        "chamomile",
+        "vinegar",
+        "resin",
+        "salt",
+        "mustard",
+        "ginger",
+        "cloves",
+        "cinnamon",
+        "nutmeg",
+        "borax",
+        "alum",
+        "sal_ammoniac",
+        "storax",
+        "honey",
+        "sulfur",
+        "antimony",
+        "myrrh",
+        "frankincense",
+        "camphor",
+        "mercury"
+      ]
     }
   ]
 }

@@ -219,6 +219,39 @@
       "products": [ "floral_water", "perfume", "incense", "attar", "spirit_perfume", "branded_perfume" ]
     },
     {
+      // The apothecary chest: the substances the healers mix into their salves and potions.
+      // Listed weakest first — the soft bases and mild remedies before the potent ones; the
+      // consumption rule sets the bonus of each tier by the strength of the actual effect.
+      "id": "medicine_materials",
+      "name": "Medicinal Materials",
+      "icon": "myrrh.png",
+      "products": [
+        "wax",
+        "almond_oil",
+        "chamomile",
+        "vinegar",
+        "resin",
+        "salt",
+        "mustard",
+        "ginger",
+        "cloves",
+        "cinnamon",
+        "nutmeg",
+        "borax",
+        "alum",
+        "sal_ammoniac",
+        "storax",
+        "honey",
+        "sulfur",
+        "green_vitriol",
+        "antimony",
+        "myrrh",
+        "frankincense",
+        "camphor",
+        "mercury"
+      ]
+    },
+    {
       // Builders use binders or prepared concrete mixes, one kind at a time, strongest first.
       // Per-member bonuses live in the consumption rule.
       "id": "construction_binders",

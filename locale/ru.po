@@ -8136,6 +8136,10 @@ msgid "Meat"
 msgstr "Мясо"
 
 msgctxt "product_groups.name"
+msgid "Medicinal Materials"
+msgstr "Сырьё для лекарств"
+
+msgctxt "product_groups.name"
 msgid "Millstone Stones"
 msgstr "Камни для мельничных жерновов"
 
