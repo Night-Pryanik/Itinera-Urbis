@@ -56,6 +56,15 @@
       "type": "product",
       "category": "other",
       "icon": "chamomile.png"
+    },
+    {
+      "id": "healing_herbs",
+      "price": 10,
+      "name": "Healing Herbs",
+      "description": "The leaves, roots and flowers the healer brews into remedies.",
+      "type": "product",
+      "category": "other",
+      "icon": "healing_herbs.png"
     }
   ]
 }

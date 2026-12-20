@@ -788,6 +788,13 @@
       "production_bonus": 0.2
     },
     {
+      "resource": "healing_herbs",
+      "profession": [ "healer" ],
+      "amount": 10,
+      "interval": 10,
+      "production_bonus": 0.2
+    },
+    {
       "resource": "writing_set",
       "profession": [
         "teacher"

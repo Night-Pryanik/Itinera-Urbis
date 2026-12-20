@@ -94,6 +94,36 @@
       "public_order_happiness_threshold": 10.0,
       "happiness_public_order_ratio": 2.0,
 
+      // health_base_growth — the base income of the health of the city (units/sec):
+      //                        the care the city gives its own, like the base culture
+      //                        and the base order. The citizens consume
+      //                        health_per_citizen units each, so the dynamics of the
+      //                        health is income − expense (CityData.get_health_balance).
+      "health_base_growth": 10,
+      // health_per_citizen — the health ONE citizen writes off per simulation tick.
+      "health_per_citizen": 1.0,
+      // health_happiness_threshold — the positive health dynamics above which the
+      //                        surplus feeds the happiness, exactly like the surplus
+      //                        of the public order.
+      // happiness_health_ratio — how many units of the health surplus one unit of
+      //                        happiness costs (2:1 by default).
+      "health_happiness_threshold": 10.0,
+      "happiness_health_ratio": 2.0,
+      // health_death_rate_base — the deaths per second at the edge of the epidemic
+      //                        (the health dynamics of −10). Every point below −10
+      //                        adds health_death_rate_per_point to the rate, and the
+      //                        rate never exceeds health_death_rate_max — the speed
+      //                        of the famine, one citizen per tick.
+      "health_death_rate_base": 0.2,
+      "health_death_rate_per_point": 0.1,
+      "health_death_rate_max": 1.0,
+      // population_birth_cooldown_sec — the pause between two births. The food for a
+      //                        new settler is necessary but not sufficient: the next
+      //                        citizen is born only after this time. It keeps a stock
+      //                        piled up during an epidemic from turning into a baby
+      //                        boom the moment the epidemic ends.
+      "population_birth_cooldown_sec": 10.0,
+
       // happiness_entertainment_ratio — how many units of entertainment one unit of
       //                        happiness costs (2:1 by default). The entertainment source
       //                        is just one of several happiness sources; the frame for the

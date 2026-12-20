@@ -32,6 +32,30 @@
       "color": [ 255, 200, 100 ]
     },
     {
+      // Wild herbs are the second gather-once plant: like wild_food they need no
+      // improvement (improved_by == null) and are gathered by the same forage
+      // special action. The pickings feed the healer as remedies (see
+      // data/consumption/consumption_profession.json).
+      "id": "wild_herbs", "price": 2,
+      "name": "Healing Herbs",
+      "description": "The wild-growing leaves, roots and flowers of the healer's craft, gathered by foraging.",
+      "type": "raw",
+      "category": "plants",
+      "group": "wild",
+      "subgroup": "forage",
+      "allowed_terrain": [ "plain", "hill", "swamp" ],
+      "allowed_cover": [
+        "none", "temperate_rainforest_sparse", "temperate_dry_forest_sparse",
+        "temperate_rainforest", "temperate_dry_forest", "swamp_forest",
+        "swamp_forest_sparse", "tropical_rainforest", "tropical_rainforest_sparse"
+      ],
+      "improved_by": null,
+      "produces": { "healing_herbs": [ 50, 100 ] },
+      "spawn_count": [ 2, 4 ],
+      "icon": "healing_herbs.png",
+      "color": [ 140, 200, 120 ]
+    },
+    {
       "id": "wheat_field", "price": 2,
       "name": "Wheat",
       "description": "The staff of life of the temperate plains, ground into flour.",

@@ -218,6 +218,10 @@ func _run() -> void:
     # The yield is counted per slot: 5 units of "coinage" = +5% of the tax. A yard without
     # a worker gives nothing — the bonus belongs to the staffed building.
     city.total_population = 20
+    # The health dynamics is kept neutral for these samples: the consumption of the
+    # health is turned off (a field set here would be overwritten by the publish of
+    # the next tick, and the sickness tiers would cut the output and start the epidemic).
+    root.get_node("GameData").game_balance["health_per_citizen"] = 0.0
     city.treasury = 0
     city.idle_population = 4
     tm.assigned_buildings.clear()

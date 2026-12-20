@@ -1305,6 +1305,9 @@ msgstr "Отключена"
 msgid "Disallowed characters in an identifier"
 msgstr "Недопустимые символы в идентификаторе"
 
+msgid "Disease"
+msgstr "Болезни"
+
 msgid "Distance between islands"
 msgstr "Расстояние между островами"
 
@@ -1361,6 +1364,9 @@ msgstr "Хватает еды для нового жителя (%d)"
 
 msgid "Entertainment"
 msgstr "Развлечения"
+
+msgid "Epidemic: −50% production. No happiness growth or celebrations. The population is dying."
+msgstr "Катастрофа: производство снижено на 50%, счастье больше не растёт, праздники отменены, население вымирает."
 
 msgid "Era %d"
 msgstr "Эпоха %d"
@@ -1610,6 +1616,9 @@ msgstr "Счастье: %d / %d"
 
 msgid "Harbor"
 msgstr "Пристань"
+
+msgid "Health"
+msgstr "Здоровье"
 
 msgid "Herd: extinct"
 msgstr "Поголовье: вымерло"
@@ -2246,6 +2255,9 @@ msgstr "План: спрос %s ед./сек × цена %s = %s монет/се
 
 msgid "Poll tax"
 msgstr "Подушный налог"
+
+msgid "Poor health: −10% production, −10% happiness growth."
+msgstr "Болезни распространяются: производство и счастье снижены на 10%."
 
 msgid "Population consumption"
 msgstr "Потребление населения"
@@ -3468,6 +3480,9 @@ msgstr "Что даёт технология:"
 msgid "Who works:"
 msgstr "Кто работает:"
 
+msgid "Widespread illness: −25% production, −25% happiness growth. The population no longer grows."
+msgstr "Эпидемия свирепствует: производство снижено на 25%, рост населения остановлен."
+
 msgid "Widest coast"
 msgstr "Максимальная ширина берега"
 
@@ -3898,6 +3913,10 @@ msgid "Produces wine from grapes or fruit."
 msgstr "Производство вина из винограда или фруктов."
 
 msgctxt "buildings.description"
+msgid "Provides 1 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%."
+msgstr "Даёт 1 единицу здоровья в секунду. [ref:professions:healer] добавляет ещё 3. [ref:products:healing_herbs|Целебные травы] повышают выработку лекаря на 20%."
+
+msgctxt "buildings.description"
 msgid "Provides 1 public order per second. A [ref:professions:lawkeeper|lawkeeper] adds 2 more with ordinary powers. [ref:products:writing_set|Writing sets] increase lawkeeper output by 20%."
 msgstr "Даёт 1 единицу правопорядка в секунду. [ref:professions:lawkeeper] с обычными полномочиями даёт ещё 2. [ref:products:writing_set|Письменные наборы] повышают выработку законника на 20%."
 
@@ -4150,6 +4169,10 @@ msgid "Distillation separates a volatile liquid from a fermented mash by boiling
 msgstr "Перегонка отделяет летучую жидкость от забродившей браги кипячением и охлаждением пара. Приём известен многим традициям — от Ближнего Востока до нагорий Америки — и служит и медицине, и питью. Перегонная мастерская ведёт его в масштабе, недоступном домохозяйству."
 
 msgctxt "buildings.flavor"
+msgid "Every land had its one who knew the herbs: the Egyptian prepared his infusions by the recipes of the papyrus, the Greek tended the sick at the temple of the healing god, the Chinese compounded his roots, and the monasteries kept physic gardens beside the cloister. The house where the sick were tended and the remedies brewed was the first answer of the village to illness, and it stood wherever the knowledge of plants was kept."
+msgstr "У каждого народа был свой знахарь: египтянин готовил настои по рецептам папируса, грек ухаживал за больными у храма бога-целителя, китайец смешивал свои коренья, а монастыри держали аптекарские огороды рядом с клуатром. Дом, где ухаживали за больными и варили снадобья, был первым ответом деревни на болезнь, и стоял он всюду, где хранилось знание о растениях."
+
+msgctxt "buildings.flavor"
 msgid "Fermentation turns grain into a low-alcohol drink that keeps better than the mash it came from. Brewing is known in many farming societies, from the Nile valley to the highlands of East Africa and the valleys of Asia. The brewer uses the same grain the miller and the baker use."
 msgstr "Брожение превращает зерно в слабоалкогольный напиток, который хранится лучше, чем исходная каша. Пивоварение известно многим земледельческим обществам — от долины Нила до нагорий Восточной Африки и долин Азии. Пивовар использует то же зерно, что мельник и пекарь."
 
@@ -4396,6 +4419,10 @@ msgstr "Дом стеклодела"
 msgctxt "buildings.name"
 msgid "Hand Mill"
 msgstr "Ручная мельница"
+
+msgctxt "buildings.name"
+msgid "Herbalist's House"
+msgstr "Дом знахаря"
 
 msgctxt "buildings.name"
 msgid "Jeweler's House"
@@ -5969,6 +5996,10 @@ msgid "Tempers and grinds the watered bar of the city into master pivots, divide
 msgstr "Закаливает и шлифует узорчатую полосу города в эталонные оси, циркули, штихели и точные калибры."
 
 msgctxt "crafts.description"
+msgid "The [ref:professions:healer|healer] tends the sick, brews remedies and keeps the citizens in health."
+msgstr "[ref:professions:healer] ухаживает за больными, варит снадобья и бережёт здоровье горожан."
+
+msgctxt "crafts.description"
 msgid "The [ref:professions:lawkeeper|lawkeeper] settles disputes and enforces rulings to maintain public order."
 msgstr "[ref:professions:lawkeeper] разрешает споры и следит за исполнением решений суда, поддерживая правопорядок."
 
@@ -6627,6 +6658,10 @@ msgstr "Чёрный порох"
 msgctxt "crafts.name"
 msgid "Gypsum Plaster"
 msgstr "Строительный гипс"
+
+msgctxt "crafts.name"
+msgid "Healing"
+msgstr "Лечение"
 
 msgctxt "crafts.name"
 msgid "Henna"
@@ -7597,8 +7632,8 @@ msgid "The fleet works the distant sea from a sheltered harbor."
 msgstr "Флот ведёт промысел в открытом море, выходя из защищённой гавани."
 
 msgctxt "improvements.flavor"
-msgid "Where a mineral spring rises, a town can either draw its water or build baths around it and make it a place of rest. The resort turns the spring into entertainment: guests bathe, rest and gather, and the healer tends the baths. It is the other way to use the spring, in place of a catchment."
-msgstr "Где бьёт минеральный источник, город может либо черпать из него воду, либо построить вокруг него купальни и сделать местом отдыха. Курорт превращает источник в развлечение: гости купаются, отдыхают и собираются, а целитель ухаживает за купальнями. Это другой способ использовать источник, вместо каптажа."
+msgid "Where a mineral spring rises, a town can either draw its water or build baths around it and make it a place of rest. The resort turns the spring into entertainment and health: guests bathe, rest and gather, and the healer tends the baths. It is the other way to use the spring, in place of a catchment."
+msgstr "Где бьёт минеральный источник, город может либо черпать из него воду, либо построить вокруг него купальни и сделать местом отдыха. Курорт превращает источник в развлечение и здоровье: гости купаются, отдыхают и собираются, а целитель ухаживает за купальнями. Это другой способ использовать источник, вместо каптажа."
 
 msgctxt "improvements.flavor"
 msgid "Where the sun is strong and the sea or a salt lake is near, a shallow pond makes salt by evaporation alone. No fire and no machinery are needed — only a basin, a season and patience. Salt preserves food, and a dependable pond frees the town from distant mines."
@@ -8421,8 +8456,8 @@ msgid "The furniture maker works in wood as the carpenter does, but for the thin
 msgstr "Мебельщик работает с деревом, как плотник, но над теми вещами, которыми обставляют дом: табуретом, стулом, кроватью, сундуком, столом. Соединения у него плотницкие, но цену вещи решает отделка: поверхность строгают, полируют, лакируют или режьют, а сам предмет могут облицевать редкой породой или инкрустировать раковиной, костью или металлом.\n\nМебель начиналась с немногих подвижных вещей: циновки, табурета, сундука. Образцы сохранились из домов древнего Египта, Китая и Америки, где низкие сиденья и плетёные уборы соответствовали жизни на полу. Когда дома стали постоянными, столяр отделился от плотника, и ремесло росло вместе с достатком дома: лакированное дерево на Востоке, инкрустация и резьба в исламском мире, соединённый дуб на севере, маркетри в европейских дворах. Ремесло роскоши шло теми же путями, что и редкие породы дерева, и вкусы за ними.\n\nВ городе вещи делают в [ref:buildings:furniture_maker_house|доме мебельщика], где обычные [ref:products:planks|доски] и [ref:products:wood|древесина] дают [ref:products:furniture|мебель], а редкие породы — [ref:products:mahogany|красное дерево], [ref:products:rosewood|палисандр], [ref:products:ebony|эбен], [ref:products:pernambuco_wood|пернамбуковое дерево] — [ref:products:luxury_furniture|роскошную мебель]. [ref:products:bamboo|Бамбук] рощ идёт на лёгкие каркасы. Ремесло открывается технологией [ref:technologies:wood_processing|обработки древесины]."
 
 msgctxt "professions.description"
-msgid "The healer is the attendant of the mineral spring. Hot and cold waters that rise from the ground have been used for bathing and for drinking since before written history, and the custom of visiting them grew out of the observation that a person who bathed in a particular water felt better for it. Such places are found in many lands, and in all of them the reasoning is the same: the water is tasted and the taste read, the properties are compared between one spring and the next, and the bathing house, the well and the lodging are built where the water comes up. The practice of the mineral bath spread with the pilgrim roads and with the physicians, who wrote of the waters in their treatises and sent their patients to them; the ancient world built its great bathing halls on them, the Islamic world made them a part of the town, and East Asia gave them a tradition of its own in the hot spring and in the medicine taken beside it.\n\nThe attendant of the spring has always been more than a caretaker. Where the water was held in the hands of the temples, the priest of the spring dispensed it, told the sick what to expect and kept the rules of the cure; where the physicians took the practice over, the keeper of the bath learned the composition of the water, the season of its flow and the use of the waters that came up beside it. The knowledge was empirical and local: an account of the waters of one spring, its taste and its effects, was a practical thing and not a theory, and it was carried from one bathing house to another by word of mouth and by the printed list of the waters, which is among the earliest kinds of printed information about a place. Around the bathing house grew the rest — the lodging, the market, the walk, and the society of the people who come to it.\n\nIn the city the healer tends the [ref:improvements:resort|resort], the bathing place the town keeps for its visitors, where the [ref:products:mineral_water|mineral water] of the [ref:improvements:spring_catchment|spring catchment] is drawn by the [ref:professions:water_drawer|water drawer] and where the healer keeps the baths, advises the guests on the waters and on the hours of the day. The resort is one of the entertainments of the town."
-msgstr "Лекарь — служитель минерального источника. Горячие и холодные воды, бьющие из земли, применялись для мытья и для питья ещё до письменной истории, а обычай посещать их вырос из наблюдения, что человеку, искупавшемуся в известной воде, становится лучше. Такие места встречаются во многих странах, и всюду рассуждение одно: воду пробуют на вкус и читают этот вкус, свойства сравнивают от источника к источнику, а купальню, колодец и ночлег строят там, где вода выходит. Обычай минеральных ванн расходился по путям паломничества и вместе с врачами, которые описывали воды в своих трактатах и отправляли к ним больных; древний мир строил на них свои великие купальные залы, исламский мир сделал их частью города, а Восточная Азия дала им собственный обычай — горячий источник и питьё рядом с ним.\n\nСлужитель источника всегда был больше, чем смотритель. Там, где вода оставалась в руках храмов, жрец источника раздавал её, говорил больным, чего им ждать, и хранил правила лечения; там, где дело переходило к врачам, смотритель ванн изучал состав воды, время её прилива и применение вод, бивших рядом. Знание это было опытным и местным: описание вод одного источника, его вкуса и его действия есть дело практическое, а не теория, и переносили его от одной купальни к другой на словах и печатным списком вод, одною из первых печатных свидетельств о месте. Вокруг купальни вырастало всё остальное — ночлег, рынок, прогулка и общество приезжающих.\n\nВ городе лекарь служит при [ref:improvements:resort|курорте], водном месте, которое город содержит для своих гостей, где [ref:professions:water_drawer|водонос] набирает [ref:products:mineral_water|минеральную воду] из [ref:improvements:spring_catchment|родника], а лекарь следит за ваннами, советует гостям о водах и о часах дня. Курорт — одно из развлечений города."
+msgid "The healer tends the sick at the [ref:buildings:healer_house|herbalist's house] and keeps the citizens in health, brewing [ref:products:healing_herbs|healing herbs] into remedies. The craft is as old as illness itself: the one who knew which leaf eases the pain and which root breaks the fever stood beside every settlement from the first villages onward, and the knowledge of the plants was the oldest medicine the towns had.\\n\\nAt the mineral spring the healer is its attendant. Hot and cold waters that rise from the ground have been used for bathing and for drinking since before written history, and the custom of visiting them grew out of the observation that a person who bathed in a particular water felt better for it. Such places are found in many lands, and in all of them the reasoning is the same: the water is tasted and the taste read, the properties are compared between one spring and the next, and the bathing house, the well and the lodging are built where the water comes up. The practice of the mineral bath spread with the pilgrim roads and with the physicians, who wrote of the waters in their treatises and sent their patients to them; the ancient world built its great bathing halls on them, the Islamic world made them a part of the town, and East Asia gave them a tradition of its own in the hot spring and in the medicine taken beside it.\n\nThe attendant of the spring has always been more than a caretaker. Where the water was held in the hands of the temples, the priest of the spring dispensed it, told the sick what to expect and kept the rules of the cure; where the physicians took the practice over, the keeper of the bath learned the composition of the water, the season of its flow and the use of the waters that came up beside it. The knowledge was empirical and local: an account of the waters of one spring, its taste and its effects, was a practical thing and not a theory, and it was carried from one bathing house to another by word of mouth and by the printed list of the waters, which is among the earliest kinds of printed information about a place. Around the bathing house grew the rest — the lodging, the market, the walk, and the society of the people who come to it.\n\nIn the city the healer tends the [ref:improvements:resort|resort], the bathing place the town keeps for its visitors, where the [ref:products:mineral_water|mineral water] of the [ref:improvements:spring_catchment|spring catchment] is drawn by the [ref:professions:water_drawer|water drawer] and where the healer keeps the baths, advises the guests on the waters and on the hours of the day. The resort is one of the entertainments of the town."
+msgstr "Лекарь ухаживает за больными в [ref:buildings:healer_house|доме знахаря] и бережёт здоровье горожан, варя снадобья из [ref:products:healing_herbs|целебных трав]. Это ремесло так же старо, как и сама болезнь: тот, кто знал, какой лист унимает боль, а какой корень сбивает жар, стоял рядом с каждым поселением с первых же деревень, и знание о растениях было самой старой медициной, какая была у городов.\n\nУ минерального источника лекарь — его смотритель. Горячие и холодные воды, бьющие из земли, применялись для мытья и для питья ещё до письменной истории, а обычай посещать их вырос из наблюдения, что человеку, искупавшемуся в известной воде, становится лучше. Такие места встречаются во многих странах, и всюду рассуждение одно: воду пробуют на вкус и читают этот вкус, свойства сравнивают от источника к источнику, а купальню, колодец и ночлег строят там, где вода выходит. Обычай минеральных ванн расходился по путям паломничества и вместе с врачами, которые описывали воды в своих трактатах и отправляли к ним больных; древний мир строил на них свои великие купальные залы, исламский мир сделал их частью города, а Восточная Азия дала им собственный обычай — горячий источник и питьё рядом с ним.\n\nСлужитель источника всегда был больше, чем смотритель. Там, где вода оставалась в руках храмов, жрец источника раздавал её, говорил больным, чего им ждать, и хранил правила лечения; там, где дело переходило к врачам, смотритель ванн изучал состав воды, время её прилива и применение вод, бивших рядом. Знание это было опытным и местным: описание вод одного источника, его вкуса и его действия есть дело практическое, а не теория, и переносили его от одной купальни к другой на словах и печатным списком вод, одною из первых печатных свидетельств о месте. Вокруг купальни вырастало всё остальное — ночлег, рынок, прогулка и общество приезжающих.\n\nВ городе лекарь служит при [ref:improvements:resort|курорте], водном месте, которое город содержит для своих гостей, где [ref:professions:water_drawer|водонос] набирает [ref:products:mineral_water|минеральную воду] из [ref:improvements:spring_catchment|родника], а лекарь следит за ваннами, советует гостям о водах и о часах дня. Курорт — одно из развлечений города."
 
 msgctxt "professions.description"
 msgid "The instrument maker builds the instruments. It is a craft of families rather than of a single instrument: the stringed instruments, whose bodies are hollowed and bowed and strung; the wind instruments, bored from wood, cane or reed or blown from metal; and the percussion instruments, the drum, the gong and the bell, whose sound comes from a stretched skin, a plate of metal or a hollow shell. Every part of the world has its own instruments, and they are not variants of one another. There are harps in Mesopotamia and Egypt, lutes in Persia and North Africa, zithers and plucked boards in China and in the East Asian courts, flutes and reed pipes in India and in the Andes, panpipes and rattles throughout the Americas, and the gongs, the chimes and the bowed lutes of East Asia, whose traditions of tuning and of construction are their own.\n\nThe making of an instrument is a slow and exact business, and it has always been split among several hands. The body is carved from a block of wood that must not split, or bent from staves of maple or plane tree, or turned from a piece of calabash; the soundboard is thinned from the inside by scraping until it is thin enough to move and thick enough to resist; the neck is set into the body at an angle that decides the tension of the strings; the strings are gut, or silk, or the metal wire of the later workshops; and the sound is judged by the ear, for the maker has no instrument to measure it with. The materials were precious and few — the ivory and the tortoiseshell of the courts, the rosewood and the mahogany of the workshops, the parchment of the drums — and a good instrument was an heirloom, played by one family for a century.\n\nIn the city the instrument maker works in the [ref:buildings:instrument_workshop|musical instrument workshop], where the [ref:products:wood|wood] of the [ref:buildings:carpenter_workshop|carpenter's workshop], the [ref:products:guts|gut] and the [ref:products:silk|silk] for the strings, the [ref:products:leather|leather] for the drums and the [ref:products:brass|brass] for the horns are worked into the [ref:products:string_instruments|string instruments], the [ref:products:wind_instruments|wind instruments] and the [ref:products:percussion_instruments|percussion instruments] of the [ref:buildings:odeon|odeon]."
@@ -8850,7 +8885,7 @@ msgstr "Стеклодел"
 
 msgctxt "professions.name"
 msgid "Healer"
-msgstr "Целитель"
+msgstr "Лекарь"
 
 msgctxt "professions.name"
 msgid "Herder"
@@ -10649,6 +10684,10 @@ msgid "The camphor laurel, the tree of the camphor of the still."
 msgstr "Камфорный лавр — дерево камфоры перегонного куба."
 
 msgctxt "resources.description"
+msgid "The care that keeps the citizens in health, a virtual yield of healers."
+msgstr "Здоровье, что город бережёт для горожан, виртуальный доход его лекарей."
+
+msgctxt "resources.description"
 msgid "The carob is an evergreen tree of the legume family of the dry Mediterranean coast, with broad round leaflets and thick pods of a dark brown, and the harvest of the tree is the pod and not the seed: the pod is heavy, filled with a sweet pulp in which the seeds lie, and it is the ancient chocolate of the Mediterranean, the food of the caravans and of the beasts of the road.\n\nFor centuries the carob pod was the standard provision of the sea: it was ground into a flour of its own, the wood of the bread of the south, it was fed to the horses and the donkeys, and it was traded by weight, so much of it for so much of grain. The tree was planted on the stony slopes where nothing else would grow, and the groves of the eastern Mediterranean and of the islands still stand in the same terraces. The modern food trade takes the pod for its fibre and for the sweetener that stands in for sugar, and the world has learned to grind the pod and call the result chocolate.\n\nThe pods reach the market as [ref:products:carob_pods|carob pods]; the [ref:buildings:sugar_boiler|sugar boiler] boils the crushed pod down to the dark [ref:products:carob_syrup|carob syrup], the [ref:buildings:winemaker_house|winemaker's house] ferments the mash into the [ref:products:carob_wine|carob wine] of the dry coast, and the [ref:buildings:hand_mill|hand mill] grinds the dried pod into the flour of the mill. The pulp left of the pod is the fodder of the animals of the dry country, and the tree stands in the beds of the [ref:improvements:plantation|plantation]."
 msgstr "Рожковое дерево — вечнозелёное дерево бобовых сухого средиземноморского побережья, с широкими округлыми листочками и толстыми тёмно-бурыми стручками, и урожай этого дерева — стручок, а не семя: стручок тяжёлый, набитый сладкой мякотью, в которой лежат семена, и это древний шоколад Средиземноморья, пища караванов и вьючных животных дороги.\n\nСтручок рожкового дерева веками был стандартным припасом моря: его мололи в муку особого рода, древесный хлеб юга, скармливали лошадям и ослам и продавали на вес, так что стручок шёл наравне с зерном. Дерево сажали на каменистых склонах, где больше ничего не растёт, и рощи восточного Средиземноморья и островов стоят на тех же террасах. Нынешняя пищевая промышленность берёт стручок ради клетчатки и ради подсластителя, заменяющего сахар, и в мире научились молоть стручок и называть результат шоколадом.\n\nСтручки попадают на рынок как [ref:products:carob_pods|рожковые стручки]; [ref:buildings:sugar_boiler|сахароварня] выпаривает из раздробленного стручка тёмный [ref:products:carob_syrup|рожковый сироп], [ref:buildings:winemaker_house|дом винодела] сбраживает мезгу в [ref:products:carob_wine|рожковое вино] сухого побережья, а [ref:buildings:hand_mill|ручная мельница] мелет сушёный стручок в муку мельницы. Мякоть, оставшаяся от стручка, — корм животным сухой страны, а дерево стоит в грядах [ref:improvements:plantation|плантации]."
 
@@ -11115,6 +11154,10 @@ msgstr "Листья растения индиго — мелкие овальн
 msgctxt "resources.description"
 msgid "The leaves of the tea bush are the raw leaf of an evergreen of the genus Camellia, a shrub of the wooded mountains of southern China and of the hills of Assam. It bears a small white flower and a dry capsule, and it is trimmed so that the bush stays low and heavy with leaf. The leaf that is plucked is thin, pointed and glossy, and it must be turned into tea by heat: it is withered in the air, rolled and bruised to break it, and fired to stop the change. The colour and the smell of the finished tea are decided after the picking.\n\nChina kept the knowledge of tea to itself for a long time, and in the Chinese courts and monasteries the drink was first drunk and first written about: Lu Yu described the plant, the firing and the vessels in the eighth century, and the custom spread through the Buddhist world to Japan, where powdered tea became a discipline of its own. Later the chests of tea went out of the Chinese ports to the west, and the Dutch and the English East India Companies fought for that trade; by then the leaf was being grown in gardens and on slopes far from its origin.\n\nIn the town the bush is planted on the mountain slopes in the beds of a [ref:improvements:plantation|a plantation], and the green leaf comes in as [ref:products:tea_leaves]. The [ref:buildings:dryer_house|dryer's house] takes it and fires it, and the dried leaf is the [ref:products:tea|tea] of the trade. The [ref:professions:planter|the planter] keeps the terrace and the bushes in order and brings the leaf in while it is still fresh, for leaf that has lain in the basket has lost its fire. The planter and the dryer keep the two ends of one craft, and the smell of the firing is the sign that the leaf is done."
 msgstr "Листья чайного куста — это сырой лист вечнозелёного растения рода Camellia, кустарника лесистых гор южного Китая и холмов Ассама. Он несёт мелкий белый цветок и сухую коробочку, и его подрезают так, чтобы куст оставался низким и густооблиственным. Срываемый лист тонок, заострён и глянцев, и его необходимо превратить в чай жаром: его вялят на воздухе, мнут и мят, чтобы разбить, и прожаривают, чтобы остановить изменение. Цвет и запах готового чая решаются после сбора.\n\nКитай долго держал знание о чае при себе, и при китайских дворах и в монастырях напиток сначала пили и о нём писали: Лу Юй описал растение, прожарку и сосуды в восьмом веке, и обычай распространился через буддийский мир в Японию, где порошковый чай стал своим искусством. Позже ящики чая выходили из китайских портов на запад, и голландская и английская Ост-Индские компании боролись за эту торговлю; к тому времени лист уже выращивали в садах и на склонах, далеко от его родины.\n\nВ городе куст посажен на горных склонах в грядах [ref:improvements:plantation|плантации], и зелёный лист приходит как [ref:products:tea_leaves]. [ref:buildings:dryer_house|Дом сушильщика] принимает его и прожаривает, и высушенный лист — [ref:products:tea|чай] торговли. [ref:professions:planter|Плантатор] содержит террасу и кусты в порядке и приносит лист, пока он ещё свеж, ибо лист, пролежавший в корзине, потерял свой жар. Плантатор и сушильщик держат два конца одного ремесла, и запах прожарки — знак того, что лист готов."
+
+msgctxt "resources.description"
+msgid "The leaves, roots and flowers the healer brews into remedies."
+msgstr "Листья, коренья и цветы, из которых лекарь варит снадобья."
 
 msgctxt "resources.description"
 msgid "The legume of food, oil and feed."
@@ -11683,6 +11726,10 @@ msgstr "Белый налёт сухих равнин — сердце поро�
 msgctxt "resources.description"
 msgid "The white pigment of lead."
 msgstr "Белый свинцовый пигмент."
+
+msgctxt "resources.description"
+msgid "The wild-growing leaves, roots and flowers of the healer's craft, gathered by foraging."
+msgstr "Дикорастущие листья, коренья и цветы лекарского ремесла, что собирают в дикой природе."
 
 msgctxt "resources.description"
 msgid "The wooden furniture of the joiner."
@@ -12755,6 +12802,14 @@ msgstr "Гипс"
 msgctxt "resources.name"
 msgid "Gypsum Plaster"
 msgstr "Строительный гипс"
+
+msgctxt "resources.name"
+msgid "Healing Herbs"
+msgstr "Целебные травы"
+
+msgctxt "resources.name"
+msgid "Health"
+msgstr "Здоровье"
 
 msgctxt "resources.name"
 msgid "Hemp"
@@ -14401,6 +14456,10 @@ msgid "Allows scouts to explore areas in the fog of war."
 msgstr "Даёт возможность разведчикам исследовать области в тумане войны."
 
 msgctxt "technologies.description"
+msgid "Allows you to build [ref:buildings:healer_house|herbalists' houses] and gather [ref:products:healing_herbs|healing herbs]."
+msgstr "Позволяет строить [ref:buildings:healer_house|дома знахаря] и собирать [ref:products:healing_herbs|целебные травы]."
+
+msgctxt "technologies.description"
 msgid "Allows you to build [ref:buildings:library|libraries]."
 msgstr "Позволяет строить [ref:buildings:library|библиотеки]."
 
@@ -15049,6 +15108,10 @@ msgid "Long before anyone caught metallic zinc in a vessel, smelters sealed copp
 msgstr "Задолго до того, как металлический цинк сумели уловить в приёмнике, плавильщики запечатывали медь с толчёным каламином и углём в закрытом тигле и вынимали золотистый сплав, который не ржавел, как железо, и не требовал редкого олова. От персидского биринджа и средиземноморского орихалка до литых рельефов Западной Африки и астролябий звездочётов латунь стала металлом точных шкал, сосудов и долговечных украшений."
 
 msgctxt "technologies.flavor"
+msgid "Long before the physician there was the one who knew the herbs: which leaf eases the pain, which root breaks the fever, which flower is picked only in its bloom. Every land had its own such craft, passed from hand to hand, and the house where the sick were tended was among the first institutions of the village."
+msgstr "Задолго до врача был тот, кто знал травы: какой лист унимает боль, какой корень сбивает жар, какой цветок срывают лишь в его цветении. У каждого народа было своё такое умение, передававшееся из рук в руки, и дом, где ухаживали за больными, был одним из первых заведений деревни."
+
+msgctxt "technologies.flavor"
 msgid "Managing water flows became the key to claiming new lands: irrigation did more than water the fields, it drained waterlogged ground and turned marshes into fertile plains."
 msgstr "Управление водными потоками стало ключом к освоению новых земель: ирригация позволяла не только поливать поля, но и осушать переувлажнённые участки, превращая болота в плодородные равнины."
 
@@ -15419,6 +15482,10 @@ msgstr "Тягловые животные"
 msgctxt "technologies.name"
 msgid "Dyeing"
 msgstr "Красильное дело"
+
+msgctxt "technologies.name"
+msgid "Herbalism"
+msgstr "Знахарство"
 
 msgctxt "technologies.name"
 msgid "Higher Education"

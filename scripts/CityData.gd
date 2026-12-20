@@ -525,6 +525,26 @@ var public_order_building_income := 0.0
 var public_order_worker_income := 0.0
 var working_lawkeepers := 0
 
+# --- THE HEALTH ---
+# The health of the city is a pure dynamics like the public order: the base care of the
+# city plus the healers' houses, the working healers and the resorts, minus what the
+# citizens consume (get_health_income / get_health_expense). There is no stored pool:
+# the balance of the last tick IS the state, and its tiers drive the production penalty,
+# the happiness deduction, the stop of the growth and the epidemic (health_tier).
+var health_building_income := 0.0
+var health_worker_income := 0.0
+# Published per tick: the merged income of the map improvements (a resort on a mineral
+# spring). The improvements accumulate into health_improvements_income during the
+# production tick; _tick_health merges and resets it, like the entertainment does.
+var health_improvement_income := 0.0
+var health_improvements_income: Dictionary = {}
+# The epidemic deaths: deaths per second accumulate fractionally until a whole citizen
+# is taken. Only the tier 3 of the health dynamics feeds it.
+var health_death_debt := 0.0
+# The time left until the city may have the next birth. The food for a new settler is
+# necessary but not sufficient: see game_balance.population_birth_cooldown_sec.
+var birth_cooldown := 0.0
+
 func happiness_per_lawkeeper(policy := "") -> float:
     return -lawkeeper_powers_level(policy) * float(GameData.game_balance.get("lawkeeper_powers_happiness_step", 0.4))
 
@@ -612,6 +632,85 @@ func _crime_summary(rate: int, policy := "") -> String:
             return tr("Lawlessness: −50% treasury income, −30% goods. No happiness growth or celebrations.")
     return ""
 
+# --- THE HEALTH: the dynamics of the city and the penalties of its deficit ---
+
+func get_health_base_income() -> float:
+    return float(GameData.game_balance.get("health_base_growth", 10.0))
+
+# The care the map improvements give (the resort on a mineral spring).
+func get_health_improvement_income() -> float:
+    return health_improvement_income
+
+func get_health_income() -> float:
+    return get_health_base_income() + health_building_income + health_worker_income \
+            + get_health_improvement_income()
+
+# The health one citizen writes off per tick.
+func get_health_expense() -> float:
+    return float(total_population) * float(GameData.game_balance.get("health_per_citizen", 1.0))
+
+# The net health dynamics of the last tick (income − expense); may be negative.
+func get_health_balance() -> float:
+    return snappedf(get_health_income() - get_health_expense(), 0.000001)
+
+# The tier of the health deficit, by the depth of the negative dynamics:
+# −1..−4 → 1, −5..−9 → 2, −10 and below → 3 (the epidemic).
+func health_tier() -> int:
+    var balance := get_health_balance()
+    if balance <= -10.0:
+        return 3
+    if balance <= -5.0:
+        return 2
+    return 1 if balance <= -1.0 else 0
+
+# The production penalty of a sick city: −10% / −25% / −50% by the tier. Food and
+# virtual resources are exempt, like with the entertainment penalty and the crime.
+func get_health_production_multiplier() -> float:
+    return [1.0, 0.9, 0.75, 0.5][health_tier()]
+
+func health_description() -> String:
+    match health_tier():
+        1:
+            return tr("Poor health: −10% production, −10% happiness growth.")
+        2:
+            return tr("Widespread illness: −25% production, −25% happiness growth. The population no longer grows.")
+        3:
+            return tr("Epidemic: −50% production. No happiness growth or celebrations. The population is dying.")
+    return ""
+
+# The happiness the surplus of the health brings: every unit above the threshold is
+# worth one unit per ratio — the same conversion as the surplus of the public order.
+func get_health_happiness_rate() -> float:
+    var threshold := float(GameData.game_balance.get("health_happiness_threshold", 10.0))
+    var ratio := float(GameData.game_balance.get("happiness_health_ratio", 2.0))
+    return maxf(0.0, get_health_balance() - threshold) / ratio if ratio > 0.0 else 0.0
+
+# The deaths per second of the epidemic: slow at the edge of the tier 3 (one death every
+# few seconds at the dynamics of −10) and faster with every point below, up to the speed
+# of the famine at the deepest collapse.
+func health_death_rate() -> float:
+    var deficit := maxf(0.0, -10.0 - get_health_balance())
+    var base := float(GameData.game_balance.get("health_death_rate_base", 0.2))
+    var step := float(GameData.game_balance.get("health_death_rate_per_point", 0.1))
+    return minf(base + deficit * step, float(GameData.game_balance.get("health_death_rate_max", 1.0)))
+
+# Accumulates the health of a map improvement (for example a resort) for the current
+# tick. Called by main_map/production.gd; the sum is merged by _tick_health().
+func accumulate_improvement_health(source: String, amount: float) -> void:
+    if amount > 0.0 and not source.is_empty():
+        health_improvements_income[source] = \
+                health_improvements_income.get(source, 0.0) + amount
+
+# Merges the improvement income into the published flow and resets the accumulator, so
+# the next tick starts clean. Runs after the buildings of do_tick() and before the
+# happiness, whose sources read the health dynamics of this tick.
+func _tick_health() -> void:
+    var total := 0.0
+    for value in health_improvements_income.values():
+        total += float(value)
+    health_improvements_income.clear()
+    health_improvement_income = total
+
 # --- THE ENTERTAINMENT (culture) ---
 # The culture of the city: a pool the citizens consume, shown on the tab "Resources" in the
 # section "Culture and entertainment". Unlike science, entertainment accumulates into a stored
@@ -688,6 +787,9 @@ signal research_error(message: String, message_type: int)
 signal population_changed(new_population: int)
 # A citizen died of starvation in the famine block.
 signal famine_death(new_population: int)
+
+# A citizen died in the epidemic block (the tier 3 of the health dynamics).
+signal health_death(new_population: int)
 # The city reached the happiness threshold and a celebration began; threshold is the value hit.
 signal celebration_started(threshold: float)
 # The celebration ended and the happiness pool was reset for the next cycle.
@@ -814,6 +916,9 @@ func setup():
     unlocked_technologies.clear()
     # Crop farming is always available at the start of the game
     unlocked_technologies.append("farming")
+    # The craft of the herbs is the same kind of foundation: the city may tend its sick
+    # from the first day (the healer's house is unlocked by it).
+    unlocked_technologies.append("herbalism")
     current_research_tech_id = ""
     current_research_science_cost = 0
     research_progress = 0.0
@@ -826,6 +931,12 @@ func setup():
     education_workers = {}
     working_lawkeepers = 0
     public_order_worker_income = 0.0
+    health_building_income = 0.0
+    health_worker_income = 0.0
+    health_improvement_income = 0.0
+    health_improvements_income = {}
+    health_death_debt = 0.0
+    birth_cooldown = 0.0
     entertainment_amount = 0.0
     entertainment_income_sources = {}
     entertainment_expense_sources = {}
@@ -1765,6 +1876,7 @@ func get_building_planned_production() -> Dictionary:
                         * GameData.product_output_multiplier(production_multipliers, str(res))
                 if not is_food_product(str(res)):
                     good_multiplier *= get_entertainment_production_multiplier()
+                    good_multiplier *= get_health_production_multiplier()
                     good_multiplier *= 1.0 - crime_goods_loss(str(res)) / 100.0
                 if good_multiplier != 1.0:
                     amount = int(round(float(amount) * good_multiplier))
@@ -2474,6 +2586,8 @@ func do_tick(outdoor_workers: Dictionary = {}):
     var lawkeeper_count := 0
     var next_education := {}
     var worker_order := 0.0
+    var building_health := 0.0
+    var worker_health := 0.0
     tax_collector_share = 0.0
     builder_construction_share = 0.0
 
@@ -2505,6 +2619,7 @@ func do_tick(outdoor_workers: Dictionary = {}):
         var fixed_yields := GameData.get_building_additional_yield(str(bld.get("id", "")))
         _record_education(next_education, fixed_yields, false)
         building_order += float(fixed_yields.get("public_order", 0))
+        building_health += float(fixed_yields.get("health", 0))
 
         # We check whether there is a citizen on this building
         var has_worker = false
@@ -2695,6 +2810,9 @@ func do_tick(outdoor_workers: Dictionary = {}):
             if recipe_yield.has("public_order") and tick_res.get("missing", []).is_empty():
                 worker_order += float(recipe_yield["public_order"]) * prof_multiplier * (1.0 + education_bonus("lawkeeper"))
 
+            if recipe_yield.has("health") and tick_res.get("missing", []).is_empty():
+                worker_health += float(recipe_yield["health"]) * prof_multiplier * (1.0 + education_bonus("healer"))
+
             # THE RECIPE "TAX COLLECTION": a staffed Tax Yard raises the poll tax.
             # One unit of "coinage" is +1% of the tax, not a good in storage. The share is
             # counted per slot: a second yard adds its own.
@@ -2735,10 +2853,14 @@ func do_tick(outdoor_workers: Dictionary = {}):
                 if rel_amount <= 0 or rel_pid.is_empty():
                     continue
                 # The entertainment penalty cuts the output of everything but food.
+                # The health penalty is the same kind of cut and follows the same exemptions.
                 if not is_food_product(rel_pid):
                     var penalty := get_entertainment_production_multiplier()
                     if penalty != 1.0:
                         rel_amount = maxi(1, int(round(float(rel_amount) * penalty)))
+                    var health_penalty := get_health_production_multiplier()
+                    if health_penalty != 1.0:
+                        rel_amount = maxi(1, int(round(float(rel_amount) * health_penalty)))
                 rel_amount = goods_after_crime(rel_pid, rel_amount)
                 if rel_amount <= 0:
                     continue
@@ -2819,6 +2941,12 @@ func do_tick(outdoor_workers: Dictionary = {}):
     education_workers = active_workers
     working_lawkeepers = lawkeeper_count
     public_order_worker_income = worker_order
+    # The health of the city: the buildings and their healers are published the same way,
+    # and the income of the map improvements (the resort) is merged here before the
+    # happiness reads the dynamics of this tick.
+    health_building_income = building_health
+    health_worker_income = worker_health
+    _tick_health()
     # The happiness of the city, converted from its sources (entertainment today). It runs
     # after the entertainment flows, so the balance of this tick feeds the pool.
     _tick_happiness()
@@ -2933,6 +3061,9 @@ func get_happiness_source_rates(proposed := -1, policy := "") -> Dictionary:
         "Goods diversity": get_diversity_happiness_rate(),
         "Public Safety": get_public_order_happiness_rate(proposed, policy),
     }
+    var health_effect := get_health_happiness_rate()
+    if health_effect > 0.0:
+        rates["Health"] = health_effect
     if law_value("tuition") == "scholarships":
         rates["State scholarships"] = education_budget().happiness
     var powers_effect := lawkeeper_happiness(policy)
@@ -2948,12 +3079,19 @@ func get_happiness_source_rates(proposed := -1, policy := "") -> Dictionary:
         match crime_tier(proposed, policy):
             2: rates["Crime"] = -total * 0.2
             3: rates["Crime"] = -total
+        # The sickness of the city takes from the happiness growth the same way the
+        # crime does: −10% / −25% by the tier, and the epidemic stops the growth.
+        match health_tier():
+            1: rates["Disease"] = -total * 0.1
+            2: rates["Disease"] = -total * 0.25
+            3: rates["Disease"] = -total
     return rates
 
 # Advances the happiness pool by one tick. During a celebration the pool is frozen; on the
 # end of the celebration it resets and the next threshold grows geometrically.
 func _cancel_celebration_if_lawless() -> void:
-    if celebration_active and crime_tier() == 3:
+    # Both the lawlessness and the epidemic cut the celebration short and block a new one.
+    if celebration_active and (crime_tier() == 3 or health_tier() == 3):
         _end_celebration()
 
 func _tick_happiness() -> void:
@@ -2970,7 +3108,7 @@ func _tick_happiness() -> void:
         _start_celebration()
 
 func _start_celebration() -> void:
-    if crime_tier() == 3:
+    if crime_tier() == 3 or health_tier() == 3:
         return
     celebration_active = true
     celebration_timer = float(GameData.game_balance.get("celebration_duration_sec", 30))
@@ -3063,7 +3201,15 @@ func _check_population_change():
     var main_map = get_tree().root.find_child("MainMap", true, false)
 
     # --- THE GROWTH OF THE POPULATION ---
-    if available_food >= food_for_new_settler and total_population > 0:
+    # The pause between the births ticks down every second. The food for a new settler is
+    # necessary but not sufficient: a stock piled up while the growth was stopped must not
+    # turn into a baby boom the moment it resumes (game_balance
+    # .population_birth_cooldown_sec). The sickness of the city stops the growth at the
+    # tier 2; the deaths of the tier 3 are in the epidemic block below.
+    if birth_cooldown > 0.0:
+        birth_cooldown = maxf(0.0, birth_cooldown - SIMULATION_TICK)
+    if available_food >= food_for_new_settler and total_population > 0 \
+            and birth_cooldown <= 0.0 and health_tier() < 2:
         total_population += 1
         idle_population += 1 # the new citizen is free for now
 
@@ -3096,48 +3242,72 @@ func _check_population_change():
         print("The population has grown to ", total_population)
         # A new citizen may have brought the city to the next threshold of the specialization.
         check_specialization_choice()
+        # The next birth waits out the cooldown, however much food the city has piled up.
+        birth_cooldown = float(GameData.game_balance.get("population_birth_cooldown_sec", 10.0))
 
     # --- THE FAMINE (the death from the lack of the food) ---
     elif available_food == 0 and food_demand > total_prod and total_population > 1:
-        total_population -= 1
-
-        # The free residents are taken first: an unemployed citizen costs the city nothing,
-        # so the working population (the residents of the city buildings and the workers on
-        # the map improvements) is spared while at least one free resident remains. Only when
-        # nobody is free does the famine reach the workplaces — the buildings before the hexes.
-        var removed = false
-        if idle_population > 0:
-            idle_population -= 1
-            removed = true
-
-        # The deceased does NOT pass into the category of the free, therefore the removal
-        # from the work is compensated by the increase of idle_population.
-        if not removed and main_map and main_map.has_node("TownsfolkManager"):
-            var tm = main_map.get_node("TownsfolkManager")
-            for i in range(city_built_buildings.size()):
-                if tm.has_townsfolk(i):
-                    tm.remove_townsfolk(i) # it will increase idle_population
-                    idle_population -= 1 # the deceased does not become free
-                    removed = true
-                    break
-
-        if not removed and main_map and main_map.has_node("WorkerManager"):
-            var wm = main_map.get_node("WorkerManager")
-            for key in wm.assigned_hexes.keys():
-                var parts = key.split(",")
-                if parts.size() == 2:
-                    wm.remove_worker(int(parts[0]), int(parts[1])) # it will increase idle_population
-                    idle_population -= 1 # the deceased does not become free
-                    removed = true
-                    break
-
-        # We correct idle_population, so that it does not exceed total_population
-        if idle_population > total_population:
-            idle_population = total_population
-
+        _remove_one_citizen()
         emit_signal("famine_death", total_population)
         emit_signal("population_changed", total_population)
         print("The population has decreased to ", total_population)
+
+    # --- THE EPIDEMIC (the death from the negative health dynamics) ---
+    # The tier 3 of the health kills at a rate that grows with the depth of the deficit:
+    # a death every few seconds at the edge of the tier, up to the speed of the famine at
+    # the deepest collapse. The fractional debt turns the rate into whole citizens.
+    if health_tier() == 3:
+        health_death_debt += health_death_rate() * SIMULATION_TICK
+        # A death shrinks the population and the health expense with it, so one death may
+        # already lift the dynamics out of the tier 3. The next citizen is taken only
+        # while the epidemic still holds — the leftover debt dies with the epidemic on
+        # the next tick (the branch below resets it).
+        while health_death_debt >= 1.0 and total_population > 1 and health_tier() == 3:
+            health_death_debt -= 1.0
+            _remove_one_citizen()
+            emit_signal("health_death", total_population)
+            emit_signal("population_changed", total_population)
+            print("The population has decreased to ", total_population)
+    else:
+        health_death_debt = 0.0
+
+# Takes one citizen from the city. The famine and the epidemic share the order of the
+# removal: the free residents are taken first — an unemployed citizen costs the city
+# nothing, so the working population (the residents of the city buildings and the workers
+# on the map improvements) is spared while at least one free resident remains. Only when
+# nobody is free does the death reach the workplaces — the buildings before the hexes.
+func _remove_one_citizen() -> void:
+    total_population -= 1
+    var main_map = get_tree().root.find_child("MainMap", true, false)
+    var removed = false
+    if idle_population > 0:
+        idle_population -= 1
+        removed = true
+
+    # The deceased does NOT pass into the category of the free, therefore the removal
+    # from the work is compensated by the increase of idle_population.
+    if not removed and main_map and main_map.has_node("TownsfolkManager"):
+        var tm = main_map.get_node("TownsfolkManager")
+        for i in range(city_built_buildings.size()):
+            if tm.has_townsfolk(i):
+                tm.remove_townsfolk(i) # it will increase idle_population
+                idle_population -= 1 # the deceased does not become free
+                removed = true
+                break
+
+    if not removed and main_map and main_map.has_node("WorkerManager"):
+        var wm = main_map.get_node("WorkerManager")
+        for key in wm.assigned_hexes.keys():
+            var parts = key.split(",")
+            if parts.size() == 2:
+                wm.remove_worker(int(parts[0]), int(parts[1])) # it will increase idle_population
+                idle_population -= 1 # the deceased does not become free
+                removed = true
+                break
+
+    # We correct idle_population, so that it does not exceed total_population
+    if idle_population > total_population:
+        idle_population = total_population
 
 # --- THE RESEARCH ---
 func start_research(tech_id: String) -> bool:

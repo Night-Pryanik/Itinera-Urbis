@@ -315,6 +315,10 @@ func _test_craft(gdata: Node, city: Node) -> void:
     var tm = main_map.get_node("TownsfolkManager")
     city.food_consumption_enabled = false
     city.total_population = 20
+    # The health dynamics is kept neutral for these samples: the consumption of the
+    # health is turned off (a field set here would be overwritten by the publish of
+    # the next tick, and the sickness tiers would cut the output and start the epidemic).
+    root.get_node("GameData").game_balance["health_per_citizen"] = 0.0
     city.idle_population = 4
     city.city_built_buildings = [
         {"id": "art_workshop", "slots": ["sculpture"], "quality_priority": "best"}

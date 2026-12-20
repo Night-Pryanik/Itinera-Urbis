@@ -74,6 +74,20 @@
       "virtual": true
     },
     {
+      // Health — a virtual yield of the healer's house and the resort. It is not
+      // stored in the warehouse: the city produces it and the citizens consume it
+      // (see CityData._tick_health), so the balance of the two is the dynamics of
+      // the health of the city. The flows are shown on the tab "Resources" in the
+      // section "Health".
+      "id": "health",
+      "name": "Health",
+      "description": "The care that keeps the citizens in health, a virtual yield of healers.",
+      "type": "product",
+      "category": "other",
+      "icon": "health.png",
+      "virtual": true
+    },
+    {
       "id": "general_education",
       "name": "General Education",
       "description": "Reading, writing and arithmetic benefit every profession except teaching itself.",

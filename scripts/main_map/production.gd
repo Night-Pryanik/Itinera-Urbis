@@ -500,18 +500,24 @@ func _emit_continuous_production(tile: Dictionary, produces: Dictionary, product
         var per_sec_amt := float(RangeUtils.get_min_value(produces[pid], 1)) * production_multiplier
         # The entertainment penalty cuts the output of everything but food. Virtual pools
         # (entertainment) are not goods and are exempt: penalizing them would feed back
-        # into the very deficit that triggers the penalty.
+        # into the very deficit that triggers the penalty. The health penalty is the same
+        # kind of production cut and follows the same exemptions.
         if not GameData.is_virtual_product(pid) and not CityData.is_food_product(pid):
             per_sec_amt *= CityData.get_entertainment_production_multiplier()
+            per_sec_amt *= CityData.get_health_production_multiplier()
         var remainder: float = float(tile.get("production_fractional_remainder", 0.0)) + per_sec_amt * tick
         var floor_amount: int = int(floor(remainder))
         tile["production_fractional_remainder"] = remainder - float(floor_amount)
         if floor_amount <= 0:
             continue
         if GameData.is_virtual_product(pid):
-            # A virtual product is not stored: the entertainment of a resort accumulates into
-            # the city's entertainment pool (CityData._tick_entertainment) instead of the warehouse.
-            CityData.accumulate_improvement_entertainment(improvement_source, float(floor_amount))
+            # A virtual product is not stored: the yields of a resort accumulate into the
+            # pools of the city (CityData._tick_entertainment / CityData._tick_health)
+            # instead of the warehouse.
+            if str(pid) == "health":
+                CityData.accumulate_improvement_health(improvement_source, float(floor_amount))
+            else:
+                CityData.accumulate_improvement_entertainment(improvement_source, float(floor_amount))
             continue
         _deliver_production(row, col, pid, floor_amount, tile_quality,
                 improvement_source, route_avg_speed)

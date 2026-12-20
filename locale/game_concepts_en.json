@@ -308,6 +308,62 @@
         the city is at peace with the rest of its affairs. If education is the occupation of the few, 
         amusement the need of all, and order a paid service, happiness is the reward the city earns by 
         all of it."
+    },
+    {
+      "id": "health",
+      "name": "Health",
+      "icon": "health.png",
+      "description": "Health is the oldest of the city’s cares and the one want nobody had to be taught to feel: the body is 
+        given to each, and people began to guard it long before they built schools, squares and courts. It lies 
+        beneath the other systems like ground beneath a house: an ill city learns nothing, enjoys nothing and 
+        celebrates nothing.\n\n
+        The ancients read health as a balance. Hippocrates taught that the body holds an equilibrium of humours — 
+        blood, phlegm, yellow and black bile — and that illness is this balance overthrown; the physician’s art 
+        was to restore it by diet, air, water and regimen. Galen built the teaching into a system that carried 
+        medicine for a millennium and a half. The same shape of thought lived elsewhere: the Chinese spoke of the 
+        balance of qi, the physicians of India of the doshas, and everywhere the healer was the one who could 
+        read which way the balance had tipped.\n\n
+        Rome gave health a civic scale. Its aqueducts carried fresh water for miles, its baths and drains carried 
+        the filth away, and its grain fleets kept the city fed — the health of a million men was made by 
+        waterworks and granaries rather than by doctors. Cicero’s old maxim made salus — health and welfare in 
+        one word — the supreme law of the state; in practice the Republic left its citizens to their humours and 
+        trusted the water.\n\n
+        The plague ages asked the question of the one and the many. When the Black Death emptied the cities of 
+        Europe, the maritime republics of Italy answered with the first boards of health: Ragusa kept the 
+        arrivals waiting at sea, Venice isolated them at the island lazaret — forty days, quaranta giorni, whence 
+        the word quarantine. For the first time the body of a single man was declared the business of all; the 
+        cordons and health passes followed the armies and the merchant roads of Europe.\n\n
+        The nineteenth century found the true levers. Cholera walked through the capitals of Europe; in London 
+        the physician John Snow traced an outbreak to a single pump and took off its handle; Edwin Chadwick 
+        pleaded for the sewers until the Great Stink of the Thames carried the argument into Parliament. Then 
+        Semmelweis, Pasteur and Koch named the enemies themselves — and with the microbes came the humbling 
+        truth: the greatest victories over disease were won by clean water, drains and honest food, not by 
+        medicine. Health, it turned out, is kept by supply and habit long before it is cured.\n\n
+        Health in the game is kept the same way — as a flow, not a stock. The city holds a steady care for its 
+        people; the [ref:buildings:healer_house|herbalist’s houses] add to it, the 
+        [ref:professions:healer|healers] at work in them add the most, and the [ref:improvements:resort|resorts] 
+        at the mineral springs add their share. Every citizen, in turn, writes off a part of the care simply by 
+        living. While the care exceeds the need, the surplus quietly feeds happiness — just as the surplus of 
+        order does.\n\n
+        And when the need exceeds the care, the sickness comes — by degrees. It spreads through the workshops 
+        first: hands grow slower, the output wilts and gloom settles on the streets. Deeper yet, the illness 
+        takes hold of the city’s growth itself: no new citizens are born into a sick city, and a birth never 
+        comes in haste. At the bottom stands the epidemic: the celebrations are broken off and forbidden, 
+        happiness no longer gathers, and the city begins to lose people — the deeper the want, the faster the 
+        dying.\n\n
+        Remedies help the living hand but never stand in for it. [ref:products:healing_herbs|Healing herbs] and 
+        their like sharpen the healer’s work, yet no city doses itself out of neglect: herbs are a bonus to the 
+        care, not a substitute for it.\n\n
+        How to get the most from health:\n
+        • Remember that the need grows with the city: while the citizens are few, the care of the city itself 
+        covers them; as the streets fill, the herbalist’s houses must keep pace.\n• Staff the houses: a house with a working healer is the strongest care the city can hold; an empty one 
+        is little more than a roof over the sick.\n• Take the mineral springs into use: a resort adds to the health of the city — and to its amusement 
+        besides, which the springs have always given.\n• Keep the herbs as a bonus and the healers as the rule: remedies multiply the work but never replace it.\n• Watch the Health section on the Resources tab: it shows where the care comes from and what the citizens 
+        write off.\n\n
+        Seen whole, history teaches a simple thing: health is neither manufactured nor bought — it is kept, day 
+        by day, by water and food, clean air and careful hands. If education is the occupation of the few, 
+        amusement the need of all, order a paid service and happiness the reward the city earns by all of it, 
+        then health is the ground they all stand on — the life that happiness merely measures."
     }
   ]
 }

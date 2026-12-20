@@ -265,6 +265,17 @@
       "unlock_tech": "judiciary"
     },
     {
+      "id": "healing",
+      "name": "Healing",
+      "description": "The [ref:professions:healer|healer] tends the sick, brews remedies and keeps the citizens in health.",
+      "produced_in": ["healer_house"],
+      "resources": {},
+      "result": {},
+      "display_result": {"health": 3},
+      "time": 5.0,
+      "unlock_tech": "herbalism"
+    },
+    {
       "id": "general_school",
       "name": "General School",
       "description": "Reading, writing and arithmetic benefit every profession except teaching itself.",

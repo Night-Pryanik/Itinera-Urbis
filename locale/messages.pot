@@ -1308,6 +1308,9 @@ msgstr ""
 msgid "Disallowed characters in an identifier"
 msgstr ""
 
+msgid "Disease"
+msgstr ""
+
 msgid "Distance between islands"
 msgstr ""
 
@@ -1363,6 +1366,9 @@ msgid "Enough food for a new citizen (%d)"
 msgstr ""
 
 msgid "Entertainment"
+msgstr ""
+
+msgid "Epidemic: −50% production. No happiness growth or celebrations. The population is dying."
 msgstr ""
 
 msgid "Era %d"
@@ -1612,6 +1618,9 @@ msgid "Happiness: %d / %d"
 msgstr ""
 
 msgid "Harbor"
+msgstr ""
+
+msgid "Health"
 msgstr ""
 
 msgid "Herd: extinct"
@@ -2248,6 +2257,9 @@ msgid "Plan: demand %s units/sec × price %s = %s coins/sec"
 msgstr ""
 
 msgid "Poll tax"
+msgstr ""
+
+msgid "Poor health: −10% production, −10% happiness growth."
 msgstr ""
 
 msgid "Population consumption"
@@ -3471,6 +3483,9 @@ msgstr ""
 msgid "Who works:"
 msgstr ""
 
+msgid "Widespread illness: −25% production, −25% happiness growth. The population no longer grows."
+msgstr ""
+
 msgid "Widest coast"
 msgstr ""
 
@@ -3901,6 +3916,10 @@ msgid "Produces wine from grapes or fruit."
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "Provides 1 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "Provides 1 public order per second. A [ref:professions:lawkeeper|lawkeeper] adds 2 more with ordinary powers. [ref:products:writing_set|Writing sets] increase lawkeeper output by 20%."
 msgstr ""
 
@@ -4153,6 +4172,10 @@ msgid "Distillation separates a volatile liquid from a fermented mash by boiling
 msgstr ""
 
 msgctxt "buildings.flavor"
+msgid "Every land had its one who knew the herbs: the Egyptian prepared his infusions by the recipes of the papyrus, the Greek tended the sick at the temple of the healing god, the Chinese compounded his roots, and the monasteries kept physic gardens beside the cloister. The house where the sick were tended and the remedies brewed was the first answer of the village to illness, and it stood wherever the knowledge of plants was kept."
+msgstr ""
+
+msgctxt "buildings.flavor"
 msgid "Fermentation turns grain into a low-alcohol drink that keeps better than the mash it came from. Brewing is known in many farming societies, from the Nile valley to the highlands of East Africa and the valleys of Asia. The brewer uses the same grain the miller and the baker use."
 msgstr ""
 
@@ -4398,6 +4421,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Hand Mill"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Herbalist's House"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -5971,6 +5998,10 @@ msgid "Tempers and grinds the watered bar of the city into master pivots, divide
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "The [ref:professions:healer|healer] tends the sick, brews remedies and keeps the citizens in health."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "The [ref:professions:lawkeeper|lawkeeper] settles disputes and enforces rulings to maintain public order."
 msgstr ""
 
@@ -6628,6 +6659,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Gypsum Plaster"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Healing"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -7599,7 +7634,7 @@ msgid "The fleet works the distant sea from a sheltered harbor."
 msgstr ""
 
 msgctxt "improvements.flavor"
-msgid "Where a mineral spring rises, a town can either draw its water or build baths around it and make it a place of rest. The resort turns the spring into entertainment: guests bathe, rest and gather, and the healer tends the baths. It is the other way to use the spring, in place of a catchment."
+msgid "Where a mineral spring rises, a town can either draw its water or build baths around it and make it a place of rest. The resort turns the spring into entertainment and health: guests bathe, rest and gather, and the healer tends the baths. It is the other way to use the spring, in place of a catchment."
 msgstr ""
 
 msgctxt "improvements.flavor"
@@ -8423,7 +8458,7 @@ msgid "The furniture maker works in wood as the carpenter does, but for the thin
 msgstr ""
 
 msgctxt "professions.description"
-msgid "The healer is the attendant of the mineral spring. Hot and cold waters that rise from the ground have been used for bathing and for drinking since before written history, and the custom of visiting them grew out of the observation that a person who bathed in a particular water felt better for it. Such places are found in many lands, and in all of them the reasoning is the same: the water is tasted and the taste read, the properties are compared between one spring and the next, and the bathing house, the well and the lodging are built where the water comes up. The practice of the mineral bath spread with the pilgrim roads and with the physicians, who wrote of the waters in their treatises and sent their patients to them; the ancient world built its great bathing halls on them, the Islamic world made them a part of the town, and East Asia gave them a tradition of its own in the hot spring and in the medicine taken beside it.\n\nThe attendant of the spring has always been more than a caretaker. Where the water was held in the hands of the temples, the priest of the spring dispensed it, told the sick what to expect and kept the rules of the cure; where the physicians took the practice over, the keeper of the bath learned the composition of the water, the season of its flow and the use of the waters that came up beside it. The knowledge was empirical and local: an account of the waters of one spring, its taste and its effects, was a practical thing and not a theory, and it was carried from one bathing house to another by word of mouth and by the printed list of the waters, which is among the earliest kinds of printed information about a place. Around the bathing house grew the rest — the lodging, the market, the walk, and the society of the people who come to it.\n\nIn the city the healer tends the [ref:improvements:resort|resort], the bathing place the town keeps for its visitors, where the [ref:products:mineral_water|mineral water] of the [ref:improvements:spring_catchment|spring catchment] is drawn by the [ref:professions:water_drawer|water drawer] and where the healer keeps the baths, advises the guests on the waters and on the hours of the day. The resort is one of the entertainments of the town."
+msgid "The healer tends the sick at the [ref:buildings:healer_house|herbalist's house] and keeps the citizens in health, brewing [ref:products:healing_herbs|healing herbs] into remedies. The craft is as old as illness itself: the one who knew which leaf eases the pain and which root breaks the fever stood beside every settlement from the first villages onward, and the knowledge of the plants was the oldest medicine the towns had.\\n\\nAt the mineral spring the healer is its attendant. Hot and cold waters that rise from the ground have been used for bathing and for drinking since before written history, and the custom of visiting them grew out of the observation that a person who bathed in a particular water felt better for it. Such places are found in many lands, and in all of them the reasoning is the same: the water is tasted and the taste read, the properties are compared between one spring and the next, and the bathing house, the well and the lodging are built where the water comes up. The practice of the mineral bath spread with the pilgrim roads and with the physicians, who wrote of the waters in their treatises and sent their patients to them; the ancient world built its great bathing halls on them, the Islamic world made them a part of the town, and East Asia gave them a tradition of its own in the hot spring and in the medicine taken beside it.\n\nThe attendant of the spring has always been more than a caretaker. Where the water was held in the hands of the temples, the priest of the spring dispensed it, told the sick what to expect and kept the rules of the cure; where the physicians took the practice over, the keeper of the bath learned the composition of the water, the season of its flow and the use of the waters that came up beside it. The knowledge was empirical and local: an account of the waters of one spring, its taste and its effects, was a practical thing and not a theory, and it was carried from one bathing house to another by word of mouth and by the printed list of the waters, which is among the earliest kinds of printed information about a place. Around the bathing house grew the rest — the lodging, the market, the walk, and the society of the people who come to it.\n\nIn the city the healer tends the [ref:improvements:resort|resort], the bathing place the town keeps for its visitors, where the [ref:products:mineral_water|mineral water] of the [ref:improvements:spring_catchment|spring catchment] is drawn by the [ref:professions:water_drawer|water drawer] and where the healer keeps the baths, advises the guests on the waters and on the hours of the day. The resort is one of the entertainments of the town."
 msgstr ""
 
 msgctxt "professions.description"
@@ -10651,6 +10686,10 @@ msgid "The camphor laurel, the tree of the camphor of the still."
 msgstr ""
 
 msgctxt "resources.description"
+msgid "The care that keeps the citizens in health, a virtual yield of healers."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "The carob is an evergreen tree of the legume family of the dry Mediterranean coast, with broad round leaflets and thick pods of a dark brown, and the harvest of the tree is the pod and not the seed: the pod is heavy, filled with a sweet pulp in which the seeds lie, and it is the ancient chocolate of the Mediterranean, the food of the caravans and of the beasts of the road.\n\nFor centuries the carob pod was the standard provision of the sea: it was ground into a flour of its own, the wood of the bread of the south, it was fed to the horses and the donkeys, and it was traded by weight, so much of it for so much of grain. The tree was planted on the stony slopes where nothing else would grow, and the groves of the eastern Mediterranean and of the islands still stand in the same terraces. The modern food trade takes the pod for its fibre and for the sweetener that stands in for sugar, and the world has learned to grind the pod and call the result chocolate.\n\nThe pods reach the market as [ref:products:carob_pods|carob pods]; the [ref:buildings:sugar_boiler|sugar boiler] boils the crushed pod down to the dark [ref:products:carob_syrup|carob syrup], the [ref:buildings:winemaker_house|winemaker's house] ferments the mash into the [ref:products:carob_wine|carob wine] of the dry coast, and the [ref:buildings:hand_mill|hand mill] grinds the dried pod into the flour of the mill. The pulp left of the pod is the fodder of the animals of the dry country, and the tree stands in the beds of the [ref:improvements:plantation|plantation]."
 msgstr ""
 
@@ -11116,6 +11155,10 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "The leaves of the tea bush are the raw leaf of an evergreen of the genus Camellia, a shrub of the wooded mountains of southern China and of the hills of Assam. It bears a small white flower and a dry capsule, and it is trimmed so that the bush stays low and heavy with leaf. The leaf that is plucked is thin, pointed and glossy, and it must be turned into tea by heat: it is withered in the air, rolled and bruised to break it, and fired to stop the change. The colour and the smell of the finished tea are decided after the picking.\n\nChina kept the knowledge of tea to itself for a long time, and in the Chinese courts and monasteries the drink was first drunk and first written about: Lu Yu described the plant, the firing and the vessels in the eighth century, and the custom spread through the Buddhist world to Japan, where powdered tea became a discipline of its own. Later the chests of tea went out of the Chinese ports to the west, and the Dutch and the English East India Companies fought for that trade; by then the leaf was being grown in gardens and on slopes far from its origin.\n\nIn the town the bush is planted on the mountain slopes in the beds of a [ref:improvements:plantation|a plantation], and the green leaf comes in as [ref:products:tea_leaves]. The [ref:buildings:dryer_house|dryer's house] takes it and fires it, and the dried leaf is the [ref:products:tea|tea] of the trade. The [ref:professions:planter|the planter] keeps the terrace and the bushes in order and brings the leaf in while it is still fresh, for leaf that has lain in the basket has lost its fire. The planter and the dryer keep the two ends of one craft, and the smell of the firing is the sign that the leaf is done."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The leaves, roots and flowers the healer brews into remedies."
 msgstr ""
 
 msgctxt "resources.description"
@@ -11684,6 +11727,10 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "The white pigment of lead."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The wild-growing leaves, roots and flowers of the healer's craft, gathered by foraging."
 msgstr ""
 
 msgctxt "resources.description"
@@ -12756,6 +12803,14 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Gypsum Plaster"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Healing Herbs"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Health"
 msgstr ""
 
 msgctxt "resources.name"
@@ -14403,6 +14458,10 @@ msgid "Allows scouts to explore areas in the fog of war."
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Allows you to build [ref:buildings:healer_house|herbalists' houses] and gather [ref:products:healing_herbs|healing herbs]."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Allows you to build [ref:buildings:library|libraries]."
 msgstr ""
 
@@ -15051,6 +15110,10 @@ msgid "Long before anyone caught metallic zinc in a vessel, smelters sealed copp
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "Long before the physician there was the one who knew the herbs: which leaf eases the pain, which root breaks the fever, which flower is picked only in its bloom. Every land had its own such craft, passed from hand to hand, and the house where the sick were tended was among the first institutions of the village."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "Managing water flows became the key to claiming new lands: irrigation did more than water the fields, it drained waterlogged ground and turned marshes into fertile plains."
 msgstr ""
 
@@ -15420,6 +15483,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Dyeing"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Herbalism"
 msgstr ""
 
 msgctxt "technologies.name"

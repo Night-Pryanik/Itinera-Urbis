@@ -10,6 +10,15 @@
       "flavor": "The first farmers noticed that seeds thrown into the ground grew again. Thus began the age of settled life."
     },
     {
+      "id": "herbalism",
+      "name": "Herbalism",
+      "era": "ancient",
+      "science_cost": 0.0,
+      "icon": "herbalism.png",
+      "description": "Allows you to build [ref:buildings:healer_house|herbalists' houses] and gather [ref:products:healing_herbs|healing herbs].",
+      "flavor": "Long before the physician there was the one who knew the herbs: which leaf eases the pain, which root breaks the fever, which flower is picked only in its bloom. Every land had its own such craft, passed from hand to hand, and the house where the sick were tended was among the first institutions of the village."
+    },
+    {
       "id": "chinampas",
       "name": "Chinampas",
       "era": "ancient",

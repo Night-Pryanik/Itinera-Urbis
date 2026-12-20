@@ -101,6 +101,12 @@ var order_warning: Label
 var order_total: Label
 var order_income: Label
 var order_expense: Label
+var health_section: VBoxContainer
+var health_list: Node = null
+var health_warning: Label
+var health_total: Label
+var health_income: Label
+var health_expense: Label
 var culture_section: Control = null
 var storage_list: Node = null
 var tamed_list: Node = null
@@ -132,6 +138,8 @@ func setup(panel: Control, helpers: Node):
     tamed_list = panel.get_node_or_null("TamedSection/ScrollContainer/TamedList")
     culture_list = _flow_list(culture_section)
     order_list = _flow_list(order_section)
+    health_section = panel.get_node_or_null("HealthSection")
+    health_list = _flow_list(health_section)
     education_section = panel.get_node_or_null("EducationSection")
     education_list = _flow_list(education_section)
     education_state.clear()
@@ -141,6 +149,7 @@ func setup(panel: Control, helpers: Node):
         {"button": panel.get_node_or_null("SectionsBar/HappinessButton"), "id": "happiness"},
         {"button": panel.get_node_or_null("SectionsBar/CultureButton"), "id": SECTION_CULTURE},
         {"button": panel.get_node_or_null("SectionsBar/OrderButton"), "id": "public_order"},
+        {"button": panel.get_node_or_null("SectionsBar/HealthButton"), "id": "health"},
         {"button": panel.get_node_or_null("SectionsBar/EducationButton"), "id": "education"},
     ]
     _setup_section_icons()
@@ -154,6 +163,7 @@ func _setup_section_icons() -> void:
     _set_button_icon(_button_of(SECTION_TAMED), ICON_SECTION_TAMED, 50)
     _set_button_icon(_button_of("happiness"), CULTURE_HAPPINESS_ICON, 50)
     _set_button_icon(_button_of("public_order"), "public_order.png", 50)
+    _set_button_icon(_button_of("health"), "health.png", 50)
     _set_button_icon(_button_of("education"), "open_book.png", 50)
     _set_button_icon(_button_of(SECTION_CULTURE), ICON_SECTION_CULTURE, 50)
 
@@ -195,6 +205,8 @@ func _switch_section(section_id: String) -> void:
         happiness_section.visible = section_id == "happiness"
     if order_section != null:
         order_section.visible = section_id == "public_order"
+    if health_section != null:
+        health_section.visible = section_id == "health"
     if education_section != null:
         education_section.visible = section_id == "education"
         _update_education()
@@ -364,6 +376,7 @@ func refresh():
     _fill_storage_section()
     _fill_culture_section()
     _fill_order_section()
+    _fill_health_section()
     education_state.clear()
     _update_education()
     _fill_happiness_section()
@@ -624,6 +637,7 @@ func update_values():
     _update_happiness_ui()
     _update_culture_values()
     _update_order_values()
+    _update_health_values()
     _update_education()
 
 # Education is a flow, not an inventory. Keep labels alive between ticks for tooltips.
@@ -1076,6 +1090,48 @@ func _update_order_values() -> void:
     order_expense.text = _flow_source_text(tr("Citizens"),
             CityData.get_public_order_expense(), false)
 
+func _fill_health_section() -> void:
+    if health_list == null or not is_instance_valid(health_list):
+        return
+    _clear_list(health_list)
+    health_total = _culture_group_header("", true)
+    health_income = _flow_label(true)
+    health_expense = _flow_label(false)
+    health_list.add_child(health_total)
+    health_warning = Label.new()
+    health_warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    health_list.add_child(health_warning)
+    health_list.add_child(_culture_group_header(tr("Income")))
+    health_list.add_child(health_income)
+    health_list.add_child(_culture_group_header(tr("Expense")))
+    health_list.add_child(health_expense)
+    _update_health_values()
+
+func _update_health_values() -> void:
+    if not is_instance_valid(health_total):
+        return
+    health_warning.text = CityData.health_description()
+    health_warning.visible = not health_warning.text.is_empty()
+    if CityData.health_tier() >= 2:
+        health_warning.text += " " + tr("Production penalties exclude food and virtual resources.")
+    var rate := CityData.get_health_balance()
+    var sign_prefix := "+" if rate > 0 else ""
+    health_total.text = tr("Health") + ": " + sign_prefix + _format_flow_rate(rate)
+    var income_lines := PackedStringArray()
+    income_lines.append(_flow_source_text(tr("City"), CityData.get_health_base_income(), true))
+    if CityData.health_building_income > 0:
+        income_lines.append(_flow_source_text(GameData.get_building_display_name("healer_house"),
+                CityData.health_building_income, true))
+    if CityData.health_worker_income > 0:
+        income_lines.append(_flow_source_text(GameData.get_profession_name("healer"),
+                CityData.health_worker_income, true))
+    if CityData.get_health_improvement_income() > 0:
+        income_lines.append(_flow_source_text(GameData.get_improvement_display_name("resort"),
+                CityData.get_health_improvement_income(), true))
+    health_income.text = "\n".join(income_lines)
+    health_expense.text = _flow_source_text(tr("Citizens"),
+            CityData.get_health_expense(), false)
+
 func _fill_happiness_section() -> void:
     if happiness_section == null:
         return
@@ -1104,6 +1160,11 @@ func _fill_happiness_section() -> void:
     happiness_section.add_child(_culture_conversion_row(
             order_ratio, CULTURE_PUBLIC_ORDER_ICON, tr("Public Order"),
             "%s %s" % [tr("above"), _format_flow_rate(threshold)]))
+    var health_threshold := float(GameData.game_balance.get("health_happiness_threshold", 10.0))
+    var health_ratio := float(GameData.game_balance.get("happiness_health_ratio", 2.0))
+    happiness_section.add_child(_culture_conversion_row(
+            health_ratio, CULTURE_HEALTH_ICON, tr("Health"),
+            "%s %s" % [tr("above"), _format_flow_rate(health_threshold)]))
     _update_happiness_ui()
 
 func _update_entertainment_title() -> void:
@@ -1260,6 +1321,7 @@ const CULTURE_BULLET := "• "
 const CULTURE_HAPPINESS_ICON := "happiness.png"
 const CULTURE_ENTERTAINMENT_ICON := "entertainment_product.png"
 const CULTURE_PUBLIC_ORDER_ICON := "public_order.png"
+const CULTURE_HEALTH_ICON := "health.png"
 # The inline size of these icons in the rows.
 const CULTURE_ICON_SIZE := 24
 
