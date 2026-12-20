@@ -3258,7 +3258,11 @@ func _check_population_change():
     # the deepest collapse. The fractional debt turns the rate into whole citizens.
     if health_tier() == 3:
         health_death_debt += health_death_rate() * SIMULATION_TICK
-        while health_death_debt >= 1.0 and total_population > 1:
+        # A death shrinks the population and the health expense with it, so one death may
+        # already lift the dynamics out of the tier 3. The next citizen is taken only
+        # while the epidemic still holds — the leftover debt dies with the epidemic on
+        # the next tick (the branch below resets it).
+        while health_death_debt >= 1.0 and total_population > 1 and health_tier() == 3:
             health_death_debt -= 1.0
             _remove_one_citizen()
             emit_signal("health_death", total_population)

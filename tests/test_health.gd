@@ -120,6 +120,18 @@ func _run() -> void:
     city._check_population_change()
     _check(city.total_population == 19,
             "the fifth tick must take one citizen and stop at the healthier dynamics")
+    # A debt piled up over a long collapse must not run past the end of the epidemic:
+    # every death shrinks the population and lifts the dynamics, and the next citizen is
+    # taken only while the third tier still holds.
+    city.health_death_debt = 5.0
+    city.total_population = 20
+    city.idle_population = 20
+    city._check_population_change()
+    _check(city.total_population == 19,
+            "the big debt must stop at one death once the dynamics leave the epidemic")
+    city._check_population_change()
+    _check(city.total_population == 19,
+            "the leftover debt must not take another citizen")
     city.health_death_debt = 0.0
     city.total_population = 30 # the dynamics -20: the rate reaches the speed of the famine
     city.idle_population = 30
