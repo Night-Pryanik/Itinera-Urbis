@@ -184,6 +184,76 @@
         Seen whole, history repeats itself: amusement is what people never deny themselves. The city 
         either provides it — and gains happiness and brisk work — or refuses, and pays in full, in 
         slowdowns and discontent."
+    },
+    {
+      "id": "public_order",
+      "name": "Public order",
+      "icon": "public_order.png",
+      "description": "Order is not the natural state of mankind: wherever people live together, someone must settle 
+        disputes and see that not everything is decided by force. In a small community custom and 
+        elders do this; but as the city grows, custom is no longer enough, and order becomes a service 
+        that must be organised and paid for. So it has been in every age — and it has always cost more 
+        than money.\n\n
+        The oldest law codes — from the Babylonian to the Chinese — tried to set down what may and may 
+        not be done, and entrusted the enforcement to officials and guards. In Athens hired archers 
+        kept the peace in the agora, in Rome the vigiles and the lictors did, in China the magistrate 
+        ruled the whole district; and in the empire of the Inca and the states of Mesoamerica royal 
+        inspectors watched over the order of the realm. Everywhere it was the business of the state, 
+        not of the neighbours’ good will.\n\n
+        The medieval town called on itself: to raise the hue and cry after a culprit was every 
+        neighbour’s duty, the night watch went from door to door in turns, and a murder was answered 
+        for by the whole kin. Fear held order no worse than guards did: the pillory, the gallows and 
+        the public execution were spectacles the town went to watch — and spectacles most men hoped 
+        never to appear in. In the Islamic world disputes went to the qadi and the market had its own 
+        overseers; in India the cities kept their kotwals; in Africa the councils of elders settled 
+        quarrels as their fathers had.\n\n
+        The early modern age grew into paid watchmen: night watches gave way to police forces, courts 
+        gained permanent chambers, and the prison replaced the public execution as the common 
+        punishment. Towns learned that order is cheaper to buy than to restore — and that a guard with 
+        too many powers becomes a misfortune of its own.\n\n
+        The nineteenth and twentieth centuries made keeping order a profession with its statutes, 
+        courts and oversight. Yet the central question has not changed since antiquity: how much power 
+        is to be given to those who hold the order? A cheap watch is weak, an almighty one is 
+        dangerous, and every age seeks its own balance between safety and freedom.\n\n
+        In the game that balance is built the same way. [ref:products:public_order|Public order] there 
+        is no store but a constant labour: the city itself keeps a little order, the 
+        [ref:buildings:courthouse|courthouses] with their [ref:professions:lawkeeper|lawkeepers] add 
+        more, and the demand grows with the city — the more citizens, the more effort the order takes. 
+        Heavy taxes strain it further, raising the bill.\n\n
+        The court is the heart of the matter: it hears disputes and sees that its rulings are carried 
+        out, and the lawkeeper at work keeps [ref:products:writing_set|writing sets] — the records and 
+        the sentences. Supplies help as they help any craft: a lawkeeper well provided for keeps order 
+        more diligently.\n\n
+        The powers of the guard are a matter of law: they may stretch from the most restrained to the 
+        unlimited, and the city pays for them twice over. The wider the powers, the more diligently the 
+        guard keeps order — but the harsher the price in happiness: people fear those who are allowed 
+        everything. Restrained powers, on the contrary, make the lawkeeper a welcome guest — though he 
+        keeps less order.\n\n
+        Worst of all is the lack of order. When the city falls short of its citizens’ need, crime 
+        flourishes, and these are again troubles in tiers: petty theft and bribery, then fraud and 
+        widespread corruption, and lower still — outright lawlessness. Thieves take from the treasury’s 
+        income first, then fall upon the goods, sparing only food; vandalism adds to the upkeep of the 
+        buildings; and at the bottom of the pit the city stops rejoicing at all: happiness does not 
+        grow, and there are no celebrations.\n\n
+        Order and happiness are closely tied: the surplus of order above the city’s need adds 
+        happiness outright, and the powers of the lawkeepers strike happiness directly — up or down.\n\n
+        How to get the most from public order:\n
+        • Build courthouses as the city grows: the need for order rises with every citizen, and 
+        yesterday’s surplus soon runs out.\n
+        • Staff the courts with lawkeepers and watch the writing sets: a lawkeeper with his records 
+        keeps order more diligently.\n
+        • Choose the powers of the guard deliberately: wide powers buy order at the price of 
+        happiness, restrained ones buy happiness at the price of order.\n
+        • Do not press the citizens with taxes beyond measure: the tax burden itself strains the 
+        order.\n
+        • Remember that the lack of order costs more than its surplus: crime steals income, goods and 
+        happiness — and all of it on top of the guard’s own upkeep.\n
+        • Watch the Public Order section on the Resources tab: it shows where the order comes from and 
+        what it costs.\n\n
+        Seen whole, history repeats its lesson: order is never free. It is paid for either with the 
+        treasury — courts and guards, or with trust — restrained powers, or with freedom — when too 
+        much power is given away. The city that remembers this price sleeps soundly; the city that 
+        forgets it pays in full."
     }
   ]
 }
