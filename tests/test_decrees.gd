@@ -45,9 +45,9 @@ func _run() -> void:
     city.unlocked_technologies.append("recordkeeping")
     _check(city.decree_available("quarantine"),
             "recordkeeping must unlock the decree")
-    var cost_small := city.decree_cost("quarantine")
+    var cost_small: int = city.decree_cost("quarantine")
     city.total_population = 20
-    var cost_big := city.decree_cost("quarantine")
+    var cost_big: int = city.decree_cost("quarantine")
     _check(cost_small > 0 and cost_big == 2 * cost_small,
             "the price must count per citizen: twice the citizens, twice the price")
 
