@@ -14,7 +14,8 @@
   //   * the recipe "green_vitriol", the recipe "ink_from_green_vitriol_galls" and the
   //     acid recipes that consume green vitriol are removed with that product. The
   //     second ink recipe ("ink_from_iron_galls_vinegar") and the alternate acid recipes
-  //     need neither of them and stay;
+  //     need neither of them and stay. The product "green_vitriol" is also a member of
+  //     the medicinal materials group, which product_groups.json rewrites without it;
   //   * the remaining alchemist-only recipes cannot be used because their producer building is removed.
   // "glass_bottle" stays referenced only through "@tare", which product_groups.json rewrites.
   "blacklist": {
