@@ -48,8 +48,8 @@ var _segment_roots: Dictionary = {}
 # citizens celebrate (the label then reads just the countdown).
 var _happiness_icon: TextureRect = null
 
-# The health segment is hidden until the mechanic exists (it is a future source
-# of happiness). It is still built, so wiring it later is a data change only.
+# The root of the health segment: the dynamics of the health of the city, like the
+# dynamics of the public order beside it.
 var _health_root: Control = null
 
 # The tooltip panels of the population and the happiness segments. The treasury
@@ -164,7 +164,6 @@ func _build_happiness_segment(segments_box: HBoxContainer) -> void:
 func _build_health_segment(segments_box: HBoxContainer) -> void:
     var seg := _make_segment(SEG_HEALTH, ICON_HEALTH, false)
     _health_root = seg
-    _health_root.visible = false
     segments_box.add_child(seg)
 
 # The tooltips of the population and the happiness segments. The treasury reuses
@@ -220,6 +219,10 @@ func update_happiness() -> void:
     if order_label != null:
         var balance := CityData.get_public_order_balance()
         order_label.text = ("+" if balance > 0 else "") + str(balance).trim_suffix(".0")
+    var health_label: Label = _value_labels.get(SEG_HEALTH)
+    if health_label != null:
+        var health_balance := CityData.get_health_balance()
+        health_label.text = ("+" if health_balance > 0 else "") + str(health_balance).trim_suffix(".0")
     var amount := CityData.get_happiness_amount()
     if CityData.is_celebration_active():
         var left := int(ceil(CityData.get_celebration_timer()))
@@ -281,7 +284,7 @@ func _process_tooltips(delta: float, mouse_pos: Vector2) -> void:
     _poll_segment_tooltip(delta, mouse_pos, SEG_POPULATION, _population_tooltip_panel)
     # Happiness and public order share one breakdown panel and hover delay.
     var hovered := _is_segment_hovered(mouse_pos)
-    if hovered in [SEG_HAPPINESS, SEG_ORDER] and hovered != _flow_segment:
+    if hovered in [SEG_HAPPINESS, SEG_ORDER, SEG_HEALTH] and hovered != _flow_segment:
         _flow_segment = hovered
         _flow_hover_timer = 0.0
         _flow_locked = false
@@ -398,6 +401,20 @@ func _get_flow_tooltip_snapshot() -> Dictionary:
             "title": tr("Public Order") + ": " + ("+" if balance > 0 else "") + _fmt_flow_rate(balance),
             "income": income,
             "expense": {"Citizens": CityData.get_public_order_expense()},
+        }
+    if _flow_segment == SEG_HEALTH:
+        var income := {"City": CityData.get_health_base_income()}
+        if CityData.health_building_income > 0:
+            income[GameData.building_source_id("healer_house")] = CityData.health_building_income
+        if CityData.health_worker_income > 0:
+            income[GameData.profession_source_id("healer")] = CityData.health_worker_income
+        if CityData.get_health_improvement_income() > 0:
+            income[GameData.improvement_source_id("resort")] = CityData.get_health_improvement_income()
+        var balance := CityData.get_health_balance()
+        return {
+            "title": tr("Health") + ": " + ("+" if balance > 0 else "") + _fmt_flow_rate(balance),
+            "income": income,
+            "expense": {"Citizens": CityData.get_health_expense()},
         }
     var gains := {}
     var losses := {}

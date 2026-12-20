@@ -100,6 +100,9 @@ func _run() -> void:
     city.city_storage.clear()
     city.city_quality_detail.clear()
     city.total_population = 20
+    # The health dynamics is kept neutral (income = expense): at twenty citizens the
+    # sickness tiers would otherwise cut the output and start the epidemic.
+    city.health_worker_income = city.total_population - 10.0
     city.idle_population = 4
     tm.assigned_buildings.clear()
     city.city_built_buildings = [

@@ -315,6 +315,9 @@ func _test_craft(gdata: Node, city: Node) -> void:
     var tm = main_map.get_node("TownsfolkManager")
     city.food_consumption_enabled = false
     city.total_population = 20
+    # The health dynamics is kept neutral (income = expense): at twenty citizens the
+    # sickness tiers would otherwise cut the output and start the epidemic.
+    city.health_worker_income = city.total_population - 10.0
     city.idle_population = 4
     city.city_built_buildings = [
         {"id": "art_workshop", "slots": ["sculpture"], "quality_priority": "best"}

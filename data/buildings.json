@@ -1049,6 +1049,21 @@
       "additional_yield": {"public_order": 1}
     },
     {
+      "id": "healer_house",
+      "name": "Herbalist's House",
+      "description": "Provides 1 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%.",
+      "flavor": "Every land had its one who knew the herbs: the Egyptian prepared his infusions by the recipes of the papyrus, the Greek tended the sick at the temple of the healing god, the Chinese compounded his roots, and the monasteries kept physic gardens beside the cloister. The house where the sick were tended and the remedies brewed was the first answer of the village to illness, and it stood wherever the knowledge of plants was kept.",
+      "work_cost": 35,
+      "maintenance_cost": 1.0,
+      "additional_cost": [{"planks": 60}, {"@processed_construction_materials": 30}],
+      "icon": "healer_house.png",
+      "profession": "healer",
+      "production_slots": 1.0,
+      "unlock_tech": "herbalism",
+      "default_recipes": ["healing"],
+      "additional_yield": {"health": 1}
+    },
+    {
       "id": "school",
       "name": "School",
       "description": "Provides 1 point of [ref:products:general_education|general education]. Assign a [ref:professions:teacher|teacher] to train all workers or focus on a group of professions.",

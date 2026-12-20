@@ -2,8 +2,8 @@
 #   godot --headless --path . --script res://tests/test_status_bar.gd
 #
 # The bar is built by status_bar.setup from a scene skeleton. The test verifies
-# the structure it builds: the four segments exist, the health one stays hidden
-# (the mechanic is not wired yet), the treasury is a RichTextLabel while the rest
+# the structure it builds: the five segments exist and the health one is shown
+# together with the rest, the treasury is a RichTextLabel while the rest
 # are plain Labels, and the bar fits the viewport width.
 extends SceneTree
 
@@ -46,7 +46,7 @@ func _run() -> void:
 
     _check(segments_box.get_child_count() == 5, "five segments", state)
     var health: Control = bar.get_node_or_null("StatusBarBox/SegmentsBox/SegmentHealth")
-    _check(health != null and not health.visible, "health segment is hidden", state)
+    _check(health != null and health.visible, "health segment is visible", state)
 
     _check(bar.get_node("StatusBarBox/SegmentsBox/SegmentTreasury/Value") is RichTextLabel,
         "treasury value is a RichTextLabel", state)
