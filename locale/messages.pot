@@ -8138,6 +8138,10 @@ msgid "Meat"
 msgstr ""
 
 msgctxt "product_groups.name"
+msgid "Medicinal Materials"
+msgstr ""
+
+msgctxt "product_groups.name"
 msgid "Millstone Stones"
 msgstr ""
 

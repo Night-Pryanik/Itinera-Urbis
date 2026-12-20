@@ -219,6 +219,39 @@
       "products": [ "floral_water", "perfume", "incense", "attar", "spirit_perfume", "branded_perfume" ]
     },
     {
+      // The apothecary chest: the household remedies and the imported rarities the healers
+      // mix into their salves and potions. Listed worst first — the plain staples before the
+      // precious resins and potent minerals; the consumption rule sets the bonus of each tier.
+      "id": "medicine_materials",
+      "name": "Medicinal Materials",
+      "icon": "myrrh.png",
+      "products": [
+        "salt",
+        "vinegar",
+        "honey",
+        "wax",
+        "resin",
+        "mustard",
+        "chamomile",
+        "sulfur",
+        "alum",
+        "borax",
+        "sal_ammoniac",
+        "green_vitriol",
+        "antimony",
+        "ginger",
+        "cloves",
+        "cinnamon",
+        "nutmeg",
+        "almond_oil",
+        "myrrh",
+        "frankincense",
+        "storax",
+        "camphor",
+        "mercury"
+      ]
+    },
+    {
       // Builders use binders or prepared concrete mixes, one kind at a time, strongest first.
       // Per-member bonuses live in the consumption rule.
       "id": "construction_binders",

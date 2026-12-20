@@ -795,6 +795,71 @@
       "production_bonus": 0.2
     },
     {
+      // The healer's knives and grinders: the tools of the craft, best material first.
+      "resource": "@instruments",
+      "profession": [ "healer" ],
+      "amount": 10,
+      "interval": 10,
+      "members": {
+        "copper_tools": { "production_bonus": 0.10 },
+        "cast_iron_tools": { "production_bonus": 0.20 },
+        "bronze_tools": { "production_bonus": 0.15 },
+        "brass_tools": { "production_bonus": 0.15 },
+        "iron_tools": { "production_bonus": 0.20 },
+        "steel_tools": { "production_bonus": 0.25 },
+        "damascus_tools": { "production_bonus": 0.30 }
+      }
+    },
+    {
+      // Vessels to decoct the potions in, as with the alchemist.
+      "resource": "@tableware",
+      "profession": [ "healer" ],
+      "amount": 10,
+      "interval": 15,
+      "production_bonus": 0.1
+    },
+    {
+      // The apothecary chest: the remedies the healer mixes into salves and potions.
+      // The plain household staples give the smallest bonus, the imported rarities the largest.
+      "resource": "@medicine_materials",
+      "profession": [ "healer" ],
+      "amount": 10,
+      "interval": 10,
+      "members": {
+        "salt": { "production_bonus": 0.05 },
+        "vinegar": { "production_bonus": 0.05 },
+        "honey": { "production_bonus": 0.05 },
+        "wax": { "production_bonus": 0.05 },
+        "resin": { "production_bonus": 0.05 },
+        "mustard": { "production_bonus": 0.05 },
+        "chamomile": { "production_bonus": 0.05 },
+        "sulfur": { "production_bonus": 0.10 },
+        "alum": { "production_bonus": 0.10 },
+        "borax": { "production_bonus": 0.10 },
+        "sal_ammoniac": { "production_bonus": 0.10 },
+        "green_vitriol": { "production_bonus": 0.10 },
+        "antimony": { "production_bonus": 0.10 },
+        "ginger": { "production_bonus": 0.10 },
+        "cloves": { "production_bonus": 0.10 },
+        "cinnamon": { "production_bonus": 0.10 },
+        "nutmeg": { "production_bonus": 0.10 },
+        "almond_oil": { "production_bonus": 0.10 },
+        "myrrh": { "production_bonus": 0.15 },
+        "frankincense": { "production_bonus": 0.15 },
+        "storax": { "production_bonus": 0.15 },
+        "camphor": { "production_bonus": 0.15 },
+        "mercury": { "production_bonus": 0.15 }
+      }
+    },
+    {
+      // Spirit for the tinctures, as with the alchemist.
+      "resource": "rectified_spirit",
+      "profession": [ "healer" ],
+      "amount": 10,
+      "interval": 15,
+      "production_bonus": 0.15
+    },
+    {
       "resource": "writing_set",
       "profession": [
         "teacher"
