@@ -254,6 +254,60 @@
         treasury — courts and guards, or with trust — restrained powers, or with freedom — when too 
         much power is given away. The city that remembers this price sleeps soundly; the city that 
         forgets it pays in full."
+    },
+    {
+      "id": "happiness",
+      "name": "Happiness",
+      "icon": "happiness.png",
+      "description": "Happiness is the odd one among the city’s systems: if education had to be imposed, amusement 
+        people sought for themselves, and order was paid for — happiness was never a commodity or a 
+        service. It is the measure of a life.\n\n
+        The ancients gave happiness a name and a reason: Aristotle called it the highest end — 
+        eudaimonia, the full life of a thinking man; Epicurus taught that happiness lies in the absence 
+        of fear and pain, not in feasts; the Stoics held that it depends not on circumstances but on 
+        the soul. And all of them argued about personal happiness — a city as a whole was never 
+        counted happy.\n\n
+        Rulers thought of the happiness of their subjects otherwise — practically. The Roman bread and 
+        circuses were a recipe for popular happiness, the mandarins of China answered for the 
+        contentment of the people, the monarchs of Europe ruled for the good of their subjects; yet 
+        nobody could measure it, and few wanted to — contentment was judged by the absence of 
+        rebellions.\n\n
+        The early modern age wrote happiness into rights: the pursuit of happiness stood beside life 
+        and liberty, and the utilitarians first proposed to count it — Bentham dreamed of the greatest 
+        happiness of the greatest number as the aim of government. And yet for centuries the state did 
+        everything but measure contentment: harvests, money and armies were counted, not smiles.\n\n
+        The twentieth century grew into the statistics of happiness: sociologists began to poll 
+        people, economists argued whether wealth makes men happy, and Bhutan proclaimed gross national 
+        happiness the goal of the state. Happiness, it turned out, cannot be made or sold — it comes as 
+        the harvest of everything else.\n\n
+        Happiness in the game is a common pool fed by many sources at once: 
+        [ref:products:entertainment|entertainment] and [ref:products:public_order|public order], the 
+        diversity of goods on the citizens’ tables, state scholarships, the powers of the 
+        [ref:professions:lawkeeper|lawkeepers], and the tax burden or its relief. Every source 
+        contributes its share — up or down — and the common level of happiness rises or falls.\n\n
+        Happiness is the one system the city does not produce directly: everything else feeds it. A 
+        city that is cheerful, fed, safe and just is happy; a city missing any one of these grows 
+        gloomy — and the cause is never in happiness itself, but in its sources.\n\n
+        The accumulated happiness brings forth celebrations. When the pool reaches the next mark, the 
+        city begins a festivity: for its while production comes alive and the work goes brisker. The 
+        feast ends — the scale resets to zero, and the mark of the next celebration stands higher than 
+        the last: every success makes the next one harder to reach. Endless merrymaking is not the 
+        point; it is wise to save toward the next mark.\n\n
+        Happiness can also fall below zero: a gloomy city is left without celebrations — and 
+        celebrations, as everyone knows, are the best drive of work.\n\n
+        How to get the most from happiness:\n
+        • Remember that happiness is the sum of all the city’s systems: when it falls, look not at it 
+        but at the entertainment, the order, the tables of the citizens and the taxes.\n
+        • Save toward the festivity mark with intent: the celebration is worth the saving, and the 
+        reset of the scale is not a loss but the price of brisk work.\n
+        • Keep the sources in the plus: cheerful amusements, safe streets, a varied table and fair 
+        taxes — every contribution matters.\n
+        • Watch the Happiness section on the Resources tab: it shows what feeds the mood of the city 
+        and what takes away.\n\n
+        Seen whole, history teaches a simple thing: happiness is neither made nor sold — it comes when 
+        the city is at peace with the rest of its affairs. If education is the occupation of the few, 
+        amusement the need of all, and order a paid service, happiness is the reward the city earns by 
+        all of it."
     }
   ]
 }
