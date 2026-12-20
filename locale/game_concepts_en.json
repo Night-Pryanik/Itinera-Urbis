@@ -30,8 +30,7 @@
       "id": "education",
       "name": "Education",
       "icon": "open_book.png",
-      "description": "Part one: a short history of education\n\n
-        Education — the deliberate passing of knowledge and skill from those who have them to those 
+      "description": "Education — the deliberate passing of knowledge and skill from those who have them to those 
         who do not — is one of the oldest institutions of mankind and one of the most unevenly shared. 
         For most of its history it was the occupation of the few: the many never sat at a school desk, 
         but learned what they needed by doing, in the field, the workshop or the house.\n\n
@@ -41,9 +40,12 @@
         for, imposed or commanded before it could hold its ground.\n\n
         In the river valleys of Egypt and Mesopotamia the first schools were temple and palace schools 
         of scribes: reading and writing were tools of priesthood and bureaucracy, and the pupil copied 
-        contracts, inventories and hymns in hope of a clerk's life. In China, from the Han dynasty 
+        contracts, inventories and hymns in hope of a clerk’s life. In China, from the Han dynasty 
         onward, the imperial examinations made the Confucian classics a ladder to office, and for two 
         thousand years the educated man was, above all, a candidate official.\n\n
+        In India knowledge passed from teacher to pupil within the gurukul, where the pupil lived in 
+        the master’s household, and later through the great monastic universities such as Nalanda, 
+        which drew travellers from across Asia.\n\n
         The Greek city-states gave education its civic ideal: paideia shaped the free citizen, and the 
         schools of Plato, Aristotle and the sophists turned philosophy into a teaching trade. Rome 
         inherited the model and bent it toward rhetoric — the art that won courts and elections. In 
@@ -53,7 +55,13 @@
         into the first universities — Bologna, Paris, Oxford — which trained clerics, jurists and 
         physicians. In the Islamic world madrasas and libraries preserved and extended the ancient 
         sciences, while the courts of al-Andalus and Central Asia flourished on translation and 
-        astronomy. Everywhere the learned made a small estate set apart.\n\n
+        astronomy; and in Timbuktu, at the desert’s edge, the University of Sankore gathered the 
+        scholars and manuscripts of West Africa. Everywhere the learned made a small estate set apart.\n\n
+        Across the ocean the schools of America lived within temples and palaces: the Maya trained 
+        scribes and priests in temple schools; the Aztecs divided learning between the calmecac, for 
+        the nobles, and the telpochcalli, for the commoners; and the Inca state kept houses of 
+        knowledge where future record-keepers and sages were taught. Even where the reach was wider 
+        than usual, education remained an instrument of power rather than a personal choice.\n\n
         The printing press, the Reformation and the parish school slowly widened the circle; the 
         Enlightenment proclaimed teaching a duty of the state, and the industrial age — which needed 
         clerks, overseers and literate soldiers — at last built mass education: compulsory, graded, 
@@ -62,58 +70,51 @@
         every district, the old order is broken only halfway: education is common, but the inner 
         appetite for it remains the lot of the few, and most of the educated still learn for a purpose 
         outside knowledge itself.\n\n
-        Part two: education in the game\n\n
-        In the city education is not stored in warehouses and does not pile up with time: it is a 
-        living flow, produced by schools and turned directly into better work. A citizen employed in a 
-        trade that the city educates produces more of everything that trade makes. Education is thus 
-        one of the surest levers of prosperity — and, like its historical counterpart, it is bought 
-        with money and law rather than found.\n\n
-        The [ref:buildings:school|school] is the source of education. Even without lessons a school 
-        keeps its neighbourhood literate and gives every trade a small general benefit. Appoint a 
-        [ref:professions:teacher|teacher], choose a curriculum, and the school runs real courses: its 
-        output multiplies, and its lessons reach far more residents. Teaching thrives on supplies — 
-        [ref:products:writing_set|writing sets] raise the teacher's capacity, though no supply lifts 
-        the ceiling of what a curriculum may achieve.\n\n
-        Curricula are of two kinds. General education — reading, writing and arithmetic — reaches all 
-        professions at once (teaching itself excluded), and its benefit grows with the share of the 
-        population the schools cover: modest for each citizen, but broad across the city. Specialized 
-        courses — [ref:products:labor_education|labour], [ref:products:craft_education|craft], 
-        [ref:products:agricultural_education|agriculture], [ref:products:arts_education|arts], 
-        [ref:products:administrative_education|administration] and 
-        [ref:products:scientific_education|science] — strengthen only the professions they target, and 
-        only where such people actually work: an idle trade learns nothing, and education is never 
-        stockpiled for later. Where several educated professions work side by side, the course reaches 
-        a higher ceiling, and teachers serve more students.\n\n
-        Who studies and at whose cost is settled by law. Once 
-        [ref:technologies:professional_schools|professional schools] stand in the city, two education 
-        laws may be passed: access — from selected individuals up to everyone, with wider options 
-        unlocked by [ref:technologies:civil_service|civil service], 
-        [ref:technologies:education|education] and [ref:technologies:printing|printing] — and 
-        tuition: paid, free, or state scholarships. Together access and tuition set the reach of the 
-        schools: the wider the door and the cheaper the seat, the more residents actually study, and 
-        the greater the gain.\n\n
+        History shows the main point: education was always arranged by those who paid for it and 
+        needed what it produced. The city obeys the same logic. Its education is not stored in 
+        warehouses and does not pile up with time: it is a living flow, produced by schools and turned 
+        directly into better work. A citizen employed in a trade that the city educates produces more 
+        of everything that trade makes. Education is therefore one of the surest levers of prosperity; 
+        and, as in history, it never appears by itself: it is paid for and regulated.\n\n
+        A school brings the city a benefit even without lessons: its very presence supports literacy 
+        among the residents. The real yield begins when a teacher works at the school and a curriculum 
+        is chosen: the school runs courses, its output grows many times over, and the lessons reach far 
+        more citizens. Teachers also need their supplies: writing sets help them teach more students, 
+        though no supplies lift the ceiling that the curriculum itself sets.\n\n
+        General education — reading, writing and arithmetic — reaches all professions at once (teaching 
+        itself excluded), and its benefit grows with the share of the population the schools cover: 
+        modest for each citizen, but broad across the city. Specialized courses — of labour, crafts, 
+        farming, arts and others — strengthen only the professions they target, and only where such 
+        people actually work: an idle trade learns nothing, and education is never stockpiled for 
+        later. Where several educated professions work side by side, the course reaches a higher 
+        ceiling, and teachers serve more students.\n\n
+        Who studies and at whose cost is settled by the rules of the city. The city can set various 
+        education policies — for instance, how widely education is shared and how it is paid for. 
+        Access may open to a narrow circle of the chosen few or to every resident; payment ranges from 
+        paid tuition at the families’ expense to state scholarships, which directly make the citizens 
+        happier. Either way the policies set the reach of the schools: the wider the door and the 
+        cheaper the seat, the more residents actually study, and the greater the gain.\n\n
         Every school demands upkeep whether it teaches or not. Beyond that, each actual student costs 
-        money — but only actual students: the quiet benefit of an idle school is never billed. Tuition 
-        policy decides who bears the cost: paid tuition shifts it to families and shrinks the number of 
-        seats; free tuition puts the bill on the treasury; state scholarships (available with civil 
-        service) are the dearest of the three, but scholarships are the one part of education that 
-        directly makes citizens happier.\n\n
+        money — but only actual students are billed: a school without lessons never sends an invoice. 
+        The payment policy decides who bears the cost: paid tuition shifts it to the families and 
+        shrinks the number of seats; free tuition puts the bill on the treasury; and scholarships cost 
+        the most of all, though they alone make the citizens happier.\n\n
         How to get the most from education:\n
-        • Staff every school with a teacher and keep the writing sets coming: the difference between 
-        an idle school and a working one is the whole difference of the system.\n
+        • Staff the schools with teachers and keep the teachers in writing sets: a school without 
+        lessons yields only a small share of its worth.\n
         • Match the curriculum to the professions that actually work in the city: specialized courses 
         pay where their trades are busy, general education where the city is large and mixed.\n
-        • Widen access and soften tuition when the treasury can afford the students, narrow them in 
-        lean years: education costs follow the students, not the schools.\n
-        • Watch the flows on the Resources tab: its Education section shows what schools produce, who 
-        studies and what each curriculum brings.\n
+        • Widen the access and soften the payment when the treasury can afford the students, narrow 
+        both in lean years: education costs follow the students, not the schools.\n
+        • Watch the flows on the Resources tab: its Education section shows what the schools produce, 
+        who studies and what each curriculum brings.\n
         • Remember that education is a flow, not a stock: a school closed today gives nothing tomorrow, 
-        and bonuses live only while the lessons last.\n\n
+        and the bonuses live only while the lessons last.\n\n
         Seen whole, the system repeats the lesson of its own history: a city gets the education it is 
-        willing to pay for. Schools and teachers supply it, laws create the demand, and the treasury 
-        settles the difference. A city that educates widely and wisely multiplies the labour of every 
-        workshop; a city that educates narrowly and cheaply keeps its learning, as the old world did, 
-        for the few."
+        willing to pay for. Schools and teachers supply it, the rules create the demand, and the 
+        treasury settles the difference. A city that educates widely and wisely multiplies the labour 
+        of every workshop; a city that educates narrowly and cheaply keeps its learning, as the old 
+        world did, for the few."
     }
   ]
 }
