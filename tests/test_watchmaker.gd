@@ -125,9 +125,10 @@ func _test_supply(gdata: Node, state: Dictionary) -> void:
 # --- 4. The bench itself ---
 func _test_bench(city: Node, tm: Node, wm: Node, state: Dictionary) -> void:
     city.total_population = 20
-    # The health dynamics is kept neutral (income = expense): at twenty citizens the
-    # sickness tiers would otherwise cut the output and start the epidemic.
-    city.health_worker_income = city.total_population - 10.0
+    # The health dynamics is kept neutral for these samples: the consumption of the
+    # health is turned off (a field set here would be overwritten by the publish of
+    # the next tick, and the sickness tiers would cut the output and start the epidemic).
+    root.get_node("GameData").game_balance["health_per_citizen"] = 0.0
     city.idle_population = 4
     tm.assigned_buildings.clear()
     city.city_built_buildings = [

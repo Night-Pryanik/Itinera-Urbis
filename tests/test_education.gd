@@ -57,9 +57,10 @@ func _run() -> void:
     city.total_population = 0
     check(city.education_effect(general).bonus == 0, "No bonus in an empty city")
     city.total_population = 40
-    # The health dynamics is kept neutral (income = expense): at forty citizens the
-    # epidemic would otherwise thin the population inside the tick.
-    city.health_worker_income = city.total_population - 10.0
+    # The health dynamics is kept neutral for these samples: the consumption of the
+    # health is turned off (a field set here would be overwritten by the publish of
+    # the next tick, and the epidemic would otherwise thin the population).
+    root.get_node("GameData").game_balance["health_per_citizen"] = 0.0
     city.idle_population = 39
     city.do_tick({"farmer": 1})
     check(is_equal_approx(city.education_bonus("farmer"), 0.10 * 11.0 / 40.0), "Idle residents count toward general demand")
