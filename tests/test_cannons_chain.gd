@@ -68,7 +68,8 @@ func _run() -> void:
 
     WATCHDOG.report_skipped()
     for pid in ["bronze_cannon", "cast_iron_cannon", "steel_cannon"]:
-        _check(pid in gd.product_groups.get("weapons_goods", []), pid + " joins the weapon group")
+        _check(pid in gd.product_groups.get("firearms_goods", []), pid + " joins the firearms group")
+        _check(not (pid in gd.product_groups.get("weapons_goods", [])), pid + " stays out of the melee group")
 
     print("CANNONS CHAIN TEST FAILED" if _failed else "CANNONS CHAIN TEST OK")
     quit(1 if _failed else 0)

@@ -7736,7 +7736,7 @@ msgid "A thousand units of exceptional wool clothes, ordinary or branded, sold t
 msgstr ""
 
 msgctxt "fame_groups.challenge.description"
-msgid "A thousand units of weapons of exceptional quality sold to the towns — and weapons begin to be asked by the name of the town."
+msgid "A thousand units of melee weapons of exceptional quality sold to the towns — and melee weapons begin to be asked by the name of the town."
 msgstr ""
 
 msgctxt "fame_groups.challenge.name"
@@ -8408,6 +8408,10 @@ msgid "Fine Lubricants"
 msgstr ""
 
 msgctxt "product_groups.name"
+msgid "Firearms"
+msgstr ""
+
+msgctxt "product_groups.name"
 msgid "Fluxes"
 msgstr ""
 
@@ -8477,6 +8481,10 @@ msgstr ""
 
 msgctxt "product_groups.name"
 msgid "Medicinal Materials"
+msgstr ""
+
+msgctxt "product_groups.name"
+msgid "Melee weapons"
 msgstr ""
 
 msgctxt "product_groups.name"
@@ -8609,10 +8617,6 @@ msgstr ""
 
 msgctxt "product_groups.name"
 msgid "Watches"
-msgstr ""
-
-msgctxt "product_groups.name"
-msgid "Weapons"
 msgstr ""
 
 msgctxt "product_groups.name"

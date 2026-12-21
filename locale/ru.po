@@ -7734,8 +7734,8 @@ msgid "A thousand units of exceptional wool clothes, ordinary or branded, sold t
 msgstr "Тысяча единиц обычной или брендированной шерстяной одежды исключительного качества, проданных городкам, прославит шерсть города."
 
 msgctxt "fame_groups.challenge.description"
-msgid "A thousand units of weapons of exceptional quality sold to the towns — and weapons begin to be asked by the name of the town."
-msgstr "Тысяча единиц оружия исключительного качества, проданных городкам, — и оружие начинают спрашивать по имени города."
+msgid "A thousand units of melee weapons of exceptional quality sold to the towns — and melee weapons begin to be asked by the name of the town."
+msgstr "Тысяча единиц оружия ближнего боя исключительного качества, проданных городкам, — и оружие ближнего боя начинают спрашивать по имени города."
 
 msgctxt "fame_groups.challenge.name"
 msgid "A Blade with the Name of the Town"
@@ -8406,6 +8406,10 @@ msgid "Fine Lubricants"
 msgstr "Смазки для точных работ"
 
 msgctxt "product_groups.name"
+msgid "Firearms"
+msgstr "Огнестрельное оружие"
+
+msgctxt "product_groups.name"
 msgid "Fluxes"
 msgstr "Флюсы"
 
@@ -8476,6 +8480,10 @@ msgstr "Мясо"
 msgctxt "product_groups.name"
 msgid "Medicinal Materials"
 msgstr "Сырьё для лекарств"
+
+msgctxt "product_groups.name"
+msgid "Melee weapons"
+msgstr "Оружие ближнего боя"
 
 msgctxt "product_groups.name"
 msgid "Millstone Stones"
@@ -8608,10 +8616,6 @@ msgstr "Посуда"
 msgctxt "product_groups.name"
 msgid "Watches"
 msgstr "Часы"
-
-msgctxt "product_groups.name"
-msgid "Weapons"
-msgstr "Оружие"
 
 msgctxt "product_groups.name"
 msgid "Wine"
