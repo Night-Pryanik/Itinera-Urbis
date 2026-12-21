@@ -2,6 +2,7 @@ extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
 const WEAPONS := ["copper_weapons", "bronze_weapons", "iron_weapons", "steel_weapons", "damascus_weapons"]
+const FIREARMS := ["bronze_cannon", "cast_iron_cannon", "steel_cannon"]
 var _failed := false
 
 func _initialize() -> void:
@@ -32,9 +33,10 @@ func _run() -> void:
     var brand: Dictionary = gd.find_craft("branded_steel")
     var branded_weapons: Dictionary = gd.find_craft("damascus_weapons")
     _check(gd.product_groups.get("weapons_goods", []) == WEAPONS, "group includes all weapon types")
+    _check(gd.product_groups.get("firearms_goods", []) == FIREARMS, "firearms group holds the guns")
     for pid in gd.products:
         if gd.products[pid].get("category", "") == "weapons":
-            _check(pid in WEAPONS, str(pid) + " belongs to the weapon group")
+            _check(pid in WEAPONS or pid in FIREARMS, str(pid) + " belongs to a weapon family group")
     _check(str(product.get("product_group", "")) == "weapons_goods", "all fame tiers count the weapon group")
     for record in fame.fame_records():
         if str(record.get("product", "")) == "fame_group:weapons":
@@ -69,7 +71,7 @@ func _run() -> void:
         _sell(city, trade, pid, 100, "exceptional")
         expected += 100
         _check(fame.tier_counter(product, challenge) == expected, pid + " counts for challenge")
-    _sell(city, trade, "copper_weapons", 499, "exceptional")
+    _sell(city, trade, "copper_weapons", 999 - expected, "exceptional")
     _check(fame.tier_counter(product, challenge) == 999, "challenge counts mixed sales")
     _check(not fame.is_challenge_completed("steel_challenge"), "challenge waits for 1000 exceptional sales")
     _sell(city, trade, "bronze_weapons", 1, "exceptional")
@@ -86,7 +88,7 @@ func _run() -> void:
     for pid in WEAPONS:
         _check(is_equal_approx(city.get_specialization_product_share("trade_sell_price", pid), 0.15), pid + " gets specialization sale bonus")
         _check(is_equal_approx(gd.product_output_multiplier(multipliers, pid), 1.20), pid + " gets specialization production bonus")
-    for pid in ["copper", "steel", "branded_steel", "damascus_tools"]:
+    for pid in ["copper", "steel", "branded_steel", "damascus_tools", "bronze_cannon", "cast_iron_cannon", "steel_cannon"]:
         _check(is_zero_approx(fame.get_fame_trade_price_share(pid)), pid + " has no weapon reputation bonus")
         _check(is_zero_approx(city.get_specialization_product_share("trade_sell_price", pid)), pid + " has no weapon sale bonus")
         _check(is_equal_approx(gd.product_output_multiplier(multipliers, pid), 1.0), pid + " has no weapon production bonus")

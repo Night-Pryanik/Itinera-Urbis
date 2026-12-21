@@ -319,7 +319,7 @@
         "trigger": "sell",
         "min_quality": "exceptional",
         "name": "A Blade with the Name of the Town",
-        "description": "A thousand units of weapons of exceptional quality sold to the towns — and weapons begin to be asked by the name of the town.",
+        "description": "A thousand units of melee weapons of exceptional quality sold to the towns — and melee weapons begin to be asked by the name of the town.",
         "reward": { "type": "specialization", "id": "weaponsmith_specialization" }
       }
     },

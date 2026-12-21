@@ -5340,7 +5340,15 @@ msgid "Carves figures from stone, casts them in metal or carves precious wood, a
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Casts a bronze cannon in one piece."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Casts a bronze disc and polishes its face into a reflecting surface."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Casts a cast-iron cannon at the furnace."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -5357,6 +5365,10 @@ msgstr ""
 
 msgctxt "crafts.description"
 msgid "Casts molten iron into thick-walled cauldrons, kettles and skillets."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Casts the finest cannon of steel."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -6552,6 +6564,10 @@ msgid "Bronze"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Bronze Cannon"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Bronze Jewelry"
 msgstr ""
 
@@ -6621,6 +6637,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Cast Iron"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Cast-Iron Cannon"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -7428,6 +7448,10 @@ msgid "Steel (from cast iron)"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Steel Cannon"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Steel Jewelry"
 msgstr ""
 
@@ -7712,7 +7736,7 @@ msgid "A thousand units of exceptional wool clothes, ordinary or branded, sold t
 msgstr ""
 
 msgctxt "fame_groups.challenge.description"
-msgid "A thousand units of weapons of exceptional quality sold to the towns — and weapons begin to be asked by the name of the town."
+msgid "A thousand units of melee weapons of exceptional quality sold to the towns — and melee weapons begin to be asked by the name of the town."
 msgstr ""
 
 msgctxt "fame_groups.challenge.name"
@@ -8384,6 +8408,10 @@ msgid "Fine Lubricants"
 msgstr ""
 
 msgctxt "product_groups.name"
+msgid "Firearms"
+msgstr ""
+
+msgctxt "product_groups.name"
 msgid "Fluxes"
 msgstr ""
 
@@ -8453,6 +8481,10 @@ msgstr ""
 
 msgctxt "product_groups.name"
 msgid "Medicinal Materials"
+msgstr ""
+
+msgctxt "product_groups.name"
+msgid "Melee weapons"
 msgstr ""
 
 msgctxt "product_groups.name"
@@ -8585,10 +8617,6 @@ msgstr ""
 
 msgctxt "product_groups.name"
 msgid "Watches"
-msgstr ""
-
-msgctxt "product_groups.name"
-msgid "Weapons"
 msgstr ""
 
 msgctxt "product_groups.name"
@@ -11284,6 +11312,10 @@ msgid "The fine gum milled from [ref:products:guar_beans|guar beans], a thickene
 msgstr ""
 
 msgctxt "resources.description"
+msgid "The finest gun of all, cast of steel."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "The fish of the lakes and the rivers is a mixed catch of the fresh waters: carp and tench in the weedy bays, pike in the reeds, perch and catfish where the bottom falls away, and in the cold belt the trout of the running water. These are fish of the standing water, and they spawn in the shallows among the grass, which is why the lake is fished in its season and left alone in the rest of the year.\n\nFishing is the oldest economy of the wet places, and the fish of the lakes was the winter food of the villages on the water and the trade of the shore long before there were roads to carry anything else. The catch spoils within a day, so the fish was salted or dried on the racks, and the fishponds and the fish weirs of the Middle Ages turned the catching into a breeding, where the young were kept and the strong stock was let out into the open water again. Where the catch is good the fishery is a craft of its own, with the season, the nets and the place of the spawning grounds written into the custom of the place.\n\nThe catch of the lake reaches the market as [ref:products:fish|fish], the fresh fish of the table, and the [ref:improvements:fishing_boats|fishing boats] work the water for it from the shallows to the deep."
 msgstr ""
 
@@ -11429,6 +11461,14 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "The gum milled from [ref:products:carob_pods|carob pods]; interchangeable with [ref:products:guar_gum|guar gum] as a thickener."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The gun of bronze: heavy, costly, and cast in one piece."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The gun of cast iron: cheap, stern, and cast in numbers."
 msgstr ""
 
 msgctxt "resources.description"
@@ -12544,6 +12584,10 @@ msgid "Bronze"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Bronze Cannon"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Bronze Jewelry"
 msgstr ""
 
@@ -12669,6 +12713,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Cast Iron"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Cast-Iron Cannon"
 msgstr ""
 
 msgctxt "resources.name"
@@ -14213,6 +14261,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Steel"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Steel Cannon"
 msgstr ""
 
 msgctxt "resources.name"

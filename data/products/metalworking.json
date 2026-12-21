@@ -103,6 +103,33 @@
       "type": "product",
       "category": "weapons",
       "icon": "damascus_weapons.png"
+    },
+    {
+      "id": "bronze_cannon",
+      "price": 300,
+      "name": "Bronze Cannon",
+      "description": "The gun of bronze: heavy, costly, and cast in one piece.",
+      "type": "product",
+      "category": "weapons",
+      "icon": "bronze_cannon.png"
+    },
+    {
+      "id": "cast_iron_cannon",
+      "price": 150,
+      "name": "Cast-Iron Cannon",
+      "description": "The gun of cast iron: cheap, stern, and cast in numbers.",
+      "type": "product",
+      "category": "weapons",
+      "icon": "cast_iron_cannon.png"
+    },
+    {
+      "id": "steel_cannon",
+      "price": 400,
+      "name": "Steel Cannon",
+      "description": "The finest gun of all, cast of steel.",
+      "type": "product",
+      "category": "weapons",
+      "icon": "steel_cannon.png"
     }
   ]
 }
