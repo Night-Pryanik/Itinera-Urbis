@@ -1064,6 +1064,44 @@
       "additional_yield": {"health": 1}
     },
     {
+      "id": "well",
+      "name": "Well",
+      "description": "Provides 1 health per second.",
+      "flavor": "The well is older than the wall and the temple: wherever people stayed in one place, they had to reach water that animals and refuse had not spoiled. A pit lined with stone or clay, a curb to keep the bucket clean, a place set apart for drawing — the stepwells of India, the qanats of Persia, the rope wells of China and the village wells of Europe are all one answer to one need. Water drawn clean is the first medicine of the town, and the well is its smallest and most dependable source.",
+      "work_cost": 15,
+      "maintenance_cost": 0.3,
+      "additional_cost": [{"planks": 30}],
+      "icon": "well.png",
+      "production_slots": 0.0,
+      "additional_yield": {"health": 1}
+    },
+    {
+      "id": "sewers",
+      "name": "Sewers",
+      "description": "Provides 1 health per second. Carries waste water and refuse out of the city.",
+      "flavor": "Long before pipes and pumps, towns carried their filth away in covered channels. The house drains of Mesopotamia, the great sewer under the forum of Rome, the stone gutters of the Indus cities are all one quiet craft: slope the ground, line the channel, keep the water moving, and let what is foul leave the streets. A town that cannot carry its refuse away pays for it in fevers; a town that can begins to grow past the size that wells alone keep healthy.",
+      "work_cost": 35,
+      "maintenance_cost": 1.0,
+      "additional_cost": [{"planks": 60}, {"@processed_construction_materials": 60}],
+      "icon": "sewers.png",
+      "production_slots": 0.0,
+      "unlock_tech": "public_health",
+      "additional_yield": {"health": 1}
+    },
+    {
+      "id": "public_baths",
+      "name": "Public Baths",
+      "description": "Provides 1 health and 1 entertainment per second.",
+      "flavor": "Every city that could afford water made a place to wash in it. The Greek balaneion, the Roman thermae, the Turkish hammam, the Russian bathhouse, the Japanese sento — the names differ, the room is the same: hot water and cold, steam and conversation. The bath keeps the body clean and keeps the town together: news, trade and argument pass through its doors. Where the baths stand, the city is healthier in body and in spirit.",
+      "work_cost": 45,
+      "maintenance_cost": 2.0,
+      "additional_cost": [{"planks": 60}, {"@processed_construction_materials": 60}],
+      "icon": "public_baths.png",
+      "production_slots": 0.0,
+      "unlock_tech": "public_health",
+      "additional_yield": {"health": 1, "entertainment": 1}
+    },
+    {
       "id": "school",
       "name": "School",
       "description": "Provides 1 point of [ref:products:general_education|general education]. Assign a [ref:professions:teacher|teacher] to train all workers or focus on a group of professions.",

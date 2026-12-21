@@ -4075,7 +4075,19 @@ msgid "Produces wine from grapes or fruit."
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "Provides 1 health and 1 entertainment per second."
+msgstr ""
+
+msgctxt "buildings.description"
+msgid "Provides 1 health per second."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "Provides 1 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%."
+msgstr ""
+
+msgctxt "buildings.description"
+msgid "Provides 1 health per second. Carries waste water and refuse out of the city."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -4339,6 +4351,10 @@ msgid "Distillation separates a volatile liquid from a fermented mash by boiling
 msgstr ""
 
 msgctxt "buildings.flavor"
+msgid "Every city that could afford water made a place to wash in it. The Greek balaneion, the Roman thermae, the Turkish hammam, the Russian bathhouse, the Japanese sento — the names differ, the room is the same: hot water and cold, steam and conversation. The bath keeps the body clean and keeps the town together: news, trade and argument pass through its doors. Where the baths stand, the city is healthier in body and in spirit."
+msgstr ""
+
+msgctxt "buildings.flavor"
 msgid "Every land had its one who knew the herbs: the Egyptian prepared his infusions by the recipes of the papyrus, the Greek tended the sick at the temple of the healing god, the Chinese compounded his roots, and the monasteries kept physic gardens beside the cloister. The house where the sick were tended and the remedies brewed was the first answer of the village to illness, and it stood wherever the knowledge of plants was kept."
 msgstr ""
 
@@ -4368,6 +4384,10 @@ msgstr ""
 
 msgctxt "buildings.flavor"
 msgid "Limestone heated in a kiln becomes quicklime. In the surrounding yard, workers slake the lime and mix it with sand for mortar, or with reactive volcanic material and stone aggregate for concrete. Firing and mixing are separate operations within the same works. The kiln also processes gypsum and alunite into materials for other workshops."
+msgstr ""
+
+msgctxt "buildings.flavor"
+msgid "Long before pipes and pumps, towns carried their filth away in covered channels. The house drains of Mesopotamia, the great sewer under the forum of Rome, the stone gutters of the Indus cities are all one quiet craft: slope the ground, line the channel, keep the water moving, and let what is foul leave the streets. A town that cannot carry its refuse away pays for it in fevers; a town that can begins to grow past the size that wells alone keep healthy."
 msgstr ""
 
 msgctxt "buildings.flavor"
@@ -4448,6 +4468,10 @@ msgstr ""
 
 msgctxt "buildings.flavor"
 msgid "The seeds of many plants hold oil that can be pressed out with a simple lever or wedge. Sesame in Africa and Asia, olives around the Mediterranean, and oil crops of the Americas all gave rise to the same craft. The house supplies cooking fat, the base for soap and fuel for lamps."
+msgstr ""
+
+msgctxt "buildings.flavor"
+msgid "The well is older than the wall and the temple: wherever people stayed in one place, they had to reach water that animals and refuse had not spoiled. A pit lined with stone or clay, a curb to keep the bucket clean, a place set apart for drawing — the stepwells of India, the qanats of Persia, the rope wells of China and the village wells of Europe are all one answer to one need. Water drawn clean is the first medicine of the town, and the well is its smallest and most dependable source."
 msgstr ""
 
 msgctxt "buildings.flavor"
@@ -4671,6 +4695,10 @@ msgid "Pottery Workshop"
 msgstr ""
 
 msgctxt "buildings.name"
+msgid "Public Baths"
+msgstr ""
+
+msgctxt "buildings.name"
 msgid "Ropemaker's House"
 msgstr ""
 
@@ -4688,6 +4716,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Scriptorium"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Sewers"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -4760,6 +4792,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Weaver's Workshop"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Well"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -15133,6 +15169,10 @@ msgid "Unlocks the [ref:buildings:ropewalk]."
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Unlocks the [ref:buildings:sewers|sewers] and the [ref:buildings:public_baths|public baths]."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Unlocks the [ref:buildings:watchmaker_house] and [ref:products:watch|pocket watches] driven by wound springs and gears."
 msgstr ""
 
@@ -15270,6 +15310,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "A threaded spindle turns many easy turns of a long handle into one slow, enormous squeeze. The press no longer waits on the weight of a beam, and a second batch can be worked beside the first."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "A town soon learns that illness is not only a private misfortune. Water gone bad, refuse left in the streets, wash water thrown at the door — the filth of one household becomes the fever of the next. So the care of the common health turns into a public business: channels are cut and covered, places for washing are built and kept, and what is foul is carried out of the city. The idea is as old as the first towns and as modern as the first boards of health."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -15954,6 +15998,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Printing"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Public Health"
 msgstr ""
 
 msgctxt "technologies.name"
