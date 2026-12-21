@@ -1878,9 +1878,6 @@ msgstr ""
 msgid "Lawlessness: −50% treasury income, −30% goods. No happiness growth or celebrations."
 msgstr ""
 
-msgid "Laws"
-msgstr ""
-
 msgid "Left-click on a hex to place: %s"
 msgstr ""
 
@@ -2323,6 +2320,9 @@ msgid "Plain"
 msgstr ""
 
 msgid "Plan: demand %s units/sec × price %s = %s coins/sec"
+msgstr ""
+
+msgid "Policies"
 msgstr ""
 
 msgid "Poll tax"

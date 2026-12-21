@@ -9,7 +9,7 @@ extends Control
 # bar says "icon: number", not the name of the quantity. Every segment shows a
 # breakdown on hover (the treasury reuses the panel of the HUD) and answers a
 # click with a jump to the city screen — population opens the window, the coins
-# go to the Laws of city management, and the other three readouts go to their
+# go to Policies of city management, and the other three readouts go to their
 # own sections of the Resources tab.
 #
 # The bar is built for the map only: it is not shown over the city window (the
@@ -521,7 +521,7 @@ func hide_all_tooltips() -> void:
 # --- navigation --------------------------------------------------------------
 
 # A click on a segment jumps to the city screen: population opens the window,
-# the coins go to the Laws, and the flow readouts go to their own sections of
+# the coins go to Policies, and the flow readouts go to their own sections of
 # the Resources tab.
 func _on_segment_clicked(seg_key: String) -> void:
     if main_map == null or not is_instance_valid(main_map):
@@ -530,8 +530,8 @@ func _on_segment_clicked(seg_key: String) -> void:
         return
     match seg_key:
         SEG_TREASURY:
-            if main_map.has_method("open_city_management_laws"):
-                main_map.open_city_management_laws()
+            if main_map.has_method("open_city_management_policies"):
+                main_map.open_city_management_policies()
         SEG_HAPPINESS, SEG_ORDER, SEG_HEALTH:
             if main_map.has_method("open_city_resources"):
                 main_map.open_city_resources(_resource_section_of(seg_key))

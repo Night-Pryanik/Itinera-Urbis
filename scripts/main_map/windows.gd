@@ -36,11 +36,11 @@ func open_city_resources(section_id: String = ""):
     top_right_panel.hide()
     control_panel.hide()
 
-# Opens the city interface on the Laws of city management. The coins of the
+# Opens the city interface on Policies of city management. The coins of the
 # status bar jump here on a click.
-func open_city_management_laws():
+func open_city_management_policies():
     city_ui.refresh()
-    city_ui.show_management_laws()
+    city_ui.show_management_policies()
     city_ui.show()
     hud.hide()
     _hide_status_bar_tooltips()

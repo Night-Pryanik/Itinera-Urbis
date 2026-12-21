@@ -153,7 +153,7 @@ func _run() -> void:
     # readouts are named by the segment keys of status_bar.gd.
     var bar = main_map.top_right_panel
     var navigation := [
-        {"segment": "treasury", "tab": "management", "section": "Laws"},
+        {"segment": "treasury", "tab": "management", "section": "Policies"},
         {"segment": "happiness", "tab": "resources", "section": "happiness"},
         {"segment": "public_order", "tab": "resources", "section": "public_order"},
         {"segment": "health", "tab": "resources", "section": "health"},

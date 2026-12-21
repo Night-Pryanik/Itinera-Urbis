@@ -2,9 +2,9 @@ extends VBoxContainer
 
 const UI_THEME = preload("res://scripts/ui_theme.gd")
 const UiHelpers = preload("res://scripts/ui_helpers.gd")
-const PAGE_ICONS := {"Laws": "laws.png", "Decrees": "decrees.png", "Administration": "administration.png"}
-const PAGES := {"Laws": "code_of_laws", "Decrees": "recordkeeping", "Administration": "civil_service"}
-var page := "Laws"
+const PAGE_ICONS := {"Policies": "laws.png", "Decrees": "decrees.png", "Administration": "administration.png"}
+const PAGES := {"Policies": "code_of_laws", "Decrees": "recordkeeping", "Administration": "civil_service"}
+var page := "Policies"
 var content := VBoxContainer.new()
 var buttons: Dictionary = {}
 var editors: Dictionary = {}
@@ -53,7 +53,7 @@ func _select(key: String) -> void:
     _refresh()
 
 # Opens a page from outside the tab: the status bar of the map sends the coins
-# to the Laws through city_ui.
+# to Policies through city_ui.
 func select_page(key: String) -> void:
     if not PAGES.has(key):
         return
@@ -83,8 +83,8 @@ func _refresh() -> void:
 
 func _page_title(key: String) -> String:
     match key:
-        "Laws":
-            return tr("Laws")
+        "Policies":
+            return tr("Policies")
         "Decrees":
             return tr("Decrees")
         "Administration":
@@ -108,7 +108,7 @@ func _rebuild() -> void:
     if page == "Decrees":
         _build_decrees()
         return
-    if page != "Laws":
+    if page != "Policies":
         _label(content, tr("No administrative actions available."))
         return
     for category in CityData.LAW_CATEGORIES:
