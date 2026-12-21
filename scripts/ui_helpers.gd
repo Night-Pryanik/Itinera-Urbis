@@ -210,7 +210,8 @@ const META_CATEGORY_NAME := "category_name"
 # The highlight of the active button of a toggle group. The groups of the interface that
 # switch a view (the tab bar of the city, the sections of the foreign trade) must look alike,
 # so both of them take the colours from here: a divergence of two copies of these rules is
-# visible at once.
+# visible at once. The corners follow the control radius of the theme — the per-node override
+# covers the rounded plate of the project theme, so it must supply the shape as well.
 static func highlight_toggle_button(button: Button, active: bool) -> void:
     if button == null or not is_instance_valid(button):
         return
@@ -239,6 +240,7 @@ static func _set_toggle_states(button: Button, normal: Color, hover: Color, pres
 static func _toggle_style(bg: Color) -> StyleBoxFlat:
     var style := StyleBoxFlat.new()
     style.bg_color = bg
+    style.set_corner_radius_all(int(UI_THEME.metric("control_radius")))
     return style
 
 static func _faded(color: Color, alpha: float) -> Color:
