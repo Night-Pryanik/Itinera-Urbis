@@ -41,10 +41,19 @@ func _run() -> void:
     _check(city.decree_timers.is_empty(),
             "a refused issue must start no timer")
 
-    # --- 2. Recordkeeping unlocks it; the price counts per citizen ---
+    # --- 2. Recordkeeping unlocks the decrees; the category unlocks the decree ---
     city.unlocked_technologies.append("recordkeeping")
+    # The technology of the health category (the herbalism) is auto-unlocked in the game;
+    # the test takes it away to see the gate.
+    city.unlocked_technologies.erase("herbalism")
+    _check(not city.decree_available("quarantine"),
+            "the decree must also wait for the technology of its category")
+    for id in city.DECREES:
+        _check(city.DECREE_CATEGORIES.has(str(city.DECREES[id].get("category", ""))),
+                "every decree must belong to a known category")
+    city.unlocked_technologies.append("herbalism")
     _check(city.decree_available("quarantine"),
-            "recordkeeping must unlock the decree")
+            "the technology of the category must unlock the decree")
     var cost_small: int = city.decree_cost("quarantine")
     city.total_population = 20
     var cost_big: int = city.decree_cost("quarantine")

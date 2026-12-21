@@ -837,8 +837,16 @@ var tax_fraction := 0.0
 # it expires and may be issued again. The decrees are unlocked by the recordkeeping
 # technology ("Unlocks adopting decrees." in data/technologies/ancient.json) and are listed
 # on the "Decrees" page of the city management (scripts/management_tab.gd).
+# Every decree belongs to a category with its own technology gate, exactly like the laws:
+# the category shows its rows only when its technology is researched.
+const DECREE_CATEGORIES := {
+    "health": {"name": "Health", "tech": "herbalism"},
+    "taxes": {"name": "Taxes", "tech": "taxation"},
+    "justice": {"name": "Justice", "tech": "judiciary"},
+    "education": {"name": "Education", "tech": "professional_schools"},
+}
 const DECREES := {
-    "quarantine": {"name": "Quarantine", "health_crisis_only": true,
+    "quarantine": {"name": "Quarantine", "category": "health", "health_crisis_only": true,
         "description": "Emergency measures against an epidemic: the gates are shut, the sick are isolated and the infected things are burned. The population loses health far more slowly while the decree is in force. It is issued only in a health crisis — when widespread illness or an epidemic grips the city. The quarantine is an unpleasant measure: happiness does not accumulate and no celebration is held while it is in force."},
 }
 # The decrees in force: id -> the seconds left. The timers wind down in _tick_decrees(),
@@ -904,7 +912,11 @@ func _tick_laws() -> void:
 
 # --- THE DECREES ---
 func decree_available(id: String) -> bool:
-    return DECREES.has(id) and is_tech_unlocked("recordkeeping")
+    if not DECREES.has(id):
+        return false
+    var category := str(DECREES[id].get("category", ""))
+    return is_tech_unlocked("recordkeeping") and DECREE_CATEGORIES.has(category) \
+            and is_tech_unlocked(str(DECREE_CATEGORIES[category].tech))
 
 # The price of a decree counts per citizen: an emergency measure of a big city is
 # proportionally as expensive as one of a small town.

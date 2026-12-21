@@ -131,29 +131,47 @@ func _rebuild() -> void:
 #
 # A row per decree: the name, what it does, the price and the duration, and one button —
 # "Issue the decree" while it is silent, the countdown while it is in force. The rows are
-# built once per page state and are refreshed in place every tick (_update_decree).
+# grouped by the categories of the decrees, exactly like the laws: a category with its
+# technology not researched shows the "Requires research" line, a category with no decrees
+# is not drawn at all. The rows are built once per page state and are refreshed in place
+# every tick (_update_decree).
 func _build_decrees() -> void:
     if CityData.DECREES.is_empty():
         _label(content, tr("No temporary decrees available."))
         return
-    for id in CityData.DECREES:
-        var decree: Dictionary = CityData.DECREES[id]
-        _label(content, tr(decree.name), true)
+    for category in CityData.DECREE_CATEGORIES:
+        var listed := []
+        for id in CityData.DECREES:
+            if str(CityData.DECREES[id].get("category", "")) == category:
+                listed.append(id)
+        if listed.is_empty():
+            continue
+        var required: String = CityData.DECREE_CATEGORIES[category].tech
+        if not CityData.is_tech_unlocked(required):
+            _label(content, tr("Requires research: %s") % CityData.get_tech_name(required))
+            continue
+        _label(content, tr(CityData.DECREE_CATEGORIES[category].name), true)
         content.add_child(HSeparator.new())
-        var description := _label(content, tr(decree.description))
-        description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        var effect := _label(content, "")
-        effect.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        var price := _label(content, "")
-        price.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        var actions := HBoxContainer.new()
-        content.add_child(actions)
-        var issue := Button.new()
-        issue.text = tr("Issue the decree")
-        issue.pressed.connect(_issue.bind(id))
-        actions.add_child(issue)
-        var timer := _label(actions, "")
-        decree_rows[id] = {"effect": effect, "price": price, "issue": issue, "timer": timer}
+        for id in listed:
+            if not CityData.decree_available(id):
+                continue
+            var decree: Dictionary = CityData.DECREES[id]
+            _label(content, tr(decree.name), true)
+            content.add_child(HSeparator.new())
+            var description := _label(content, tr(decree.description))
+            description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+            var effect := _label(content, "")
+            effect.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+            var price := _label(content, "")
+            price.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+            var actions := HBoxContainer.new()
+            content.add_child(actions)
+            var issue := Button.new()
+            issue.text = tr("Issue the decree")
+            issue.pressed.connect(_issue.bind(id))
+            actions.add_child(issue)
+            var timer := _label(actions, "")
+            decree_rows[id] = {"effect": effect, "price": price, "issue": issue, "timer": timer}
     for id in decree_rows:
         _update_decree(id)
 
