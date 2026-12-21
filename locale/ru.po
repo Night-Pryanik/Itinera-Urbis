@@ -1605,6 +1605,9 @@ msgstr "Гигантская (200×200)"
 msgid "Go to encyclopedia page"
 msgstr "Перейти на страницу энциклопедии"
 
+msgid "Go to the technology"
+msgstr "Перейти к технологии"
+
 msgid "Go to the technology list"
 msgstr "Перейти к списку технологий"
 
@@ -2582,6 +2585,9 @@ msgstr "Не выполнены требования: "
 
 msgid "Requires a harbor on this water body"
 msgstr "Требуется гавань на этом водоёме"
+
+msgid "Requires research:"
+msgstr "Требуется технология:"
 
 msgid "Requires research: %s"
 msgstr "Требуется технология: %s"

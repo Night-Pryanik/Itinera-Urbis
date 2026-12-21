@@ -1608,6 +1608,9 @@ msgstr ""
 msgid "Go to encyclopedia page"
 msgstr ""
 
+msgid "Go to the technology"
+msgstr ""
+
 msgid "Go to the technology list"
 msgstr ""
 
@@ -2584,6 +2587,9 @@ msgid "Requirements not met: "
 msgstr ""
 
 msgid "Requires a harbor on this water body"
+msgstr ""
+
+msgid "Requires research:"
 msgstr ""
 
 msgid "Requires research: %s"

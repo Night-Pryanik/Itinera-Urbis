@@ -4,9 +4,15 @@ const UI_THEME = preload("res://scripts/ui_theme.gd")
 const UiHelpers = preload("res://scripts/ui_helpers.gd")
 const PAGE_ICONS := {"Policies": "laws.png", "Decrees": "decrees.png", "Administration": "administration.png"}
 const PAGES := {"Policies": "code_of_laws", "Decrees": "recordkeeping", "Administration": "civil_service"}
+const ICON_GO_TO := "goto.svg"
+const GOTO_BUTTON_SIZE := 24
+const GOTO_ICON_SIZE := 18
 # The same left inset as the sections of the Resources tab, so the text of every page
 # does not touch the left edge of the panel.
 const SECTION_MARGIN_LEFT := 8
+# A "Requires research" line asks the city window to open the technology tree on that
+# technology: the tab itself does not know how the window switches tabs.
+signal tech_focus_requested(tech_id: String)
 var page := "Policies"
 var content := VBoxContainer.new()
 var buttons: Dictionary = {}
@@ -111,7 +117,7 @@ func _rebuild() -> void:
         child.queue_free()
     var tech: String = PAGES[page]
     if not CityData.is_tech_unlocked(tech):
-        _label(content, tr("Requires research: %s") % CityData.get_tech_name(tech))
+        _research_requirement(tech)
         return
     if page == "Decrees":
         _build_decrees()
@@ -135,11 +141,34 @@ func _rebuild() -> void:
         content.add_child(HSeparator.new())
         var required: String = CityData.LAW_CATEGORIES[category].tech
         if not CityData.is_tech_unlocked(required):
-            _label(content, tr("Requires research: %s") % CityData.get_tech_name(required))
+            _research_requirement(required)
             continue
         for id in listed:
             if CityData.law_available(id):
                 _editor(id, CityData.LAWS[id])
+
+# The line of a technology the page or its category needs: the caption, a small button that
+# opens the technology tree on that technology, and the name of the technology.
+func _research_requirement(tech: String) -> void:
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 6)
+    content.add_child(row)
+    _label(row, tr("Requires research:")).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    var button := Button.new()
+    button.name = "TechGotoButton"
+    button.custom_minimum_size = Vector2(GOTO_BUTTON_SIZE, GOTO_BUTTON_SIZE)
+    button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    var tex := IconRegistry.get_texture(ICON_GO_TO)
+    if tex != null:
+        button.icon = tex
+        button.expand_icon = true
+        button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        button.add_theme_constant_override("icon_max_width", GOTO_ICON_SIZE)
+        button.add_theme_constant_override("icon_max_height", GOTO_ICON_SIZE)
+    button.tooltip_text = tr("Go to the technology")
+    button.pressed.connect(func(): tech_focus_requested.emit(tech))
+    row.add_child(button)
+    _label(row, CityData.get_tech_name(tech)).size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 # --- THE DECREES PAGE ---
 #
@@ -165,7 +194,7 @@ func _build_decrees() -> void:
         content.add_child(HSeparator.new())
         var required: String = CityData.DECREE_CATEGORIES[category].tech
         if not CityData.is_tech_unlocked(required):
-            _label(content, tr("Requires research: %s") % CityData.get_tech_name(required))
+            _research_requirement(required)
             continue
         for id in listed:
             if not CityData.decree_available(id):

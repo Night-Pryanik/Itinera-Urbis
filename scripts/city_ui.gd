@@ -177,6 +177,7 @@ func _ready():
     management_panel.hide()
     $ContentPanel.add_child(management_panel)
     management_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    management_panel.tech_focus_requested.connect(show_technology)
     resources_tab = load("res://scripts/resources_tab.gd").new()
     resources_tab.setup($ContentPanel/ResourcesPanel, ui_helpers)
     add_child(resources_tab)
@@ -509,6 +510,15 @@ func show_management_policies():
 
 func show_technologies_tab():
     _open_tab("technologies")
+
+# Opens the technology tab on a given technology: the tree brings it into view and selects
+# it. The technology is focused after the tab switch, when the tree is already refreshed.
+func show_technology(tech_id: String):
+    if tech_id.is_empty():
+        return
+    _open_tab("technologies")
+    if tech_tree != null:
+        tech_tree.focus_tech(tech_id)
 
 # Starts loading the pictures of the technology tree in the background. Called while the
 # loading screen covers the world; prewarm_technologies() builds the tree afterwards.
