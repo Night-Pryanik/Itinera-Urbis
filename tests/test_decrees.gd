@@ -43,6 +43,9 @@ func _run() -> void:
 
     # --- 2. Recordkeeping unlocks the decrees; the category unlocks the decree ---
     city.unlocked_technologies.append("recordkeeping")
+    # The technology of the health category (the herbalism) is auto-unlocked in the game;
+    # the test takes it away to see the gate.
+    city.unlocked_technologies.erase("herbalism")
     _check(not city.decree_available("quarantine"),
             "the decree must also wait for the technology of its category")
     for id in city.DECREES:
