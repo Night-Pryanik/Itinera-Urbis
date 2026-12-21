@@ -468,7 +468,7 @@ func _build_concept_description(concept_id: String) -> void:
     for i in paragraphs.size():
         if i > 0:
             _add_separator()
-        _add_rich_block(_bbcode_escape(str(paragraphs[i])))
+        _add_rich_block(_authored_text(str(paragraphs[i])))
 
 # A technology page reads its numbers from the record; the description and the historical
 # note are authored text. The cost is counted in science points and the era comes from the

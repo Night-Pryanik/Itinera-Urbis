@@ -417,6 +417,9 @@ msgstr "+%d%% к разнообразию пищи"
 msgid "+%s happiness per second"
 msgstr "+%s счастья в секунду"
 
+msgid "+1 school"
+msgstr "+1 школа"
+
 msgid "+50% production"
 msgstr "+50% к производству"
 
@@ -675,6 +678,9 @@ msgstr "Пляж"
 msgid "Blacklist names a nonexistent entity"
 msgstr "Чёрный список называет несуществующую сущность"
 
+msgid "Bonus"
+msgstr "Бонус"
+
 msgid "Bonus: +%d%% (%s)"
 msgstr "Бонус: +%d%% (%s)"
 
@@ -863,6 +869,9 @@ msgstr "Освоить нельзя: территория чужого горо�
 
 msgid "Carving rivers..."
 msgstr "Проведение рек..."
+
+msgid "Ceiling"
+msgstr "Потолок"
 
 msgid "Celebration"
 msgstr "Празднество"
@@ -1191,6 +1200,9 @@ msgstr "Между изменениями: %d с"
 msgid "Copy the list"
 msgstr "Скопировать список"
 
+msgid "Cost per student per second"
+msgstr "Расходы на одного учащегося в секунду"
+
 msgid "Cost:"
 msgstr "Стоимость:"
 
@@ -1229,6 +1241,12 @@ msgstr "Культура:"
 
 msgid "Current"
 msgstr "Сейчас"
+
+msgid "Current bonus"
+msgstr "Текущий бонус"
+
+msgid "Curriculum"
+msgstr "Направление"
 
 msgid "Custom size"
 msgstr "Свой размер"
@@ -1308,9 +1326,6 @@ msgstr "Отключена"
 msgid "Disallowed characters in an identifier"
 msgstr "Недопустимые символы в идентификаторе"
 
-msgid "Disease"
-msgstr "Болезни"
-
 msgid "Distance between islands"
 msgstr "Расстояние между островами"
 
@@ -1341,6 +1356,9 @@ msgstr "Вниз"
 msgid "Duration: %d s"
 msgstr "Длительность: %d с"
 
+msgid "Each point covers one resident, including those without a job."
+msgstr "Одна единица образования обеспечивает обучение одного жителя, в том числе безработного."
+
 msgid "Edge scrolling speed"
 msgstr "Скорость прокрутки у краёв окна"
 
@@ -1350,14 +1368,14 @@ msgstr "Края с морем"
 msgid "Edit the contract"
 msgstr "Изменить контракт"
 
+msgid "Education"
+msgstr "Образование"
+
 msgid "Effect: +50%% to all production for %ds."
 msgstr "Эффект: +50%% ко всему производству на %d с."
 
 msgid "Effects"
 msgstr "Эффекты"
-
-msgid "Emergency measures against an epidemic: the gates are shut, the sick are isolated and the infected things are burned. The population loses health far more slowly while the decree is in force. It is issued only in a health crisis — when widespread illness or an epidemic grips the city. The quarantine is an unpleasant measure: happiness does not accumulate and no celebration is held while it is in force."
-msgstr "Экстренные меры против эпидемии: ворота заперты, больные изолированы, заражённые вещи сожжены. Население теряет здоровье куда медленнее, пока указ действует. Издаётся только в кризис здоровья — когда болезни или эпидемия охватывают город. Карантин — мера неприятная: пока он действует, счастье не копится и празднества не проводятся."
 
 msgid "Enabled"
 msgstr "Включена"
@@ -1506,6 +1524,9 @@ msgstr "Еда: %d [+%d%s / -%d%s]"
 msgid "Food: 0"
 msgstr "Еда: 0"
 
+msgid "Forecast: one new teacher without writing sets. Each new school adds %s general capacity."
+msgstr "Прогноз: новый учитель без письменных наборов. Каждая школа дополнительно даёт %s ед. общего образования."
+
 msgid "Foreign trade"
 msgstr "Внешняя торговля"
 
@@ -1551,6 +1572,9 @@ msgstr "Полный экран без рамки занимает весь мо
 msgid "Fullwidth Latin"
 msgstr "полноширинная латинская"
 
+msgid "Gain: %s percentage points"
+msgstr "Прирост: %s п. п."
+
 msgid "Game"
 msgstr "Игра"
 
@@ -1559,6 +1583,9 @@ msgstr "Код игры"
 
 msgid "Game concepts"
 msgstr "Игровые концепции"
+
+msgid "General education: %s"
+msgstr "Общее образование: %s"
 
 msgid "Generate islands"
 msgstr "Генерировать острова"
@@ -1610,6 +1637,9 @@ msgstr "Счастье"
 
 msgid "Happiness from powers"
 msgstr "Счастье от полномочий"
+
+msgid "Happiness from scholarships"
+msgstr "Счастье от стипендий"
 
 msgid "Happiness per lawkeeper"
 msgstr "Счастье от одного законника"
@@ -1715,6 +1745,9 @@ msgstr "Идентификатор неотличим на глаз от дру�
 
 msgid "Identifier: %s"
 msgstr "Идентификатор: %s"
+
+msgid "If the new teacher uses writing sets: %s"
+msgstr "Если новый учитель использует письменные наборы: %s"
 
 msgid "Improved building version not found"
 msgstr "Улучшенная версия здания не найдена"
@@ -1926,6 +1959,12 @@ msgstr "Материалы"
 msgid "Maximized"
 msgstr "Развёрнутое окно"
 
+msgid "Maximum bonus"
+msgstr "Максимальный бонус"
+
+msgid "Maximum reach"
+msgstr "Максимальный охват"
+
 msgid "Maximum sea depth"
 msgstr "Максимальная глубина моря"
 
@@ -1964,6 +2003,9 @@ msgstr "Модификации: %s"
 
 msgid "Monitor native"
 msgstr "Как монитор"
+
+msgid "More professions raise teaching capacity and the ceiling. More workers share that capacity."
+msgstr "Разные профессии повышают мощность обучения и предел бонуса. Мощность делится между работниками отрасли."
 
 msgid "Mountains"
 msgstr "Горы"
@@ -2006,6 +2048,9 @@ msgstr "Нет"
 
 msgid "No access to fresh water"
 msgstr "Нет доступа к пресной воде"
+
+msgid "No active workers in this field."
+msgstr "По этому направлению пока никто не работает."
 
 msgid "No addition"
 msgstr "Без добавки"
@@ -2169,6 +2214,9 @@ msgstr "Разовая сделка: %d ед. в пути"
 msgid "Only Latin letters a-z, digits and \"_\" are allowed. Disallowed: %s Such characters are indistinguishable from Latin ones by eye — fix this identifier and ALL references to it at once."
 msgstr "Разрешены только латинские буквы a-z, цифры и «_». Недопустимо: %s Такие символы неотличимы от латинских на глаз — исправьте этот идентификатор и ВСЕ ссылки на него сразу."
 
+msgid "Only active workplaces count. Vacant or idle workplaces add no professions."
+msgstr "Учитываются только работающие жители. Пустые и простаивающие здания и улучшения не дают бонуса."
+
 msgid "Only areas within the Region can be claimed"
 msgstr "Осваивать можно только области в Регионе"
 
@@ -2283,6 +2331,9 @@ msgstr "Болезни распространяются: производств�
 msgid "Population consumption"
 msgstr "Потребление населения"
 
+msgid "Population covered"
+msgstr "Обеспеченность образованием"
+
 msgid "Population food"
 msgstr "Питание населения"
 
@@ -2361,8 +2412,14 @@ msgstr "Слоты производства:"
 msgid "Production slots: %d"
 msgstr "Слотов производства: %d"
 
+msgid "Productivity by profession"
+msgstr "Производительность по профессиям"
+
 msgid "Products"
 msgstr "Товары"
+
+msgid "Profession"
+msgstr "Профессия"
 
 msgid "Profession:"
 msgstr "Профессия:"
@@ -2414,9 +2471,6 @@ msgstr "Качество: %s"
 
 msgid "Quality: %s (%s)"
 msgstr "Качество: %s (%s)"
-
-msgid "Quarantine"
-msgstr "Карантин"
 
 msgid "Quit"
 msgstr "Выйти"
@@ -2546,6 +2600,9 @@ msgstr "Изучить %s"
 
 msgid "Research %s (science: %d) to unlock %s"
 msgstr "Изучить %s (наука: %d) для разблокировки %s"
+
+msgid "Research Schools to unlock education."
+msgstr "Изучите технологию «Школы», чтобы открыть образование."
 
 msgid "Research already in progress"
 msgstr "Исследование уже идёт"
@@ -2699,6 +2756,15 @@ msgstr "Писчие материалы: %.1f/сек%s"
 
 msgid "Scholars estimate: your region may contain %s."
 msgstr "Учёные оценили: в вашем регионе можно найти %s."
+
+msgid "School upkeep per second"
+msgstr "Содержание школ в секунду"
+
+msgid "School upkeep rate"
+msgstr "Содержание школ от базовой стоимости"
+
+msgid "Schools (%d)"
+msgstr "Школы (%d)"
 
 msgid "Science: %.1f/sec"
 msgstr "Наука: %.1f/сек"
@@ -2868,6 +2934,9 @@ msgstr "Специализация: %s"
 msgid "Specializations"
 msgstr "Специализации"
 
+msgid "Specialized bonuses (excluding general education)"
+msgstr "Бонусы направлений (без общего образования)"
+
 msgid "Spent work (%.0f/%d) will be lost."
 msgstr "Потраченный труд (%.0f/%d) будет потерян."
 
@@ -2910,6 +2979,12 @@ msgstr "Склад"
 msgid "Storage:"
 msgstr "Склад:"
 
+msgid "Students"
+msgstr "Обучающихся"
+
+msgid "Students are counted per course. Passive education has no tuition or scholarships."
+msgstr "Учащихся считаем по каждому направлению. Пассивное образование не требует оплаты и не даёт стипендий."
+
 msgid "Subtropics"
 msgstr "Субтропики"
 
@@ -2945,6 +3020,27 @@ msgstr "Налоговые поступления в секунду"
 
 msgid "Taxes"
 msgstr "Налоги"
+
+msgid "Teacher efficiency from diversity: %s%%"
+msgstr "Эффективность учителя с учётом разнообразия: %s%%"
+
+msgid "Teachers"
+msgstr "Учителей"
+
+msgid "Teachers (%d)"
+msgstr "Учителя (%d)"
+
+msgid "Teaching capacity"
+msgstr "Образовательная мощность"
+
+msgid "Teaching capacity: %s → %s"
+msgstr "Мощность обучения: %s → %s"
+
+msgid "Teaching expenses"
+msgstr "Обучение"
+
+msgid "Teaching expenses per second"
+msgstr "Обучение в секунду"
 
 msgid "Technologies"
 msgstr "Технологии"
@@ -3342,6 +3438,12 @@ msgstr "Задержка появления всплывающих подска�
 msgid "Total"
 msgstr "Итого"
 
+msgid "Total education expenses per second"
+msgstr "Всего на образование в секунду"
+
+msgid "Total population"
+msgstr "Население города"
+
 msgid "Total: %.1f/sec"
 msgstr "Итого: %.1f/сек"
 
@@ -3522,6 +3624,9 @@ msgstr "Режим окна"
 msgid "Windowed"
 msgstr "Оконный"
 
+msgid "With one more general school"
+msgstr "С ещё одной общеобразовательной школой"
+
 msgid "Withdraw the un-shipped part of the deal"
 msgstr "Отозвать неотправленную часть сделки"
 
@@ -3539,6 +3644,12 @@ msgstr "Труд: %d"
 
 msgid "Work: %d (%.0f sec)"
 msgstr "Труд: %d (%.0f сек)"
+
+msgid "Worker load: %s"
+msgstr "Нагрузка от работников: %s"
+
+msgid "Workers"
+msgstr "Работников"
 
 msgid "Working lawkeepers"
 msgstr "Работающих законников"
@@ -3941,6 +4052,10 @@ msgid "Provides 1 health per second. A [ref:professions:healer|healer] adds 3 mo
 msgstr "Даёт 1 единицу здоровья в секунду. [ref:professions:healer] добавляет ещё 3. [ref:products:healing_herbs|Целебные травы] повышают выработку лекаря на 20%."
 
 msgctxt "buildings.description"
+msgid "Provides 1 point of [ref:products:general_education|general education]. Assign a [ref:professions:teacher|teacher] to train all workers or focus on a group of professions."
+msgstr "Даёт 1 единицу [ref:products:general_education|общего образования]. Назначьте [ref:professions:teacher|учителя], чтобы обучать всех работников или выбрать группу профессий."
+
+msgctxt "buildings.description"
 msgid "Provides 1 public order per second. A [ref:professions:lawkeeper|lawkeeper] adds 2 more with ordinary powers. [ref:products:writing_set|Writing sets] increase lawkeeper output by 20%."
 msgstr "Даёт 1 единицу правопорядка в секунду. [ref:professions:lawkeeper] с обычными полномочиями даёт ещё 2. [ref:products:writing_set|Письменные наборы] повышают выработку законника на 20%."
 
@@ -4167,6 +4282,10 @@ msgstr "Одеон — небольшой крытый зал, построен�
 msgctxt "buildings.flavor"
 msgid "Aromatic resins, flowers and spices can be ground, mixed and burned to give a scent. Perfumes and incense were made in many ancient cultures, from East Asia to the Mediterranean and the Americas. The house works the raw resin into goods worth more than the material itself."
 msgstr "Ароматные смолы, цветы и пряности можно растереть, смешать и сжечь, чтобы получить запах. Духи и фимиам делали во многих древних культурах — от Восточной Азии до Средиземноморья и Америки. Мастерская превращает сырую смолу в товары, которые стоят больше самого материала."
+
+msgctxt "buildings.flavor"
+msgid "At dawn the pupils trace letters. By noon they are measuring plots and counting sacks of grain."
+msgstr "На рассвете ученики выводят буквы. К полудню они уже измеряют участки земли и считают мешки зерна."
 
 msgctxt "buildings.flavor"
 msgid "Before chemistry had a name, workers heated, dissolved and combined substances in search of useful transformations. The tradition drew on metalworking, medicine and dyeing in many regions. The alchemist's house is where such experiments are carried out deliberately."
@@ -4535,6 +4654,10 @@ msgstr "Канатный двор"
 msgctxt "buildings.name"
 msgid "Sailmaker's Workshop"
 msgstr "Парусная мастерская"
+
+msgctxt "buildings.name"
+msgid "School"
+msgstr "Школа"
 
 msgctxt "buildings.name"
 msgid "Scriptorium"
@@ -5496,6 +5619,14 @@ msgid "Leaches nitrified lime earth with potash and crystallizes saltpeter."
 msgstr "Выщелачивает селитряную известковую землю поташом и выпаривает селитру."
 
 msgctxt "crafts.description"
+msgid "Lessons in crop care and animal husbandry raise agricultural output."
+msgstr "Обучение уходу за растениями и животными повышает производительность сельского хозяйства."
+
+msgctxt "crafts.description"
+msgid "Lessons in law and accounting improve tax collection and public order."
+msgstr "Изучение законов и ведения счетов повышает эффективность сбора налогов и поддержания правопорядка."
+
+msgctxt "crafts.description"
 msgid "Makes a batch of weapons to defend the city."
 msgstr "Создаёт партию оружия для защиты города"
 
@@ -5728,6 +5859,10 @@ msgid "Mashes malted grain with a starch source, so the malt's enzymes turn the 
 msgstr "Затирает солодуемые зерна с источником крахмала: ферменты солода превращают крахмал в сахар, а варильня уваривает сладкую мазь до сиропа"
 
 msgctxt "crafts.description"
+msgid "Mathematical reasoning and systematic observation improve research."
+msgstr "Математические рассуждения и систематические наблюдения повышают эффективность исследований."
+
+msgctxt "crafts.description"
 msgid "Melts copper directly with metallic zinc into a cleaner, richer batch of brass."
 msgstr "Сплавляет медь напрямую с металлическим цинком, давая больший выход чистой латуни."
 
@@ -5816,6 +5951,14 @@ msgid "Pours molten cast iron into moulds to make large batches of plowshares, h
 msgstr "Отливает жидкий чугун в формы, массово выпуская лемехи, мотыги и тяжёлые инструменты."
 
 msgctxt "crafts.description"
+msgid "Practical lessons in processing materials and making goods improve workshop productivity."
+msgstr "Практические занятия по обработке сырья и изготовлению изделий повышают производительность ремесленников."
+
+msgctxt "crafts.description"
+msgid "Practice in music, painting and acting improves artistic work."
+msgstr "Занятия музыкой, живописью и сценическим мастерством повышают эффективность творческого труда."
+
+msgctxt "crafts.description"
 msgid "Presses almonds into edible oil for cooking and perfumery."
 msgstr "Выжимает из миндаля пищевое масло для кулинарии и парфюмерии."
 
@@ -5838,6 +5981,10 @@ msgstr "Производит квасцы из алунита обжигом, в
 msgctxt "crafts.description"
 msgid "Produces parchment from animal hides by liming them."
 msgstr "Производит пергамент из шкур животных с помощью золения их в извести"
+
+msgctxt "crafts.description"
+msgid "Reading, writing and arithmetic benefit every profession except teaching itself."
+msgstr "Чтение, письмо и счёт повышают производительность всех профессий, кроме самих учителей."
 
 msgctxt "crafts.description"
 msgid "Redistils a fermented drink into concentrated rectified spirit."
@@ -6048,6 +6195,10 @@ msgid "Throws and fires white kaolin clay into thin, hard ceramic tableware."
 msgstr "Формует и обжигает белую каолиновую глину в тонкую прочную керамическую посуду."
 
 msgctxt "crafts.description"
+msgid "Training in extraction, harvesting and construction improves manual work."
+msgstr "Обучение добыче сырья, заготовке материалов и строительству повышает производительность рабочих."
+
+msgctxt "crafts.description"
 msgid "Turns bitumen into tar."
 msgstr "Превращает битум в смолу"
 
@@ -6126,6 +6277,10 @@ msgstr "Агаровое масло"
 msgctxt "crafts.name"
 msgid "Aged Cheese"
 msgstr "Выдержанный сыр"
+
+msgctxt "crafts.name"
+msgid "Agricultural School"
+msgstr "Сельскохозяйственная школа"
 
 msgctxt "crafts.name"
 msgid "Almond Oil"
@@ -6608,6 +6763,10 @@ msgid "Furniture"
 msgstr "Мебель"
 
 msgctxt "crafts.name"
+msgid "General School"
+msgstr "Общеобразовательная школа"
+
+msgctxt "crafts.name"
 msgid "Glass Bottle"
 msgstr "Стеклянная бутылка"
 
@@ -7046,6 +7205,26 @@ msgstr "Сапфировые украшения"
 msgctxt "crafts.name"
 msgid "Satin"
 msgstr "Атлас"
+
+msgctxt "crafts.name"
+msgid "School for Workers"
+msgstr "Рабочая школа"
+
+msgctxt "crafts.name"
+msgid "School of Administration"
+msgstr "Школа управления"
+
+msgctxt "crafts.name"
+msgid "School of Arts"
+msgstr "Школа искусств"
+
+msgctxt "crafts.name"
+msgid "School of Crafts"
+msgstr "Школа ремесленников"
+
+msgctxt "crafts.name"
+msgid "School of Science"
+msgstr "Научная школа"
 
 msgctxt "crafts.name"
 msgid "Science"
@@ -8424,6 +8603,10 @@ msgid "Tax collecting is the work of finding out who owes what, and of making su
 msgstr "Сбор податей — это дело нахождения того, кто и сколько должен, и того, чтобы уплата была внесена. Сборщику нужна перепись дворов, оценка того, что каждый может вынести, и способ собрать сумму так, чтобы стоимость сбора не превысила самой суммы. Древние системы считали людей и произведение, а не деньги: зерно, труд, животных, соль; счёт вели на палочке, на свитке папируса, на глиняной табличке или узлами на верёвках Анд, и сборщик нёс это в казну, которая ждала.\n\nОрганизованное налогообложение древне, как города, которым оно было нужно. Египет, Мессопотамия, Китай и государство инков вели переписи и облагали податями в зерне, труде или монете, а переписи Ассирии и Рима затем столетиями копировались и улучшались. В средние века подати господина собирали его собственные чиновники; в раннем новом времени оценку записывали, а сбор нередко отдавали в откуп подрядчикам, оставлявшим себе долю, — устройство, делавшее счёт точным, а сборщиков неприятными. Пережила любое изменение валюты и режима сама потребность в надёжном счёте людей и того, что они произвели.\n\nВ городе сборщик работает на [ref:buildings:tax_yard|налоговом дворе], который открывается с [ref:technologies:taxation|налогообложением]. Двор — место, где пересчитываются дворы города и подати собираются и хранятся до того, как пройдут в казну; всё умение сборщика в точности счёта, ибо плохо составленная перепись обходится дважды. Зерно и товары, что приходят на двор, взвешивают и обмеряют, а свиток двора — запись, на которой держится вся система."
 
 msgctxt "professions.description"
+msgid "Teaches at a [ref:buildings:school|school]. [ref:products:writing_set|Writing sets] improve teaching efficiency by 20%."
+msgstr "Преподаёт в [ref:buildings:school|школе]. [ref:products:writing_set|Письменные наборы] повышают эффективность обучения на 20%."
+
+msgctxt "professions.description"
 msgid "The alchemist works by transformation: a solid is dissolved in an acid, a mixture is heated in a retort and the vapour condensed, a mineral is ground with [ref:products:charcoal|charcoal] and melted into metal, a salt is purified by recrystallisation. The tools are the retort, the alembic, the crucible, the furnace and the balance, and the practice is a routine of weighing, heating and waiting.\n\nAlchemy was pursued in China and in India long before it was practised in the Mediterranean, and the Hellenistic and Islamic scholars built on the Greek corpus a body of genuinely chemical procedure — the distillation of acids, the preparation of salts, the sublimation of the ammoniac — whatever the goal of transmutation that framed it. The Arabic works were translated into Latin and became the textbooks of the medieval universities, and when the search for gold faded the same apparatus went on to serve pharmacy, metalwork and the coining of silver.\n\nIn the town the practice is carried on in the [ref:buildings:alchemist_house] and in the [ref:buildings:chemical_workshop], where furnaces, retorts and balances prepare several batches in parallel. The [ref:products:green_vitriol|green vitriol] is made from the [ref:products:pyrite|pyrite], the [ref:products:sulfuric_acid|sulfuric acid] from the [ref:products:sulfur|sulfur] and from the vitriol, the [ref:products:nitric_acid|nitric acid] and the [ref:products:hydrochloric_acid|hydrochloric acid] from the [ref:products:saltpeter|saltpeter] and the [ref:products:salt|salt], and the two together give the [ref:products:aqua_regia|aqua regia]. The [ref:products:alum|alum], the [ref:products:sal_ammoniac|sal ammoniac], the [ref:products:mercury|mercury], the [ref:products:gunpowder|gunpowder] and the [ref:products:zinc|zinc] come out of the same furnaces, together with the [ref:products:spirit_varnish|varnish] and the [ref:products:silvered_mirror|silvered mirror]. The craft is unlocked by [ref:technologies:alchemy|alchemy] and the workshop by [ref:technologies:chemistry|chemistry]."
 msgstr "Алхимик работает превращением: твёрдое вещество растворяют в кислоте, смесь нагревают в реторте и конденсируют пар, минерал толкут с [ref:products:charcoal|углём] и плавят в металл, соль очищают перекристаллизацией. Инструменты — реторта, алембик, тигель, горн и весы, а практика сводится к взвешиванию, нагреванию и ожиданию.\n\nАлхимией занимались в Китае и Индии задолго до Средиземноморья, а эллинистические и исламские учёные, опираясь на греческий корпус, выстроили подлинно химическую технику — перегонку кислот, получение солей, возгонку нашатыря, — как бы ни обрамляли её цель превращения металлов. Арабские сочинения перевели на латынь, и они стали учебниками средневековых университетов, а когда погоня за золотом угасла, тот же аппарат служил аптеке, обработке металлов и чеканке серебра.\n\nВ городе занятие идёт в [ref:buildings:alchemist_house|доме алхимика] и в [ref:buildings:chemical_workshop|химической мастерской], где горны, реторты и весы позволяют готовить несколько партий сразу. [ref:products:green_vitriol|Зелёный купорос] делают из [ref:products:pyrite|пирита], [ref:products:sulfuric_acid|серную кислоту] — из [ref:products:sulfur|серы] и купороса, [ref:products:nitric_acid|азотную кислоту] и [ref:products:hydrochloric_acid|соляную кислоту] — из [ref:products:saltpeter|селитры] и [ref:products:salt|соли], а вместе они дают [ref:products:aqua_regia|царскую водку]. [ref:products:alum|Квасцы], [ref:products:sal_ammoniac|нашатырь], [ref:products:mercury|ртуть], [ref:products:gunpowder|порох] и [ref:products:zinc|цинк] выходят из тех же горнов, а вместе с ними [ref:products:spirit_varnish|лак] и [ref:products:silvered_mirror|серебряное зеркало]. Ремесло открывается технологией [ref:technologies:alchemy|алхимии], а мастерская — технологией [ref:technologies:chemistry|химии]."
 
@@ -8485,7 +8668,7 @@ msgstr "Мебельщик работает с деревом, как плотн
 
 msgctxt "professions.description"
 msgid "The healer tends the sick at the [ref:buildings:healer_house|herbalist's house] and keeps the citizens in health, brewing [ref:products:healing_herbs|healing herbs] into remedies. The craft is as old as illness itself: the one who knew which leaf eases the pain and which root breaks the fever stood beside every settlement from the first villages onward, and the knowledge of the plants was the oldest medicine the towns had.\\n\\nAt the mineral spring the healer is its attendant. Hot and cold waters that rise from the ground have been used for bathing and for drinking since before written history, and the custom of visiting them grew out of the observation that a person who bathed in a particular water felt better for it. Such places are found in many lands, and in all of them the reasoning is the same: the water is tasted and the taste read, the properties are compared between one spring and the next, and the bathing house, the well and the lodging are built where the water comes up. The practice of the mineral bath spread with the pilgrim roads and with the physicians, who wrote of the waters in their treatises and sent their patients to them; the ancient world built its great bathing halls on them, the Islamic world made them a part of the town, and East Asia gave them a tradition of its own in the hot spring and in the medicine taken beside it.\n\nThe attendant of the spring has always been more than a caretaker. Where the water was held in the hands of the temples, the priest of the spring dispensed it, told the sick what to expect and kept the rules of the cure; where the physicians took the practice over, the keeper of the bath learned the composition of the water, the season of its flow and the use of the waters that came up beside it. The knowledge was empirical and local: an account of the waters of one spring, its taste and its effects, was a practical thing and not a theory, and it was carried from one bathing house to another by word of mouth and by the printed list of the waters, which is among the earliest kinds of printed information about a place. Around the bathing house grew the rest — the lodging, the market, the walk, and the society of the people who come to it.\n\nIn the city the healer tends the [ref:improvements:resort|resort], the bathing place the town keeps for its visitors, where the [ref:products:mineral_water|mineral water] of the [ref:improvements:spring_catchment|spring catchment] is drawn by the [ref:professions:water_drawer|water drawer] and where the healer keeps the baths, advises the guests on the waters and on the hours of the day. The resort is one of the entertainments of the town."
-msgstr "Лекарь ухаживает за больными в [ref:buildings:healer_house|доме знахаря] и бережёт здоровье горожан, варя снадобья из [ref:products:healing_herbs|целебных трав]. Это ремесло так же старо, как и сама болезнь: тот, кто знал, какой лист унимает боль, а какой корень сбивает жар, стоял рядом с каждым поселением с первых же деревень, и знание о растениях было самой старой медициной, какая была у городов.\n\nУ минерального источника лекарь — его смотритель. Горячие и холодные воды, бьющие из земли, применялись для мытья и для питья ещё до письменной истории, а обычай посещать их вырос из наблюдения, что человеку, искупавшемуся в известной воде, становится лучше. Такие места встречаются во многих странах, и всюду рассуждение одно: воду пробуют на вкус и читают этот вкус, свойства сравнивают от источника к источнику, а купальню, колодец и ночлег строят там, где вода выходит. Обычай минеральных ванн расходился по путям паломничества и вместе с врачами, которые описывали воды в своих трактатах и отправляли к ним больных; древний мир строил на них свои великие купальные залы, исламский мир сделал их частью города, а Восточная Азия дала им собственный обычай — горячий источник и питьё рядом с ним.\n\nСлужитель источника всегда был больше, чем смотритель. Там, где вода оставалась в руках храмов, жрец источника раздавал её, говорил больным, чего им ждать, и хранил правила лечения; там, где дело переходило к врачам, смотритель ванн изучал состав воды, время её прилива и применение вод, бивших рядом. Знание это было опытным и местным: описание вод одного источника, его вкуса и его действия есть дело практическое, а не теория, и переносили его от одной купальни к другой на словах и печатным списком вод, одною из первых печатных свидетельств о месте. Вокруг купальни вырастало всё остальное — ночлег, рынок, прогулка и общество приезжающих.\n\nВ городе лекарь служит при [ref:improvements:resort|курорте], водном месте, которое город содержит для своих гостей, где [ref:professions:water_drawer|водонос] набирает [ref:products:mineral_water|минеральную воду] из [ref:improvements:spring_catchment|родника], а лекарь следит за ваннами, советует гостям о водах и о часах дня. Курорт — одно из развлечений города."
+msgstr "Целитель лечит больных в [ref:buildings:healer_house|доме знахаря] и поддерживает здоровье горожан, превращая [ref:products:healing_herbs|целебные травы] в снадобья. Ремесло это старо, как сама болезнь: тот, кто знал, какой лист унимает боль, а какой корень сбивает жар, был рядом с каждым поселением с первых деревень, и знание растений было древнейшей медициной городов.\\n\\nУ минерального источника целитель — его служитель. Горячие и холодные воды, поднимающиеся из земли, использовали для купания и питья ещё до письменной истории, а обычай приходить к ним вырос из наблюдения, что человек, искупавшийся в определённой воде, чувствует себя лучше. Такие места встречаются во многих землях, и рассуждение везде одно и то же: воду пробуют на вкус и читают этот вкус, свойства сравнивают между одним источником и другим, а купальню, колодец и ночлег строят там, где вода выходит на поверхность. Обычай минеральных купален распространялся вместе с паломничьими дорогами и врачами, которые писали о водах в своих трактатах и посылали к ним больных; древний мир возводил на них свои огромные купальные залы, исламский мир сделал их частью города, а Восточная Азия создала собственную традицию в горячем источнике и в лекарстве, которое принимают рядом с ним.\\n\\nСлужитель источника всегда был больше, чем смотрителем. Там, где вода находилась в руках храмов, жрец источника отпускал её, говорил больным, чего ожидать, и следил за правилами лечения; там, где за дело брались врачи, смотритель купальни узнавал состав воды, сезон её течения и свойства вод, поднимающихся рядом. Знание было опытным и местным: описание вод одного источника, их вкуса и действия было делом практическим, а не теорией, и передавалось от одной купальни к другой из уст в уста и через печатный перечень вод — один из древнейших видов печатных сведений о месте. Вокруг купальни росло остальное — ночлег, рынок, прогулки и общество людей, которые сюда приходят.\\n\\nВ городе целитель ухаживает за [ref:improvements:resort|курортом], купальным местом, которое город держит для приезжих, где [ref:products:mineral_water|минеральную воду] из [ref:improvements:spring_catchment|каптажа источника] черпает [ref:professions:water_drawer|водонос] и где целитель содержит купальни, советует гостям насчёт вод и времени дня. Курорт — одно из развлечений города."
 
 msgctxt "professions.description"
 msgid "The instrument maker builds the instruments. It is a craft of families rather than of a single instrument: the stringed instruments, whose bodies are hollowed and bowed and strung; the wind instruments, bored from wood, cane or reed or blown from metal; and the percussion instruments, the drum, the gong and the bell, whose sound comes from a stretched skin, a plate of metal or a hollow shell. Every part of the world has its own instruments, and they are not variants of one another. There are harps in Mesopotamia and Egypt, lutes in Persia and North Africa, zithers and plucked boards in China and in the East Asian courts, flutes and reed pipes in India and in the Andes, panpipes and rattles throughout the Americas, and the gongs, the chimes and the bowed lutes of East Asia, whose traditions of tuning and of construction are their own.\n\nThe making of an instrument is a slow and exact business, and it has always been split among several hands. The body is carved from a block of wood that must not split, or bent from staves of maple or plane tree, or turned from a piece of calabash; the soundboard is thinned from the inside by scraping until it is thin enough to move and thick enough to resist; the neck is set into the body at an angle that decides the tension of the strings; the strings are gut, or silk, or the metal wire of the later workshops; and the sound is judged by the ear, for the maker has no instrument to measure it with. The materials were precious and few — the ivory and the tortoiseshell of the courts, the rosewood and the mahogany of the workshops, the parchment of the drums — and a good instrument was an heirloom, played by one family for a century.\n\nIn the city the instrument maker works in the [ref:buildings:instrument_workshop|musical instrument workshop], where the [ref:products:wood|wood] of the [ref:buildings:carpenter_workshop|carpenter's workshop], the [ref:products:guts|gut] and the [ref:products:silk|silk] for the strings, the [ref:products:leather|leather] for the drums and the [ref:products:brass|brass] for the horns are worked into the [ref:products:string_instruments|string instruments], the [ref:products:wind_instruments|wind instruments] and the [ref:products:percussion_instruments|percussion instruments] of the [ref:buildings:odeon|odeon]."
@@ -8566,6 +8749,10 @@ msgstr "Ткачество превращает нить в полотно. Ос
 msgctxt "professions.description"
 msgid "Wine is made by a fermentation that no one has to be told how to perform: the juice of the grape begins to work on its own as soon as the skins are broken, and the maker's task is to see that it works well and stops when it should. The juice is pressed from the fruit, the must is carried to a cellar, and there it is left in a vessel — a jar, an amphora, a wooden cask — until the wild yeasts have done their work. The vessel itself shapes the taste, and the oak of the cask gives a wine what the clay of the jar cannot.\n\nEvidence of winemaking goes back to the Neolithic, in the Caucasus and the Near East, and independent traditions appeared wherever grapes grew. The Greeks and the Romans carried the vine across the Mediterranean and made the wine the base of their religion and their table; the monasteries of medieval Europe kept the cellars and the presses, and the vine travelled with settlers to the Americas, to South Africa and to Australia. China had its own grape wine beside the great tradition of the grape; Japan kept its own fruit wines, and the drink has always been more than a beverage: it is a measure of the land, of the season and of the skill.\n\nIn the city the winemaker works the [ref:buildings:winemaker_house|winemaker's house], opened by [ref:technologies:winemaking|Winemaking]. The fruit comes from the [ref:improvements:vineyard|vineyard], where the [ref:professions:vinedresser|vinedresser] grows the [ref:products:grapes|grapes] that the house presses; from them come [ref:products:wine|wine], the lighter [ref:products:fruit_wine|fruit wine] of other orchards and [ref:products:carob_wine|carob wine] of the carob pods, and the fine [ref:products:branded_champagne|champagne] that carries the name of the city."
 msgstr "Вино делает брожение, которому не нужно ничьё указанье: сок винограда начинает работать сам, как только раздавлены кожицы, и дело мастера — следить, чтобы брожение шло как следует и остановилось вовремя. Сок отжимают из ягод, сусло несут в погреб, и там оставляют в сосуде — глиняном горшке, амфоре, деревянной бочке, — до тех пор, пока дикие дрожжи не сделают своё дело. Сам сосуд формирует вкус, и дуб бочки даёт вину то, чего не может дать глина горшка.\n\nСледы виноделия уходят в неолит, на Кавказ и Ближний Восток, и самостоятельные традиции появились всюду, где рос виноград. Греки и римляне понесли лозу через Средиземноморье и сделали вино основой своего культа и своего стола; монастыри средневековой Европы хранили погреба и прессы, а лоза уезжала с переселенцами в Америку, в Южную Африку и в Австралию. У Китая была своя виноделья из винограда рядом с великой традицией виноградарства; Япония — свои фруктовые вина, а напиток этот всегда был больше, чем питьё: это мера земли, времени и умения.\n\nВ городе винодел работает в [ref:buildings:winemaker_house|доме винодела], который открывается с [ref:technologies:winemaking|виноделием]. Ягода приходит с [ref:improvements:vineyard|виноградника], где [ref:professions:vinedresser|виноградарь] выращивает [ref:products:grapes|виноград], который дом отжимает; из него выходят [ref:products:wine|вино], легче [ref:products:fruit_wine|фруктовое вино] из других садов и [ref:products:carob_wine|вино из рожкового дерева], а также тонкое [ref:products:branded_champagne|шампанское], несущее имя города."
+
+msgctxt "professions.flavor"
+msgid "A good lesson ends when the pupil can show a neighbour how it is done."
+msgstr "Хороший урок заканчивается, когда ученик уже сам может показать соседу, как это делается."
 
 msgctxt "professions.flavor"
 msgid "A lens is not made in the furnace: it is ground out of glass that is already clear. The optician takes a piece of glass, cuts and grinds it against abrasives to the curve that bends light, and sets it in a frame — a magnifier for reading, spectacles for the eye that has lost its youth. The craft depends on the glassmaker's melt, but its own skill is the patience of the curve, not the heat of the pot."
@@ -9042,6 +9229,10 @@ msgstr "Смолокур"
 msgctxt "professions.name"
 msgid "Tax Collector"
 msgstr "Сборщик податей"
+
+msgctxt "professions.name"
+msgid "Teacher"
+msgstr "Учитель"
 
 msgctxt "professions.name"
 msgid "Vinedresser"
@@ -10088,6 +10279,14 @@ msgid "Leather is the hide of an animal, taken from the raw skin and made soft a
 msgstr "Кожа — это шкура животного, взятая от сырой шкуры и сделанная мягкой и прочной дублением. Дубление — это изменение, превращающее шкуру мёртвого зверя в материал, который гнётся, принимает стежок и переживает своего владельца: шкуру вымачивают в известковой ванне, чтобы разрыхлить шерсть и набухнуть волокна, чистят в проточной воде ямы или ручья, а затем дубят дубовой корой, сумахом или другими материалами, которые связывают волокна вместе и придают поверхности цвет и стойкость к гниению. Хорошо выдубленная шкура упруга и тепла, и пахнет корой и двором, а не животным.\n\nКожа старше керамики, и охотник из Альп оставил миру свою одежду из шкуры, сшитую сухожилиями. Египтяне делали из неё сандалии, щиты и вёдра, и ремесло древнего мира — от колчанов ассирийцев до поясов римлян — работало по коже. В средневековом городе двор кожевника был одним из самых вонючих и самых необходимых промыслов, с записанными правилами и цехом, следившим за качеством шкур, и готовая кожа торговалась так же широко, как шерсть. Кордован андалусского города, марокканная кожа мавританских мастерских и русская юфть восточных кожевен несли имя места, где их делали.\n\nВ городе сырая шкура приходит с [ref:buildings:slaughterhouse|бойни] как [ref:products:hide|шкура], и [ref:buildings:leatherworker_house|дом кожевника] и [ref:buildings:leatherworker_workshop|кожевенная мастерская] — там, где [ref:professions:tanner|кожевник] превращает её в [ref:products:leather|кожу], ремесло [ref:technologies:leatherworking|кожевенного дела]. Кожу кроят и шьют на [ref:products:leather_clothes|кожаную одежду], на сбрую, пояса и обувь, и её передают в [ref:buildings:bookbinder_workshop|переплётную мастерскую], где [ref:professions:bookbinder|переплётчик] покрывает ею [ref:products:book|книгу], и в [ref:buildings:instrument_workshop|мастерскую музыкальных инструментов] — для барабанов и мехов."
 
 msgctxt "resources.description"
+msgid "Lessons in crop care and animal husbandry raise agricultural output."
+msgstr "Обучение уходу за растениями и животными повышает производительность сельского хозяйства."
+
+msgctxt "resources.description"
+msgid "Lessons in law and accounting improve tax collection and public order."
+msgstr "Изучение законов и ведения счетов повышает эффективность сбора налогов и поддержания правопорядка."
+
+msgctxt "resources.description"
 msgid "Lime is the ash of limestone: a white, caustic powder made by burning the stone in a kiln and slaking it with water, so that it falls into a loose sand of quicklime and gives off the heat of the slaking. Left standing in the open air it takes the carbon dioxide of the atmosphere back and sets into a mass as hard as the stone it came from. Freshly burned it burns the skin, and the water that wets it swells as it lies.\n\nThe burning of limestone is one of the oldest crafts of the building trades. The Egyptians used lime mortar in the age of the pyramids, and the Mesopotamians plastered their walls with it; the Romans carried the practice through the whole empire, and their lime kilns fed the mortar of the roads and of the aqueducts. Through the Middle Ages the kiln stood beside the quarry and beside the lime pit, and its white output was carried by water in the Low Countries and in England. From lime came the bleaching of linen, the tawing of hides, the making of glass and the running of soap, and the glass furnaces of the Levant and of the Rhine valley needed it as a flux long before there was any chemical trade.\n\nIn the town the [ref:buildings:lime_kilns|kiln] burns the stone, and the lime that comes out of it is used almost everywhere. The [ref:buildings:blast_furnace|blast furnace] takes it as a flux, the [ref:buildings:glass_workshop|glass workshop] and the [ref:buildings:glassmaker_house|glassmaker's house] use it to melt the batch, the [ref:buildings:paper_mill|paper mill] and the [ref:buildings:parchment_workshop|parchment workshop] smooth their surfaces with it, and the [ref:buildings:soap_workshop|soap workshop] and the [ref:buildings:soap_maker_house|soapmaker's house] soften the water before the fat is worked into it. Mixed with sand it becomes [ref:products:mortar], the bed on which the walls of the town are laid."
 msgstr "Известь — зола известняка: белый, едкий порошок, получаемый обжигом камня в печи и гашением водой, так что он распадается в рыхлый песок негашёной извести и выделяет тепло гашения. Оставленная на открытом воздухе, она снова забирает углекислый газ атмосферы и застывает в массу такую же твёрдую, как камень, из которого произошла. Свежеобожжённая, она жжёт кожу, а вода, что смачивает её, разбухает, пока лежит.\n\nОбжиг известняка — одно из древнейших ремёсел строительных промыслов. Египтяне употребляли известковый раствор в эпоху пирамид, а месопотамцы штукатурили им стены; римляне пронесли обычай через всю империю, и их известковые печи питали раствор дорог и акведуков. Сквозь Средние века печь стояла рядом с каменоломней и известковой ямой, и её белый продукт возили водой в Нижних землях и Англии. Из извести шли беление льна, выделка шкур, делание стекла и варка мыла, и стеклянные печи Леванта и долины Рейна нуждались в ней как во флюсе задолго до того, как возникла какая-либо химическая торговля.\n\nВ городе [ref:buildings:lime_kilns|известковая печь] жжёт камень, и известь, что выходит из неё, используется почти везде. [ref:buildings:blast_furnace|Доменная плавка] берёт её как флюс, [ref:buildings:glass_workshop|стеклянная мастерская] и [ref:buildings:glassmaker_house|дом стеклодела] употребляют её, чтобы плавить шихту, [ref:buildings:paper_mill|бумажная мельница] и [ref:buildings:parchment_workshop|пергаментная мастерская] разглаживают ею поверхности, а [ref:buildings:soap_workshop|мыловарня] и [ref:buildings:soap_maker_house|дом мыловара] смягчают воду, прежде чем ввести в неё жир. Смешанная с песком, она становится [ref:products:mortar] — ложем, на котором кладут стены города."
 
@@ -10138,6 +10337,10 @@ msgstr "Кленовый сок — тонкий бледный сок, отби
 msgctxt "resources.description"
 msgid "Mate is the infusion of the leaf of the yerba mate, a small tree of the holly family that grows in the woodland of the subtropics of South America. The leaf is cut, dried over a slow fire and ground to a green powder, for mate is drunk in the ground state. The infusion is not steeped in a pot: it is packed into a gourd, and the drink is drawn through a metal straw, the bombilla, which is passed from hand to hand around the circle of those who share it.\n\nThe peoples of the southern wood knew the plant before any of them had a name for it, and the Guarani drank its infusion through the hollow stem of a gourd; the Jesuit missions of the seventeenth and eighteenth centuries took the seedlings into the south and planted the orange groves that shelter the young trees, and the missions became the first great plantations of the yerba mate. In the nineteenth century the leaf became the drink of the whole river, sold in the shops of the towns and shared out of the gourd at the end of the working day, and the provinces of the west and of the south planted it by the million until the edge of the jungle was a garden of it.\n\nThe leaf reaches the market as [ref:products:yerba_mate_leaves|yerba mate leaves] from the [ref:resources:yerba_mate_tree|yerba mate tree] of the [ref:improvements:plantation|plantation], and the [ref:buildings:dryer_house|dryer's house] dries, rolls and withers it into the [ref:products:mate|mate] of the gourd. The same green powder is shipped in the mates of the south and blended with the other herbs of the plain."
 msgstr "Мате — это настой листа йерба-мате, небольшого дерева семейства падубовых, растущего в лесах субтропиков Южной Америки. Лист срезают, сушат над медленным огнём и мелют в зелёный порошок, ибо мате пьют в молотом виде. Настой не заваривают в чайнике: его насыпают в калебас, и напиток тянут через металлическую трубочку — бомбилью, которую передают из рук в руки по кругу тех, кто разделяет его.\n\nНароды южных лесов знали растение раньше, чем кто-либо из них дал ему имя, и гуарани пили его настой через полый стебель тыквы; иезуитские миссии семнадцатого и восемнадцатого веков принесли саженцы на юг и посадили апельсиновые рощи, что укрывают молодые деревья, и миссии стали первыми великими плантациями йерба-мате. В девятнадцатом веке лист стал напитком всей реки — его продавали в лавках городов и делили из калебаса в конце рабочего дня, а провинции запада и юга засаживали его миллионами, покуда кромка джунглей не стала его садом.\n\nЛист достигает рынка как [ref:products:yerba_mate_leaves|листья йерба-мате] с [ref:resources:yerba_mate_tree|дерева йерба-мате] [ref:improvements:plantation|плантации], а [ref:buildings:dryer_house|дом сушильщика] сушит, скручивает и вялит его в [ref:products:mate|мате] для калебаса. Тот же зелёный порошок отправляют в калебасах юга и смешивают с другими травами равнины."
+
+msgctxt "resources.description"
+msgid "Mathematical reasoning and systematic observation improve research."
+msgstr "Математические рассуждения и систематические наблюдения повышают эффективность исследований."
 
 msgctxt "resources.description"
 msgid "Mead is a fermented drink of honey and water. The honey is the whole of its sweetness, and the fermentation is the ordinary working of the craft, the same that turns the wort of the malt into beer and the must of the grape into wine; what distinguishes mead is the material, the honey of the hive, which carries its own faint aromatic of blossom and wax.\n\nMead is the oldest of the fermented drinks of the north and of the steppe. Where the honey harvest was rich it was drunk young rather than aged, and the peoples of the forest and of the pasture kept the craft of it as long as they kept the hives; the drink was carried in the skin and the wooden vessel, and the wedding and the feast were judged by the strength of it. The bees were the property of the woodland and of the pasture, and the apiary was the one improvement that could make a village rich without a field of its own.\n\nThe honey comes from the [ref:improvements:beehive|apiary] and reaches the [ref:buildings:brewer_house|brewer's house] or the [ref:buildings:fermentation_workshop|fermentation workshop], where the [ref:professions:brewer|brewer] thins it with water and ferments it into [ref:products:mead|mead]. The keeper of the hives is the [ref:professions:beekeeper|beekeeper], and the drink the stills of the [ref:buildings:distillery|distillery] draw from it is the [ref:products:honey_spirit|honey spirit]."
@@ -10316,6 +10519,14 @@ msgid "Porphyry jewelry is ornament of the red stone of the emperors. Porphyry i
 msgstr "Порфировые украшения — украшение из красного камня императоров. Порфир — изверженная порода, а не минерал: твёрдая пурпурно-красная основная масса, несущая в себе бледные кристаллы полевого шпата; там, где он отполирован, кристаллы сверкают из красного, и эффект не похож ни на что, вырезанное из единой субстанции.\n\nКаменоломни, поставлявшие его, лежали в красных горах Египта и разрабатывались ради колонн и статуй императорского Средиземноморья, а римляне взяли слово для камня из греческого слова, означающего пурпур. Мода на порфировую колонну возродилась в итальянских дворах пятнадцатого века, когда ствол египетского порфира или камня, избранного ему в подражание, ставили во дворе дворца, чтобы он сказал нечто о семействе, владевшем им. Сам камень никогда не был обычен; блоки резали и отправляли по цене войны.\n\nВ городе порфир берут из [ref:improvements:quarry|каменоломен] как [ref:products:porphyry|порфир] и обрабатывают в [ref:buildings:jeweler_house|доме ювелира] в бусы, малые сосуды и полированные плиты цвета, которого не может подделать [ref:products:purple|пурпур] красильщиков. Он самый тяжёлый из самоцветов верстака и самый малочисленный, и несёт то же имя и ту же власть, что пурпур древнего мира."
 
 msgctxt "resources.description"
+msgid "Practical lessons in processing materials and making goods improve workshop productivity."
+msgstr "Практические занятия по обработке сырья и изготовлению изделий повышают производительность ремесленников."
+
+msgctxt "resources.description"
+msgid "Practice in music, painting and acting improves artistic work."
+msgstr "Занятия музыкой, живописью и сценическим мастерством повышают эффективность творческого труда."
+
+msgctxt "resources.description"
 msgid "Precision instruments are the calibrated tools of the measuring trades: the balance with its beam and its pans, the calipers that take a width between two arms, the dividers that step off a distance, the astrolabe that measures the height of a star above the horizon, and the bench instruments of the guilds, by which a piece of work is judged to size. [ref:products:copper|Copper] is the first metal of them all, and it has the merits and the fault of being first. It is soft enough to be worked cold, it flows under the hammer, it can be drawn, filed, engraved and polished to a finish no harder metal keeps so easily, and it does not rust: left long it darkens under a green patina that protects the metal beneath instead of eating into it. The fault is the same softness. A copper edge blunts at once, a copper beam takes a set if it is leaned upon, and a copper pivot wears round where a harder one would hold. Copper answers the crafts that measure weight, length and angle, and it is the wrong metal for anything that must cut.\n\nThe history of copper is the history of the metal that people learned first, and it begins long before the alloy that bears its name. Native copper was beaten into shape in the highlands of Anatolia and in the Balkans, in the Andes and in Africa before anyone learned to smelt it from ore, and the smelting itself was mastered in the same regions in the fourth millennium before the common era. The trade in it was the trade in everything else: metal for metal, obsidian for copper, salt for ore. The instrument makers took it up when they began to weigh and to divide, and the balance of the Egyptian and Mesopotamian treasuries and the graduated bronze plates of the Hellenistic workshops carried the craft forward. Each step was a separate trade with its own tools, and the instrument maker's bench was where they met.\n\nIn the town the copper instruments are hammered, cast, engraved and calibrated in the [ref:buildings:forge|forge] and in the [ref:buildings:smithing_workshop|smithing workshop], where the [ref:professions:blacksmith|blacksmith] works the metal that the [ref:professions:smelter|smelter] has won from the ore. They are the working equipment of the [ref:professions:watchmaker|watchmaker] in his [ref:buildings:watchmaker_house|house], of the [ref:professions:optician|optician] at the [ref:buildings:optical_workshop|optical workshop], and of the [ref:professions:scientist|scholar] of the [ref:buildings:library|library] and the [ref:buildings:scriptorium|scriptorium], who weighs and divides before he copies a text. The [ref:professions:alchemist|alchemist] weighs his powders on them, the [ref:professions:jeweler|jeweler] sizes his stones with them, and the [ref:professions:mint_worker|mint worker] at the [ref:buildings:mint|mint] keeps his weights honest with them."
 msgstr "Точные приборы — это калиброванные инструменты измерительных ремёсел: весы с коромыслом и чашами, штангенциркуль, берущий ширину между двумя губками, циркуль-делитель, отмеряющий расстояние, астролябия, измеряющая высоту звезды над горизонтом, и настольные инструменты гильдий, которыми работу поверяют по размеру. [ref:products:copper|Медь] — первый среди них металл, и у неё есть достоинства и недостаток первенства. Она достаточно мягка, чтобы обрабатываться на холоде, она течёт под молотом, её можно протягивать, опиливать, гравировать и полировать до такой отделки, какой более твёрдый металл так легко не держит, и она не ржавеет: полежав долго, темнеет под зелёной патиной, которая защищает металл под собой, а не разъедает его. Недостаток — та же мягкость. Медное лезвие тупится сразу, медное коромысло гнётся, если на него облокотиться, а медная ось снашивается там, где более твёрдая держала бы. Медь отвечает ремёслам, измеряющим вес, длину и угол, и она не тот металл для всего, что должно резать.\n\nИстория меди — это история металла, который люди освоили первым, и начинается она задолго до сплава, носящего её имя. Самородную медь выбивали в форму в нагорьях Анатолии и на Балканах, в Андах и в Африке, прежде чем кто-либо научился выплавлять её из руды, а сама выплавка была освоена в тех же краях в четвёртом тысячелетии до нашей эры. Торговля ею была торговлей всем остальным: металл за металл, обсидиан за медь, соль за руду. Мастера инструментов взялись за неё, когда начали взвешивать и делить, а весы египетских и месопотамских казнохранилищ и градуированные бронзовые пластины эллинистических мастерских двигали ремесло вперёд. Каждый шаг был отдельным ремеслом со своими инструментами, и верстак мастера инструментов был местом, где они встречались.\n\nВ городе медные приборы куют, отливают, гравируют и калибруют в [ref:buildings:forge|кузнице] и в [ref:buildings:smithing_workshop|кузнечной мастерской], где [ref:professions:blacksmith|кузнец] работает с металлом, который [ref:professions:smelter|плавильщик] получил из руды. Это рабочий инструмент [ref:professions:watchmaker|часовщика] в его [ref:buildings:watchmaker_house|доме], [ref:professions:optician|оптика] в [ref:buildings:optical_workshop|оптической мастерской] и [ref:professions:scientist|учёного] из [ref:buildings:library|библиотеки] и [ref:buildings:scriptorium|скриптория], который взвешивает и делит, прежде чем переписать текст. [ref:professions:alchemist|Алхимик] взвешивает на них свои порошки, [ref:professions:jeweler|ювелир] подбирает по ним свои камни, а [ref:professions:mint_worker|работник монетного двора] на [ref:buildings:mint|монетном дворе] держит с их помощью честные гири."
 
@@ -10374,6 +10585,10 @@ msgstr "Рапсовое семя — семя рапса, представит�
 msgctxt "resources.description"
 msgid "Rapeseed of the cool plains, the oilseed of the northern field."
 msgstr "Рапс прохладных равнин — масличное семя северного поля."
+
+msgctxt "resources.description"
+msgid "Reading, writing and arithmetic benefit every profession except teaching itself."
+msgstr "Чтение, письмо и счёт повышают производительность всех профессий, кроме самих учителей."
 
 msgctxt "resources.description"
 msgid "Rennet is the curdling agent taken from the stomach of a young calf. It is not a liquid but a soft, dark lining, the membrane that held the mother's milk in the suckling calf, and it is sold dried, folded into little cakes or cut into strips, greyish-brown and smelling sour and animal. Its strength lies in an enzyme that coagulates the casein of milk: a little of the soaked membrane will turn a vat of milk from a liquid into a solid in the space of an hour.\n\nThe peoples who first made cheese knew the stomach as an implement, long before they knew the enzyme inside it. Cheese was made in the Neolithic in Europe and in the Near East, and the peoples of the Andes made their own kinds from the milk of camelids; the practice of drying the calf stomach and keeping it as a curdling agent travelled with the pastoralists and their herds. Medieval European monasteries and manors each kept their own rennet, and the cheesemaker held the dried stomach as carefully as he held a knife. In the nineteenth century the enzyme was named and studied, and the making of rennet in factories later replaced the need for the calf's stomach, though the old method is still kept for a few farmhouse cheeses.\n\nIn the town the rennet comes from the [ref:buildings:slaughterhouse|slaughterhouse], where the [ref:professions:butcher|butcher] saves the calf stomach instead of throwing it away, and it is cleaned and dried for the market. The [ref:buildings:dairy|dairy] and the [ref:professions:cheesemaker|cheesemaker] are where the milk is set, in the craft of [ref:technologies:cheese_making|cheese making], and the [ref:products:cheese|cheese] that comes out of the vat is sold plain or signed with the name of the town as [ref:products:branded_cheese|the cheese of the town]."
@@ -11804,6 +12019,10 @@ msgid "Toddy is the fermented sap of the palm, drawn much as the sap of the agav
 msgstr "Тодди — это перебродивший сок пальмы, черпаемый так же, как сок агавы: ствол надрезают, и сок, поднимающийся из надреза, собирают в течение дня. Свежий, он сладкий и мягкий напиток; оставленный стоять, он в течение часов сбраживается в пальмовое вино — мягкое, фруктовое и быстро портящееся.\n\nПодсочка пальмы ради сока — одно из древнейших ремёсел тёплых стран, и народы побережий Индийского океана и западной части Тихого океана жили на тодди кокосовой и финиковой пальмы задолго до того, как делали вино из чего-либо ещё. Английское название заимствовано из языка Востока, и пальмовый напиток шёл на рынок в прибрежных городах; на Цейлоне и в Бенгалии тот же сок был основой аррака, а лавки тодди в порту были промыслом квартала.\n\nСок приходит с [ref:resources:coconut_palm|кокосовой пальмы] и с [ref:resources:oil_palm|масличной пальмы] и достигает города как [ref:products:palm_sap|пальмовый сок]. [ref:buildings:brewer_house|Дом пивовара] и [ref:buildings:fermentation_workshop|мастерская брожения] сбраживают его в [ref:products:toddy|тодди], а [ref:buildings:distillery|винокурня] перегоняет его в [ref:products:arrack|аррак]."
 
 msgctxt "resources.description"
+msgid "Training in extraction, harvesting and construction improves manual work."
+msgstr "Обучение добыче сырья, заготовке материалов и строительству повышает производительность рабочих."
+
+msgctxt "resources.description"
 msgid "Turmeric of the warm lowlands, a spice and the dyer's yellow root."
 msgstr "Куркума тёплых низменностей — пряность и жёлтый красильный корень."
 
@@ -11908,6 +12127,10 @@ msgid "[ref:products:steel|Steel] is iron with carbon in it, and it is the metal
 msgstr "[ref:products:steel|Сталь] — это железо с углеродом в нём, и это металл, из которого делают лучшие приборы, потому что она принимает лезвие тоньше любого другого и держит его. Штихель, вырезанный из стали, проложит линию по твёрдому металлу там, где медный или латунный инструмент лишь поцарапает; циркуль со стальными иглами удержит раствор там, где мягкий сплывает; ось, выточенная и закалённая из стали, годами ходит в своих камнях. Работа со сталью требовательна: её нужно нагреть до нужного жара, обрабатывать или шлифовать, а не выколачивать из формы, и её нужно отпустить, так чтобы кромка была твёрдой, а сердцевина ещё достаточно вязкой, чтобы не сломаться. Стальной прибор — также тот, за которым надо ухаживать: он ржавеет, как железо, и градуировку стальной линейки портит пятно так же верно, как удар.\n\nСталь пришла в мастерскую двумя дорогами, и обе древни. Старшая — цементованное железо угольного огня, нагретое в закрытом сосуде и вынутое с углеродом в нём; таков был обычай кузнеца в Индии, в Персии и в странах, делавших узорчатые клинки; новейшая — сталь высокой печи, где кричное дело перерабатывало чугун повторными перегибами в огне, пока углерод не распределялся по нём и металл не выходил цветом клинка. Лучшие клинки мира делали из стали задолго до того, как был сделан хоть один прибор, а ремесло кузнеца, их отпускавшего, было тем ремеслом, которым мастер инструментов позже воспользовался для меньшей цели. Гильдия мастеров инструментов возникла в городках, где одновременно были металл, ремёсла и торговые пути, а деление круга по стали — градуировки, оси, штихели, калибры — стало высшей работой верстака.\n\nВ городе стальные приборы куют, закаливают, шлифуют и притирают в [ref:buildings:forge|кузнице] и в [ref:buildings:smithing_workshop|кузнечной мастерской], где [ref:professions:blacksmith|кузнец] работает с металлом, который очистил [ref:professions:smelter|плавильщик]. Это рабочий инструмент [ref:professions:watchmaker|часовщика] из [ref:buildings:watchmaker_house|дома часовщика], который сажает свои оси в сталь и опиливает трибы до зубца, [ref:professions:optician|оптика] из [ref:buildings:optical_workshop|оптической мастерской], чьи тончайшие отметки стальные, и [ref:professions:scientist|учёного] из [ref:buildings:library|библиотеки] и [ref:buildings:scriptorium|скриптория]. Ими же меряют и режут [ref:professions:alchemist|алхимик], [ref:professions:jeweler|ювелир] и [ref:professions:mint_worker|работник монетного двора] из [ref:buildings:mint|монетного двора]."
 
 msgctxt "resources.name"
+msgid "Administrative Education"
+msgstr "Административное образование"
+
+msgctxt "resources.name"
 msgid "Agar-Agar"
 msgstr "Агар-агар"
 
@@ -11922,6 +12145,10 @@ msgstr "Агаровое масло"
 msgctxt "resources.name"
 msgid "Agave"
 msgstr "Агава"
+
+msgctxt "resources.name"
+msgid "Agricultural Education"
+msgstr "Сельскохозяйственное образование"
 
 msgctxt "resources.name"
 msgid "Alabaster"
@@ -12022,6 +12249,10 @@ msgstr "Мышьяк"
 msgctxt "resources.name"
 msgid "Arsenic Ore"
 msgstr "Мышьяковая руда"
+
+msgctxt "resources.name"
+msgid "Arts Education"
+msgstr "Художественное образование"
 
 msgctxt "resources.name"
 msgid "Attar"
@@ -12544,6 +12775,10 @@ msgid "Cowpea"
 msgstr "Вигна"
 
 msgctxt "resources.name"
+msgid "Craft Education"
+msgstr "Ремесленное образование"
+
+msgctxt "resources.name"
 msgid "Crown Glass"
 msgstr "Кронглас"
 
@@ -12718,6 +12953,10 @@ msgstr "Галлы"
 msgctxt "resources.name"
 msgid "Geese"
 msgstr "Гуси"
+
+msgctxt "resources.name"
+msgid "General Education"
+msgstr "Общее образование"
 
 msgctxt "resources.name"
 msgid "Ginger"
@@ -12946,6 +13185,10 @@ msgstr "Кенаф"
 msgctxt "resources.name"
 msgid "Kerosene"
 msgstr "Керосин"
+
+msgctxt "resources.name"
+msgid "Labor Education"
+msgstr "Подготовка рабочих"
 
 msgctxt "resources.name"
 msgid "Labradorite"
@@ -13626,6 +13869,10 @@ msgstr "Одежда из атласа «<city_name>»"
 msgctxt "resources.name"
 msgid "Science"
 msgstr "Наука"
+
+msgctxt "resources.name"
+msgid "Scientific Education"
+msgstr "Научное образование"
 
 msgctxt "resources.name"
 msgid "Sea Silk"
@@ -14476,6 +14723,10 @@ msgid "Adds one production slot to the [ref:buildings:winemaker_house], the [ref
 msgstr "Добавляет один производственный слот [ref:buildings:winemaker_house|дому винодела], [ref:buildings:oilmaker_house|дому маслодела], [ref:buildings:dairy|молочной ферме], [ref:buildings:paper_workshop|бумажной мастерской] и [ref:buildings:jeweler_house|дому ювелира]."
 
 msgctxt "technologies.description"
+msgid "Allows construction of [ref:buildings:school|schools] to improve worker productivity."
+msgstr "Позволяет строить [ref:buildings:school|школы], повышающие производительность труда."
+
+msgctxt "technologies.description"
 msgid "Allows scouting deep sea and outposts on scouted coastal and island resource hexes without a road to the city. The water beside the hex must have a harbour.\nSea outposts deliver their produce straight to the city."
 msgstr "Позволяет разведывать глубокое море и строить фактории на разведанных береговых и островных гексах с ресурсами без дороги до города. Вода рядом с гексом должна иметь гавань.\nМорские фактории поставляют продукцию прямо в город."
 
@@ -14736,10 +14987,6 @@ msgid "Reveals coal seams in hills and mountains and allows [ref:improvements:mi
 msgstr "Открывает угольные пласты в холмах и горах и позволяет [ref:improvements:mine|шахтам] добывать [ref:products:coal|уголь] для домашнего топлива, печей и котлов."
 
 msgctxt "technologies.description"
-msgid "Allows construction of [ref:buildings:school|schools] to improve worker productivity."
-msgstr "Позволяет строить [ref:buildings:school|школы], повышающие производительность труда."
-
-msgctxt "technologies.description"
 msgid "Specialized farming: growing cash crops. Allows you to build [ref:improvements:plantation|plantations]."
 msgstr "Специализированное земледелие: выращивание товарных культур. Позволяет строить [ref:improvements:plantation|плантации]."
 
@@ -14754,10 +15001,6 @@ msgstr "Знание, открывающее путь к рынкам за пр�
 msgctxt "technologies.description"
 msgid "The master of the [ref:buildings:mint] now tests the metal as well as strikes it: +50% to the seigniorage of the coins.\nConsumes precision instruments."
 msgstr "Мастер [ref:buildings:mint|монетного двора] теперь не только чеканит, но и испытывает металл: +50% к сеньоражу монет.\nРасходует точные инструменты."
-
-msgctxt "technologies.description"
-msgid "Unlocks the School of Administration curriculum at the [ref:buildings:school|school]."
-msgstr "Открывает направление «Школа управления» в [ref:buildings:school|школе]."
 
 msgctxt "technologies.description"
 msgid "Unlocks Great Highways (road level 4): up to 80 units/sec per section."
@@ -14834,6 +15077,10 @@ msgstr "Открывает рецепты приготовления [ref:produc
 msgctxt "technologies.description"
 msgid "Unlocks recipes for making jewelry out of metals."
 msgstr "Открывает рецепты изготовления ювелирных изделий из металлов."
+
+msgctxt "technologies.description"
+msgid "Unlocks the School of Administration curriculum at the [ref:buildings:school|school]."
+msgstr "Открывает направление «Школа управления» в [ref:buildings:school|школе]."
 
 msgctxt "technologies.description"
 msgid "Unlocks the [ref:buildings:courthouse]."
@@ -15512,14 +15759,6 @@ msgid "Dyeing"
 msgstr "Красильное дело"
 
 msgctxt "technologies.name"
-msgid "Herbalism"
-msgstr "Знахарство"
-
-msgctxt "technologies.name"
-msgid "Higher Education"
-msgstr "Высшее образование"
-
-msgctxt "technologies.name"
 msgid "Emporia"
 msgstr "Эмпории"
 
@@ -15552,8 +15791,16 @@ msgid "Gunpowder"
 msgstr "Порох"
 
 msgctxt "technologies.name"
+msgid "Herbalism"
+msgstr "Знахарство"
+
+msgctxt "technologies.name"
 msgid "High-Temperature Firing"
 msgstr "Высокотемпературный обжиг"
+
+msgctxt "technologies.name"
+msgid "Higher Education"
+msgstr "Высшее образование"
 
 msgctxt "technologies.name"
 msgid "Hoisting Mechanisms"
@@ -15684,10 +15931,6 @@ msgid "Printing"
 msgstr "Книгопечатание"
 
 msgctxt "technologies.name"
-msgid "Schools"
-msgstr "Школы"
-
-msgctxt "technologies.name"
 msgid "Raised Fields"
 msgstr "Приподнятые поля"
 
@@ -15718,6 +15961,10 @@ msgstr "Добыча соли"
 msgctxt "technologies.name"
 msgid "Salting Out Soap"
 msgstr "Высаливание мыла"
+
+msgctxt "technologies.name"
+msgid "Schools"
+msgstr "Школы"
 
 msgctxt "technologies.name"
 msgid "Screw Press"
@@ -16023,6 +16270,10 @@ msgctxt "validator_entity_ref_climate_zone"
 msgid "this climate zone"
 msgstr "эту климатическую зону"
 
+msgctxt "validator_entity_ref_concept"
+msgid "this game concept"
+msgstr "эту игровую концепцию"
+
 msgctxt "validator_entity_ref_condition"
 msgid "this challenge condition"
 msgstr "условие этого испытания"
@@ -16126,6 +16377,10 @@ msgstr "испытании"
 msgctxt "validator_entity_source_climate_zone"
 msgid "climate zone"
 msgstr "климатическая зона"
+
+msgctxt "validator_entity_source_concept"
+msgid "game concept"
+msgstr "игровой концепции"
 
 msgctxt "validator_entity_source_condition"
 msgid "challenge condition"
@@ -16231,6 +16486,10 @@ msgctxt "validator_entity_title_climate_zone"
 msgid "Climate zone"
 msgstr "Климатическая зона"
 
+msgctxt "validator_entity_title_concept"
+msgid "Game concept"
+msgstr "Игровой концепции"
+
 msgctxt "validator_entity_title_condition"
 msgid "Challenge condition"
 msgstr "Условия испытания"
@@ -16318,284 +16577,3 @@ msgstr "Семейство местности"
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
 msgstr "Триггер славы"
-
-msgctxt "buildings.name"
-msgid "School"
-msgstr "Школа"
-
-msgctxt "buildings.description"
-msgid "Provides 1 point of [ref:products:general_education|general education]. Assign a [ref:professions:teacher|teacher] to train all workers or focus on a group of professions."
-msgstr "Даёт 1 единицу [ref:products:general_education|общего образования]. Назначьте [ref:professions:teacher|учителя], чтобы обучать всех работников или выбрать группу профессий."
-
-msgctxt "buildings.flavor"
-msgid "At dawn the pupils trace letters. By noon they are measuring plots and counting sacks of grain."
-msgstr "На рассвете ученики выводят буквы. К полудню они уже измеряют участки земли и считают мешки зерна."
-
-msgctxt "professions.name"
-msgid "Teacher"
-msgstr "Учитель"
-
-msgctxt "professions.description"
-msgid "Teaches at a [ref:buildings:school|school]. [ref:products:writing_set|Writing sets] improve teaching efficiency by 20%."
-msgstr "Преподаёт в [ref:buildings:school|школе]. [ref:products:writing_set|Письменные наборы] повышают эффективность обучения на 20%."
-
-msgctxt "professions.flavor"
-msgid "A good lesson ends when the pupil can show a neighbour how it is done."
-msgstr "Хороший урок заканчивается, когда ученик уже сам может показать соседу, как это делается."
-
-msgctxt "resources.name"
-msgid "General Education"
-msgstr "Общее образование"
-
-msgctxt "resources.description"
-msgid "Reading, writing and arithmetic benefit every profession except teaching itself."
-msgstr "Чтение, письмо и счёт повышают производительность всех профессий, кроме самих учителей."
-
-msgctxt "crafts.name"
-msgid "General School"
-msgstr "Общеобразовательная школа"
-
-msgctxt "crafts.description"
-msgid "Reading, writing and arithmetic benefit every profession except teaching itself."
-msgstr "Чтение, письмо и счёт повышают производительность всех профессий, кроме самих учителей."
-
-msgctxt "resources.name"
-msgid "Labor Education"
-msgstr "Подготовка рабочих"
-
-msgctxt "resources.description"
-msgid "Training in extraction, harvesting and construction improves manual work."
-msgstr "Обучение добыче сырья, заготовке материалов и строительству повышает производительность рабочих."
-
-msgctxt "crafts.name"
-msgid "School for Workers"
-msgstr "Рабочая школа"
-
-msgctxt "crafts.description"
-msgid "Training in extraction, harvesting and construction improves manual work."
-msgstr "Обучение добыче сырья, заготовке материалов и строительству повышает производительность рабочих."
-
-msgctxt "resources.name"
-msgid "Craft Education"
-msgstr "Ремесленное образование"
-
-msgctxt "resources.description"
-msgid "Practical lessons in processing materials and making goods improve workshop productivity."
-msgstr "Практические занятия по обработке сырья и изготовлению изделий повышают производительность ремесленников."
-
-msgctxt "crafts.name"
-msgid "School of Crafts"
-msgstr "Школа ремесленников"
-
-msgctxt "crafts.description"
-msgid "Practical lessons in processing materials and making goods improve workshop productivity."
-msgstr "Практические занятия по обработке сырья и изготовлению изделий повышают производительность ремесленников."
-
-msgctxt "resources.name"
-msgid "Agricultural Education"
-msgstr "Сельскохозяйственное образование"
-
-msgctxt "resources.description"
-msgid "Lessons in crop care and animal husbandry raise agricultural output."
-msgstr "Обучение уходу за растениями и животными повышает производительность сельского хозяйства."
-
-msgctxt "crafts.name"
-msgid "Agricultural School"
-msgstr "Сельскохозяйственная школа"
-
-msgctxt "crafts.description"
-msgid "Lessons in crop care and animal husbandry raise agricultural output."
-msgstr "Обучение уходу за растениями и животными повышает производительность сельского хозяйства."
-
-msgctxt "resources.name"
-msgid "Arts Education"
-msgstr "Художественное образование"
-
-msgctxt "resources.description"
-msgid "Practice in music, painting and acting improves artistic work."
-msgstr "Занятия музыкой, живописью и сценическим мастерством повышают эффективность творческого труда."
-
-msgctxt "crafts.name"
-msgid "School of Arts"
-msgstr "Школа искусств"
-
-msgctxt "crafts.description"
-msgid "Practice in music, painting and acting improves artistic work."
-msgstr "Занятия музыкой, живописью и сценическим мастерством повышают эффективность творческого труда."
-
-msgctxt "resources.name"
-msgid "Administrative Education"
-msgstr "Административное образование"
-
-msgctxt "resources.description"
-msgid "Lessons in law and accounting improve tax collection and public order."
-msgstr "Изучение законов и ведения счетов повышает эффективность сбора налогов и поддержания правопорядка."
-
-msgctxt "crafts.name"
-msgid "School of Administration"
-msgstr "Школа управления"
-
-msgctxt "crafts.description"
-msgid "Lessons in law and accounting improve tax collection and public order."
-msgstr "Изучение законов и ведения счетов повышает эффективность сбора налогов и поддержания правопорядка."
-
-msgctxt "resources.name"
-msgid "Scientific Education"
-msgstr "Научное образование"
-
-msgctxt "resources.description"
-msgid "Mathematical reasoning and systematic observation improve research."
-msgstr "Математические рассуждения и систематические наблюдения повышают эффективность исследований."
-
-msgctxt "crafts.name"
-msgid "School of Science"
-msgstr "Научная школа"
-
-msgctxt "crafts.description"
-msgid "Mathematical reasoning and systematic observation improve research."
-msgstr "Математические рассуждения и систематические наблюдения повышают эффективность исследований."
-
-msgid "Education"
-msgstr "Образование"
-
-msgid "Schools (%d)"
-msgstr "Школы (%d)"
-
-msgid "Teachers (%d)"
-msgstr "Учителя (%d)"
-
-msgid "Productivity by profession"
-msgstr "Производительность по профессиям"
-
-msgid "Workers"
-msgstr "Работников"
-
-msgid "Profession"
-msgstr "Профессия"
-
-msgid "Bonus"
-msgstr "Бонус"
-
-msgid "Research Schools to unlock education."
-msgstr "Изучите технологию «Школы», чтобы открыть образование."
-
-msgid "Only active workplaces count. Vacant or idle workplaces add no professions."
-msgstr "Учитываются только работающие жители. Пустые и простаивающие здания и улучшения не дают бонуса."
-
-msgid "More professions raise teaching capacity and the ceiling. More workers share that capacity."
-msgstr "Разные профессии повышают мощность обучения и предел бонуса. Мощность делится между работниками отрасли."
-
-
-msgid "General education: %s"
-msgstr "Общее образование: %s"
-
-msgid "With one more general school"
-msgstr "С ещё одной общеобразовательной школой"
-
-msgid "Specialized bonuses (excluding general education)"
-msgstr "Бонусы направлений (без общего образования)"
-
-msgid "Curriculum"
-msgstr "Направление"
-
-msgid "Teachers"
-msgstr "Учителей"
-
-msgid "+1 school"
-msgstr "+1 школа"
-
-msgid "Teaching capacity: %s → %s"
-msgstr "Мощность обучения: %s → %s"
-
-msgid "Worker load: %s"
-msgstr "Нагрузка от работников: %s"
-
-msgid "Gain: %s percentage points"
-msgstr "Прирост: %s п. п."
-
-msgid "No active workers in this field."
-msgstr "По этому направлению пока никто не работает."
-
-msgid "Teacher efficiency from diversity: %s%%"
-msgstr "Эффективность учителя с учётом разнообразия: %s%%"
-
-msgid "If the new teacher uses writing sets: %s"
-msgstr "Если новый учитель использует письменные наборы: %s"
-
-msgid "Each point covers one resident, including those without a job."
-msgstr "Одна единица образования обеспечивает обучение одного жителя, в том числе безработного."
-
-msgid "Forecast: one new teacher without writing sets. Each new school adds %s general capacity."
-msgstr "Прогноз: новый учитель без письменных наборов. Каждая школа дополнительно даёт %s ед. общего образования."
-
-msgid "Total population"
-msgstr "Население города"
-
-msgid "Teaching capacity"
-msgstr "Образовательная мощность"
-
-msgid "Population covered"
-msgstr "Обеспеченность образованием"
-
-msgid "Maximum bonus"
-msgstr "Максимальный бонус"
-
-msgid "Current bonus"
-msgstr "Текущий бонус"
-
-msgid "Access to education"
-msgstr "Доступность образования"
-
-msgid "Selected individuals"
-msgstr "Для избранных индивидуумов"
-
-msgid "The wealthy"
-msgstr "Для состоятельных"
-
-msgid "Privileged estates"
-msgstr "Для привилегированных сословий"
-
-msgid "Everyone"
-msgstr "Для всех"
-
-msgid "Tuition policy"
-msgstr "Оплата обучения"
-
-msgid "Paid tuition"
-msgstr "Платное"
-
-msgid "Free tuition"
-msgstr "Бесплатное"
-
-msgid "State scholarships"
-msgstr "Государственные стипендии"
-
-msgid "Teaching expenses"
-msgstr "Обучение"
-
-msgid "Maximum reach"
-msgstr "Максимальный охват"
-
-msgid "Students"
-msgstr "Обучающихся"
-
-msgid "School upkeep rate"
-msgstr "Содержание школ от базовой стоимости"
-
-msgid "Cost per student per second"
-msgstr "Расходы на одного учащегося в секунду"
-
-msgid "School upkeep per second"
-msgstr "Содержание школ в секунду"
-
-msgid "Teaching expenses per second"
-msgstr "Обучение в секунду"
-
-msgid "Total education expenses per second"
-msgstr "Всего на образование в секунду"
-
-msgid "Happiness from scholarships"
-msgstr "Счастье от стипендий"
-
-msgid "Students are counted per course. Passive education has no tuition or scholarships."
-msgstr "Учащихся считаем по каждому направлению. Пассивное образование не требует оплаты и не даёт стипендий."

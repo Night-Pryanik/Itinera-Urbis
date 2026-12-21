@@ -420,6 +420,9 @@ msgstr ""
 msgid "+%s happiness per second"
 msgstr ""
 
+msgid "+1 school"
+msgstr ""
+
 msgid "+50% production"
 msgstr ""
 
@@ -678,6 +681,9 @@ msgstr ""
 msgid "Blacklist names a nonexistent entity"
 msgstr ""
 
+msgid "Bonus"
+msgstr ""
+
 msgid "Bonus: +%d%% (%s)"
 msgstr ""
 
@@ -865,6 +871,9 @@ msgid "Cannot claim: another town's territory"
 msgstr ""
 
 msgid "Carving rivers..."
+msgstr ""
+
+msgid "Ceiling"
 msgstr ""
 
 msgid "Celebration"
@@ -1194,6 +1203,9 @@ msgstr ""
 msgid "Copy the list"
 msgstr ""
 
+msgid "Cost per student per second"
+msgstr ""
+
 msgid "Cost:"
 msgstr ""
 
@@ -1231,6 +1243,12 @@ msgid "Culture:"
 msgstr ""
 
 msgid "Current"
+msgstr ""
+
+msgid "Current bonus"
+msgstr ""
+
+msgid "Curriculum"
 msgstr ""
 
 msgid "Custom size"
@@ -1311,9 +1329,6 @@ msgstr ""
 msgid "Disallowed characters in an identifier"
 msgstr ""
 
-msgid "Disease"
-msgstr ""
-
 msgid "Distance between islands"
 msgstr ""
 
@@ -1344,6 +1359,9 @@ msgstr ""
 msgid "Duration: %d s"
 msgstr ""
 
+msgid "Each point covers one resident, including those without a job."
+msgstr ""
+
 msgid "Edge scrolling speed"
 msgstr ""
 
@@ -1353,13 +1371,13 @@ msgstr ""
 msgid "Edit the contract"
 msgstr ""
 
+msgid "Education"
+msgstr ""
+
 msgid "Effect: +50%% to all production for %ds."
 msgstr ""
 
 msgid "Effects"
-msgstr ""
-
-msgid "Emergency measures against an epidemic: the gates are shut, the sick are isolated and the infected things are burned. The population loses health far more slowly while the decree is in force. It is issued only in a health crisis — when widespread illness or an epidemic grips the city. The quarantine is an unpleasant measure: happiness does not accumulate and no celebration is held while it is in force."
 msgstr ""
 
 msgid "Enabled"
@@ -1509,6 +1527,9 @@ msgstr ""
 msgid "Food: 0"
 msgstr ""
 
+msgid "Forecast: one new teacher without writing sets. Each new school adds %s general capacity."
+msgstr ""
+
 msgid "Foreign trade"
 msgstr ""
 
@@ -1554,6 +1575,9 @@ msgstr ""
 msgid "Fullwidth Latin"
 msgstr ""
 
+msgid "Gain: %s percentage points"
+msgstr ""
+
 msgid "Game"
 msgstr ""
 
@@ -1561,6 +1585,9 @@ msgid "Game code"
 msgstr ""
 
 msgid "Game concepts"
+msgstr ""
+
+msgid "General education: %s"
 msgstr ""
 
 msgid "Generate islands"
@@ -1612,6 +1639,9 @@ msgid "Happiness"
 msgstr ""
 
 msgid "Happiness from powers"
+msgstr ""
+
+msgid "Happiness from scholarships"
 msgstr ""
 
 msgid "Happiness per lawkeeper"
@@ -1717,6 +1747,9 @@ msgid "Identifier is indistinguishable from another by eye"
 msgstr ""
 
 msgid "Identifier: %s"
+msgstr ""
+
+msgid "If the new teacher uses writing sets: %s"
 msgstr ""
 
 msgid "Improved building version not found"
@@ -1929,6 +1962,12 @@ msgstr ""
 msgid "Maximized"
 msgstr ""
 
+msgid "Maximum bonus"
+msgstr ""
+
+msgid "Maximum reach"
+msgstr ""
+
 msgid "Maximum sea depth"
 msgstr ""
 
@@ -1966,6 +2005,9 @@ msgid "Mods: %s"
 msgstr ""
 
 msgid "Monitor native"
+msgstr ""
+
+msgid "More professions raise teaching capacity and the ceiling. More workers share that capacity."
 msgstr ""
 
 msgid "Mountains"
@@ -2008,6 +2050,9 @@ msgid "No"
 msgstr ""
 
 msgid "No access to fresh water"
+msgstr ""
+
+msgid "No active workers in this field."
 msgstr ""
 
 msgid "No addition"
@@ -2172,6 +2217,9 @@ msgstr ""
 msgid "Only Latin letters a-z, digits and \"_\" are allowed. Disallowed: %s Such characters are indistinguishable from Latin ones by eye — fix this identifier and ALL references to it at once."
 msgstr ""
 
+msgid "Only active workplaces count. Vacant or idle workplaces add no professions."
+msgstr ""
+
 msgid "Only areas within the Region can be claimed"
 msgstr ""
 
@@ -2286,6 +2334,9 @@ msgstr ""
 msgid "Population consumption"
 msgstr ""
 
+msgid "Population covered"
+msgstr ""
+
 msgid "Population food"
 msgstr ""
 
@@ -2364,7 +2415,13 @@ msgstr ""
 msgid "Production slots: %d"
 msgstr ""
 
+msgid "Productivity by profession"
+msgstr ""
+
 msgid "Products"
+msgstr ""
+
+msgid "Profession"
 msgstr ""
 
 msgid "Profession:"
@@ -2416,9 +2473,6 @@ msgid "Quality: %s"
 msgstr ""
 
 msgid "Quality: %s (%s)"
-msgstr ""
-
-msgid "Quarantine"
 msgstr ""
 
 msgid "Quit"
@@ -2548,6 +2602,9 @@ msgid "Research %s"
 msgstr ""
 
 msgid "Research %s (science: %d) to unlock %s"
+msgstr ""
+
+msgid "Research Schools to unlock education."
 msgstr ""
 
 msgid "Research already in progress"
@@ -2701,6 +2758,15 @@ msgid "Scholarly materials: %.1f/sec%s"
 msgstr ""
 
 msgid "Scholars estimate: your region may contain %s."
+msgstr ""
+
+msgid "School upkeep per second"
+msgstr ""
+
+msgid "School upkeep rate"
+msgstr ""
+
+msgid "Schools (%d)"
 msgstr ""
 
 msgid "Science: %.1f/sec"
@@ -2871,6 +2937,9 @@ msgstr ""
 msgid "Specializations"
 msgstr ""
 
+msgid "Specialized bonuses (excluding general education)"
+msgstr ""
+
 msgid "Spent work (%.0f/%d) will be lost."
 msgstr ""
 
@@ -2913,6 +2982,12 @@ msgstr ""
 msgid "Storage:"
 msgstr ""
 
+msgid "Students"
+msgstr ""
+
+msgid "Students are counted per course. Passive education has no tuition or scholarships."
+msgstr ""
+
 msgid "Subtropics"
 msgstr ""
 
@@ -2947,6 +3022,27 @@ msgid "Tax revenue per second"
 msgstr ""
 
 msgid "Taxes"
+msgstr ""
+
+msgid "Teacher efficiency from diversity: %s%%"
+msgstr ""
+
+msgid "Teachers"
+msgstr ""
+
+msgid "Teachers (%d)"
+msgstr ""
+
+msgid "Teaching capacity"
+msgstr ""
+
+msgid "Teaching capacity: %s → %s"
+msgstr ""
+
+msgid "Teaching expenses"
+msgstr ""
+
+msgid "Teaching expenses per second"
 msgstr ""
 
 msgid "Technologies"
@@ -3345,6 +3441,12 @@ msgstr ""
 msgid "Total"
 msgstr ""
 
+msgid "Total education expenses per second"
+msgstr ""
+
+msgid "Total population"
+msgstr ""
+
 msgid "Total: %.1f/sec"
 msgstr ""
 
@@ -3525,6 +3627,9 @@ msgstr ""
 msgid "Windowed"
 msgstr ""
 
+msgid "With one more general school"
+msgstr ""
+
 msgid "Withdraw the un-shipped part of the deal"
 msgstr ""
 
@@ -3541,6 +3646,12 @@ msgid "Work: %d"
 msgstr ""
 
 msgid "Work: %d (%.0f sec)"
+msgstr ""
+
+msgid "Worker load: %s"
+msgstr ""
+
+msgid "Workers"
 msgstr ""
 
 msgid "Working lawkeepers"
@@ -3944,6 +4055,10 @@ msgid "Provides 1 health per second. A [ref:professions:healer|healer] adds 3 mo
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "Provides 1 point of [ref:products:general_education|general education]. Assign a [ref:professions:teacher|teacher] to train all workers or focus on a group of professions."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "Provides 1 public order per second. A [ref:professions:lawkeeper|lawkeeper] adds 2 more with ordinary powers. [ref:products:writing_set|Writing sets] increase lawkeeper output by 20%."
 msgstr ""
 
@@ -4169,6 +4284,10 @@ msgstr ""
 
 msgctxt "buildings.flavor"
 msgid "Aromatic resins, flowers and spices can be ground, mixed and burned to give a scent. Perfumes and incense were made in many ancient cultures, from East Asia to the Mediterranean and the Americas. The house works the raw resin into goods worth more than the material itself."
+msgstr ""
+
+msgctxt "buildings.flavor"
+msgid "At dawn the pupils trace letters. By noon they are measuring plots and counting sacks of grain."
 msgstr ""
 
 msgctxt "buildings.flavor"
@@ -4537,6 +4656,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Sailmaker's Workshop"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "School"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -5498,6 +5621,14 @@ msgid "Leaches nitrified lime earth with potash and crystallizes saltpeter."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Lessons in crop care and animal husbandry raise agricultural output."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Lessons in law and accounting improve tax collection and public order."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Makes a batch of weapons to defend the city."
 msgstr ""
 
@@ -5730,6 +5861,10 @@ msgid "Mashes malted grain with a starch source, so the malt's enzymes turn the 
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Mathematical reasoning and systematic observation improve research."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Melts copper directly with metallic zinc into a cleaner, richer batch of brass."
 msgstr ""
 
@@ -5818,6 +5953,14 @@ msgid "Pours molten cast iron into moulds to make large batches of plowshares, h
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Practical lessons in processing materials and making goods improve workshop productivity."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Practice in music, painting and acting improves artistic work."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Presses almonds into edible oil for cooking and perfumery."
 msgstr ""
 
@@ -5839,6 +5982,10 @@ msgstr ""
 
 msgctxt "crafts.description"
 msgid "Produces parchment from animal hides by liming them."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Reading, writing and arithmetic benefit every profession except teaching itself."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -6050,6 +6197,10 @@ msgid "Throws and fires white kaolin clay into thin, hard ceramic tableware."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Training in extraction, harvesting and construction improves manual work."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Turns bitumen into tar."
 msgstr ""
 
@@ -6127,6 +6278,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Aged Cheese"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Agricultural School"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -6610,6 +6765,10 @@ msgid "Furniture"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "General School"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Glass Bottle"
 msgstr ""
 
@@ -7047,6 +7206,26 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Satin"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "School for Workers"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "School of Administration"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "School of Arts"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "School of Crafts"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "School of Science"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -8426,6 +8605,10 @@ msgid "Tax collecting is the work of finding out who owes what, and of making su
 msgstr ""
 
 msgctxt "professions.description"
+msgid "Teaches at a [ref:buildings:school|school]. [ref:products:writing_set|Writing sets] improve teaching efficiency by 20%."
+msgstr ""
+
+msgctxt "professions.description"
 msgid "The alchemist works by transformation: a solid is dissolved in an acid, a mixture is heated in a retort and the vapour condensed, a mineral is ground with [ref:products:charcoal|charcoal] and melted into metal, a salt is purified by recrystallisation. The tools are the retort, the alembic, the crucible, the furnace and the balance, and the practice is a routine of weighing, heating and waiting.\n\nAlchemy was pursued in China and in India long before it was practised in the Mediterranean, and the Hellenistic and Islamic scholars built on the Greek corpus a body of genuinely chemical procedure — the distillation of acids, the preparation of salts, the sublimation of the ammoniac — whatever the goal of transmutation that framed it. The Arabic works were translated into Latin and became the textbooks of the medieval universities, and when the search for gold faded the same apparatus went on to serve pharmacy, metalwork and the coining of silver.\n\nIn the town the practice is carried on in the [ref:buildings:alchemist_house] and in the [ref:buildings:chemical_workshop], where furnaces, retorts and balances prepare several batches in parallel. The [ref:products:green_vitriol|green vitriol] is made from the [ref:products:pyrite|pyrite], the [ref:products:sulfuric_acid|sulfuric acid] from the [ref:products:sulfur|sulfur] and from the vitriol, the [ref:products:nitric_acid|nitric acid] and the [ref:products:hydrochloric_acid|hydrochloric acid] from the [ref:products:saltpeter|saltpeter] and the [ref:products:salt|salt], and the two together give the [ref:products:aqua_regia|aqua regia]. The [ref:products:alum|alum], the [ref:products:sal_ammoniac|sal ammoniac], the [ref:products:mercury|mercury], the [ref:products:gunpowder|gunpowder] and the [ref:products:zinc|zinc] come out of the same furnaces, together with the [ref:products:spirit_varnish|varnish] and the [ref:products:silvered_mirror|silvered mirror]. The craft is unlocked by [ref:technologies:alchemy|alchemy] and the workshop by [ref:technologies:chemistry|chemistry]."
 msgstr ""
 
@@ -8567,6 +8750,10 @@ msgstr ""
 
 msgctxt "professions.description"
 msgid "Wine is made by a fermentation that no one has to be told how to perform: the juice of the grape begins to work on its own as soon as the skins are broken, and the maker's task is to see that it works well and stops when it should. The juice is pressed from the fruit, the must is carried to a cellar, and there it is left in a vessel — a jar, an amphora, a wooden cask — until the wild yeasts have done their work. The vessel itself shapes the taste, and the oak of the cask gives a wine what the clay of the jar cannot.\n\nEvidence of winemaking goes back to the Neolithic, in the Caucasus and the Near East, and independent traditions appeared wherever grapes grew. The Greeks and the Romans carried the vine across the Mediterranean and made the wine the base of their religion and their table; the monasteries of medieval Europe kept the cellars and the presses, and the vine travelled with settlers to the Americas, to South Africa and to Australia. China had its own grape wine beside the great tradition of the grape; Japan kept its own fruit wines, and the drink has always been more than a beverage: it is a measure of the land, of the season and of the skill.\n\nIn the city the winemaker works the [ref:buildings:winemaker_house|winemaker's house], opened by [ref:technologies:winemaking|Winemaking]. The fruit comes from the [ref:improvements:vineyard|vineyard], where the [ref:professions:vinedresser|vinedresser] grows the [ref:products:grapes|grapes] that the house presses; from them come [ref:products:wine|wine], the lighter [ref:products:fruit_wine|fruit wine] of other orchards and [ref:products:carob_wine|carob wine] of the carob pods, and the fine [ref:products:branded_champagne|champagne] that carries the name of the city."
+msgstr ""
+
+msgctxt "professions.flavor"
+msgid "A good lesson ends when the pupil can show a neighbour how it is done."
 msgstr ""
 
 msgctxt "professions.flavor"
@@ -9043,6 +9230,10 @@ msgstr ""
 
 msgctxt "professions.name"
 msgid "Tax Collector"
+msgstr ""
+
+msgctxt "professions.name"
+msgid "Teacher"
 msgstr ""
 
 msgctxt "professions.name"
@@ -10090,6 +10281,14 @@ msgid "Leather is the hide of an animal, taken from the raw skin and made soft a
 msgstr ""
 
 msgctxt "resources.description"
+msgid "Lessons in crop care and animal husbandry raise agricultural output."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Lessons in law and accounting improve tax collection and public order."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "Lime is the ash of limestone: a white, caustic powder made by burning the stone in a kiln and slaking it with water, so that it falls into a loose sand of quicklime and gives off the heat of the slaking. Left standing in the open air it takes the carbon dioxide of the atmosphere back and sets into a mass as hard as the stone it came from. Freshly burned it burns the skin, and the water that wets it swells as it lies.\n\nThe burning of limestone is one of the oldest crafts of the building trades. The Egyptians used lime mortar in the age of the pyramids, and the Mesopotamians plastered their walls with it; the Romans carried the practice through the whole empire, and their lime kilns fed the mortar of the roads and of the aqueducts. Through the Middle Ages the kiln stood beside the quarry and beside the lime pit, and its white output was carried by water in the Low Countries and in England. From lime came the bleaching of linen, the tawing of hides, the making of glass and the running of soap, and the glass furnaces of the Levant and of the Rhine valley needed it as a flux long before there was any chemical trade.\n\nIn the town the [ref:buildings:lime_kilns|kiln] burns the stone, and the lime that comes out of it is used almost everywhere. The [ref:buildings:blast_furnace|blast furnace] takes it as a flux, the [ref:buildings:glass_workshop|glass workshop] and the [ref:buildings:glassmaker_house|glassmaker's house] use it to melt the batch, the [ref:buildings:paper_mill|paper mill] and the [ref:buildings:parchment_workshop|parchment workshop] smooth their surfaces with it, and the [ref:buildings:soap_workshop|soap workshop] and the [ref:buildings:soap_maker_house|soapmaker's house] soften the water before the fat is worked into it. Mixed with sand it becomes [ref:products:mortar], the bed on which the walls of the town are laid."
 msgstr ""
 
@@ -10139,6 +10338,10 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "Mate is the infusion of the leaf of the yerba mate, a small tree of the holly family that grows in the woodland of the subtropics of South America. The leaf is cut, dried over a slow fire and ground to a green powder, for mate is drunk in the ground state. The infusion is not steeped in a pot: it is packed into a gourd, and the drink is drawn through a metal straw, the bombilla, which is passed from hand to hand around the circle of those who share it.\n\nThe peoples of the southern wood knew the plant before any of them had a name for it, and the Guarani drank its infusion through the hollow stem of a gourd; the Jesuit missions of the seventeenth and eighteenth centuries took the seedlings into the south and planted the orange groves that shelter the young trees, and the missions became the first great plantations of the yerba mate. In the nineteenth century the leaf became the drink of the whole river, sold in the shops of the towns and shared out of the gourd at the end of the working day, and the provinces of the west and of the south planted it by the million until the edge of the jungle was a garden of it.\n\nThe leaf reaches the market as [ref:products:yerba_mate_leaves|yerba mate leaves] from the [ref:resources:yerba_mate_tree|yerba mate tree] of the [ref:improvements:plantation|plantation], and the [ref:buildings:dryer_house|dryer's house] dries, rolls and withers it into the [ref:products:mate|mate] of the gourd. The same green powder is shipped in the mates of the south and blended with the other herbs of the plain."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Mathematical reasoning and systematic observation improve research."
 msgstr ""
 
 msgctxt "resources.description"
@@ -10318,6 +10521,14 @@ msgid "Porphyry jewelry is ornament of the red stone of the emperors. Porphyry i
 msgstr ""
 
 msgctxt "resources.description"
+msgid "Practical lessons in processing materials and making goods improve workshop productivity."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Practice in music, painting and acting improves artistic work."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "Precision instruments are the calibrated tools of the measuring trades: the balance with its beam and its pans, the calipers that take a width between two arms, the dividers that step off a distance, the astrolabe that measures the height of a star above the horizon, and the bench instruments of the guilds, by which a piece of work is judged to size. [ref:products:copper|Copper] is the first metal of them all, and it has the merits and the fault of being first. It is soft enough to be worked cold, it flows under the hammer, it can be drawn, filed, engraved and polished to a finish no harder metal keeps so easily, and it does not rust: left long it darkens under a green patina that protects the metal beneath instead of eating into it. The fault is the same softness. A copper edge blunts at once, a copper beam takes a set if it is leaned upon, and a copper pivot wears round where a harder one would hold. Copper answers the crafts that measure weight, length and angle, and it is the wrong metal for anything that must cut.\n\nThe history of copper is the history of the metal that people learned first, and it begins long before the alloy that bears its name. Native copper was beaten into shape in the highlands of Anatolia and in the Balkans, in the Andes and in Africa before anyone learned to smelt it from ore, and the smelting itself was mastered in the same regions in the fourth millennium before the common era. The trade in it was the trade in everything else: metal for metal, obsidian for copper, salt for ore. The instrument makers took it up when they began to weigh and to divide, and the balance of the Egyptian and Mesopotamian treasuries and the graduated bronze plates of the Hellenistic workshops carried the craft forward. Each step was a separate trade with its own tools, and the instrument maker's bench was where they met.\n\nIn the town the copper instruments are hammered, cast, engraved and calibrated in the [ref:buildings:forge|forge] and in the [ref:buildings:smithing_workshop|smithing workshop], where the [ref:professions:blacksmith|blacksmith] works the metal that the [ref:professions:smelter|smelter] has won from the ore. They are the working equipment of the [ref:professions:watchmaker|watchmaker] in his [ref:buildings:watchmaker_house|house], of the [ref:professions:optician|optician] at the [ref:buildings:optical_workshop|optical workshop], and of the [ref:professions:scientist|scholar] of the [ref:buildings:library|library] and the [ref:buildings:scriptorium|scriptorium], who weighs and divides before he copies a text. The [ref:professions:alchemist|alchemist] weighs his powders on them, the [ref:professions:jeweler|jeweler] sizes his stones with them, and the [ref:professions:mint_worker|mint worker] at the [ref:buildings:mint|mint] keeps his weights honest with them."
 msgstr ""
 
@@ -10375,6 +10586,10 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "Rapeseed of the cool plains, the oilseed of the northern field."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Reading, writing and arithmetic benefit every profession except teaching itself."
 msgstr ""
 
 msgctxt "resources.description"
@@ -11806,6 +12021,10 @@ msgid "Toddy is the fermented sap of the palm, drawn much as the sap of the agav
 msgstr ""
 
 msgctxt "resources.description"
+msgid "Training in extraction, harvesting and construction improves manual work."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "Turmeric of the warm lowlands, a spice and the dyer's yellow root."
 msgstr ""
 
@@ -11910,6 +12129,10 @@ msgid "[ref:products:steel|Steel] is iron with carbon in it, and it is the metal
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Administrative Education"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Agar-Agar"
 msgstr ""
 
@@ -11923,6 +12146,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Agave"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Agricultural Education"
 msgstr ""
 
 msgctxt "resources.name"
@@ -12023,6 +12250,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Arsenic Ore"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Arts Education"
 msgstr ""
 
 msgctxt "resources.name"
@@ -12546,6 +12777,10 @@ msgid "Cowpea"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Craft Education"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Crown Glass"
 msgstr ""
 
@@ -12719,6 +12954,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Geese"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "General Education"
 msgstr ""
 
 msgctxt "resources.name"
@@ -12947,6 +13186,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Kerosene"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Labor Education"
 msgstr ""
 
 msgctxt "resources.name"
@@ -13627,6 +13870,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Science"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Scientific Education"
 msgstr ""
 
 msgctxt "resources.name"
@@ -14478,6 +14725,10 @@ msgid "Adds one production slot to the [ref:buildings:winemaker_house], the [ref
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Allows construction of [ref:buildings:school|schools] to improve worker productivity."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Allows scouting deep sea and outposts on scouted coastal and island resource hexes without a road to the city. The water beside the hex must have a harbour.\nSea outposts deliver their produce straight to the city."
 msgstr ""
 
@@ -14738,10 +14989,6 @@ msgid "Reveals coal seams in hills and mountains and allows [ref:improvements:mi
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows construction of [ref:buildings:school|schools] to improve worker productivity."
-msgstr ""
-
-msgctxt "technologies.description"
 msgid "Specialized farming: growing cash crops. Allows you to build [ref:improvements:plantation|plantations]."
 msgstr ""
 
@@ -14755,10 +15002,6 @@ msgstr ""
 
 msgctxt "technologies.description"
 msgid "The master of the [ref:buildings:mint] now tests the metal as well as strikes it: +50% to the seigniorage of the coins.\nConsumes precision instruments."
-msgstr ""
-
-msgctxt "technologies.description"
-msgid "Unlocks the School of Administration curriculum at the [ref:buildings:school|school]."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -14835,6 +15078,10 @@ msgstr ""
 
 msgctxt "technologies.description"
 msgid "Unlocks recipes for making jewelry out of metals."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Unlocks the School of Administration curriculum at the [ref:buildings:school|school]."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -15514,14 +15761,6 @@ msgid "Dyeing"
 msgstr ""
 
 msgctxt "technologies.name"
-msgid "Herbalism"
-msgstr ""
-
-msgctxt "technologies.name"
-msgid "Higher Education"
-msgstr ""
-
-msgctxt "technologies.name"
 msgid "Emporia"
 msgstr ""
 
@@ -15554,7 +15793,15 @@ msgid "Gunpowder"
 msgstr ""
 
 msgctxt "technologies.name"
+msgid "Herbalism"
+msgstr ""
+
+msgctxt "technologies.name"
 msgid "High-Temperature Firing"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Higher Education"
 msgstr ""
 
 msgctxt "technologies.name"
@@ -15686,10 +15933,6 @@ msgid "Printing"
 msgstr ""
 
 msgctxt "technologies.name"
-msgid "Schools"
-msgstr ""
-
-msgctxt "technologies.name"
 msgid "Raised Fields"
 msgstr ""
 
@@ -15719,6 +15962,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Salting Out Soap"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Schools"
 msgstr ""
 
 msgctxt "technologies.name"
@@ -16025,6 +16272,10 @@ msgctxt "validator_entity_ref_climate_zone"
 msgid "this climate zone"
 msgstr ""
 
+msgctxt "validator_entity_ref_concept"
+msgid "this game concept"
+msgstr ""
+
 msgctxt "validator_entity_ref_condition"
 msgid "this challenge condition"
 msgstr ""
@@ -16127,6 +16378,10 @@ msgstr ""
 
 msgctxt "validator_entity_source_climate_zone"
 msgid "climate zone"
+msgstr ""
+
+msgctxt "validator_entity_source_concept"
+msgid "game concept"
 msgstr ""
 
 msgctxt "validator_entity_source_condition"
@@ -16233,6 +16488,10 @@ msgctxt "validator_entity_title_climate_zone"
 msgid "Climate zone"
 msgstr ""
 
+msgctxt "validator_entity_title_concept"
+msgid "Game concept"
+msgstr ""
+
 msgctxt "validator_entity_title_condition"
 msgid "Challenge condition"
 msgstr ""
@@ -16319,285 +16578,4 @@ msgstr ""
 
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
-msgstr ""
-
-msgctxt "buildings.name"
-msgid "School"
-msgstr ""
-
-msgctxt "buildings.description"
-msgid "Provides 1 point of [ref:products:general_education|general education]. Assign a [ref:professions:teacher|teacher] to train all workers or focus on a group of professions."
-msgstr ""
-
-msgctxt "buildings.flavor"
-msgid "At dawn the pupils trace letters. By noon they are measuring plots and counting sacks of grain."
-msgstr ""
-
-msgctxt "professions.name"
-msgid "Teacher"
-msgstr ""
-
-msgctxt "professions.description"
-msgid "Teaches at a [ref:buildings:school|school]. [ref:products:writing_set|Writing sets] improve teaching efficiency by 20%."
-msgstr ""
-
-msgctxt "professions.flavor"
-msgid "A good lesson ends when the pupil can show a neighbour how it is done."
-msgstr ""
-
-msgctxt "resources.name"
-msgid "General Education"
-msgstr ""
-
-msgctxt "resources.description"
-msgid "Reading, writing and arithmetic benefit every profession except teaching itself."
-msgstr ""
-
-msgctxt "crafts.name"
-msgid "General School"
-msgstr ""
-
-msgctxt "crafts.description"
-msgid "Reading, writing and arithmetic benefit every profession except teaching itself."
-msgstr ""
-
-msgctxt "resources.name"
-msgid "Labor Education"
-msgstr ""
-
-msgctxt "resources.description"
-msgid "Training in extraction, harvesting and construction improves manual work."
-msgstr ""
-
-msgctxt "crafts.name"
-msgid "School for Workers"
-msgstr ""
-
-msgctxt "crafts.description"
-msgid "Training in extraction, harvesting and construction improves manual work."
-msgstr ""
-
-msgctxt "resources.name"
-msgid "Craft Education"
-msgstr ""
-
-msgctxt "resources.description"
-msgid "Practical lessons in processing materials and making goods improve workshop productivity."
-msgstr ""
-
-msgctxt "crafts.name"
-msgid "School of Crafts"
-msgstr ""
-
-msgctxt "crafts.description"
-msgid "Practical lessons in processing materials and making goods improve workshop productivity."
-msgstr ""
-
-msgctxt "resources.name"
-msgid "Agricultural Education"
-msgstr ""
-
-msgctxt "resources.description"
-msgid "Lessons in crop care and animal husbandry raise agricultural output."
-msgstr ""
-
-msgctxt "crafts.name"
-msgid "Agricultural School"
-msgstr ""
-
-msgctxt "crafts.description"
-msgid "Lessons in crop care and animal husbandry raise agricultural output."
-msgstr ""
-
-msgctxt "resources.name"
-msgid "Arts Education"
-msgstr ""
-
-msgctxt "resources.description"
-msgid "Practice in music, painting and acting improves artistic work."
-msgstr ""
-
-msgctxt "crafts.name"
-msgid "School of Arts"
-msgstr ""
-
-msgctxt "crafts.description"
-msgid "Practice in music, painting and acting improves artistic work."
-msgstr ""
-
-msgctxt "resources.name"
-msgid "Administrative Education"
-msgstr ""
-
-msgctxt "resources.description"
-msgid "Lessons in law and accounting improve tax collection and public order."
-msgstr ""
-
-msgctxt "crafts.name"
-msgid "School of Administration"
-msgstr ""
-
-msgctxt "crafts.description"
-msgid "Lessons in law and accounting improve tax collection and public order."
-msgstr ""
-
-msgctxt "resources.name"
-msgid "Scientific Education"
-msgstr ""
-
-msgctxt "resources.description"
-msgid "Mathematical reasoning and systematic observation improve research."
-msgstr ""
-
-msgctxt "crafts.name"
-msgid "School of Science"
-msgstr ""
-
-msgctxt "crafts.description"
-msgid "Mathematical reasoning and systematic observation improve research."
-msgstr ""
-
-msgid "Education"
-msgstr ""
-
-msgid "Schools (%d)"
-msgstr ""
-
-msgid "Teachers (%d)"
-msgstr ""
-
-msgid "Productivity by profession"
-msgstr ""
-
-msgid "Workers"
-msgstr ""
-
-msgid "Profession"
-msgstr ""
-
-msgid "Bonus"
-msgstr ""
-
-msgid "Research Schools to unlock education."
-msgstr ""
-
-msgid "Only active workplaces count. Vacant or idle workplaces add no professions."
-msgstr ""
-
-msgid "More professions raise teaching capacity and the ceiling. More workers share that capacity."
-msgstr ""
-
-
-msgid "General education: %s"
-msgstr ""
-
-msgid "With one more general school"
-msgstr ""
-
-msgid "Specialized bonuses (excluding general education)"
-msgstr ""
-
-msgid "Curriculum"
-msgstr ""
-
-msgid "Teachers"
-msgstr ""
-
-msgid "+1 school"
-msgstr ""
-
-msgid "Teaching capacity: %s → %s"
-msgstr ""
-
-msgid "Worker load: %s"
-msgstr ""
-
-msgid "Gain: %s percentage points"
-msgstr ""
-
-msgid "No active workers in this field."
-msgstr ""
-
-msgid "Teacher efficiency from diversity: %s%%"
-msgstr ""
-
-msgid "If the new teacher uses writing sets: %s"
-msgstr ""
-
-msgid "Each point covers one resident, including those without a job."
-msgstr ""
-
-msgid "Forecast: one new teacher without writing sets. Each new school adds %s general capacity."
-msgstr ""
-
-msgid "Total population"
-msgstr ""
-
-msgid "Teaching capacity"
-msgstr ""
-
-msgid "Population covered"
-msgstr ""
-
-msgid "Maximum bonus"
-msgstr ""
-
-msgid "Current bonus"
-msgstr ""
-
-msgid "Access to education"
-msgstr ""
-
-msgid "Selected individuals"
-msgstr ""
-
-msgid "The wealthy"
-msgstr ""
-
-msgid "Privileged estates"
-msgstr ""
-
-msgid "Everyone"
-msgstr ""
-
-msgid "Tuition policy"
-msgstr ""
-
-msgid "Paid tuition"
-msgstr ""
-
-msgid "Free tuition"
-msgstr ""
-
-msgid "State scholarships"
-msgstr ""
-
-msgid "Teaching expenses"
-msgstr ""
-
-msgid "Maximum reach"
-msgstr ""
-
-msgid "Students"
-msgstr ""
-
-msgid "School upkeep rate"
-msgstr ""
-
-msgid "Cost per student per second"
-msgstr ""
-
-msgid "School upkeep per second"
-msgstr ""
-
-msgid "Teaching expenses per second"
-msgstr ""
-
-msgid "Total education expenses per second"
-msgstr ""
-
-msgid "Happiness from scholarships"
-msgstr ""
-
-msgid "Students are counted per course. Passive education has no tuition or scholarships."
 msgstr ""

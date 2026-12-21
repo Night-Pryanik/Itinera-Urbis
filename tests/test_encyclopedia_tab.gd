@@ -716,6 +716,27 @@ func _check_authored_links(state: Dictionary, city_ui, gdata) -> void:
     check(not str(overridden).contains(name),
             "the nominal name is not used when overridden", state)
 
+    # A game concept is authored text like any other: its references become links.
+    var concept_id := ""
+    for concept in gdata.game_concepts:
+        if concept is Dictionary and str(concept.get("description", "")).contains("[ref:"):
+            concept_id = str(concept.get("id", ""))
+            break
+    check(concept_id != "", "a game concept carries entity references", state)
+    if concept_id != "":
+        tab.show_entry("concepts", concept_id)
+        check(_find_rich(tab.description_box, "[url=") != null,
+                "a concept article turns its references into links", state)
+        check(_find_rich(tab.description_box, "\\[ref:") == null,
+                "no raw reference markup is shown in a concept article", state)
+    var parser = load("res://scripts/entity_refs.gd").new()
+    for concept in gdata.game_concepts:
+        for ref in parser.parse_refs(str(concept.get("description", ""))):
+            check(str(tab._entity_ref_name(str(ref["collection"]), str(ref["id"]))) != "",
+                    "the reference %s:%s of the concept \"%s\" resolves"
+                            % [str(ref["collection"]), str(ref["id"]),
+                                    str(concept.get("id", ""))], state)
+
 func _check_alembic_links(state: Dictionary, panel: Control, list: VBoxContainer, gdata) -> void:
     var alembic_name := ""
     for record in gdata.technologies:

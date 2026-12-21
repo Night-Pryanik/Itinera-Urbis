@@ -157,7 +157,7 @@ func _test_detector(state: Dictionary):
         # cover_belt: ref_id is the belt as the data spells it, source_id is the cover that lists it.
         "cover_belt": [["troppical", "bad_belt_cover"]],
         # An authored text (a description or a flavor) with a link to a non-existent entity.
-        "entity_link": [["ghost_mill", "bad_building_link"]],
+        "entity_link": [["ghost_mill", "bad_building_link"], ["ghost_mill", "bad_concept_link"]],
     }
 
     var problems: Array = DataValidator.new().validate(gd)
@@ -249,6 +249,8 @@ func _test_no_false_positives_on_synthetic(state: Dictionary):
     # A reference to an existing entity — with or without a label override — must stay silent.
     check(_find(problems, "entity_link", "bakery", "bakery").is_empty(),
         "a reference to an existing entity must not be a breakage", state)
+    check(_find(problems, "entity_link", "bakery", "good_concept_link").is_empty(),
+        "a reference of a game concept to an existing entity must not be a breakage", state)
 
     # --- False positives of the consumption rule checks ---
     #
@@ -1180,6 +1182,12 @@ func _make_data() -> Node:
     gd.buildings = [
         {"id": "bakery", "name": "Bakery",
                 "description": "Uses [ref:buildings:bakery|the bakery]."},
+    ]
+    gd.game_concepts = [
+        {"id": "good_concept_link", "name": "Concept with a link",
+                "description": "See [ref:buildings:bakery]."},
+        {"id": "bad_concept_link", "name": "Concept with a broken link",
+                "description": "See [ref:buildings:ghost_mill]."},
     ]
 
     # --- breakages ---

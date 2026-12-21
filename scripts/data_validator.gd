@@ -1050,7 +1050,7 @@ const SCHEMA := {
 # for the reason that its values would not get into the translation catalogue — see the note
 # to entity_forms() about how the builder reads them.
 const ENTITIES := [
-    "building", "product", "improvement", "technology", "profession",
+    "building", "product", "improvement", "technology", "profession", "concept",
     "category", "group", "recipe", "road", "terrain", "terrain_family", "cover", "climate_zone", "era",
     "quality_level", "priority_option", "special_action", "consumption_rule",
     "craft_extra", "craft_extra_kind", "specialization",
@@ -1102,6 +1102,10 @@ static func entity_forms(kind: String, fallback: String = "product") -> Dictiona
             return {"title": TranslationServer.translate("Profession", "validator_entity_title_profession"),
                 "ref": TranslationServer.translate("this profession", "validator_entity_ref_profession"),
                 "source": TranslationServer.translate("profession", "validator_entity_source_profession")}
+        "concept":
+            return {"title": TranslationServer.translate("Game concept", "validator_entity_title_concept"),
+                "ref": TranslationServer.translate("this game concept", "validator_entity_ref_concept"),
+                "source": TranslationServer.translate("game concept", "validator_entity_source_concept")}
         "category":
             return {"title": TranslationServer.translate("Category", "validator_entity_title_category"),
                 "ref": TranslationServer.translate("this category", "validator_entity_ref_category"),
@@ -1483,7 +1487,7 @@ func validate(gd: Object) -> Array:
         "buildings": buildings,
         "improvements": improvements,
         "professions": professions,
-    }, blacklisted, problems)
+    }, blacklisted, gd.get("game_concepts") if gd.get("game_concepts") is Array else [], problems)
     _validate_specializations(gd.specializations, improvements, all_resources, product_groups,
             challenge_ids, removed_challenge_ids, problems)
     _validate_fame(all_resources, _quality_levels(gd), _index_by_id(gd.specializations),
@@ -2697,8 +2701,10 @@ func _validate_tech_modifiers(modifiers: Dictionary, technologies: Dictionary,
 # does not exist is a broken link: the encyclopedia shows it as plain text, so the author
 # must be told about it here. A reference to an entity a mod's blacklist removed stands
 # dormant, not broken — the same forgiveness the other reference checks give a blacklisted
-# building.
-func _validate_authored_links(collections: Dictionary, blacklisted: Dictionary, problems: Array) -> void:
+# building. The articles of the game concepts (locale/game_concepts_<code>.json) are
+# authored texts too; they live outside data/, so their problems carry no file row.
+func _validate_authored_links(collections: Dictionary, blacklisted: Dictionary,
+        concepts: Array, problems: Array) -> void:
     var parser := EntityRefs.new()
     var owners: Array = []
     for collection in collections:
@@ -2716,6 +2722,12 @@ func _validate_authored_links(collections: Dictionary, blacklisted: Dictionary, 
                 var entry = entries[id]
                 if entry is Dictionary:
                     owners.append({"kind": kind, "id": str(id), "data": entry})
+    for concept in concepts:
+        if not (concept is Dictionary):
+            continue
+        var cid := str(concept.get("id", ""))
+        if not cid.is_empty():
+            owners.append({"kind": "concept", "id": cid, "data": concept})
     for owner in owners:
         var kind := str(owner["kind"])
         var source_kind := _source_kind_of(kind)
@@ -2761,6 +2773,8 @@ func _source_kind_of(collection: String) -> String:
             return "improvement"
         "professions":
             return "profession"
+        "concept":
+            return "concept"
     return "product"
 
 
