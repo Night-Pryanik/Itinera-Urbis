@@ -427,6 +427,36 @@
       "time": 5.0,
       "unlock_tech": "blast_furnace",
       "description": "Casts molten iron into thick-walled cauldrons, kettles and skillets."
+    },
+    {
+      "id": "bronze_cannon",
+      "name": "Bronze Cannon",
+      "produced_in": [ "forge", "smithing_workshop" ],
+      "resources": { "bronze": 100, "@smelting_fuel": 30 },
+      "result": { "bronze_cannon": 5 },
+      "time": 10.0,
+      "unlock_tech": "gunpowder",
+      "description": "Casts a bronze cannon in one piece."
+    },
+    {
+      "id": "cast_iron_cannon",
+      "name": "Cast-Iron Cannon",
+      "produced_in": [ "blast_furnace", "forge", "smithing_workshop" ],
+      "resources": { "cast_iron": 120, "@smelting_fuel": 30 },
+      "result": { "cast_iron_cannon": 5 },
+      "time": 10.0,
+      "unlock_tech": "blast_furnace",
+      "description": "Casts a cast-iron cannon at the furnace."
+    },
+    {
+      "id": "steel_cannon",
+      "name": "Steel Cannon",
+      "produced_in": [ "blast_furnace", "forge", "smithing_workshop" ],
+      "resources": { "steel": 120, "@smelting_fuel": 30 },
+      "result": { "steel_cannon": 5 },
+      "time": 12.0,
+      "unlock_tech": "coking",
+      "description": "Casts the finest cannon of steel."
     }
   ]
 }
