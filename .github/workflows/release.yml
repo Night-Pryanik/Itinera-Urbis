@@ -81,7 +81,14 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "$DIST/ItineraUrbis-windows.zip" --title "$GITHUB_REF_NAME" --notes "Release build of Itinera Urbis." --clobber
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$DIST/ItineraUrbis-windows.zip" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$DIST/ItineraUrbis-windows.zip" \
+              --title "$GITHUB_REF_NAME" \
+              --notes "Release build of Itinera Urbis."
+          fi
 
       - name: Publish dev release
         if: github.ref == 'refs/heads/master'
