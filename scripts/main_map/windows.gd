@@ -25,11 +25,22 @@ func open_city():
     # The control panel of the hex is not needed while the interface of the city is open.
     control_panel.hide()
 
-# Opens the city interface on the Resources tab. The status-bar segments of
-# happiness and health jump here on a click.
-func open_city_resources():
+# Opens the city interface on a section of the Resources tab. The status-bar
+# segments of happiness, public order and health jump here on a click.
+func open_city_resources(section_id: String = ""):
     city_ui.refresh()
-    city_ui.show_resources_tab()
+    city_ui.show_resources_tab(section_id)
+    city_ui.show()
+    hud.hide()
+    _hide_status_bar_tooltips()
+    top_right_panel.hide()
+    control_panel.hide()
+
+# Opens the city interface on the Laws of city management. The coins of the
+# status bar jump here on a click.
+func open_city_management_laws():
+    city_ui.refresh()
+    city_ui.show_management_laws()
     city_ui.show()
     hud.hide()
     _hide_status_bar_tooltips()

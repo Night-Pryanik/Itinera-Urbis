@@ -215,6 +215,11 @@ func _switch_section(section_id: String) -> void:
 func _on_section_pressed(section_id: String) -> void:
     _switch_section(section_id)
 
+# Opens a section from outside the tab: the status bar of the map jumps here
+# through city_ui when a flow readout is clicked.
+func show_section(section_id: String) -> void:
+    _switch_section(section_id)
+
 # The active section is highlighted with the same accent as the tab bar of the city.
 func _update_section_buttons() -> void:
     for entry in section_buttons:

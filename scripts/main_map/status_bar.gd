@@ -8,8 +8,9 @@ extends Control
 # The readouts are segments of an icon and a value. The icon is the word: the
 # bar says "icon: number", not the name of the quantity. Every segment shows a
 # breakdown on hover (the treasury reuses the panel of the HUD) and answers a
-# click with a jump to the city screen — to the window itself for population and
-# treasury, to the Resources tab for happiness and health.
+# click with a jump to the city screen — population opens the window, the coins
+# go to the Laws of city management, and the other three readouts go to their
+# own sections of the Resources tab.
 #
 # The bar is built for the map only: it is not shown over the city window (the
 # window has its own top bar). It survives the active pause — its per-frame
@@ -519,16 +520,30 @@ func hide_all_tooltips() -> void:
 
 # --- navigation --------------------------------------------------------------
 
-# A click on a segment jumps to the city screen: the window itself for population
-# and treasury, the Resources tab for happiness and health.
+# A click on a segment jumps to the city screen: population opens the window,
+# the coins go to the Laws, and the flow readouts go to their own sections of
+# the Resources tab.
 func _on_segment_clicked(seg_key: String) -> void:
     if main_map == null or not is_instance_valid(main_map):
         return
     if main_map.has_method("is_city_ui_visible") and main_map.is_city_ui_visible():
         return
-    if seg_key == SEG_HAPPINESS or seg_key == SEG_HEALTH or seg_key == SEG_ORDER:
-        if main_map.has_method("open_city_resources"):
-            main_map.open_city_resources()
-    else:
-        if main_map.has_method("open_city"):
-            main_map.open_city()
+    match seg_key:
+        SEG_TREASURY:
+            if main_map.has_method("open_city_management_laws"):
+                main_map.open_city_management_laws()
+        SEG_HAPPINESS, SEG_ORDER, SEG_HEALTH:
+            if main_map.has_method("open_city_resources"):
+                main_map.open_city_resources(_resource_section_of(seg_key))
+        _:
+            if main_map.has_method("open_city"):
+                main_map.open_city()
+
+func _resource_section_of(seg_key: String) -> String:
+    match seg_key:
+        SEG_ORDER:
+            return "public_order"
+        SEG_HEALTH:
+            return "health"
+        _:
+            return "happiness"

@@ -52,6 +52,13 @@ func _select(key: String) -> void:
     page = key
     _refresh()
 
+# Opens a page from outside the tab: the status bar of the map sends the coins
+# to the Laws through city_ui.
+func select_page(key: String) -> void:
+    if not PAGES.has(key):
+        return
+    _select(key)
+
 func _label(parent: Node, caption: String, heading := false) -> Label:
     var label := Label.new()
     label.text = caption

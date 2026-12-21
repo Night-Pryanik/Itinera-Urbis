@@ -18,6 +18,7 @@
 #   5. A change of the palette rebuilds the rows: their colours are per-node overrides,
 #      and a value update does not bring them back.
 #   6. A new domesticated animal gets a row in the section "Tamed resources".
+#   7. The status-bar readouts open the exact tab and section of the city window.
 #
 # IMPORTANT: the script is compiled BEFORE the autoloads are registered, so we take them
 # through the scene tree.
@@ -137,7 +138,7 @@ func _run() -> void:
         for _i in range(SETTLE_FRAMES):
             await process_frame
 
-    # --- 7. A new domesticated animal gets a row ---
+    # --- 6. A new domesticated animal gets a row ---
     var tamed_before := _tamed_rows(res)
     _city.domesticated_resources.append("live_cows")
     main_map.open_city()
@@ -146,6 +147,32 @@ func _run() -> void:
     check(_tamed_rows(res) > tamed_before,
         "a new domesticated animal gets a row in the section \"Tamed resources\" (got: %d, was %d)"
             % [_tamed_rows(res), tamed_before], state)
+
+    # --- 7. The status bar lands on the exact tab and section ---
+    # The bar belongs to the map, so the city is closed before each click. The
+    # readouts are named by the segment keys of status_bar.gd.
+    var bar = main_map.top_right_panel
+    var navigation := [
+        {"segment": "treasury", "tab": "management", "section": "Laws"},
+        {"segment": "happiness", "tab": "resources", "section": "happiness"},
+        {"segment": "public_order", "tab": "resources", "section": "public_order"},
+        {"segment": "health", "tab": "resources", "section": "health"},
+    ]
+    for entry in navigation:
+        city_ui.close_city()
+        var segment: String = entry["segment"]
+        var expected_tab: String = entry["tab"]
+        var expected_section: String = entry["section"]
+        bar._on_segment_clicked(segment)
+        await process_frame
+        check(city_ui.visible and city_ui.active_tab == expected_tab,
+            "the %s status-bar segment opens the %s tab (got \"%s\")"
+                % [segment, expected_tab, city_ui.active_tab], state)
+        var reached_section: String = city_ui.management_panel.page if expected_tab == "management" \
+                else city_ui.resources_tab.active_section
+        check(reached_section == expected_section,
+            "the %s status-bar segment opens the %s section (got \"%s\")"
+                % [segment, expected_section, reached_section], state)
 
     _finish(main_map, state)
 

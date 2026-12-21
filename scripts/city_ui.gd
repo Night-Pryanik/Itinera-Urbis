@@ -494,8 +494,16 @@ func _needs_full_refresh() -> bool:
         return true
     return false
 
-func show_resources_tab():
+func show_resources_tab(section_id: String = ""):
     _open_tab("resources")
+    if section_id != "":
+        resources_tab.show_section(section_id)
+
+func show_management_laws():
+    # The page is chosen before the tab is shown: the visibility change of the
+    # management panel rebuilds it with the page the caller asked for.
+    management_panel.select_page("Laws")
+    _open_tab("management")
 
 func show_technologies_tab():
     _open_tab("technologies")
