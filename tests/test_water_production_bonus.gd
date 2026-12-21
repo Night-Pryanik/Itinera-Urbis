@@ -299,6 +299,12 @@ func _test_city_water(gdata: Node, cdata: Node, state: Dictionary) -> void:
             "a city on a dry hex must have no water", state)
     check(not bool(cdata.check_building_additional_req("water_mill").get("ok", true)),
             "the Water Mill must not be buildable without water", state)
+    check(not bool(cdata.check_building_additional_req("sewers").get("ok", true)),
+            "the sewers must not be buildable without water", state)
+    check(not bool(cdata.check_building_additional_req("public_baths").get("ok", true)),
+            "the public baths must not be buildable without water", state)
+    check(bool(cdata.check_building_additional_req("well").get("ok", false)),
+            "the well must stay buildable without city water", state)
 
     tiles[2][3]["terrain"] = "lake" # a direct source next to the city
     check(cdata.get_city_water_access() == "direct",
@@ -306,6 +312,10 @@ func _test_city_water(gdata: Node, cdata: Node, state: Dictionary) -> void:
     check(cdata.has_city_fresh_water(), "the city must see the lake", state)
     check(bool(cdata.check_building_additional_req("water_mill").get("ok", false)),
             "the Water Mill must be buildable with city water", state)
+    check(bool(cdata.check_building_additional_req("sewers").get("ok", false)),
+            "the sewers must be buildable with city water", state)
+    check(bool(cdata.check_building_additional_req("public_baths").get("ok", false)),
+            "the public baths must be buildable with city water", state)
 
     # Fresh-water bonuses name built recipients; technology bonuses retain their full captions.
     cdata.city_built_buildings = [
