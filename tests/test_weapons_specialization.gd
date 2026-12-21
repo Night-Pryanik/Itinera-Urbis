@@ -69,7 +69,7 @@ func _run() -> void:
         _sell(city, trade, pid, 100, "exceptional")
         expected += 100
         _check(fame.tier_counter(product, challenge) == expected, pid + " counts for challenge")
-    _sell(city, trade, "copper_weapons", 499, "exceptional")
+    _sell(city, trade, "copper_weapons", 999 - expected, "exceptional")
     _check(fame.tier_counter(product, challenge) == 999, "challenge counts mixed sales")
     _check(not fame.is_challenge_completed("steel_challenge"), "challenge waits for 1000 exceptional sales")
     _sell(city, trade, "bronze_weapons", 1, "exceptional")
