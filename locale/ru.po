@@ -4066,8 +4066,20 @@ msgid "Produces wine from grapes or fruit."
 msgstr "Производство вина из винограда или фруктов."
 
 msgctxt "buildings.description"
+msgid "Provides 1 health and 1 entertainment per second."
+msgstr "Даёт 1 единицу здоровья и 1 единицу развлечения в секунду."
+
+msgctxt "buildings.description"
+msgid "Provides 1 health per second."
+msgstr "Даёт 1 единицу здоровья в секунду."
+
+msgctxt "buildings.description"
 msgid "Provides 1 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%."
 msgstr "Даёт 1 единицу здоровья в секунду. [ref:professions:healer] добавляет ещё 3. [ref:products:healing_herbs|Целебные травы] повышают выработку лекаря на 20%."
+
+msgctxt "buildings.description"
+msgid "Provides 1 health per second. Carries waste water and refuse out of the city."
+msgstr "Даёт 1 единицу здоровья в секунду. Уносит из города сточные воды и нечистоты."
 
 msgctxt "buildings.description"
 msgid "Provides 1 point of [ref:products:general_education|general education]. Assign a [ref:professions:teacher|teacher] to train all workers or focus on a group of professions."
@@ -4330,6 +4342,10 @@ msgid "Distillation separates a volatile liquid from a fermented mash by boiling
 msgstr "Перегонка отделяет летучую жидкость от забродившей браги кипячением и охлаждением пара. Приём известен многим традициям — от Ближнего Востока до нагорий Америки — и служит и медицине, и питью. Перегонная мастерская ведёт его в масштабе, недоступном домохозяйству."
 
 msgctxt "buildings.flavor"
+msgid "Every city that could afford water made a place to wash in it. The Greek balaneion, the Roman thermae, the Turkish hammam, the Russian bathhouse, the Japanese sento — the names differ, the room is the same: hot water and cold, steam and conversation. The bath keeps the body clean and keeps the town together: news, trade and argument pass through its doors. Where the baths stand, the city is healthier in body and in spirit."
+msgstr "Каждый город, который мог позволить себе воду, устраивал место, чтобы в ней мыться. Греческая баланейон, римские термы, турецкий хаммам, русская баня, японские сэнто — названия разные, помещение одно: горячая вода и холодная, пар и разговоры. Баня держит тело чистым и держит город вместе: вести, торг и споры проходят через её двери. Там, где стоят бани, город здоровее телом и духом."
+
+msgctxt "buildings.flavor"
 msgid "Every land had its one who knew the herbs: the Egyptian prepared his infusions by the recipes of the papyrus, the Greek tended the sick at the temple of the healing god, the Chinese compounded his roots, and the monasteries kept physic gardens beside the cloister. The house where the sick were tended and the remedies brewed was the first answer of the village to illness, and it stood wherever the knowledge of plants was kept."
 msgstr "У каждого народа был свой знахарь: египтянин готовил настои по рецептам папируса, грек ухаживал за больными у храма бога-целителя, китайец смешивал свои коренья, а монастыри держали аптекарские огороды рядом с клуатром. Дом, где ухаживали за больными и варили снадобья, был первым ответом деревни на болезнь, и стоял он всюду, где хранилось знание о растениях."
 
@@ -4360,6 +4376,10 @@ msgstr "Большие чаны позволяют бродить несколь
 msgctxt "buildings.flavor"
 msgid "Limestone heated in a kiln becomes quicklime. In the surrounding yard, workers slake the lime and mix it with sand for mortar, or with reactive volcanic material and stone aggregate for concrete. Firing and mixing are separate operations within the same works. The kiln also processes gypsum and alunite into materials for other workshops."
 msgstr "Известняк при обжиге превращается в негашёную известь. На площадке при печи работники гасят её и смешивают с песком для раствора либо с реакционноспособным вулканическим материалом и каменным заполнителем для бетона. Обжиг и смешивание — разные операции одного производственного двора. Здесь же перерабатывают гипс и алунит в материалы для других мастерских."
+
+msgctxt "buildings.flavor"
+msgid "Long before pipes and pumps, towns carried their filth away in covered channels. The house drains of Mesopotamia, the great sewer under the forum of Rome, the stone gutters of the Indus cities are all one quiet craft: slope the ground, line the channel, keep the water moving, and let what is foul leave the streets. A town that cannot carry its refuse away pays for it in fevers; a town that can begins to grow past the size that wells alone keep healthy."
+msgstr "Задолго до труб и насосов города уносили нечистоты закрытыми каналами. Стоки месопотамских домов, великая клоака под римским форумом, каменные желоба городов Инда — это одно и то же ремесло: уклони землю, обложи канал, держи воду в движении и уведи скверну с улиц. Город, который не умеет уносить нечистоты, платит за это лихорадками; город, который умеет, начинает расти дальше того размера, который одни колодцы ещё держат здоровым."
 
 msgctxt "buildings.flavor"
 msgid "Loose sheets are easily lost; stitched under a cover, they become a book that can be carried and kept. The technique developed wherever paper or parchment was in use, from East Asian bindings to the codex of the Mediterranean. The binder turns writing into a durable object."
@@ -4440,6 +4460,10 @@ msgstr "Гончарный круг позволяет придавать гли
 msgctxt "buildings.flavor"
 msgid "The seeds of many plants hold oil that can be pressed out with a simple lever or wedge. Sesame in Africa and Asia, olives around the Mediterranean, and oil crops of the Americas all gave rise to the same craft. The house supplies cooking fat, the base for soap and fuel for lamps."
 msgstr "Семена многих растений содержат масло, которое можно выжать простым рычагом или клином. Кунжут в Африке и Азии, олива в Средиземноморье и масличные культуры Америки привели к одному и тому же ремеслу. Мастерская даёт кухонный жир, основу для мыла и топливо для ламп."
+
+msgctxt "buildings.flavor"
+msgid "The well is older than the wall and the temple: wherever people stayed in one place, they had to reach water that animals and refuse had not spoiled. A pit lined with stone or clay, a curb to keep the bucket clean, a place set apart for drawing — the stepwells of India, the qanats of Persia, the rope wells of China and the village wells of Europe are all one answer to one need. Water drawn clean is the first medicine of the town, and the well is its smallest and most dependable source."
+msgstr "Колодец старше стены и храма: стоит людям осесть на одном месте, как им нужна вода, которой не испортили скот и нечистоты. Яма, облицованная камнем или глиной, навес над воротом, чтобы ведро оставалось чистым, отведенное место для воды — ступенчатые колодцы Индии, канаты Персии, колодцы с воротом в Китае и деревенские колодцы Европы — это один ответ на одну нужду. Чистая вода — первое лекарство города, и колодец — его малый и надёжный источник."
 
 msgctxt "buildings.flavor"
 msgid "Tobacco was first used by the peoples of the Americas, long before it reached other continents. The leaf is cured and cut before it is smoked or prepared in other ways. The workshop turns a raw crop into a good the citizens can use."
@@ -4662,6 +4686,10 @@ msgid "Pottery Workshop"
 msgstr "Гончарная мастерская"
 
 msgctxt "buildings.name"
+msgid "Public Baths"
+msgstr "Термы"
+
+msgctxt "buildings.name"
 msgid "Ropemaker's House"
 msgstr "Дом канатчика"
 
@@ -4680,6 +4708,10 @@ msgstr "Школа"
 msgctxt "buildings.name"
 msgid "Scriptorium"
 msgstr "Скрипторий"
+
+msgctxt "buildings.name"
+msgid "Sewers"
+msgstr "Канализация"
 
 msgctxt "buildings.name"
 msgid "Silkmaker's House"
@@ -4752,6 +4784,10 @@ msgstr "Дом ткача"
 msgctxt "buildings.name"
 msgid "Weaver's Workshop"
 msgstr "Ткацкая мастерская"
+
+msgctxt "buildings.name"
+msgid "Well"
+msgstr "Колодец"
 
 msgctxt "buildings.name"
 msgid "Windmill"
@@ -15125,6 +15161,10 @@ msgid "Unlocks the [ref:buildings:ropewalk]."
 msgstr "Открывает [ref:buildings:ropewalk|канатный цех]."
 
 msgctxt "technologies.description"
+msgid "Unlocks the [ref:buildings:sewers|sewers] and the [ref:buildings:public_baths|public baths]."
+msgstr "Открывает [ref:buildings:sewers|канализацию] и [ref:buildings:public_baths|термы]."
+
+msgctxt "technologies.description"
 msgid "Unlocks the [ref:buildings:watchmaker_house] and [ref:products:watch|pocket watches] driven by wound springs and gears."
 msgstr "Открывает [ref:buildings:watchmaker_house|дом часовщика] и [ref:products:watch|карманные часы] на заводных пружинах и шестернях."
 
@@ -15263,6 +15303,10 @@ msgstr "Ручей вращает колесо, кривошип ведёт ра
 msgctxt "technologies.flavor"
 msgid "A threaded spindle turns many easy turns of a long handle into one slow, enormous squeeze. The press no longer waits on the weight of a beam, and a second batch can be worked beside the first."
 msgstr "Резьбовой шпиндель превращает множество лёгких оборотов длинной рукояти в одно медленное и огромное сжатие. Пресс больше не ждёт тяжести балки, и рядом с первой партией можно работать со второй."
+
+msgctxt "technologies.flavor"
+msgid "A town soon learns that illness is not only a private misfortune. Water gone bad, refuse left in the streets, wash water thrown at the door — the filth of one household becomes the fever of the next. So the care of the common health turns into a public business: channels are cut and covered, places for washing are built and kept, and what is foul is carried out of the city. The idea is as old as the first towns and as modern as the first boards of health."
+msgstr "Город скоро узнаёт, что болезнь — не только личное несчастье. Испорченная вода, нечистоты на улицах, помои, вылитые у порога — скверна одного дома становится лихорадкой другого. Поэтому забота об общем здоровье превращается в общественное дело: каналы копают и закрывают, места для мытья строят и содержат, а скверну вывозят за город. Идея так же стара, как первые города, и так же нова, как первые санитарные управы."
 
 msgctxt "technologies.flavor"
 msgid "A wall that rises high leans outward under its own weight and the thrust of its vault. A pier of stone set against the wall — a buttress — holds it back; carried higher and thrown across the aisle as an arch — a flying buttress — it takes the thrust of the vault to a pier standing clear of the wall, and the wall between can be raised higher and opened wider. Masons from the Nile valley to the Andes knew the wall pier; the arch in the air, worked out by the master builders of the great churches, let stone vaults climb where no thick wall could follow."
@@ -15947,6 +15991,10 @@ msgstr "Точные инструменты"
 msgctxt "technologies.name"
 msgid "Printing"
 msgstr "Книгопечатание"
+
+msgctxt "technologies.name"
+msgid "Public Health"
+msgstr "Общественное здоровье"
 
 msgctxt "technologies.name"
 msgid "Raised Fields"
