@@ -49,7 +49,7 @@ func _run() -> void:
         _check(int(b.get("production_slots", -1)) == 0,
                 "an infrastructure building must have no production slots")
     # The baths pay with a worker: their yield lives in the recipe of the attendant.
-    _check(Array(baths.get("additional_yield", {})).is_empty(),
+    _check(baths.get("additional_yield", {}).is_empty(),
             "the baths must carry no free yield of their own")
     _check(str(baths.get("profession", "")) == "attendant",
             "the baths must be worked by the attendant")
