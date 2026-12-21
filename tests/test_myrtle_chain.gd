@@ -26,7 +26,10 @@ func _run() -> void:
     _check(plant.get("improved_by", []) == ["plantation"] \
             and str(plant.get("tech_required", "")) == "plantations",
         "the myrtle is worked at the plantation like the other orchard crops")
-    _check(plant.get("produces", {}) == {"myrtle_berries": 10, "myrtle_leaves": 10},
+    var yield: Dictionary = plant.get("produces", {})
+    _check(yield.size() == 2 \
+            and int(yield.get("myrtle_berries", 0)) == 10 \
+            and int(yield.get("myrtle_leaves", 0)) == 10,
         "the myrtle rows yield both the berries and the leaves")
     _check(not Array(plant.get("breeding", [])).is_empty(),
         "the myrtle can be planted on the desert oases")
@@ -70,19 +73,20 @@ func _run() -> void:
     var oil: Dictionary = gd.products.get("myrtle_oil", {})
     _check(not oil.is_empty() and str(oil.get("category", "")) == "perfumery",
         "the oil is a perfumery product")
-    var recipe: Dictionary = gd.get_craft("myrtle_oil")
+    var recipe: Dictionary = gd.find_craft("myrtle_oil")
     _check(not recipe.is_empty(), "the myrtle oil recipe must exist")
-    _check(recipe.get("resources", {}) == {"myrtle_leaves": 20},
+    var ingredients: Dictionary = recipe.get("resources", {})
+    _check(ingredients.size() == 1 and int(ingredients.get("myrtle_leaves", 0)) == 20,
         "the oil is pressed from the leaves")
-    _check(recipe.get("result", {}) == {"myrtle_oil": 5},
+    var result: Dictionary = recipe.get("result", {})
+    _check(result.size() == 1 and int(result.get("myrtle_oil", 0)) == 5,
         "the recipe releases the myrtle oil")
     for scent_id in ["perfume", "attar"]:
-        var scent: Dictionary = gd.get_craft(scent_id)
+        var scent: Dictionary = gd.find_craft(scent_id)
         var accepts := false
-        for slot in scent.get("resources", []):
-            var alternatives: Array = slot if slot is Array else [slot]
-            for alt in alternatives:
-                if alt is Dictionary and alt.has("myrtle_oil"):
+        for variant_group in gd.craft_alternatives(scent):
+            for variant in variant_group:
+                if str(variant.get("key", "")) == "myrtle_oil":
                     accepts = true
         _check(accepts, "the %s recipe accepts the myrtle oil" % scent_id)
 
