@@ -439,12 +439,21 @@ func _setup_hud_tooltip_layer():
     _map_ui_helpers.setup(host, null)
     layer.add_child(_map_ui_helpers)
 
+# A window covers the interface of the map: the pause menu, the settings menu or the city
+# window. The readouts of the status bar and their breakdown tooltips must not react to the
+# cursor under it. The settings menu lives on its own layer while the pause menu is hidden,
+# so both are checked.
+func is_status_bar_blocked() -> bool:
+    return (pause_menu != null and pause_menu.visible) \
+            or (settings_menu != null and settings_menu.visible) \
+            or is_city_ui_visible()
+
 # The cursor is now over the treasury segment of the status bar — exactly and only this
 # starts the hover timer of "sticking" the tooltip of the breakdown. If the bar is hidden or
-# the city window is open (the window has its own treasury), the segment is not considered
-# hovered, even if its rectangle coincided with the position of the cursor.
+# a window covers the map, the segment is not considered hovered, even if its rectangle
+# coincided with the position of the cursor.
 func _is_treasury_label_hovered(mouse_pos: Vector2) -> bool:
-    if is_city_ui_visible():
+    if is_status_bar_blocked():
         return false
     if top_right_panel == null or not is_instance_valid(top_right_panel) \
             or not top_right_panel.visible:
@@ -529,12 +538,11 @@ func _process_tooltips(delta: float) -> void:
 # cursor is a parameter and is not read from the viewport here: the test must be able to
 # put the cursor where it needs it.
 func _update_treasury_tooltip(delta: float, mouse_pos: Vector2) -> void:
-    # The city window has its own treasury and its own tooltip, and the menu of the pause
-    # covers the screen: the tooltip of the segment has no place over them, and it must not
-    # hang there.
+    # The city window has its own treasury and its own tooltip, and the pause and settings
+    # menus cover the screen: the tooltip of the segment has no place over them, and it must
+    # not hang there.
     if not (top_right_panel and is_instance_valid(top_right_panel)) or not top_right_panel.visible \
-            or (pause_menu != null and pause_menu.visible) \
-            or is_city_ui_visible():
+            or is_status_bar_blocked():
         hide_map_treasury_tooltip()
         return
     var hovered_treasury := _is_treasury_hovered(mouse_pos)

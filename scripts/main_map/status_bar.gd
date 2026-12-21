@@ -258,9 +258,13 @@ static func _fmt_flow_rate(rate: float) -> String:
 
 # The cursor over a segment. The treasury and the happiness/time tooltips poll
 # their hover like the treasury tooltip of the HUD; the segment itself must be
-# visible and the city window must not cover the bar.
+# visible and no window (the pause or settings menu, the city window) may cover
+# the bar.
 func _is_segment_hovered(mouse_pos: Vector2) -> String:
     if not is_instance_valid(self) or not visible:
+        return ""
+    if main_map != null and is_instance_valid(main_map) \
+            and main_map.has_method("is_status_bar_blocked") and main_map.is_status_bar_blocked():
         return ""
     if main_map != null and is_instance_valid(main_map) and main_map.has_method("is_city_ui_visible") \
             and main_map.is_city_ui_visible():
