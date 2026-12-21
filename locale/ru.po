@@ -6027,6 +6027,10 @@ msgid "Presses fragrant essential oil from citrus peel."
 msgstr "Отжимает душистое эфирное масло из кожуры цитрусов."
 
 msgctxt "crafts.description"
+msgid "Presses fragrant essential oil from myrtle leaves."
+msgstr "Выдавливает душистое эфирное масло из листьев мирта."
+
+msgctxt "crafts.description"
 msgid "Presses oil from the seeds and fruits of oil crops."
 msgstr "Выжимает масло из семян и плодов масличных культур"
 
@@ -7089,6 +7093,10 @@ msgstr "Мозаика"
 msgctxt "crafts.name"
 msgid "Mutton"
 msgstr "Баранина"
+
+msgctxt "crafts.name"
+msgid "Myrtle Oil"
+msgstr "Масло мирта"
 
 msgctxt "crafts.name"
 msgid "Nephrite Jewelry"
@@ -10907,6 +10915,10 @@ msgid "The aromatic blend burned for its smoke."
 msgstr "Ароматная смесь, сжигаемая ради дыма."
 
 msgctxt "resources.description"
+msgid "The aromatic leaves of the myrtle shrub."
+msgstr "Душистые листья миртового куста."
+
+msgctxt "resources.description"
 msgid "The aromatic oil of flowers."
 msgstr "Ароматное масло цветов."
 
@@ -11111,6 +11123,10 @@ msgid "The cuttlefish is the cephalopod of the shallow sea: a soft body with a m
 msgstr "Каракатица — это головоногий мелководья: мягкое тело с мантией, восемью руками и двумя длинными щупальцами, а внутри мантии — плоская овальная раковина, каракатица кость, его плавучесть и балласт. Она плавает над песчаным дном, охотясь на краба и мелкую рыбу, и за одно мгновение меняет цвет и фактуру кожи, — так она исчезает с той стороны, с которой на неё смотрят.\n\nКаракатица была обычным уловом прибрежного промысла и продавалась свежей на рынках Средиземноморья и Атлантики; животное портится быстро, поэтому его ели сразу или солили, а чернила, которые оно носит, — облако чернее письма писца — шли и как сама чернильная краска, и для затемнения красителей красильщика. Раковину резали и полировали для клеток птиц и для извести, которую дают им смотрители, и продавали в аптеке как каракатиц кость; нынешняя кухня всего Средиземноморья берёт животное в сезон нереста.\n\nУлов попадает на рынок как [ref:products:raw_cuttlefish|каракатица]; [ref:buildings:dyer_house|дом красильщика] и [ref:buildings:dyeing_workshop|красильная мастерская] делают из чернил животного коричневую [ref:products:sepia|сепию], мясо едят свежим или солёным, а [ref:improvements:fishing_boats|рыбацкие лодки] поднимают её с отмели."
 
 msgctxt "resources.description"
+msgid "The dark aromatic berry of the myrtle shrub."
+msgstr "Тёмная душистая ягода миртового куста."
+
+msgctxt "resources.description"
 msgid "The dark fluid of the writer's pen."
 msgstr "Тёмная жидкость писчего пера."
 
@@ -11177,6 +11193,10 @@ msgstr "Съедобный плод юкки."
 msgctxt "resources.description"
 msgid "The essence of the city, signed with its name."
 msgstr "Эссенция города, подписанная его именем."
+
+msgctxt "resources.description"
+msgid "The essential oil pressed from myrtle leaves."
+msgstr "Эфирное масло, выдавленное из листьев мирта."
 
 msgctxt "resources.description"
 msgid "The everyday watch is a clock small enough to be carried: a brass case, a steel train of wheels and pinions, a spring that drives them, an escapement that lets the spring go one tooth at a time, and a balance that counts the teeth and swings. Behind the dial there is no new idea of time, only the tower clock and the weight that used to drive it, made small enough to lie in a pocket.\n\nThe portable clock was the last step of a long road. Weight-driven clocks struck the hours in the towers of the cathedrals and the town halls, and the spring that replaced the weight is what made the movement portable; the escapement and then the balance spring gave it a rate steady enough to be trusted, and the small clock became a piece of jewellery, a private claim on the hour. The wrist came later, when a movement small and robust enough could be strapped to the arm instead of hung at the belt.\n\nIn the city the watch is made in the [ref:buildings:watchmaker_house|watchmaker's house] of [ref:products:brass|brass], [ref:products:steel|steel] and [ref:products:fine_clear_glass|clear glass], and the [ref:professions:watchmaker|watchmaker] files the pivots on which the work of the bench depends. It is the plainest of the two watches, meant to be carried and consulted rather than displayed, and it is the same movement as the [ref:products:luxury_watch|luxury watch] with everything expensive left out."
@@ -11605,6 +11625,10 @@ msgstr "Улитка мурекс, собранная ради красител�
 msgctxt "resources.description"
 msgid "The muslin clothes of the city, signed with its name."
 msgstr "Муслиновая одежда города, подписанная его именем."
+
+msgctxt "resources.description"
+msgid "The myrtle is a small evergreen shrub of the Mediterranean thickets, with dense small leaves that shine on both sides, white flowers with a scent of honey, and the dark blue berry that follows them. It grows on the dry sunny hills of the warm coasts, among the rockrose and the thyme, and it keeps its green through the year: a hedge or a bed of myrtle is always dressed, and the sprigs of it were cut for the rooms and the baths.\n\nThe plant came early into the hands of the temples and the gardens. The Greeks held it sacred to Aphrodite and crowned the poets with it, the Romans carried it into their courtyards and their wedding rites and clipped it into green shapes, and the physicians of the ancient world knew its uses: the leaves were burned so that the smoke cleared the air, the berries were made into a wine, and the dressing of wounds was one of the oldest medicines of the plant. The herb books of the Islamic world and of the monastic gardens carried the myrtle onward, and in the warm islands its berry wine is still made.\n\nIn the city the myrtle is planted and tended at the [ref:improvements:plantation|plantation] like the other orchard crops: the [ref:professions:planter|planter] takes from the rows the [ref:products:myrtle_berries|berries] and the [ref:products:myrtle_leaves|leaves]. The berries go to the [ref:buildings:winemaker_house|winemaker's house] as fruit for wine; the leaves serve as a spice and as a medicine, and the [ref:buildings:perfumer_house|perfumer's house] presses the [ref:products:myrtle_oil|oil] out of them."
+msgstr "Мирт — небольшой вечнозелёный кустарник средиземноморских зарослей: густые мелкие листья, блестящие с обеих сторон, белые цветы с мёдным запахом и тёмно-синяя ягода вслед за ними. Растёт он на сухих солнечных холмах тёплых берегов, среди каменной розы и тимьяна, и круглый год держит зелень: из мирта строят живые изгороди, его ветки несли в комнаты и в бани.\n\nРано попал мирт в руки храмов и садов. Греки держали его священным для Афродиты и венчали поэтов миртом, римляне вносили его во дворы и в свадебные обряды и стригли из него зелёные фигуры, а врачи древнего мира знали его дело: листья жгли, чтобы дым очищал воздух, ягоды шли на вино, а лечение ран было одним из старейших применений растения. Травники исламского мира и монастырских садов несли мирт дальше, а на тёплых островах его ягодное вино делают до сих пор.\n\nВ городе мирт сажают и холят на [ref:improvements:plantation|плантации], как прочие садовые культуры: [ref:professions:planter|садовник] снимает с рядов [ref:products:myrtle_berries|ягоды] и [ref:products:myrtle_leaves|листья]. Ягоды идут в [ref:buildings:winemaker_house|дом винодела] фруктом для вина; листья служат специей и лекарством, а [ref:buildings:perfumer_house|дом парфюмера] выдавливает из них [ref:products:myrtle_oil|масло]."
 
 msgctxt "resources.description"
 msgid "The nourishing tuber of the temperate farm."
@@ -13489,6 +13513,22 @@ msgstr "Баранина"
 msgctxt "resources.name"
 msgid "Myrrh"
 msgstr "Мирра"
+
+msgctxt "resources.name"
+msgid "Myrtle"
+msgstr "Мирт"
+
+msgctxt "resources.name"
+msgid "Myrtle Berries"
+msgstr "Ягоды мирта"
+
+msgctxt "resources.name"
+msgid "Myrtle Leaves"
+msgstr "Листья мирта"
+
+msgctxt "resources.name"
+msgid "Myrtle Oil"
+msgstr "Масло мирта"
 
 msgctxt "resources.name"
 msgid "Nephrite"

@@ -847,6 +847,7 @@
         "green_vitriol": { "production_bonus": 0.15 },
         "antimony": { "production_bonus": 0.15 },
         "myrrh": { "production_bonus": 0.15 },
+        "myrtle_leaves": { "production_bonus": 0.15 },
         "frankincense": { "production_bonus": 0.15 },
         "camphor": { "production_bonus": 0.15 },
         "mercury": { "production_bonus": 0.15 }
