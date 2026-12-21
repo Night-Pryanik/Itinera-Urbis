@@ -1356,8 +1356,8 @@ msgstr "Эффект: +50%% ко всему производству на %d с.
 msgid "Effects"
 msgstr "Эффекты"
 
-msgid "Emergency measures against an epidemic: the gates are shut, the sick are isolated and the infected things are burned. The population loses health far more slowly while the decree is in force. It is issued only in a health crisis — when widespread illness or an epidemic grips the city."
-msgstr "Экстренные меры против эпидемии: ворота заперты, больные изолированы, заражённые вещи сожжены. Население теряет здоровье куда медленнее, пока указ действует. Издаётся только в кризис здоровья — когда болезни или эпидемия охватывают город."
+msgid "Emergency measures against an epidemic: the gates are shut, the sick are isolated and the infected things are burned. The population loses health far more slowly while the decree is in force. It is issued only in a health crisis — when widespread illness or an epidemic grips the city. The quarantine is an unpleasant measure: happiness does not accumulate and no celebration is held while it is in force."
+msgstr "Экстренные меры против эпидемии: ворота заперты, больные изолированы, заражённые вещи сожжены. Население теряет здоровье куда медленнее, пока указ действует. Издаётся только в кризис здоровья — когда болезни или эпидемия охватывают город. Карантин — мера неприятная: пока он действует, счастье не копится и празднества не проводятся."
 
 msgid "Enabled"
 msgstr "Включена"

@@ -66,9 +66,13 @@ func _run() -> void:
             "twenty citizens must drain the health of 20")
     _check(city.health_tier() == 3,
             "the dynamics of −10 must open the epidemic tier")
+    city.celebration_active = true
+    city.celebration_timer = 30.0
     var before: int = city.treasury
     _check(city.issue_decree("quarantine"),
             "the decree must be issued when the treasury can pay for it")
+    _check(not city.celebration_active,
+            "the quarantine must cut a running celebration short: no feast during the plague")
     _check(city.treasury == before - cost_big,
             "the price must be written off from the treasury")
     _check(city.is_decree_active("quarantine"),
@@ -84,6 +88,22 @@ func _run() -> void:
             "the halved drain must lift the dynamics by 10")
     _check(city.health_tier() == 0,
             "the lifted dynamics must leave the epidemic tier")
+
+    # --- 5a. "No feast during the plague": the city looks healthy again, but under the
+    # quarantine the happiness does not accumulate and no celebration may start ---
+    city.entertainment_balance = 10.0
+    city.health_worker_income = 20.0
+    var decree_left: float = float(city.decree_timers.get("quarantine", 0.0))
+    city.decree_timers.clear()
+    _check(city.health_tier() == 0 and is_equal_approx(city.get_happiness_rate_per_sec(), 5.0),
+            "a healthy city without the quarantine must accumulate the happiness")
+    city.decree_timers["quarantine"] = decree_left
+    city.health_worker_income = 0.0
+    _check(is_equal_approx(city.get_happiness_rate_per_sec(), 0.0),
+            "the quarantine must stop the happiness accumulation whatever the tier says")
+    city._start_celebration()
+    _check(not city.celebration_active,
+            "no celebration may start under the quarantine")
 
     # --- 6. A repeated issue is refused while the decree is in force ---
     _check(not city.issue_decree("quarantine"),
