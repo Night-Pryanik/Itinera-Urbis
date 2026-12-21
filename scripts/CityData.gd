@@ -647,7 +647,12 @@ func get_health_income() -> float:
 
 # The health one citizen writes off per tick.
 func get_health_expense() -> float:
-    return float(total_population) * float(GameData.game_balance.get("health_per_citizen", 1.0))
+    var expense := float(total_population) * float(GameData.game_balance.get("health_per_citizen", 1.0))
+    # The "Quarantine" decree contains the contagion: the population wastes the health
+    # at the reduced rate while the decree is in force.
+    if is_decree_active("quarantine"):
+        expense *= float(GameData.game_balance.get("quarantine_health_expense_factor", 0.5))
+    return expense
 
 # The net health dynamics of the last tick (income − expense); may be negative.
 func get_health_balance() -> float:
@@ -826,6 +831,20 @@ var enacted_laws: Dictionary = {}
 var law_cooldowns: Dictionary = {}
 var tax_fraction := 0.0
 
+# --- THE DECREES (the temporary orders) ---
+#
+# A decree is issued for a price from the treasury and is in force for its duration; then
+# it expires and may be issued again. The decrees are unlocked by the recordkeeping
+# technology ("Unlocks adopting decrees." in data/technologies/ancient.json) and are listed
+# on the "Decrees" page of the city management (scripts/management_tab.gd).
+const DECREES := {
+    "quarantine": {"name": "Quarantine", "health_crisis_only": true,
+        "description": "Emergency measures against an epidemic: the gates are shut, the sick are isolated and the infected things are burned. The population loses health far more slowly while the decree is in force. It is issued only in a health crisis — when widespread illness or an epidemic grips the city. The quarantine is an unpleasant measure: happiness does not accumulate and no celebration is held while it is in force."},
+}
+# The decrees in force: id -> the seconds left. The timers wind down in _tick_decrees(),
+# once per simulation tick, like the celebration timer.
+var decree_timers: Dictionary = {}
+
 func neutral_tax_percent() -> int:
     return clampi(int(GameData.game_balance.get("tax_neutral_percent", 20)), 1, 90)
 
@@ -883,6 +902,50 @@ func _tick_laws() -> void:
         if law_cooldowns[category] <= 0.0:
             law_cooldowns.erase(category)
 
+# --- THE DECREES ---
+func decree_available(id: String) -> bool:
+    return DECREES.has(id) and is_tech_unlocked("recordkeeping")
+
+# The price of a decree counts per citizen: an emergency measure of a big city is
+# proportionally as expensive as one of a small town.
+func decree_cost(id: String) -> int:
+    if not DECREES.has(id):
+        return 0
+    return int(round(total_population * float(GameData.game_balance.get("quarantine_decree_cost_per_citizen", 100.0))))
+
+func decree_duration(id: String) -> float:
+    return float(GameData.game_balance.get("quarantine_decree_duration_sec", 120.0))
+
+func is_decree_active(id: String) -> bool:
+    return float(decree_timers.get(id, 0.0)) > 0.0
+
+# An emergency measure is issued only while the crisis it fights is on: the quarantine
+# waits for a health crisis (the widespread illness or the epidemic — the tier 2 or 3).
+func decree_issue_locked(id: String) -> bool:
+    return bool(DECREES.get(id, {}).get("health_crisis_only", false)) and health_tier() < 2
+
+# Issues the decree: pays its price from the treasury and starts its timer. Refuses when
+# the decree is unknown, not yet unlocked, already in force, locked behind its crisis or
+# the treasury cannot pay.
+func issue_decree(id: String) -> bool:
+    if not decree_available(id) or is_decree_active(id) or decree_issue_locked(id):
+        return false
+    var cost := decree_cost(id)
+    if total_population < 1 or cost <= 0 or not spend_treasury(cost):
+        return false
+    decree_timers[id] = decree_duration(id)
+    # A feast during the plague is forbidden: the decree cuts a running celebration short.
+    _cancel_celebration_if_lawless()
+    city_updated.emit()
+    return true
+
+func _tick_decrees() -> void:
+    for id in decree_timers.keys():
+        decree_timers[id] = float(decree_timers[id]) - SIMULATION_TICK
+        if float(decree_timers[id]) <= 0.0:
+            decree_timers.erase(id)
+            city_updated.emit()
+
 func tax_percent() -> int:
     return int(law_value("poll_tax")) if law_available("poll_tax") else neutral_tax_percent()
 
@@ -894,6 +957,7 @@ func _tax_pressure(rate: int) -> float:
 func setup():
     enacted_laws.clear()
     law_cooldowns.clear()
+    decree_timers.clear()
     tax_fraction = 0.0
     city_storage.clear()
     city_quality_detail.clear()
@@ -2575,6 +2639,7 @@ func do_tick(outdoor_workers: Dictionary = {}):
         return
 
     _tick_laws()
+    _tick_decrees()
     # The contribution of the science buildings to the rate is recalculated from scratch on every tick
     # (see the block "THE RECIPE "SCIENCE"" in the loop of the buildings below). The records by the buildings
     # are collected into an intermediate list, after the loop the rate is assembled from it
@@ -3079,19 +3144,26 @@ func get_happiness_source_rates(proposed := -1, policy := "") -> Dictionary:
         match crime_tier(proposed, policy):
             2: rates["Crime"] = -total * 0.2
             3: rates["Crime"] = -total
-        # The sickness of the city takes from the happiness growth the same way the
-        # crime does: −10% / −25% by the tier, and the epidemic stops the growth.
-        match health_tier():
-            1: rates["Disease"] = -total * 0.1
-            2: rates["Disease"] = -total * 0.25
-            3: rates["Disease"] = -total
+        # The quarantine is an unpleasant measure: whatever the tier of the health says,
+        # the happiness does not accumulate under it — there is no feast during the plague.
+        # The whole growth is taken by one row.
+        if is_decree_active("quarantine"):
+            rates["Quarantine"] = -total
+        else:
+            # The sickness of the city takes from the happiness growth the same way the
+            # crime does: −10% / −25% by the tier, and the epidemic stops the growth.
+            match health_tier():
+                1: rates["Disease"] = -total * 0.1
+                2: rates["Disease"] = -total * 0.25
+                3: rates["Disease"] = -total
     return rates
 
 # Advances the happiness pool by one tick. During a celebration the pool is frozen; on the
 # end of the celebration it resets and the next threshold grows geometrically.
 func _cancel_celebration_if_lawless() -> void:
-    # Both the lawlessness and the epidemic cut the celebration short and block a new one.
-    if celebration_active and (crime_tier() == 3 or health_tier() == 3):
+    # The lawlessness, the epidemic and the quarantine cut the celebration short and
+    # block a new one: there is no feast during the plague.
+    if celebration_active and (crime_tier() == 3 or health_tier() == 3 or is_decree_active("quarantine")):
         _end_celebration()
 
 func _tick_happiness() -> void:
@@ -3108,7 +3180,7 @@ func _tick_happiness() -> void:
         _start_celebration()
 
 func _start_celebration() -> void:
-    if crime_tier() == 3 or health_tier() == 3:
+    if crime_tier() == 3 or health_tier() == 3 or is_decree_active("quarantine"):
         return
     celebration_active = true
     celebration_timer = float(GameData.game_balance.get("celebration_duration_sec", 30))
