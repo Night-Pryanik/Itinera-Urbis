@@ -65,6 +65,15 @@
       "type": "product",
       "category": "other",
       "icon": "healing_herbs.png"
+    },
+    {
+      "id": "eucalyptus_leaves",
+      "price": 9,
+      "name": "Eucalyptus Leaves",
+      "description": "The long sickle-shaped leaves of the eucalyptus, sharp with clean oil.",
+      "type": "product",
+      "category": "other",
+      "icon": "eucalyptus_leaves.png"
     }
   ]
 }

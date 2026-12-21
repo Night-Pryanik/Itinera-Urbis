@@ -862,6 +862,7 @@
         "salt": { "production_bonus": 0.10 },
         "mustard": { "production_bonus": 0.10 },
         "ginger": { "production_bonus": 0.10 },
+        "eucalyptus_leaves": { "production_bonus": 0.10 },
         "cloves": { "production_bonus": 0.10 },
         "cinnamon": { "production_bonus": 0.10 },
         "nutmeg": { "production_bonus": 0.10 },

@@ -6035,6 +6035,10 @@ msgid "Presses fragrant essential oil from citrus peel."
 msgstr "Отжимает душистое эфирное масло из кожуры цитрусов."
 
 msgctxt "crafts.description"
+msgid "Presses fragrant essential oil from eucalyptus leaves."
+msgstr "Выдавливает душистое эфирное масло из листьев эвкалипта."
+
+msgctxt "crafts.description"
 msgid "Presses fragrant essential oil from myrtle leaves."
 msgstr "Выдавливает душистое эфирное масло из листьев мирта."
 
@@ -6785,6 +6789,10 @@ msgstr "Эмалевая живопись"
 msgctxt "crafts.name"
 msgid "Entertainment"
 msgstr "Развлечения"
+
+msgctxt "crafts.name"
+msgid "Eucalyptus Oil"
+msgstr "Масло эвкалипта"
 
 msgctxt "crafts.name"
 msgid "Fabric"
@@ -11227,8 +11235,16 @@ msgid "The essence of the city, signed with its name."
 msgstr "Эссенция города, подписанная его именем."
 
 msgctxt "resources.description"
+msgid "The essential oil pressed from eucalyptus leaves."
+msgstr "Эфирное масло, выдавленное из листьев эвкалипта."
+
+msgctxt "resources.description"
 msgid "The essential oil pressed from myrtle leaves."
 msgstr "Эфирное масло, выдавленное из листьев мирта."
+
+msgctxt "resources.description"
+msgid "The eucalyptus is the tall gum tree of Australia, and there are hundreds of its kinds: smooth pale trunks that shed their bark in strips, sickle-shaped leaves that hang edge-on to the sun, and a smell of clean oil that rises from the crushed leaf. The peoples of Australia held the tree as medicine and as shade: the leaves were laid on wounds, the smoke was breathed for the fever, and the wood served for tools and for digging.\n\nWhen the botanists of Europe met the tree, it travelled the world as a wonder of growth: planted in California, around the Mediterranean, in Africa, India and South America, it drained the swamps where the fevers bred, and gave firewood, shade and timber in a few years where other trees needed many. The plantations of the warm lands grew whole forests of it, the same fast wood became the furnish of the paper mills, and the leaves gave their oil to the perfumer and to the pharmacy.\n\nIn the city the eucalyptus stands at the [ref:improvements:plantation|plantation] like the other trees of the orchard: the [ref:professions:planter|planter] takes from the rows the [ref:products:eucalyptus_leaves|leaves] and the [ref:products:eucalyptus_bark|bark]. The leaves are pressed for the [ref:products:eucalyptus_oil|oil] of the perfumer and tend the sick breath as a medicine; the bark joins the fibres of the [ref:products:paper|paper] and the agents of the tan."
+msgstr "Эвкалипт — высокое гумовое дерево Австралии, и видов его сотни: гладкие светлые стволы, спадающие корой лоскутами, серповидные листья, висящие ребром к солнцу, и запах чистого масла, что поднимается от размятого листа. Народы Австралии держали дерево и лекарством, и тенью: листья клали на раны, дым вдыхали при лихорадке, а дерево шло на орудия и на лопаты.\n\nКогда ботаники Европы встретили это дерево, оно обошло весь мир как чудо роста: сажали его в Калифорнии, вокруг Средиземного моря, в Африке, Индии и Южной Америке; он осушал болота, где заводились лихорадки, и давал дрова, тень и лес за несколько лет там, где другим деревьям нужно было много. Плантации тёплых земель вырастили целые леса из него, этот же быстрый лес пошёл на бумагу мельниц, а листья отдали своё масло парфюмеру и аптеке.\n\nВ городе эвкалипт стоит на [ref:improvements:plantation|плантации], как прочие деревья сада: [ref:professions:planter|садовник] снимает с рядов [ref:products:eucalyptus_leaves|листья] и [ref:products:eucalyptus_bark|кору]. Из листьев выдавливают [ref:products:eucalyptus_oil|масло] для парфюмера, и ими лечат больное дыхание; кора попадает в волокна [ref:products:paper|бумаги] и в составы для дубления."
 
 msgctxt "resources.description"
 msgid "The everyday watch is a clock small enough to be carried: a brass case, a steel train of wheels and pinions, a spring that drives them, an escapement that lets the spring go one tooth at a time, and a balance that counts the teeth and swings. Behind the dial there is no new idea of time, only the tower clock and the weight that used to drive it, made small enough to lie in a pocket.\n\nThe portable clock was the last step of a long road. Weight-driven clocks struck the hours in the towers of the cathedrals and the town halls, and the spring that replaced the weight is what made the movement portable; the escapement and then the balance spring gave it a rate steady enough to be trusted, and the small clock became a piece of jewellery, a private claim on the hour. The wrist came later, when a movement small and robust enough could be strapped to the arm instead of hung at the belt.\n\nIn the city the watch is made in the [ref:buildings:watchmaker_house|watchmaker's house] of [ref:products:brass|brass], [ref:products:steel|steel] and [ref:products:fine_clear_glass|clear glass], and the [ref:professions:watchmaker|watchmaker] files the pivots on which the work of the bench depends. It is the plainest of the two watches, meant to be carried and consulted rather than displayed, and it is the same movement as the [ref:products:luxury_watch|luxury watch] with everything expensive left out."
@@ -11237,6 +11253,10 @@ msgstr "Обычные часы — это часы, достаточно мал
 msgctxt "resources.description"
 msgid "The explosive mix of nitre, sulfur and charcoal."
 msgstr "Взрывная смесь селитры, серы и угля."
+
+msgctxt "resources.description"
+msgid "The fibrous bark of the gum tree, shed in strips and rich in tannin."
+msgstr "Волокнистая кора гумового дерева, спадающая лоскутами и богатая дубильными веществами."
 
 msgctxt "resources.description"
 msgid "The fiery pod of the chili plant."
@@ -11549,6 +11569,10 @@ msgstr "Лёгкий растворитель, перегнанный из не�
 msgctxt "resources.description"
 msgid "The logwood of the campeche tree, cut for the dye."
 msgstr "Кампешевое дерево, срубленное на краситель."
+
+msgctxt "resources.description"
+msgid "The long sickle-shaped leaves of the eucalyptus, sharp with clean oil."
+msgstr "Длинные серповидные листья эвкалипта, острые от чистого масла."
 
 msgctxt "resources.description"
 msgid "The long-haired ox of the highlands, a pack and dairy animal of the mountains."
@@ -12997,6 +13021,22 @@ msgstr "Развлечения"
 msgctxt "resources.name"
 msgid "Essence of <city_name>"
 msgstr "Эссенция «<city_name>»"
+
+msgctxt "resources.name"
+msgid "Eucalyptus"
+msgstr "Эвкалипт"
+
+msgctxt "resources.name"
+msgid "Eucalyptus Bark"
+msgstr "Кора эвкалипта"
+
+msgctxt "resources.name"
+msgid "Eucalyptus Leaves"
+msgstr "Листья эвкалипта"
+
+msgctxt "resources.name"
+msgid "Eucalyptus Oil"
+msgstr "Масло эвкалипта"
 
 msgctxt "resources.name"
 msgid "Fabric"

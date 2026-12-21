@@ -822,6 +822,16 @@
       "category": "material",
       "unlock_tech": "wood_processing",
       "icon": "rubber.png"
+    },
+    {
+      "id": "eucalyptus_bark",
+      "price": 5,
+      "name": "Eucalyptus Bark",
+      "description": "The fibrous bark of the gum tree, shed in strips and rich in tannin.",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "wood_processing",
+      "icon": "eucalyptus_bark.png"
     }
   ]
 }
