@@ -51,7 +51,16 @@ func _run() -> void:
     _check(cost_small > 0 and cost_big == 2 * cost_small,
             "the price must count per citizen: twice the citizens, twice the price")
 
-    # --- 3. The epidemic before the decree, and the issue ---
+    # --- 3. An emergency measure waits for the crisis ---
+    city.total_population = 10
+    _check(city.decree_issue_locked("quarantine"),
+            "the quarantine must be locked outside a health crisis")
+    _check(not city.issue_decree("quarantine"),
+            "the decree must be refused outside a health crisis")
+    _check(city.decree_timers.is_empty(),
+            "a refused issue must start no timer")
+
+    # --- 4. The epidemic before the decree, and the issue ---
     _check(is_equal_approx(city.get_health_expense(), 20.0),
             "twenty citizens must drain the health of 20")
     _check(city.health_tier() == 3,
@@ -67,7 +76,7 @@ func _run() -> void:
             city.decree_duration("quarantine")),
             "the timer must start at the full duration")
 
-    # --- 4. The quarantine halves the health drain and lifts the epidemic ---
+    # --- 5. The quarantine halves the health drain and lifts the epidemic ---
     _check(is_equal_approx(city.get_health_expense(), 10.0),
             "the quarantine must halve the health drain: 20 down to 10")
     _check(is_equal_approx(city.get_health_balance(), 0.0),
@@ -75,11 +84,11 @@ func _run() -> void:
     _check(city.health_tier() == 0,
             "the lifted dynamics must leave the epidemic tier")
 
-    # --- 5. A repeated issue is refused while the decree is in force ---
+    # --- 6. A repeated issue is refused while the decree is in force ---
     _check(not city.issue_decree("quarantine"),
             "a decree in force cannot be issued again")
 
-    # --- 6. The decree expires and the old dynamics return ---
+    # --- 7. The decree expires and the old dynamics return ---
     city.decree_timers["quarantine"] = 0.5
     city._tick_decrees()
     _check(not city.is_decree_active("quarantine"),
@@ -91,7 +100,7 @@ func _run() -> void:
     _check(city.health_tier() == 3,
             "the dynamics must fall back into the epidemic without the decree")
 
-    # --- 7. An unaffordable decree is refused ---
+    # --- 8. An unaffordable decree is refused ---
     city.treasury = 0
     _check(not city.issue_decree("quarantine"),
             "a decree the treasury cannot pay for must be refused")
@@ -100,9 +109,14 @@ func _run() -> void:
     _check(city.treasury == 0,
             "a refused issue must write off nothing")
 
-    # --- 8. The city tick winds the timer down ---
+    # --- 9. The city tick winds the timer down ---
+    # The health worker income forces the crisis at one citizen: the decree is an
+    # emergency measure, and a healthy city cannot issue it.
     city.total_population = 1
+    city.health_worker_income = -20.0
     city.treasury = 100000
+    _check(not city.decree_issue_locked("quarantine"),
+            "the epidemic must unlock the decree")
     _check(city.issue_decree("quarantine"),
             "the decree must be issued again after the expiry")
     var left: float = float(city.decree_timers.get("quarantine", 0.0))

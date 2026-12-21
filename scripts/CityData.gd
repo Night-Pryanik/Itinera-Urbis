@@ -838,8 +838,8 @@ var tax_fraction := 0.0
 # technology ("Unlocks adopting decrees." in data/technologies/ancient.json) and are listed
 # on the "Decrees" page of the city management (scripts/management_tab.gd).
 const DECREES := {
-    "quarantine": {"name": "Quarantine",
-        "description": "Emergency measures against an epidemic: the gates are shut, the sick are isolated and the infected things are burned. The population loses health far more slowly while the decree is in force."},
+    "quarantine": {"name": "Quarantine", "health_crisis_only": true,
+        "description": "Emergency measures against an epidemic: the gates are shut, the sick are isolated and the infected things are burned. The population loses health far more slowly while the decree is in force. It is issued only in a health crisis — when widespread illness or an epidemic grips the city."},
 }
 # The decrees in force: id -> the seconds left. The timers wind down in _tick_decrees(),
 # once per simulation tick, like the celebration timer.
@@ -919,10 +919,16 @@ func decree_duration(id: String) -> float:
 func is_decree_active(id: String) -> bool:
     return float(decree_timers.get(id, 0.0)) > 0.0
 
+# An emergency measure is issued only while the crisis it fights is on: the quarantine
+# waits for a health crisis (the widespread illness or the epidemic — the tier 2 or 3).
+func decree_issue_locked(id: String) -> bool:
+    return bool(DECREES.get(id, {}).get("health_crisis_only", false)) and health_tier() < 2
+
 # Issues the decree: pays its price from the treasury and starts its timer. Refuses when
-# the decree is unknown, not yet unlocked, already in force, or the treasury cannot pay.
+# the decree is unknown, not yet unlocked, already in force, locked behind its crisis or
+# the treasury cannot pay.
 func issue_decree(id: String) -> bool:
-    if not decree_available(id) or is_decree_active(id):
+    if not decree_available(id) or is_decree_active(id) or decree_issue_locked(id):
         return false
     var cost := decree_cost(id)
     if total_population < 1 or cost <= 0 or not spend_treasury(cost):

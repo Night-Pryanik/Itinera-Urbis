@@ -1359,7 +1359,7 @@ msgstr ""
 msgid "Effects"
 msgstr ""
 
-msgid "Emergency measures against an epidemic: the gates are shut, the sick are isolated and the infected things are burned. The population loses health far more slowly while the decree is in force."
+msgid "Emergency measures against an epidemic: the gates are shut, the sick are isolated and the infected things are burned. The population loses health far more slowly while the decree is in force. It is issued only in a health crisis — when widespread illness or an epidemic grips the city."
 msgstr ""
 
 msgid "Enabled"

@@ -159,7 +159,8 @@ func _update_decree(id: String) -> void:
     row.price.text = tr("Cost: %d coins") % CityData.decree_cost(id) \
             + " · " + tr("Duration: %d s") % int(CityData.decree_duration(id))
     var left := ceili(float(CityData.decree_timers.get(id, 0.0)))
-    row.issue.disabled = left > 0 or CityData.treasury < CityData.decree_cost(id)
+    row.issue.disabled = left > 0 or CityData.treasury < CityData.decree_cost(id) \
+            or CityData.decree_issue_locked(id)
     row.timer.text = tr("In force: %d s left") % left if left > 0 else ""
 
 func _issue(id: String) -> void:
