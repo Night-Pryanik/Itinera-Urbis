@@ -9,7 +9,7 @@ extends Control
 # bar says "icon: number", not the name of the quantity. Every segment shows a
 # breakdown on hover (the treasury reuses the panel of the HUD) and answers a
 # click with a jump to the city screen — population opens the window, the coins
-# go to the Laws of city management, and the other three readouts go to their
+# go to Policies of city management, and the other three readouts go to their
 # own sections of the Resources tab.
 #
 # The bar is built for the map only: it is not shown over the city window (the
@@ -235,9 +235,9 @@ func update_happiness() -> void:
     var amount_text := str(int(round(amount)))
     var rate_value := _fmt_flow_rate(absf(rate))
     if rate > 0.0:
-        label.text = tr("%d  +%s/s") % [int(round(amount)), rate_value]
+        label.text = tr("%d  +%s") % [int(round(amount)), rate_value]
     elif rate < 0.0:
-        label.text = tr("%d  -%s/s") % [int(round(amount)), rate_value]
+        label.text = tr("%d  -%s") % [int(round(amount)), rate_value]
     else:
         label.text = amount_text
 
@@ -258,9 +258,13 @@ static func _fmt_flow_rate(rate: float) -> String:
 
 # The cursor over a segment. The treasury and the happiness/time tooltips poll
 # their hover like the treasury tooltip of the HUD; the segment itself must be
-# visible and the city window must not cover the bar.
+# visible and no window (the pause or settings menu, the city window) may cover
+# the bar.
 func _is_segment_hovered(mouse_pos: Vector2) -> String:
     if not is_instance_valid(self) or not visible:
+        return ""
+    if main_map != null and is_instance_valid(main_map) \
+            and main_map.has_method("is_status_bar_blocked") and main_map.is_status_bar_blocked():
         return ""
     if main_map != null and is_instance_valid(main_map) and main_map.has_method("is_city_ui_visible") \
             and main_map.is_city_ui_visible():
@@ -521,7 +525,7 @@ func hide_all_tooltips() -> void:
 # --- navigation --------------------------------------------------------------
 
 # A click on a segment jumps to the city screen: population opens the window,
-# the coins go to the Laws, and the flow readouts go to their own sections of
+# the coins go to Policies, and the flow readouts go to their own sections of
 # the Resources tab.
 func _on_segment_clicked(seg_key: String) -> void:
     if main_map == null or not is_instance_valid(main_map):
@@ -530,8 +534,8 @@ func _on_segment_clicked(seg_key: String) -> void:
         return
     match seg_key:
         SEG_TREASURY:
-            if main_map.has_method("open_city_management_laws"):
-                main_map.open_city_management_laws()
+            if main_map.has_method("open_city_management_policies"):
+                main_map.open_city_management_policies()
         SEG_HAPPINESS, SEG_ORDER, SEG_HEALTH:
             if main_map.has_method("open_city_resources"):
                 main_map.open_city_resources(_resource_section_of(seg_key))

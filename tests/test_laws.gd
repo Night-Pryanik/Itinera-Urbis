@@ -35,6 +35,41 @@ func _run() -> void:
     city.total_population = 10
     var panel = load("res://scripts/management_tab.gd").new()
     root.add_child(panel)
+    var children: Array = panel.content.get_children()
+    var texts := []
+    var goto_buttons := []
+    for child in children:
+        if child is Label:
+            texts.append(child.text)
+        elif child is HBoxContainer:
+            for sub in child.get_children():
+                if sub is Label:
+                    texts.append(sub.text)
+                elif sub is Button and sub.name == "TechGotoButton":
+                    goto_buttons.append(sub)
+    var locked_techs := []
+    for category in city.LAW_CATEGORIES:
+        var tech: String = city.LAW_CATEGORIES[category].tech
+        if city.is_tech_unlocked(tech):
+            continue
+        locked_techs.append(tech)
+        var heading := tr(city.LAW_CATEGORIES[category].name)
+        check(texts.has(heading), "A locked category keeps its heading")
+        check(texts.has(tr("Requires research:")) and texts.has(city.get_tech_name(tech)),
+                "A locked category explains which research it needs")
+        var at := -1
+        for i in children.size():
+            if children[i] is Label and children[i].text == heading:
+                at = i
+        check(at > 0 and at < children.size() - 1 and children[at - 1] is HSeparator and children[at + 1] is HSeparator,
+                "A category heading is fenced off by separators on both sides")
+    check(goto_buttons.size() == locked_techs.size(), "Every locked category carries a go-to button")
+    var requested := []
+    panel.tech_focus_requested.connect(func(tech_id: String): requested.append(tech_id))
+    for button in goto_buttons:
+        button.pressed.emit()
+    for tech in locked_techs:
+        check(requested.has(tech), "The go-to button asks for its own technology")
     panel._draft(90, "poll_tax")
     check(city.tax_percent() == 20 and city.law_cooldowns.is_empty(), "Draft must not change policy")
     check(city.get_happiness_rate_per_sec(90) < city.get_happiness_rate_per_sec(), "Tax burden")

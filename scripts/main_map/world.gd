@@ -38,6 +38,10 @@ func _initialize_map():
     CityData.setup()
     CityData.city_name = selected_city_name
     map_renderer.load_icons()
+    # The pictures of the technology tree load in the background while the world is built:
+    # the tree is built from them at the end of the loading (see MainMap._ready).
+    if _loading_overlay != null:
+        city_ui.prefetch_technologies()
 
     # We set the starting sizes of the Ring and the Region from the configuration.
     ring_rows = start_ring_rows

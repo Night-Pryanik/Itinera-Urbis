@@ -28,6 +28,7 @@ const UiScale = preload("res://scripts/ui_scale.gd")
     "ResourceDisplayIntervalSlider", true, false)
 @onready var resource_display_interval_value_label: Label = find_child(
     "ResourceDisplayIntervalValueLabel", true, false)
+@onready var start_paused_checkbox: CheckBox = find_child("StartPausedCheckBox", true, false)
 @onready var hud_message_duration_slider: HSlider = find_child(
     "HudMessageDurationSlider", true, false)
 @onready var hud_message_duration_value_label: Label = find_child(
@@ -68,6 +69,7 @@ func _ready():
             or not building_detail_delay_value_label \
             or not resource_display_interval_slider \
             or not resource_display_interval_value_label \
+            or not start_paused_checkbox \
             or not hud_message_duration_slider \
             or not hud_message_duration_value_label \
             or not clock_checkbox \
@@ -108,6 +110,7 @@ func _ready():
     extended_tooltip_delay_slider.value_changed.connect(_on_extended_tooltip_delay_changed)
     building_detail_delay_slider.value_changed.connect(_on_building_detail_delay_changed)
     resource_display_interval_slider.value_changed.connect(_on_resource_display_interval_changed)
+    start_paused_checkbox.toggled.connect(_on_start_paused_toggled)
     hud_message_duration_slider.value_changed.connect(_on_hud_message_duration_changed)
     clock_checkbox.toggled.connect(_on_clock_toggled)
     fps_checkbox.toggled.connect(_on_fps_toggled)
@@ -490,6 +493,8 @@ func load_settings():
             "interface", "building_detail_delay", 0.5)
         resource_display_interval_slider.value = config.get_value(
             "game", "resource_display_interval", 1.0)
+        start_paused_checkbox.button_pressed = config.get_value(
+            "game", "start_paused", false)
         hud_message_duration_slider.value = config.get_value(
             "interface", "hud_message_duration", 15.0)
         clock_checkbox.button_pressed = config.get_value("interface", "show_clock", true)
@@ -502,6 +507,7 @@ func load_settings():
         extended_tooltip_delay_slider.value = 1.0
         building_detail_delay_slider.value = 0.5
         resource_display_interval_slider.value = 1.0
+        start_paused_checkbox.button_pressed = false
         hud_message_duration_slider.value = 15.0
         clock_checkbox.button_pressed = true
         fps_checkbox.button_pressed = true
@@ -535,6 +541,7 @@ func save_settings():
     config.set_value("interface", "extended_tooltip_delay", extended_tooltip_delay_slider.value)
     config.set_value("interface", "building_detail_delay", building_detail_delay_slider.value)
     config.set_value("game", "resource_display_interval", resource_display_interval_slider.value)
+    config.set_value("game", "start_paused", start_paused_checkbox.button_pressed)
     config.set_value("interface", "hud_message_duration", hud_message_duration_slider.value)
     config.set_value("interface", "show_clock", clock_checkbox.button_pressed)
     config.set_value("interface", "show_fps", fps_checkbox.button_pressed)
@@ -594,6 +601,10 @@ func _on_building_detail_delay_changed(_value: float):
 
 func _on_resource_display_interval_changed(_value: float):
     _update_resource_display_interval_label()
+    save_settings()
+    _apply_to_game()
+
+func _on_start_paused_toggled(_pressed: bool):
     save_settings()
     _apply_to_game()
 

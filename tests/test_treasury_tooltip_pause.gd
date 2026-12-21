@@ -59,6 +59,7 @@ func _run() -> void:
     _test_state_machine(main_map, panel, label_center)
     _test_forwarding(ap, main_map, panel, label_center)
     _test_pause_hides(main_map, ap, panel, label_center)
+    _test_settings_hides(main_map, ap, panel, label_center)
     _test_city_hides(main_map, panel, label_center)
 
     _finish()
@@ -120,6 +121,27 @@ func _test_pause_hides(main_map, ap, panel: Panel, label_center: Vector2) -> voi
     check(panel.visible, "3: the breakdown is shown before the pause")
     ap.set_active(true)
     check(not panel.visible, "3: the pause must not leave the breakdown hanging")
+    ap.set_active(false)
+
+func _test_settings_hides(main_map, ap, panel: Panel, label_center: Vector2) -> void:
+    # The settings menu stands on its own layer while the pause menu is hidden, and the
+    # active pause keeps the tooltip polling alive under it. Neither the treasury
+    # breakdown nor the status bar breakdown tooltips may appear over the settings.
+    ap.set_active(true)
+    main_map._update_treasury_tooltip(main_map.building_detail_delay + 0.1, label_center)
+    check(panel.visible, "4: the breakdown is shown before the settings")
+    main_map.settings_menu.show()
+    for _i in range(6):
+        main_map._update_treasury_tooltip(0.1, label_center)
+    check(not panel.visible, "4: the settings menu must not let the breakdown hang over it")
+    var bar = main_map.top_right_panel
+    var happiness_center: Vector2 = bar.segment_global_rect("happiness").get_center()
+    bar._process_tooltips(10.0, happiness_center)
+    check(not bar._flow_tooltip_panel.visible,
+            "4: the settings menu must not let the status bar tooltips hang over it")
+    main_map.settings_menu.hide()
+    main_map._update_treasury_tooltip(main_map.building_detail_delay + 0.1, label_center)
+    check(panel.visible, "4: the breakdown comes back after the settings are closed")
     ap.set_active(false)
 
 func _test_city_hides(main_map, panel: Panel, label_center: Vector2) -> void:

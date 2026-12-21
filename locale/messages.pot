@@ -204,10 +204,10 @@ msgstr ""
 msgid "%.2f sec"
 msgstr ""
 
-msgid "%d  +%s/s"
+msgid "%d  +%s"
 msgstr ""
 
-msgid "%d  -%s/s"
+msgid "%d  -%s"
 msgstr ""
 
 msgid "%d / %.1f sec"
@@ -484,6 +484,9 @@ msgid "A mod lower in the list overrides the mods above it."
 msgstr ""
 
 msgid "A mountain spring is revealed — an aqueduct can bring its water to the city."
+msgstr ""
+
+msgid "A new game and a loaded save start with the simulation paused. The interface stays available and your actions are queued until you resume."
 msgstr ""
 
 msgid "A range is shown because the goods in the group have different base prices."
@@ -1605,6 +1608,9 @@ msgstr ""
 msgid "Go to encyclopedia page"
 msgstr ""
 
+msgid "Go to the technology"
+msgstr ""
+
 msgid "Go to the technology list"
 msgstr ""
 
@@ -1878,9 +1884,6 @@ msgstr ""
 msgid "Lawlessness: −50% treasury income, −30% goods. No happiness growth or celebrations."
 msgstr ""
 
-msgid "Laws"
-msgstr ""
-
 msgid "Left-click on a hex to place: %s"
 msgstr ""
 
@@ -2095,6 +2098,9 @@ msgid "No limit"
 msgstr ""
 
 msgid "No limit lets the game run as fast as it can. Vertical synchronization can cap the frame rate as well."
+msgstr ""
+
+msgid "No matches"
 msgstr ""
 
 msgid "No messages yet."
@@ -2325,6 +2331,9 @@ msgstr ""
 msgid "Plan: demand %s units/sec × price %s = %s coins/sec"
 msgstr ""
 
+msgid "Policies"
+msgstr ""
+
 msgid "Poll tax"
 msgstr ""
 
@@ -2356,6 +2365,9 @@ msgid "Postpone"
 msgstr ""
 
 msgid "Preparing starting area..."
+msgstr ""
+
+msgid "Preparing technologies..."
 msgstr ""
 
 msgid "Preparing world..."
@@ -2575,6 +2587,9 @@ msgid "Requirements not met: "
 msgstr ""
 
 msgid "Requires a harbor on this water body"
+msgstr ""
+
+msgid "Requires research:"
 msgstr ""
 
 msgid "Requires research: %s"
@@ -2820,6 +2835,9 @@ msgstr ""
 msgid "Search by name"
 msgstr ""
 
+msgid "Search technologies"
+msgstr ""
+
 msgid "Seas"
 msgstr ""
 
@@ -2950,6 +2968,12 @@ msgid "Start"
 msgstr ""
 
 msgid "Start operation (%s)"
+msgstr ""
+
+msgid "Start the game paused"
+msgstr ""
+
+msgid "Starting the game"
 msgstr ""
 
 msgid "Stop \"%s\""

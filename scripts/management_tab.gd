@@ -2,9 +2,18 @@ extends VBoxContainer
 
 const UI_THEME = preload("res://scripts/ui_theme.gd")
 const UiHelpers = preload("res://scripts/ui_helpers.gd")
-const PAGE_ICONS := {"Laws": "laws.png", "Decrees": "decrees.png", "Administration": "administration.png"}
-const PAGES := {"Laws": "code_of_laws", "Decrees": "recordkeeping", "Administration": "civil_service"}
-var page := "Laws"
+const PAGE_ICONS := {"Policies": "laws.png", "Decrees": "decrees.png", "Administration": "administration.png"}
+const PAGES := {"Policies": "code_of_laws", "Decrees": "recordkeeping", "Administration": "civil_service"}
+const ICON_GO_TO := "goto.svg"
+const GOTO_BUTTON_SIZE := 24
+const GOTO_ICON_SIZE := 18
+# The same left inset as the sections of the Resources tab, so the text of every page
+# does not touch the left edge of the panel.
+const SECTION_MARGIN_LEFT := 8
+# A "Requires research" line asks the city window to open the technology tree on that
+# technology: the tab itself does not know how the window switches tabs.
+signal tech_focus_requested(tech_id: String)
+var page := "Policies"
 var content := VBoxContainer.new()
 var buttons: Dictionary = {}
 var editors: Dictionary = {}
@@ -36,9 +45,14 @@ func _ready() -> void:
     var scroll := ScrollContainer.new()
     scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
     add_child(scroll)
+    var margin := MarginContainer.new()
+    margin.name = "SectionMargin"
+    margin.add_theme_constant_override("margin_left", SECTION_MARGIN_LEFT)
+    margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    scroll.add_child(margin)
     content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     content.add_theme_constant_override("separation", 12)
-    scroll.add_child(content)
+    margin.add_child(content)
     visibility_changed.connect(_refresh)
     CityData.city_updated.connect(_refresh)
     ThemeManager.theme_applied.connect(_reset)
@@ -53,7 +67,7 @@ func _select(key: String) -> void:
     _refresh()
 
 # Opens a page from outside the tab: the status bar of the map sends the coins
-# to the Laws through city_ui.
+# to Policies through city_ui.
 func select_page(key: String) -> void:
     if not PAGES.has(key):
         return
@@ -83,8 +97,8 @@ func _refresh() -> void:
 
 func _page_title(key: String) -> String:
     match key:
-        "Laws":
-            return tr("Laws")
+        "Policies":
+            return tr("Policies")
         "Decrees":
             return tr("Decrees")
         "Administration":
@@ -103,37 +117,66 @@ func _rebuild() -> void:
         child.queue_free()
     var tech: String = PAGES[page]
     if not CityData.is_tech_unlocked(tech):
-        _label(content, tr("Requires research: %s") % CityData.get_tech_name(tech))
+        _research_requirement(tech)
         return
     if page == "Decrees":
         _build_decrees()
         return
-    if page != "Laws":
+    if page != "Policies":
         _label(content, tr("No administrative actions available."))
         return
+    # A locked category keeps its heading and separators: the "Requires research" line
+    # then says which category it belongs to. The leading separator fences the category
+    # off from the block above, so the line cannot be read as part of the previous one.
     for category in CityData.LAW_CATEGORIES:
-        var required: String = CityData.LAW_CATEGORIES[category].tech
-        if not CityData.is_tech_unlocked(required):
-            _label(content, tr("Requires research: %s") % CityData.get_tech_name(required))
-            continue
-        var first := true
+        var listed := []
         for id in CityData.LAWS:
             var law: Dictionary = CityData.LAWS[id]
-            if law.category != category or not CityData.law_available(id):
-                continue
-            if first:
-                _label(content, tr(CityData.LAW_CATEGORIES[category].name), true)
-                content.add_child(HSeparator.new())
-                first = false
-            _editor(id, law)
+            if law.category == category and (not law.has("tech") or CityData.is_tech_unlocked(law.tech)):
+                listed.append(id)
+        if listed.is_empty():
+            continue
+        content.add_child(HSeparator.new())
+        _label(content, tr(CityData.LAW_CATEGORIES[category].name), true)
+        content.add_child(HSeparator.new())
+        var required: String = CityData.LAW_CATEGORIES[category].tech
+        if not CityData.is_tech_unlocked(required):
+            _research_requirement(required)
+            continue
+        for id in listed:
+            if CityData.law_available(id):
+                _editor(id, CityData.LAWS[id])
+
+# The line of a technology the page or its category needs: the caption, a small button that
+# opens the technology tree on that technology, and the name of the technology.
+func _research_requirement(tech: String) -> void:
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 6)
+    content.add_child(row)
+    _label(row, tr("Requires research:")).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    var button := Button.new()
+    button.name = "TechGotoButton"
+    button.custom_minimum_size = Vector2(GOTO_BUTTON_SIZE, GOTO_BUTTON_SIZE)
+    button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    var tex := IconRegistry.get_texture(ICON_GO_TO)
+    if tex != null:
+        button.icon = tex
+        button.expand_icon = true
+        button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        button.add_theme_constant_override("icon_max_width", GOTO_ICON_SIZE)
+        button.add_theme_constant_override("icon_max_height", GOTO_ICON_SIZE)
+    button.tooltip_text = tr("Go to the technology")
+    button.pressed.connect(func(): tech_focus_requested.emit(tech))
+    row.add_child(button)
+    _label(row, CityData.get_tech_name(tech)).size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 # --- THE DECREES PAGE ---
 #
 # A row per decree: the name, what it does, the price and the duration, and one button —
 # "Issue the decree" while it is silent, the countdown while it is in force. The rows are
 # grouped by the categories of the decrees, exactly like the laws: a category with its
-# technology not researched shows the "Requires research" line, a category with no decrees
-# is not drawn at all. The rows are built once per page state and are refreshed in place
+# technology not researched keeps its heading and shows the "Requires research" line, a
+# category with no decrees is not drawn at all. The rows are built once per page state and are refreshed in place
 # every tick (_update_decree).
 func _build_decrees() -> void:
     if CityData.DECREES.is_empty():
@@ -146,12 +189,13 @@ func _build_decrees() -> void:
                 listed.append(id)
         if listed.is_empty():
             continue
-        var required: String = CityData.DECREE_CATEGORIES[category].tech
-        if not CityData.is_tech_unlocked(required):
-            _label(content, tr("Requires research: %s") % CityData.get_tech_name(required))
-            continue
+        content.add_child(HSeparator.new())
         _label(content, tr(CityData.DECREE_CATEGORIES[category].name), true)
         content.add_child(HSeparator.new())
+        var required: String = CityData.DECREE_CATEGORIES[category].tech
+        if not CityData.is_tech_unlocked(required):
+            _research_requirement(required)
+            continue
         for id in listed:
             if not CityData.decree_available(id):
                 continue

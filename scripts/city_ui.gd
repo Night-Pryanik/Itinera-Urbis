@@ -31,6 +31,7 @@ var management_panel := preload("res://scripts/management_tab.gd").new()
 @onready var encyclopedia_button = $TabBarPanel/TabBar/EncyclopediaButton
 @onready var close_button_top = $CloseButtonTop
 @onready var start_research_button = $ContentPanel/TechnologiesPanel/StartResearchButton
+@onready var tech_search_field = $ContentPanel/TechnologiesPanel/TechSearchField
 
 # The top bar
 # TopFoodLabel — an HBox container with three child labels: food / population /
@@ -176,6 +177,7 @@ func _ready():
     management_panel.hide()
     $ContentPanel.add_child(management_panel)
     management_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    management_panel.tech_focus_requested.connect(show_technology)
     resources_tab = load("res://scripts/resources_tab.gd").new()
     resources_tab.setup($ContentPanel/ResourcesPanel, ui_helpers)
     add_child(resources_tab)
@@ -211,6 +213,7 @@ func _ready():
     tech_tree.research_requested.connect(_on_research_requested)
     tech_tree.selection_changed.connect(_on_selection_changed)
     tech_tree.encyclopedia_link_clicked.connect(open_encyclopedia_page)
+    tech_tree.setup_search_field(tech_search_field)
     $ContentPanel/TechnologiesPanel/TreeRoot.add_child(tech_tree)
     start_research_button.pressed.connect(_on_start_research_pressed)
     _update_start_research_button()
@@ -499,14 +502,35 @@ func show_resources_tab(section_id: String = ""):
     if section_id != "":
         resources_tab.show_section(section_id)
 
-func show_management_laws():
+func show_management_policies():
     # The page is chosen before the tab is shown: the visibility change of the
     # management panel rebuilds it with the page the caller asked for.
-    management_panel.select_page("Laws")
+    management_panel.select_page("Policies")
     _open_tab("management")
 
 func show_technologies_tab():
     _open_tab("technologies")
+
+# Opens the technology tab on a given technology: the tree brings it into view and selects
+# it. The technology is focused after the tab switch, when the tree is already refreshed.
+func show_technology(tech_id: String):
+    if tech_id.is_empty():
+        return
+    _open_tab("technologies")
+    if tech_tree != null:
+        tech_tree.focus_tech(tech_id)
+
+# Starts loading the pictures of the technology tree in the background. Called while the
+# loading screen covers the world; prewarm_technologies() builds the tree afterwards.
+func prefetch_technologies() -> void:
+    if tech_tree != null:
+        tech_tree.prefetch_icons()
+
+# Builds the technology tree behind the loading screen, so that the first opening of the
+# tab shows the ready tree instead of paying for the build in front of the player.
+func prewarm_technologies() -> void:
+    if tech_tree != null:
+        tech_tree.prewarm()
 
 # The way the player opens a tab himself: the tab bar of the window, the map that jumps to a
 # tab (open_city, the status bar). Such a visit is not a link, so it leaves no place for
@@ -603,6 +627,8 @@ func _switch_tab(tab_id: String):
     challenges_panel.visible = (tab_id == "challenges")
     specialization_panel.visible = (tab_id == "specialization")
     encyclopedia_panel.visible = (tab_id == "encyclopedia")
+    if tab_id != "technologies" and tech_tree != null:
+        tech_tree.hide_search_results()
 
     # The right panel "Built buildings" is shown only on the tabs
     # "Resources" and "Buildings" (when the window is divided in half); on "Trade" and

@@ -201,11 +201,11 @@ msgstr "%.1f сек"
 msgid "%.2f sec"
 msgstr "%.2f сек"
 
-msgid "%d  +%s/s"
-msgstr "%d  +%s/сек"
+msgid "%d  +%s"
+msgstr "%d  +%s"
 
-msgid "%d  -%s/s"
-msgstr "%d  -%s/сек"
+msgid "%d  -%s"
+msgstr "%d  -%s"
 
 msgid "%d / %.1f sec"
 msgstr "%d / %.1f сек"
@@ -482,6 +482,9 @@ msgstr "Модификация ниже в списке перекрывает �
 
 msgid "A mountain spring is revealed — an aqueduct can bring its water to the city."
 msgstr "Обнаружен горный источник — акведук может принести его воду в город."
+
+msgid "A new game and a loaded save start with the simulation paused. The interface stays available and your actions are queued until you resume."
+msgstr "Новая игра и загруженное сохранение начинаются с остановленной симуляцией. Интерфейс остаётся доступен, а ваши действия попадают в очередь до возобновления."
 
 msgid "A range is shown because the goods in the group have different base prices."
 msgstr "Диапазон — потому что у товаров группы разные базовые цены."
@@ -1602,6 +1605,9 @@ msgstr "Гигантская (200×200)"
 msgid "Go to encyclopedia page"
 msgstr "Перейти на страницу энциклопедии"
 
+msgid "Go to the technology"
+msgstr "Перейти к технологии"
+
 msgid "Go to the technology list"
 msgstr "Перейти к списку технологий"
 
@@ -1875,9 +1881,6 @@ msgstr "Для задержания подозреваемого законни�
 msgid "Lawlessness: −50% treasury income, −30% goods. No happiness growth or celebrations."
 msgstr "Беззаконие: −50% поступлений в казну, −30% выпуска товаров. Счастье не растёт, празднества невозможны."
 
-msgid "Laws"
-msgstr "Законы"
-
 msgid "Left-click on a hex to place: %s"
 msgstr "Кликните левой кнопкой по гексу, чтобы разместить: %s"
 
@@ -2093,6 +2096,9 @@ msgstr "Без ограничения"
 
 msgid "No limit lets the game run as fast as it can. Vertical synchronization can cap the frame rate as well."
 msgstr "Без ограничения игра работает как можно быстрее. Вертикальная синхронизация тоже может ограничивать частоту кадров."
+
+msgid "No matches"
+msgstr "Ничего не найдено"
 
 msgid "No messages yet."
 msgstr "Сообщений пока нет."
@@ -2322,6 +2328,9 @@ msgstr "Равнина"
 msgid "Plan: demand %s units/sec × price %s = %s coins/sec"
 msgstr "План: спрос %s ед./сек × цена %s = %s монет/сек"
 
+msgid "Policies"
+msgstr "Политики"
+
 msgid "Poll tax"
 msgstr "Подушный налог"
 
@@ -2354,6 +2363,9 @@ msgstr "Отложить выбор"
 
 msgid "Preparing starting area..."
 msgstr "Подготовка стартовой области..."
+
+msgid "Preparing technologies..."
+msgstr "Подготовка технологий..."
 
 msgid "Preparing world..."
 msgstr "Подготовка мира..."
@@ -2573,6 +2585,9 @@ msgstr "Не выполнены требования: "
 
 msgid "Requires a harbor on this water body"
 msgstr "Требуется гавань на этом водоёме"
+
+msgid "Requires research:"
+msgstr "Требуется технология:"
 
 msgid "Requires research: %s"
 msgstr "Требуется технология: %s"
@@ -2817,6 +2832,9 @@ msgstr "Море: %d%%"
 msgid "Search by name"
 msgstr "Поиск по имени"
 
+msgid "Search technologies"
+msgstr "Поиск технологий"
+
 msgid "Seas"
 msgstr "Моря"
 
@@ -2948,6 +2966,12 @@ msgstr "Начать"
 
 msgid "Start operation (%s)"
 msgstr "Запустить работу (%s)"
+
+msgid "Start the game paused"
+msgstr "Начинать игру на паузе"
+
+msgid "Starting the game"
+msgstr "Начало игры"
 
 msgid "Stop \"%s\""
 msgstr "Прервать «%s»"

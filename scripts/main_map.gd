@@ -106,6 +106,8 @@ func _ready():
         GameData.ensure_data_loaded()
         map_renderer.load_icons()
         SaveManager.apply_loaded_data()
+        if _loading_overlay != null:
+            city_ui.prefetch_technologies()
 
         # We restore the state of the world/window from the save BEFORE the building of tile_data.
         _apply_saved_map_state()
@@ -562,6 +564,12 @@ func _ready():
     save_load_window.save_requested.connect(_on_save_requested)
     save_load_window.load_requested.connect(_on_load_requested)
 
+    if _loading_overlay != null:
+        # The tree of the technologies is built behind the loading screen: its first
+        # opening then shows the ready buttons instead of paying for the build.
+        _update_loading_progress(0.97, tr("Preparing technologies..."))
+        await _yield_loading_frame()
+        city_ui.prewarm_technologies()
     _update_loading_progress(1.0)
     _remove_loading_overlay()
     _report_missing_mods()
@@ -569,6 +577,11 @@ func _ready():
     # A loaded save may carry a milestone the player has not spent yet: the choice is offered at
     # once, before the first tick of the session. A new game has one citizen, so nothing happens.
     CityData.check_specialization_choice()
+
+    # "Start the game paused": the active pause stops the simulation while the interface stays
+    # alive, so the player can look at the city and queue actions before resuming.
+    if start_paused and active_pause != null:
+        active_pause.set_active(true)
 
 # A save may name a mod that has been deleted since it was written. The load happens
 # before this map exists, so SaveManager keeps the dropped identifiers until now. The
