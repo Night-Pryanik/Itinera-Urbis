@@ -61,6 +61,7 @@ func _run() -> void:
             "a refused issue must start no timer")
 
     # --- 4. The epidemic before the decree, and the issue ---
+    city.total_population = 20
     _check(is_equal_approx(city.get_health_expense(), 20.0),
             "twenty citizens must drain the health of 20")
     _check(city.health_tier() == 3,
