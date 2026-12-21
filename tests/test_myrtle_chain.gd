@@ -26,10 +26,10 @@ func _run() -> void:
     _check(plant.get("improved_by", []) == ["plantation"] \
             and str(plant.get("tech_required", "")) == "plantations",
         "the myrtle is worked at the plantation like the other orchard crops")
-    var yield: Dictionary = plant.get("produces", {})
-    _check(yield.size() == 2 \
-            and int(yield.get("myrtle_berries", 0)) == 10 \
-            and int(yield.get("myrtle_leaves", 0)) == 10,
+    var harvest: Dictionary = plant.get("produces", {})
+    _check(harvest.size() == 2 \
+            and int(harvest.get("myrtle_berries", 0)) == 10 \
+            and int(harvest.get("myrtle_leaves", 0)) == 10,
         "the myrtle rows yield both the berries and the leaves")
     _check(not Array(plant.get("breeding", [])).is_empty(),
         "the myrtle can be planted on the desert oases")
