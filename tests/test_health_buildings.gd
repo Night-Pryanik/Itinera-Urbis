@@ -56,6 +56,16 @@ func _run() -> void:
     _check(int(baths.get("production_slots", -1)) == 1,
             "the baths must have one working place")
 
+    # Water at the site: the sewers and the baths are made around it and stand
+    # only where the city can feed them. The well digs its own water and keeps
+    # no such requirement.
+    _check(str(sewers.get("additional_req", "")) == "running_water",
+            "the sewers must require city access to fresh water")
+    _check(str(baths.get("additional_req", "")) == "running_water",
+            "the baths must require city access to fresh water")
+    _check(str(well.get("additional_req", "")) == "",
+            "the well must keep no water requirement of its own")
+
     # --- 2. The technology gates ---
     _check(str(well.get("unlock_tech", "")) == "",
             "the well is ancient and needs no technology")
