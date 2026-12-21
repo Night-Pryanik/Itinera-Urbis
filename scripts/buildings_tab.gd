@@ -768,6 +768,10 @@ func refresh_building_detail_tooltip():
             material["amount_label"].add_theme_color_override("font_color", UI_THEME.color("expense"))
 
     if is_instance_valid(_detail_requirement_label):
+        # The count in the row changes with the population and with every build,
+        # while the tooltip stays open — the same live refresh as the materials.
+        _detail_requirement_label.text = CityData.get_building_requirement_text(
+            _hovered_building_id)
         var requirement_check = CityData.check_building_additional_req(
             _hovered_building_id)
         if requirement_check["ok"]:
@@ -937,11 +941,12 @@ func _show_building_details(bdata: Dictionary):
                 })
                 content.add_child(row)
 
-    var additional_req = String(bdata.get("additional_req", ""))
-    if additional_req != "":
+    # The single source of the row is CityData: the water requirement from the data and
+    # the population limit of the worker-free buildings are shown together, so the row
+    # cannot disagree with the check that starts the construction.
+    var requirement_text = CityData.get_building_requirement_text(str(bdata.get("id", "")))
+    if requirement_text != "":
         has_costs = true
-        var requirement_text = tr("city access to fresh water") \
-                if additional_req == "running_water" else additional_req
         var requirement_row = HBoxContainer.new()
         requirement_row.add_theme_constant_override("separation", 6)
         requirement_row.mouse_filter = Control.MOUSE_FILTER_IGNORE

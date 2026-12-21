@@ -459,6 +459,9 @@ msgstr "0/сек"
 msgid "00:00"
 msgstr "00:00"
 
+msgid "1 building per %d residents (%d/%d)"
+msgstr "1 здание на %d жителей (%d/%d)"
+
 msgid "1 sec"
 msgstr "1 сек"
 
@@ -626,6 +629,9 @@ msgstr "По возрастанию"
 
 msgid "Assign a worker to the improvement"
 msgstr "Назначить рабочего на улучшение"
+
+msgid "At most one building per %d residents"
+msgstr "Не более одного здания на %d жителей"
 
 msgid "Audio"
 msgstr "Аудио"
@@ -2048,9 +2054,6 @@ msgstr "Следующий выбор — при %d жителях (населе
 
 msgid "No"
 msgstr "Нет"
-
-msgid "No access to fresh water"
-msgstr "Нет доступа к пресной воде"
 
 msgid "No active workers in this field."
 msgstr "По этому направлению пока никто не работает."

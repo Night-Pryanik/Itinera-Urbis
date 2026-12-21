@@ -111,6 +111,9 @@ var last_research_messages: Array = []
 # this is a runtime bypass toggle for the debugging, and not a game state.
 var total_population: int = 1
 var idle_population: int = 1 # the free citizens (not busy anywhere)
+# The residents served by one building without production slots (a well, the sewers).
+# A fraction still gets one, so a living city can always have its first such building.
+const RESIDENTS_PER_INFRASTRUCTURE_BUILDING: int = 10
 # The name of the city — it is chosen by the player in the dialog at the start of a new game.
 # An empty string = the name is not set yet (then it is not drawn on the map).
 var city_name: String = ""
@@ -209,7 +212,7 @@ var ignore_tech_requirements: bool = false
 #   * the buildings in the city and their improvements ( upgrades) — instantly, without the queue of
 #     the builds and without the limit of the simultaneously building objects, the additional
 #     materials (additional_cost) are not checked and not written off, the additional
-#     conditions (additional_req) are considered met;
+#     conditions (additional_req) and the population limits of infrastructure are considered met;
 #   * the improvements and all the special actions on the map (the felling of the forest, the gathering of the wild plants,
 #     the drainage of the marshes, the demolition of an improvement, the road) — instantly;
 #   * the scouting of a chunk — instantly and for free (the coins are not written off from the treasury);
@@ -3774,6 +3777,58 @@ func _is_challenge_completed(challenge_id: String) -> bool:
     var manager := _challenge_manager()
     return manager != null and manager.is_challenge_completed(challenge_id)
 
+# A building without production slots works on its own and serves the residents instead of
+# employing them. The limit is derived from the data, so a modded building with no slots gets
+# the same rule without a new field in the save or in the catalogue.
+func is_infrastructure_building(building_id: String) -> bool:
+    var building_data := GameData.get_building_data(building_id)
+    return not building_data.is_empty() \
+            and int(building_data.get("production_slots", 1)) == 0
+
+# How many buildings of this type the city may have. A fraction of the group still
+# gets one: a city of one resident must be able to dig its first well.
+func get_infrastructure_building_limit(building_id: String) -> int:
+    if not is_infrastructure_building(building_id):
+        return 0
+    return maxi(1, ceili(float(total_population) / float(RESIDENTS_PER_INFRASTRUCTURE_BUILDING)))
+
+# The buildings of this type that already exist or are on their way: the standing ones,
+# the ones under construction and the ones waiting in the active pause. All three occupy
+# the same place in the limit, otherwise the player could queue a whole street of wells.
+func get_building_count(building_id: String) -> int:
+    var count := 0
+    for b in city_built_buildings:
+        if str(b.get("id", "")) == building_id:
+            count += 1
+    for key in building_construction:
+        var rec: Dictionary = building_construction[key]
+        if str(rec.get("building_id", "")) == building_id:
+            count += 1
+    var ap := _get_active_pause()
+    if ap != null and ap.has_method("get_pending_actions"):
+        for rec in ap.get_pending_actions():
+            var pending: Dictionary = rec
+            if str(pending.get("key", "")).begins_with("building:") \
+                    and str(pending.get("subject", "")) == building_id:
+                count += 1
+    return count
+
+# The text of the "Requirement:" row of the building details tooltip. The population
+# limit is shown with its current count, so the player sees why the row turns red.
+func get_building_requirement_text(building_id: String) -> String:
+    var parts: Array = []
+    var requirement = String(GameData.get_building_data(building_id).get("additional_req", ""))
+    if requirement == "running_water":
+        parts.append(tr("city access to fresh water"))
+    elif requirement != "":
+        parts.append(requirement)
+    if is_infrastructure_building(building_id):
+        parts.append(tr("1 building per %d residents (%d/%d)") % [
+                RESIDENTS_PER_INFRASTRUCTURE_BUILDING,
+                get_building_count(building_id),
+                get_infrastructure_building_limit(building_id)])
+    return ", ".join(parts)
+
 # Checks the additional conditions of the construction of the building from buildings.json.
 # It returns a dictionary {"ok": bool, "reason": String}, so that the UI and the actual
 # start of the construction show the same reason of the refusal.
@@ -3782,28 +3837,28 @@ func check_building_additional_req(building_id: String) -> Dictionary:
     # additional condition (additional_req) is considered met.
     if ignore_build_requirements:
         return {"ok": true, "reason": ""}
-    var building_data = null
-    for b in GameData.buildings:
-        if b.get("id", "") == building_id:
-            building_data = b
-            break
-    if building_data == null:
+    var building_data := GameData.get_building_data(building_id)
+    if building_data.is_empty():
         return {"ok": false, "reason": tr("Building not found")}
 
+    var reasons: Array = []
     var requirement = String(building_data.get("additional_req", ""))
-    if requirement == "":
-        return {"ok": true, "reason": ""}
-
     if requirement == "running_water":
         # The same derived value the Effects tab and the water bonuses of the
         # buildings read: the panel and the requirement cannot disagree.
-        if _get_city_map_node() == null:
-            return {"ok": false, "reason": tr("No access to fresh water")}
-        if has_city_fresh_water():
-            return {"ok": true, "reason": ""}
-        return {"ok": false, "reason": tr("The city needs access to fresh water")}
+        if _get_city_map_node() == null or not has_city_fresh_water():
+            reasons.append(tr("The city needs access to fresh water"))
+    elif requirement != "":
+        reasons.append(tr("Unknown construction requirement: %s") % requirement)
 
-    return {"ok": false, "reason": tr("Unknown construction requirement: %s") % requirement}
+    if is_infrastructure_building(building_id) \
+            and get_building_count(building_id) >= get_infrastructure_building_limit(building_id):
+        reasons.append(tr("At most one building per %d residents") \
+                % RESIDENTS_PER_INFRASTRUCTURE_BUILDING)
+
+    if reasons.is_empty():
+        return {"ok": true, "reason": ""}
+    return {"ok": false, "reason": ", ".join(reasons)}
 
 # --- DIVERSITY BONUSES (data/bonuses.json) ---
 const BONUS_CONSTRUCTION_SPEED := "construction_speed"
