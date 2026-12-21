@@ -67,5 +67,8 @@ func _run() -> void:
     _check(icons.get_texture("steel_cannon.png") != null, "the steel cannon icon loads")
 
     WATCHDOG.report_skipped()
+    for pid in ["bronze_cannon", "cast_iron_cannon", "steel_cannon"]:
+        _check(pid in gd.product_groups.get("weapons_goods", []), pid + " joins the weapon group")
+
     print("CANNONS CHAIN TEST FAILED" if _failed else "CANNONS CHAIN TEST OK")
     quit(1 if _failed else 0)

@@ -1,7 +1,7 @@
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
-const WEAPONS := ["copper_weapons", "bronze_weapons", "iron_weapons", "steel_weapons", "damascus_weapons"]
+const WEAPONS := ["copper_weapons", "bronze_weapons", "iron_weapons", "steel_weapons", "damascus_weapons", "bronze_cannon", "cast_iron_cannon", "steel_cannon"]
 var _failed := false
 
 func _initialize() -> void:
