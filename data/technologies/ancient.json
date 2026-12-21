@@ -312,7 +312,7 @@
       "name": "Soda Extraction",
       "era": "ancient",
       "science_cost": 3.0,
-      "icon": "soda.png",
+      "icon": "soda_extraction.png",
       "prerequisites": [ [ "mining" ] ],
       "description": "Allows you to build the [ref:improvements:soda_quarry] for [ref:products:soda] extraction.",
       "flavor": "People noticed that the white crust on the shores of salt lakes cleanses and bleaches wonderfully. So began the extraction of soda, a valuable mineral without which neither glassmaking nor soapmaking is possible."
