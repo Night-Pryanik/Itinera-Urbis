@@ -204,10 +204,10 @@ msgstr ""
 msgid "%.2f sec"
 msgstr ""
 
-msgid "%d  +%s/s"
+msgid "%d  +%s"
 msgstr ""
 
-msgid "%d  -%s/s"
+msgid "%d  -%s"
 msgstr ""
 
 msgid "%d / %.1f sec"

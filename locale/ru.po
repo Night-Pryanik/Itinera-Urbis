@@ -201,11 +201,11 @@ msgstr "%.1f сек"
 msgid "%.2f sec"
 msgstr "%.2f сек"
 
-msgid "%d  +%s/s"
-msgstr "%d  +%s/сек"
+msgid "%d  +%s"
+msgstr "%d  +%s"
 
-msgid "%d  -%s/s"
-msgstr "%d  -%s/сек"
+msgid "%d  -%s"
+msgstr "%d  -%s"
 
 msgid "%d / %.1f sec"
 msgstr "%d / %.1f сек"

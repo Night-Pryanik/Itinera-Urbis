@@ -235,9 +235,9 @@ func update_happiness() -> void:
     var amount_text := str(int(round(amount)))
     var rate_value := _fmt_flow_rate(absf(rate))
     if rate > 0.0:
-        label.text = tr("%d  +%s/s") % [int(round(amount)), rate_value]
+        label.text = tr("%d  +%s") % [int(round(amount)), rate_value]
     elif rate < 0.0:
-        label.text = tr("%d  -%s/s") % [int(round(amount)), rate_value]
+        label.text = tr("%d  -%s") % [int(round(amount)), rate_value]
     else:
         label.text = amount_text
 
