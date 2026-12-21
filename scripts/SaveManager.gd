@@ -343,6 +343,7 @@ func _collect_data(main_map: Node) -> Dictionary:
         "working_lawkeepers": CityData.working_lawkeepers,
         "public_order_worker_income": CityData.public_order_worker_income,
         "entertainment_amount": CityData.entertainment_amount,
+        "entertainment_balance": CityData.entertainment_balance,
         "happiness_amount": CityData.happiness_amount,
         "happiness_next_threshold": CityData.happiness_next_threshold,
         "celebration_active": CityData.celebration_active,
@@ -475,7 +476,8 @@ func apply_loaded_data():
     CityData.total_population = saved_data.get("total_population", CityData.total_population)
     CityData.idle_population = saved_data.get("idle_population", CityData.idle_population)
     # Before the first tick (the simulation may be paused right after a load) the display flow
-    # of the entertainment is seeded with the constant sources, so the section is not empty.
+    # and the balance of the entertainment are seeded with the constant sources, so the
+    # section and the status-bar flow readouts are not empty.
     CityData.seed_entertainment_display_sources()
     CityData.food_for_new_settler = saved_data.get(
             "food_for_new_settler", CityData.food_for_new_settler)
@@ -504,6 +506,10 @@ func apply_loaded_data():
     CityData.working_lawkeepers = int(saved_data.get("working_lawkeepers", 0))
     CityData.public_order_worker_income = float(saved_data.get("public_order_worker_income", 0.0))
     CityData.entertainment_amount = float(saved_data.get("entertainment_amount", 0.0))
+    # The net balance of the last tick before the save: the status bar and the production
+    # penalty read it before the first tick after the load.
+    CityData.entertainment_balance = float(saved_data.get(
+            "entertainment_balance", CityData.entertainment_balance))
     # The happiness of the city. A save before the mechanic starts from the base threshold; a
     # celebration in progress is carried over, so the restored pool keeps running until its timer
     # expires.

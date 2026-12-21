@@ -3072,16 +3072,20 @@ func _planned_food_production_per_sec() -> int:
     return int(round(total))
 
 # Seeds the display flow of the entertainment with the constant sources (the city and the
-# citizens). It is used before the first tick — right after a new game or a load, while the
-# simulation is paused — so the section "Happiness and entertainment" is never empty. The tick
-# overwrites it with the full breakdown (buildings, improvements) as soon as it runs.
+# citizens) and derives the balance from it. It is used before the first tick — right after a
+# new game or a load, while the simulation is paused — so the section "Happiness and
+# entertainment" and the flow readouts of the status bar are never empty. The tick overwrites
+# it with the full breakdown (buildings, improvements) as soon as it runs.
 func seed_entertainment_display_sources() -> void:
+    var income := float(GameData.game_balance.get("entertainment_base_growth", 10))
+    var expense := float(total_population) * ENTERTAINMENT_PER_CITIZEN
     entertainment_income_sources = {
-        ENTERTAINMENT_SOURCE_CITY: float(GameData.game_balance.get("entertainment_base_growth", 10))
+        ENTERTAINMENT_SOURCE_CITY: income
     }
     entertainment_expense_sources = {
-        ENTERTAINMENT_SOURCE_CITIZENS: float(total_population) * ENTERTAINMENT_PER_CITIZEN
+        ENTERTAINMENT_SOURCE_CITIZENS: expense
     }
+    entertainment_balance = income - expense
 
 # The culture of the city: the base growth of the city itself + the entertainment the citizens
 # consume. The amount is a stored pool; the flows are rebuilt per tick so the breakdown on the

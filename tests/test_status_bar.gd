@@ -2,7 +2,7 @@
 #   godot --headless --path . --script res://tests/test_status_bar.gd
 #
 # The bar is built by status_bar.setup from a scene skeleton. The test verifies
-# the structure it builds: the five segments exist and the health one is shown
+# the structure it builds: the six segments exist and the health one is shown
 # together with the rest, the treasury is a RichTextLabel while the rest
 # are plain Labels, and the bar fits the viewport width.
 extends SceneTree
@@ -44,7 +44,13 @@ func _run() -> void:
     await process_frame
     await process_frame
 
-    _check(segments_box.get_child_count() == 5, "five segments", state)
+    _check(segments_box.get_child_count() == 6, "six segments", state)
+    _check(segments_box.get_child(2).name == "SegmentHappiness"
+        and segments_box.get_child(3).name == "SegmentEntertainment"
+        and str(segments_box.get_child(4).name).begins_with("SegmentPublic"),
+        "entertainment sits between happiness and public order", state)
+    _check(bar._resource_section_of("entertainment") == "culture",
+        "entertainment jumps to the culture section of the Resources tab", state)
     var health: Control = bar.get_node_or_null("StatusBarBox/SegmentsBox/SegmentHealth")
     _check(health != null and health.visible, "health segment is visible", state)
 
@@ -70,6 +76,15 @@ func _run() -> void:
     bar.update_happiness()
     _check(happiness_icon.get_meta("icon_name", "") == "happiness.png",
         "the ordinary happiness icon is shown", state)
+    # Before the first tick the seeded entertainment flow drives both readouts.
+    var seeded_entertainment: Label = bar.get_node(
+            "StatusBarBox/SegmentsBox/SegmentEntertainment/Value") as Label
+    _check(seeded_entertainment != null and seeded_entertainment.text == "+9",
+        "the seeded entertainment flow is shown before the first tick (got: %s)"
+            % (seeded_entertainment.text if seeded_entertainment != null else "<none>"), state)
+    _check(happiness_value.text.contains("+4.5"),
+        "the seeded entertainment flow feeds the happiness rate (got: %s)"
+            % happiness_value.text, state)
     city.happiness_amount = 4000.0
     city.happiness_next_threshold = 3000.0
     city._start_celebration()
@@ -106,6 +121,25 @@ func _run() -> void:
         "the open happiness tooltip refreshes when the amount changes", state)
 
     city.total_population = 21
+    city.entertainment_balance = -3.5
+    city.entertainment_income_sources = {"City": 10.0, "Theater": 4.0}
+    city.entertainment_expense_sources = {"Citizens": 17.5}
+    bar.update_happiness()
+    var entertainment_value: Label = bar.get_node(
+            "StatusBarBox/SegmentsBox/SegmentEntertainment/Value") as Label
+    _check(entertainment_value != null and entertainment_value.text == "-3.5",
+        "the entertainment segment shows the signed balance (got: %s)"
+            % (entertainment_value.text if entertainment_value != null else "<none>"), state)
+    var entertainment_pos = bar.segment_global_rect("entertainment").get_center()
+    bar._process_tooltips(10.0, entertainment_pos)
+    var entertainment_rows = bar._flow_tooltip_content
+    _check(entertainment_rows.get_child_count() == 6
+        and entertainment_rows.get_child(0).text.contains("-3.5")
+        and entertainment_rows.get_child(2).text.contains("+10")
+        and entertainment_rows.get_child(3).text.contains("+4")
+        and entertainment_rows.get_child(5).text.contains("-17.5"),
+        "entertainment shows income sources and citizens", state)
+
     city.public_order_building_income = 1.0
     city.public_order_worker_income = 3.0
     var order_pos = bar.segment_global_rect("public_order").get_center()

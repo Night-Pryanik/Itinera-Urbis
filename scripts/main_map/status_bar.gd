@@ -9,7 +9,7 @@ extends Control
 # bar says "icon: number", not the name of the quantity. Every segment shows a
 # breakdown on hover (the treasury reuses the panel of the HUD) and answers a
 # click with a jump to the city screen — population opens the window, the coins
-# go to Policies of city management, and the other three readouts go to their
+# go to Policies of city management, and the other four readouts go to their
 # own sections of the Resources tab.
 #
 # The bar is built for the map only: it is not shown over the city window (the
@@ -23,6 +23,7 @@ const SEG_POPULATION := "population"
 const SEG_TREASURY := "treasury"
 const SEG_ORDER := "public_order"
 const SEG_HAPPINESS := "happiness"
+const SEG_ENTERTAINMENT := "entertainment"
 const SEG_HEALTH := "health"
 
 # The gap between the segments of the data cluster.
@@ -36,6 +37,7 @@ const ICON_POPULATION := "population.png"
 const ICON_TREASURY := "coin_stack.png"
 const ICON_HAPPINESS := "happiness.png"
 const ICON_CELEBRATION := "celebration.png"
+const ICON_ENTERTAINMENT := "entertainment.png"
 const ICON_HEALTH := "health.png"
 
 var main_map: Node = null
@@ -112,6 +114,8 @@ func _build_ui() -> void:
     _build_population_segment(segments_box)
     _build_treasury_segment(segments_box)
     _build_happiness_segment(segments_box)
+    var entertainment := _make_segment(SEG_ENTERTAINMENT, ICON_ENTERTAINMENT, false)
+    segments_box.add_child(entertainment)
     var order := _make_segment(SEG_ORDER, "public_order.png", false)
     segments_box.add_child(order)
     _build_health_segment(segments_box)
@@ -216,6 +220,11 @@ func update_happiness() -> void:
         return
     if CityData == null:
         return
+    var entertainment_label: Label = _value_labels.get(SEG_ENTERTAINMENT)
+    if entertainment_label != null:
+        var entertainment_balance := CityData.get_entertainment_balance()
+        entertainment_label.text = ("+" if entertainment_balance > 0 else "") \
+                + str(entertainment_balance).trim_suffix(".0")
     var order_label: Label = _value_labels.get(SEG_ORDER)
     if order_label != null:
         var balance := CityData.get_public_order_balance()
@@ -289,7 +298,7 @@ func _process_tooltips(delta: float, mouse_pos: Vector2) -> void:
     _poll_segment_tooltip(delta, mouse_pos, SEG_POPULATION, _population_tooltip_panel)
     # Happiness and public order share one breakdown panel and hover delay.
     var hovered := _is_segment_hovered(mouse_pos)
-    if hovered in [SEG_HAPPINESS, SEG_ORDER, SEG_HEALTH] and hovered != _flow_segment:
+    if hovered in [SEG_HAPPINESS, SEG_ENTERTAINMENT, SEG_ORDER, SEG_HEALTH] and hovered != _flow_segment:
         _flow_segment = hovered
         _flow_hover_timer = 0.0
         _flow_locked = false
@@ -395,6 +404,13 @@ func _show_flow_tooltip(mouse_pos: Vector2) -> bool:
     return _place_panel(_flow_tooltip_panel, mouse_pos)
 
 func _get_flow_tooltip_snapshot() -> Dictionary:
+    if _flow_segment == SEG_ENTERTAINMENT:
+        var balance := CityData.get_entertainment_balance()
+        return {
+            "title": tr("Entertainment") + ": " + ("+" if balance > 0 else "") + _fmt_flow_rate(balance),
+            "income": CityData.get_entertainment_income_sources().duplicate(),
+            "expense": CityData.get_entertainment_expense_sources().duplicate(),
+        }
     if _flow_segment == SEG_ORDER:
         var income := {"City": CityData.get_public_order_base_income()}
         if CityData.public_order_building_income > 0:
@@ -536,7 +552,7 @@ func _on_segment_clicked(seg_key: String) -> void:
         SEG_TREASURY:
             if main_map.has_method("open_city_management_policies"):
                 main_map.open_city_management_policies()
-        SEG_HAPPINESS, SEG_ORDER, SEG_HEALTH:
+        SEG_HAPPINESS, SEG_ENTERTAINMENT, SEG_ORDER, SEG_HEALTH:
             if main_map.has_method("open_city_resources"):
                 main_map.open_city_resources(_resource_section_of(seg_key))
         _:
@@ -547,6 +563,8 @@ func _resource_section_of(seg_key: String) -> String:
     match seg_key:
         SEG_ORDER:
             return "public_order"
+        SEG_ENTERTAINMENT:
+            return "culture"
         SEG_HEALTH:
             return "health"
         _:
