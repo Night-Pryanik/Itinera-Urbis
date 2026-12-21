@@ -83,8 +83,8 @@ func _run() -> void:
     city.city_built_buildings.append({"id": "sewers", "slots": []})
     city.city_built_buildings.append({"id": "public_baths", "slots": []})
     city.do_tick()
-    _check(city.health_building_income == 2.0,
-            "the well and the sewers must give their health without production slots")
+    _check(city.health_building_income == 3.0,
+            "the three buildings must give their health without production slots")
     _check(float(city.entertainment_buildings_income.get(
             gdata.building_source_id("public_baths"), 0)) == 1.0,
             "the public baths must give their entertainment without a recipe")
