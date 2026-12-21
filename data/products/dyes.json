@@ -202,6 +202,18 @@
       "icon": "verdigris.png"
     },
     {
+      // Copper arsenite, precipitated from blue vitriol with arsenic and potash. It is
+      // the painters' pigment, not a dye, and its arsenic keeps it out of the lime-fast
+      // fresco palette.
+      "id": "scheeles_green",
+      "price": 52,
+      "name": "Scheele's Green",
+      "description": "The bright green pigment of [ref:products:copper] and [ref:products:arsenic].",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "chemistry"
+    },
+    {
       "id": "orpiment",
       "price": 28,
       "name": "Orpiment",

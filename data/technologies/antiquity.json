@@ -201,7 +201,7 @@
       "science_cost": 3.0,
       "icon": "alchemy.png",
       "prerequisites": [ [ "metallurgy", "writing" ] ],
-      "description": "Allows you to build the [ref:buildings:alchemist_house], opens [ref:products:saltpeter], [ref:products:borax] and [ref:products:sal_ammoniac] deposits, and unlocks [ref:products:green_vitriol], iron-gall ink and [ref:products:ceramic_glaze].",
+      "description": "Allows you to build the [ref:buildings:alchemist_house], opens [ref:products:saltpeter], [ref:products:borax] and [ref:products:sal_ammoniac] deposits, and unlocks [ref:products:green_vitriol], [ref:products:blue_vitriol], iron-gall ink and [ref:products:ceramic_glaze].",
       "flavor": "A protoscience of attempts to turn base metals into gold."
     },
     {

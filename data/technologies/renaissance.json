@@ -11,7 +11,7 @@
       "science_cost": 7.0,
       "icon": "chemistry.png",
       "prerequisites": [ [ "distillation" ] ],
-      "description": "Unlocks direct synthesis of [ref:products:sulfuric_acid] from [ref:products:sulfur], higher-yield [ref:products:hydrochloric_acid] and [ref:products:nitric_acid] displaced by sulfuric acid, compounded [ref:products:aqua_regia], synthetic [ref:products:potash] [ref:products:alum] from [ref:products:clay], and lead crystal glassware.",
+      "description": "Unlocks direct synthesis of [ref:products:sulfuric_acid] from [ref:products:sulfur], [ref:products:blue_vitriol] from [ref:products:copper], higher-yield [ref:products:hydrochloric_acid] and [ref:products:nitric_acid] displaced by sulfuric acid, compounded [ref:products:aqua_regia], the green arsenic pigment [ref:products:scheeles_green], synthetic [ref:products:potash] [ref:products:alum] from [ref:products:clay], and lead crystal glassware.",
       "flavor": "Where the alchemist sought a secret in the smoke of one vessel, the chemist weighed what went in and weighed what came out. Sulfur burned under moist bells into oil of vitriol, sulfuric acid drove fuming spirits of salt and nitre cleanly from common salts, clay yielded alum without alunite stone, and measured charges of potash and lead cleared glass into crystal. Matter ceased to be a riddle of sympathies and became a craft of proportions."
     },
     {

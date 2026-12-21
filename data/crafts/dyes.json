@@ -201,6 +201,17 @@
       "description": "Steeps copper over vinegar vapour and scrapes off vivid blue-green verdigris."
     },
     {
+      // Copper arsenite: the chemist precipitates blue vitriol with arsenic and an alkali.
+      "id": "scheeles_green",
+      "name": "Scheele's Green",
+      "produced_in": [ "alchemist_house", "chemical_workshop" ],
+      "resources": { "blue_vitriol": 10, "arsenic": 10, "potash": 10 },
+      "result": { "scheeles_green": 10 },
+      "time": 10.0,
+      "unlock_tech": "chemistry",
+      "description": "Precipitates [ref:products:blue_vitriol|blue vitriol] with [ref:products:arsenic|arsenic] and [ref:products:potash|potash] into a brilliant green pigment."
+    },
+    {
       "id": "orpiment",
       "name": "Orpiment",
       "produced_in": [ "dyer_house", "dyeing_workshop" ],

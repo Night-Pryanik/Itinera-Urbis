@@ -156,6 +156,15 @@
       "production_bonus": 0.1
     },
     {
+      // Copper vitriol is the dyer's second mineral mordant: it saddens tannin dyes
+      // toward olive, brown and black and deepens greens.
+      "resource": "blue_vitriol",
+      "profession": [ "dyer" ],
+      "amount": 10,
+      "interval": 10,
+      "production_bonus": 0.1
+    },
+    {
       // Sulfuric acid consumption by metallurgists: a boost to production while
       // sulfuric acid is available in storage, representing its use in metal
       // refining, pickling, and other metallurgical processes.
@@ -375,6 +384,15 @@
       "production_bonus": 0.15
     },
     {
+      // Copper vitriol is brushed onto timber as an antiseptic wash against rot and mould.
+      // Coopers are left out: a barrel holds food and drink.
+      "resource": "blue_vitriol",
+      "profession": [ "carpenter", "furniture_maker", "boatbuilder" ],
+      "amount": 10,
+      "interval": 15,
+      "production_bonus": 0.05
+    },
+    {
       // Mercury extracts gold and silver from ore by amalgamation and coats ornaments
       // in fire-gilding.
       "resource": "mercury",
@@ -453,6 +471,15 @@
       "profession": [ "farmer", "planter", "vinedresser" ],
       "amount": 10,
       "interval": 10,
+      "production_bonus": 0.1
+    },
+    {
+      // Copper vitriol mixed with lime checks blight and mould on seed, vines and
+      // plantation crops.
+      "resource": "blue_vitriol",
+      "profession": [ "farmer", "planter", "vinedresser" ],
+      "amount": 10,
+      "interval": 15,
       "production_bonus": 0.1
     },
     {
@@ -845,6 +872,7 @@
         "honey": { "production_bonus": 0.15 },
         "sulfur": { "production_bonus": 0.15 },
         "green_vitriol": { "production_bonus": 0.15 },
+        "blue_vitriol": { "production_bonus": 0.15 },
         "antimony": { "production_bonus": 0.15 },
         "myrrh": { "production_bonus": 0.15 },
         "myrtle_leaves": { "production_bonus": 0.15 },

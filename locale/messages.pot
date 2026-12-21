@@ -5429,6 +5429,10 @@ msgid "Displaces nitric acid from saltpeter with sulfuric acid."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Dissolves [ref:products:copper], [ref:products:malachite_ore] or [ref:products:verdigris] in [ref:products:sulfuric_acid] and crystallizes [ref:products:blue_vitriol]."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Dissolves distilled oils, fragrant balsams or rare spices in rectified spirit to make a lasting perfume."
 msgstr ""
 
@@ -6021,6 +6025,10 @@ msgid "Practice in music, painting and acting improves artistic work."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Precipitates [ref:products:blue_vitriol|blue vitriol] with [ref:products:arsenic|arsenic] and [ref:products:potash|potash] into a brilliant green pigment."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Presses almonds into edible oil for cooking and perfumery."
 msgstr ""
 
@@ -6074,6 +6082,10 @@ msgstr ""
 
 msgctxt "crafts.description"
 msgid "Ripens the city's wine into the sparkling champagne it is known for."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Roasts [ref:products:copper_ore|copper ore] and leaches [ref:products:blue_vitriol|blue vitriol] from the calcine."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -6422,6 +6434,14 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Bitumen Grease"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Blue Vitriol"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Blue Vitriol (from copper)"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -7278,6 +7298,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Satin"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Scheele's Green"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -10977,6 +11001,10 @@ msgid "The blue glass pigment of cobalt."
 msgstr ""
 
 msgctxt "resources.description"
+msgid "The blue salt of [ref:products:copper], a mordant and a fungicide."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "The boiled adhesive of wood and leather."
 msgstr ""
 
@@ -10998,6 +11026,10 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "The bright blooms of the field."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The bright green pigment of [ref:products:copper] and [ref:products:arsenic]."
 msgstr ""
 
 msgctxt "resources.description"
@@ -12426,6 +12458,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Black Pepper"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Blue Vitriol"
 msgstr ""
 
 msgctxt "resources.name"
@@ -13989,6 +14025,10 @@ msgid "Satin Clothes \"<city_name>\""
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Scheele's Green"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Science"
 msgstr ""
 
@@ -14909,7 +14949,7 @@ msgid "Allows you to build improvements on explored resource hexes outside the R
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:alchemist_house], opens [ref:products:saltpeter], [ref:products:borax] and [ref:products:sal_ammoniac] deposits, and unlocks [ref:products:green_vitriol], iron-gall ink and [ref:products:ceramic_glaze]."
+msgid "Allows you to build the [ref:buildings:alchemist_house], opens [ref:products:saltpeter], [ref:products:borax] and [ref:products:sal_ammoniac] deposits, and unlocks [ref:products:green_vitriol], [ref:products:blue_vitriol], iron-gall ink and [ref:products:ceramic_glaze]."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -15169,7 +15209,7 @@ msgid "Unlocks [ref:products:steel] in the [ref:buildings:forge] and the goods f
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks direct synthesis of [ref:products:sulfuric_acid] from [ref:products:sulfur], higher-yield [ref:products:hydrochloric_acid] and [ref:products:nitric_acid] displaced by sulfuric acid, compounded [ref:products:aqua_regia], synthetic [ref:products:potash] [ref:products:alum] from [ref:products:clay], and lead crystal glassware."
+msgid "Unlocks direct synthesis of [ref:products:sulfuric_acid] from [ref:products:sulfur], [ref:products:blue_vitriol] from [ref:products:copper], higher-yield [ref:products:hydrochloric_acid] and [ref:products:nitric_acid] displaced by sulfuric acid, compounded [ref:products:aqua_regia], the green arsenic pigment [ref:products:scheeles_green], synthetic [ref:products:potash] [ref:products:alum] from [ref:products:clay], and lead crystal glassware."
 msgstr ""
 
 msgctxt "technologies.description"

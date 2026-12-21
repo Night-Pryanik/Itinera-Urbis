@@ -10,6 +10,18 @@
       "icon": "green_vitriol.png"
     },
     {
+      // Copper vitriol: roasted copper ore leached into crystals, or copper dissolved in
+      // sulfuric acid under Chemistry. It serves as a mordant, a crop fungicide, a timber
+      // wash and a copper remedy, and it feeds the copper-arsenic green pigment.
+      "id": "blue_vitriol",
+      "price": 16,
+      "name": "Blue Vitriol",
+      "description": "The blue salt of [ref:products:copper], a mordant and a fungicide.",
+      "type": "product",
+      "category": "chemicals",
+      "unlock_tech": "alchemy"
+    },
+    {
       // Oil of vitriol: first distilled from roasted green vitriol in medieval retorts,
       // later synthesized directly by burning sulfur under Chemistry.
       "id": "sulfuric_acid",

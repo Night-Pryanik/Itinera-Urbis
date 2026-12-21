@@ -5427,6 +5427,10 @@ msgid "Displaces nitric acid from saltpeter with sulfuric acid."
 msgstr "Вытесняет азотную кислоту из селитры серной кислотой."
 
 msgctxt "crafts.description"
+msgid "Dissolves [ref:products:copper], [ref:products:malachite_ore] or [ref:products:verdigris] in [ref:products:sulfuric_acid] and crystallizes [ref:products:blue_vitriol]."
+msgstr "Растворяет [ref:products:copper|медь], [ref:products:malachite_ore|малахитовую руду] или [ref:products:verdigris|ярь-медянку] в [ref:products:sulfuric_acid|серной кислоте] и кристаллизует [ref:products:blue_vitriol|медный купорос]."
+
+msgctxt "crafts.description"
 msgid "Dissolves distilled oils, fragrant balsams or rare spices in rectified spirit to make a lasting perfume."
 msgstr "Растворяет эфирные масла, душистые бальзамы или редкие пряности в спирте-ректификате, получая стойкую душистую воду."
 
@@ -6019,6 +6023,10 @@ msgid "Practice in music, painting and acting improves artistic work."
 msgstr "Занятия музыкой, живописью и сценическим мастерством повышают эффективность творческого труда."
 
 msgctxt "crafts.description"
+msgid "Precipitates [ref:products:blue_vitriol|blue vitriol] with [ref:products:arsenic|arsenic] and [ref:products:potash|potash] into a brilliant green pigment."
+msgstr "Осаждает [ref:products:blue_vitriol|медный купорос] с [ref:products:arsenic|мышьяком] и [ref:products:potash|поташом] в ярко-зелёный пигмент."
+
+msgctxt "crafts.description"
 msgid "Presses almonds into edible oil for cooking and perfumery."
 msgstr "Выжимает из миндаля пищевое масло для кулинарии и парфюмерии."
 
@@ -6073,6 +6081,10 @@ msgstr "Доводит высокоуглеродистый чугун до уп
 msgctxt "crafts.description"
 msgid "Ripens the city's wine into the sparkling champagne it is known for."
 msgstr "Выдерживает вино города в искристое шампанское, которым оно известно."
+
+msgctxt "crafts.description"
+msgid "Roasts [ref:products:copper_ore|copper ore] and leaches [ref:products:blue_vitriol|blue vitriol] from the calcine."
+msgstr "Обжигает [ref:products:copper_ore|медную руду] и выщелачивает [ref:products:blue_vitriol|медный купорос] из огарка."
 
 msgctxt "crafts.description"
 msgid "Roasts cinnabar ore in a retort and condenses the vapor into liquid mercury."
@@ -6421,6 +6433,14 @@ msgstr "Пиво"
 msgctxt "crafts.name"
 msgid "Bitumen Grease"
 msgstr "Битумная смазка"
+
+msgctxt "crafts.name"
+msgid "Blue Vitriol"
+msgstr "Медный купорос"
+
+msgctxt "crafts.name"
+msgid "Blue Vitriol (from copper)"
+msgstr "Медный купорос (из меди)"
 
 msgctxt "crafts.name"
 msgid "Book"
@@ -7277,6 +7297,10 @@ msgstr "Сапфировые украшения"
 msgctxt "crafts.name"
 msgid "Satin"
 msgstr "Атлас"
+
+msgctxt "crafts.name"
+msgid "Scheele's Green"
+msgstr "Шеелева зелень"
 
 msgctxt "crafts.name"
 msgid "School for Workers"
@@ -10975,6 +10999,10 @@ msgid "The blue glass pigment of cobalt."
 msgstr "Синий стеклянный пигмент кобальта."
 
 msgctxt "resources.description"
+msgid "The blue salt of [ref:products:copper], a mordant and a fungicide."
+msgstr "Синяя соль [ref:products:copper|меди], протрава и фунгицид."
+
+msgctxt "resources.description"
 msgid "The boiled adhesive of wood and leather."
 msgstr "Варёный клей из дерева и кожи."
 
@@ -10997,6 +11025,10 @@ msgstr "Фирменный чай — это лист города, разлож
 msgctxt "resources.description"
 msgid "The bright blooms of the field."
 msgstr "Яркие цветы поля."
+
+msgctxt "resources.description"
+msgid "The bright green pigment of [ref:products:copper] and [ref:products:arsenic]."
+msgstr "Ярко-зелёный пигмент [ref:products:copper|меди] и [ref:products:arsenic|мышьяка]."
 
 msgctxt "resources.description"
 msgid "The brown ink of the cuttlefish."
@@ -12425,6 +12457,10 @@ msgstr "Битумная смазка"
 msgctxt "resources.name"
 msgid "Black Pepper"
 msgstr "Чёрный перец"
+
+msgctxt "resources.name"
+msgid "Blue Vitriol"
+msgstr "Медный купорос"
 
 msgctxt "resources.name"
 msgid "Book"
@@ -13987,6 +14023,10 @@ msgid "Satin Clothes \"<city_name>\""
 msgstr "Одежда из атласа «<city_name>»"
 
 msgctxt "resources.name"
+msgid "Scheele's Green"
+msgstr "Шеелева зелень"
+
+msgctxt "resources.name"
 msgid "Science"
 msgstr "Наука"
 
@@ -14907,8 +14947,8 @@ msgid "Allows you to build improvements on explored resource hexes outside the R
 msgstr "Позволяет строить улучшения на разведанных гексах с ресурсами вне Региона. Такая фактория требует дороги до города и стоит монет в дополнение к труду; чем дальше от города, тем дороже."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:alchemist_house], opens [ref:products:saltpeter], [ref:products:borax] and [ref:products:sal_ammoniac] deposits, and unlocks [ref:products:green_vitriol], iron-gall ink and [ref:products:ceramic_glaze]."
-msgstr "Позволяет строить [ref:buildings:alchemist_house|дом алхимика], открывает залежи [ref:products:saltpeter|селитры], [ref:products:borax|буры] и [ref:products:sal_ammoniac|нашатыря], а также производство [ref:products:green_vitriol|железного купороса], железо-галловых чернил и [ref:products:ceramic_glaze|керамической глазури]."
+msgid "Allows you to build the [ref:buildings:alchemist_house], opens [ref:products:saltpeter], [ref:products:borax] and [ref:products:sal_ammoniac] deposits, and unlocks [ref:products:green_vitriol], [ref:products:blue_vitriol], iron-gall ink and [ref:products:ceramic_glaze]."
+msgstr "Позволяет строить [ref:buildings:alchemist_house|дом алхимика], открывает залежи [ref:products:saltpeter|селитры], [ref:products:borax|буры] и [ref:products:sal_ammoniac|нашатыря], а также производство [ref:products:green_vitriol|железного купороса], [ref:products:blue_vitriol|медного купороса], железо-галловых чернил и [ref:products:ceramic_glaze|керамической глазури]."
 
 msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:blast_furnace] and upgrade [ref:buildings:bloomery|bloomeries] into it, smelting [ref:products:iron_ore] with [ref:products:limestone] or [ref:products:lime] flux into [ref:products:cast_iron].\nUnlocks finery iron and [ref:products:steel] refined from cast iron, along with [ref:products:cast_iron_tools] and [ref:products:cast_iron_cookware]."
@@ -15167,8 +15207,8 @@ msgid "Unlocks [ref:products:steel] in the [ref:buildings:forge] and the goods f
 msgstr "Открывает [ref:products:steel|сталь] в [ref:buildings:forge|кузнице] и изделия, выкованные из неё."
 
 msgctxt "technologies.description"
-msgid "Unlocks direct synthesis of [ref:products:sulfuric_acid] from [ref:products:sulfur], higher-yield [ref:products:hydrochloric_acid] and [ref:products:nitric_acid] displaced by sulfuric acid, compounded [ref:products:aqua_regia], synthetic [ref:products:potash] [ref:products:alum] from [ref:products:clay], and lead crystal glassware."
-msgstr "Открывает прямой синтез [ref:products:sulfuric_acid|серной кислоты] из [ref:products:sulfur|серы], более эффективные [ref:products:hydrochloric_acid|соляную] и [ref:products:nitric_acid|азотную кислоты], вытесняемые серной, составную [ref:products:aqua_regia|царскую водку], синтетические [ref:products:potash|поташ] и [ref:products:alum|квасцы] из [ref:products:clay|глины], а также свинцовое хрустальное стекло."
+msgid "Unlocks direct synthesis of [ref:products:sulfuric_acid] from [ref:products:sulfur], [ref:products:blue_vitriol] from [ref:products:copper], higher-yield [ref:products:hydrochloric_acid] and [ref:products:nitric_acid] displaced by sulfuric acid, compounded [ref:products:aqua_regia], the green arsenic pigment [ref:products:scheeles_green], synthetic [ref:products:potash] [ref:products:alum] from [ref:products:clay], and lead crystal glassware."
+msgstr "Открывает прямой синтез [ref:products:sulfuric_acid|серной кислоты] из [ref:products:sulfur|серы], [ref:products:blue_vitriol|медный купорос] из [ref:products:copper|меди], более эффективные [ref:products:hydrochloric_acid|соляную] и [ref:products:nitric_acid|азотную кислоты], вытесняемые серной, составную [ref:products:aqua_regia|царскую водку], зелёный мышьяковый пигмент [ref:products:scheeles_green|шеелеву зелень], синтетические [ref:products:potash|поташ] и [ref:products:alum|квасцы] из [ref:products:clay|глины], а также свинцовое хрустальное стекло."
 
 msgctxt "technologies.description"
 msgid "Unlocks parchment and allows you to create written material."
