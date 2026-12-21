@@ -79,6 +79,15 @@
       "type": "product",
       "category": "fruits",
       "icon": "persimmons.png"
+    },
+    {
+      "id": "myrtle_berries",
+      "price": 7,
+      "name": "Myrtle Berries",
+      "description": "The dark aromatic berry of the myrtle shrub.",
+      "type": "product",
+      "category": "fruits",
+      "icon": "myrtle_berries.png"
     }
   ]
 }

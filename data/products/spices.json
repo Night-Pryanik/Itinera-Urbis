@@ -12,6 +12,7 @@
     { "id": "mustard", "price": 8, "name": "Mustard", "description": "The sharp seed of the northern field.", "type": "product", "category": "spices", "icon": "mustard.png" },
     { "id": "turmeric", "price": 10, "name": "Turmeric", "description": "The golden root of the warm lowlands.", "type": "product", "category": "spices", "icon": "turmeric.png" },
     { "id": "chili", "price": 10, "name": "Chili", "description": "The fiery pod of the chili plant.", "type": "product", "category": "spices", "icon": "chili.png" },
-    { "id": "sumac", "price": 12, "name": "Sumac", "description": "The sour dried berries of the sumac bush.", "type": "product", "category": "spices", "icon": "sumac.png" }
+    { "id": "sumac", "price": 12, "name": "Sumac", "description": "The sour dried berries of the sumac bush.", "type": "product", "category": "spices", "icon": "sumac.png" },
+    { "id": "myrtle_leaves", "price": 10, "name": "Myrtle Leaves", "description": "The aromatic leaves of the myrtle shrub.", "type": "product", "category": "spices", "icon": "myrtle_leaves.png" }
   ]
 }

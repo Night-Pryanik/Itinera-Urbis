@@ -6029,6 +6029,10 @@ msgid "Presses fragrant essential oil from citrus peel."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Presses fragrant essential oil from myrtle leaves."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Presses oil from the seeds and fruits of oil crops."
 msgstr ""
 
@@ -7090,6 +7094,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Mutton"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Myrtle Oil"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -10909,6 +10917,10 @@ msgid "The aromatic blend burned for its smoke."
 msgstr ""
 
 msgctxt "resources.description"
+msgid "The aromatic leaves of the myrtle shrub."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "The aromatic oil of flowers."
 msgstr ""
 
@@ -11113,6 +11125,10 @@ msgid "The cuttlefish is the cephalopod of the shallow sea: a soft body with a m
 msgstr ""
 
 msgctxt "resources.description"
+msgid "The dark aromatic berry of the myrtle shrub."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "The dark fluid of the writer's pen."
 msgstr ""
 
@@ -11178,6 +11194,10 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "The essence of the city, signed with its name."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The essential oil pressed from myrtle leaves."
 msgstr ""
 
 msgctxt "resources.description"
@@ -11606,6 +11626,10 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "The muslin clothes of the city, signed with its name."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The myrtle is a small evergreen shrub of the Mediterranean thickets, with dense small leaves that shine on both sides, white flowers with a scent of honey, and the dark blue berry that follows them. It grows on the dry sunny hills of the warm coasts, among the rockrose and the thyme, and it keeps its green through the year: a hedge or a bed of myrtle is always dressed, and the sprigs of it were cut for the rooms and the baths.\n\nThe plant came early into the hands of the temples and the gardens. The Greeks held it sacred to Aphrodite and crowned the poets with it, the Romans carried it into their courtyards and their wedding rites and clipped it into green shapes, and the physicians of the ancient world knew its uses: the leaves were burned so that the smoke cleared the air, the berries were made into a wine, and the dressing of wounds was one of the oldest medicines of the plant. The herb books of the Islamic world and of the monastic gardens carried the myrtle onward, and in the warm islands its berry wine is still made.\n\nIn the city the myrtle is planted and tended at the [ref:improvements:plantation|plantation] like the other orchard crops: the [ref:professions:planter|planter] takes from the rows the [ref:products:myrtle_berries|berries] and the [ref:products:myrtle_leaves|leaves]. The berries go to the [ref:buildings:winemaker_house|winemaker's house] as fruit for wine; the leaves serve as a spice and as a medicine, and the [ref:buildings:perfumer_house|perfumer's house] presses the [ref:products:myrtle_oil|oil] out of them."
 msgstr ""
 
 msgctxt "resources.description"
@@ -13490,6 +13514,22 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Myrrh"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Myrtle"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Myrtle Berries"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Myrtle Leaves"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Myrtle Oil"
 msgstr ""
 
 msgctxt "resources.name"

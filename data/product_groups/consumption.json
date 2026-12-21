@@ -44,7 +44,8 @@
         "yucca_fruit",
         "carob_pods",
         "apples",
-        "persimmons"
+        "persimmons",
+        "myrtle_berries"
       ]
     },
     {
@@ -172,7 +173,8 @@
         "saffron",
         "vanilla",
         "chili",
-        "sumac"
+        "sumac",
+        "myrtle_leaves"
       ]
     },
     {
@@ -246,6 +248,7 @@
         "green_vitriol",
         "antimony",
         "myrrh",
+        "myrtle_leaves",
         "frankincense",
         "camphor",
         "mercury"

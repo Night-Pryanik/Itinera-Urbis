@@ -190,6 +190,16 @@
       "icon": "attar.png"
     },
     {
+      "id": "myrtle_oil",
+      "price": 50,
+      "name": "Myrtle Oil",
+      "description": "The essential oil pressed from myrtle leaves.",
+      "type": "product",
+      "category": "perfumery",
+      "unlock_tech": "perfume_making",
+      "icon": "myrtle_oil.png"
+    },
+    {
       "id": "branded_perfume",
       "price": 170,
       "name": "Perfume of <city_name>",
