@@ -462,6 +462,9 @@ msgstr ""
 msgid "00:00"
 msgstr ""
 
+msgid "1 building per %d residents (%d/%d)"
+msgstr ""
+
 msgid "1 sec"
 msgstr ""
 
@@ -628,6 +631,9 @@ msgid "Ascending"
 msgstr ""
 
 msgid "Assign a worker to the improvement"
+msgstr ""
+
+msgid "At most one building per %d residents"
 msgstr ""
 
 msgid "Audio"
@@ -2050,9 +2056,6 @@ msgid "Next choice at %d citizens (population: %d)"
 msgstr ""
 
 msgid "No"
-msgstr ""
-
-msgid "No access to fresh water"
 msgstr ""
 
 msgid "No active workers in this field."
