@@ -90,6 +90,21 @@ custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 text = "1 sec"
 
+[node name="StartPausedLabel" type="Label" parent="TabContainer/Игра/Scroll/VBoxContainer" unique_id=871000007]
+layout_mode = 2
+theme_type_variation = &"SectionHeading"
+text = "Starting the game"
+
+[node name="StartPausedHint" type="Label" parent="TabContainer/Игра/Scroll/VBoxContainer" unique_id=871000008]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "A new game and a loaded save start with the simulation paused. The interface stays available and your actions are queued until you resume."
+autowrap_mode = 3
+
+[node name="StartPausedCheckBox" type="CheckBox" parent="TabContainer/Игра/Scroll/VBoxContainer" unique_id=871000009]
+layout_mode = 2
+text = "Start the game paused"
+
 [node name="Видео" type="Control" parent="TabContainer" unique_id=563583163]
 visible = false
 layout_mode = 2

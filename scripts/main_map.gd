@@ -578,6 +578,11 @@ func _ready():
     # once, before the first tick of the session. A new game has one citizen, so nothing happens.
     CityData.check_specialization_choice()
 
+    # "Start the game paused": the active pause stops the simulation while the interface stays
+    # alive, so the player can look at the city and queue actions before resuming.
+    if start_paused and active_pause != null:
+        active_pause.set_active(true)
+
 # A save may name a mod that has been deleted since it was written. The load happens
 # before this map exists, so SaveManager keeps the dropped identifiers until now. The
 # message is important: the journal keeps it after the HUD clears the line.

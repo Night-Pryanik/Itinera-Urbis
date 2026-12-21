@@ -263,6 +263,7 @@ func _load_settings():
         extended_tooltip_delay = settings_config.get_value("interface", "extended_tooltip_delay", 1.0)
         building_detail_delay = settings_config.get_value("interface", "building_detail_delay", 0.5)
         resource_display_interval = settings_config.get_value("game", "resource_display_interval", 1.0)
+        start_paused = settings_config.get_value("game", "start_paused", false)
         hud_message_duration = settings_config.get_value("interface", "hud_message_duration", 15.0)
         show_clock = settings_config.get_value("interface", "show_clock", true)
         show_fps = settings_config.get_value("interface", "show_fps", true)
@@ -274,6 +275,7 @@ func _load_settings():
         extended_tooltip_delay = 1.0
         building_detail_delay = 0.5
         resource_display_interval = 1.0
+        start_paused = false
         hud_message_duration = 15.0
         show_clock = true
         show_fps = true

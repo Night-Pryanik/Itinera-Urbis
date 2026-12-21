@@ -259,6 +259,10 @@ var building_detail_delay: float = 0.5
 # game/resource_display_interval in user://settings.cfg). It is also stored in
 # CityData.resource_display_interval — there is also the accumulator and the "era" of the display.
 var resource_display_interval: float = 1.0
+# Whether a new game or a loaded save starts with the active pause on (the key
+# game/start_paused in user://settings.cfg, off by default). Read at the start of the
+# map; changing it during a game does not pause the running simulation.
+var start_paused: bool = false
 # How long a message stays in the map HUD before it hides (sec, 1..30 with a step of 0.5;
 # the key interface/hud_message_duration in user://settings.cfg). The clamp itself lives in
 # hud_message.gd — this value is passed through as it is.
