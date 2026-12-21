@@ -532,7 +532,9 @@ func _style_text(theme: Theme) -> void:
     theme.set_color("font_color", "TooltipLabel", color("text"))
     theme.set_stylebox("panel", "TooltipPanel", UI_THEME.tooltip())
     for type in ["HSeparator", "VSeparator"]:
-        theme.set_stylebox("separator", type, _separator())
+        var separator := _separator()
+        separator.vertical = type == "VSeparator"
+        theme.set_stylebox("separator", type, separator)
 
 # The surfaces of the screens are named variations of the project theme rather than
 # per-node styleboxes: a scene marks a Panel with a variation, and the panel follows the

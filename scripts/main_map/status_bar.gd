@@ -26,8 +26,12 @@ const SEG_HAPPINESS := "happiness"
 const SEG_ENTERTAINMENT := "entertainment"
 const SEG_HEALTH := "health"
 
-# The gap between the segments of the data cluster.
-const SEGMENT_SEPARATION := 12.0
+# The gap between the segments of the data cluster. The separators between the
+# segments are drawn in the hairline colour of the theme.
+const SEGMENT_SEPARATION := 10.0
+
+# The height of the vertical rules between the segments.
+const SEPARATOR_HEIGHT := 20.0
 
 # The height of the icons in the segments.
 const ICON_SIZE := 28.0
@@ -112,14 +116,27 @@ func _build_ui() -> void:
     segments_box.add_theme_constant_override("separation", SEGMENT_SEPARATION)
 
     _build_population_segment(segments_box)
+    segments_box.add_child(_make_separator())
     _build_treasury_segment(segments_box)
+    segments_box.add_child(_make_separator())
     _build_happiness_segment(segments_box)
+    segments_box.add_child(_make_separator())
     var entertainment := _make_segment(SEG_ENTERTAINMENT, ICON_ENTERTAINMENT, false)
     segments_box.add_child(entertainment)
+    segments_box.add_child(_make_separator())
     var order := _make_segment(SEG_ORDER, "public_order.png", false)
     segments_box.add_child(order)
+    segments_box.add_child(_make_separator())
     _build_health_segment(segments_box)
     _build_tooltip_panels()
+
+# The vertical rule between two neighbouring segments.
+func _make_separator() -> VSeparator:
+    var separator := VSeparator.new()
+    separator.custom_minimum_size = Vector2(0.0, SEPARATOR_HEIGHT)
+    separator.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    separator.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    return separator
 
 func _make_segment(key: String, icon_name: String, richtext: bool) -> HBoxContainer:
     var seg := HBoxContainer.new()

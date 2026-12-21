@@ -44,10 +44,22 @@ func _run() -> void:
     await process_frame
     await process_frame
 
-    _check(segments_box.get_child_count() == 6, "six segments", state)
-    _check(segments_box.get_child(2).name == "SegmentHappiness"
-        and segments_box.get_child(3).name == "SegmentEntertainment"
-        and str(segments_box.get_child(4).name).begins_with("SegmentPublic"),
+    var segments := 0
+    var separated := true
+    for i in range(segments_box.get_child_count()):
+        var child: Node = segments_box.get_child(i)
+        if child is VSeparator:
+            if i == 0 or i == segments_box.get_child_count() - 1 or i % 2 == 0:
+                separated = false
+        else:
+            segments += 1
+            if i % 2 != 0:
+                separated = false
+    _check(segments == 6, "six segments", state)
+    _check(separated, "vertical separators stand between every pair of segments", state)
+    _check(segments_box.get_child(4).name == "SegmentHappiness"
+        and segments_box.get_child(6).name == "SegmentEntertainment"
+        and str(segments_box.get_child(8).name).begins_with("SegmentPublic"),
         "entertainment sits between happiness and public order", state)
     _check(bar._resource_section_of("entertainment") == "culture",
         "entertainment jumps to the culture section of the Resources tab", state)
