@@ -3970,6 +3970,10 @@ msgid "Bakes coal without air in a sealed brick kiln to drive off smoke and sulf
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "Bends composite bows and mounts crossbows."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "Blacksmiths forge metal tools and goods here."
 msgstr ""
 
@@ -3995,6 +3999,10 @@ msgstr ""
 
 msgctxt "buildings.description"
 msgid "Butchers livestock for meat, hides and bones to feed the city's crafts."
+msgstr ""
+
+msgctxt "buildings.description"
+msgid "Carves bow staves and strings bows."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -4194,6 +4202,10 @@ msgid "A bloomery reduces iron ore below the melting point, leaving a spongy mas
 msgstr ""
 
 msgctxt "buildings.flavor"
+msgid "A bow is a thing of patience: the stave must season, the string must be twisted tight, and the wood must bend without breaking. The rack of staves drying by the wall is the sign of the shop, and the bowyer's craft is as old as the hunt and the battle that both ask for arrows."
+msgstr ""
+
+msgctxt "buildings.flavor"
 msgid "A building site needs a place where the crew gathers, the tools are kept and the binder is mixed before it is carried to the wall. Such yards appear wherever towns build in stone or brick, from the Nile valley to the cities of Asia and the Andes. A builder here does not make a good for the warehouse: the work is the faster raising of every building in the city."
 msgstr ""
 
@@ -4366,6 +4378,10 @@ msgid "Fermentation turns grain into a low-alcohol drink that keeps better than 
 msgstr ""
 
 msgctxt "buildings.flavor"
+msgid "Forms, clamps, and vats let the bowyer bend the bow in layers and leave it to set, and a bench with a vice takes the steel bow and the trigger of the crossbow. Several benches under one roof turn out bows in numbers the single house cannot."
+msgstr ""
+
+msgctxt "buildings.flavor"
 msgid "Furnaces, glass vessels and balances bring the practices of the alchemist into a larger workshop. Repeated distillation, controlled heating and measured charges make it possible to prepare several batches in parallel. The workshop keeps the older recipes while giving the growing chemical trades greater productive capacity."
 msgstr ""
 
@@ -4527,6 +4543,14 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Bookbinder's Workshop"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Bowyer's House"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Bowyer's Workshop"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -5332,6 +5356,10 @@ msgid "Calcines gypsum or alabaster into fine setting plaster for moulds and stu
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Carves bow staves and strings them."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Carves clappers, slit drums and woodblocks out of wooden planks."
 msgstr ""
 
@@ -5637,6 +5665,10 @@ msgstr ""
 
 msgctxt "crafts.description"
 msgid "Glues feathers into pictures on a ground, adding to the city's entertainment."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Glues wood, horn, and sinew into laminated bows."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -6017,6 +6049,10 @@ msgstr ""
 
 msgctxt "crafts.description"
 msgid "Moulds clean beeswax around braided wicks into bright, smokeless candles."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Mounts a steel bow on a stock and fits the trigger."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -6468,6 +6504,10 @@ msgid "Book"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Bow"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Branded Carpet"
 msgstr ""
 
@@ -6724,6 +6764,10 @@ msgid "Coke Smelting"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Composite Bow"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Confectioner's Sweets"
 msgstr ""
 
@@ -6769,6 +6813,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Court Hearings"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Crossbow"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -8496,6 +8544,10 @@ msgid "Mirrors"
 msgstr ""
 
 msgctxt "product_groups.name"
+msgid "Missile weapons"
+msgstr ""
+
+msgctxt "product_groups.name"
 msgid "Nuts"
 msgstr ""
 
@@ -9116,6 +9168,10 @@ msgid "Tar reaches the surface on its own: bitumen seeps in Mesopotamia, asphalt
 msgstr ""
 
 msgctxt "professions.flavor"
+msgid "The bowyer works wood into a spring: the stave is chosen for the straight run of the grain, seasoned, and bent, and the string is twisted far tighter than any rope. Horn, sinew, and glue let a master bend the bow in layers, so the laminated bow throws the arrow farther than the plain one.\n\nThe craft is as old as the hunt and the war alike. The first bows were simple and quick to make, and the composite bow of the steppes was a treasure that passed from father to son. Where the city keeps archers, the bowyer keeps the city."
+msgstr ""
+
+msgctxt "professions.flavor"
 msgid "Turning raw hide into stable leather is ancient and widespread: Egyptian and Mesopotamian workshops used vegetable tannins, while peoples of the Americas and the Pacific chewed or smoked skins and used fats and brains. Mineral tanning with alum and chrome came much later.\n\nThe trade was often kept outside town walls because of its smell and foul water. Tanners soaked hides in lime, worked them with bark or salts, then scraped and stretched them. Leather then moved into saddlery, footwear, bookbinding and harness wherever animals were raised."
 msgstr ""
 
@@ -9185,6 +9241,10 @@ msgstr ""
 
 msgctxt "professions.name"
 msgid "Bookbinder"
+msgstr ""
+
+msgctxt "professions.name"
+msgid "Bowyer"
 msgstr ""
 
 msgctxt "professions.name"
@@ -11048,6 +11108,14 @@ msgid "The boiled adhesive of wood and leather."
 msgstr ""
 
 msgctxt "resources.description"
+msgid "The bow of plain wood: light, quick to draw, and deadly from afar."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The bow of wood, horn, and sinew glued in layers: it bends harder and throws the arrow farther than the plain stave."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "The brackish water of a salt spring, boiled down to salt."
 msgstr ""
 
@@ -11181,6 +11249,10 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "The crimson of the cochineal."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The crossbow: a steel bow on a wooden stock, drawn with a lever and loosed with a trigger."
 msgstr ""
 
 msgctxt "resources.description"
@@ -12544,6 +12616,10 @@ msgid "Boswellia"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Bow"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Brandy"
 msgstr ""
 
@@ -12920,6 +12996,10 @@ msgid "Commiphora"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Composite Bow"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Construction Work"
 msgstr ""
 
@@ -12993,6 +13073,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Craft Education"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Crossbow"
 msgstr ""
 
 msgctxt "resources.name"

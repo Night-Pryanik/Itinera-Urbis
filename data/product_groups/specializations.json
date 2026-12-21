@@ -139,7 +139,8 @@
       // The branch of the smiths is a branch of blades of every metal the forge knows, not of the
       // bar and not of the gun: casting a cannon is not forging a blade. A blade of a metal the data
       // adds later joins the line only when it is written here: nothing derives the list from the
-      // "weapons" category, which holds the guns of the firearms group too.
+      // "weapons" category, which holds the guns of the firearms group and the bows of the
+      // missile group too.
       "id": "weapons_goods",
       "name": "Melee weapons",
       "products": [
@@ -160,6 +161,18 @@
         "bronze_cannon",
         "cast_iron_cannon",
         "steel_cannon"
+      ]
+    },
+    {
+      // The bow and the crossbow are neither blades nor guns: the bowyer bends the stave and the
+      // string throws the arrow, and no forge takes part. The group waits for a fame and a
+      // specialization of its own; until then it names the goods of the bowyers.
+      "id": "missile_goods",
+      "name": "Missile weapons",
+      "products": [
+        "bow",
+        "composite_bow",
+        "crossbow"
       ]
     },
     {

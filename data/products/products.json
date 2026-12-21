@@ -441,6 +441,36 @@
       "icon": "luxury_furniture.png"
     },
     {
+      "id": "bow",
+      "price": 50,
+      "name": "Bow",
+      "description": "The bow of plain wood: light, quick to draw, and deadly from afar.",
+      "type": "product",
+      "category": "weapons",
+      "unlock_tech": "rope_making",
+      "icon": "bow.png"
+    },
+    {
+      "id": "composite_bow",
+      "price": 120,
+      "name": "Composite Bow",
+      "description": "The bow of wood, horn, and sinew glued in layers: it bends harder and throws the arrow farther than the plain stave.",
+      "type": "product",
+      "category": "weapons",
+      "unlock_tech": "leatherworking",
+      "icon": "composite_bow.png"
+    },
+    {
+      "id": "crossbow",
+      "price": 200,
+      "name": "Crossbow",
+      "description": "The crossbow: a steel bow on a wooden stock, drawn with a lever and loosed with a trigger.",
+      "type": "product",
+      "category": "weapons",
+      "unlock_tech": "steel_making",
+      "icon": "crossbow.png"
+    },
+    {
       "id": "fine_ceramics",
       "price": 26,
       "name": "Fine Ceramics",

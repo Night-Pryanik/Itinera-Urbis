@@ -649,6 +649,35 @@
       "default_recipes": [ "planks" ]
     },
     {
+      "id": "bowyer_house",
+      "name": "Bowyer's House",
+      "description": "Carves bow staves and strings bows.",
+      "flavor": "A bow is a thing of patience: the stave must season, the string must be twisted tight, and the wood must bend without breaking. The rack of staves drying by the wall is the sign of the shop, and the bowyer's craft is as old as the hunt and the battle that both ask for arrows.",
+      "work_cost": 35,
+      "maintenance_cost": 25.2,
+      "additional_cost": [ { "planks": 120 } ],
+      "icon": "bowyer_house.png",
+      "profession": "bowyer",
+      "production_slots": 1.0,
+      "unlock_tech": "rope_making",
+      "upgrades_into": "bowyer_workshop",
+      "default_recipes": [ "bow" ]
+    },
+    {
+      "id": "bowyer_workshop",
+      "name": "Bowyer's Workshop",
+      "description": "Bends composite bows and mounts crossbows.",
+      "flavor": "Forms, clamps, and vats let the bowyer bend the bow in layers and leave it to set, and a bench with a vice takes the steel bow and the trigger of the crossbow. Several benches under one roof turn out bows in numbers the single house cannot.",
+      "work_cost": 60,
+      "maintenance_cost": 25.2,
+      "additional_cost": [ { "planks": 150 }, { "@processed_construction_materials": 100 } ],
+      "icon": "bowyer_house.png",
+      "profession": "bowyer",
+      "production_slots": 2.0,
+      "unlock_tech": "steel_making",
+      "default_recipes": [ "bow" ]
+    },
+    {
       "id": "market",
       "name": "Market",
       "description": "Raises the price of goods sold on the internal market by 10%.",

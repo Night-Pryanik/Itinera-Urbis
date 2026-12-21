@@ -3,6 +3,7 @@ extends SceneTree
 const WATCHDOG = preload("res://tests/watchdog.gd")
 const WEAPONS := ["copper_weapons", "bronze_weapons", "iron_weapons", "steel_weapons", "damascus_weapons"]
 const FIREARMS := ["bronze_cannon", "cast_iron_cannon", "steel_cannon"]
+const MISSILES := ["bow", "composite_bow", "crossbow"]
 var _failed := false
 
 func _initialize() -> void:
@@ -34,9 +35,10 @@ func _run() -> void:
     var branded_weapons: Dictionary = gd.find_craft("damascus_weapons")
     _check(gd.product_groups.get("weapons_goods", []) == WEAPONS, "group includes all weapon types")
     _check(gd.product_groups.get("firearms_goods", []) == FIREARMS, "firearms group holds the guns")
+    _check(gd.product_groups.get("missile_goods", []) == MISSILES, "missile group holds the bows")
     for pid in gd.products:
         if gd.products[pid].get("category", "") == "weapons":
-            _check(pid in WEAPONS or pid in FIREARMS, str(pid) + " belongs to a weapon family group")
+            _check(pid in WEAPONS or pid in FIREARMS or pid in MISSILES, str(pid) + " belongs to a weapon family group")
     _check(str(product.get("product_group", "")) == "weapons_goods", "all fame tiers count the weapon group")
     for record in fame.fame_records():
         if str(record.get("product", "")) == "fame_group:weapons":
@@ -88,7 +90,7 @@ func _run() -> void:
     for pid in WEAPONS:
         _check(is_equal_approx(city.get_specialization_product_share("trade_sell_price", pid), 0.15), pid + " gets specialization sale bonus")
         _check(is_equal_approx(gd.product_output_multiplier(multipliers, pid), 1.20), pid + " gets specialization production bonus")
-    for pid in ["copper", "steel", "branded_steel", "damascus_tools", "bronze_cannon", "cast_iron_cannon", "steel_cannon"]:
+    for pid in ["copper", "steel", "branded_steel", "damascus_tools", "bronze_cannon", "cast_iron_cannon", "steel_cannon", "bow", "composite_bow", "crossbow"]:
         _check(is_zero_approx(fame.get_fame_trade_price_share(pid)), pid + " has no weapon reputation bonus")
         _check(is_zero_approx(city.get_specialization_product_share("trade_sell_price", pid)), pid + " has no weapon sale bonus")
         _check(is_equal_approx(gd.product_output_multiplier(multipliers, pid), 1.0), pid + " has no weapon production bonus")

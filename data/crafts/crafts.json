@@ -1006,6 +1006,36 @@
       "description": "Makes fine furniture from precious hardwoods."
     },
     {
+      "id": "bow",
+      "name": "Bow",
+      "produced_in": [ "bowyer_house", "bowyer_workshop" ],
+      "resources": { "wood": 30, "ropes": 10 },
+      "result": { "bow": 10 },
+      "time": 5.0,
+      "unlock_tech": "rope_making",
+      "description": "Carves bow staves and strings them."
+    },
+    {
+      "id": "composite_bow",
+      "name": "Composite Bow",
+      "produced_in": [ "bowyer_house", "bowyer_workshop" ],
+      "resources": [ { "wood": 20, "leather": 10 }, [ { "glue": 5 }, { "resin": 5 } ] ],
+      "result": { "composite_bow": 10 },
+      "time": 8.0,
+      "unlock_tech": "leatherworking",
+      "description": "Glues wood, horn, and sinew into laminated bows."
+    },
+    {
+      "id": "crossbow",
+      "name": "Crossbow",
+      "produced_in": [ "bowyer_house", "bowyer_workshop" ],
+      "resources": { "planks": 20, "steel": 10, "ropes": 10 },
+      "result": { "crossbow": 10 },
+      "time": 8.0,
+      "unlock_tech": "steel_making",
+      "description": "Mounts a steel bow on a stock and fits the trigger."
+    },
+    {
       "id": "tallow_candles",
       "name": "Tallow Candles",
       "produced_in": [ "chandler_house", "soap_maker_house", "soap_workshop" ],
