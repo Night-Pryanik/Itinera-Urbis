@@ -4,6 +4,9 @@ const UI_THEME = preload("res://scripts/ui_theme.gd")
 const UiHelpers = preload("res://scripts/ui_helpers.gd")
 const PAGE_ICONS := {"Policies": "laws.png", "Decrees": "decrees.png", "Administration": "administration.png"}
 const PAGES := {"Policies": "code_of_laws", "Decrees": "recordkeeping", "Administration": "civil_service"}
+# The same left inset as the sections of the Resources tab, so the text of every page
+# does not touch the left edge of the panel.
+const SECTION_MARGIN_LEFT := 8
 var page := "Policies"
 var content := VBoxContainer.new()
 var buttons: Dictionary = {}
@@ -36,9 +39,14 @@ func _ready() -> void:
     var scroll := ScrollContainer.new()
     scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
     add_child(scroll)
+    var margin := MarginContainer.new()
+    margin.name = "SectionMargin"
+    margin.add_theme_constant_override("margin_left", SECTION_MARGIN_LEFT)
+    margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    scroll.add_child(margin)
     content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     content.add_theme_constant_override("separation", 12)
-    scroll.add_child(content)
+    margin.add_child(content)
     visibility_changed.connect(_refresh)
     CityData.city_updated.connect(_refresh)
     ThemeManager.theme_applied.connect(_reset)
