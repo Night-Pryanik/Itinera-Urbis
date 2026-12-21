@@ -510,6 +510,18 @@ func show_management_policies():
 func show_technologies_tab():
     _open_tab("technologies")
 
+# Starts loading the pictures of the technology tree in the background. Called while the
+# loading screen covers the world; prewarm_technologies() builds the tree afterwards.
+func prefetch_technologies() -> void:
+    if tech_tree != null:
+        tech_tree.prefetch_icons()
+
+# Builds the technology tree behind the loading screen, so that the first opening of the
+# tab shows the ready tree instead of paying for the build in front of the player.
+func prewarm_technologies() -> void:
+    if tech_tree != null:
+        tech_tree.prewarm()
+
 # The way the player opens a tab himself: the tab bar of the window, the map that jumps to a
 # tab (open_city, the status bar). Such a visit is not a link, so it leaves no place for
 # "Back" to return to.

@@ -118,6 +118,10 @@ var vanilla_families: Dictionary = {}
 # The file name -> the loaded Texture2D. A common cache for the whole project.
 var _textures: Dictionary = {}
 
+# The icons whose pictures are being loaded in the background: icon name -> path.
+# Started by start_prefetch(), collected into _textures by finish_prefetch().
+var _prefetch_pending: Dictionary = {}
+
 # The folders of the mods of the running game, in the order they are applied. Their icons
 # are indexed after the vanilla ones.
 var _mod_dirs: Array = []
@@ -380,6 +384,38 @@ func icon_path(icon_name: String) -> String:
         # nothing of such a file until the registry has decoded it (see _decode_texture).
         get_texture(icon_name)
     return path
+
+# Starts loading the pictures of the icons in the background, so that a heavy screen
+# (the technology tree) does not pay for their decoding when it is first opened. The
+# pictures are collected by finish_prefetch(). Icons that are already cached or whose
+# file is a raw picture outside the resource system are skipped: get_texture() loads
+# them synchronously as before.
+func start_prefetch(icon_names: Array) -> void:
+    _ensure_built()
+    for raw_name in icon_names:
+        var icon_name := str(raw_name)
+        if icon_name.is_empty() or _textures.has(icon_name) or _prefetch_pending.has(icon_name):
+            continue
+        var path := path_of(icon_name)
+        if path.is_empty() or not ResourceLoader.exists(path):
+            continue
+        if ResourceLoader.load_threaded_request(path) == OK:
+            _prefetch_pending[icon_name] = path
+
+# Collects the pictures requested by start_prefetch() into the shared cache. A request
+# that is still running is awaited here (load_threaded_get blocks until it is done).
+func finish_prefetch() -> void:
+    if _prefetch_pending.is_empty():
+        return
+    var pending := _prefetch_pending
+    _prefetch_pending = {}
+    for icon_name in pending:
+        var path: String = pending[icon_name]
+        if _textures.has(icon_name) or path_of(icon_name) != path:
+            continue
+        var tex := ResourceLoader.load_threaded_get(path) as Texture2D
+        if tex != null:
+            _textures[icon_name] = tex
 
 # The icon texture with a shared cache; null if the name is empty or the file does
 # not exist (then the icon is simply not set).

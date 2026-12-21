@@ -486,6 +486,27 @@ func invalidate_layout_cache() -> void:
 func request_rebuild() -> void:
     _rebuild_required = true
 
+# Starts loading in the background every picture the buttons of the tree draw: the icons of
+# the technologies and the badges of what they open. Called while the loading screen covers
+# the world, so the pictures are ready by the time prewarm() builds the tree.
+func prefetch_icons() -> void:
+    _ensure_tech_index()
+    var names: Array = [ICON_ARROW_LEFT, ICON_ARROW_RIGHT]
+    for tech in GameData.technologies:
+        names.append(str(tech.get("icon", "")))
+        for item in _get_unlock_items(str(tech["id"])):
+            names.append(str(item.get("icon", "")))
+    IconRegistry.start_prefetch(names)
+
+# Builds the tree while the loading screen still covers the world. The first opening of the
+# tab then only updates the values of the ready buttons instead of building them in front of
+# the player. The font selection waits for the tab to be shown: the labels have no size
+# while the panel is hidden (see _adjust_fonts).
+func prewarm() -> void:
+    IconRegistry.finish_prefetch()
+    if _rebuild_required or _unlock_signature != _current_unlock_signature():
+        rebuild()
+
 # Builds the dependency maps once from GameData.technologies. Called lazily on the
 # first hover / arrows draw after the cache has been invalidated.
 func _build_relations_maps() -> void:
@@ -2268,6 +2289,11 @@ func _adjust_fonts() -> void:
     await get_tree().process_frame
     if not is_inside_tree():
         return
+    # The tree may be built behind the loading screen while its tab is hidden: the labels
+    # have no size until the panel is laid out, so the selection waits for the first
+    # opening of the tab (refresh -> update_values schedules it again).
+    if not is_visible_in_tree():
+        return
     var font: Font = _msdf_font
     if font == null:
         font = get_theme_font("font", "Label")
@@ -2593,6 +2619,8 @@ func update_values():
         _arrows_layer.queue_redraw()
     _update_status_label()
     _clear_finished_selection()
+    if not _fonts_adjusted:
+        _adjust_fonts.call_deferred()
 
 # A finished research clears the selection of the technology that just became researched —
 # its dependency arrows were only relevant while it was being planned.

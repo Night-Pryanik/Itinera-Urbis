@@ -2358,6 +2358,9 @@ msgstr "Отложить выбор"
 msgid "Preparing starting area..."
 msgstr "Подготовка стартовой области..."
 
+msgid "Preparing technologies..."
+msgstr "Подготовка технологий..."
+
 msgid "Preparing world..."
 msgstr "Подготовка мира..."
 

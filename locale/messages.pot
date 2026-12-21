@@ -2361,6 +2361,9 @@ msgstr ""
 msgid "Preparing starting area..."
 msgstr ""
 
+msgid "Preparing technologies..."
+msgstr ""
+
 msgid "Preparing world..."
 msgstr ""
 
