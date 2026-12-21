@@ -11,6 +11,33 @@
       "description": "Makes a green vitriol from pyrite and iron."
     },
     {
+      // The vitriol-works craft: roasting copper ore in air and leaching the calcine.
+      // The acid route under Chemistry yields more and spends no fuel.
+      "id": "blue_vitriol",
+      "name": "Blue Vitriol",
+      "produced_in": [ "alchemist_house", "chemical_workshop" ],
+      "resources": { "copper_ore": 20, "@smelting_fuel": 10 },
+      "result": { "blue_vitriol": 10 },
+      "time": 10.0,
+      "unlock_tech": "alchemy",
+      "description": "Roasts [ref:products:copper_ore|copper ore] and leaches [ref:products:blue_vitriol|blue vitriol] from the calcine."
+    },
+    {
+      // Chemistry dissolves a copper metal, carbonate or acetate in sulfuric acid; the
+      // higher yield matches the acid-displacement recipes of hydrochloric and nitric acid.
+      "id": "blue_vitriol_from_copper",
+      "name": "Blue Vitriol (from copper)",
+      "produced_in": [ "alchemist_house", "chemical_workshop" ],
+      "resources": [
+        [ { "copper": 10 }, { "malachite_ore": 20 }, { "verdigris": 10 } ],
+        { "sulfuric_acid": 10 }
+      ],
+      "result": { "blue_vitriol": 15 },
+      "time": 10.0,
+      "unlock_tech": "chemistry",
+      "description": "Dissolves [ref:products:copper], [ref:products:malachite_ore] or [ref:products:verdigris] in [ref:products:sulfuric_acid] and crystallizes [ref:products:blue_vitriol]."
+    },
+    {
       // Direct combustion of elemental sulfur (bell / chamber process) requires Chemistry;
       // earlier oil of vitriol is distilled from roasted green vitriol.
       "id": "sulfuric_acid_from_sulfur",

@@ -20,7 +20,7 @@ const PIGMENT_LIST := [
     "ochre", "indigo", "henna", "purple", "sepia", "rose_madder", "woad",
     "campeche", "brazilwood_red", "carthamin", "carmine", "cinnabar",
     "ultramarine", "malachite", "sumac_yellow", "quebracho_brown",
-    "lead_white", "minium", "verdigris", "orpiment", "smalt",
+    "lead_white", "minium", "verdigris", "scheeles_green", "orpiment", "smalt",
 ]
 const FRESCO_PIGMENT_LIST := [
     "ochre", "cinnabar", "ultramarine", "malachite", "lead_white",
