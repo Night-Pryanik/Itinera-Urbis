@@ -119,29 +119,35 @@ func _rebuild() -> void:
     if page != "Policies":
         _label(content, tr("No administrative actions available."))
         return
+    # A locked category keeps its heading and separators: the "Requires research" line
+    # then says which category it belongs to. The leading separator fences the category
+    # off from the block above, so the line cannot be read as part of the previous one.
     for category in CityData.LAW_CATEGORIES:
+        var listed := []
+        for id in CityData.LAWS:
+            var law: Dictionary = CityData.LAWS[id]
+            if law.category == category and (not law.has("tech") or CityData.is_tech_unlocked(law.tech)):
+                listed.append(id)
+        if listed.is_empty():
+            continue
+        content.add_child(HSeparator.new())
+        _label(content, tr(CityData.LAW_CATEGORIES[category].name), true)
+        content.add_child(HSeparator.new())
         var required: String = CityData.LAW_CATEGORIES[category].tech
         if not CityData.is_tech_unlocked(required):
             _label(content, tr("Requires research: %s") % CityData.get_tech_name(required))
             continue
-        var first := true
-        for id in CityData.LAWS:
-            var law: Dictionary = CityData.LAWS[id]
-            if law.category != category or not CityData.law_available(id):
-                continue
-            if first:
-                _label(content, tr(CityData.LAW_CATEGORIES[category].name), true)
-                content.add_child(HSeparator.new())
-                first = false
-            _editor(id, law)
+        for id in listed:
+            if CityData.law_available(id):
+                _editor(id, CityData.LAWS[id])
 
 # --- THE DECREES PAGE ---
 #
 # A row per decree: the name, what it does, the price and the duration, and one button —
 # "Issue the decree" while it is silent, the countdown while it is in force. The rows are
 # grouped by the categories of the decrees, exactly like the laws: a category with its
-# technology not researched shows the "Requires research" line, a category with no decrees
-# is not drawn at all. The rows are built once per page state and are refreshed in place
+# technology not researched keeps its heading and shows the "Requires research" line, a
+# category with no decrees is not drawn at all. The rows are built once per page state and are refreshed in place
 # every tick (_update_decree).
 func _build_decrees() -> void:
     if CityData.DECREES.is_empty():
@@ -154,12 +160,13 @@ func _build_decrees() -> void:
                 listed.append(id)
         if listed.is_empty():
             continue
+        content.add_child(HSeparator.new())
+        _label(content, tr(CityData.DECREE_CATEGORIES[category].name), true)
+        content.add_child(HSeparator.new())
         var required: String = CityData.DECREE_CATEGORIES[category].tech
         if not CityData.is_tech_unlocked(required):
             _label(content, tr("Requires research: %s") % CityData.get_tech_name(required))
             continue
-        _label(content, tr(CityData.DECREE_CATEGORIES[category].name), true)
-        content.add_child(HSeparator.new())
         for id in listed:
             if not CityData.decree_available(id):
                 continue

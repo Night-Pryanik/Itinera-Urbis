@@ -35,6 +35,25 @@ func _run() -> void:
     city.total_population = 10
     var panel = load("res://scripts/management_tab.gd").new()
     root.add_child(panel)
+    var children: Array = panel.content.get_children()
+    var texts := []
+    for child in children:
+        if child is Label:
+            texts.append(child.text)
+    for category in city.LAW_CATEGORIES:
+        var tech: String = city.LAW_CATEGORIES[category].tech
+        if city.is_tech_unlocked(tech):
+            continue
+        var heading := tr(city.LAW_CATEGORIES[category].name)
+        check(texts.has(heading), "A locked category keeps its heading")
+        check(texts.has(tr("Requires research: %s") % city.get_tech_name(tech)),
+                "A locked category explains which research it needs")
+        var at := -1
+        for i in children.size():
+            if children[i] is Label and children[i].text == heading:
+                at = i
+        check(at > 0 and at < children.size() - 1 and children[at - 1] is HSeparator and children[at + 1] is HSeparator,
+                "A category heading is fenced off by separators on both sides")
     panel._draft(90, "poll_tax")
     check(city.tax_percent() == 20 and city.law_cooldowns.is_empty(), "Draft must not change policy")
     check(city.get_happiness_rate_per_sec(90) < city.get_happiness_rate_per_sec(), "Tax burden")
