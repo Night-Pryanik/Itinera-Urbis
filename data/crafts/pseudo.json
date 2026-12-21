@@ -276,6 +276,17 @@
       "unlock_tech": "herbalism"
     },
     {
+      "id": "service",
+      "name": "Service",
+      "description": "The [ref:professions:attendant|attendant] keeps the baths: the water, the towels, the rooms and the guests.",
+      "produced_in": ["public_baths"],
+      "resources": {},
+      "result": {},
+      "display_result": {"health": 1, "entertainment": 1},
+      "time": 5.0,
+      "unlock_tech": "public_health"
+    },
+    {
       "id": "general_school",
       "name": "General School",
       "description": "Reading, writing and arithmetic benefit every profession except teaching itself.",

@@ -342,7 +342,9 @@
         Health in the game is kept the same way — as a flow, not a stock. The city holds a steady care for its 
         people; the [ref:buildings:healer_house|herbalist’s houses] add to it, the 
         [ref:professions:healer|healers] at work in them add the most, and the [ref:improvements:resort|resorts] 
-        at the mineral springs add their share. Every citizen, in turn, writes off a part of the care simply by 
+        at the mineral springs and the [ref:buildings:public_baths|public baths] add their share — the baths and 
+        the resort are kept by the [ref:professions:attendant|attendant], whose care is the room and the guest. 
+        Every citizen, in turn, writes off a part of the care simply by 
         living. While the care exceeds the need, the surplus quietly feeds happiness — just as the surplus of 
         order does.\n\n
         And when the need exceeds the care, the sickness comes — by degrees. It spreads through the workshops 
@@ -357,7 +359,8 @@
         How to get the most from health:\n
         • Remember that the need grows with the city: while the citizens are few, the care of the city itself 
         covers them; as the streets fill, the herbalist’s houses must keep pace.\n• Staff the houses: a house with a working healer is the strongest care the city can hold; an empty one 
-        is little more than a roof over the sick.\n• Take the mineral springs into use: a resort adds to the health of the city — and to its amusement 
+        is little more than a roof over the sick.\n• Take the mineral springs into use: a resort with an [ref:professions:attendant|attendant] adds to the 
+        health of the city — and to its amusement 
         besides, which the springs have always given.\n• Keep the herbs as a bonus and the healers as the rule: remedies multiply the work but never replace it.\n• Watch the Health section on the Resources tab: it shows where the care comes from and what the citizens 
         write off.\n\n
         Seen whole, history teaches a simple thing: health is neither manufactured nor bought — it is kept, day 

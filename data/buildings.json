@@ -1091,15 +1091,16 @@
     {
       "id": "public_baths",
       "name": "Public Baths",
-      "description": "Provides 1 health and 1 entertainment per second.",
+      "description": "A [ref:professions:attendant|attendant] provides 1 health and 1 entertainment per second.",
       "flavor": "Every city that could afford water made a place to wash in it. The Greek balaneion, the Roman thermae, the Turkish hammam, the Russian bathhouse, the Japanese sento — the names differ, the room is the same: hot water and cold, steam and conversation. The bath keeps the body clean and keeps the town together: news, trade and argument pass through its doors. Where the baths stand, the city is healthier in body and in spirit.",
       "work_cost": 45,
       "maintenance_cost": 2.0,
       "additional_cost": [{"planks": 60}, {"@processed_construction_materials": 60}],
       "icon": "public_baths.png",
-      "production_slots": 0.0,
+      "profession": "attendant",
+      "production_slots": 1.0,
       "unlock_tech": "public_health",
-      "additional_yield": {"health": 1, "entertainment": 1}
+      "default_recipes": ["service"]
     },
     {
       "id": "school",

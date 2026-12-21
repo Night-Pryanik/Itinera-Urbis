@@ -2,10 +2,10 @@
 # (the well, the sewers and the public baths) and of their "Public Health" technology:
 #   godot --headless --path . --script res://tests/test_health_buildings.gd
 #
-# The buildings have no professions, no recipes and no production slots. The test checks
-# their data and the technology gates, and then ticks the city to make sure that the fixed
-# yield of a building without production slots still reaches the city: the health of the
-# well and the sewers and the entertainment of the baths must be credited all the same.
+# The well and the sewers have no professions and no production slots: their fixed yield
+# must reach the city anyway. The baths are the other half of the choice: they need the
+# attendant of their "Service" recipe and pay with both health and entertainment. The
+# resort is staffed by the same attendant — the healer is the medicine of the city only.
 extends SceneTree
 
 # Without the watchdog a broken coroutine inside _run() looks like a silent hang
@@ -42,16 +42,19 @@ func _run() -> void:
             "the well must give 1 health")
     _check(float(sewers.get("additional_yield", {}).get("health", 0)) == 1.0,
             "the sewers must give 1 health")
-    _check(float(baths.get("additional_yield", {}).get("health", 0)) == 1.0,
-            "the public baths must give 1 health")
-    _check(float(baths.get("additional_yield", {}).get("entertainment", 0)) == 1.0,
-            "the public baths must give 1 entertainment")
-    for b in [well, sewers, baths]:
+    for b in [well, sewers]:
         _check(str(b.get("profession", "")) == "" \
                 and Array(b.get("default_recipes", [])).is_empty(),
                 "an infrastructure building must have no profession and no recipes")
         _check(int(b.get("production_slots", -1)) == 0,
                 "an infrastructure building must have no production slots")
+    # The baths pay with a worker: their yield lives in the recipe of the attendant.
+    _check(baths.get("additional_yield", {}).is_empty(),
+            "the baths must carry no free yield of their own")
+    _check(str(baths.get("profession", "")) == "attendant",
+            "the baths must be worked by the attendant")
+    _check(int(baths.get("production_slots", -1)) == 1,
+            "the baths must have one working place")
 
     # --- 2. The technology gates ---
     _check(str(well.get("unlock_tech", "")) == "",
@@ -74,7 +77,22 @@ func _run() -> void:
             has_canals = true
     _check(has_canals, "the public health must require the canals")
 
-    # --- 3. The fixed yield of a building without production slots ---
+    # --- 3. The recipe of the attendant and the roles of the professions ---
+    var service: Dictionary = gdata.get_craft("service")
+    _check(not service.is_empty(), "the service recipe must exist")
+    _check(service.get("produced_in", []) == ["public_baths"],
+            "the service must be worked in the public baths")
+    var sr: Dictionary = service.get("display_result", {})
+    _check(float(sr.get("health", 0)) == 1.0 and float(sr.get("entertainment", 0)) == 1.0,
+            "the service must give 1 health and 1 entertainment")
+    _check(not bool(service.get("entertainment", false)),
+            "the service must not be a cultural recipe with an amateur base")
+    _check(str(gdata.improvements.get("resort", {}).get("profession", "")) == "attendant",
+            "the resort must be worked by the attendant")
+    _check(str(gdata.improvements.get("resort", {}).get("profession", "")) != "healer",
+            "the healer must not hand out towels at the resort")
+
+    # --- 4. The fixed yield of a building without production slots ---
     # The bare city at population 1 has no mouths to feed and no sickness to die of;
     # the drain of the health is neutralized so that the income is the whole dynamics.
     gdata.game_balance["health_per_citizen"] = 0.0
@@ -83,11 +101,11 @@ func _run() -> void:
     city.city_built_buildings.append({"id": "sewers", "slots": []})
     city.city_built_buildings.append({"id": "public_baths", "slots": []})
     city.do_tick()
-    _check(city.health_building_income == 3.0,
-            "the three buildings must give their health without production slots")
+    _check(city.health_building_income == 2.0,
+            "the well and the sewers must give their health without production slots")
     _check(float(city.entertainment_buildings_income.get(
-            gdata.building_source_id("public_baths"), 0)) == 1.0,
-            "the public baths must give their entertainment without a recipe")
+            gdata.building_source_id("public_baths"), 0)) == 0.0,
+            "the baths must give nothing while the attendant does not work")
 
     if _failed:
         print("TEST FAILED")

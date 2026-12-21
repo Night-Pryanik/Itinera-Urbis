@@ -2897,8 +2897,21 @@ func do_tick(outdoor_workers: Dictionary = {}):
             if recipe_yield.has("public_order") and tick_res.get("missing", []).is_empty():
                 worker_order += float(recipe_yield["public_order"]) * prof_multiplier * (1.0 + education_bonus("lawkeeper"))
 
+            # The service of the baths declares its entertainment here and not through the
+            # cultural flag of the theater: a cultural building has its amateur base even without
+            # a professional, while the service exists only while the attendant works.
+            if not _is_entertainment_recipe(recipe_id) and recipe_yield.has("entertainment") \
+                    and tick_res.get("missing", []).is_empty():
+                entertainment_buildings_income[building_source] = \
+                        entertainment_buildings_income.get(building_source, 0.0) \
+                        + float(recipe_yield["entertainment"]) * output_multiplier
+
             if recipe_yield.has("health") and tick_res.get("missing", []).is_empty():
-                worker_health += float(recipe_yield["health"]) * prof_multiplier * (1.0 + education_bonus("healer"))
+                # The training of the healer raises the cure of the herbalist's house and the
+                # training of the attendant the service of the baths: the bonus of the education
+                # follows the profession that works the building.
+                worker_health += float(recipe_yield["health"]) * prof_multiplier \
+                        * (1.0 + education_bonus(GameData.get_profession_for_building(str(bld.id))))
 
             # THE RECIPE "TAX COLLECTION": a staffed Tax Yard raises the poll tax.
             # One unit of "coinage" is +1% of the tax, not a good in storage. The share is
