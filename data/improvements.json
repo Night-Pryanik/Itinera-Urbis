@@ -383,12 +383,12 @@
       "work_cost": 50,
       "maintenance_cost": 25.0,
       "unlock_tech": "art_patronage",
-      "profession": "healer",
+      "profession": "attendant",
       "additional_yield": { "entertainment": 1, "health": 1 },
       // The catchment is the other way to use the same spring (the symmetric counterpart of
       // this resort in spring_catchment.variants).
       "variants": [ "spring_catchment" ],
-      "flavor": "Where a mineral spring rises, a town can either draw its water or build baths around it and make it a place of rest. The resort turns the spring into entertainment and health: guests bathe, rest and gather, and the healer tends the baths. It is the other way to use the spring, in place of a catchment."
+      "flavor": "Where a mineral spring rises, a town can either draw its water or build baths around it and make it a place of rest. The resort turns the spring into entertainment and health: guests bathe, rest and gather, and the attendant tends the baths. It is the other way to use the spring, in place of a catchment."
     },
     {
       // A dam is a SECOND-layer improvement (layer: 2): it stands on a floodplain

@@ -3847,6 +3847,10 @@ msgid "★"
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "A [ref:professions:attendant|attendant] provides 1 health and 1 entertainment per second."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "A building where a furniture maker crafts furniture and luxury furniture from wood."
 msgstr ""
 
@@ -4048,10 +4052,6 @@ msgstr ""
 
 msgctxt "buildings.description"
 msgid "Produces wine from grapes or fruit."
-msgstr ""
-
-msgctxt "buildings.description"
-msgid "Provides 1 health and 1 entertainment per second."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -6205,6 +6205,10 @@ msgid "Tempers and grinds the watered bar of the city into master pivots, divide
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "The [ref:professions:attendant|attendant] keeps the baths: the water, the towels, the rooms and the guests."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "The [ref:professions:healer|healer] tends the sick, brews remedies and keeps the citizens in health."
 msgstr ""
 
@@ -7281,6 +7285,10 @@ msgid "Sepia"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Service"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Shale Oil"
 msgstr ""
 
@@ -7873,7 +7881,7 @@ msgid "The fleet works the distant sea from a sheltered harbor."
 msgstr ""
 
 msgctxt "improvements.flavor"
-msgid "Where a mineral spring rises, a town can either draw its water or build baths around it and make it a place of rest. The resort turns the spring into entertainment and health: guests bathe, rest and gather, and the healer tends the baths. It is the other way to use the spring, in place of a catchment."
+msgid "Where a mineral spring rises, a town can either draw its water or build baths around it and make it a place of rest. The resort turns the spring into entertainment and health: guests bathe, rest and gather, and the attendant tends the baths. It is the other way to use the spring, in place of a catchment."
 msgstr ""
 
 msgctxt "improvements.flavor"
@@ -8653,6 +8661,10 @@ msgid "The artist makes images. The word covers painters, sculptors, carvers, mo
 msgstr ""
 
 msgctxt "professions.description"
+msgid "The attendant keeps the places where the city washes and rests: tends the rooms of the [ref:buildings:public_baths|public baths] and the [ref:improvements:resort|resort], carries the water and the towels, keeps the fire and sees to the guests. The work needs no special craft — only care, diligence and a pleasant manner — and it is often the first job of those who come to the city.\n\nHot and cold waters that rise from the ground have been used for bathing and for drinking since before written history, and the custom of visiting them grew out of the observation that a person who bathed in a particular water felt better for it. Around the bathing house grew the lodging, the market, the walk, and the society of the people who come to it — and all of it needs hands that keep it running: the room swept, the water carried, the towels clean, the hour kept.\n\nIn the city the attendant works at the [ref:buildings:public_baths|public baths] and at the [ref:improvements:resort|resort], where the [ref:professions:water_drawer|water drawer] draws the [ref:products:mineral_water|mineral water] and the attendant keeps the baths and looks after the guests."
+msgstr ""
+
+msgctxt "professions.description"
 msgid "The blacksmith works metal that has already been won from the ore, and shapes it by hammering: the billet is heated until it is soft enough to move under the hammer, worked a little, reheated, and worked again until the intended form appears. Everything depends on the judgement of heat and blow, for the colour of the iron tells the smith what it will take. The hearth, the anvil, the tongs and the hammer are the whole of the tool kit, and the smith is at once a maker, a repairer and a trader, since a village rarely had more than one of them and could not do without him.\n\nOnce metal could be won from ore, forging followed almost everywhere, in Africa and Asia as well as in Europe and the Americas, and the craft absorbed each new metal as it arrived: copper and bronze first, then iron, then steel, then brass. Damascus watered steel, the laminated blades of the Japanese, the wootz of India and the pattern-welded work of the Franks are the same skill carried as far as it goes. Later the water-driven trip hammer took over the heavy work and mechanised rolling and casting took the bulk orders, yet hand forging remained where a strong piece of custom work was wanted, and remains a mark of the smith's standing.\n\nIn the city the blacksmith works the [ref:buildings:forge|forge], and the larger [ref:buildings:smithing_workshop|smithing workshop] that the water-driven hammer makes possible. There [ref:products:iron|iron] from the [ref:buildings:bloomery|bloomery] and [ref:products:brass|brass] from the [ref:buildings:smelter|smelter] are worked into [ref:products:iron_tools|iron tools], [ref:products:steel_tools|steel tools], [ref:products:iron_weapons|iron weapons] and [ref:products:metal_tableware|metal tableware], and the [ref:products:charcoal|charcoal] of the [ref:buildings:charcoal_kiln|charcoal kiln] is the fuel of the hearth. With [ref:technologies:precision_instruments|Precision Instruments] the same bench turns out the [ref:products:iron_precision_instruments|iron precision instruments] on which the scholars' instruments depend."
 msgstr ""
 
@@ -8705,7 +8717,7 @@ msgid "The furniture maker works in wood as the carpenter does, but for the thin
 msgstr ""
 
 msgctxt "professions.description"
-msgid "The healer tends the sick at the [ref:buildings:healer_house|herbalist's house] and keeps the citizens in health, brewing [ref:products:healing_herbs|healing herbs] into remedies. The craft is as old as illness itself: the one who knew which leaf eases the pain and which root breaks the fever stood beside every settlement from the first villages onward, and the knowledge of the plants was the oldest medicine the towns had.\\n\\nAt the mineral spring the healer is its attendant. Hot and cold waters that rise from the ground have been used for bathing and for drinking since before written history, and the custom of visiting them grew out of the observation that a person who bathed in a particular water felt better for it. Such places are found in many lands, and in all of them the reasoning is the same: the water is tasted and the taste read, the properties are compared between one spring and the next, and the bathing house, the well and the lodging are built where the water comes up. The practice of the mineral bath spread with the pilgrim roads and with the physicians, who wrote of the waters in their treatises and sent their patients to them; the ancient world built its great bathing halls on them, the Islamic world made them a part of the town, and East Asia gave them a tradition of its own in the hot spring and in the medicine taken beside it.\n\nThe attendant of the spring has always been more than a caretaker. Where the water was held in the hands of the temples, the priest of the spring dispensed it, told the sick what to expect and kept the rules of the cure; where the physicians took the practice over, the keeper of the bath learned the composition of the water, the season of its flow and the use of the waters that came up beside it. The knowledge was empirical and local: an account of the waters of one spring, its taste and its effects, was a practical thing and not a theory, and it was carried from one bathing house to another by word of mouth and by the printed list of the waters, which is among the earliest kinds of printed information about a place. Around the bathing house grew the rest — the lodging, the market, the walk, and the society of the people who come to it.\n\nIn the city the healer tends the [ref:improvements:resort|resort], the bathing place the town keeps for its visitors, where the [ref:products:mineral_water|mineral water] of the [ref:improvements:spring_catchment|spring catchment] is drawn by the [ref:professions:water_drawer|water drawer] and where the healer keeps the baths, advises the guests on the waters and on the hours of the day. The resort is one of the entertainments of the town."
+msgid "The healer tends the sick at the [ref:buildings:healer_house|herbalist's house] and keeps the citizens in health, brewing [ref:products:healing_herbs|healing herbs] into remedies. The craft is as old as illness itself: the one who knew which leaf eases the pain and which root breaks the fever stood beside every settlement from the first villages onward, and the knowledge of the plants was the oldest medicine the towns had.\n\nThe work is the work of the sickroom: to come when the fever rises, to read the signs of the body, to choose the remedy and the dose, and to keep the clean water and the quiet that the cure needs. Where the temples kept the healing gods, the sick were brought to the god and the keeper of the temple read the dreams and the signs; where the physicians took the practice over, the cure became a craft of observation, written down and taught. The great traditions of medicine — the Greek and the Roman, the Islamic, the Indian, the Chinese — each gathered its own materia medica and its own ways of the bedside, and the village healer carried the smallest and the oldest part of that knowledge.\n\nIn the city the healer's place is the [ref:buildings:healer_house|herbalist's house], where the remedies are brewed and the sick are tended. The care of the waters and the baths, of the towels and the guests, belongs to the [ref:professions:attendant|attendant]: the healer comes to the sick."
 msgstr ""
 
 msgctxt "professions.description"
@@ -8909,7 +8921,11 @@ msgid "Herding grew wherever grazing animals were domesticated: sheep and goats 
 msgstr ""
 
 msgctxt "professions.flavor"
-msgid "Hot springs have been visited for their waters in many regions — from the baths of the ancient world to the spas of East Asia. A healer tends the baths, advises the guests and keeps the resort running, so the spring becomes a place of rest and entertainment for the town."
+msgid "Illness is as old as the towns themselves, and so is the one who tends the sick: the herb steeped by the fire, the clean water, the hand on the burning brow. Where temples kept the healing gods the cure was a rite; where the physicians took it up it became a craft of observation — and the village healer has always carried the oldest and the simplest part of it."
+msgstr ""
+
+msgctxt "professions.flavor"
+msgid "In every age the places of washing and rest have had their keepers. The Roman baths had their balneators who kept the fires, the oil and the towels; the Turkish hammam its tellaks who rubbed and rinsed the bathers; the Russian bathhouse its keepers of the steam; the inns and the lodging houses their servants. Service is the first rung of the city work, and the comfort of the bath and of the resort stands on it."
 msgstr ""
 
 msgctxt "professions.flavor"
@@ -9050,6 +9066,10 @@ msgstr ""
 
 msgctxt "professions.name"
 msgid "Artist"
+msgstr ""
+
+msgctxt "professions.name"
+msgid "Attendant"
 msgstr ""
 
 msgctxt "professions.name"
