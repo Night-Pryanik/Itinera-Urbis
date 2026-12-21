@@ -2685,18 +2685,28 @@ func do_tick(outdoor_workers: Dictionary = {}):
 
     for i in range(city_built_buildings.size()):
         var bld = city_built_buildings[i]
-        var slots = bld.get("slots", [])
-        if slots.is_empty():
-            continue
         # The identifier of the building is the common source for the income and the expense of its
         # recipes (it shows "Hand mill", "Brewer's house" in the tooltip of the
         # resources; the label is resolved by ui_helpers by the id).
         var building_source = GameData.building_source_id(str(bld.get("id", "")))
 
+        # The fixed output of a building (additional_yield) is credited BEFORE the check of the
+        # slots: a plain infrastructure building (a well, the sewers, the baths) has no
+        # production slots at all, and its fixed yield must still reach the city.
         var fixed_yields := GameData.get_building_additional_yield(str(bld.get("id", "")))
         _record_education(next_education, fixed_yields, false)
         building_order += float(fixed_yields.get("public_order", 0))
         building_health += float(fixed_yields.get("health", 0))
+
+        var slots = bld.get("slots", [])
+        if slots.is_empty():
+            # The base entertainment of a cultural building is credited through the recipe of
+            # its slot below; a building without slots carries its fixed entertainment here.
+            if float(fixed_yields.get("entertainment", 0)) > 0.0:
+                entertainment_buildings_income[building_source] = \
+                        entertainment_buildings_income.get(building_source, 0.0) \
+                        + float(fixed_yields.get("entertainment", 0))
+            continue
 
         # We check whether there is a citizen on this building
         var has_worker = false

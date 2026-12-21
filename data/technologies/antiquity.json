@@ -239,6 +239,16 @@
       "unlock_effects": [ { "icon": "water_chain.png", "name": "Reveals mountain springs and allows you to build aqueducts to the city." } ]
     },
     {
+      "id": "public_health",
+      "name": "Public Health",
+      "era": "antiquity",
+      "science_cost": 4.0,
+      "icon": "public_health_tech.png",
+      "prerequisites": [ [ "canals" ] ],
+      "description": "Unlocks the [ref:buildings:sewers|sewers] and the [ref:buildings:public_baths|public baths].",
+      "flavor": "A town soon learns that illness is not only a private misfortune. Water gone bad, refuse left in the streets, wash water thrown at the door — the filth of one household becomes the fever of the next. So the care of the common health turns into a public business: channels are cut and covered, places for washing are built and kept, and what is foul is carried out of the city. The idea is as old as the first towns and as modern as the first boards of health."
+    },
+    {
       "id": "shipbuilding",
       "name": "Shipbuilding",
       "era": "antiquity",
