@@ -558,6 +558,15 @@ offset_right = 664.0
 offset_bottom = 58.0
 text = "Research"
 
+[node name="TechSearchField" type="LineEdit" parent="ContentPanel/TechnologiesPanel" unique_id=1900000002]
+layout_mode = 0
+offset_left = 676.0
+offset_top = 10.0
+offset_right = 916.0
+offset_bottom = 58.0
+placeholder_text = "Search technologies"
+clear_button_enabled = true
+
 [node name="TreeRoot" type="Control" parent="ContentPanel/TechnologiesPanel" unique_id=1900000001]
 layout_mode = 1
 anchors_preset = 15

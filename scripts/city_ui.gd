@@ -31,6 +31,7 @@ var management_panel := preload("res://scripts/management_tab.gd").new()
 @onready var encyclopedia_button = $TabBarPanel/TabBar/EncyclopediaButton
 @onready var close_button_top = $CloseButtonTop
 @onready var start_research_button = $ContentPanel/TechnologiesPanel/StartResearchButton
+@onready var tech_search_field = $ContentPanel/TechnologiesPanel/TechSearchField
 
 # The top bar
 # TopFoodLabel — an HBox container with three child labels: food / population /
@@ -211,6 +212,7 @@ func _ready():
     tech_tree.research_requested.connect(_on_research_requested)
     tech_tree.selection_changed.connect(_on_selection_changed)
     tech_tree.encyclopedia_link_clicked.connect(open_encyclopedia_page)
+    tech_tree.setup_search_field(tech_search_field)
     $ContentPanel/TechnologiesPanel/TreeRoot.add_child(tech_tree)
     start_research_button.pressed.connect(_on_start_research_pressed)
     _update_start_research_button()
@@ -603,6 +605,8 @@ func _switch_tab(tab_id: String):
     challenges_panel.visible = (tab_id == "challenges")
     specialization_panel.visible = (tab_id == "specialization")
     encyclopedia_panel.visible = (tab_id == "encyclopedia")
+    if tab_id != "technologies" and tech_tree != null:
+        tech_tree.hide_search_results()
 
     # The right panel "Built buildings" is shown only on the tabs
     # "Resources" and "Buildings" (when the window is divided in half); on "Trade" and

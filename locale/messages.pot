@@ -2094,6 +2094,9 @@ msgstr ""
 msgid "No limit lets the game run as fast as it can. Vertical synchronization can cap the frame rate as well."
 msgstr ""
 
+msgid "No matches"
+msgstr ""
+
 msgid "No messages yet."
 msgstr ""
 
@@ -2818,6 +2821,9 @@ msgid "Sea: %d%%"
 msgstr ""
 
 msgid "Search by name"
+msgstr ""
+
+msgid "Search technologies"
 msgstr ""
 
 msgid "Seas"

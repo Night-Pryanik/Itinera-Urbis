@@ -2091,6 +2091,9 @@ msgstr "Без ограничения"
 msgid "No limit lets the game run as fast as it can. Vertical synchronization can cap the frame rate as well."
 msgstr "Без ограничения игра работает как можно быстрее. Вертикальная синхронизация тоже может ограничивать частоту кадров."
 
+msgid "No matches"
+msgstr "Ничего не найдено"
+
 msgid "No messages yet."
 msgstr "Сообщений пока нет."
 
@@ -2816,6 +2819,9 @@ msgstr "Море: %d%%"
 
 msgid "Search by name"
 msgstr "Поиск по имени"
+
+msgid "Search technologies"
+msgstr "Поиск технологий"
 
 msgid "Seas"
 msgstr "Моря"

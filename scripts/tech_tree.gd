@@ -25,6 +25,12 @@ const TECH_TOOLTIP_MAX_WIDTH: float = 360.0
 const TECH_TOOLTIP_DELAY: float = 0.5
 const TECH_TOOLTIP_LEAVE_GRACE: float = 0.35
 
+# --- The search of technologies ---
+const SEARCH_RESULT_HEIGHT: float = 28.0
+const SEARCH_RESULT_SEPARATION: float = 2.0
+const SEARCH_POPUP_MAX_HEIGHT: float = 240.0
+const SEARCH_POPUP_GAP: float = 2.0
+
 # --- The dimensions ---
 # The metrics of the layout are variables, not constants: they are multiplied by the zoom of
 # the tree (see _update_metrics). The BASE_* constants hold the values at zoom = 1.
@@ -158,6 +164,12 @@ var _tech_tooltip_id: String = ""
 var _tech_tooltip_hover_timer: float = 0.0
 var _tech_tooltip_leave_timer: float = 0.0
 var _tech_tooltip_locked: bool = false
+
+var _search_field: LineEdit = null
+var _search_popup: PanelContainer = null
+var _search_scroll: ScrollContainer = null
+var _search_list: VBoxContainer = null
+var _search_results: Array = []
 
 # --- The internal nodes ---
 var _scroll: ScrollContainer
@@ -742,6 +754,187 @@ func _build_ui(parent: Control):
     if theme != null and not theme.changed.is_connected(_on_theme_changed):
         theme.changed.connect(_on_theme_changed)
 
+# --- The search of technologies ---
+
+# The field lives in the technologies tab next to the research button; the matches open
+# in a dropdown under it. A match is a substring of the name in any part of a word, so
+# "ompass" finds "Compass" and "glass" finds "Silvered Glass".
+func setup_search_field(field: LineEdit) -> void:
+    if field == null:
+        return
+    _search_field = field
+    _build_search_popup()
+    if not field.text_changed.is_connected(_on_search_text_changed):
+        field.text_changed.connect(_on_search_text_changed)
+    if not field.gui_input.is_connected(_on_search_field_gui_input):
+        field.gui_input.connect(_on_search_field_gui_input)
+
+func _build_search_popup() -> void:
+    if _search_popup != null and is_instance_valid(_search_popup):
+        return
+    _search_popup = PanelContainer.new()
+    _search_popup.name = "TechSearchResults"
+    _search_popup.theme_type_variation = &"SurfacePanel"
+    _search_popup.top_level = true
+    _search_popup.z_index = 1050
+    _search_popup.visible = false
+    _search_popup.mouse_filter = Control.MOUSE_FILTER_STOP
+    add_child(_search_popup)
+
+    _search_scroll = ScrollContainer.new()
+    _search_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+    _search_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+    _search_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    _search_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    _search_popup.add_child(_search_scroll)
+
+    _search_list = VBoxContainer.new()
+    _search_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    _search_list.add_theme_constant_override("separation", int(SEARCH_RESULT_SEPARATION))
+    _search_scroll.add_child(_search_list)
+
+func _on_search_text_changed(text: String) -> void:
+    var needle: String = text.strip_edges().to_lower()
+    if needle.is_empty():
+        hide_search_results()
+        return
+    _refresh_search_results(needle)
+
+func _on_search_field_gui_input(event: InputEvent) -> void:
+    if not (event is InputEventKey):
+        return
+    var key := event as InputEventKey
+    if not key.pressed or key.echo:
+        return
+    if key.keycode == KEY_ESCAPE:
+        hide_search_results()
+        if _search_field != null:
+            _search_field.accept_event()
+    elif key.keycode == KEY_ENTER or key.keycode == KEY_KP_ENTER:
+        if not _search_results.is_empty():
+            _on_search_result_pressed(str(_search_results[0]))
+            if _search_field != null:
+                _search_field.accept_event()
+
+# The ids of the technologies whose name contains the query in any part of a word,
+# ordered by name. An empty query matches nothing.
+func search_technologies(query: String) -> Array:
+    var needle: String = query.strip_edges().to_lower()
+    if needle.is_empty():
+        return []
+    var matches: Array = []
+    for tech in GameData.technologies:
+        if not (tech is Dictionary):
+            continue
+        var tech_id: String = str(tech.get("id", ""))
+        if tech_id.is_empty():
+            continue
+        var tech_name: String = str(tech.get("name", tech_id))
+        if tech_name.to_lower().find(needle) >= 0:
+            matches.append({"id": tech_id, "name": tech_name})
+    matches.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+        return str(a["name"]).to_lower() < str(b["name"]).to_lower())
+    var ids: Array = []
+    for match_data in matches:
+        ids.append(str(match_data["id"]))
+    return ids
+
+func _refresh_search_results(needle: String) -> void:
+    if _search_popup == null or not is_instance_valid(_search_popup):
+        return
+    _clear_search_rows()
+    _search_results = search_technologies(needle)
+    if _search_results.is_empty():
+        var empty_label := Label.new()
+        empty_label.text = tr("No matches")
+        empty_label.theme_type_variation = &"MutedLabel"
+        empty_label.custom_minimum_size = Vector2(0, SEARCH_RESULT_HEIGHT)
+        _search_list.add_child(empty_label)
+    else:
+        for tech_id in _search_results:
+            var tech_name: String = str(_get_tech_data(tech_id).get("name", tech_id))
+            var row := Button.new()
+            row.text = tech_name
+            row.alignment = HORIZONTAL_ALIGNMENT_LEFT
+            row.clip_text = true
+            row.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+            row.focus_mode = Control.FOCUS_NONE
+            row.custom_minimum_size = Vector2(0, SEARCH_RESULT_HEIGHT)
+            row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            row.pressed.connect(_on_search_result_pressed.bind(tech_id))
+            _search_list.add_child(row)
+    _show_search_popup()
+
+func _clear_search_rows() -> void:
+    if _search_list == null or not is_instance_valid(_search_list):
+        return
+    for child in _search_list.get_children():
+        _search_list.remove_child(child)
+        child.queue_free()
+
+func _show_search_popup() -> void:
+    if _search_field == null or not is_instance_valid(_search_field):
+        return
+    var rows: int = _search_list.get_child_count()
+    var content_height: float = 0.0
+    if rows > 0:
+        content_height = rows * SEARCH_RESULT_HEIGHT + (rows - 1) * SEARCH_RESULT_SEPARATION
+    var visible_height: float = minf(content_height, SEARCH_POPUP_MAX_HEIGHT)
+    _search_scroll.custom_minimum_size = Vector2(0, visible_height)
+    var field_rect: Rect2 = _search_field.get_global_rect()
+    var min_size: Vector2 = _search_popup.get_combined_minimum_size()
+    _search_popup.size = Vector2(maxf(field_rect.size.x, min_size.x), min_size.y)
+    _search_popup.position = Vector2(field_rect.position.x, field_rect.end.y + SEARCH_POPUP_GAP)
+    _search_popup.show()
+
+func hide_search_results() -> void:
+    if _search_popup != null and is_instance_valid(_search_popup):
+        _search_popup.visible = false
+
+func _on_search_result_pressed(tech_id: String) -> void:
+    hide_search_results()
+    focus_tech(tech_id)
+
+# Brings the technology into the view and selects it: its button gets the highlight frame
+# together with its direct predecessors and children.
+func focus_tech(tech_id: String) -> void:
+    if tech_id.is_empty():
+        return
+    if not _tech_nodes.has(tech_id):
+        if _rebuild_required or _tech_nodes.is_empty():
+            refresh()
+        if not _tech_nodes.has(tech_id):
+            return
+    _hide_tech_tooltip()
+    _set_selected(tech_id)
+    _scroll_tech_into_view(tech_id)
+
+func _scroll_tech_into_view(tech_id: String) -> void:
+    if _scroll == null or _content == null or _inner == null:
+        return
+    if not _tech_nodes.has(tech_id):
+        return
+    var entry: Dictionary = _tech_nodes[tech_id]
+    var btn: Button = entry["button"]
+    var col: int = int(entry["column"])
+    if btn == null or not is_instance_valid(btn) or col < 0 or col >= _columns.size():
+        return
+    var col_container: Control = _columns[col]
+    if col_container == null or not is_instance_valid(col_container):
+        return
+    var k: float = _content.scale.x
+    if is_zero_approx(k):
+        k = 1.0
+    var center_layout: Vector2 = col_container.position + btn.position + btn.size * 0.5
+    var center_inner: Vector2 = _content.position + center_layout * k
+    var limit_h: float = maxf(0.0, _inner.size.x - _scroll.size.x)
+    var limit_v: float = maxf(0.0, _inner.size.y - _scroll.size.y)
+    var wanted_h: float = clampf(center_inner.x - _scroll.size.x * 0.5, 0.0, limit_h)
+    var wanted_v: float = clampf(center_inner.y - _scroll.size.y * 0.5, 0.0, limit_v)
+    _scroll.scroll_horizontal = int(round(wanted_h))
+    _scroll.scroll_vertical = int(round(wanted_v))
+    _compensate_scroll(wanted_h, wanted_v)
+
 func _input(event: InputEvent) -> void:
     if _scroll == null:
         return
@@ -759,7 +952,21 @@ func _input(event: InputEvent) -> void:
     if _pinching or _pinch_just_ended():
         # The emulated mouse of a pinch must not pan the tree or press a technology.
         return
+    if _search_popup != null and _search_popup.visible and event is InputEventMouseButton:
+        var search_click := event as InputEventMouseButton
+        if search_click.pressed:
+            var click_pos: Vector2 = search_click.global_position
+            var over_popup: bool = _search_popup.get_global_rect().has_point(click_pos)
+            var over_field: bool = _search_field != null and is_instance_valid(_search_field) \
+                    and _search_field.get_global_rect().has_point(click_pos)
+            if not over_popup and not over_field:
+                hide_search_results()
     if tech_tooltip_panel != null and tech_tooltip_panel.visible and tech_tooltip_panel.get_global_rect().has_point(get_viewport().get_mouse_position()):
+        _drag_possible = false
+        _dragging = false
+        _empty_click_pending = false
+        return
+    if _search_popup != null and _search_popup.visible and _search_popup.get_global_rect().has_point(get_viewport().get_mouse_position()):
         _drag_possible = false
         _dragging = false
         _empty_click_pending = false
@@ -1487,6 +1694,7 @@ func _update_era_header() -> void:
 func rebuild():
     _hide_tech_tooltip()
     _hovered_tooltip_tech_id = ""
+    hide_search_results()
     # A full rebuild: we clear and create from scratch.
     # It is called on the structural changes (a new research, a completion and so on).
     for col in _columns:
