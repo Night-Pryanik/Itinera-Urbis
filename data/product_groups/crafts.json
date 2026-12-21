@@ -167,7 +167,7 @@
     {
       "id": "paper_fibers",
       "name": "Paper Fibers",
-      "products": [ "mulberry_bark", "hemp", "ramie", "sisal", "kenaf", "yucca", "velvetleaf", "bamboo" ]
+      "products": [ "mulberry_bark", "eucalyptus_bark", "hemp", "ramie", "sisal", "kenaf", "yucca", "velvetleaf", "bamboo" ]
     },
     {
       // Fruits and pods suitable for sweets; olives and agave stay in savory and drink-making chains.
@@ -241,7 +241,7 @@
       // and to the kerosene still, while the refined kerosene burns in households.
       "id": "tannins",
       "name": "Tanning Agents",
-      "products": [ "oak_bark", "chestnut_bark", "walnuts", "galls", "campeche_wood", "sumac_leaves", "quebracho_wood", "alum", "shale_oil" ]
+      "products": [ "oak_bark", "chestnut_bark", "eucalyptus_bark", "walnuts", "galls", "campeche_wood", "sumac_leaves", "quebracho_wood", "alum", "shale_oil" ]
     },
     {
       // Precious hardwoods used for fine furniture: oak, maple, mahogany, rosewood, ebony and

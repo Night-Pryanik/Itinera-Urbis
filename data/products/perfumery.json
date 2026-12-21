@@ -200,6 +200,16 @@
       "icon": "myrtle_oil.png"
     },
     {
+      "id": "eucalyptus_oil",
+      "price": 50,
+      "name": "Eucalyptus Oil",
+      "description": "The essential oil pressed from eucalyptus leaves.",
+      "type": "product",
+      "category": "perfumery",
+      "unlock_tech": "perfume_making",
+      "icon": "eucalyptus_oil.png"
+    },
+    {
       "id": "branded_perfume",
       "price": 170,
       "name": "Perfume of <city_name>",

@@ -7,7 +7,7 @@
       "name": "Perfume",
       "produced_in": [ "perfumer_house", "perfumer_workshop" ],
       "resources": [
-        [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "agarwood": 20 }, { "rose_oil": 20 }, { "roses": 20 }, { "cinnamon": 20 }, { "citrus_oil": 20 }, { "myrtle_oil": 20 }, { "ambergris": 5 } ],
+        [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "agarwood": 20 }, { "rose_oil": 20 }, { "roses": 20 }, { "cinnamon": 20 }, { "citrus_oil": 20 }, { "myrtle_oil": 20 }, { "eucalyptus_oil": 20 }, { "ambergris": 5 } ],
         [ { "vegetable_oil": 10 }, { "almond_oil": 10 } ]
       ],
       "result": { "perfume": 10 },
@@ -48,6 +48,16 @@
       "description": "Presses fragrant essential oil from myrtle leaves."
     },
     {
+      "id": "eucalyptus_oil",
+      "name": "Eucalyptus Oil",
+      "produced_in": [ "perfumer_house", "perfumer_workshop" ],
+      "resources": { "eucalyptus_leaves": 20 },
+      "result": { "eucalyptus_oil": 5 },
+      "time": 8.0,
+      "unlock_tech": "perfume_making",
+      "description": "Presses fragrant essential oil from eucalyptus leaves."
+    },
+    {
       "id": "sandalwood_oil",
       "name": "Sandalwood Oil",
       "produced_in": [ "perfumer_house", "perfumer_workshop" ],
@@ -75,7 +85,7 @@
       "id": "attar",
       "name": "Attar",
       "produced_in": [ "perfumer_house", "perfumer_workshop" ],
-      "resources": [ [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "agarwood": 20 }, { "roses": 20 }, { "chamomile": 20 }, { "myrtle_oil": 20 }, { "cinnamon": 20 } ] ],
+      "resources": [ [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "agarwood": 20 }, { "roses": 20 }, { "chamomile": 20 }, { "myrtle_oil": 20 }, { "eucalyptus_oil": 20 }, { "cinnamon": 20 } ] ],
       "result": { "attar": 5 },
       "time": 8.0,
       "unlock_tech": "distillation",
