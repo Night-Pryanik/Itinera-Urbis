@@ -3935,6 +3935,10 @@ msgid "A tall shaft furnace that smelts iron ore with limestone or lime flux int
 msgstr "Высокая шахтная печь, выплавляющая из железной руды с флюсом из известняка или извести жидкий чугун."
 
 msgctxt "buildings.description"
+msgid "A walled ball court where citizens play and watch the game. Provides 1 entertainment per second."
+msgstr "Огороженная площадка для игры в мяч, где горожане играют и смотрят. Даёт 1 единицу развлечения в секунду."
+
+msgctxt "buildings.description"
 msgid "A water wheel drives the workshop hammer."
 msgstr "Водяное колесо приводит в движение кузнечный молот."
 
@@ -4419,6 +4423,10 @@ msgid "Milk spoils quickly, but cheese and other cultured milk foods keep for mo
 msgstr "Молоко быстро портится, а сыр и другие кисломолочные продукты хранятся месяцами. Пастухи выработали приёмы их приготовления независимо — от степей до нагорий Восточной Африки. Молочная ферма делает это умение достоянием всего города."
 
 msgctxt "buildings.flavor"
+msgid "On the walled courts of Mesoamerica the [ref:products:rubber|rubber] ball was struck back and forth, and the crowd along the walls was as much a part of the game as the players. The court itself is the structure: a level floor, two long walls and standing room along the sides, laid out once the town can build in stone. Those who play are citizens rather than a trade, so the court needs no attendant — it works as long as it stands."
+msgstr "На огороженных площадках Месоамерики [ref:products:rubber|резиновый] мяч гоняли туда-сюда, и толпа у стен была частью игры не меньше, чем сами игроки. Сама площадка и есть постройка: ровный пол, две длинные стены и места для зрителей вдоль боков, разбитые тогда, когда город уже умеет строить из камня. Играют горожане, а не наёмные ремесленники, поэтому площадке не нужен служитель — она работает, пока стоит."
+
+msgctxt "buildings.flavor"
 msgid "Once draft animals were trained to walk a circle, the same millstones could be turned without human effort. The animal mill carries a heavier stone than the hand mill and frees the household's time for other work. It is a change of power, not of the principle of grinding."
 msgstr "Когда тягловое животное научились водить по кругу, те же жернова стали вращаться без человеческих усилий. Животная мельница поднимает более тяжёлый камень, чем ручная, и освобождает время домохозяйства для других дел. Меняется источник силы, а не принцип помола."
 
@@ -4793,6 +4801,10 @@ msgstr "Податный двор"
 msgctxt "buildings.name"
 msgid "Theater"
 msgstr "Театр"
+
+msgctxt "buildings.name"
+msgid "Tlachtli"
+msgstr "Тлачтли"
 
 msgctxt "buildings.name"
 msgid "Tobacco Workshop"
@@ -15318,8 +15330,8 @@ msgid "Allows you to build the [ref:improvements:clay_pit] and the [ref:building
 msgstr "Позволяет строить [ref:improvements:clay_pit|глиняный карьер] и [ref:buildings:potter_house|дом гончара]."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:improvements:quarry], the [ref:buildings:mason_workshop] and the [ref:buildings:builders_yard]."
-msgstr "Позволяет строить [ref:improvements:quarry|каменоломню], [ref:buildings:mason_workshop|мастерскую каменщика] и [ref:buildings:builders_yard|двор строителей]."
+msgid "Allows you to build the [ref:improvements:quarry], the [ref:buildings:mason_workshop], the [ref:buildings:builders_yard] and the [ref:buildings:tlachtli]."
+msgstr "Позволяет строить [ref:improvements:quarry|каменоломню], [ref:buildings:mason_workshop|мастерскую каменотёса], [ref:buildings:builders_yard|двор строителей] и [ref:buildings:tlachtli|тлачтли]."
 
 msgctxt "technologies.description"
 msgid "Allows you to build the [ref:improvements:soda_quarry] for [ref:products:soda] extraction."
