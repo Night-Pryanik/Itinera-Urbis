@@ -8454,10 +8454,6 @@ msgid "Fine Lubricants"
 msgstr "Смазки для точных работ"
 
 msgctxt "product_groups.name"
-msgid "Firearms"
-msgstr "Огнестрельное оружие"
-
-msgctxt "product_groups.name"
 msgid "Fluxes"
 msgstr "Флюсы"
 
@@ -8540,10 +8536,6 @@ msgstr "Камни для мельничных жерновов"
 msgctxt "product_groups.name"
 msgid "Mirrors"
 msgstr "Зеркала"
-
-msgctxt "product_groups.name"
-msgid "Missile weapons"
-msgstr "Метательное оружие"
 
 msgctxt "product_groups.name"
 msgid "Nuts"

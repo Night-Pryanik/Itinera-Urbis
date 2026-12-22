@@ -8456,10 +8456,6 @@ msgid "Fine Lubricants"
 msgstr ""
 
 msgctxt "product_groups.name"
-msgid "Firearms"
-msgstr ""
-
-msgctxt "product_groups.name"
 msgid "Fluxes"
 msgstr ""
 
@@ -8541,10 +8537,6 @@ msgstr ""
 
 msgctxt "product_groups.name"
 msgid "Mirrors"
-msgstr ""
-
-msgctxt "product_groups.name"
-msgid "Missile weapons"
 msgstr ""
 
 msgctxt "product_groups.name"

@@ -2,6 +2,8 @@ extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
 const WEAPONS := ["copper_weapons", "bronze_weapons", "iron_weapons", "steel_weapons", "damascus_weapons"]
+# The guns and the bows are deliberately outside the group: a product group for the
+# fame and the specialization is created together with its challenge, never before it.
 const FIREARMS := ["bronze_cannon", "cast_iron_cannon", "steel_cannon"]
 const MISSILES := ["bow", "composite_bow", "crossbow"]
 var _failed := false
@@ -34,11 +36,9 @@ func _run() -> void:
     var brand: Dictionary = gd.find_craft("branded_steel")
     var branded_weapons: Dictionary = gd.find_craft("damascus_weapons")
     _check(gd.product_groups.get("weapons_goods", []) == WEAPONS, "group includes all weapon types")
-    _check(gd.product_groups.get("firearms_goods", []) == FIREARMS, "firearms group holds the guns")
-    _check(gd.product_groups.get("missile_goods", []) == MISSILES, "missile group holds the bows")
     for pid in gd.products:
         if gd.products[pid].get("category", "") == "weapons":
-            _check(pid in WEAPONS or pid in FIREARMS or pid in MISSILES, str(pid) + " belongs to a weapon family group")
+            _check(pid in WEAPONS or pid in FIREARMS or pid in MISSILES, str(pid) + " is a blade, a gun, or a bow")
     _check(str(product.get("product_group", "")) == "weapons_goods", "all fame tiers count the weapon group")
     for record in fame.fame_records():
         if str(record.get("product", "")) == "fame_group:weapons":
