@@ -12267,11 +12267,11 @@ msgstr "Жёлтый краситель листа сумаха."
 
 msgctxt "resources.description"
 msgid "The yew is the bow wood of all Europe: the pale sapwood stretches, the red heartwood squeezes, and a stave cut along the line between them throws an arrow farther and straighter than any other timber of the temperate north. The tree grows slow and crooked and hollow with age, and a clean stave is worth years of waiting; where the yew is scarce the bowyers make do with chestnut.\n\nIn the town the yew is cut at the [ref:improvements:lumberjack_hut|woodcutter's camp], and its timber goes to the [ref:buildings:bowyer_house|bowyer's house] for the [ref:products:bow|bow], and to the [ref:buildings:cooper_house|cooper's house] as well, since the close grain of the yew holds against the wet like the best oak."
-msgstr "Тисс — луковая древесина всей Европы: светлая заболонь тянется, красное ядро сжимается, и заготовка, распиленная по границе между ними, бьёт стрелу дальше и ровнее всякого другого дерева умеренного севера. Растёт тисс медленно и криво, с годами становится пустотелым, и чистая заготовка стоит многолетнего ожидания; где тисса мало, лучники обходятся каштаном.\n\nВ городе тисс рубят на [ref:improvements:lumberjack_hut|лесоповале], а его древесина идёт в [ref:buildings:bowyer_house|дом лучника] на [ref:products:bow|луки] и в [ref:buildings:cooper_house|дом бондаря] — плотное волокно тисса держит воду не хуже дуба."
+msgstr "Тис — луковая древесина всей Европы: светлая заболонь тянется, красное ядро сжимается, и заготовка, распиленная по границе между ними, бьёт стрелу дальше и ровнее всякого другого дерева умеренного севера. Растёт тис медленно и криво, с годами становится пустотелым, и чистая заготовка стоит многолетнего ожидания; где тиса мало, лучники обходятся каштаном.\n\nВ городе тис рубят на [ref:improvements:lumberjack_hut|лесоповале], а его древесина идёт в [ref:buildings:bowyer_house|дом лучника] на [ref:products:bow|луки] и в [ref:buildings:cooper_house|дом бондаря] — плотное волокно тиса держит воду не хуже дуба."
 
 msgctxt "resources.description"
 msgid "The yew of the temperate hills, the slow bow wood of the old world."
-msgstr "Тисс умеренных холмов, медленное луковое дерево старого света."
+msgstr "Тис умеренных холмов, медленное луковое дерево старого света."
 
 msgctxt "resources.description"
 msgid "The zinc ore that with copper gives brass."
@@ -14679,11 +14679,11 @@ msgstr "Йерба мате"
 
 msgctxt "resources.name"
 msgid "Yew Tree"
-msgstr "Тисс"
+msgstr "Тис"
 
 msgctxt "resources.name"
 msgid "Yew Wood"
-msgstr "Древесина тисса"
+msgstr "Древесина тиса"
 
 msgctxt "resources.name"
 msgid "Yucca"
