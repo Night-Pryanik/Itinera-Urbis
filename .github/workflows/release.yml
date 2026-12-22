@@ -233,10 +233,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          gh release delete-asset dev ItineraUrbis.aab --yes || true
           if gh release view dev >/dev/null 2>&1; then
-            gh release upload dev "$DIST/ItineraUrbis.apk" "$DIST/ItineraUrbis.aab" --clobber
+            gh release upload dev "$DIST/ItineraUrbis.apk" --clobber
           else
-            gh release create dev "$DIST/ItineraUrbis.apk" "$DIST/ItineraUrbis.aab" \
+            gh release create dev "$DIST/ItineraUrbis.apk" \
               --title "Dev build ($(date -u +%Y-%m-%d %H:%M))" \
               --notes "Automatic build from the master branch." \
               --prerelease
