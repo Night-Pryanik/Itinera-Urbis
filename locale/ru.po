@@ -5666,8 +5666,8 @@ msgid "Glues feathers into pictures on a ground, adding to the city's entertainm
 msgstr "Приклеивает перья в картины на основе, добавляя городу развлечений."
 
 msgctxt "crafts.description"
-msgid "Glues wood, horn, and sinew into laminated bows."
-msgstr "Склеивает слои дерева, рога и сухожилий в ламинированные луки."
+msgid "Glues wood and leather into laminated bows."
+msgstr "Склеивает слои дерева и кожи в ламинированные луки."
 
 msgctxt "crafts.description"
 msgid "Gold struck into the heaviest coin of the city, kept for its largest bargains."
@@ -11102,12 +11102,12 @@ msgid "The boiled adhesive of wood and leather."
 msgstr "Варёный клей из дерева и кожи."
 
 msgctxt "resources.description"
-msgid "The bow of plain wood: light, quick to draw, and deadly from afar."
-msgstr "Лук из простого дерева: лёгкий, скорый на взводе и губителен издалека."
+msgid "The bow of carefully chosen timber: light, quick to draw, and deadly from afar."
+msgstr "Лук из отборного дерева: лёгкий, скорый на взводе и губителен издалека."
 
 msgctxt "resources.description"
-msgid "The bow of wood, horn, and sinew glued in layers: it bends harder and throws the arrow farther than the plain stave."
-msgstr "Лук из дерева, рога и сухожилий, склеенных слоями: гнётся туже и бьёт дальше простого."
+msgid "The bow of wood and leather glued in layers: it bends harder and throws the arrow farther than the plain stave."
+msgstr "Лук из дерева и кожи, склеенных слоями: гнётся туже и бьёт дальше простого."
 
 msgctxt "resources.description"
 msgid "The brackish water of a salt spring, boiled down to salt."

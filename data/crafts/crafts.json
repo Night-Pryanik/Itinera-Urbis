@@ -1023,7 +1023,7 @@
       "result": { "composite_bow": 10 },
       "time": 8.0,
       "unlock_tech": "leatherworking",
-      "description": "Glues wood, horn, and sinew into laminated bows."
+      "description": "Glues wood and leather into laminated bows."
     },
     {
       "id": "crossbow",

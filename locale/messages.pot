@@ -5668,7 +5668,7 @@ msgid "Glues feathers into pictures on a ground, adding to the city's entertainm
 msgstr ""
 
 msgctxt "crafts.description"
-msgid "Glues wood, horn, and sinew into laminated bows."
+msgid "Glues wood and leather into laminated bows."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -11104,11 +11104,11 @@ msgid "The boiled adhesive of wood and leather."
 msgstr ""
 
 msgctxt "resources.description"
-msgid "The bow of plain wood: light, quick to draw, and deadly from afar."
+msgid "The bow of carefully chosen timber: light, quick to draw, and deadly from afar."
 msgstr ""
 
 msgctxt "resources.description"
-msgid "The bow of wood, horn, and sinew glued in layers: it bends harder and throws the arrow farther than the plain stave."
+msgid "The bow of wood and leather glued in layers: it bends harder and throws the arrow farther than the plain stave."
 msgstr ""
 
 msgctxt "resources.description"
