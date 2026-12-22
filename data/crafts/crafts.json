@@ -1064,6 +1064,16 @@
       "time": 5.0,
       "unlock_tech": "candle_making",
       "description": "Moulds clean beeswax around braided wicks into bright, smokeless candles."
+    },
+    {
+      "id": "herb_growing",
+      "name": "Herb Growing",
+      "produced_in": [ "physic_garden" ],
+      "resources": {  },
+      "result": { "healing_herbs": 10 },
+      "time": 5.0,
+      "unlock_tech": "pharmacopoeia",
+      "description": "The [ref:professions:gardener|gardener] tends the beds of medicinal plants and gathers [ref:products:healing_herbs|healing herbs]."
     }
   ]
 }
