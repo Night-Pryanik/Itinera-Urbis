@@ -84,8 +84,9 @@ func setup(map_node: Node) -> void:
         map_ui_helpers = main_map.get_ui_helpers()
     # The bar sits on an opaque panel of its own: the icons must not be drawn over
     # the map. The HUD is lowered below the bar in the scene, so the segments start
-    # at the left edge of the window.
-    add_theme_stylebox_override("panel", UI_THEME.panel_raised())
+    # at the left edge of the window. The plate comes from the project theme, so a
+    # palette switch reaches an already built bar without recreating it.
+    theme_type_variation = &"SurfaceRaised"
     _build_ui()
 
 func _icon_texture(icon_name: String) -> Texture2D:

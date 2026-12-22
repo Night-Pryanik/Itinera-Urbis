@@ -4,7 +4,8 @@
 # The bar is built by status_bar.setup from a scene skeleton. The test verifies
 # the structure it builds: the six segments exist and the health one is shown
 # together with the rest, the treasury is a RichTextLabel while the rest
-# are plain Labels, and the bar fits the viewport width.
+# are plain Labels, the bar fits the viewport width, and its plate follows a
+# palette switch made while the bar is already built.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -43,6 +44,31 @@ func _run() -> void:
     get_root().add_child(bar)
     await process_frame
     await process_frame
+
+    # The plate is a named surface of the project theme, not a stylebox captured
+    # when the bar was built: changing the palette must repaint an open map.
+    var theme_manager = get_root().get_node_or_null("ThemeManager")
+    _check(theme_manager != null, "the ThemeManager autoload is there", state)
+    if theme_manager != null:
+        _check(bar.theme_type_variation == &"SurfaceRaised",
+            "the status bar uses the themed raised surface", state)
+        var original_palette: Dictionary = theme_manager.get_palette().duplicate(true)
+        var original_metrics := {
+            "panel_radius": theme_manager.metric("panel_radius"),
+            "control_radius": theme_manager.metric("control_radius"),
+        }
+        var original_id: String = theme_manager.current_id
+        var plate := bar.get_theme_stylebox("panel") as StyleBoxFlat
+        _check(plate != null and plate.bg_color.is_equal_approx(theme_manager.color("control_bg")),
+            "the status bar takes its plate from the current palette", state)
+        var alternate := original_palette.duplicate(true)
+        alternate["control_bg"] = Color(0.08, 0.24, 0.14)
+        _check(theme_manager.apply_palette(alternate, original_metrics, "test_status_bar"),
+            "an alternate palette applies", state)
+        plate = bar.get_theme_stylebox("panel") as StyleBoxFlat
+        _check(plate != null and plate.bg_color.is_equal_approx(alternate["control_bg"]),
+            "the status bar follows a palette switch made at run time", state)
+        theme_manager.apply_palette(original_palette, original_metrics, original_id)
 
     var segments := 0
     var separated := true
