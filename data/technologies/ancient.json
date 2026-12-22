@@ -171,7 +171,7 @@
       "science_cost": 3.0,
       "icon": "masonry.png",
       "prerequisites": [ [ "mining" ] ],
-      "description": "Allows you to build the [ref:improvements:quarry], the [ref:buildings:mason_workshop] and the [ref:buildings:builders_yard].",
+      "description": "Allows you to build the [ref:improvements:quarry], the [ref:buildings:mason_workshop], the [ref:buildings:builders_yard] and the [ref:buildings:tlachtli].",
       "flavor": "The skill of laying stone made it possible to build sturdy buildings that outlived centuries.",
       "unlock_effects": [ { "icon": "spring_catchment.png", "name": "Unlocks spring catchments for collecting mineral spring water." } ]
     },
