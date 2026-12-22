@@ -2546,13 +2546,13 @@ func _style_button(btn: Button, is_unlocked: bool, is_current: bool, is_availabl
         bg = UI_THEME.color("income").darkened(0.45)
         hover = UI_THEME.color("income").darkened(0.35)
         pressed = UI_THEME.color("income").darkened(0.5)
-        font_col = UI_THEME.color("income").lightened(0.6)
+        font_col = UI_THEME.color("income").lightened(0.8)
         modulate_col = Color(1, 1, 1, 0.9)
     elif is_current:
-        bg = UI_THEME.color("fill").darkened(0.2)
-        hover = UI_THEME.color("fill").darkened(0.1)
-        pressed = UI_THEME.color("fill").darkened(0.35)
-        font_col = UI_THEME.color("warning").lightened(0.2)
+        bg = UI_THEME.color("fill").darkened(0.4)
+        hover = UI_THEME.color("fill").darkened(0.3)
+        pressed = UI_THEME.color("fill").darkened(0.5)
+        font_col = UI_THEME.color("fill").lightened(0.75)
         modulate_col = Color.WHITE
     elif is_available:
         bg = UI_THEME.color("control_hover").lightened(0.05)
@@ -2571,6 +2571,12 @@ func _style_button(btn: Button, is_unlocked: bool, is_current: bool, is_availabl
     btn.add_theme_stylebox_override("pressed", style_pressed)
     btn.add_theme_stylebox_override("disabled", style_disabled)
     btn.add_theme_color_override("font_color", font_col)
+    # The caption is a child Label, not the button's own text, so the button's font
+    # colour override does not reach it: on light palettes the theme's dark `text`
+    # would sit on the darkened `income` surface of a researched technology.
+    var label := _find_label_in_button(btn)
+    if label != null and not label.get_theme_color("font_color").is_equal_approx(font_col):
+        label.add_theme_color_override("font_color", font_col)
     btn.modulate = modulate_col
     
     # The highlighting of the frame for the related technologies on hover.
