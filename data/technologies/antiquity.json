@@ -141,6 +141,16 @@
       "flavor": "A drop of glass bends a ray as surely as a lever lifts a stone. Grinders working crystal and the clear bath of a glass furnace learned to curve a surface until distant letters swam into focus; two such curves set in a frame gave a scholar back the years his eyes had lost. The instrument was small, but the boundary it moved — between what could be read and what could only be guessed — was enormous."
     },
     {
+      "id": "natural_philosophy",
+      "name": "Natural Philosophy",
+      "era": "antiquity",
+      "science_cost": 4.0,
+      "icon": "natural_philosophy.png",
+      "prerequisites": [ [ "pharmacopoeia" ] ],
+      "description": "The study of nature itself: what things are made of, how they move and why they change.",
+      "flavor": "Long before there were laboratories, there was the question itself: what is the world made of, and by what rules does it move? The Greeks set out the elements and the causes of things; the Vaisheshika of India took nature apart into categories and atoms; the Chinese traced the workings of the world through the yin and the yang and the five phases, and the Mohists wrote of weights, levers and light. The sky above the fields was watched and counted in every land — on the tablets of Mesopotamia, and by the solar towers of Chankillo on the coast of Peru. Natural philosophy is that question kept open: the habit of looking for the reason of things instead of accepting their appearance."
+    },
+    {
       "id": "paper",
       "name": "Paper",
       "era": "antiquity",
