@@ -3906,6 +3906,10 @@ msgid "A collection of written works, where scholars produce science."
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "A garden of medicinal plants. A [ref:professions:gardener|gardener] tends the beds and gathers 10 [ref:products:healing_herbs|healing herbs] per work cycle."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "A loom for weaving cloth, clothes and carpets from fibers."
 msgstr ""
 
@@ -4490,6 +4494,10 @@ msgid "The glass workshop takes the melt a step beyond blowing vessels. A worker
 msgstr ""
 
 msgctxt "buildings.flavor"
+msgid "The medicinal garden is older than the pharmacy: beside the temples of Egypt and Mesopotamia grew plots of healing plants, and the same hands that gathered the leaf brewed the remedy. The Chinese kept imperial herb gardens, the Indian physicians their teaching plots, the Islamic hospitals their drug gardens, the Andean healers their terraced beds, and the monasteries of Europe their cloister plots. In such a garden the plant is kept alive and near at hand: the leaf is cut when it is needed, the root lifted in its own season, and the bed replanted so the supply does not fail."
+msgstr ""
+
+msgctxt "buildings.flavor"
 msgid "The potter's wheel shapes clay faster and more evenly than hands alone. Wheels were used in many ancient centres of pottery, from the Yangtze valley to the Near East, and the potter's house turns that skill into the vessels the town needs. Fired clay also gives the builder brick and tile."
 msgstr ""
 
@@ -4719,6 +4727,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Perfumer's Workshop"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Physic Garden"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -6320,6 +6332,10 @@ msgid "The [ref:professions:attendant|attendant] keeps the baths: the water, the
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "The [ref:professions:gardener|gardener] tends the beds of medicinal plants and gathers [ref:products:healing_herbs|healing herbs]."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "The [ref:professions:healer|healer] tends the sick, brews remedies and keeps the citizens in health."
 msgstr ""
 
@@ -7037,6 +7053,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Henna"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Herb Growing"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -8880,6 +8900,10 @@ msgid "The furniture maker works in wood as the carpenter does, but for the thin
 msgstr ""
 
 msgctxt "professions.description"
+msgid "The gardener tends the [ref:buildings:physic_garden|physic garden], raising medicinal plants and gathering [ref:products:healing_herbs|healing herbs] for the [ref:buildings:healer_house|herbalists' houses]. The work is patient and seasonal: seedbeds and cuttings, watering and weeding, leaves cut at the right hour and roots lifted in their own season, so that the beds give a steady harvest through the year.\n\nThe craft of the healing garden is found wherever medicine was kept: the temple gardens of Egypt and Mesopotamia, the imperial herb gardens of China, the teaching plots of the Indian physicians, the drug gardens of the Islamic hospitals, the terraced beds of the Andes and the cloister plots of the monasteries. In each tradition the gardener was the one who kept the plants alive and near to the sick, for a remedy is only as good as the fresh leaf at hand.\n\nIn the city the gardener works the [ref:buildings:physic_garden|physic garden]. The garden opens with [ref:technologies:pharmacopoeia|pharmacopoeia]."
+msgstr ""
+
+msgctxt "professions.description"
 msgid "The healer tends the sick at the [ref:buildings:healer_house|herbalist's house] and keeps the citizens in health, brewing [ref:products:healing_herbs|healing herbs] into remedies. The craft is as old as illness itself: the one who knew which leaf eases the pain and which root breaks the fever stood beside every settlement from the first villages onward, and the knowledge of the plants was the oldest medicine the towns had.\n\nThe work is the work of the sickroom: to come when the fever rises, to read the signs of the body, to choose the remedy and the dose, and to keep the clean water and the quiet that the cure needs. Where the temples kept the healing gods, the sick were brought to the god and the keeper of the temple read the dreams and the signs; where the physicians took the practice over, the cure became a craft of observation, written down and taught. The great traditions of medicine — the Greek and the Roman, the Islamic, the Indian, the Chinese — each gathered its own materia medica and its own ways of the bedside, and the village healer carried the smallest and the oldest part of that knowledge.\n\nIn the city the healer's place is the [ref:buildings:healer_house|herbalist's house], where the remedies are brewed and the sick are tended. The care of the waters and the baths, of the towels and the guests, belongs to the [ref:professions:attendant|attendant]: the healer comes to the sick."
 msgstr ""
 
@@ -8993,6 +9017,10 @@ msgstr ""
 
 msgctxt "professions.flavor"
 msgid "Before modern laboratories, what passed for science often meant the copying, comparing and commenting on texts — work done in temples, monasteries, madrasas and courts across Asia, Africa and Europe. Scholars preserved astronomical tables, medical recipes and legal lore, adding observations of their own. Institution-building varied: some traditions centred on a single royal observatory, others on networks of scribes. The printing press and later the experimental method widened the circle, but the core activity — careful recording and critical reading of inherited knowledge — remained recognisable."
+msgstr ""
+
+msgctxt "professions.flavor"
+msgid "Between the wall and the sickroom stands the garden: beds of leaf and root, a path of beaten earth, a plot kept small enough that every plant in it is known by name. Such gardens were kept by temples and hospitals and monasteries from the Nile to the Yangtze, and the first rule of the craft is simple — the plant that is needed must be grown near."
 msgstr ""
 
 msgctxt "professions.flavor"
@@ -9321,6 +9349,10 @@ msgstr ""
 
 msgctxt "professions.name"
 msgid "Furniture Maker"
+msgstr ""
+
+msgctxt "professions.name"
+msgid "Gardener"
 msgstr ""
 
 msgctxt "professions.name"
@@ -15144,6 +15176,10 @@ msgid "Allows you to build [ref:buildings:library|libraries]."
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Allows you to build [ref:buildings:physic_garden|physic gardens] and grow [ref:products:healing_herbs|healing herbs] in them."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Allows you to build [ref:buildings:scriptorium|scriptoriums]."
 msgstr ""
 
@@ -15361,6 +15397,10 @@ msgstr ""
 
 msgctxt "technologies.description"
 msgid "City officials register, sort and preserve documents for future reference."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Emergency measures that set the sick apart from the healthy and keep the infected things out of the city."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -15920,6 +15960,10 @@ msgid "The idea of value and exchange led to money, the basis of trade and city 
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "The knowledge of the healers was written down and became a list of remedies: the Egyptian papyri that name their drugs and doses, the cuneiform tablets of Mesopotamia that gather the plants of field and mountain, the herbals of China and the materia medica of the Indian physicians, the Greek and Roman books on plants and their powers. The written recipe did what memory alone could not: it fixed the plant, the dose and the manner of preparation, so a remedy could be taught, checked and carried to another town. And wherever the great books were kept, the garden kept the plants themselves alive beside the temple, the hospital and the cloister, from the Andean terraces to the monasteries of Europe."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "The loom turned animal and plant fibers into cloth for garments and carpets."
 msgstr ""
 
@@ -15989,6 +16033,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "Where the alchemist sought a secret in the smoke of one vessel, the chemist weighed what went in and weighed what came out. Sulfur burned under moist bells into oil of vitriol, sulfuric acid drove fuming spirits of salt and nitre cleanly from common salts, clay yielded alum without alunite stone, and measured charges of potash and lead cleared glass into crystal. Matter ceased to be a riddle of sympathies and became a craft of proportions."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "Wherever illness was seen to pass from person to person, the answer was the same: the sick were set apart and the healthy kept away. The books of the Hebrews prescribe the isolation and the examination of the sick; the physicians of the Islamic world, Ibn Sina among them, argued for keeping the ill apart from the well; and the ports of the Mediterranean — Ragusa and Venice — held travellers and cargoes for forty days before letting them ashore, and gave the measure its name. In the years of plague China and India housed the sick apart as well. The measure heals no one and prevents nothing by itself — but it slows the passing of the illness from hand to hand, and a slow epidemic claims fewer lives."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -16320,6 +16368,10 @@ msgid "Perfumery"
 msgstr ""
 
 msgctxt "technologies.name"
+msgid "Pharmacopoeia"
+msgstr ""
+
+msgctxt "technologies.name"
 msgid "Plantations"
 msgstr ""
 
@@ -16341,6 +16393,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Public Health"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Quarantine"
 msgstr ""
 
 msgctxt "technologies.name"
@@ -16541,6 +16597,10 @@ msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Unlocks adopting laws."
+msgstr ""
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Unlocks issuing the quarantine decree."
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"

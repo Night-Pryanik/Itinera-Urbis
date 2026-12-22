@@ -3903,6 +3903,10 @@ msgid "A collection of written works, where scholars produce science."
 msgstr "Собрание письменных трудов, где учёные производят Науку."
 
 msgctxt "buildings.description"
+msgid "A garden of medicinal plants. A [ref:professions:gardener|gardener] tends the beds and gathers 10 [ref:products:healing_herbs|healing herbs] per work cycle."
+msgstr "Сад лекарственных растений. [ref:professions:gardener|Садовник] ухаживает за грядками и собирает 10 [ref:products:healing_herbs|лекарственных трав] за рабочий цикл."
+
+msgctxt "buildings.description"
 msgid "A loom for weaving cloth, clothes and carpets from fibers."
 msgstr "Ткацкий станок для производства тканей, одежды и ковров из волокон."
 
@@ -4487,6 +4491,10 @@ msgid "The glass workshop takes the melt a step beyond blowing vessels. A worker
 msgstr "Стеклянная мастерская проходит один шаг дальше выдувания сосудов. Рабочий берёт порцию стекла, выдувает её в шар, переносит на большую палочку и помещает во вращающуюся печь, где центробежная сила раскрывает её в огромный плоский диск. Радиальные резы превращают диск в стопку прозрачных оконных стёкол. Ремесло требует устойчивой печи и устойчивой руки, и оно даёт городу стекло, которое впускает дневной свет в стены его зданий."
 
 msgctxt "buildings.flavor"
+msgid "The medicinal garden is older than the pharmacy: beside the temples of Egypt and Mesopotamia grew plots of healing plants, and the same hands that gathered the leaf brewed the remedy. The Chinese kept imperial herb gardens, the Indian physicians their teaching plots, the Islamic hospitals their drug gardens, the Andean healers their terraced beds, and the monasteries of Europe their cloister plots. In such a garden the plant is kept alive and near at hand: the leaf is cut when it is needed, the root lifted in its own season, and the bed replanted so the supply does not fail."
+msgstr "Лекарственный сад старше аптеки: рядом с храмами Египта и Месопотамии росли грядки целебных растений, и те же руки, что собирали лист, варили снадобье. В Китае держали императорские травные сады, у индийских врачей были учебные участки, при исламских больницах — сады лекарств, у лекарей Анд — террасные грядки, у монастырей Европы — грядки в монастырском дворе. В таком саду растение держат живым и под рукой: лист срезают, когда он нужен, корень поднимают в свой сезон, а грядку засаживают заново, чтобы запас не иссяк."
+
+msgctxt "buildings.flavor"
 msgid "The potter's wheel shapes clay faster and more evenly than hands alone. Wheels were used in many ancient centres of pottery, from the Yangtze valley to the Near East, and the potter's house turns that skill into the vessels the town needs. Fired clay also gives the builder brick and tile."
 msgstr "Гончарный круг позволяет придавать глине форму быстрее и ровнее, чем одними руками. Круги применяли во многих древних центрах гончарства — от долины Янцзы до Ближнего Востока — и дом гончара превращает это умение в сосуды, нужные городу. Обожжённая глина даёт строителю также кирпич и черепицу."
 
@@ -4717,6 +4725,10 @@ msgstr "Дом парфюмера"
 msgctxt "buildings.name"
 msgid "Perfumer's Workshop"
 msgstr "Парфюмерная мастерская"
+
+msgctxt "buildings.name"
+msgid "Physic Garden"
+msgstr "Лекарственный сад"
 
 msgctxt "buildings.name"
 msgid "Potter's House"
@@ -6318,6 +6330,10 @@ msgid "The [ref:professions:attendant|attendant] keeps the baths: the water, the
 msgstr "[ref:professions:attendant|Служитель] ведает банями: вода, полотенца, залы и гости."
 
 msgctxt "crafts.description"
+msgid "The [ref:professions:gardener|gardener] tends the beds of medicinal plants and gathers [ref:products:healing_herbs|healing herbs]."
+msgstr "[ref:professions:gardener|Садовник] ухаживает за грядками лекарственных растений и собирает [ref:products:healing_herbs|лекарственные травы]."
+
+msgctxt "crafts.description"
 msgid "The [ref:professions:healer|healer] tends the sick, brews remedies and keeps the citizens in health."
 msgstr "[ref:professions:healer] ухаживает за больными, варит снадобья и бережёт здоровье горожан."
 
@@ -7036,6 +7052,10 @@ msgstr "Лечение"
 msgctxt "crafts.name"
 msgid "Henna"
 msgstr "Хна"
+
+msgctxt "crafts.name"
+msgid "Herb Growing"
+msgstr "Выращивание трав"
 
 msgctxt "crafts.name"
 msgid "Honey Spirit"
@@ -8878,6 +8898,10 @@ msgid "The furniture maker works in wood as the carpenter does, but for the thin
 msgstr "Мебельщик работает с деревом, как плотник, но над теми вещами, которыми обставляют дом: табуретом, стулом, кроватью, сундуком, столом. Соединения у него плотницкие, но цену вещи решает отделка: поверхность строгают, полируют, лакируют или режьют, а сам предмет могут облицевать редкой породой или инкрустировать раковиной, костью или металлом.\n\nМебель начиналась с немногих подвижных вещей: циновки, табурета, сундука. Образцы сохранились из домов древнего Египта, Китая и Америки, где низкие сиденья и плетёные уборы соответствовали жизни на полу. Когда дома стали постоянными, столяр отделился от плотника, и ремесло росло вместе с достатком дома: лакированное дерево на Востоке, инкрустация и резьба в исламском мире, соединённый дуб на севере, маркетри в европейских дворах. Ремесло роскоши шло теми же путями, что и редкие породы дерева, и вкусы за ними.\n\nВ городе вещи делают в [ref:buildings:furniture_maker_house|доме мебельщика], где обычные [ref:products:planks|доски] и [ref:products:wood|древесина] дают [ref:products:furniture|мебель], а редкие породы — [ref:products:mahogany|красное дерево], [ref:products:rosewood|палисандр], [ref:products:ebony|эбен], [ref:products:pernambuco_wood|пернамбуковое дерево] — [ref:products:luxury_furniture|роскошную мебель]. [ref:products:bamboo|Бамбук] рощ идёт на лёгкие каркасы. Ремесло открывается технологией [ref:technologies:wood_processing|обработки древесины]."
 
 msgctxt "professions.description"
+msgid "The gardener tends the [ref:buildings:physic_garden|physic garden], raising medicinal plants and gathering [ref:products:healing_herbs|healing herbs] for the [ref:buildings:healer_house|herbalists' houses]. The work is patient and seasonal: seedbeds and cuttings, watering and weeding, leaves cut at the right hour and roots lifted in their own season, so that the beds give a steady harvest through the year.\n\nThe craft of the healing garden is found wherever medicine was kept: the temple gardens of Egypt and Mesopotamia, the imperial herb gardens of China, the teaching plots of the Indian physicians, the drug gardens of the Islamic hospitals, the terraced beds of the Andes and the cloister plots of the monasteries. In each tradition the gardener was the one who kept the plants alive and near to the sick, for a remedy is only as good as the fresh leaf at hand.\n\nIn the city the gardener works the [ref:buildings:physic_garden|physic garden]. The garden opens with [ref:technologies:pharmacopoeia|pharmacopoeia]."
+msgstr "Садовник ухаживает за [ref:buildings:physic_garden|лекарственным садом], выращивает лекарственные растения и собирает [ref:products:healing_herbs|лекарственные травы] для [ref:buildings:healer_house|домов знахаря]. Работа терпеливая и сезонная: рассада и черенки, полив и прополка, лист, срезанный в нужный час, и корень, поднятый в свой сезон, — чтобы грядки давали устойчивый урожай круглый год.\n\nИскусство лечебного сада встречается всюду, где хранили медицину: храмовые сады Египта и Месопотамии, императорские травные сады Китая, учебные участки индийских врачей, сады лекарств при исламских больницах, террасные грядки Анд и монастырские участки. В каждой традиции садовник был тем, кто держал растения живыми рядом с больными, ибо лечебное средство не лучше свежего листа под рукой.\n\nВ городе садовник работает в [ref:buildings:physic_garden|лекарственном саду]. Сад открывается технологией [ref:technologies:pharmacopoeia|фармакопея]."
+
+msgctxt "professions.description"
 msgid "The healer tends the sick at the [ref:buildings:healer_house|herbalist's house] and keeps the citizens in health, brewing [ref:products:healing_herbs|healing herbs] into remedies. The craft is as old as illness itself: the one who knew which leaf eases the pain and which root breaks the fever stood beside every settlement from the first villages onward, and the knowledge of the plants was the oldest medicine the towns had.\n\nThe work is the work of the sickroom: to come when the fever rises, to read the signs of the body, to choose the remedy and the dose, and to keep the clean water and the quiet that the cure needs. Where the temples kept the healing gods, the sick were brought to the god and the keeper of the temple read the dreams and the signs; where the physicians took the practice over, the cure became a craft of observation, written down and taught. The great traditions of medicine — the Greek and the Roman, the Islamic, the Indian, the Chinese — each gathered its own materia medica and its own ways of the bedside, and the village healer carried the smallest and the oldest part of that knowledge.\n\nIn the city the healer's place is the [ref:buildings:healer_house|herbalist's house], where the remedies are brewed and the sick are tended. The care of the waters and the baths, of the towels and the guests, belongs to the [ref:professions:attendant|attendant]: the healer comes to the sick."
 msgstr "Лекарь лечит больных в [ref:buildings:healer_house|доме знахаря] и бережёт здоровье горожан, варя снадобья из [ref:products:healing_herbs|целебных трав]. Ремесло это так же старо, как и сама болезнь: тот, кто знал, какой лист унимает боль и какой корень сбивает жар, стоял рядом с каждым поселением с первых деревень, и знание трав было самой старой медициной городов.\n\nЭто работа у постели больного: прийти, когда поднимается жар, прочесть знаки тела, выбрать снадобье и дозу, сберечь чистую воду и тишину, в которых нуждается исцеление. Там, где храмы держали богов-целителей, больных приносили богу, и служитель храма читал знамения и сны; там, где практику перенимали врачи, исцеление становилось ремеслом наблюдения, что записывают и учат. Великие традиции медицины — греческая и римская, исламская, индийская, китайская — каждая собрала свою материю медика и свои способы у постели, а деревенский лекарь нёс самую малую и самую старую часть этого знания.\n\nВ городе место лекаря — [ref:buildings:healer_house|дом знахаря], где варят снадобья и лечат больных. Забота о водах и банях, о полотенцах и гостях принадлежит [ref:professions:attendant|служителю]: лекарь приходит к больным."
 
@@ -8992,6 +9016,10 @@ msgstr "Пивные и иные злаковые напитки варили н
 msgctxt "professions.flavor"
 msgid "Before modern laboratories, what passed for science often meant the copying, comparing and commenting on texts — work done in temples, monasteries, madrasas and courts across Asia, Africa and Europe. Scholars preserved astronomical tables, medical recipes and legal lore, adding observations of their own. Institution-building varied: some traditions centred on a single royal observatory, others on networks of scribes. The printing press and later the experimental method widened the circle, but the core activity — careful recording and critical reading of inherited knowledge — remained recognisable."
 msgstr "До современных лабораторий то, что называли наукой, часто означало переписывание, сверку и комментирование текстов — работу в храмах, монастырях, медресе и при дворах по всей Азии, Африке и Европе. Учёные сохраняли астрономические таблицы, медицинские рецепты и правовые своды, добавляя собственные наблюдения. Организация дела разнилась: одни традиции сосредотачивались вокруг одной королевской обсерватории, другие — вокруг сетей переписчиков. Печатный станок, а позже экспериментальный метод расширили круг, но ядро — вдумчивая запись и критическое чтение унаследованного знания — осталось узнаваемым."
+
+msgctxt "professions.flavor"
+msgid "Between the wall and the sickroom stands the garden: beds of leaf and root, a path of beaten earth, a plot kept small enough that every plant in it is known by name. Such gardens were kept by temples and hospitals and monasteries from the Nile to the Yangtze, and the first rule of the craft is simple — the plant that is needed must be grown near."
+msgstr "Между стеной и палатой стоит сад: грядки листа и корня, тропа утоптанной земли, участок, достаточно малый, чтобы каждое растение на нём знали по имени. Такие сады держали храмы, больницы и монастыри — от Нила до Янцзы, и первое правило ремесла просто: нужное растение должно расти рядом."
 
 msgctxt "professions.flavor"
 msgid "Boats were built independently wherever waterways mattered: dugouts, reed bundles, skin frames and planked hulls appear in Africa, the Americas, Asia and the Pacific, often without contact. The problem was always the same — a frame light enough to float and stiff enough to carry.\n\nBuilders shaped timber, lashed or pegged the frame, added planks and sealed seams with tar, resin or clay; some traditions used no metal. Designs reflected local waters: shallow rivers, open coasts or islands. The craft travelled with trade, and each region kept its own way of joining a hull."
@@ -9320,6 +9348,10 @@ msgstr "Рыбак"
 msgctxt "professions.name"
 msgid "Furniture Maker"
 msgstr "Мебельщик"
+
+msgctxt "professions.name"
+msgid "Gardener"
+msgstr "Садовник"
 
 msgctxt "professions.name"
 msgid "Glassmaker"
@@ -15142,6 +15174,10 @@ msgid "Allows you to build [ref:buildings:library|libraries]."
 msgstr "Позволяет строить [ref:buildings:library|библиотеки]."
 
 msgctxt "technologies.description"
+msgid "Allows you to build [ref:buildings:physic_garden|physic gardens] and grow [ref:products:healing_herbs|healing herbs] in them."
+msgstr "Позволяет строить [ref:buildings:physic_garden|лекарственные сады] и выращивать в них [ref:products:healing_herbs|лекарственные травы]."
+
+msgctxt "technologies.description"
 msgid "Allows you to build [ref:buildings:scriptorium|scriptoriums]."
 msgstr "Позволяет строить [ref:buildings:scriptorium|скриптории]."
 
@@ -15360,6 +15396,10 @@ msgstr "Позволяет улучшать [ref:buildings:scriptorium|скри�
 msgctxt "technologies.description"
 msgid "City officials register, sort and preserve documents for future reference."
 msgstr "Городские служащие регистрируют, упорядочивают и хранят документы."
+
+msgctxt "technologies.description"
+msgid "Emergency measures that set the sick apart from the healthy and keep the infected things out of the city."
+msgstr "Экстренные меры, которые отделяют больных от здоровых и не пускают в город заражённые вещи."
 
 msgctxt "technologies.description"
 msgid "Enables water-powered upgrades for the [ref:buildings:paper_workshop] and [ref:buildings:forge]. +25% production for [ref:improvements:mine|mines], [ref:improvements:quarry|quarries], [ref:buildings:bloomery|bloomeries] and [ref:buildings:smelter|smelters] only where fresh water is available."
@@ -15918,6 +15958,10 @@ msgid "The idea of value and exchange led to money, the basis of trade and city 
 msgstr "Понятие стоимости и обмена привело к появлению денег — основы торговли и роста городов."
 
 msgctxt "technologies.flavor"
+msgid "The knowledge of the healers was written down and became a list of remedies: the Egyptian papyri that name their drugs and doses, the cuneiform tablets of Mesopotamia that gather the plants of field and mountain, the herbals of China and the materia medica of the Indian physicians, the Greek and Roman books on plants and their powers. The written recipe did what memory alone could not: it fixed the plant, the dose and the manner of preparation, so a remedy could be taught, checked and carried to another town. And wherever the great books were kept, the garden kept the plants themselves alive beside the temple, the hospital and the cloister, from the Andean terraces to the monasteries of Europe."
+msgstr "Знания лекарей были записаны и превратились в списки снадобий: египетские папирусы, где названы зелья и их дозы, клинописные таблички Месопотамии, собравшие растения поля и гор, травники Китая и материа медика индийских врачей, греческие и римские книги о растениях и их свойствах. Письменный рецепт сделал то, чего не могла одна память: он закрепил растение, дозу и способ приготовления, так что лечебное средство можно было выучить, проверить и увезти в другой город. И где бы ни хранились великие книги, сад держал сами растения живыми рядом с храмом, больницей и монастырём — от андских террас до монастырей Европы."
+
+msgctxt "technologies.flavor"
 msgid "The loom turned animal and plant fibers into cloth for garments and carpets."
 msgstr "Ткацкий станок превращал животные и растительные волокна в ткань для одежды и ковров."
 
@@ -15988,6 +16032,10 @@ msgstr "Там, где реки пересыхали летом или вовс�
 msgctxt "technologies.flavor"
 msgid "Where the alchemist sought a secret in the smoke of one vessel, the chemist weighed what went in and weighed what came out. Sulfur burned under moist bells into oil of vitriol, sulfuric acid drove fuming spirits of salt and nitre cleanly from common salts, clay yielded alum without alunite stone, and measured charges of potash and lead cleared glass into crystal. Matter ceased to be a riddle of sympathies and became a craft of proportions."
 msgstr "Там, где алхимик искал тайну в дыму одной реторты, химик взвешивал то, что клал в сосуд, и то, что из него выходило. Сера, сожжённая под влажным колоколом, давала купоросное масло, серная кислота начисто вытесняла дымящие спирты соли и селитры из простых солей, глина отдавала квасцы без алунитового камня, а выверенные доли поташа и свинца обращали стекло в прозрачный хрусталь. Вещество перестало быть загадкой сродства и стало ремеслом точных пропорций."
+
+msgctxt "technologies.flavor"
+msgid "Wherever illness was seen to pass from person to person, the answer was the same: the sick were set apart and the healthy kept away. The books of the Hebrews prescribe the isolation and the examination of the sick; the physicians of the Islamic world, Ibn Sina among them, argued for keeping the ill apart from the well; and the ports of the Mediterranean — Ragusa and Venice — held travellers and cargoes for forty days before letting them ashore, and gave the measure its name. In the years of plague China and India housed the sick apart as well. The measure heals no one and prevents nothing by itself — but it slows the passing of the illness from hand to hand, and a slow epidemic claims fewer lives."
+msgstr "Всюду, где замечали, что болезнь переходит от человека к человеку, ответ был один: больных отделяли, а здоровых держали в стороне. В книгах евреев предписаны уединение и осмотр больных; врачи исламского мира, и среди них Ибн Сина, отстаивали раздельное пребывание больных и здоровых; а порты Средиземноморья — Рагуза и Венеция — держали путников и грузы сорок дней, прежде чем впустить на берег, и дали мере её имя. В годы моровых поветрий и в Китае, и в Индии больных тоже устраивали отдельно. Мера никого не исцеляет и сама по себе ничего не предотвращает — но она замедляет передачу болезни из рук в руки, а медленная эпидемия уносит меньше жизней."
 
 msgctxt "technologies.flavor"
 msgid "Wherever rivers flood flat lowlands, farmers have thrown the soil into long, low beds between canals, draining the fields in the wet season and watering them in the dry. The same technique is known from the Andean highlands to the Bolivian savannas and New Guinea."
@@ -16318,6 +16366,10 @@ msgid "Perfumery"
 msgstr "Парфюмерия"
 
 msgctxt "technologies.name"
+msgid "Pharmacopoeia"
+msgstr "Фармакопея"
+
+msgctxt "technologies.name"
 msgid "Plantations"
 msgstr "Плантации"
 
@@ -16340,6 +16392,10 @@ msgstr "Книгопечатание"
 msgctxt "technologies.name"
 msgid "Public Health"
 msgstr "Общественное здоровье"
+
+msgctxt "technologies.name"
+msgid "Quarantine"
+msgstr "Карантин"
 
 msgctxt "technologies.name"
 msgid "Raised Fields"
@@ -16540,6 +16596,10 @@ msgstr "Открывает возможность издавать указы."
 msgctxt "technologies.unlock_effects.name"
 msgid "Unlocks adopting laws."
 msgstr "Открывает возможность принимать законы."
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Unlocks issuing the quarantine decree."
+msgstr "Открывает возможность издавать указ о карантине."
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Unlocks spring catchments for collecting mineral spring water."
