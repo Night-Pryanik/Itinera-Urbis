@@ -9258,6 +9258,10 @@ msgid "Bookbinder"
 msgstr "Переплётчик"
 
 msgctxt "professions.name"
+msgid "Bowyer"
+msgstr "Лучник"
+
+msgctxt "professions.name"
 msgid "Brewer"
 msgstr "Варщик"
 

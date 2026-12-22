@@ -9260,6 +9260,10 @@ msgid "Bookbinder"
 msgstr ""
 
 msgctxt "professions.name"
+msgid "Bowyer"
+msgstr ""
+
+msgctxt "professions.name"
 msgid "Brewer"
 msgstr ""
 
