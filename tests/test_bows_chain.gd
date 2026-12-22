@@ -55,8 +55,8 @@ func _run() -> void:
     var bow_recipe: Dictionary = gd.find_craft("bow")
     _check(not bow_recipe.is_empty(), "the bow recipe exists")
     var bres: Dictionary = _res_map(bow_recipe.get("resources", {}))
-    _check(int(bres.get("wood", 0)) == 30 and int(bres.get("ropes", 0)) == 10,
-        "the bow is carved from wood and strung with cord")
+    _check(int(bres.get("@bow_wood", 0)) == 30 and int(bres.get("ropes", 0)) == 10,
+        "the bow is carved from a bow wood and strung with cord")
     _check(int(bow_recipe.get("result", {}).get("bow", 0)) == 10,
         "the bow recipe releases 10 bows")
     _check(str(bow_recipe.get("unlock_tech", "")) == "rope_making",
@@ -68,8 +68,8 @@ func _run() -> void:
     var comp_recipe: Dictionary = gd.find_craft("composite_bow")
     _check(not comp_recipe.is_empty(), "the composite bow recipe exists")
     var cres: Dictionary = _res_map(comp_recipe.get("resources", {}))
-    _check(int(cres.get("wood", 0)) == 20 and int(cres.get("leather", 0)) == 10,
-        "the composite bow is laminated from wood and leather")
+    _check(int(cres.get("@bow_wood", 0)) == 20 and int(cres.get("leather", 0)) == 10,
+        "the composite bow is laminated from a bow wood and leather")
     _check(int(cres.get("glue", 0)) == 5 or int(cres.get("resin", 0)) == 5,
         "the composite bow is glued with glue or resin")
     _check(str(comp_recipe.get("unlock_tech", "")) == "leatherworking",
