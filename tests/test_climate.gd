@@ -48,6 +48,8 @@ func _run() -> void:
         _test_covers_from_zone(state)
     if WATCHDOG.wants_case("city_terrain"):
         _test_city_terrain(state)
+    if WATCHDOG.wants_case("unique_lakes_away_from_water"):
+        _test_unique_lakes_away_from_water(state)
     if WATCHDOG.wants_case("tooltip_terrain"):
         _test_tooltip_terrain(state)
     if WATCHDOG.wants_case("terrain_names"):
@@ -371,6 +373,38 @@ func _test_city_terrain(state: Dictionary) -> void:
     var family := _family(row, col)
     check(family == "plain" or family == "hill",
             "the city stands on %s (%s)" % [_terrain_id(row, col), family], state)
+
+# The unique lakes are placed after the sea and the ordinary lakes. They must
+# stay on dry land and keep clear of the water around the whole cluster: the
+# bug was a soda lake spawning as a white island in the middle of the sea.
+func _test_unique_lakes_away_from_water(state: Dictionary) -> void:
+    _generate()
+    var unique_ids := {}
+    for terrain_id in _gdata.terrains.keys():
+        if bool(_gdata.terrains[terrain_id].get("unique", false)):
+            unique_ids[terrain_id] = true
+    check(not unique_ids.is_empty(), "the data carries no unique terrain", state)
+
+    var found := {}
+    for r in range(ROWS):
+        for c in range(COLS):
+            var terrain_id := _terrain_id(r, c)
+            if not unique_ids.has(terrain_id):
+                continue
+            found[terrain_id] = true
+            for neighbor in HexUtils.get_neighbors_odd_r(r, c, ROWS, COLS):
+                var neighbor_id := _terrain_id(neighbor.row, neighbor.col)
+                if neighbor_id == terrain_id:
+                    continue
+                check(not _is_water_barrier(neighbor_id),
+                        "the lake at (%d,%d) touches %s at (%d,%d)" %
+                        [r, c, neighbor_id, neighbor.row, neighbor.col], state)
+    check(not found.is_empty(), "the generated map has no unique lakes to check", state)
+
+func _is_water_barrier(terrain_id: String) -> bool:
+    if not _gdata.terrains.has(terrain_id):
+        return false
+    return int(_gdata.terrains[terrain_id].get("move_cost", 1)) >= 999
 
 # The variety reaches the player: the tooltip names the terrain, and there is no separate climate
 # line any more — the terrain itself is the climate of the hex.

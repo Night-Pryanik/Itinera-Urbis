@@ -1,4 +1,4 @@
-name: Build Windows release
+name: Build releases
 
 on:
   push:
@@ -19,13 +19,13 @@ jobs:
     uses: ./.github/workflows/tests.yml
 
   build-windows:
-    name: Build and publish
+    name: Build Windows
     needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      GODOT_VERSION: 4.7-stable
-      GODOT: ${{ github.workspace }}/godot/Godot_v4.7-stable_linux.x86_64
+      GODOT_VERSION: 4.8-stable
+      GODOT: ${{ github.workspace }}/godot/Godot_v4.8-stable_linux.x86_64
       DIST: ${{ github.workspace }}/dist
     steps:
       - uses: actions/checkout@v6
@@ -49,8 +49,8 @@ jobs:
             "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz"
           mkdir -p templates
           unzip -q -o templates.tpz -d templates
-          mkdir -p "$HOME/.local/share/godot/export_templates/4.7.stable"
-          cp -r templates/templates/* "$HOME/.local/share/godot/export_templates/4.7.stable/"
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.8.stable"
+          cp -r templates/templates/* "$HOME/.local/share/godot/export_templates/4.8.stable/"
 
       - name: Create Windows export preset
         run: |
@@ -81,7 +81,14 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "$DIST/ItineraUrbis-windows.zip" --title "$GITHUB_REF_NAME" --notes "Release build of Itinera Urbis." --clobber
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$DIST/ItineraUrbis-windows.zip" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$DIST/ItineraUrbis-windows.zip" \
+              --title "$GITHUB_REF_NAME" \
+              --notes "Release build of Itinera Urbis."
+          fi
 
       - name: Publish dev release
         if: github.ref == 'refs/heads/master'
@@ -93,3 +100,145 @@ jobs:
             --title "Dev build ($(date -u +%Y-%m-%d %H:%M))" \
             --notes "Automatic build from the master branch." \
             --prerelease
+
+  build-android:
+    name: Build Android
+    needs: [tests, build-windows]
+    if: ${{ always() && needs.tests.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GODOT_VERSION: 4.8-stable
+      GODOT: ${{ github.workspace }}/godot/Godot_v4.8-stable_linux.x86_64
+      DIST: ${{ github.workspace }}/dist
+      GRADLE_OPTS: -Dorg.gradle.daemon=false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
+        with:
+          java-version: '17'
+          distribution: temurin
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools build-tools;36.0.0 platforms;android-36 ndk;28.1.13356709 cmake;3.10.2.4988404'
+
+      - name: Install Godot
+        run: |
+          curl --fail --location --retry 3 --output godot.zip \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q -o godot.zip -d godot
+
+      - name: Install Android export template
+        run: |
+          curl --fail --location --retry 3 --output templates.tpz \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          mkdir -p templates
+          unzip -q -o templates.tpz -d templates
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.8.stable"
+          cp -r templates/templates/* "$HOME/.local/share/godot/export_templates/4.8.stable/"
+
+      - name: Configure Godot Android toolchain paths
+        run: |
+          mkdir -p "$HOME/.config/godot"
+          cat > "$HOME/.config/godot/editor_settings-4.8.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/java_sdk_path = "$JAVA_HOME"
+          export/android/android_sdk_path = "$ANDROID_SDK_ROOT"
+          EOF
+
+      - name: Decode release keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_ALIAS: ${{ secrets.ANDROID_KEYSTORE_ALIAS }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          missing=()
+          [[ -n "$KEYSTORE_BASE64" ]] || missing+=(ANDROID_KEYSTORE_BASE64)
+          [[ -n "$KEYSTORE_ALIAS" ]] || missing+=(ANDROID_KEYSTORE_ALIAS)
+          [[ -n "$KEYSTORE_PASSWORD" ]] || missing+=(ANDROID_KEYSTORE_PASSWORD)
+          if (( ${#missing[@]} )); then
+            echo "::error::Missing Android signing secrets: ${missing[*]}"
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/android"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/android/release.keystore"
+          "$JAVA_HOME/bin/keytool" -list \
+            -keystore "$RUNNER_TEMP/android/release.keystore" \
+            -alias "$KEYSTORE_ALIAS" \
+            -storepass "$KEYSTORE_PASSWORD" >/dev/null
+          echo "GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$RUNNER_TEMP/android/release.keystore" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_RELEASE_USER=$KEYSTORE_ALIAS" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+
+      - name: Create Android export preset and inject version
+        run: |
+          cp .github/export_presets.android.cfg export_presets.cfg
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION="0.0.0-dev.$GITHUB_RUN_NUMBER"
+          fi
+          VERSION_CODE="$GITHUB_RUN_NUMBER"
+          sed -i "s|^config/version=.*|config/version=\"$VERSION\"|" project.godot
+          sed -i "s|^version/code=.*|version/code=$VERSION_CODE|" export_presets.cfg
+          sed -i "s|^version/name=.*|version/name=\"$VERSION\"|" export_presets.cfg
+
+      - name: Import project
+        run: '"$GODOT" --headless --path . --import'
+
+      - name: Export signed APK
+        run: |
+          mkdir -p "$DIST"
+          "$GODOT" --headless --path . --export-release "Android APK" "$DIST/ItineraUrbis.apk" --quit-after 2
+
+      - name: Export signed AAB
+        run: |
+          "$GODOT" --headless --path . --export-release "Android AAB" "$DIST/ItineraUrbis.aab" \
+            --install-android-build-template --quit-after 2
+          if [[ -f android/build/gradle.properties ]]; then
+            grep -q '^org.gradle.daemon=false$' android/build/gradle.properties || \
+              echo 'org.gradle.daemon=false' >> android/build/gradle.properties
+          fi
+
+      - name: Upload Android artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-release
+          path: dist/*
+          if-no-files-found: error
+
+      - name: Publish stable Android release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$DIST/ItineraUrbis.apk" "$DIST/ItineraUrbis.aab" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$DIST/ItineraUrbis.apk" "$DIST/ItineraUrbis.aab" \
+              --title "$GITHUB_REF_NAME" \
+              --notes "Release build of Itinera Urbis."
+          fi
+
+      - name: Publish dev Android release
+        if: github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete-asset dev ItineraUrbis.aab --yes || true
+          if gh release view dev >/dev/null 2>&1; then
+            gh release upload dev "$DIST/ItineraUrbis.apk" --clobber
+          else
+            gh release create dev "$DIST/ItineraUrbis.apk" \
+              --title "Dev build ($(date -u +%Y-%m-%d %H:%M))" \
+              --notes "Automatic build from the master branch." \
+              --prerelease
+          fi

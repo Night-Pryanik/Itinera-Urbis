@@ -278,6 +278,19 @@
       "default_recipes": [ "construction_work" ]
     },
     {
+      "id": "tlachtli",
+      "name": "Tlachtli",
+      "description": "A walled ball court where citizens play and watch the game. Provides 1 entertainment per second.",
+      "flavor": "On the walled courts of Mesoamerica the [ref:products:rubber|rubber] ball was struck back and forth, and the crowd along the walls was as much a part of the game as the players. The court itself is the structure: a level floor, two long walls and standing room along the sides, laid out once the town can build in stone. Those who play are citizens rather than a trade, so the court needs no attendant — it works as long as it stands.",
+      "work_cost": 45,
+      "maintenance_cost": 1.2,
+      "additional_cost": [ { "planks": 80 }, { "@processed_construction_materials": 40 } ],
+      "icon": "tlachtli.png",
+      "production_slots": 0.0,
+      "unlock_tech": "masonry",
+      "additional_yield": { "entertainment": 1 }
+    },
+    {
       "id": "leatherworker_house",
       "name": "Tanner's House",
       "description": "Tans hides and sews leather goods.",

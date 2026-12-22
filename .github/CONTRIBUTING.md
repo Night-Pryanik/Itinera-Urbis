@@ -12,7 +12,7 @@ fix, a new resource in the economy, a translation, a mod.
 
 ## Running the game
 
-The project is written in GDScript and needs **Godot 4.7**. Open the project folder
+The project is written in GDScript and needs **Godot 4.8**. Open the project folder
 in Godot and press F5.
 
 The project is data-driven: the economy — resources, recipes, buildings,

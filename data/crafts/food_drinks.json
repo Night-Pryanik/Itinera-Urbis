@@ -464,6 +464,16 @@
       "description": "Dries rosella flower sepals."
     },
     {
+      "id": "guarana",
+      "name": "Guarana",
+      "produced_in": [ "dryer_house" ],
+      "resources": { "guarana_seeds": 20 },
+      "result": { "guarana": 10 },
+      "time": 5.0,
+      "unlock_tech": "fermentation",
+      "description": "Dries, roasts and grinds guarana seeds."
+    },
+    {
       // The syrup of the boiled pods, not a crystallised sugar: the pod is
       // boiled in water and the sweet pulp is strained out of it. The sugar
       // boiler is the workshop of the sweet juice, and the pod is boiled in

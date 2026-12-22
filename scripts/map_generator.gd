@@ -24,6 +24,11 @@ const PLAIN_ZONE_RADIUS := 2
 # an impassable terrain cannot appear (a "sunken yard" around the city).
 const CENTER_EXCLUSION_RADIUS := 6
 
+# How many random clusters are tried for one unique terrain before the type is skipped.
+# A tiny inland spot is common, but a world almost entirely covered by water may have
+# none: the attempts are bounded so such a world does not stall the generation.
+const UNIQUE_PLACEMENT_ATTEMPTS := 256
+
 # The stage timings and the placement reports go to the console once per world. The map preview
 # runs the same stages on every change of a setting, so it switches the reports off.
 var log_stages := true
@@ -423,6 +428,10 @@ func generate_map(rows: int, cols: int, city_row: int, city_col: int, raw_res: D
 # the limits of the starting Influence Ring. The maximum cluster size is read
 # from the "cluster_size" field of the terrain data (the default is 3, if the field is not set).
 # Adding a new unique type to terrains.json does not require any change to the code.
+#
+# A cluster is accepted only if it stands on dry land and no water hex touches the ring
+# around it. The sea, the ordinary lake and the other unique lakes are all impassable
+# terrain, so one check covers the whole water barrier.
 func place_unique_terrains(tile_data: Array, rows: int, cols: int, city_row: int, city_col: int) -> void:
     # The bounds of the starting Influence Ring from the configuration.
     var cfg: Dictionary = GameData.map_config
@@ -433,70 +442,113 @@ func place_unique_terrains(tile_data: Array, rows: int, cols: int, city_row: int
     var inf_start_col: int = int(floor(city_col - ring_cols / 2.0))
     var inf_end_col: int = inf_start_col + ring_cols - 1
 
-    # We collect all the hexes outside the Ring that are not occupied by the city. They are the
-    # flat indices of the hexes: the type is placed once per world, and the list of a giant map is
-    # the whole map.
-    var candidates := PackedInt32Array()
+    # The land hexes outside the Ring that carry no improvement. The water and the
+    # already placed unique lakes are left out, so the clusters never share a hex.
+    var candidates: Array[int] = []
+    var candidate_set := {}
     for r in range(rows):
         for c in range(cols):
             if r >= inf_start_row and r <= inf_end_row and c >= inf_start_col and c <= inf_end_col:
                 continue
             if r == city_row and c == city_col:
                 continue
-            candidates.append(r * cols + c)
+            var tile: Dictionary = tile_data[r][c]
+            if tile == null or tile.get("improvement", null) != null:
+                continue
+            if _is_water_barrier_terrain_id(str(tile.get("terrain", ""))):
+                continue
+            var index: int = r * cols + c
+            candidates.append(index)
+            candidate_set[index] = true
     if candidates.is_empty():
-        print("ERROR place_unique_terrains: there are no hexes outside the Influence Ring!")
+        print("ERROR place_unique_terrains: there are no dry hexes outside the Influence Ring!")
         return
 
     for terrain_type in _get_unique_terrain_ids():
         var t: Dictionary = GameData.terrains[terrain_type]
         var max_cluster_size: int = int(t.get("cluster_size", 3))
+        var placed := false
 
-        # A random cluster size from 1 to max_cluster_size.
-        var cluster_size: int = randi_range(1, maxi(1, max_cluster_size))
+        for attempt in range(UNIQUE_PLACEMENT_ATTEMPTS):
+            if candidates.is_empty():
+                break
+            var cluster_size: int = randi_range(1, maxi(1, max_cluster_size))
 
-        # A random start point within the allowed area.
-        var start: int = candidates[randi() % candidates.size()]
-
-        # BFS: we build a connected cluster of cluster_size hexes adjacent to the start.
-        var cluster := PackedInt32Array()
-        cluster.append(start)
-        var visited := {}
-        visited[start] = true
-        var frontier := PackedInt32Array()
-        frontier.append(start)
-        while cluster.size() < cluster_size and frontier.size() > 0:
-            var next_frontier := PackedInt32Array()
-            for index in frontier:
-                var neighbors = HexUtils.get_neighbors_odd_r(index / cols, index % cols,
-                        rows, cols)
-                neighbors.shuffle()
-                for n in neighbors:
-                    var key: int = n.row * cols + n.col
-                    if visited.has(key):
-                        continue
-                    if n.row >= inf_start_row and n.row <= inf_end_row and n.col >= inf_start_col and n.col <= inf_end_col:
-                        continue
-                    if n.row == city_row and n.col == city_col:
-                        continue
-                    visited[key] = true
-                    cluster.append(key)
-                    next_frontier.append(key)
+            # BFS: we build a connected cluster of cluster_size land hexes adjacent
+            # to a random start, then check the water around the whole cluster.
+            var start: int = candidates[randi() % candidates.size()]
+            var cluster := PackedInt32Array()
+            cluster.append(start)
+            var visited := {}
+            visited[start] = true
+            var frontier := PackedInt32Array()
+            frontier.append(start)
+            while cluster.size() < cluster_size and frontier.size() > 0:
+                var next_frontier := PackedInt32Array()
+                for index in frontier:
+                    var neighbors = HexUtils.get_neighbors_odd_r(index / cols, index % cols,
+                            rows, cols)
+                    neighbors.shuffle()
+                    for n in neighbors:
+                        var key: int = n.row * cols + n.col
+                        if visited.has(key) or not candidate_set.has(key):
+                            continue
+                        if n.row >= inf_start_row and n.row <= inf_end_row and n.col >= inf_start_col and n.col <= inf_end_col:
+                            continue
+                        if n.row == city_row and n.col == city_col:
+                            continue
+                        visited[key] = true
+                        cluster.append(key)
+                        next_frontier.append(key)
+                        if cluster.size() >= cluster_size:
+                            break
                     if cluster.size() >= cluster_size:
                         break
-                if cluster.size() >= cluster_size:
-                    break
-            frontier = next_frontier
+                frontier = next_frontier
 
-        # We change the terrain to the unique one for the chosen hexes (only if there is no improvement there).
-        for index in cluster:
-            var tile: Dictionary = tile_data[index / cols][index % cols]
-            if tile.get("improvement", null) == null:
+            if _has_water_barrier_neighbor(cluster, tile_data, rows, cols):
+                continue
+
+            for index in cluster:
+                var tile: Dictionary = tile_data[index / cols][index % cols]
                 tile["terrain"] = terrain_type
                 tile["cover"] = _roll_cover(tile)
+                candidate_set.erase(index)
+                candidates.erase(index)
+            if log_stages:
+                print("The unique terrain type %s is placed: %d hexes" % [terrain_type, cluster.size()])
+            placed = true
+            break
 
-        if log_stages:
-            print("The unique terrain type %s is placed: %d hexes" % [terrain_type, cluster.size()])
+        if not placed and log_stages:
+            print("The unique terrain type %s was not placed: no dry cluster found" % terrain_type)
+
+# The water barrier of a unique cluster: the sea, an ordinary lake and the unique
+# lakes are all impassable terrain (move_cost >= 999), so one data check covers
+# the whole barrier without a hardcoded list of ids.
+func _is_water_barrier_terrain_id(terrain_id: String) -> bool:
+    return _is_impassable_terrain_id(terrain_id)
+
+# Whether any hex adjacent to the cluster, but outside it, is water. The cluster
+# itself is about to become an impassable lake, so its own hexes are ignored.
+func _has_water_barrier_neighbor(cluster: PackedInt32Array, tile_data: Array,
+        rows: int, cols: int) -> bool:
+    var cluster_cells := {}
+    for index in cluster:
+        cluster_cells[index] = true
+    for index in cluster:
+        var row: int = index / cols
+        var col: int = index % cols
+        for n in HexUtils.get_neighbors_odd_r(row, col, rows, cols):
+            var key: int = n.row * cols + n.col
+            if cluster_cells.has(key):
+                continue
+            var neighbor: Dictionary = tile_data[n.row][n.col]
+            if neighbor == null:
+                continue
+            if _is_water_barrier_terrain_id(str(neighbor.get("terrain", ""))):
+                return true
+    return false
 
 # The Voronoi diagram of the relief: the nearest centre of every hex, as the flat array of the
 # indices of the centres (-1 for a hex of a map without centres).
