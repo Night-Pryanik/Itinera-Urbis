@@ -91,6 +91,24 @@
       "produces": { "rosella_sepals": 10 },
       "icon": "karkadeh.png",
       "color": [ 200, 255, 200 ]
+    },
+    {
+      "id": "guarana_vine",
+      "price": 8,
+      "name": "Guarana",
+      "description": "Guarana is the seed of a climbing shrub of the soapberry family, Paullinia cupana, a plant of the tropical forest of the Amazon: a woody vine that climbs over the taller trees by tendrils, with compound leaves of five leaflets and clusters of small white flowers that give way to red, three-lobed capsules. Each capsule splits open to show a single dark brown seed wrapped in a white aril, so that the open fruit looks like an eye; the name comes from the Tupi tongue, and the Sateré-Mawé of the lower Amazon tell how the eyes of a child were planted and grew into the vine.\n\nThe plant was grown in the clearings of the Amazon long before anyone from overseas wrote of it. The Sateré-Mawé trained the vine over poles and living trees, and the peoples of the Solimões and of the Rio Negro roasted the seeds, pounded them and worked them with water into a paste that was dried into sticks for the journey and for trade along the river; the drink scraped from the paste was taken to keep off hunger and fatigue on long paddles and hunts. Travellers of the seventeenth century found the sticks in the markets of the Amazon and carried the seed to the gardens of the colonies, and in the nineteenth century the towns of Brazil took to the drink as a stimulant and as a flavouring for syrups and sweet waters.\n\nThe harvested seeds reach the market as [ref:products:guarana_seeds|guarana seeds]; the [ref:buildings:dryer_house|dryer's house] dries, roasts and grinds them into the [ref:products:guarana|guarana] of the cup. The seed is rich both in the stimulating alkaloid that bears its name and in tannin, so that the [ref:professions:tanner|tanner] values it beside the [ref:products:oak_bark|oak bark] and the [ref:products:walnuts|walnuts] of the tanning pit. The vine is trained in the shaded rows of a [ref:improvements:plantation|plantation], where the [ref:professions:planter|planter] props up the stems and gathers the capsules as they ripen.",
+      "type": "raw",
+      "category": "aux_plants",
+      "group": "stimulating_plants",
+      "subgroup": "stimulating_drinks",
+      "allowed_terrain": [ "plain", "hill" ],
+      "allowed_cover": [ "tropical_rainforest", "tropical_rainforest_sparse" ],
+      "allowed_climate_zones": [ "tropical_dry", "tropical_wet" ],
+      "improved_by": ["plantation"],
+      "tech_required": "plantations",
+      "produces": { "guarana_seeds": 10 },
+      "icon": "guarana.png",
+      "color": [ 200, 255, 200 ]
     }
   ]
 }

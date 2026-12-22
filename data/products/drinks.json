@@ -141,6 +141,16 @@
       "icon": "karkadeh.png"
     },
     {
+      "id": "guarana",
+      "price": 18,
+      "name": "Guarana",
+      "description": "Guarana is the infusion of the roasted and ground seed of the guarana vine, a climbing shrub of the Amazon forest: the seed is dried over a slow fire, pounded or ground, worked with water into a paste and dried into sticks, and a shaving of the stick is stirred into hot or cold water to make a sharp, faintly bitter drink. The alkaloid in the seed, guaranin, is the same stimulant as the coffee bean's caffeine, and the drink is taken to clear the head and to keep off hunger and fatigue on a long journey.\n\nThe peoples of the Amazon had the drink long before the plant was written down: the Sateré-Mawé cultivated the vine over poles and living trees, and the peoples of the Solimões and of the Rio Negro carried the dried sticks on their paddles and hunts. Travellers of the seventeenth century found the sticks in the markets of the Amazon and sent the seed to the gardens of the colonies, and the towns of Brazil made the infusion a drink of the afternoon and a flavouring for syrups and sweet waters, sometimes taken with sugar or with cassava.\n\nThe seeds reach the market as [ref:products:guarana_seeds|guarana seeds] from the [ref:resources:guarana_vine|guarana vine] of the [ref:improvements:plantation|plantation], and the [ref:buildings:dryer_house|dryer's house] dries, roasts and grinds them into the [ref:products:guarana|guarana] of the cup. The same seed is steeped in the [ref:buildings:leatherworker_house|tanner's house] for its tannin, so the drink and the tanning liquor draw on one harvest; the [ref:professions:planter|planter] gathers the capsules as they ripen on the vine.",
+      "type": "product",
+      "category": "drinks",
+      "unlock_tech": "fermentation",
+      "icon": "guarana_drink.png"
+    },
+    {
       "id": "vinegar",
       "price": 18,
       "name": "Vinegar",

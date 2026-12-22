@@ -241,7 +241,7 @@
       // and to the kerosene still, while the refined kerosene burns in households.
       "id": "tannins",
       "name": "Tanning Agents",
-      "products": [ "oak_bark", "chestnut_bark", "eucalyptus_bark", "walnuts", "galls", "campeche_wood", "sumac_leaves", "quebracho_wood", "alum", "shale_oil" ]
+      "products": [ "oak_bark", "chestnut_bark", "eucalyptus_bark", "walnuts", "guarana_seeds", "galls", "campeche_wood", "sumac_leaves", "quebracho_wood", "alum", "shale_oil" ]
     },
     {
       // Precious hardwoods used for fine furniture: oak, maple, mahogany, rosewood, ebony and
