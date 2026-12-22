@@ -8670,6 +8670,10 @@ msgid "Wood for Barrels"
 msgstr "Древесина для бочек"
 
 msgctxt "product_groups.name"
+msgid "Wood for Bows"
+msgstr "Древесина для луков"
+
+msgctxt "product_groups.name"
 msgid "Wool Clothes"
 msgstr "Шерстяная одежда"
 
@@ -11774,6 +11778,10 @@ msgid "The mulberry is a small tree with a broad crown and heart-shaped leaves, 
 msgstr "Шелковица — небольшое дерево с широкой кроной и сердцевидными листьями, и её кора — традиционное сырьё бумажника: прочная наружная кора с мягким внутренним слоем длинных белых волокон, которые можно разбить в тонкую массу. Листья имеют иную славу, ибо это пища шелкопряда, и роща шелковиц служит сразу и червятнику, и бумажному чану.\n\nШелковица китайского происхождения, и кора — древнейший известный бумажный материал: китайцы разбивали её в массу и вычерпывали листы задолго до того, как ремесло было внесено в записи во втором веке, когда кора дерева и отходы станка, тряпки и старые сети были обычным сырьём бумажника. Дерево распространилось на запад вместе с шёлковой торговлей и монахами, достигнув Персии и восточного Средиземноморья, а затем Европы, и лист белой шелковицы стал обычной пищей шелкопряда везде, где разводили шёлк. В Японии бумага из коры шелковицы стала бумагой свитков и раздвижных ширм.\n\nВ городе шелковица стоит в грядах [ref:improvements:plantation|плантации], где она даёт свою кору, плоды и листья для шелкопряда. Кору разбивают в [ref:buildings:paper_workshop|бумажной мастерской] и [ref:buildings:paper_mill|бумажной мельнице] в [ref:products:paper], и листы идут дальше в [ref:buildings:bookbinder_workshop|переплётную мастерскую], где [ref:professions:bookbinder] сшивает их в [ref:products:book]. Та же роща кормит червятник [ref:buildings:silk_maker_house|дома шелкопряда]."
 
 msgctxt "resources.description"
+msgid "The mulberry is the tough, elastic wood of the warm plains, fine in the grain and fond of the lathe, though the tree is better known for the leaves it feeds to the silkworm. It bends without complaint and springs back without memory of the bend, and the bowyers of Asia have long taken it for the staves of their bows.\n\nIn the town the mulberry is raised at the [ref:improvements:plantation|plantation], and its timber goes to the [ref:buildings:bowyer_house|bowyer's house] for the [ref:products:bow|bow] and the [ref:products:composite_bow|composite bow]."
+msgstr "Тутовник — твёрдая и упругая древесина тёплых равнин, с тонким волокном и послушная токарю, хотя известнее это дерево листьями, которыми кормят шелкопряда. Он гнётся безропотно и возвращается вспять без памяти о сгибе, и лучники Азии издавна берут его на заготовки своих луков.\n\nВ городе тутовник разводят на [ref:improvements:plantation|плантации], а его древесина идёт в [ref:buildings:bowyer_house|дом лучника] на [ref:products:bow|луки] и [ref:products:composite_bow|композитные луки]."
+
+msgctxt "resources.description"
 msgid "The mulberry of the warm plains, the leaf tree of the silkworm."
 msgstr "Шелковица тёплых равнин — лиственное дерево шелкопряда."
 
@@ -12256,6 +12264,14 @@ msgstr "Ямс тёплых равнин — крахмалистый тропи
 msgctxt "resources.description"
 msgid "The yellow dye of the sumac leaf."
 msgstr "Жёлтый краситель листа сумаха."
+
+msgctxt "resources.description"
+msgid "The yew is the bow wood of all Europe: the pale sapwood stretches, the red heartwood squeezes, and a stave cut along the line between them throws an arrow farther and straighter than any other timber of the temperate north. The tree grows slow and crooked and hollow with age, and a clean stave is worth years of waiting; where the yew is scarce the bowyers make do with chestnut.\n\nIn the town the yew is cut at the [ref:improvements:lumberjack_hut|woodcutter's camp], and its timber goes to the [ref:buildings:bowyer_house|bowyer's house] for the [ref:products:bow|bow], and to the [ref:buildings:cooper_house|cooper's house] as well, since the close grain of the yew holds against the wet like the best oak."
+msgstr "Тисс — луковая древесина всей Европы: светлая заболонь тянется, красное ядро сжимается, и заготовка, распиленная по границе между ними, бьёт стрелу дальше и ровнее всякого другого дерева умеренного севера. Растёт тисс медленно и криво, с годами становится пустотелым, и чистая заготовка стоит многолетнего ожидания; где тисса мало, лучники обходятся каштаном.\n\nВ городе тисс рубят на [ref:improvements:lumberjack_hut|лесоповале], а его древесина идёт в [ref:buildings:bowyer_house|дом лучника] на [ref:products:bow|луки] и в [ref:buildings:cooper_house|дом бондаря] — плотное волокно тисса держит воду не хуже дуба."
+
+msgctxt "resources.description"
+msgid "The yew of the temperate hills, the slow bow wood of the old world."
+msgstr "Тисс умеренных холмов, медленное луковое дерево старого света."
 
 msgctxt "resources.description"
 msgid "The zinc ore that with copper gives brass."
@@ -13694,6 +13710,10 @@ msgid "Mulberry Tree"
 msgstr "Тутовое дерево"
 
 msgctxt "resources.name"
+msgid "Mulberry Wood"
+msgstr "Древесина тутовника"
+
+msgctxt "resources.name"
 msgid "Murex"
 msgstr "Мурекс"
 
@@ -14656,6 +14676,14 @@ msgstr "Листья йерба мате"
 msgctxt "resources.name"
 msgid "Yerba mate"
 msgstr "Йерба мате"
+
+msgctxt "resources.name"
+msgid "Yew Tree"
+msgstr "Тисс"
+
+msgctxt "resources.name"
+msgid "Yew Wood"
+msgstr "Древесина тисса"
 
 msgctxt "resources.name"
 msgid "Yucca"

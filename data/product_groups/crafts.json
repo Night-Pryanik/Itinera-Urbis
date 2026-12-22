@@ -232,8 +232,19 @@
       "name": "Wood for Barrels",
       // The group is cooperage wood in general, not tight-cask oak only: beech,
       // pine and maple went to slack staves and to headings, and walnut is the
-      // specialty timber a cooper splits where oak does not grow.
-      "products": [ "oak_wood", "beech_wood", "chestnut_wood", "pine_wood", "maple_wood", "walnut_wood" ]
+      // specialty timber a cooper splits where oak does not grow. The yew joins
+      // them: close-grained and wet-proof, it made the small tight cask where it grew.
+      "products": [ "oak_wood", "beech_wood", "chestnut_wood", "pine_wood", "maple_wood", "walnut_wood", "yew_wood" ]
+    },
+    {
+      // The woods a bow can be bent from: the yew is the bow wood itself, chestnut
+      // is its Mediterranean stand-in, maple is the core wood of the laminated bows
+      // of the steppes, bamboo is the bow wood of Asia, and the mulberry is the
+      // elastic wood of the warm plains. Plain forest wood is not here: a bow is
+      // not made of whatever the forest gives.
+      "id": "bow_wood",
+      "name": "Wood for Bows",
+      "products": [ "chestnut_wood", "maple_wood", "bamboo", "mulberry_wood", "yew_wood" ]
     },
     {
       // Tanning agents include plant tannins, mineral salts and shale oil, which degreases the

@@ -8672,6 +8672,10 @@ msgid "Wood for Barrels"
 msgstr ""
 
 msgctxt "product_groups.name"
+msgid "Wood for Bows"
+msgstr ""
+
+msgctxt "product_groups.name"
 msgid "Wool Clothes"
 msgstr ""
 
@@ -11776,6 +11780,10 @@ msgid "The mulberry is a small tree with a broad crown and heart-shaped leaves, 
 msgstr ""
 
 msgctxt "resources.description"
+msgid "The mulberry is the tough, elastic wood of the warm plains, fine in the grain and fond of the lathe, though the tree is better known for the leaves it feeds to the silkworm. It bends without complaint and springs back without memory of the bend, and the bowyers of Asia have long taken it for the staves of their bows.\n\nIn the town the mulberry is raised at the [ref:improvements:plantation|plantation], and its timber goes to the [ref:buildings:bowyer_house|bowyer's house] for the [ref:products:bow|bow] and the [ref:products:composite_bow|composite bow]."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "The mulberry of the warm plains, the leaf tree of the silkworm."
 msgstr ""
 
@@ -12257,6 +12265,14 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "The yellow dye of the sumac leaf."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The yew is the bow wood of all Europe: the pale sapwood stretches, the red heartwood squeezes, and a stave cut along the line between them throws an arrow farther and straighter than any other timber of the temperate north. The tree grows slow and crooked and hollow with age, and a clean stave is worth years of waiting; where the yew is scarce the bowyers make do with chestnut.\n\nIn the town the yew is cut at the [ref:improvements:lumberjack_hut|woodcutter's camp], and its timber goes to the [ref:buildings:bowyer_house|bowyer's house] for the [ref:products:bow|bow], and to the [ref:buildings:cooper_house|cooper's house] as well, since the close grain of the yew holds against the wet like the best oak."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The yew of the temperate hills, the slow bow wood of the old world."
 msgstr ""
 
 msgctxt "resources.description"
@@ -13696,6 +13712,10 @@ msgid "Mulberry Tree"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Mulberry Wood"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Murex"
 msgstr ""
 
@@ -14657,6 +14677,14 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Yerba mate"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Yew Tree"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Yew Wood"
 msgstr ""
 
 msgctxt "resources.name"

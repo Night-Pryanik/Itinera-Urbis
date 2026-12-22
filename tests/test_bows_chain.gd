@@ -84,7 +84,23 @@ func _run() -> void:
     _check(str(xbow_recipe.get("unlock_tech", "")) == "steel_making",
         "the crossbow waits for the steel")
 
-    # --- 3. The shop of the bowyer ------------------------------------------
+    # --- 3. The bow woods ----------------------------------------------------
+    var woods: Array = gd.product_groups.get("bow_wood", [])
+    for pid in ["chestnut_wood", "maple_wood", "bamboo", "mulberry_wood", "yew_wood"]:
+        _check(pid in woods, pid + " is a bow wood")
+    _check(not ("wood" in woods), "plain wood is not a bow wood")
+    _check(bres.has("@bow_wood"), "the bow takes its stave from the bow woods")
+    _check(cres.has("@bow_wood"), "the composite bow takes its core from the bow woods")
+    _check("yew_wood" in gd.product_groups.get("barrel_wood", []), "the yew also serves the cooper")
+    _check(int(gd.products.get("yew_wood", {}).get("price", 0)) == 10, "yew wood costs 10")
+    _check(int(gd.products.get("mulberry_wood", {}).get("price", 0)) == 6, "mulberry wood costs 6")
+    var yew_tree: Dictionary = gd.raw_resources.get("yew_tree", {})
+    _check(not yew_tree.is_empty(), "the yew tree exists")
+    _check(int(yew_tree.get("produces", {}).get("yew_wood", 0)) == 10, "the yew gives its wood")
+    _check(int(gd.raw_resources.get("mulberry_tree", {}).get("produces", {}).get("mulberry_wood", 0)) == 10,
+        "the mulberry gives its wood")
+
+    # --- 4. The shop of the bowyer ------------------------------------------
     var house: Dictionary = {}
     var workshop: Dictionary = {}
     for b in gd.buildings:
@@ -100,12 +116,15 @@ func _run() -> void:
         "the workshop works with the bowyer")
     _check(gd.professions.has("bowyer"), "the bowyer profession exists")
 
-    # --- 4. The icons --------------------------------------------------------
+    # --- 5. The icons --------------------------------------------------------
     var icons = get_root().get_node("IconRegistry")
     _check(icons.get_texture("bow.png") != null, "the bow icon loads")
     _check(icons.get_texture("composite_bow.png") != null, "the composite bow icon loads")
     _check(icons.get_texture("crossbow.png") != null, "the crossbow icon loads")
     _check(icons.get_texture("bowyer_house.png") != null, "the bowyer's house icon loads")
+    _check(icons.get_texture("yew_tree.png") != null, "the yew tree icon loads")
+    _check(icons.get_texture("yew_wood.png") != null, "the yew wood icon loads")
+    _check(icons.get_texture("mulberry_wood.png") != null, "the mulberry wood icon loads")
 
     WATCHDOG.report_skipped()
     for pid in ["bow", "composite_bow", "crossbow"]:
