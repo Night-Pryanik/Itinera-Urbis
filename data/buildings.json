@@ -671,7 +671,7 @@
       "work_cost": 60,
       "maintenance_cost": 25.2,
       "additional_cost": [ { "planks": 150 }, { "@processed_construction_materials": 100 } ],
-      "icon": "bowyer_house.png",
+      "icon": "bowyer_workshop.png",
       "profession": "bowyer",
       "production_slots": 2.0,
       "unlock_tech": "steel_making",

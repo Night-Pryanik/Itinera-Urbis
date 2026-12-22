@@ -122,6 +122,7 @@ func _run() -> void:
     _check(icons.get_texture("composite_bow.png") != null, "the composite bow icon loads")
     _check(icons.get_texture("crossbow.png") != null, "the crossbow icon loads")
     _check(icons.get_texture("bowyer_house.png") != null, "the bowyer's house icon loads")
+    _check(icons.get_texture("bowyer_workshop.png") != null, "the bowyer's workshop icon loads")
     _check(icons.get_texture("yew_tree.png") != null, "the yew tree icon loads")
     _check(icons.get_texture("yew_wood.png") != null, "the yew wood icon loads")
     _check(icons.get_texture("mulberry_wood.png") != null, "the mulberry wood icon loads")
