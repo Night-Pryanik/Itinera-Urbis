@@ -15400,6 +15400,10 @@ msgid "City officials register, sort and preserve documents for future reference
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Emergency measures that set the sick apart from the healthy and keep the infected things out of the city."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Enables water-powered upgrades for the [ref:buildings:paper_workshop] and [ref:buildings:forge]. +25% production for [ref:improvements:mine|mines], [ref:improvements:quarry|quarries], [ref:buildings:bloomery|bloomeries] and [ref:buildings:smelter|smelters] only where fresh water is available."
 msgstr ""
 
@@ -16032,6 +16036,10 @@ msgid "Where the alchemist sought a secret in the smoke of one vessel, the chemi
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "Wherever illness was seen to pass from person to person, the answer was the same: the sick were set apart and the healthy kept away. The books of the Hebrews prescribe the isolation and the examination of the sick; the physicians of the Islamic world, Ibn Sina among them, argued for keeping the ill apart from the well; and the ports of the Mediterranean — Ragusa and Venice — held travellers and cargoes for forty days before letting them ashore, and gave the measure its name. In the years of plague China and India housed the sick apart as well. The measure heals no one and prevents nothing by itself — but it slows the passing of the illness from hand to hand, and a slow epidemic claims fewer lives."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "Wherever rivers flood flat lowlands, farmers have thrown the soil into long, low beds between canals, draining the fields in the wet season and watering them in the dry. The same technique is known from the Andean highlands to the Bolivian savannas and New Guinea."
 msgstr ""
 
@@ -16388,6 +16396,10 @@ msgid "Public Health"
 msgstr ""
 
 msgctxt "technologies.name"
+msgid "Quarantine"
+msgstr ""
+
+msgctxt "technologies.name"
 msgid "Raised Fields"
 msgstr ""
 
@@ -16585,6 +16597,10 @@ msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Unlocks adopting laws."
+msgstr ""
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Unlocks issuing the quarantine decree."
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"

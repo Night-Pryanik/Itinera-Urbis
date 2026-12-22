@@ -2,10 +2,10 @@
 #   godot --headless --path . --script res://tests/test_decrees.gd
 #
 # A decree is issued for a price from the treasury and is in force for its duration. The
-# test covers the lock behind recordkeeping, the per-citizen price and the timer of the
-# "Quarantine" decree, the refusal of a repeated or an unaffordable issue, the halved
-# health drain while the decree is in force (the epidemic is lifted) and the return of
-# the old dynamics when the decree expires.
+# test covers the lock behind the quarantine technology, the per-citizen price and the
+# timer of the "Quarantine" decree, the refusal of a repeated or an unaffordable issue,
+# the halved health drain while the decree is in force (the epidemic is lifted) and the
+# return of the old dynamics when the decree expires.
 extends SceneTree
 
 # Without the watchdog a broken coroutine inside _run() looks like a silent hang
@@ -31,29 +31,41 @@ func _run() -> void:
     var city = root.get_node("CityData")
     city.setup()
 
-    # --- 1. The decree is locked behind recordkeeping ---
+    # --- 1. The decree is locked before its technology ---
     city.total_population = 10
     city.treasury = 100000
     _check(not city.decree_available("quarantine"),
-            "the decree must be locked before recordkeeping")
+            "the decree must be locked before the recordkeeping and the quarantine")
     _check(not city.issue_decree("quarantine"),
             "a locked decree cannot be issued")
     _check(city.decree_timers.is_empty(),
             "a refused issue must start no timer")
 
-    # --- 2. Recordkeeping unlocks the decrees; the category unlocks the decree ---
+    # --- 2. Recordkeeping unlocks the decrees; the quarantine technology unlocks the decree ---
     city.unlocked_technologies.append("recordkeeping")
-    # The technology of the health category (the herbalism) is auto-unlocked in the game;
-    # the test takes it away to see the gate.
-    city.unlocked_technologies.erase("herbalism")
+    # The health category moved under its own technology: the decree waits for the
+    # quarantine of the antiquity, which stands on the public health and the recordkeeping.
     _check(not city.decree_available("quarantine"),
-            "the decree must also wait for the technology of its category")
+            "the decree must wait for the quarantine technology")
     for id in city.DECREES:
         _check(city.DECREE_CATEGORIES.has(str(city.DECREES[id].get("category", ""))),
                 "every decree must belong to a known category")
-    city.unlocked_technologies.append("herbalism")
+    var tech: Dictionary = {}
+    for t in gdata.technologies:
+        if str(t.get("id", "")) == "quarantine":
+            tech = t
+            break
+    _check(not tech.is_empty(), "the quarantine technology must exist")
+    _check(str(tech.get("era", "")) == "antiquity",
+            "the quarantine must belong to the antiquity")
+    var has_both := false
+    for group in tech.get("prerequisites", []):
+        if "public_health" in group and "recordkeeping" in group:
+            has_both = true
+    _check(has_both, "the quarantine must require the public health and the recordkeeping")
+    city.unlocked_technologies.append("quarantine")
     _check(city.decree_available("quarantine"),
-            "the technology of the category must unlock the decree")
+            "the quarantine technology must unlock the decree")
     var cost_small: int = city.decree_cost("quarantine")
     city.total_population = 20
     var cost_big: int = city.decree_cost("quarantine")

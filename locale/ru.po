@@ -15398,6 +15398,10 @@ msgid "City officials register, sort and preserve documents for future reference
 msgstr "Городские служащие регистрируют, упорядочивают и хранят документы."
 
 msgctxt "technologies.description"
+msgid "Emergency measures that set the sick apart from the healthy and keep the infected things out of the city."
+msgstr "Экстренные меры, которые отделяют больных от здоровых и не пускают в город заражённые вещи."
+
+msgctxt "technologies.description"
 msgid "Enables water-powered upgrades for the [ref:buildings:paper_workshop] and [ref:buildings:forge]. +25% production for [ref:improvements:mine|mines], [ref:improvements:quarry|quarries], [ref:buildings:bloomery|bloomeries] and [ref:buildings:smelter|smelters] only where fresh water is available."
 msgstr "Включает водяные улучшения для [ref:buildings:paper_workshop|бумажной мастерской] и [ref:buildings:forge|кузницы]. +25% к производству для [ref:improvements:mine|шахт], [ref:improvements:quarry|каменоломен], [ref:buildings:bloomery|сыродутных печей] и [ref:buildings:smelter|плавилен] только там, где есть пресная вода."
 
@@ -16030,6 +16034,10 @@ msgid "Where the alchemist sought a secret in the smoke of one vessel, the chemi
 msgstr "Там, где алхимик искал тайну в дыму одной реторты, химик взвешивал то, что клал в сосуд, и то, что из него выходило. Сера, сожжённая под влажным колоколом, давала купоросное масло, серная кислота начисто вытесняла дымящие спирты соли и селитры из простых солей, глина отдавала квасцы без алунитового камня, а выверенные доли поташа и свинца обращали стекло в прозрачный хрусталь. Вещество перестало быть загадкой сродства и стало ремеслом точных пропорций."
 
 msgctxt "technologies.flavor"
+msgid "Wherever illness was seen to pass from person to person, the answer was the same: the sick were set apart and the healthy kept away. The books of the Hebrews prescribe the isolation and the examination of the sick; the physicians of the Islamic world, Ibn Sina among them, argued for keeping the ill apart from the well; and the ports of the Mediterranean — Ragusa and Venice — held travellers and cargoes for forty days before letting them ashore, and gave the measure its name. In the years of plague China and India housed the sick apart as well. The measure heals no one and prevents nothing by itself — but it slows the passing of the illness from hand to hand, and a slow epidemic claims fewer lives."
+msgstr "Всюду, где замечали, что болезнь переходит от человека к человеку, ответ был один: больных отделяли, а здоровых держали в стороне. В книгах евреев предписаны уединение и осмотр больных; врачи исламского мира, и среди них Ибн Сина, отстаивали раздельное пребывание больных и здоровых; а порты Средиземноморья — Рагуза и Венеция — держали путников и грузы сорок дней, прежде чем впустить на берег, и дали мере её имя. В годы моровых поветрий и в Китае, и в Индии больных тоже устраивали отдельно. Мера никого не исцеляет и сама по себе ничего не предотвращает — но она замедляет передачу болезни из рук в руки, а медленная эпидемия уносит меньше жизней."
+
+msgctxt "technologies.flavor"
 msgid "Wherever rivers flood flat lowlands, farmers have thrown the soil into long, low beds between canals, draining the fields in the wet season and watering them in the dry. The same technique is known from the Andean highlands to the Bolivian savannas and New Guinea."
 msgstr "Где бы реки ни заливали плоские низины, земледельцы сгребали землю в длинные невысокие гряды с канавами между ними, осушая поля во влажный сезон и орошая их в сухой. Тот же приём известен от андийских высокогорий до боливийских саванн и Новой Гвинеи."
 
@@ -16386,6 +16394,10 @@ msgid "Public Health"
 msgstr "Общественное здоровье"
 
 msgctxt "technologies.name"
+msgid "Quarantine"
+msgstr "Карантин"
+
+msgctxt "technologies.name"
 msgid "Raised Fields"
 msgstr "Приподнятые поля"
 
@@ -16584,6 +16596,10 @@ msgstr "Открывает возможность издавать указы."
 msgctxt "technologies.unlock_effects.name"
 msgid "Unlocks adopting laws."
 msgstr "Открывает возможность принимать законы."
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Unlocks issuing the quarantine decree."
+msgstr "Открывает возможность издавать указ о карантине."
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Unlocks spring catchments for collecting mineral spring water."

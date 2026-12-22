@@ -843,7 +843,7 @@ var tax_fraction := 0.0
 # Every decree belongs to a category with its own technology gate, exactly like the laws:
 # the category shows its rows only when its technology is researched.
 const DECREE_CATEGORIES := {
-    "health": {"name": "Health", "tech": "herbalism"},
+    "health": {"name": "Health", "tech": "quarantine"},
     "taxes": {"name": "Taxes", "tech": "taxation"},
     "justice": {"name": "Justice", "tech": "judiciary"},
     "education": {"name": "Education", "tech": "professional_schools"},

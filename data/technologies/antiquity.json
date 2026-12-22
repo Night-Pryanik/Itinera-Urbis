@@ -249,6 +249,17 @@
       "flavor": "A town soon learns that illness is not only a private misfortune. Water gone bad, refuse left in the streets, wash water thrown at the door — the filth of one household becomes the fever of the next. So the care of the common health turns into a public business: channels are cut and covered, places for washing are built and kept, and what is foul is carried out of the city. The idea is as old as the first towns and as modern as the first boards of health."
     },
     {
+      "id": "quarantine",
+      "name": "Quarantine",
+      "era": "antiquity",
+      "science_cost": 4.0,
+      "icon": "quarantine.png",
+      "prerequisites": [ [ "public_health", "recordkeeping" ] ],
+      "unlock_effects": [ { "icon": "legislation.png", "name": "Unlocks issuing the quarantine decree." } ],
+      "description": "Emergency measures that set the sick apart from the healthy and keep the infected things out of the city.",
+      "flavor": "Wherever illness was seen to pass from person to person, the answer was the same: the sick were set apart and the healthy kept away. The books of the Hebrews prescribe the isolation and the examination of the sick; the physicians of the Islamic world, Ibn Sina among them, argued for keeping the ill apart from the well; and the ports of the Mediterranean — Ragusa and Venice — held travellers and cargoes for forty days before letting them ashore, and gave the measure its name. In the years of plague China and India housed the sick apart as well. The measure heals no one and prevents nothing by itself — but it slows the passing of the illness from hand to hand, and a slow epidemic claims fewer lives."
+    },
+    {
       "id": "shipbuilding",
       "name": "Shipbuilding",
       "era": "antiquity",
