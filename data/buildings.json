@@ -1106,6 +1106,20 @@
       "additional_yield": {"health": 1}
     },
     {
+      "id": "physic_garden",
+      "name": "Physic Garden",
+      "description": "A garden of medicinal plants. A [ref:professions:gardener|gardener] tends the beds and gathers 10 [ref:products:healing_herbs|healing herbs] per work cycle.",
+      "flavor": "The medicinal garden is older than the pharmacy: beside the temples of Egypt and Mesopotamia grew plots of healing plants, and the same hands that gathered the leaf brewed the remedy. The Chinese kept imperial herb gardens, the Indian physicians their teaching plots, the Islamic hospitals their drug gardens, the Andean healers their terraced beds, and the monasteries of Europe their cloister plots. In such a garden the plant is kept alive and near at hand: the leaf is cut when it is needed, the root lifted in its own season, and the bed replanted so the supply does not fail.",
+      "work_cost": 35,
+      "maintenance_cost": 1.0,
+      "additional_cost": [{"planks": 40}, {"@processed_construction_materials": 20}],
+      "icon": "physic_garden.png",
+      "profession": "gardener",
+      "production_slots": 1.0,
+      "unlock_tech": "pharmacopoeia",
+      "default_recipes": ["herb_growing"]
+    },
+    {
       "id": "well",
       "name": "Well",
       "description": "Provides 1 health per second.",

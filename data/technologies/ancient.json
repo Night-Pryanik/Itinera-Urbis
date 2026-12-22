@@ -205,6 +205,16 @@
       "flavor": "Clay tablets became the first carrier of information, letting people pass knowledge across the centuries."
     },
     {
+      "id": "pharmacopoeia",
+      "name": "Pharmacopoeia",
+      "era": "ancient",
+      "science_cost": 3.0,
+      "icon": "pharmacopoeia.png",
+      "prerequisites": [ [ "herbalism", "writing" ] ],
+      "description": "Allows you to build [ref:buildings:physic_garden|physic gardens] and grow [ref:products:healing_herbs|healing herbs] in them.",
+      "flavor": "The knowledge of the healers was written down and became a list of remedies: the Egyptian papyri that name their drugs and doses, the cuneiform tablets of Mesopotamia that gather the plants of field and mountain, the herbals of China and the materia medica of the Indian physicians, the Greek and Roman books on plants and their powers. The written recipe did what memory alone could not: it fixed the plant, the dose and the manner of preparation, so a remedy could be taught, checked and carried to another town. And wherever the great books were kept, the garden kept the plants themselves alive beside the temple, the hospital and the cloister, from the Andean terraces to the monasteries of Europe."
+    },
+    {
       "id": "weaving",
       "name": "Weaving",
       "era": "ancient",
