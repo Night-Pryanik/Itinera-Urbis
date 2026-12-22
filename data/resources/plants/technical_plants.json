@@ -175,7 +175,7 @@
       // The plantation is the harvest point of the hex: the mulberry gives its
       // timber as well as the leaves and the bark (docs.md, "Improvement types
       // are a convention").
-      "produces": { "mulberries": 10, "mulberry_bark": 10, "silk_cocoon": 10, "wood": 10 },
+      "produces": { "mulberries": 10, "mulberry_bark": 10, "silk_cocoon": 10, "wood": 10, "mulberry_wood": 10 },
       "icon": "mulberry.png",
       "color": [ 255, 100, 100 ]
     },
@@ -510,6 +510,28 @@
       "produces": { "beech_nuts": 10, "wood": 10, "beech_wood": 10 },
       "icon": "beech_tree.png",
       "color": [ 200, 235, 170 ]
+    },
+    {
+      // The yew is the bow wood of Europe: slow, crooked, and worth the wait.
+      // The camp is the harvest point of the hex (docs.md, "Improvement types are
+      // a convention").
+      "id": "yew_tree", "price": 10,
+      "name": "Yew Tree",
+      "description": "The yew of the temperate hills, the slow bow wood of the old world.",
+      "type": "raw",
+      "category": "technical_plants",
+      "group": "technical_plants",
+      "subgroup": "technical_plants",
+      "tech_required": "wood_processing",
+      "allowed_terrain": [ "plain", "hill", "mountain" ],
+      "allowed_cover": [
+        "temperate_rainforest", "temperate_dry_forest",
+        "temperate_rainforest_sparse", "temperate_dry_forest_sparse"
+      ],
+      "improved_by": ["lumberjack_hut"],
+      "produces": { "wood": 10, "yew_wood": 10 },
+      "icon": "yew_tree.png",
+      "color": [ 160, 215, 140 ]
     },
     {
       // The camp is the harvest point of the hex: the pine gives its timber as

@@ -139,7 +139,8 @@
       // The branch of the smiths is a branch of blades of every metal the forge knows, not of the
       // bar and not of the gun: casting a cannon is not forging a blade. A blade of a metal the data
       // adds later joins the line only when it is written here: nothing derives the list from the
-      // "weapons" category, which holds the guns of the firearms group too.
+      // "weapons" category, which holds the guns and the bows too, and the fame of the blades
+      // does not reach them.
       "id": "weapons_goods",
       "name": "Melee weapons",
       "products": [
@@ -148,18 +149,6 @@
         "iron_weapons",
         "steel_weapons",
         "damascus_weapons"
-      ]
-    },
-    {
-      // The gunpowder weapons stand apart from the blades: the foundry casts them, the forge does
-      // not strike them, and the fame of the blades does not reach them. The group waits for a fame
-      // and a specialization of its own; until then it names the goods the foundries cast.
-      "id": "firearms_goods",
-      "name": "Firearms",
-      "products": [
-        "bronze_cannon",
-        "cast_iron_cannon",
-        "steel_cannon"
       ]
     },
     {

@@ -665,6 +665,24 @@
       "icon": "walnut_wood.png"
     },
     {
+      "id": "mulberry_wood", "price": 6,
+      "name": "Mulberry Wood",
+      "description": "The mulberry is the tough, elastic wood of the warm plains, fine in the grain and fond of the lathe, though the tree is better known for the leaves it feeds to the silkworm. It bends without complaint and springs back without memory of the bend, and the bowyers of Asia have long taken it for the staves of their bows.\n\nIn the town the mulberry is raised at the [ref:improvements:plantation|plantation], and its timber goes to the [ref:buildings:bowyer_house|bowyer's house] for the [ref:products:bow|bow] and the [ref:products:composite_bow|composite bow].",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "wood_processing",
+      "icon": "mulberry_wood.png"
+    },
+    {
+      "id": "yew_wood", "price": 10,
+      "name": "Yew Wood",
+      "description": "The yew is the bow wood of all Europe: the pale sapwood stretches, the red heartwood squeezes, and a stave cut along the line between them throws an arrow farther and straighter than any other timber of the temperate north. The tree grows slow and crooked and hollow with age, and a clean stave is worth years of waiting; where the yew is scarce the bowyers make do with chestnut.\n\nIn the town the yew is cut at the [ref:improvements:lumberjack_hut|woodcutter's camp], and its timber goes to the [ref:buildings:bowyer_house|bowyer's house] for the [ref:products:bow|bow], and to the [ref:buildings:cooper_house|cooper's house] as well, since the close grain of the yew holds against the wet like the best oak.",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "wood_processing",
+      "icon": "yew_wood.png"
+    },
+    {
       // The heartwood carries the tannin, so the timber is both the tanning
       // material and the dyer's red-brown.
       "id": "quebracho_wood", "price": 10,

@@ -3967,6 +3967,10 @@ msgid "Bakes coal without air in a sealed brick kiln to drive off smoke and sulf
 msgstr "Прокаливает каменный уголь без доступа воздуха в закрытой кирпичной печи, удаляя дым и серу и получая твёрдый металлургический кокс."
 
 msgctxt "buildings.description"
+msgid "Bends composite bows and mounts crossbows."
+msgstr "Гнёт композитные луки и насаживает арбалеты."
+
+msgctxt "buildings.description"
 msgid "Blacksmiths forge metal tools and goods here."
 msgstr "Кузнецы куют здесь металлические инструменты и изделия."
 
@@ -3993,6 +3997,10 @@ msgstr "Обжиг древесины или бамбука в закрытой 
 msgctxt "buildings.description"
 msgid "Butchers livestock for meat, hides and bones to feed the city's crafts."
 msgstr "Разделка скота: мясо, шкуры и кости для городских ремёсел."
+
+msgctxt "buildings.description"
+msgid "Carves bow staves and strings bows."
+msgstr "Пилит заготовки и натягивает тетивы луков."
 
 msgctxt "buildings.description"
 msgid "Cures and cuts tobacco leaf."
@@ -4191,6 +4199,10 @@ msgid "A bloomery reduces iron ore below the melting point, leaving a spongy mas
 msgstr "В сыродутной печи железная руда восстанавливается при температуре ниже плавления, оставляя губчатую массу железа, которую потом куют. Печи такого устройства строили во многих краях — от Анд до Западной Африки и Восточной Азии. Они дают металл ещё до того, как становится возможна высокая печь."
 
 msgctxt "buildings.flavor"
+msgid "A bow is a thing of patience: the stave must season, the string must be twisted tight, and the wood must bend without breaking. The rack of staves drying by the wall is the sign of the shop, and the bowyer's craft is as old as the hunt and the battle that both ask for arrows."
+msgstr "Лук — дело терпения: заготовку нужно просушить, тетиву скрутить плотно, а дерево согнуть так, чтобы не сломать. Стеллаж с сохнущими заготовками у стены — знак мастерской, а ремесло лучника так же старо, как охота и битва, которым нужны стрелы."
+
+msgctxt "buildings.flavor"
 msgid "A building site needs a place where the crew gathers, the tools are kept and the binder is mixed before it is carried to the wall. Such yards appear wherever towns build in stone or brick, from the Nile valley to the cities of Asia and the Andes. A builder here does not make a good for the warehouse: the work is the faster raising of every building in the city."
 msgstr "Стройке нужно место, где собирается артель, хранятся инструменты и готовится связующее, прежде чем его отнесут к стене. Такие дворы возникают везде, где города строят из камня или кирпича, — от долины Нила до городов Азии и Анд. Строитель здесь не делает товар для склада: его работа — быстрее возводить каждое здание города."
 
@@ -4363,6 +4375,10 @@ msgid "Fermentation turns grain into a low-alcohol drink that keeps better than 
 msgstr "Брожение превращает зерно в слабоалкогольный напиток, который хранится лучше, чем исходная каша. Пивоварение известно многим земледельческим обществам — от долины Нила до нагорий Восточной Африки и долин Азии. Пивовар использует то же зерно, что мельник и пекарь."
 
 msgctxt "buildings.flavor"
+msgid "Forms, clamps, and vats let the bowyer bend the bow in layers and leave it to set, and a bench with a vice takes the steel bow and the trigger of the crossbow. Several benches under one roof turn out bows in numbers the single house cannot."
+msgstr "Формы, стяжки и ванны позволяют лучнику гнуть лук слоями и оставлять его на схватывание, а верстак с тисками принимает стальной лук и спуск арбалета. Несколько верстаков под одной крышей выдают луков больше, чем одинокий дом."
+
+msgctxt "buildings.flavor"
 msgid "Furnaces, glass vessels and balances bring the practices of the alchemist into a larger workshop. Repeated distillation, controlled heating and measured charges make it possible to prepare several batches in parallel. The workshop keeps the older recipes while giving the growing chemical trades greater productive capacity."
 msgstr "Печи, стеклянные сосуды и весы переносят приёмы алхимика в более крупную мастерскую. Многократная перегонка, управляемый нагрев и точно отмеренные порции сырья позволяют готовить несколько партий параллельно. Мастерская сохраняет прежние рецепты и расширяет производственные возможности развивающихся химических ремёсел."
 
@@ -4525,6 +4541,14 @@ msgstr "Лодочная мастерская"
 msgctxt "buildings.name"
 msgid "Bookbinder's Workshop"
 msgstr "Переплётная мастерская"
+
+msgctxt "buildings.name"
+msgid "Bowyer's House"
+msgstr "Дом лучника"
+
+msgctxt "buildings.name"
+msgid "Bowyer's Workshop"
+msgstr "Мастерская лучника"
 
 msgctxt "buildings.name"
 msgid "Brewer's House"
@@ -5330,6 +5354,10 @@ msgid "Calcines gypsum or alabaster into fine setting plaster for moulds and stu
 msgstr "Обжигает гипс или алебастр в схватывающийся строительный гипс для форм и отделки."
 
 msgctxt "crafts.description"
+msgid "Carves bow staves and strings them."
+msgstr "Пилит заготовки и натягивает тетиву."
+
+msgctxt "crafts.description"
 msgid "Carves clappers, slit drums and woodblocks out of wooden planks."
 msgstr "Вырезает трещотки, щелевые барабаны и деревянные коробочки из досок."
 
@@ -5640,6 +5668,10 @@ msgstr "Сплавляет стекловидную эмаль на стекля
 msgctxt "crafts.description"
 msgid "Glues feathers into pictures on a ground, adding to the city's entertainment."
 msgstr "Приклеивает перья в картины на основе, добавляя городу развлечений."
+
+msgctxt "crafts.description"
+msgid "Glues wood and leather into laminated bows."
+msgstr "Склеивает слои дерева и кожи в ламинированные луки."
 
 msgctxt "crafts.description"
 msgid "Gold struck into the heaviest coin of the city, kept for its largest bargains."
@@ -6020,6 +6052,10 @@ msgstr "Отливает яркие [ref:products:spermaceti_candles|свечи]
 msgctxt "crafts.description"
 msgid "Moulds clean beeswax around braided wicks into bright, smokeless candles."
 msgstr "Отливает чистый пчелиный воск вокруг плетёных фитилей в яркие бездымные свечи."
+
+msgctxt "crafts.description"
+msgid "Mounts a steel bow on a stock and fits the trigger."
+msgstr "Насаживает стальной лук на ложе и ставит спуск."
 
 msgctxt "crafts.description"
 msgid "Paints into wet lime plaster on the city's walls, adding to the city's entertainment."
@@ -6470,6 +6506,10 @@ msgid "Book"
 msgstr "Книга"
 
 msgctxt "crafts.name"
+msgid "Bow"
+msgstr "Лук"
+
+msgctxt "crafts.name"
 msgid "Branded Carpet"
 msgstr "Именный ковёр"
 
@@ -6726,6 +6766,10 @@ msgid "Coke Smelting"
 msgstr "Коксовая плавка"
 
 msgctxt "crafts.name"
+msgid "Composite Bow"
+msgstr "Композитный лук"
+
+msgctxt "crafts.name"
 msgid "Confectioner's Sweets"
 msgstr "Сладости кондитера"
 
@@ -6772,6 +6816,10 @@ msgstr "Настойка"
 msgctxt "crafts.name"
 msgid "Court Hearings"
 msgstr "Судебные заседания"
+
+msgctxt "crafts.name"
+msgid "Crossbow"
+msgstr "Арбалет"
 
 msgctxt "crafts.name"
 msgid "Crown Glass"
@@ -8414,10 +8462,6 @@ msgid "Fine Lubricants"
 msgstr "Смазки для точных работ"
 
 msgctxt "product_groups.name"
-msgid "Firearms"
-msgstr "Огнестрельное оружие"
-
-msgctxt "product_groups.name"
 msgid "Fluxes"
 msgstr "Флюсы"
 
@@ -8632,6 +8676,10 @@ msgstr "Вино"
 msgctxt "product_groups.name"
 msgid "Wood for Barrels"
 msgstr "Древесина для бочек"
+
+msgctxt "product_groups.name"
+msgid "Wood for Bows"
+msgstr "Древесина для луков"
 
 msgctxt "product_groups.name"
 msgid "Wool Clothes"
@@ -9122,6 +9170,10 @@ msgid "Tar reaches the surface on its own: bitumen seeps in Mesopotamia, asphalt
 msgstr "Смола сама выходит на поверхность: битум сочится в Месопотамии, асфальт поднимается на Тринидадском озере, хвойные деревья выделяют смолу по всей Евразии и Северной Америке. Люди применяли её как клей и герметик задолго до печей; месопотамские строители скрепляли кирпичи природным битумом.\n\nСбор вытекающей смолы был простым делом; варка удаляла воду и сгущала её в смолу для конопатки лодок. С ростом спроса сборщики перешли к сухой перегонке — нагреву дерева в закрытой яме, чтобы получить смолу и уголь вместе. Источник сместился от трещины к печи, но способы применения остались прежними."
 
 msgctxt "professions.flavor"
+msgid "The bowyer works wood into a spring: the stave is chosen for the straight run of the grain, seasoned, and bent, and the string is twisted far tighter than any rope. Horn, sinew, and glue let a master bend the bow in layers, so the laminated bow throws the arrow farther than the plain one.\n\nThe craft is as old as the hunt and the war alike. The first bows were simple and quick to make, and the composite bow of the steppes was a treasure that passed from father to son. Where the city keeps archers, the bowyer keeps the city."
+msgstr "Лучник работает с деревом как с пружиной: заготовку выбирают по прямизне волокна, сушат и гнут, а тетиву крутят плотнее всякого каната. Рог, сухожилия и клей позволяют мастеру гнуть лук слоями — ламинированный лук бьёт дальше простого.\n\nРемесло это так же старо, как охота и война. Первые луки были просты и быстры в работе, а композитный лук степей был драгоценностью, что переходила от отца к сыну. Где город держит стрелков, там лучник держит город."
+
+msgctxt "professions.flavor"
 msgid "Turning raw hide into stable leather is ancient and widespread: Egyptian and Mesopotamian workshops used vegetable tannins, while peoples of the Americas and the Pacific chewed or smoked skins and used fats and brains. Mineral tanning with alum and chrome came much later.\n\nThe trade was often kept outside town walls because of its smell and foul water. Tanners soaked hides in lime, worked them with bark or salts, then scraped and stretched them. Leather then moved into saddlery, footwear, bookbinding and harness wherever animals were raised."
 msgstr "Превращение сырой шкуры в стойкую кожу — древнее и повсеместное ремесло: египетские и месопотамские мастерские применяли растительные дубители, а народы Америки и Океании разминали или коптили шкуры, используя жир и мозг. Минеральное дубление квасцами и хромом пришло гораздо позже.\n\nРемесло часто выносили за городские стены из-за запаха и грязных стоков. Кожевники вымачивали шкуры в извести, обрабатывали корой или солями, затем соскабливали и растягивали. Кожа шла на сёдла, обувь, переплёты и упряжь там, где разводили животных."
 
@@ -9192,6 +9244,10 @@ msgstr "Лодочный мастер"
 msgctxt "professions.name"
 msgid "Bookbinder"
 msgstr "Переплётчик"
+
+msgctxt "professions.name"
+msgid "Bowyer"
+msgstr "Лучник"
 
 msgctxt "professions.name"
 msgid "Brewer"
@@ -11066,6 +11122,14 @@ msgid "The boiled adhesive of wood and leather."
 msgstr "Варёный клей из дерева и кожи."
 
 msgctxt "resources.description"
+msgid "The bow of carefully chosen timber: light, quick to draw, and deadly from afar."
+msgstr "Лук из отборного дерева: лёгкий, скорый на взводе и губителен издалека."
+
+msgctxt "resources.description"
+msgid "The bow of wood and leather glued in layers: it bends harder and throws the arrow farther than the plain stave."
+msgstr "Лук из дерева и кожи, склеенных слоями: гнётся туже и бьёт дальше простого."
+
+msgctxt "resources.description"
 msgid "The brackish water of a salt spring, boiled down to salt."
 msgstr "Солоноватая вода соляного источника, вывариваемая в соль."
 
@@ -11200,6 +11264,10 @@ msgstr "Кордовская одежда города, подписанная �
 msgctxt "resources.description"
 msgid "The crimson of the cochineal."
 msgstr "Кармин кошенили."
+
+msgctxt "resources.description"
+msgid "The crossbow: a steel bow on a wooden stock, drawn with a lever and loosed with a trigger."
+msgstr "Арбалет: стальной лук на деревянном ложе, взводится рычагом, спускается курком."
 
 msgctxt "resources.description"
 msgid "The cured pod of the tropical orchid."
@@ -11730,6 +11798,10 @@ msgid "The mulberry is a small tree with a broad crown and heart-shaped leaves, 
 msgstr "Шелковица — небольшое дерево с широкой кроной и сердцевидными листьями, и её кора — традиционное сырьё бумажника: прочная наружная кора с мягким внутренним слоем длинных белых волокон, которые можно разбить в тонкую массу. Листья имеют иную славу, ибо это пища шелкопряда, и роща шелковиц служит сразу и червятнику, и бумажному чану.\n\nШелковица китайского происхождения, и кора — древнейший известный бумажный материал: китайцы разбивали её в массу и вычерпывали листы задолго до того, как ремесло было внесено в записи во втором веке, когда кора дерева и отходы станка, тряпки и старые сети были обычным сырьём бумажника. Дерево распространилось на запад вместе с шёлковой торговлей и монахами, достигнув Персии и восточного Средиземноморья, а затем Европы, и лист белой шелковицы стал обычной пищей шелкопряда везде, где разводили шёлк. В Японии бумага из коры шелковицы стала бумагой свитков и раздвижных ширм.\n\nВ городе шелковица стоит в грядах [ref:improvements:plantation|плантации], где она даёт свою кору, плоды и листья для шелкопряда. Кору разбивают в [ref:buildings:paper_workshop|бумажной мастерской] и [ref:buildings:paper_mill|бумажной мельнице] в [ref:products:paper], и листы идут дальше в [ref:buildings:bookbinder_workshop|переплётную мастерскую], где [ref:professions:bookbinder] сшивает их в [ref:products:book]. Та же роща кормит червятник [ref:buildings:silk_maker_house|дома шелкопряда]."
 
 msgctxt "resources.description"
+msgid "The mulberry is the tough, elastic wood of the warm plains, fine in the grain and fond of the lathe, though the tree is better known for the leaves it feeds to the silkworm. It bends without complaint and springs back without memory of the bend, and the bowyers of Asia have long taken it for the staves of their bows.\n\nIn the town the mulberry is raised at the [ref:improvements:plantation|plantation], and its timber goes to the [ref:buildings:bowyer_house|bowyer's house] for the [ref:products:bow|bow] and the [ref:products:composite_bow|composite bow]."
+msgstr "Тутовник — твёрдая и упругая древесина тёплых равнин, с тонким волокном и послушная токарю, хотя известнее это дерево листьями, которыми кормят шелкопряда. Он гнётся безропотно и возвращается вспять без памяти о сгибе, и лучники Азии издавна берут его на заготовки своих луков.\n\nВ городе тутовник разводят на [ref:improvements:plantation|плантации], а его древесина идёт в [ref:buildings:bowyer_house|дом лучника] на [ref:products:bow|луки] и [ref:products:composite_bow|композитные луки]."
+
+msgctxt "resources.description"
 msgid "The mulberry of the warm plains, the leaf tree of the silkworm."
 msgstr "Шелковица тёплых равнин — лиственное дерево шелкопряда."
 
@@ -12214,6 +12286,14 @@ msgid "The yellow dye of the sumac leaf."
 msgstr "Жёлтый краситель листа сумаха."
 
 msgctxt "resources.description"
+msgid "The yew is the bow wood of all Europe: the pale sapwood stretches, the red heartwood squeezes, and a stave cut along the line between them throws an arrow farther and straighter than any other timber of the temperate north. The tree grows slow and crooked and hollow with age, and a clean stave is worth years of waiting; where the yew is scarce the bowyers make do with chestnut.\n\nIn the town the yew is cut at the [ref:improvements:lumberjack_hut|woodcutter's camp], and its timber goes to the [ref:buildings:bowyer_house|bowyer's house] for the [ref:products:bow|bow], and to the [ref:buildings:cooper_house|cooper's house] as well, since the close grain of the yew holds against the wet like the best oak."
+msgstr "Тис — луковая древесина всей Европы: светлая заболонь тянется, красное ядро сжимается, и заготовка, распиленная по границе между ними, бьёт стрелу дальше и ровнее всякого другого дерева умеренного севера. Растёт тис медленно и криво, с годами становится пустотелым, и чистая заготовка стоит многолетнего ожидания; где тиса мало, лучники обходятся каштаном.\n\nВ городе тис рубят на [ref:improvements:lumberjack_hut|лесоповале], а его древесина идёт в [ref:buildings:bowyer_house|дом лучника] на [ref:products:bow|луки] и в [ref:buildings:cooper_house|дом бондаря] — плотное волокно тиса держит воду не хуже дуба."
+
+msgctxt "resources.description"
+msgid "The yew of the temperate hills, the slow bow wood of the old world."
+msgstr "Тис умеренных холмов, медленное луковое дерево старого света."
+
+msgctxt "resources.description"
 msgid "The zinc ore that with copper gives brass."
 msgstr "Цинковая руда, которая с медью даёт латунь."
 
@@ -12560,6 +12640,10 @@ msgstr "Бура"
 msgctxt "resources.name"
 msgid "Boswellia"
 msgstr "Босвеллия"
+
+msgctxt "resources.name"
+msgid "Bow"
+msgstr "Лук"
 
 msgctxt "resources.name"
 msgid "Brandy"
@@ -12938,6 +13022,10 @@ msgid "Commiphora"
 msgstr "Коммифора"
 
 msgctxt "resources.name"
+msgid "Composite Bow"
+msgstr "Композитный лук"
+
+msgctxt "resources.name"
 msgid "Construction Work"
 msgstr "Строительные работы"
 
@@ -13012,6 +13100,10 @@ msgstr "Вигна"
 msgctxt "resources.name"
 msgid "Craft Education"
 msgstr "Ремесленное образование"
+
+msgctxt "resources.name"
+msgid "Crossbow"
+msgstr "Арбалет"
 
 msgctxt "resources.name"
 msgid "Crown Glass"
@@ -13644,6 +13736,10 @@ msgstr "Кора тутовника"
 msgctxt "resources.name"
 msgid "Mulberry Tree"
 msgstr "Тутовое дерево"
+
+msgctxt "resources.name"
+msgid "Mulberry Wood"
+msgstr "Древесина тутовника"
 
 msgctxt "resources.name"
 msgid "Murex"
@@ -14608,6 +14704,14 @@ msgstr "Листья йерба мате"
 msgctxt "resources.name"
 msgid "Yerba mate"
 msgstr "Йерба мате"
+
+msgctxt "resources.name"
+msgid "Yew Tree"
+msgstr "Тис"
+
+msgctxt "resources.name"
+msgid "Yew Wood"
+msgstr "Древесина тиса"
 
 msgctxt "resources.name"
 msgid "Yucca"
