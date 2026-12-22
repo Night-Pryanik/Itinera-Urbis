@@ -1,11 +1,9 @@
-# Headless test of the third step of the medicine branch — the "Natural Philosophy"
-# technology, the deliberate stub of the branch:
+# Headless test of the "Natural Philosophy" technology of the medicine branch:
 #   godot --headless --path . --script res://tests/test_natural_philosophy.gd
 #
 # The natural philosophy stands on the pharmacopoeia alone: the study of nature grows
-# from the written knowledge of its remedies. For now it unlocks nothing — it is a
-# placeholder for the fundamental science of the physical, biological and chemical
-# branches to come, and the test guards exactly that emptiness.
+# from the written knowledge of its remedies. The test covers the contract of the
+# technology itself; its effects are tested where they are implemented.
 extends SceneTree
 
 # Without the watchdog a broken coroutine inside _run() looks like a silent hang.
@@ -47,11 +45,7 @@ func _run() -> void:
         _check(group.size() == 1 and str(group[0]) == "pharmacopoeia",
                 "the natural philosophy must require the pharmacopoeia alone")
 
-    # --- 2. The stub: no effect yet ---
-    _check(Array(tech.get("unlock_effects", [])).is_empty(),
-            "the stub must unlock nothing yet")
-
-    # --- 3. The icon ---
+    # --- 2. The icon ---
     var icons = get_root().get_node("IconRegistry")
     _check(icons.get_texture("natural_philosophy.png") != null,
             "the natural philosophy icon must load")
