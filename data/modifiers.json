@@ -284,6 +284,25 @@
         "name": "Woodcutter's camp: +20% production only where fresh water is available",
         "requires_water": true,
         "profession_production_multiplier": { "lumberjack": 1.2 }
+      },
+      // The biology of the living plant and the living animal: the improved
+      // selection of the seed and the sire raises every agricultural trade at once.
+      // One entry per profession reaches every field, fold and garden the trade
+      // works, on the map and in the city.
+      {
+        "tech_id": "biology",
+        "icon": "production_bonus.png",
+        "name": "Agricultural workers: +10% production",
+        "profession_production_multiplier": {
+          "farmer": 1.1,
+          "herder": 1.1,
+          "stockman": 1.1,
+          "swineherd": 1.1,
+          "vinedresser": 1.1,
+          "planter": 1.1,
+          "gardener": 1.1,
+          "beekeeper": 1.1
+        }
       }
     ],
     "terrain_modifiers": [
