@@ -38,7 +38,13 @@ var _cases_planned := 0
 var _cases_done := 0
 
 func _initialize() -> void:
-    WATCHDOG.arm(self)
+    # The default 120 s of the watchdog was armed when the longest test took about
+    # ten seconds. This case raises the real MainMap scene some nine times, each
+    # with a fresh random map, and the full suite runs its tests in parallel — on
+    # a loaded runner the wall time crosses 120 s and the watchdog used to kill a
+    # perfectly healthy run. Five minutes keeps the margin honest without hiding
+    # a real hang: the runner derives its own per-test kill limit from this one.
+    WATCHDOG.arm(self, 300.0)
     _run()
 
 func _run() -> void:
