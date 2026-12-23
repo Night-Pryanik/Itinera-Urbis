@@ -34,7 +34,7 @@ const SEARCH_POPUP_GAP: float = 2.0
 # --- The focusing of a technology from the search ---
 # The tree glides to the found technology instead of jumping, and a pulsing ring
 # around its button shows where it landed.
-const FOCUS_SCROLL_DURATION: float = 0.35
+const FOCUS_SCROLL_DURATION: float = 0.65
 const FOCUS_PULSE_DURATION: float = 1.1
 const FOCUS_PULSE_PERIOD: float = 0.55
 const FOCUS_PULSE_GROW: float = 22.0 # how far the ring expands beyond the button, layout px
@@ -114,7 +114,7 @@ var _touches: Dictionary = {} # index -> position in the viewport
 var _pinching: bool = false
 var _pinch_start_distance: float = 1.0
 var _pinch_start_zoom: float = 1.0
-var _pinch_ended_msec: int = -PINCH_RELEASE_GRACE_MSEC
+var _pinch_ended_msec: int = - PINCH_RELEASE_GRACE_MSEC
 # The size of the tree at the zoom it is built for (without the scale of the animation).
 var _layout_size: Vector2 = Vector2.ZERO
 
@@ -229,7 +229,7 @@ var _related_techs: Dictionary = {} # tech_id -> bool, the related technologies 
 # GameData.eras: built once and invalidated when the static data changes. They turn
 # _get_tech_data(), _get_era_name() and _tech_exists() from linear scans into O(1) lookups.
 var _tech_by_id: Dictionary = {} # tech_id -> tech data
-var _era_by_id: Dictionary = {}  # era_id -> era data
+var _era_by_id: Dictionary = {} # era_id -> era data
 var _tech_index_valid: bool = false
 
 # --- The rebuild of the tree ---
@@ -2001,7 +2001,7 @@ func _create_tech_button(tech_data: Dictionary) -> Button:
     progress.anchor_right = 1.0
     progress.anchor_top = 1.0
     progress.anchor_bottom = 1.0
-    progress.offset_top = -round(PROGRESS_HEIGHT * _zoom)
+    progress.offset_top = - round(PROGRESS_HEIGHT * _zoom)
     progress.offset_bottom = 0
     progress.show_percentage = false
     progress.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2041,9 +2041,9 @@ func _add_unlock_icons(btn: Button, tech_id: String):
     strip.anchor_top = 1.0
     strip.anchor_bottom = 1.0
     strip.offset_left = UNLOCK_ICONS_LEFT
-    strip.offset_right = -round(BUTTON_PADDING_H * _zoom)
-    strip.offset_top = -(UNLOCK_ICON_SIZE + UNLOCK_ICONS_MARGIN)
-    strip.offset_bottom = -UNLOCK_ICONS_MARGIN
+    strip.offset_right = - round(BUTTON_PADDING_H * _zoom)
+    strip.offset_top = - (UNLOCK_ICON_SIZE + UNLOCK_ICONS_MARGIN)
+    strip.offset_bottom = - UNLOCK_ICONS_MARGIN
     strip.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
     strip.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
     # PASS, so that a click on the row still reaches the button and starts the research.
@@ -2117,7 +2117,7 @@ func _add_unlock_arrows(btn: Button, strip: ScrollContainer, row: HBoxContainer)
         arrow.anchor_right = arrow.anchor_left
         arrow.anchor_top = 1.0
         arrow.anchor_bottom = 1.0
-        arrow.offset_top = -((UNLOCK_ICON_SIZE + UNLOCK_ARROW_SIZE) * 0.5 + UNLOCK_ICONS_MARGIN)
+        arrow.offset_top = - ((UNLOCK_ICON_SIZE + UNLOCK_ARROW_SIZE) * 0.5 + UNLOCK_ICONS_MARGIN)
         arrow.offset_bottom = arrow.offset_top + UNLOCK_ARROW_SIZE
         # The arrow is centred in the end slot of the row, where an icon would otherwise stand.
         var slot_padding := int((UNLOCK_ROW_SLOT - UNLOCK_ARROW_SIZE) * 0.5)
@@ -2125,7 +2125,7 @@ func _add_unlock_arrows(btn: Button, strip: ScrollContainer, row: HBoxContainer)
             arrow.offset_left = UNLOCK_ICONS_LEFT + slot_padding
             arrow.offset_right = arrow.offset_left + UNLOCK_ARROW_SIZE
         else:
-            arrow.offset_right = -(round(BUTTON_PADDING_H * _zoom) + slot_padding)
+            arrow.offset_right = - (round(BUTTON_PADDING_H * _zoom) + slot_padding)
             arrow.offset_left = arrow.offset_right - UNLOCK_ARROW_SIZE
         # STOP: the arrow scrolls the row, it must not start the research of the technology.
         arrow.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -2248,7 +2248,7 @@ func _refresh_unlock_arrows(btn: Button, strip: ScrollContainer, row: HBoxContai
     # The strip gives up the slots the arrows stand in, so the icons scroll past a free
     # gutter instead of sliding under a button.
     strip.offset_left = UNLOCK_ICONS_LEFT + (UNLOCK_ROW_SLOT if arrows[0] else 0)
-    strip.offset_right = -(round(BUTTON_PADDING_H * _zoom) + (UNLOCK_ROW_SLOT if arrows[1] else 0.0))
+    strip.offset_right = - (round(BUTTON_PADDING_H * _zoom) + (UNLOCK_ROW_SLOT if arrows[1] else 0.0))
     var left_arrow := btn.get_node_or_null("UnlockArrowLeft")
     var right_arrow := btn.get_node_or_null("UnlockArrowRight")
     if left_arrow != null:
@@ -2473,7 +2473,7 @@ func _attach_tech_tooltip(btn: Button, tech_id: String) -> void:
     carrier.mouse_entered.connect(_on_tech_tooltip_mouse_entered.bind(tech_id))
     carrier.mouse_exited.connect(_on_tech_tooltip_mouse_exited.bind(tech_id))
     if btn.get_node_or_null("UnlockIconsScroll") != null:
-        carrier.offset_bottom = -(UNLOCK_ICON_SIZE + UNLOCK_ICONS_MARGIN)
+        carrier.offset_bottom = - (UNLOCK_ICON_SIZE + UNLOCK_ICONS_MARGIN)
 
 func _update_tech_tooltip(_btn: Button, tech_id: String) -> void:
     if tech_tooltip_panel.visible and _tech_tooltip_id == tech_id:
