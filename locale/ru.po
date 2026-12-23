@@ -8400,6 +8400,10 @@ msgid "Lumberjack: +10% production"
 msgstr "Лесоруб: +10% к производству"
 
 msgctxt "modifiers.tech_modifiers.name"
+msgid "Microbiology: -30% health drain from crowding"
+msgstr "Микробиология: −30% к расходу здоровья от тесноты"
+
+msgctxt "modifiers.tech_modifiers.name"
 msgid "Miner, quarryman, builder: +10% production"
 msgstr "Шахтёр, каменотёс, строитель: +10% к производству"
 
@@ -15508,6 +15512,10 @@ msgid "Tax income: +10%.\nInternal-market trade income: +10%.\nExternal-market t
 msgstr "Налоговый доход: +10%.\nДоход от торговли на внутреннем рынке: +10%.\nДоход от торговли на внешнем рынке: +10%."
 
 msgctxt "technologies.description"
+msgid "The knowledge of contagion cuts the excess health drain of city crowding by 30%: a large city keeps the health dynamics of a smaller one."
+msgstr "Знание о заразе сокращает избыточный расход здоровья от тесноты города на 30%: большой город сохраняет расход здоровья малого."
+
+msgctxt "technologies.description"
 msgid "The knowledge that opens the way to markets beyond the known world."
 msgstr "Знание, открывающее путь к рынкам за пределами известного мира."
 
@@ -15946,6 +15954,10 @@ msgstr "На озёрах высокогорий огородники подни
 msgctxt "technologies.flavor"
 msgid "Parchment became an important carrier of information in the ancient world."
 msgstr "Пергамент стал важным носителем информации в древнем мире."
+
+msgctxt "technologies.flavor"
+msgid "Pasteur bent the necks of his flasks and showed that life does not spring from broth by itself; Koch grew his colonies on a clear slab of jelly and matched a single rod to a single disease. The microscope that had opened the small world made it legible: the fevers that emptied streets had carriers one could name, and a city that knew its enemy could keep its drains, its wells and its crowds under a stricter rule. The crowding of a great city no longer had to be paid for in the health of its people."
+msgstr "Пастер изогнул горлышки колб и показал, что жизнь не зарождается в бульоне сама собой; Кох вырастил колонии на прозрачной пластинке студня и связал одну палочку с одной болезнью. Микроскоп, открывший малый мир, сделал его читаемым: у лихорадок, опустошавших улицы, нашлись переносчики, которых можно назвать, и город, знающий своего врага, смог держать сточные воды, колодцы и толпы под более строгим надзором. Теснота большого города больше не обязана оплачиваться здоровьем его жителей."
 
 msgctxt "technologies.flavor"
 msgid "Patrons who support artists and performers turn crafts into public entertainment. Where money has a standard measure, a wealthy city can keep theaters, odeons and artists' workshops running, letting the arts flourish."
@@ -16414,6 +16426,10 @@ msgstr "Медицина"
 msgctxt "technologies.name"
 msgid "Metallurgy"
 msgstr "Металлургия"
+
+msgctxt "technologies.name"
+msgid "Microbiology"
+msgstr "Микробиология"
 
 msgctxt "technologies.name"
 msgid "Microscopy"
