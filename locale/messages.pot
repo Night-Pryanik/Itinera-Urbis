@@ -8382,6 +8382,10 @@ msgid "Construction: -10% labor cost"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
+msgid "Epidemiology: -30% health drain from crowding"
+msgstr ""
+
+msgctxt "modifiers.tech_modifiers.name"
 msgid "External-market trade income: +10%"
 msgstr ""
 
@@ -8418,7 +8422,7 @@ msgid "Lumberjack: +10% production"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
-msgid "Microbiology: -30% health drain from crowding"
+msgid "Microbiology: deeper thresholds of illness and epidemic"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
@@ -15566,6 +15570,10 @@ msgid "Enables water-powered upgrades for the [ref:buildings:paper_workshop] and
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Germ theory names the agents of disease and remedies are found against them, so the illness runs a milder course and the thresholds of sickness deepen: poor health spans a deficit of −1 to −7, widespread illness −8 to −14, and the epidemic begins only at −15 and below."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Orientation by the stars lets scholars work 15% faster."
 msgstr ""
 
@@ -15594,15 +15602,15 @@ msgid "Tax income: +10%.\nInternal-market trade income: +10%.\nExternal-market t
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "The knowledge of contagion cuts the excess health drain of city crowding by 30%: a large city keeps the health dynamics of a smaller one."
-msgstr ""
-
-msgctxt "technologies.description"
 msgid "The knowledge that opens the way to markets beyond the known world."
 msgstr ""
 
 msgctxt "technologies.description"
 msgid "The master of the [ref:buildings:mint] now tests the metal as well as strikes it: +50% to the seigniorage of the coins.\nConsumes precision instruments."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "The science of epidemics shows that contagion thickens in the crowd; by order of the city its people keep their distance, and the excess health drain of crowding is cut by 30%: a large city keeps the health dynamics of a smaller one."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -15998,6 +16006,10 @@ msgid "Iron with a little carbon is another metal. Charcoal driven into a hot bl
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "John Snow marked the dead of Soho on a street map and took the handle off the Broad Street pump; William Farr counted the fevers of London and traced them to the density of its quarters. The quarantine had learned to close the gates, microbiology had named the carrier, medicine had tended the sick — epidemiology read the road of the disease through the crowd and gave the simple answer: contagion thrives where people press together. By order of the city its people kept their distance, and the crowding of a great city no longer had to be paid for in the health of its people."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "Knowledge kept on one shelf dies with the man who read it. Teaching makes it survive: a master reads aloud, pupils copy, question and correct, and the next generation begins where the last one stopped. Academies in China, madrasas, monastery schools and houses of learning in Africa and India kept that same cycle in their own way. A university is what a scriptorium becomes when copying gives way to teaching."
 msgstr ""
 
@@ -16042,7 +16054,7 @@ msgid "Parchment became an important carrier of information in the ancient world
 msgstr ""
 
 msgctxt "technologies.flavor"
-msgid "Pasteur bent the necks of his flasks and showed that life does not spring from broth by itself; Koch grew his colonies on a clear slab of jelly and matched a single rod to a single disease. The microscope that had opened the small world made it legible: the fevers that emptied streets had carriers one could name, and a city that knew its enemy could keep its drains, its wells and its crowds under a stricter rule. The crowding of a great city no longer had to be paid for in the health of its people."
+msgid "Pasteur bent the necks of his flasks and showed that life does not spring from broth by itself; Koch grew his colonies on a clear slab of jelly and matched a single rod to a single disease. The fevers that emptied streets stood named at last, and against a named enemy remedies could be found. A people that knew what it was fighting sickened more rarely and bore the illness more lightly: the city could stand longer in the mild degrees of sickness and reached the grave ones later."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -16415,6 +16427,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Emporia"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Epidemiology"
 msgstr ""
 
 msgctxt "technologies.name"

@@ -8380,6 +8380,10 @@ msgid "Construction: -10% labor cost"
 msgstr "Строительство: -10% к затратам труда"
 
 msgctxt "modifiers.tech_modifiers.name"
+msgid "Epidemiology: -30% health drain from crowding"
+msgstr "Эпидемиология: −30% к расходу здоровья от тесноты"
+
+msgctxt "modifiers.tech_modifiers.name"
 msgid "External-market trade income: +10%"
 msgstr "Доход от торговли на внешнем рынке: +10%"
 
@@ -8416,8 +8420,8 @@ msgid "Lumberjack: +10% production"
 msgstr "Лесоруб: +10% к производству"
 
 msgctxt "modifiers.tech_modifiers.name"
-msgid "Microbiology: -30% health drain from crowding"
-msgstr "Микробиология: −30% к расходу здоровья от тесноты"
+msgid "Microbiology: deeper thresholds of illness and epidemic"
+msgstr "Микробиология: пороги болезни и эпидемии глубже"
 
 msgctxt "modifiers.tech_modifiers.name"
 msgid "Miner, quarryman, builder: +10% production"
@@ -15564,6 +15568,10 @@ msgid "Enables water-powered upgrades for the [ref:buildings:paper_workshop] and
 msgstr "Включает водяные улучшения для [ref:buildings:paper_workshop|бумажной мастерской] и [ref:buildings:forge|кузницы]. +25% к производству для [ref:improvements:mine|шахт], [ref:improvements:quarry|каменоломен], [ref:buildings:bloomery|сыродутных печей] и [ref:buildings:smelter|плавилен] только там, где есть пресная вода."
 
 msgctxt "technologies.description"
+msgid "Germ theory names the agents of disease and remedies are found against them, so the illness runs a milder course and the thresholds of sickness deepen: poor health spans a deficit of −1 to −7, widespread illness −8 to −14, and the epidemic begins only at −15 and below."
+msgstr "Теория микробов называет возбудителей болезни, и найденные против них средства делают недуг легче, а пороги болезни углубляются: слабое здоровье длится при дефиците от −1 до −7, повальная болезнь — от −8 до −14, а эпидемия начинается лишь с −15 и ниже."
+
+msgctxt "technologies.description"
 msgid "Orientation by the stars lets scholars work 15% faster."
 msgstr "Ориентирование по звёздам позволяет учёным работать на 15% быстрее."
 
@@ -15592,16 +15600,16 @@ msgid "Tax income: +10%.\nInternal-market trade income: +10%.\nExternal-market t
 msgstr "Налоговый доход: +10%.\nДоход от торговли на внутреннем рынке: +10%.\nДоход от торговли на внешнем рынке: +10%."
 
 msgctxt "technologies.description"
-msgid "The knowledge of contagion cuts the excess health drain of city crowding by 30%: a large city keeps the health dynamics of a smaller one."
-msgstr "Знание о заразе сокращает избыточный расход здоровья от тесноты города на 30%: большой город сохраняет расход здоровья малого."
-
-msgctxt "technologies.description"
 msgid "The knowledge that opens the way to markets beyond the known world."
 msgstr "Знание, открывающее путь к рынкам за пределами известного мира."
 
 msgctxt "technologies.description"
 msgid "The master of the [ref:buildings:mint] now tests the metal as well as strikes it: +50% to the seigniorage of the coins.\nConsumes precision instruments."
 msgstr "Мастер [ref:buildings:mint|монетного двора] теперь не только чеканит, но и испытывает металл: +50% к сеньоражу монет.\nРасходует точные инструменты."
+
+msgctxt "technologies.description"
+msgid "The science of epidemics shows that contagion thickens in the crowd; by order of the city its people keep their distance, and the excess health drain of crowding is cut by 30%: a large city keeps the health dynamics of a smaller one."
+msgstr "Наука об эпидемиях показывает, что зараза густеет в толпе; по распоряжению города жители держат расстояние, и избыточный расход здоровья от тесноты срезается на 30%: большой город сохраняет расход здоровья малого."
 
 msgctxt "technologies.description"
 msgid "The study of nature itself: what things are made of, how they move and why they change."
@@ -15996,6 +16004,10 @@ msgid "Iron with a little carbon is another metal. Charcoal driven into a hot bl
 msgstr "Железо с малой долей углерода — уже другой металл. Уголь, вогнанный в раскалённую крицу, и флюс, что держит плав чистым, дают кузнецу лезвие, которое держит заточку, и клинок, который не гнётся."
 
 msgctxt "technologies.flavor"
+msgid "John Snow marked the dead of Soho on a street map and took the handle off the Broad Street pump; William Farr counted the fevers of London and traced them to the density of its quarters. The quarantine had learned to close the gates, microbiology had named the carrier, medicine had tended the sick — epidemiology read the road of the disease through the crowd and gave the simple answer: contagion thrives where people press together. By order of the city its people kept their distance, and the crowding of a great city no longer had to be paid for in the health of its people."
+msgstr "Джон Сноу отметил умерших Сохо на уличной карте и снял рукоять с насоса на Брод-стрит; Уильям Фарр считал лондонские лихорадки и вывел их из плотности кварталов. Карантин умел закрывать ворота, микробиология называла переносчика, медицина ходила за больными — эпидемиология прочла дорогу болезни сквозь толпу и дала простой ответ: зараза густеет там, где люди жмутся друг к другу. По распоряжению города жители держали расстояние — и теснота большого города больше не обязана оплачиваться здоровьем его жителей."
+
+msgctxt "technologies.flavor"
 msgid "Knowledge kept on one shelf dies with the man who read it. Teaching makes it survive: a master reads aloud, pupils copy, question and correct, and the next generation begins where the last one stopped. Academies in China, madrasas, monastery schools and houses of learning in Africa and India kept that same cycle in their own way. A university is what a scriptorium becomes when copying gives way to teaching."
 msgstr "Знание, что хранится на одной полке, умирает вместе с тем, кто его читал. Обучение сохраняет его: наставник читает вслух, ученики списывают, спорят и исправляют, а следующее поколение начинает там, где остановилось прежнее. Академии в Китае, медресе, монастырские школы и дома обучения в Африке и Индии вели этот же круг по-своему. Университет — то, чем становится скрипторий, когда переписывание уступает место обучению."
 
@@ -16040,8 +16052,8 @@ msgid "Parchment became an important carrier of information in the ancient world
 msgstr "Пергамент стал важным носителем информации в древнем мире."
 
 msgctxt "technologies.flavor"
-msgid "Pasteur bent the necks of his flasks and showed that life does not spring from broth by itself; Koch grew his colonies on a clear slab of jelly and matched a single rod to a single disease. The microscope that had opened the small world made it legible: the fevers that emptied streets had carriers one could name, and a city that knew its enemy could keep its drains, its wells and its crowds under a stricter rule. The crowding of a great city no longer had to be paid for in the health of its people."
-msgstr "Пастер изогнул горлышки колб и показал, что жизнь не зарождается в бульоне сама собой; Кох вырастил колонии на прозрачной пластинке студня и связал одну палочку с одной болезнью. Микроскоп, открывший малый мир, сделал его читаемым: у лихорадок, опустошавших улицы, нашлись переносчики, которых можно назвать, и город, знающий своего врага, смог держать сточные воды, колодцы и толпы под более строгим надзором. Теснота большого города больше не обязана оплачиваться здоровьем его жителей."
+msgid "Pasteur bent the necks of his flasks and showed that life does not spring from broth by itself; Koch grew his colonies on a clear slab of jelly and matched a single rod to a single disease. The fevers that emptied streets stood named at last, and against a named enemy remedies could be found. A people that knew what it was fighting sickened more rarely and bore the illness more lightly: the city could stand longer in the mild degrees of sickness and reached the grave ones later."
+msgstr "Пастер изогнул горлышки колб и показал, что жизнь не зарождается в бульоне сама собой; Кох вырастил колонии на прозрачной пластинке студня и связал одну палочку с одной болезнью. Лихорадки, опустошавшие улицы, наконец получили имена — а против названного врага нашлись и средства. Народ, знающий, с чем он воюет, болел реже и переносил болезнь легче: город дольше держался в лёгких степенях нездоровья и доходил до тяжёлых позже."
 
 msgctxt "technologies.flavor"
 msgid "Patrons who support artists and performers turn crafts into public entertainment. Where money has a standard measure, a wealthy city can keep theaters, odeons and artists' workshops running, letting the arts flourish."
@@ -16414,6 +16426,10 @@ msgstr "Красильное дело"
 msgctxt "technologies.name"
 msgid "Emporia"
 msgstr "Эмпории"
+
+msgctxt "technologies.name"
+msgid "Epidemiology"
+msgstr "Эпидемиология"
 
 msgctxt "technologies.name"
 msgid "Farming"

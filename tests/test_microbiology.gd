@@ -1,11 +1,13 @@
 # Headless regression test for the microbiology technology and its health effect.
 #
-# Microbiology, the child of microscopy, carries the germ theory of disease: the
-# knowledge of contagion cuts the excess health drain of the city's crowding by
-# thirty percent through the tech modifier target "health_crowding". That target
-# existed as a tested mechanism long before any technology carried it. This test
-# pins the technology that finally does: its gate, the shape of its record, and
-# the effect on the crowding relief, the multiplier and the expense of the city.
+# Microbiology, the child of microscopy, carries the germ theory of disease: with
+# the agents of contagion named and remedies found against them the illness runs a
+# milder course — the thresholds of the city's sickness move deeper. Poor health
+# spans the deficit of −1..−7, the widespread illness −8..−14, and the epidemic
+# begins only at −15 and below (the plain thresholds are −1, −5 and −10). The
+# epidemic itself always remains reachable. This test pins the technology, the
+# shape of its record, and the thresholds, the tiers, the penalties and the death
+# rate of a real city.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -41,64 +43,94 @@ func _test_technology(gd: Node) -> void:
     _check(str(tech.get("icon", "")) == "microbiology.png", "microbiology names its icon")
     _check(root.get_node("IconRegistry").get_texture("microbiology.png") != null,
         "the microbiology icon loads")
-    _check("crowding" in str(tech.get("description", "")),
-        "the description announces the crowding effect")
+    _check("threshold" in str(tech.get("description", "")),
+        "the description announces the deepened thresholds")
 
 func _test_record(gd: Node) -> void:
-    var record := _crowding_record(gd, "microbiology")
-    _check(not record.is_empty(), "microbiology carries a health crowding record")
+    var record := _threshold_record(gd, "microbiology")
+    _check(not record.is_empty(), "microbiology carries a tier threshold record")
     if record.is_empty():
         return
     _check(str(record.get("icon", "")) == "health.png", "the record names the health icon")
     _check(str(record.get("name", "")) != "", "the record names its effect for the tech tree")
     var mods: Array = record.get("modifiers", [])
-    _check(mods.size() == 1, "the record carries one modifier")
-    if mods.size() != 1:
+    _check(mods.size() == 2, "the record carries two modifiers")
+    if mods.size() != 2:
         return
-    _check(str(mods[0].get("target", "")) == "health_crowding",
-        "the modifier targets the health crowding")
-    _check(str(mods[0].get("type", "")) == "percent", "the modifier is a percentage")
-    _check(float(mods[0].get("value", 0)) == -30.0,
-        "the modifier cuts the excess by thirty percent")
+    var seen := {}
+    for mod in mods:
+        seen[str(mod.get("target", ""))] = float(mod.get("value", 0.0))
+    _check(seen.has("health_tier2_threshold")
+        and is_equal_approx(float(seen.get("health_tier2_threshold", 0.0)), -8.0),
+        "the illness threshold deepens to −8")
+    _check(seen.has("health_tier3_threshold")
+        and is_equal_approx(float(seen.get("health_tier3_threshold", 0.0)), -15.0),
+        "the epidemic threshold deepens to −15")
 
 func _test_effect(city: Node) -> void:
-    # A new city knows farming and herbalism — neither of them eases the crowding.
-    city.total_population = 20
-    _check(is_equal_approx(city.get_health_crowding_relief(), 1.0),
-        "without microbiology the full crowding excess applies")
-    _check(is_equal_approx(city.get_health_crowding_multiplier(), pow(2.0, 0.35)),
-        "without microbiology the drain of twenty citizens carries the full excess")
+    # Ten citizens balance the base care exactly, so health_worker_income is the dial
+    # of the balance: the dynamics of the city is the worker income alone.
+    city.total_population = 10
+    city.health_worker_income = 0.0
+    _check(is_equal_approx(city.get_health_balance(), 0.0), "the sample starts balanced")
+
+    # The plain thresholds of a new city: −5 and −10.
+    var plain: Vector2 = city.get_health_tier_thresholds()
+    _check(is_equal_approx(plain.x, -5.0) and is_equal_approx(plain.y, -10.0),
+        "without the technology the plain thresholds of −5 and −10 hold")
+    city.health_worker_income = -6.0
+    _check(city.health_tier() == 2, "a deficit of −6 is the widespread illness by default")
+    city.health_worker_income = -12.0
+    _check(city.health_tier() == 3, "a deficit of −12 is the epidemic by default")
 
     city.unlocked_technologies.append("microbiology")
-    _check(is_equal_approx(city.get_health_crowding_relief(), 0.7),
-        "microbiology cuts the crowding excess by thirty percent")
-    _check(is_equal_approx(city.get_health_crowding_multiplier(),
-        1.0 + (pow(2.0, 0.35) - 1.0) * 0.7),
-        "the knowledge of contagion relieves the crowded drain")
-    _check(is_equal_approx(city.get_health_population_expense(),
-        20.0 * (1.0 + (pow(2.0, 0.35) - 1.0) * 0.7)),
-        "the relief shows in the health the citizens write off")
+    var deepened: Vector2 = city.get_health_tier_thresholds()
+    _check(is_equal_approx(deepened.x, -8.0) and is_equal_approx(deepened.y, -15.0),
+        "microbiology deepens the thresholds to −8 and −15")
 
-    # The linear part of the drain is never touched, so a small city drains its
-    # health exactly as before — and the epidemic tiers lie elsewhere.
-    city.total_population = 5
-    _check(is_equal_approx(city.get_health_crowding_multiplier(), 1.0),
-        "a small city stays linear with microbiology as well")
-    _check(is_equal_approx(city.get_health_population_expense(), 5.0),
-        "the linear drain per citizen stays untouched")
+    city.health_worker_income = -6.0
+    _check(city.health_tier() == 1, "with microbiology a deficit of −6 is only poor health")
+    city.health_worker_income = -8.0
+    _check(city.health_tier() == 2, "the widespread illness begins at −8, not before")
+    city.health_worker_income = -12.0
+    _check(city.health_tier() == 2,
+        "with microbiology a deficit of −12 is the widespread illness, not the epidemic")
+    _check(is_equal_approx(city.get_health_production_multiplier(), 0.75),
+        "the penalties of the tier follow the deepened thresholds")
+    city.health_worker_income = -14.0
+    _check(city.health_tier() == 2, "the epidemic does not begin before −15")
+    city.health_worker_income = -15.0
+    _check(city.health_tier() == 3,
+        "the epidemic begins at −15 — it always remains reachable")
+    city.health_worker_income = -16.0
+    _check(city.health_tier() == 3, "the epidemic holds below −15 as well")
+
+    # The boundary of the poor health stays where it was.
+    city.health_worker_income = -1.0
+    _check(city.health_tier() == 1, "poor health still begins at −1")
+    city.health_worker_income = 0.0
+    _check(city.health_tier() == 0, "a balanced city carries no tier")
+
+    # The death rate begins slowly at the deepened edge, as it did at the plain one.
+    city.health_worker_income = -15.0
+    _check(is_equal_approx(city.health_death_rate(), 0.2),
+        "the epidemic at its deepened edge kills at the base rate")
+    city.health_worker_income = -16.0
+    _check(is_equal_approx(city.health_death_rate(), 0.3),
+        "each point below the deepened edge raises the death rate")
 
     city.unlocked_technologies.erase("microbiology")
-    city.total_population = 20
-    _check(is_equal_approx(city.get_health_crowding_relief(), 1.0),
-        "without the technology the full excess returns")
+    city.health_worker_income = -6.0
+    _check(city.health_tier() == 2, "without the technology the plain thresholds return")
+    city.health_worker_income = 0.0
 
-func _crowding_record(gd: Node, tech_id: String) -> Dictionary:
+func _threshold_record(gd: Node, tech_id: String) -> Dictionary:
     var records: Array = gd.modifiers.get("tech_modifiers", [])
     for record in records:
         if str(record.get("tech_id", "")) != tech_id:
             continue
         for mod in record.get("modifiers", []):
-            if str(mod.get("target", "")) == "health_crowding":
+            if str(mod.get("target", "")) == "health_tier2_threshold":
                 return record
     return {}
 

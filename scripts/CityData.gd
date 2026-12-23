@@ -698,15 +698,39 @@ func get_health_crowding_relief() -> float:
 func get_health_balance() -> float:
     return snappedf(get_health_income() - get_health_expense(), 0.000001)
 
-# The tier of the health deficit, by the depth of the negative dynamics:
-# −1..−4 → 1, −5..−9 → 2, −10 and below → 3 (the epidemic).
+# The tier of the health deficit, by the depth of the negative dynamics. The plain
+# thresholds are −1, −5 and −10: the tier 1 spans −1..−4, the tier 2 −5..−9, and −10 and
+# below is the epidemic. A technology may deepen the thresholds of the illness and of
+# the epidemic (get_health_tier_thresholds), so the same deficit weighs less than before.
 func health_tier() -> int:
     var balance := get_health_balance()
-    if balance <= -10.0:
+    var thresholds := get_health_tier_thresholds()
+    if balance <= thresholds.y:
         return 3
-    if balance <= -5.0:
+    if balance <= thresholds.x:
         return 2
     return 1 if balance <= -1.0 else 0
+
+# The thresholds of the tier 2 (the widespread illness) and of the tier 3 (the
+# epidemic): −5 and −10 by default. A technology deepens them through the modifier
+# targets "health_tier2_threshold" and "health_tier3_threshold" (data/modifiers.json,
+# tech_modifiers): the record's value replaces the threshold when it lies deeper, and
+# the deepest record wins. The illness and the epidemic themselves always remain
+# reachable — the knowledge of the city only lets it stand closer to the line before
+# it crosses it.
+func get_health_tier_thresholds() -> Vector2:
+    var thresholds := Vector2(-5.0, -10.0)
+    for tm in GameData.modifiers.get("tech_modifiers", []):
+        var tech_id := String(tm.get("tech_id", ""))
+        if tech_id == "" or not is_tech_unlocked(tech_id):
+            continue
+        for mod in tm.get("modifiers", []):
+            match String(mod.get("target", "")):
+                "health_tier2_threshold":
+                    thresholds.x = minf(thresholds.x, float(mod.get("value", thresholds.x)))
+                "health_tier3_threshold":
+                    thresholds.y = minf(thresholds.y, float(mod.get("value", thresholds.y)))
+    return thresholds
 
 # The production penalty of a sick city: −10% / −25% / −50% by the tier. Food and
 # virtual resources are exempt, like with the entertainment penalty and the crime.
@@ -732,9 +756,11 @@ func get_health_happiness_rate() -> float:
 
 # The deaths per second of the epidemic: slow at the edge of the tier 3 (one death every
 # few seconds at the dynamics of −10) and faster with every point below, up to the speed
-# of the famine at the deepest collapse.
+# of the famine at the deepest collapse. The edge follows the threshold of the tier 3,
+# so a deepened epidemic begins as slowly at its own edge as the plain one did.
 func health_death_rate() -> float:
-    var deficit := maxf(0.0, -10.0 - get_health_balance())
+    var edge := get_health_tier_thresholds().y
+    var deficit := maxf(0.0, edge - get_health_balance())
     var base := float(GameData.game_balance.get("health_death_rate_base", 0.2))
     var step := float(GameData.game_balance.get("health_death_rate_per_point", 0.1))
     return minf(base + deficit * step, float(GameData.game_balance.get("health_death_rate_max", 1.0)))

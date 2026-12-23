@@ -231,13 +231,29 @@
         "modifiers": [ { "target": "scholar_production", "type": "percent", "value": 15 } ]
       },
       {
-        // The knowledge of contagion (microbiology): the excess of the health drain
-        // above the linear part is cut by thirty percent — a large city keeps the
-        // health dynamics of a smaller one (CityData.get_health_crowding_relief).
-        // The epidemic itself is never touched by this record.
+        // The germ theory of disease (microbiology): with the agents of contagion named
+        // and remedies found against them the illness runs a milder course — the
+        // thresholds of the tier 2 and of the tier 3 move deeper, −8 and −15 instead of
+        // −5 and −10, so poor health spans −1..−7, widespread illness −8..−14, and the
+        // epidemic begins only at −15 and below (CityData.get_health_tier_thresholds).
+        // The epidemic itself always remains reachable.
         "tech_id": "microbiology",
         "icon": "health.png",
-        "name": "Microbiology: -30% health drain from crowding",
+        "name": "Microbiology: deeper thresholds of illness and epidemic",
+        "modifiers": [
+          { "target": "health_tier2_threshold", "value": -8 },
+          { "target": "health_tier3_threshold", "value": -15 }
+        ]
+      },
+      {
+        // The science of epidemics (epidemiology): it reads the road of the contagion
+        // through the crowd, and by order of the city its people keep their distance,
+        // so the excess of the health drain above the linear part is cut by thirty
+        // percent — a large city keeps the health dynamics of a smaller one
+        // (CityData.get_health_crowding_relief).
+        "tech_id": "epidemiology",
+        "icon": "health.png",
+        "name": "Epidemiology: -30% health drain from crowding",
         "modifiers": [ { "target": "health_crowding", "type": "percent", "value": -30 } ]
       },
       {
