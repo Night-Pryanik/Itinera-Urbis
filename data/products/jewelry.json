@@ -181,6 +181,16 @@
       "icon": "sapphire_jewelry.png"
     },
     {
+      "id": "ivory_jewelry",
+      "price": 150,
+      "name": "Ivory Jewelry",
+      "description": "Ivory jewelry is made of the tusk cut, turned and polished: bangles and bracelets, combs and hairpins, ear pendants, beads and rings, often stained with dye or inlaid with gold, enamel or precious stones. Ivory is softer than stone and harder than wood, it takes a polish that keeps its warmth and colour for centuries, and it can be sawn, drilled and carved into forms that a gemstone will not allow.\n\nThe ivory bangle of India and of the Nilotic and West African courts, the combs and caskets of the Mediterranean and of the Far East and the inlaid pendants of the caravan towns all belong to the same craft: the tusk is split along its curve, the piece is turned or cut to shape and then rubbed down with pumice and a burnisher. A bracelet was often cut from the solid tusk so that the grain ran round the arm, and the value of the piece lay as much in the weight of the material as in the work.\n\nIn the city the ivory comes from the [ref:improvements:hunting_camp|hunting camp] and is worked in the [ref:buildings:jeweler_house|jeweler's house] by the [ref:professions:jeweler|jeweler], who turns the [ref:products:ivory|ivory] into bangles, combs and pendants. It stands beside the [ref:products:amber_jewelry|amber jewelry] and the [ref:products:pearl_jewelry|pearl jewelry] as an ornament that needs no metal of its own, and it is sold with the other jewelry of the city.",
+      "type": "product",
+      "category": "luxury",
+      "unlock_tech": "jewelry",
+      "icon": "ivory_jewelry.png"
+    },
+    {
       "id": "opal_jewelry",
       "price": 170,
       "name": "Opal Jewelry",

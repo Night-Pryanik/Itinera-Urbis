@@ -4109,10 +4109,6 @@ msgid "Provides 1 health per second. A [ref:professions:healer|healer] adds 3 mo
 msgstr "Даёт 1 единицу здоровья в секунду. Каждый [ref:professions:healer|лекарь] добавляет ещё 3. [ref:products:healing_herbs|Целебные травы] повышают выработку лекарей на 20%, [ref:products:elixir|снадобья] — на 30%."
 
 msgctxt "buildings.description"
-msgid "Provides 1 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%."
-msgstr "Даёт 1 единицу здоровья в секунду. [ref:professions:healer] добавляет ещё 3. [ref:products:healing_herbs|Целебные травы] повышают выработку лекаря на 20%."
-
-msgctxt "buildings.description"
 msgid "Provides 1 health per second. Carries waste water and refuse out of the city."
 msgstr "Даёт 1 единицу здоровья в секунду. Уносит из города сточные воды и нечистоты."
 
@@ -4127,10 +4123,6 @@ msgstr "Даёт 1 единицу правопорядка в секунду. [r
 msgctxt "buildings.description"
 msgid "Provides 3 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%, [ref:products:elixir|elixirs] by 30%."
 msgstr "Даёт 3 единицы здоровья в секунду. Каждый [ref:professions:healer|лекарь] добавляет ещё 3. [ref:products:healing_herbs|Целебные травы] повышают выработку лекарей на 20%, [ref:products:elixir|снадобья] — на 30%."
-
-msgctxt "buildings.description"
-msgid "Provides 3 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%."
-msgstr "Даёт 3 единицы здоровья в секунду. Каждый [ref:professions:healer|лекарь] добавляет ещё 3. [ref:products:healing_herbs|Лекарственные травы] повышают выработку лекарей на 20%."
 
 msgctxt "buildings.description"
 msgid "Raises the price of goods sold on the internal market by 10%."
@@ -5236,6 +5228,10 @@ msgid "Gemstones"
 msgstr "Самоцветы"
 
 msgctxt "craft_extra_kinds.name"
+msgid "Ivory"
+msgstr "Слоновая кость"
+
+msgctxt "craft_extra_kinds.name"
 msgid "Milk"
 msgstr "Молоко"
 
@@ -5904,8 +5900,8 @@ msgid "Makes delicate garments from lustrous sea silk."
 msgstr "Изготавливает изящную одежду из блестящего морского шёлка."
 
 msgctxt "crafts.description"
-msgid "Makes fine furniture from precious hardwoods."
-msgstr "Изготавливает изящную мебель из ценных твёрдых пород древесины."
+msgid "Makes fine furniture from precious hardwoods, inlaid with ivory on request."
+msgstr "Изготавливает элитную мебель из ценных твёрдых пород дерева, по желанию отделанную слоновой костью."
 
 msgctxt "crafts.description"
 msgid "Makes ink from green vitriol and galls."
@@ -6406,6 +6402,10 @@ msgstr "Превращает битум в смолу"
 msgctxt "crafts.description"
 msgid "Turns hides into tough leather."
 msgstr "Превращает шкуры в прочную кожу"
+
+msgctxt "crafts.description"
+msgid "Turns ivory into bangles, combs, pendants and beads."
+msgstr "Превращает слоновую кость в браслеты, гребни, подвески и бусы."
 
 msgctxt "crafts.description"
 msgid "Turns oil or tallow and soda into soap."
@@ -7154,6 +7154,10 @@ msgstr "Железные инструменты"
 msgctxt "crafts.name"
 msgid "Iron Weapons"
 msgstr "Железное оружие"
+
+msgctxt "crafts.name"
+msgid "Ivory Jewelry"
+msgstr "Украшения из слоновой кости"
 
 msgctxt "crafts.name"
 msgid "Karkadeh"
@@ -8008,6 +8012,10 @@ msgid "Vegetables"
 msgstr "Овощи"
 
 msgctxt "groups.name"
+msgid "Wild Animals"
+msgstr "Дикие животные"
+
+msgctxt "groups.name"
 msgid "Wool Animals"
 msgstr "Шерстяные животные"
 
@@ -8030,6 +8038,10 @@ msgstr "Бетонная дамба — самая прочная из трёх:
 msgctxt "improvements.flavor"
 msgid "A harbor is not a shelter for one ship but a claim on a whole body of water. Once the quay exists, every shoal and landing place on that lake or sea becomes reachable, and each body of water needs its own. The harbor itself needs no worker: it is the place from which other workers set out."
 msgstr "Пристань — не приют для одного судна, а доступ ко всему водоёму. Когда причал построен, становятся достижимы все отмели и пристанища на этом озере или море, и у каждого водоёма должна быть своя. Сама пристань не требует работника: это место, откуда выходят другие работники."
+
+msgctxt "improvements.flavor"
+msgid "A hunting camp is pitched where the game passes: hides stretched on frames, meat smoking over a low fire, and a rack of tusks waiting for the carriers. The camp follows the herd rather than the season, and the hunter takes only what the town can use — the meat for the table and the ivory for the craftsmen."
+msgstr "Охотничий лагерь разбивают там, где проходит зверь: шкуры, натянутые на рамы, мясо, коптящееся над слабым огнём, и стойка с бивнями, ожидающими носильщиков. Лагерь идёт за стадом, а не за сезоном, и охотник берёт лишь то, что нужно городу, — мясо для стола и слоновую кость для мастеров."
 
 msgctxt "improvements.flavor"
 msgid "A spring is a small but dependable gift, easily muddied by people and animals. A catchment built around it guards the water and lets it be drawn in quantity. The masonry is simple, yet it is what turns a trickle into a supply the town can count on."
@@ -8150,6 +8162,10 @@ msgstr "Рыбацкие лодки"
 msgctxt "improvements.name"
 msgid "Harbor"
 msgstr "Пристань"
+
+msgctxt "improvements.name"
+msgid "Hunting Camp"
+msgstr "Охотничий лагерь"
 
 msgctxt "improvements.name"
 msgid "Irrigation Canal"
@@ -8792,6 +8808,10 @@ msgid "A herder is a person who follows an animal herd rather than a crop: the c
 msgstr "Скотовод — тот, кто следует за стадом, а не за посевом: за коровами, овцами, козами, буйволами, яками, верблюдами, лошадьми и ламами, которых выгоняют на пастбище и пригоняют к воде. Работа — это переговоры с сезонами. Животных надо увести прежде, чем опадёт трава и прежде, чем принесут потомство, отделить от хищников, выслеживать болезни и собрать в загоне, когда дому нужен молоко, мясо, шкура или шерсть.\n\nСкотоводческие общества стары, как и одомашнивание животных, и рассеяны по миру так же широко. Овца и коза были взяты в Западной Азии, корова — в Южной Азии и независимо в Африке, верблюд — в Аравии, як — на Тибетском нагорье, лама и альпака — в Андах, лошадь — в евразийской степи. Каждый из этих ландшафтов задавал своим пастухам свой ритм: трансгуманция к летнему пастбищу и обратно к зимним долинам в средиземноморских горах, долгие переходы Сахары и Средней Азии, высокогорные летние стоянки Анд. Там, где стадо паслось на открытой земле, община считала себя поголовьем; там, где его вводили в состав деревни, стадо становилось вкладом, который оплачивал остальной труд домохозяйства.\n\nВ городе скотовод держит животных [ref:improvements:pasture|пастбища]: [ref:resources:cows|коров], [ref:resources:sheep|овец], [ref:resources:goats|коз], [ref:resources:horses|лошадей] и [ref:resources:camel|верблюдов] среди прочих, а также [ref:resources:llama|лам], [ref:resources:alpaca|альпак] и [ref:resources:yak|яков] высокогорных пастбищ и [ref:resources:buffalo|буйволов], [ref:resources:bison|бизонов], [ref:resources:zebu|зебу] и [ref:resources:banteng|бантенгов] жарких земель. Что с них получают — [ref:products:raw_milk|сырое молоко] и [ref:products:wool|шерсть], а кроме того [ref:products:eggs|яйца] и [ref:products:feathers|перья]. Ремесло начинается с [ref:technologies:animal_husbandry|животноводства]."
 
 msgctxt "professions.description"
+msgid "A hunter lives by the trail of the wild animals, and the greatest of them is the elephant. The work is tracking and patience: reading the spoor, knowing where the herd goes to drink, waiting downwind and choosing the moment to strike. The hunter works with a spear, a bow or a fall into a pit, and the hunt is a matter of many hands, for an elephant is not brought down by one man alone.\n\nHunting has fed people longer than farming has, and in every land the hunters of the wild herds made a place of their own in the community. The elephant hunts of Africa and Asia were followed for ivory above all, and the ivory travelled from the interior to the coast and along the caravan routes to the workshops of the town. The meat of the kill was eaten where it fell, smoked and dried against the journey, and the hide and the bones were put to their own uses.\n\nIn the city the hunter works from the [ref:improvements:hunting_camp|hunting camp] on the [ref:resources:elephants|elephants] of the warm plains and hills. The camp delivers [ref:products:elephant_meat|elephant meat] for the table and [ref:products:ivory|ivory] for the craftsmen: the [ref:professions:jeweler|jeweler] of the [ref:buildings:jeweler_house|jeweler's house] turns the tusk into [ref:products:ivory_jewelry|ivory jewelry], and the [ref:professions:furniture_maker|furniture maker] inlays it into fine furniture. The trade opens with [ref:technologies:hunting|hunting]."
+msgstr "Охотник живёт по следу дикого зверя, и величайший из зверей — слон. Работа его — следопытство и терпение: читать отпечатки, знать, куда стадо ходит на водопой, ждать с подветренной стороны и выбирать миг для удара. Охотник работает копьём, луком или ловчей ямой, и охота — дело многих рук, ибо слона не одолеет один человек.\n\nОхота кормила людей дольше, чем земледелие, и в любой земле охотники на дикие стада занимали в общине своё особое место. За слонами в Африке и Азии шли прежде всего за слоновой костью, и она шла из глубины материка к берегу и караванными путями в мастерские города. Мясо добычи ели там, где она пала, коптили и сушили в дорогу, а шкуре и костям находили своё применение.\n\nВ городе охотник ходит на [ref:resources:elephants|слонов] тёплых равнин и холмов из [ref:improvements:hunting_camp|охотничьего лагеря]. Лагерь поставляет [ref:products:elephant_meat|мясо слона] для стола и [ref:products:ivory|слоновую кость] мастерам: [ref:professions:jeweler|ювелир] из [ref:buildings:jeweler_house|дома ювелира] превращает бивень в [ref:products:ivory_jewelry|украшения из слоновой кости], а [ref:professions:furniture_maker|мебельщик] вделывает её в элитную мебель. Промысел открывает [ref:technologies:hunting|охота]."
+
+msgctxt "professions.description"
 msgid "A lens is not made in the furnace: it is ground out of glass that is already clear. The optician takes a blank, marks the curve on it, and works the surface against coarse abrasives and then against fine ones, until the face is true to a fraction of a hair and the glass bends the light behind it in the desired way. The skill is not heat but patience — the ability to hold a curve, and to know which curve is wanted. The same grinding gives the magnifier that reads a small letter, the spectacles that correct an ageing eye, and the prism that takes a beam of light apart.\n\nStudying the behaviour of light was a long business before it produced any instrument. The works of the scholars of the Islamic world on the burning of mirrors and on the rainbow gave the mathematics of refraction, and European craftsmen turned such reasoning into the first practical lenses in the late thirteenth century, when spectacles made for reading spread along the universities and the scriptoria. The same century gave the eyeglass maker a trade of its own. Later the compound microscope and the telescope raised the demand for better glass, and the opticians who corrected the lens systems of the astronomers made the craft a science as well as a trade.\n\nIn the city the lens grinder works in the [ref:buildings:optical_workshop|optical workshop]. With [ref:technologies:optics|Optics] known, he grinds [ref:products:magnifying_glass|magnifying glasses] and [ref:products:spectacles|spectacles] for the reader and for the near-sighted, and from the [ref:products:flint_glass|flint glass] of the glassmaker he cuts a [ref:products:prism|prism] that spreads white light into its colours. The clear blanks he works are the [ref:products:fine_clear_glass|fine clear glass] of the [ref:buildings:glass_workshop|glass workshop]; the frames come of metal from the [ref:buildings:forge|forge]."
 msgstr "Линзу не делают в печи: её вытачивают из уже прозрачного стекла. Оптик берёт заготовку, намечает на ней кривизну и работает поверхность сначала крупным абразивом, а потом мелким, пока грань не станет верной до долей волоса и стекло не начнёт преломлять свет так, как нужно. Дело здесь не в жаре, а в терпении — умении удержать кривизну и знать, какая кривизна нужна. То же шлифование даёт лупу, читающую мелкую букву, очки для усталого глаза и призму, разлагающую луч на цвета.\n\nИзучение поведения света было долгим делом, прежде чем оно дало какой-либо прибор. Работы учёных исламского мира о горении зеркал и о радуге дали математику преломления, а европейские мастера превратили такие рассуждения в первые практические линзы в конце XIII века, когда очки для чтения расходятся по университетам и скрипториям. Тогда же ремесло очкаря стало отдельным промыслом. Позже составной микроскоп и телескоп повысили требования к стеклу, а оптика, исправлявшая линзовые системы астрономов, сделала ремесло наукой наравне с ремеслом.\n\nВ городе шлифовщик линз работает в [ref:buildings:optical_workshop|оптической мастерской]. С освоением [ref:technologies:optics|оптики] он шлифует [ref:products:magnifying_glass|лупы] и [ref:products:spectacles|очки] для читателя и для близоркого, а из [ref:products:flint_glass|флинтового стекла] стеклодела вырезает [ref:products:prism|призму], разлагающую белый свет на цвета. Прозрачные заготовки для его работы — это [ref:products:fine_clear_glass|чистое прозрачное стекло] из [ref:buildings:glass_workshop|стекольной мастерской], а оправы приходят из [ref:buildings:forge|кузницы]."
 
@@ -9160,6 +9180,10 @@ msgid "Herding grew wherever grazing animals were domesticated: sheep and goats 
 msgstr "Выпас возник там, где люди одомашнили животных: овцы и козы в Западной Азии, крупный рогатый скот в Африке и Южной Азии, яки на Тибетском нагорье, ламы в Андах, олени в северной Евразии. Пастухи переходили с животными на пастбища и к воде, защищали их и считали головы в загоне.\n\nСезоны определяли работу — летом горы, зимой долины, перегоны между ними. Одни общины оставались кочевыми, торгуя своими продуктами; другие вписывали стадо в жизнь деревни. Стадо было ходячим запасом пищи, волокна и топлива, и его внимательно считали в экономике, где богатство измерялось живыми животными."
 
 msgctxt "professions.flavor"
+msgid "Hunting is older than agriculture and never disappeared where the herd stayed wild. Hunters of the savannas and forests of Africa and Asia tracked the elephant for its tusks and its meat, digging pits on its path, driving it with fire and noise, and closing in with spears, bows or, in later centuries, firearms. Ivory from the kill went to the coast and the caravan routes, while the meat was shared out and smoked on the spot."
+msgstr "Охота старше земледелия и не исчезла там, где стадо оставалось диким. Охотники саванн и лесов Африки и Азии выслеживали слона ради его бивней и мяса, рыли ямы на его пути, гнали его огнём и шумом и сходились с ним с копьями, луками или, в позднейшие века, с огнестрельным оружием. Слоновая кость с добычи уходила к берегу и на караванные пути, а мясо делили и коптили на месте."
+
+msgctxt "professions.flavor"
 msgid "Illness is as old as the towns themselves, and so is the one who tends the sick: the herb steeped by the fire, the clean water, the hand on the burning brow. Where temples kept the healing gods the cure was a rite; where the physicians took it up it became a craft of observation — and the village healer has always carried the oldest and the simplest part of it."
 msgstr "Болезнь так же стара, как и сами города, и так же стар тот, кто лечит больных: трава, заваренная у огня, чистая вода, ладонь на горячем лбу. Там, где храмы держали богов-целителей, исцеление было обрядом; там, где его перенимали врачи, оно стало ремеслом наблюдения — а деревенский лекарь всегда нёс самую старую и самую простую его часть."
 
@@ -9414,6 +9438,10 @@ msgstr "Лекарь"
 msgctxt "professions.name"
 msgid "Herder"
 msgstr "Скотовод"
+
+msgctxt "professions.name"
+msgid "Hunter"
+msgstr "Охотник"
 
 msgctxt "professions.name"
 msgid "Instrument Maker"
@@ -10336,6 +10364,14 @@ msgid "Edible red algae of the shallow sea. The fronds are gathered by the [ref:
 msgstr "Съедобные красные водоросли мелкого моря. Листья собирает [ref:professions:fisherman|рыбак] на [ref:improvements:fishing_boats|рыболовных лодках] и едят их свежими или сушат; тот же сбор — сырьё для [ref:products:agar|агар-агара]."
 
 msgctxt "resources.description"
+msgid "Elephant meat is coarse, dark and strongly flavoured, and it is edible: where elephants were hunted, the meat of the kill was shared out, smoked, dried or stewed, and the trunk and the feet were counted among the best parts. The tusks are the reason for the hunt, but the meat is not wasted — one animal feeds many people for days — and in the city it comes from the [ref:improvements:hunting_camp|hunting camp] along with the [ref:products:ivory|ivory] of the same kill."
+msgstr "Мясо слона грубое, тёмное и сильно пахнущее, и оно съедобно: там, где охотились на слонов, мясо добычи делили, коптили, сушили или тушили, а хобот и ноги почитались лучшими частями. Бивни — причина охоты, но мясо не пропадает: одно животное кормит многих людей днями, — и в городе оно приходит из [ref:improvements:hunting_camp|охотничьего лагеря] вместе с [ref:products:ivory|слоновой костью] той же добычи."
+
+msgctxt "resources.description"
+msgid "Elephants are the great herd animals of the warm plains and forests: the savanna elephant of the open grass and woodland, the forest elephant of the wet tropics, and the Asian elephant of the hills and woods from India to the islands. A herd follows the water and the ripening of the grass, led by the oldest cows, and the bulls travel apart; the tusks are ivory, the largest and finest that any animal gives.\n\nPeoples of Africa and Asia have hunted elephants since long before written records. The ivory of the kill went from the interior to the coast and along the caravan routes to the workshops of the Mediterranean, of western Asia and of the Indian Ocean, where it was carved into figures, caskets and ornaments, while the meat was shared out, smoked or dried and the hide and the bones put to their own uses. The hunt was dangerous and the herd was followed for days, for a single animal repaid a whole camp.\n\nIn the city the herd is taken at a [ref:improvements:hunting_camp|hunting camp] by the [ref:professions:hunter|hunter], who brings in [ref:products:elephant_meat|elephant meat] for the table and [ref:products:ivory|ivory] for the craftsmen. The trade opens with [ref:technologies:hunting|hunting]."
+msgstr "Слоны — великие стадные животные тёплых равнин и лесов: слон саванны на открытых травах и в редколесье, лесной слон влажных тропиков и азиатский слон холмов и лесов от Индии до островов. Стадо идёт за водой и созреванием травы, ведомое старейшими слонихами, а самцы держатся отдельно; бивни их — слоновая кость, самая крупная и лучшая, какую даёт зверь.\n\nНароды Африки и Азии охотятся на слонов с незапамятных времён, задолго до письменных свидетельств. Слоновая кость добычи шла из глубины материка к берегу и караванными путями в мастерские Средиземноморья, Западной Азии и Индийского океана, где её резали в фигурки, ларцы и украшения, а мясо делили, коптили или сушили, и шкуре и костям находили своё применение. Охота была опасна, и за стадом шли днями, ибо одно животное окупало целый лагерь.\n\nВ городе стадо берут в [ref:improvements:hunting_camp|охотничьем лагере] руками [ref:professions:hunter|охотника], который приносит [ref:products:elephant_meat|мясо слона] для стола и [ref:products:ivory|слоновую кость] мастерам. Промысел открывает [ref:technologies:hunting|охота]."
+
+msgctxt "resources.description"
 msgid "Emery is a rock rather than a mineral: a dark grey-brown stone in which grains of corundum, the hardest of the common minerals, are bound in an iron-stained matrix. It is the alumina of the rock that gives the stone its bite, and the grains are what do the work, so emery is judged by its grit and not by its colour. It forms where alumina-rich rock has been altered by heat and pressure, and it comes to the surface in the hills and mountains, where the outcrop shows as a dark band against the paler rock around it.\n\nIts use is as old as the polishing of metal and stone, and the oldest emery was not a quarry product but a beach product, a heavy black sand the smiths of the eastern Mediterranean gathered from the shore. The workshops of Egypt and Mesopotamia ground it on stone blocks to dress the harder stones and to give metal its finish, and the gem cutters of the Indus valley and of the classical world knew it as the stone that cut every stone but the diamond. The Greeks and the Romans used it in their workshops, the medieval armourers polished their steel with it, and in the modern workshops it became the grinding wheel, the emery paper and the lap that brings a blade to a true edge.\n\nIn the town emery is won from the [ref:improvements:quarry|quarry] and kept as the abrasive of the trades that smooth a surface: the [ref:professions:mason|mason] dresses his stone with it, the [ref:professions:jeweler|jeweler] brings a setting to its polish, and the [ref:professions:glassmaker|glassmaker] uses it on the cut edge of a finished vessel. Crushed and graded, it is the grit that works between the hands and the material, and a steady supply from the quarry keeps the polishers at work."
 msgstr "Наждак — скорее горная порода, чем минерал: тёмный серо-коричневый камень, в котором зёрна корунда, самого твёрдого из обычных минералов, связаны в окисленной железом массе. Именно глинозём породы даёт камню хватку, а работают зёрна, поэтому наждак ценят по зернистости, а не по цвету. Он образуется там, где богатая глинозёмом порода изменена жаром и давлением, и выходит на поверхность в холмах и горах, где выход породы виден тёмной полосой на фоне более бледного камня вокруг.\n\nЕго применение старо, как полировка металла и камня, и древнейший наждак был не карьерным продуктом, а пляжным — тяжёлым чёрным песком, который кузнецы восточного Средиземноморья собирали с берега. Мастерские Египта и Месопотамии растирали его на каменных брусках, чтобы обрабатывать более твёрдые камни и придавать металлу отделку, а гранильщики самоцветов долины Инда и классического мира знали его как камень, который режет любой камень, кроме алмаза. Греки и римляне использовали его в своих мастерских, средневековые оружейники полировали им сталь, а в современных мастерских он стал шлифовальным кругом, наждачной бумагой и притирочным диском, доводящим клинок до истинного лезвия.\n\nВ городе наждак добывают в [ref:improvements:quarry|каменоломне] и держат как абразив ремёсел, сглаживающих поверхность: [ref:professions:mason|каменщик] обрабатывает им свой камень, [ref:professions:jeweler|ювелир] доводит оправу до полировки, а [ref:professions:glassmaker|стеклодей] применяет его на срезе готового сосуда. Раздробленный и рассеянный по сортам, он — то зерно, что работает между рукой и материалом, а верный приток из карьера держит полировщиков при деле."
 
@@ -10554,6 +10590,14 @@ msgstr "Железные инструменты — инструменты ку�
 msgctxt "resources.description"
 msgid "Iron weapons are the weapons of the working metal, and they changed the arming of armies more than any single invention before powder. Wrought iron does not hold an edge by itself, but it is fibrous and tough, and a smith who knows how to put carbon into the edge and leave the body soft can produce a blade that bends rather than breaks and takes an edge again. The iron sword is also a plain working object: it is hammered from bar stock on an anvil, repaired, re-hardened, and its fittings are riveted on the field rather than cast in a temple workshop. Its virtue is that it can be made where there is charcoal and ore.\n\nThe iron weapon spread out of Anatolia and the Levant, where the Hittites and the Assyrians forged the earliest such blades, and it reached China early, where the cast bronze sword gave way to the forged blade of the Warring States period. Greek and Roman infantry fought with the iron gladius and the spear, and the Roman military workshops supplied the frontier with standard patterns of blade and fittings. In the medieval world the arming sword and the war axe of the forge were carried through Europe, and the smithy of the town became the place where the community decided what it could defend itself with.\n\nIn the town the [ref:products:iron_ore|Iron Ore] comes from the [ref:improvements:mine|mine] and the [ref:buildings:bloomery|Bloomery] gives the bloom, which the [ref:buildings:forge|Forge] and the [ref:buildings:smithing_workshop|Smithing Workshop] work into [ref:products:iron_weapons|Iron Weapons]: the sword, the spear, the axe and the fittings of the shields. The [ref:professions:blacksmith|blacksmith] decides how much carbon the edge will take, and the watch of the town is armed from what he makes. Unlike the blade of older metal, the iron blade can be repaired on the spot, which is why the smith stands beside the company of the town when the field is done."
 msgstr "Железное оружие — оружие рабочего металла, и оно изменило вооружение армий сильнее любого отдельного изобретения до пороха. Кованое железо само по себе не держит лезвие, но оно волокнисто и вязко, и кузнец, умеющий ввести углерод в лезвие и оставить тело мягким, может сделать клинок, который гнётся, а не ломается, и вновь принимает лезвие. Железный меч — также простая рабочая вещь: его куют из прутка на наковальне, чинят, заново закаливают, а его фурнитуру клепают в поле, а не отливают в храмовой мастерской. Его достоинство в том, что его можно сделать там, где есть уголь и руда.\n\nЖелезное оружие распространилось из Анатолии и Леванта, где хетты и ассирийцы ковали древнейшие такие клинки, и рано достигло Китая, где литой бронзовый меч уступил место кованому клинку эпохи Воюющих царств. Греческая и римская пехота воевала железным гладиусом и копьём, а римские военные мастерские снабжали границу стандартными образцами клинка и фурнитуры. В средневековом мире боевой меч и боевой топор кузницы пронесли по Европе, и городская кузница стала местом, где община решала, чем ей защищаться.\n\nВ городе [ref:products:iron_ore|железная руда] приходит из [ref:improvements:mine|шахты], и [ref:buildings:bloomery|домница] даёт крицу, которую [ref:buildings:forge|кузница] и [ref:buildings:smithing_workshop|кузнечная мастерская] превращают в [ref:products:iron_weapons|железное оружие]: меч, копьё, топор и фурнитуру щитов. [ref:professions:blacksmith|кузнец] решает, сколько углерода примет лезвие, и городская стража вооружается тем, что он делает. В отличие от клинка из более старого металла, железный клинок можно починить на месте, поэтому кузнец стоит рядом с городской дружиной, когда поле уже позади."
+
+msgctxt "resources.description"
+msgid "Ivory is the dentine of the elephant's tusk: dense, fine-grained and pale as cream, it carves like a hard wood and takes a polish like a stone. The tusk grows through the life of the animal in layers, and a cross-cut shows the lines of that growth; the whole tusk is curved, and the carver follows the curve rather than fighting it. Kept dry it lasts for centuries, though it cracks in a dry heat and warps in the damp.\n\nThe trade in ivory is as old as the oldest states: tusks went from Africa and from India to Egypt, Mesopotamia, Persia and China, and from the East African coast across the sea to Arabia and India. The ivory of the warm forests and savannas became the carver's material for figures, caskets, combs, handles, inlay and jewellery in many lands at once, from the courts of West Africa and the Kongo to the workshops of the Mediterranean, of India and of the Far East. A tusk was worth carrying across a continent because it was light, lasting and without equal in the hands of a carver.\n\nIn the city the ivory comes from the [ref:improvements:hunting_camp|hunting camp] on the [ref:resources:elephants|elephants] of the warm plains and hills. The [ref:buildings:jeweler_house|jeweler's house] works it into [ref:products:ivory_jewelry|ivory jewelry], and the [ref:buildings:furniture_maker_house|furniture maker's house] takes it as an inlay for [ref:products:luxury_furniture|fine furniture]. The trade opens with [ref:technologies:hunting|hunting]."
+msgstr "Слоновая кость — это дентин бивня слона: плотный, мелкозернистый и бледный, как сливки, он режется, как твёрдое дерево, и берёт полировку, как камень. Бивень растёт в течение жизни животного слоями, и поперечный срез показывает линии этого роста; весь бивень изогнут, и резчик следует изгибу, а не спорит с ним. В сухости он живёт веками, хотя трескается от сухого жара и коробится в сырости.\n\nТорговля слоновой костью стара, как древнейшие государства: бивни шли из Африки и из Индии в Египет, Месопотамию, Персию и Китай, а с восточноафриканского берега — морем в Аравию и Индию. Слоновая кость тёплых лесов и саванн стала материалом резчика для фигурок, ларцов, гребней, рукоятей, инкрустации и украшений сразу во многих землях, от дворов Западной Африки и Конго до мастерских Средиземноморья, Индии и Дальнего Востока. Бивень стоило нести через целый материк, потому что он лёгок, долговечен и не знает равных в руках резчика.\n\nВ городе слоновая кость приходит из [ref:improvements:hunting_camp|охотничьего лагеря] на [ref:resources:elephants|слонов] тёплых равнин и холмов. [ref:buildings:jeweler_house|Дом ювелира] делает из неё [ref:products:ivory_jewelry|украшения из слоновой кости], а [ref:buildings:furniture_maker_house|дом мебельщика] берёт её для инкрустации [ref:products:luxury_furniture|элитной мебели]. Промысел открывает [ref:technologies:hunting|охота]."
+
+msgctxt "resources.description"
+msgid "Ivory jewelry is made of the tusk cut, turned and polished: bangles and bracelets, combs and hairpins, ear pendants, beads and rings, often stained with dye or inlaid with gold, enamel or precious stones. Ivory is softer than stone and harder than wood, it takes a polish that keeps its warmth and colour for centuries, and it can be sawn, drilled and carved into forms that a gemstone will not allow.\n\nThe ivory bangle of India and of the Nilotic and West African courts, the combs and caskets of the Mediterranean and of the Far East and the inlaid pendants of the caravan towns all belong to the same craft: the tusk is split along its curve, the piece is turned or cut to shape and then rubbed down with pumice and a burnisher. A bracelet was often cut from the solid tusk so that the grain ran round the arm, and the value of the piece lay as much in the weight of the material as in the work.\n\nIn the city the ivory comes from the [ref:improvements:hunting_camp|hunting camp] and is worked in the [ref:buildings:jeweler_house|jeweler's house] by the [ref:professions:jeweler|jeweler], who turns the [ref:products:ivory|ivory] into bangles, combs and pendants. It stands beside the [ref:products:amber_jewelry|amber jewelry] and the [ref:products:pearl_jewelry|pearl jewelry] as an ornament that needs no metal of its own, and it is sold with the other jewelry of the city."
+msgstr "Украшения из слоновой кости делают из бивня, резанного, точеного и полированного: браслеты и кольца-обручи, гребни и шпильки для волос, серьги-подвески, бусы и перстни, часто окрашенные краской или инкрустированные золотом, эмалью или самоцветами. Слоновая кость мягче камня и твёрже дерева, она берёт полировку, которая веками хранит тепло и цвет, и её можно пилить, сверлить и резать в формы, каких не даст самоцвет.\n\nБраслет из слоновой кости Индии и дворов нильских и западноафриканских, гребни и ларцы Средиземноморья и Дальнего Востока и инкрустированные подвески караванных городов — всё это одно ремесло: бивень раскалывают вдоль изгиба, заготовку точат или режут по форме, а затем трут пемзой и лощилом. Браслет часто вырезали из цельного бивня, чтобы слои шли вокруг руки, и ценность вещи заключалась не меньше в весе материала, чем в работе.\n\nВ городе слоновая кость приходит из [ref:improvements:hunting_camp|охотничьего лагеря] и обрабатывается в [ref:buildings:jeweler_house|доме ювелира] руками [ref:professions:jeweler|ювелира], который превращает [ref:products:ivory|слоновую кость] в браслеты, гребни и подвески. Она стоит рядом с [ref:products:amber_jewelry|янтарными украшениями] и [ref:products:pearl_jewelry|жемчужными украшениями] как украшение, которому не нужен собственный металл, и продаётся вместе с прочими украшениями города."
 
 msgctxt "resources.description"
 msgid "Jute is the bast fibre of the corchorus, a shrubby annual of the mallow family with heart-shaped leaves and small yellow flowers, grown in the warm, damp lowlands of the Ganges delta and of the coast of the Bay of Bengal. The fibre is soft, golden and remarkably strong in tension; it is also coarse, and it will not take a fine count of yarn, which is why it has always gone into cordage and sacks rather than into cloth for wear. The stems are retted in the slow tidal water of the delta, where the tides soak and wash them at a cost the labourer can hardly see.\n\nThe plant is old in India, where the fibre was used for cordage and for cloth long before European merchants arrived, and the region of Bengal became the great producer the world still knows. The name of the fibre came into European use through the Bengali word for it in the nineteenth century, when the shortage of Russian hemp during the Crimean War sent the mills of Dundee and of the English industrial towns looking for a substitute and found jute in the Calcutta trade. The jute mills of Bengal and of Dundee grew on that bargain, and the fibre carries the sacks of the grain trade and the hessian cloth of the packaging trade.\n\nIn the town jute grows in the beds of a [ref:improvements:plantation|plantation] and is retted in the water near the shore. The [ref:buildings:ropemaker_house|Ropemaker's House] twists it into the [ref:products:ropes|ropes and cables] of the [ref:buildings:boatyard|boatyard] and of the well, and the coarse yarn of the [ref:buildings:sailmaker_house|Sailmaker's Workshop] makes the sacks and the heavy lines of the port. Where rope is wanted in quantity and strength is wanted more than fineness, jute is the fibre the town reaches for."
@@ -13268,6 +13312,14 @@ msgid "Eggs"
 msgstr "Яйца"
 
 msgctxt "resources.name"
+msgid "Elephant Meat"
+msgstr "Мясо слона"
+
+msgctxt "resources.name"
+msgid "Elephants"
+msgstr "Слоны"
+
+msgctxt "resources.name"
 msgid "Elixir"
 msgstr "Снадобье"
 
@@ -13622,6 +13674,14 @@ msgstr "Железные инструменты"
 msgctxt "resources.name"
 msgid "Iron Weapons"
 msgstr "Железное оружие"
+
+msgctxt "resources.name"
+msgid "Ivory"
+msgstr "Слоновая кость"
+
+msgctxt "resources.name"
+msgid "Ivory Jewelry"
+msgstr "Украшения из слоновой кости"
 
 msgctxt "resources.name"
 msgid "Jute"
@@ -15264,6 +15324,10 @@ msgid "Allows you to build [ref:improvements:farm|farms]."
 msgstr "Позволяет строить [ref:improvements:farm|фермы]."
 
 msgctxt "technologies.description"
+msgid "Allows you to build [ref:improvements:hunting_camp|hunting camps] and hunt the [ref:resources:elephants|elephants] of the warm plains and forests."
+msgstr "Позволяет строить [ref:improvements:hunting_camp|охотничьи лагеря] и охотиться на [ref:resources:elephants|слонов] тёплых равнин и лесов."
+
+msgctxt "technologies.description"
 msgid "Allows you to build [ref:improvements:irrigation_canal|canals] to bring water to remote areas."
 msgstr "Позволяет строить [ref:improvements:irrigation_canal|оросительные каналы], чтобы подводить воду к отдалённым участкам."
 
@@ -15888,6 +15952,10 @@ msgid "Hops made beer keep. Grain alone gave a drink that soured within days; a 
 msgstr "Хмель научил пиво храниться. Зерновой напиток без горечи скисал за несколько дней; хмель отодвигал порчу, и пиво стало товаром, который можно хранить и вывозить."
 
 msgctxt "technologies.flavor"
+msgid "Hunting is older than farming: tracking, the ambush at the water and the sharing out of the kill taught people to read the country and to take only what the herd could spare."
+msgstr "Охота старше земледелия: следопытство, засада у водопоя и дележ добычи научили людей читать землю и брать лишь то, что стадо может отдать."
+
+msgctxt "technologies.flavor"
 msgid "In scriptoriums scribes copied, translated, rewrote and recensioned texts on administration, the worship of the gods, magic and the curing of disease."
 msgstr "В скрипториях писцы копировали, переводили, переписывали и перекомпилировали тексты, связанные с управлением, культом божеств, магией и лечением болезней."
 
@@ -16370,6 +16438,10 @@ msgstr "Хмелеварение"
 msgctxt "technologies.name"
 msgid "Horse Collar"
 msgstr "Хомут"
+
+msgctxt "technologies.name"
+msgid "Hunting"
+msgstr "Охота"
 
 msgctxt "technologies.name"
 msgid "Iron Processing"

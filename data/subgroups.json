@@ -12,6 +12,7 @@
     {"id": "wool_animals", "name": "Wool Animals"},
     {"id": "poultry", "name": "Poultry"},
     {"id": "fur_animals", "name": "Fur Animals"},
+    {"id": "wild_animals", "name": "Wild Animals"},
     {"id": "bees", "name": "Bees"},
     {"id": "fish", "name": "Fish"},
     {"id": "misc_fish", "name": "Other Seafood"},

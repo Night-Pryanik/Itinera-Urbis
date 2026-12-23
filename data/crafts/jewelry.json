@@ -219,6 +219,16 @@
       "time": 18,
       "unlock_tech": "jewelry",
       "description": "Makes jewelry out of opal."
+    },
+    {
+      "id": "ivory_jewelry",
+      "name": "Ivory Jewelry",
+      "produced_in": [ "jeweler_house" ],
+      "resources": { "ivory": 10 },
+      "result": { "ivory_jewelry": 10 },
+      "time": 18,
+      "unlock_tech": "jewelry",
+      "description": "Turns ivory into bangles, combs, pendants and beads."
     }
   ]
 }
