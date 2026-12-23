@@ -2,9 +2,9 @@
 #
 # Flint glass is the lead-fluxed glass that chemistry unlocks: the glassmaker fuses
 # it in the glassmaker's house, and the optician grinds it in the optical workshop
-# into the prism — the scholar's finest optical aid and the top tier of the
-# optical instruments. The test follows the whole chain: product, recipe, cycle,
-# group and the scholar's tiered bonus.
+# into the prism — once the scholar's finest optical aid, now the second tier of the
+# optical instruments below the microscope of biology. The test follows the whole
+# chain: product, recipe, cycle, group and the scholar's tiered bonus.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -98,8 +98,8 @@ func _test_prism_recipe(gd: Node, city: Node) -> void:
 
 func _test_group(gd: Node) -> void:
     var group: Array = gd.product_groups.get("optical_instruments", [])
-    _check(group == ["magnifying_glass", "spectacles", "prism"],
-        "the plain magnifier comes first and the flint-glass prism last")
+    _check(group == ["magnifying_glass", "spectacles", "prism", "microscope"],
+        "the plain magnifier comes first and the microscope of biology last")
 
 func _test_consumption(gd: Node, city: Node) -> void:
     var rule := _find_rule(gd.get_profession_consumption("scientist"), "@optical_instruments")
@@ -114,10 +114,12 @@ func _test_consumption(gd: Node, city: Node) -> void:
     _check(absf(gd.get_entry_member_interval(rule, "prism") - 25.0) < 0.0001,
         "the prism outlasts the lenses")
 
-    # The prism is the top tier: the best bonus, so it is drawn first.
+    # The microscope of biology is the top tier now; the prism follows it.
     var ordered: Array = gd.get_entry_members_ordered_by_tier(rule)
-    _check(not ordered.is_empty() and str(ordered[0]) == "prism",
-        "the prism is the top tier of the optical instruments")
+    _check(ordered.size() >= 2 and str(ordered[0]) == "microscope",
+        "the microscope of biology is the top tier of the optical instruments")
+    _check(ordered.size() >= 2 and str(ordered[1]) == "prism",
+        "the prism follows the microscope")
 
     # With the prism in stock the scholar draws its bonus; the optical and metal
     # groups still add up.

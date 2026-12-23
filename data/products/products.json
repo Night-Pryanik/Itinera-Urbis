@@ -612,9 +612,9 @@
       "icon": "spectacles.png"
     },
     {
-      // The finest optical instrument of the scholar: a ground prism of flint glass,
-      // which splits light into its colours. It needs the lead-fluxed flint glass that
-      // chemistry unlocks, so the prism is the top tier of the scholar's optical aids.
+      // A ground prism of flint glass, which splits light into its colours. It needs
+      // the lead-fluxed flint glass that chemistry unlocks, and it stands second among
+      // the scholar's optical aids, below the microscope of biology.
       "id": "prism",
       "price": 90,
       "name": "Prism",
@@ -623,6 +623,19 @@
       "category": "tools",
       "unlock_tech": "chemistry",
       "icon": "prism.png"
+    },
+    {
+      // The scholar's finest optical instrument: paired ground lenses fitted into a
+      // brass tube. Biology unlocks the craft, and a supplied microscope carries the
+      // scholar's work further than any lens before it.
+      "id": "microscope",
+      "price": 130,
+      "name": "Microscope",
+      "description": "Paired ground lenses in a brass tube that reveal the small world.",
+      "type": "product",
+      "category": "tools",
+      "unlock_tech": "biology",
+      "icon": "microscope.png"
     },
     {
       // Heavy cast cauldrons, pots and skillets poured from molten cast iron.

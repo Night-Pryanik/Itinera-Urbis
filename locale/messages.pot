@@ -5678,6 +5678,10 @@ msgid "Fires the clay of the city into the thin, ringing ware the towns pay a na
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Fits paired ground lenses into a brass tube, opening the small world to the eye."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Foldes and quenches the watered bar into blades that keep their edge."
 msgstr ""
 
@@ -7243,6 +7247,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Mezcal"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Microscope"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -10786,6 +10794,10 @@ msgid "Opal jewelry is ornament of the stone with no crystal structure at all: s
 msgstr ""
 
 msgctxt "resources.description"
+msgid "Paired ground lenses in a brass tube that reveal the small world."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "Pale sand of pure silica, the glassmaker's feedstock."
 msgstr ""
 
@@ -13798,6 +13810,10 @@ msgid "Mezcal"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Microscope"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Millet"
 msgstr ""
 
@@ -15162,7 +15178,7 @@ msgid "+10% to the production of [ref:improvements:mine|mines], [ref:improvement
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "+10% to the production of agricultural workers: the [ref:professions:farmer|farmers], [ref:professions:herder|herders], [ref:professions:stockman|stockmen], [ref:professions:swineherd|swineherds], [ref:professions:vinedresser|vinedressers], [ref:professions:planter|planters], [ref:professions:gardener|gardeners] and [ref:professions:beekeeper|beekeepers] of the city."
+msgid "+10% to the production of agricultural workers: the [ref:professions:farmer|farmers], [ref:professions:herder|herders], [ref:professions:stockman|stockmen], [ref:professions:swineherd|swineherds], [ref:professions:vinedresser|vinedressers], [ref:professions:planter|planters], [ref:professions:gardener|gardeners] and [ref:professions:beekeeper|beekeepers] of the city. Unlocks the [ref:products:microscope|microscope], ground in the [ref:buildings:optical_workshop]: scholars supplied with microscopes produce 60% more."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -15602,7 +15618,7 @@ msgid "Unlocks the [ref:buildings:oil_mill]."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks the [ref:buildings:optical_workshop]: ground lenses, magnifying glasses and spectacles for the scholar's work. The later chemistry of flint glass adds the prism, the scholar's finest optical aid."
+msgid "Unlocks the [ref:buildings:optical_workshop]: ground lenses, magnifying glasses and spectacles for the scholar's work. The later chemistry of flint glass adds the prism, and biology crowns the series with the [ref:products:microscope|microscope]."
 msgstr ""
 
 msgctxt "technologies.description"
