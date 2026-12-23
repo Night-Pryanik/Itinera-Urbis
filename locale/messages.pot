@@ -8042,7 +8042,7 @@ msgid "A harbor is not a shelter for one ship but a claim on a whole body of wat
 msgstr ""
 
 msgctxt "improvements.flavor"
-msgid "A hunting camp is pitched where the game passes: hides stretched on frames, meat smoking over a low fire, and a rack of tusks waiting for the carriers. The camp follows the herd rather than the season, and the hunter takes only what the town can use — the meat for the table and the ivory for the craftsmen."
+msgid "A hunting camp is pitched where the game passes: hides stretched on frames, meat smoking over a low fire, and the catch of the hunt waiting for the carriers. The camp follows the game rather than the season, and the hunter takes only what the town can use."
 msgstr ""
 
 msgctxt "improvements.flavor"
@@ -8814,7 +8814,7 @@ msgid "A herder is a person who follows an animal herd rather than a crop: the c
 msgstr ""
 
 msgctxt "professions.description"
-msgid "A hunter lives by the trail of the wild animals, and the greatest of them is the elephant. The work is tracking and patience: reading the spoor, knowing where the herd goes to drink, waiting downwind and choosing the moment to strike. The hunter works with a spear, a bow or a fall into a pit, and the hunt is a matter of many hands, for an elephant is not brought down by one man alone.\n\nHunting has fed people longer than farming has, and in every land the hunters of the wild herds made a place of their own in the community. The elephant hunts of Africa and Asia were followed for ivory above all, and the ivory travelled from the interior to the coast and along the caravan routes to the workshops of the town. The meat of the kill was eaten where it fell, smoked and dried against the journey, and the hide and the bones were put to their own uses.\n\nIn the city the hunter works from the [ref:improvements:hunting_camp|hunting camp] on the [ref:resources:elephants|elephants] of the warm plains and hills. The camp delivers [ref:products:elephant_meat|elephant meat] for the table and [ref:products:ivory|ivory] for the craftsmen: the [ref:professions:jeweler|jeweler] of the [ref:buildings:jeweler_house|jeweler's house] turns the tusk into [ref:products:ivory_jewelry|ivory jewelry], and the [ref:professions:furniture_maker|furniture maker] inlays it into fine furniture. The trade opens with [ref:technologies:hunting|hunting]."
+msgid "A hunter lives by the trail of the wild animals, and the greatest of them is the elephant. The work is tracking and patience: reading the spoor, knowing where the herd goes to drink, waiting downwind and choosing the moment to strike. The hunter works with a spear, a bow or a fall into a pit, and the hunt is a matter of many hands, for an elephant is not brought down by one man alone.\n\nHunting has fed people longer than farming has, and in every land the hunters of the wild herds made a place of their own in the community. The elephant hunts of Africa and Asia were followed for ivory above all, and the ivory travelled from the interior to the coast and along the caravan routes to the workshops of the town. The meat of the kill was eaten where it fell, smoked and dried against the journey, and the hide and the bones were put to their own uses.\n\nIn the city the hunter works from the [ref:improvements:hunting_camp|hunting camp] on the [ref:resources:elephants|elephants] of the warm plains and hills. The camp delivers [ref:products:elephant_meat|elephant meat] for the table and [ref:products:ivory|ivory] for the craftsmen: the [ref:professions:jeweler|jeweler] of the [ref:buildings:jeweler_house|jeweler's house] turns the tusk into [ref:products:ivory_jewelry|ivory jewelry], and the [ref:professions:furniture_maker|furniture maker] inlays it into fine furniture. On the [ref:resources:musk_deer|musk deer] of the mountain taiga the camp takes the [ref:products:musk|musk] for the [ref:professions:perfumer|perfumer]. The trade opens with [ref:technologies:hunting|hunting]."
 msgstr ""
 
 msgctxt "professions.description"
@@ -10751,6 +10751,14 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "Morocco leather is the goatskin that has been tanned with sumac rather than with oak bark, and it is valued above all for the softness of its grain and for the evenness of its colour. Sumach, the leaves of the shrub gathered in the summer and dried, gives a light tannin and a pale warm colour that the oak cannot give, and the skin that comes out of the vat is fine, pliable and light. A morocco skin is thin enough for the grain to show through it, and it takes dye readily, which is why the glove-makers and the bookbinders have always asked for it.\n\nThe name is that of the country, where the goatskins were tanned and the technique was carried out with great care, and the word travelled with the skins themselves along the trade of the Mediterranean. Cordoba, in al-Andalus, had its own leather beside it, made from the same herds and worked with the same skill, and the two together set the standard of the fine leather of the European workshops of the Middle Ages. The sumach tanners of those towns worked by rule and by judgement, and the craft survived in the making of gloves, in the covering of books and in the binding of the ledgers of the counting houses long after the larger uses had faded.\n\nIn the town the sumach comes as [ref:products:sumac_leaves|sumac leaves], and the tanning of the goatskin in the [ref:buildings:leatherworker_house|Tanner's House] and the [ref:buildings:leatherworker_workshop|Tanner's Workshop] is the craft of [ref:technologies:morocco_leather|Morocco leather] that the town has taken up. The [ref:professions:tanner|tanner] watches the vat, and the finished [ref:products:morocco_leather|Morocco leather] leaves the yard for the glovers and the binders, and is cut and sewn into [ref:products:morocco_leather_clothes|Morocco leather clothes] of a softness that ordinary leather does not give."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Musk deer are small, shy animals of the mountain taiga, the last living family of their own and not true deer: the Siberian musk deer of the coniferous forests from the Urals to the Pacific, and the Himalayan, Alpine and forest musk deer of the mountains of Central, South and East Asia. They carry no antlers; the male has two long upper canines that project like tusks, and on his belly lies the musk pod, the gland whose secretion is musk, one of the most prized scents in the world.\n\nA musk deer lives alone or in small family groups on steep slopes and among rocks, and it is hard to see and harder to follow. For its musk the males have been hunted for centuries: the pod was taken from the kill, dried and traded along the caravan routes from Siberia and China to the markets of the Middle East, India and Europe, where it was worth more than its weight in silver. The musk deer of the mountains has never been domesticated, and the hunt has always gone with the trapping of the wild animal rather than the keeping of a herd.\n\nIn the city the musk deer is taken at a [ref:improvements:hunting_camp|hunting camp] by the [ref:professions:hunter|hunter], who brings in the [ref:products:musk|musk] for the perfumer. The trade opens with [ref:technologies:hunting|hunting]."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Musk is the dried secretion of the musk pod of the male musk deer: a dark, waxy, crumbly grain with a scent so strong and so lasting that a pinch of it perfumes a whole jar. The fresh pod smells harsh and rank; dried and aged, it softens into the warm, sweet, animal note that fixes a perfume and holds the lighter scents together.\n\nThe musk deer of the mountains of Asia gave the world its costliest perfume material. Musk was carried along the caravan routes from Siberia, China and the Himalayas to Persia, Arabia, India and the Mediterranean, and it was weighed out in small grains against silver and gold. It was used in perfume, in incense, in cosmetics and as a medicine, and the recipes of the perfumers of the Islamic world and of China are full of it. For centuries the musk of the wild animal could not be made by any art, and the perfume houses of the East and of Paris paid high prices for the pods.\n\nIn the city the musk comes from the [ref:improvements:hunting_camp|hunting camp] on the [ref:resources:musk_deer|musk deer] of the mountain taiga. The [ref:professions:perfumer|perfumer] of the [ref:buildings:perfumer_house|perfumer's house] and the [ref:buildings:perfumer_workshop|perfumer's workshop] blends it into [ref:products:perfume|perfume], [ref:products:attar|attar] and [ref:products:spirit_perfume|fragrant spirit], and the finest [ref:products:branded_essence|essence] of the city is drawn from it. The trade opens with [ref:technologies:hunting|hunting]."
 msgstr ""
 
 msgctxt "resources.description"
@@ -13922,6 +13930,14 @@ msgid "Murex"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Musk"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Musk Deer"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Muslin \"<city_name>\""
 msgstr ""
 
@@ -15330,7 +15346,7 @@ msgid "Allows you to build [ref:improvements:farm|farms]."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build [ref:improvements:hunting_camp|hunting camps] and hunt the [ref:resources:elephants|elephants] of the warm plains and forests."
+msgid "Allows you to build [ref:improvements:hunting_camp|hunting camps] and hunt the [ref:resources:elephants|elephants] of the warm plains and forests and the [ref:resources:musk_deer|musk deer] of the mountain taiga."
 msgstr ""
 
 msgctxt "technologies.description"

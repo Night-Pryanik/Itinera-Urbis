@@ -94,7 +94,7 @@
       "era": "ancient",
       "science_cost": 3.0,
       "icon": "hunting.png",
-      "description": "Allows you to build [ref:improvements:hunting_camp|hunting camps] and hunt the [ref:resources:elephants|elephants] of the warm plains and forests.",
+      "description": "Allows you to build [ref:improvements:hunting_camp|hunting camps] and hunt the [ref:resources:elephants|elephants] of the warm plains and forests and the [ref:resources:musk_deer|musk deer] of the mountain taiga.",
       "flavor": "Hunting is older than farming: tracking, the ambush at the water and the sharing out of the kill taught people to read the country and to take only what the herd could spare."
     },
     {

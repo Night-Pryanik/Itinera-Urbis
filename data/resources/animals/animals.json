@@ -585,7 +585,36 @@
       "icon": "elephant.png",
       "color": [ 130, 120, 110 ],
       "breedable": false,
-      "spawn_count": [ 3, 5 ]
+      "spawn_count": 1
+    },
+    {
+      // The wild musk deer: not domesticated and not bred, but hunted at a
+      // hunting camp for the musk of the male's pod. It lives on the hills and
+      // mountains of the taiga and the highland woods of the mild belt.
+      "id": "musk_deer", "price": 50,
+      "name": "Musk Deer",
+      "description": "Musk deer are small, shy animals of the mountain taiga, the last living family of their own and not true deer: the Siberian musk deer of the coniferous forests from the Urals to the Pacific, and the Himalayan, Alpine and forest musk deer of the mountains of Central, South and East Asia. They carry no antlers; the male has two long upper canines that project like tusks, and on his belly lies the musk pod, the gland whose secretion is musk, one of the most prized scents in the world.\n\nA musk deer lives alone or in small family groups on steep slopes and among rocks, and it is hard to see and harder to follow. For its musk the males have been hunted for centuries: the pod was taken from the kill, dried and traded along the caravan routes from Siberia and China to the markets of the Middle East, India and Europe, where it was worth more than its weight in silver. The musk deer of the mountains has never been domesticated, and the hunt has always gone with the trapping of the wild animal rather than the keeping of a herd.\n\nIn the city the musk deer is taken at a [ref:improvements:hunting_camp|hunting camp] by the [ref:professions:hunter|hunter], who brings in the [ref:products:musk|musk] for the perfumer. The trade opens with [ref:technologies:hunting|hunting].",
+      "type": "raw",
+      "category": "animals",
+      "group": "wild_animals",
+      "subgroup": "wild_animals",
+      "strategic": true,
+      "tech_required": "hunting",
+      "allowed_terrain": [ "hill", "mountain" ],
+      "allowed_cover": [
+        "none", "taiga", "taiga_sparse",
+        "temperate_dry_forest_sparse", "temperate_dry_forest",
+        "temperate_rainforest_sparse", "temperate_rainforest"
+      ],
+      "allowed_climate_zones": [ "boreal_dry", "boreal_wet", "steppe", "prairie" ],
+      "improved_by": ["hunting_camp"],
+      "produces": { "musk": 1 },
+      "feed_consumption": 0,
+      "time_to_mature": 0,
+      "icon": "musk_deer.png",
+      "color": [ 125, 95, 70 ],
+      "breedable": false,
+      "spawn_count": 1
     }
   ]
 }
