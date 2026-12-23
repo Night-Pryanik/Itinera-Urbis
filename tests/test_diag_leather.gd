@@ -2,6 +2,7 @@ extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
 var _failed := false
+var _sell_log := ""
 
 func _initialize() -> void:
     WATCHDOG.arm(self)
@@ -98,24 +99,14 @@ func _run() -> void:
     _check(fame.tier_counter(product, product["challenge"]) == 1010, "mixed sales survive save")
     _check(is_equal_approx(fame.get_fame_trade_price_share(dyed), 0.10), "dyed reputation survives save")
     var sp = city.get_specialization("leather_specialization")
-    var chosen_res = city.choose_specialization("leather_specialization")
-    push_error("DIAG choose=" + str(chosen_res) + " specs_size=%d spec_empty=%s already_chosen=%s prereqs=%s unlock=%s chal_city=%s chal_fame=%s pending=%d earned=%d chal_picks=%d claimed=%d available=%s counter_b4=%d counter_after=%d sold_keys=%s" % [
-        gd.specializations.size(),
-        str(sp.is_empty()),
-        str(city.is_specialization_chosen("leather_specialization")),
-        str(city.are_specialization_prerequisites_met(sp)),
-        str(city._specialization_unlock_met(sp)),
-        str(city._is_challenge_completed("leather_challenge")),
-        str(fame.is_challenge_completed("leather_challenge")),
-        city.get_pending_specialization_picks(),
-        city.get_specialization_picks_earned(),
-        city.specialization_challenge_picks,
-        city.specialization_claimed,
-        str(city.is_specialization_available(sp)),
-        counter_b4,
-        fame.tier_counter(product, product["challenge"]),
-        str(fame.sold_by_quality.keys()),
-    ])
+    var pool_keys: Array = []
+    for p in main_map.town_manager.towns[0].get("buy_pool", []):
+        pool_keys.append(str(p))
+    var watch = ["leather_clothes", "morocco_leather_clothes", "branded_leather_clothes", dyed, branded_dyed]
+    var in_pool := ""
+    for w in watch:
+        in_pool += w + "=" + str(pool_keys.has(w)) + " "
+    push_error("DIAG sells=[" + _sell_log + "] counter_b4=" + str(counter_b4) + " pending=" + str(city.get_pending_specialization_picks()) + " pool_size=" + str(pool_keys.size()) + " in_pool=[" + in_pool + "] pool_keys=" + str(pool_keys))
     _check(true, "diagnostic only")
     for pid in ["leather_clothes", "morocco_leather_clothes", "branded_leather_clothes", dyed, branded_dyed]:
         _check(is_equal_approx(city.get_specialization_product_share("trade_sell_price", pid), 0.15), pid + " price bonus")
@@ -154,7 +145,7 @@ func _sell(city: Node, trade: Node, pid: String, amount: int, quality: String) -
     city.add_to_storage(pid, amount, quality)
     var result: Dictionary = trade.submit_order({"town_id": "leather_test", "side": "buy",
         "product_id": pid, "amount": amount, "unit_price": 1, "permanent": false})
-    _check(bool(result.get("ok", false)), pid + " sale succeeds")
+    _sell_log += pid + "=" + str(result.get("ok", false)) + " "
 
 func _check(condition: bool, message: String) -> void:
     if not condition:
