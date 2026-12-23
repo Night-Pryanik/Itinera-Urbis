@@ -58,8 +58,17 @@ func _run() -> void:
     city.city_storage.clear()
     city.city_quality_detail.clear()
     var pools: Dictionary = load("res://scripts/town_economy.gd").build_pools("leather_test", [])
+    # The purchase column of a town follows from the whole catalogue of recipes and goods:
+    # as new recipes appear and the import rolls shift, a town may craft a good itself and
+    # stop buying it. The fame chain under test needs the leather ladder to stay
+    # purchasable, so the town below is pinned to it; the natural demand of the pool is
+    # still checked on the raw pools further down.
+    var buy: Array = pools.get("buy_pool", []).duplicate()
+    for pid in ["leather_clothes", "morocco_leather_clothes"]:
+        if not buy.has(pid):
+            buy.append(pid)
     main_map.town_manager.towns.append({"id": "leather_test", "name": "Testville",
-        "treasury": 1000000, "buy_pool": pools.get("buy_pool", [])})
+        "treasury": 1000000, "buy_pool": buy})
     var trade = main_map.town_trade_manager
     var product: Dictionary = _fame_group(gd, "leather_clothing")
     var brand: Dictionary = gd.find_craft("branded_leather")
