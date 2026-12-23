@@ -5676,8 +5676,8 @@ msgid "Fires the clay of the city into the thin, ringing ware the towns pay a na
 msgstr "Глина города обжигается в тонкую звонкую посуду, за которую платят по имени."
 
 msgctxt "crafts.description"
-msgid "Fits paired ground lenses into a brass tube, opening the small world to the eye."
-msgstr "Вставляет пару шлифованных линз в латунную трубу, открывая глазу мир малых вещей."
+msgid "Fits paired ground lenses into a tube forged of any solid metal, opening the small world to the eye."
+msgstr "Вставляет пару шлифованных линз в трубу из любого твёрдого металла, открывая глазу мир малых вещей."
 
 msgctxt "crafts.description"
 msgid "Foldes and quenches the watered bar into blades that keep their edge."
@@ -10792,8 +10792,8 @@ msgid "Opal jewelry is ornament of the stone with no crystal structure at all: s
 msgstr "Опаловые украшения — украшение из камня, у которого вовсе нет кристаллической структуры: кремнезём, несущий немного воды, образованный как гель в трещинах выветренной породы и затвердевший там за века в массу крошечных сфер. Цвет — не пигмент, а действие света: сферы преломляют его в полосы, которые сдвигаются и вспыхивают, когда поворачивают камень, так что опал читают по движению, а не по оттенку.\n\nБлагородный опал пришёл сперва из вулканической земли старого Средиземноморья, а затем, в куда большем количестве, из австралийских внутренних областей, где слои лежат неглубоко в песчанике и месторождение копают и переворачивают руками. Чёрный опал более глубокой земли — вожделенный: его тело так темно, что огонь цветов выступает на нём, а огненный опал мексиканского вулканического плато держит своё красное вовсе без фона.\n\nВ городе опал добывают из [ref:improvements:quarry|каменоломен] как [ref:products:opal|опал] и вправляют в [ref:buildings:jeweler_house|доме ювелира]. Верстак обходится с ним так, как ни с чем иным: его нужно беречь от жары, которая вызовет сетку трещин, и его нельзя полировать обычными средствами. [ref:products:opal_glass|Опаловое стекло] стекольной мастерской — подделка, которую можно резать, как любой камень, и вся разница между ними — цена."
 
 msgctxt "resources.description"
-msgid "Paired ground lenses in a brass tube that reveal the small world."
-msgstr "Пара шлифованных линз в латунной трубе, открывающая глазу мир малых вещей."
+msgid "Paired ground lenses in a metal tube that reveal the small world."
+msgstr "Пара шлифованных линз в металлической трубе, открывающая глазу мир малых вещей."
 
 msgctxt "resources.description"
 msgid "Pale sand of pure silica, the glassmaker's feedstock."

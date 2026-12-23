@@ -626,12 +626,12 @@
     },
     {
       // The scholar's finest optical instrument: paired ground lenses fitted into a
-      // brass tube. Microscopy unlocks the craft, and a supplied microscope carries the
-      // scholar's work further than any lens before it.
+      // tube of solid metal. Microscopy unlocks the craft, and a supplied microscope
+      // carries the scholar's work further than any lens before it.
       "id": "microscope",
       "price": 130,
       "name": "Microscope",
-      "description": "Paired ground lenses in a brass tube that reveal the small world.",
+      "description": "Paired ground lenses in a metal tube that reveal the small world.",
       "type": "product",
       "category": "tools",
       "unlock_tech": "microscopy",

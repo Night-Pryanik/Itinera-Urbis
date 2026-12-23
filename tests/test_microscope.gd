@@ -10,7 +10,9 @@ extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
 
-const INPUTS := { "fine_clear_glass": 20, "brass_precision_instruments": 5 }
+const GLASS_NEEDED := 20
+const METAL_NEEDED := 10
+const SOLID_METALS := ["bronze", "brass", "copper", "cast_iron", "iron", "steel"]
 
 var _failed := false
 
@@ -93,38 +95,59 @@ func _test_recipe(gd: Node, city: Node) -> void:
     _check(float(recipe.get("time", 0)) == 20.0, "the microscope keeps its time")
     _check(int(recipe.get("result", {}).get("microscope", 0)) == 5,
         "the recipe yields five microscopes")
-    var resources = recipe.get("resources", {})
-    _check(resources is Dictionary and resources.size() == 2
-        and int(resources.get("fine_clear_glass", 0)) == 20
-        and int(resources.get("brass_precision_instruments", 0)) == 5,
-        "the microscope is assembled from clear glass and brass precision instruments, and nothing else")
 
+    # The inputs: clear glass and a frame of any solid metal — an OR-group of six metals,
+    # never brass alone.
+    var groups: Array = gd.parse_craft_resources(recipe.get("resources", {}))
+    _check(groups.size() == 2, "the microscope takes glass and a metal frame")
+    if groups.size() == 2:
+        _check(groups[0].size() == 1 and str(groups[0][0].get("key", "")) == "fine_clear_glass"
+            and int(groups[0][0].get("amount", 0)) == GLASS_NEEDED,
+            "the microscope keeps its twenty panes of fine clear glass")
+        var frame_keys: Array = []
+        for variant in groups[1]:
+            frame_keys.append(str(variant.get("key", "")))
+            _check(int(variant.get("amount", 0)) == METAL_NEEDED,
+                "every metal of the frame costs the same: " + str(variant.get("key", "")))
+        frame_keys.sort()
+        var expected: Array = SOLID_METALS.duplicate()
+        expected.sort()
+        _check(frame_keys == expected,
+            "the frame is forged of any solid metal (bronze, brass, copper, cast iron, iron, steel)")
+        _check(not frame_keys.has("brass_precision_instruments"),
+            "the frame no longer demands brass precision instruments")
+
+    # A player without brass still builds the microscope: bronze alone must serve,
+    # and iron too; brass keeps working as before.
+    for metal in ["bronze", "iron", "brass"]:
+        _cycle(city, recipe, metal)
+    _short_cycle(city, recipe, { "fine_clear_glass": GLASS_NEEDED }, "a metal for the frame")
+    _short_cycle(city, recipe, { "bronze": METAL_NEEDED }, "fine clear glass")
+
+func _cycle(city: Node, recipe: Dictionary, metal: String) -> void:
     city.city_storage.clear()
     city.city_quality_detail.clear()
-    for pid in INPUTS:
-        city.add_to_storage(pid, INPUTS[pid], "common")
+    city.add_to_storage("fine_clear_glass", GLASS_NEEDED, "common")
+    city.add_to_storage(metal, METAL_NEEDED, "common")
     var container = load("res://scripts/craft_container.gd").new(recipe)
     var result: Dictionary = container.tick(float(recipe.get("time", 1)), true, "best")
-    _check(bool(result.get("completed", false)), "a microscope cycle completes")
+    _check(bool(result.get("completed", false)), "a microscope cycle completes with " + metal)
     var quantity := 0
     for release in result.get("releases", []):
         if str(release.get("pid", "")) == "microscope":
             quantity += int(release.get("amount", 0))
-    _check(quantity == 5, "the cycle yields five microscopes")
-    for pid in INPUTS:
-        _check(int(city.get_storage_amount(pid)) == 0, "the cycle consumes " + str(pid))
+    _check(quantity == 5, "the " + metal + " cycle yields five microscopes")
+    _check(int(city.get_storage_amount("fine_clear_glass")) == 0, "the " + metal + " cycle consumes the glass")
+    _check(int(city.get_storage_amount(metal)) == 0, "the " + metal + " cycle consumes the metal")
 
-    for missing in INPUTS:
-        var partial: Dictionary = INPUTS.duplicate()
-        partial.erase(missing)
-        city.city_storage.clear()
-        city.city_quality_detail.clear()
-        for ingredient in partial:
-            city.add_to_storage(ingredient, partial[ingredient], "common")
-        var short_container = load("res://scripts/craft_container.gd").new(recipe)
-        var short_result: Dictionary = short_container.tick(float(recipe.get("time", 1)), true, "best")
-        _check(not bool(short_result.get("completed", false)),
-            "the microscope needs " + str(missing))
+func _short_cycle(city: Node, recipe: Dictionary, partial: Dictionary, missing: String) -> void:
+    city.city_storage.clear()
+    city.city_quality_detail.clear()
+    for ingredient in partial:
+        city.add_to_storage(ingredient, partial[ingredient], "common")
+    var container = load("res://scripts/craft_container.gd").new(recipe)
+    var result: Dictionary = container.tick(float(recipe.get("time", 1)), true, "best")
+    _check(not bool(result.get("completed", false)), "the microscope needs " + missing)
 
 func _test_group(gd: Node) -> void:
     var group: Array = gd.product_groups.get("optical_instruments", [])

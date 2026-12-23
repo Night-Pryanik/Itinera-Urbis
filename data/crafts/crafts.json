@@ -660,16 +660,20 @@
     },
     {
       // The crown of the optical workshop: a compound microscope. The optician fits two
-      // ground lenses into a brass tube and a fine precision mechanism — the craft that
-      // microscopy unlocks — and scholars supplied with one outwork every lens before it.
+      // ground lenses into a tube forged of any solid metal — the craft that microscopy
+      // unlocks — and scholars supplied with one outwork every lens before it. The frame
+      // takes whatever structural metal the city holds, never brass alone.
       "id": "microscope",
       "name": "Microscope",
       "produced_in": [ "optical_workshop" ],
-      "resources": { "fine_clear_glass": 20, "brass_precision_instruments": 5 },
+      "resources": [
+        { "fine_clear_glass": 20 },
+        [ { "bronze": 10 }, { "brass": 10 }, { "copper": 10 }, { "cast_iron": 10 }, { "iron": 10 }, { "steel": 10 } ]
+      ],
       "result": { "microscope": 5 },
       "time": 20.0,
       "unlock_tech": "microscopy",
-      "description": "Fits paired ground lenses into a brass tube, opening the small world to the eye."
+      "description": "Fits paired ground lenses into a tube forged of any solid metal, opening the small world to the eye."
     },
     {
       "id": "ropes",

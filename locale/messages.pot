@@ -5678,7 +5678,7 @@ msgid "Fires the clay of the city into the thin, ringing ware the towns pay a na
 msgstr ""
 
 msgctxt "crafts.description"
-msgid "Fits paired ground lenses into a brass tube, opening the small world to the eye."
+msgid "Fits paired ground lenses into a tube forged of any solid metal, opening the small world to the eye."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -10794,7 +10794,7 @@ msgid "Opal jewelry is ornament of the stone with no crystal structure at all: s
 msgstr ""
 
 msgctxt "resources.description"
-msgid "Paired ground lenses in a brass tube that reveal the small world."
+msgid "Paired ground lenses in a metal tube that reveal the small world."
 msgstr ""
 
 msgctxt "resources.description"
