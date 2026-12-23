@@ -1018,9 +1018,10 @@
       "produced_in": [ "furniture_maker_house" ],
       "resources": { "@precious_woods": 20 },
       "result": { "luxury_furniture": 5 },
+      "extra_kinds": ["ivory"],
       "time": 14.0,
       "unlock_tech": "wood_processing",
-      "description": "Makes fine furniture from precious hardwoods."
+      "description": "Makes fine furniture from precious hardwoods, inlaid with ivory on request."
     },
     {
       "id": "bow",

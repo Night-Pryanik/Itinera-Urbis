@@ -557,6 +557,35 @@
       "time_to_mature": 20.0,
       "icon": "pigeon.png",
       "color": [ 150, 150, 150 ]
+    },
+    {
+      // The wild elephant: not domesticated and not bred, but hunted at a
+      // hunting camp for its meat and its ivory. It lives on the warm plains
+      // and hills of the savanna and the tropics; the cold belts never see it.
+      "id": "elephants", "price": 30,
+      "name": "Elephants",
+      "description": "Elephants are the great herd animals of the warm plains and forests: the savanna elephant of the open grass and woodland, the forest elephant of the wet tropics, and the Asian elephant of the hills and woods from India to the islands. A herd follows the water and the ripening of the grass, led by the oldest cows, and the bulls travel apart; the tusks are ivory, the largest and finest that any animal gives.\n\nPeoples of Africa and Asia have hunted elephants since long before written records. The ivory of the kill went from the interior to the coast and along the caravan routes to the workshops of the Mediterranean, of western Asia and of the Indian Ocean, where it was carved into figures, caskets and ornaments, while the meat was shared out, smoked or dried and the hide and the bones put to their own uses. The hunt was dangerous and the herd was followed for days, for a single animal repaid a whole camp.\n\nIn the city the herd is taken at a [ref:improvements:hunting_camp|hunting camp] by the [ref:professions:hunter|hunter], who brings in [ref:products:elephant_meat|elephant meat] for the table and [ref:products:ivory|ivory] for the craftsmen. The trade opens with [ref:technologies:hunting|hunting].",
+      "type": "raw",
+      "category": "animals",
+      "group": "wild_animals",
+      "subgroup": "wild_animals",
+      "strategic": true,
+      "tech_required": "hunting",
+      "allowed_terrain": [ "plain", "hill" ],
+      "allowed_cover": [
+        "none", "temperate_dry_forest_sparse", "temperate_rainforest_sparse",
+        "temperate_rainforest", "tropical_dry_forest", "tropical_dry_forest_sparse",
+        "tropical_rainforest", "tropical_rainforest_sparse"
+      ],
+      "allowed_climate_zones": [ "savanna_dry", "savanna_wet", "tropical_dry", "tropical_wet" ],
+      "improved_by": ["hunting_camp"],
+      "produces": { "elephant_meat": 10, "ivory": 2 },
+      "feed_consumption": 0,
+      "time_to_mature": 0,
+      "icon": "elephant.png",
+      "color": [ 130, 120, 110 ],
+      "breedable": false,
+      "spawn_count": [ 3, 5 ]
     }
   ]
 }

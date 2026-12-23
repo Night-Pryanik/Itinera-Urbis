@@ -23,6 +23,7 @@
     { "id": "guineafowl_meat", "price": 9, "name": "Guineafowl", "description": "The meat of the guineafowl.", "type": "product", "category": "food", "icon": "guineafowl_meat.png" },
     { "id": "ostrich_meat", "price": 9, "name": "Ostrich Meat", "description": "The meat of the ostriches.", "type": "product", "category": "food", "icon": "ostrich_meat.png" },
     { "id": "rabbit_meat", "price": 9, "name": "Rabbit Meat", "description": "The meat of the rabbits.", "type": "product", "category": "food", "icon": "rabbit_meat.png" },
-    { "id": "pigeon_meat", "price": 9, "name": "Pigeon", "description": "The meat of the pigeons.", "type": "product", "category": "food", "icon": "pigeon_meat.png" }
+    { "id": "pigeon_meat", "price": 9, "name": "Pigeon", "description": "The meat of the pigeons.", "type": "product", "category": "food", "icon": "pigeon_meat.png" },
+    { "id": "elephant_meat", "price": 9, "name": "Elephant Meat", "description": "Elephant meat is coarse, dark and strongly flavoured, and it is edible: where elephants were hunted, the meat of the kill was shared out, smoked, dried or stewed, and the trunk and the feet were counted among the best parts. The tusks are the reason for the hunt, but the meat is not wasted — one animal feeds many people for days — and in the city it comes from the [ref:improvements:hunting_camp|hunting camp] along with the [ref:products:ivory|ivory] of the same kill.", "type": "product", "category": "food", "icon": "elephant_meat.png" }
   ]
 }

@@ -859,6 +859,16 @@
       "category": "material",
       "unlock_tech": "wood_processing",
       "icon": "eucalyptus_bark.png"
+    },
+    {
+      "id": "ivory",
+      "price": 40,
+      "name": "Ivory",
+      "description": "Ivory is the dentine of the elephant's tusk: dense, fine-grained and pale as cream, it carves like a hard wood and takes a polish like a stone. The tusk grows through the life of the animal in layers, and a cross-cut shows the lines of that growth; the whole tusk is curved, and the carver follows the curve rather than fighting it. Kept dry it lasts for centuries, though it cracks in a dry heat and warps in the damp.\n\nThe trade in ivory is as old as the oldest states: tusks went from Africa and from India to Egypt, Mesopotamia, Persia and China, and from the East African coast across the sea to Arabia and India. The ivory of the warm forests and savannas became the carver's material for figures, caskets, combs, handles, inlay and jewellery in many lands at once, from the courts of West Africa and the Kongo to the workshops of the Mediterranean, of India and of the Far East. A tusk was worth carrying across a continent because it was light, lasting and without equal in the hands of a carver.\n\nIn the city the ivory comes from the [ref:improvements:hunting_camp|hunting camp] on the [ref:resources:elephants|elephants] of the warm plains and hills. The [ref:buildings:jeweler_house|jeweler's house] works it into [ref:products:ivory_jewelry|ivory jewelry], and the [ref:buildings:furniture_maker_house|furniture maker's house] takes it as an inlay for [ref:products:luxury_furniture|fine furniture]. The trade opens with [ref:technologies:hunting|hunting].",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "hunting",
+      "icon": "ivory.png"
     }
   ]
 }

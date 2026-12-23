@@ -4112,10 +4112,6 @@ msgid "Provides 1 health per second. A [ref:professions:healer|healer] adds 3 mo
 msgstr ""
 
 msgctxt "buildings.description"
-msgid "Provides 1 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%."
-msgstr ""
-
-msgctxt "buildings.description"
 msgid "Provides 1 health per second. Carries waste water and refuse out of the city."
 msgstr ""
 
@@ -4129,10 +4125,6 @@ msgstr ""
 
 msgctxt "buildings.description"
 msgid "Provides 3 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%, [ref:products:elixir|elixirs] by 30%."
-msgstr ""
-
-msgctxt "buildings.description"
-msgid "Provides 3 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -5238,6 +5230,10 @@ msgid "Gemstones"
 msgstr ""
 
 msgctxt "craft_extra_kinds.name"
+msgid "Ivory"
+msgstr ""
+
+msgctxt "craft_extra_kinds.name"
 msgid "Milk"
 msgstr ""
 
@@ -5906,7 +5902,7 @@ msgid "Makes delicate garments from lustrous sea silk."
 msgstr ""
 
 msgctxt "crafts.description"
-msgid "Makes fine furniture from precious hardwoods."
+msgid "Makes fine furniture from precious hardwoods, inlaid with ivory on request."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -6407,6 +6403,10 @@ msgstr ""
 
 msgctxt "crafts.description"
 msgid "Turns hides into tough leather."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Turns ivory into bangles, combs, pendants and beads."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -7155,6 +7155,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Iron Weapons"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Ivory Jewelry"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -8010,6 +8014,10 @@ msgid "Vegetables"
 msgstr ""
 
 msgctxt "groups.name"
+msgid "Wild Animals"
+msgstr ""
+
+msgctxt "groups.name"
 msgid "Wool Animals"
 msgstr ""
 
@@ -8031,6 +8039,10 @@ msgstr ""
 
 msgctxt "improvements.flavor"
 msgid "A harbor is not a shelter for one ship but a claim on a whole body of water. Once the quay exists, every shoal and landing place on that lake or sea becomes reachable, and each body of water needs its own. The harbor itself needs no worker: it is the place from which other workers set out."
+msgstr ""
+
+msgctxt "improvements.flavor"
+msgid "A hunting camp is pitched where the game passes: hides stretched on frames, meat smoking over a low fire, and a rack of tusks waiting for the carriers. The camp follows the herd rather than the season, and the hunter takes only what the town can use — the meat for the table and the ivory for the craftsmen."
 msgstr ""
 
 msgctxt "improvements.flavor"
@@ -8151,6 +8163,10 @@ msgstr ""
 
 msgctxt "improvements.name"
 msgid "Harbor"
+msgstr ""
+
+msgctxt "improvements.name"
+msgid "Hunting Camp"
 msgstr ""
 
 msgctxt "improvements.name"
@@ -8798,6 +8814,10 @@ msgid "A herder is a person who follows an animal herd rather than a crop: the c
 msgstr ""
 
 msgctxt "professions.description"
+msgid "A hunter lives by the trail of the wild animals, and the greatest of them is the elephant. The work is tracking and patience: reading the spoor, knowing where the herd goes to drink, waiting downwind and choosing the moment to strike. The hunter works with a spear, a bow or a fall into a pit, and the hunt is a matter of many hands, for an elephant is not brought down by one man alone.\n\nHunting has fed people longer than farming has, and in every land the hunters of the wild herds made a place of their own in the community. The elephant hunts of Africa and Asia were followed for ivory above all, and the ivory travelled from the interior to the coast and along the caravan routes to the workshops of the town. The meat of the kill was eaten where it fell, smoked and dried against the journey, and the hide and the bones were put to their own uses.\n\nIn the city the hunter works from the [ref:improvements:hunting_camp|hunting camp] on the [ref:resources:elephants|elephants] of the warm plains and hills. The camp delivers [ref:products:elephant_meat|elephant meat] for the table and [ref:products:ivory|ivory] for the craftsmen: the [ref:professions:jeweler|jeweler] of the [ref:buildings:jeweler_house|jeweler's house] turns the tusk into [ref:products:ivory_jewelry|ivory jewelry], and the [ref:professions:furniture_maker|furniture maker] inlays it into fine furniture. The trade opens with [ref:technologies:hunting|hunting]."
+msgstr ""
+
+msgctxt "professions.description"
 msgid "A lens is not made in the furnace: it is ground out of glass that is already clear. The optician takes a blank, marks the curve on it, and works the surface against coarse abrasives and then against fine ones, until the face is true to a fraction of a hair and the glass bends the light behind it in the desired way. The skill is not heat but patience — the ability to hold a curve, and to know which curve is wanted. The same grinding gives the magnifier that reads a small letter, the spectacles that correct an ageing eye, and the prism that takes a beam of light apart.\n\nStudying the behaviour of light was a long business before it produced any instrument. The works of the scholars of the Islamic world on the burning of mirrors and on the rainbow gave the mathematics of refraction, and European craftsmen turned such reasoning into the first practical lenses in the late thirteenth century, when spectacles made for reading spread along the universities and the scriptoria. The same century gave the eyeglass maker a trade of its own. Later the compound microscope and the telescope raised the demand for better glass, and the opticians who corrected the lens systems of the astronomers made the craft a science as well as a trade.\n\nIn the city the lens grinder works in the [ref:buildings:optical_workshop|optical workshop]. With [ref:technologies:optics|Optics] known, he grinds [ref:products:magnifying_glass|magnifying glasses] and [ref:products:spectacles|spectacles] for the reader and for the near-sighted, and from the [ref:products:flint_glass|flint glass] of the glassmaker he cuts a [ref:products:prism|prism] that spreads white light into its colours. The clear blanks he works are the [ref:products:fine_clear_glass|fine clear glass] of the [ref:buildings:glass_workshop|glass workshop]; the frames come of metal from the [ref:buildings:forge|forge]."
 msgstr ""
 
@@ -9166,6 +9186,10 @@ msgid "Herding grew wherever grazing animals were domesticated: sheep and goats 
 msgstr ""
 
 msgctxt "professions.flavor"
+msgid "Hunting is older than agriculture and never disappeared where the herd stayed wild. Hunters of the savannas and forests of Africa and Asia tracked the elephant for its tusks and its meat, digging pits on its path, driving it with fire and noise, and closing in with spears, bows or, in later centuries, firearms. Ivory from the kill went to the coast and the caravan routes, while the meat was shared out and smoked on the spot."
+msgstr ""
+
+msgctxt "professions.flavor"
 msgid "Illness is as old as the towns themselves, and so is the one who tends the sick: the herb steeped by the fire, the clean water, the hand on the burning brow. Where temples kept the healing gods the cure was a rite; where the physicians took it up it became a craft of observation — and the village healer has always carried the oldest and the simplest part of it."
 msgstr ""
 
@@ -9419,6 +9443,10 @@ msgstr ""
 
 msgctxt "professions.name"
 msgid "Herder"
+msgstr ""
+
+msgctxt "professions.name"
+msgid "Hunter"
 msgstr ""
 
 msgctxt "professions.name"
@@ -10342,6 +10370,14 @@ msgid "Edible red algae of the shallow sea. The fronds are gathered by the [ref:
 msgstr ""
 
 msgctxt "resources.description"
+msgid "Elephant meat is coarse, dark and strongly flavoured, and it is edible: where elephants were hunted, the meat of the kill was shared out, smoked, dried or stewed, and the trunk and the feet were counted among the best parts. The tusks are the reason for the hunt, but the meat is not wasted — one animal feeds many people for days — and in the city it comes from the [ref:improvements:hunting_camp|hunting camp] along with the [ref:products:ivory|ivory] of the same kill."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Elephants are the great herd animals of the warm plains and forests: the savanna elephant of the open grass and woodland, the forest elephant of the wet tropics, and the Asian elephant of the hills and woods from India to the islands. A herd follows the water and the ripening of the grass, led by the oldest cows, and the bulls travel apart; the tusks are ivory, the largest and finest that any animal gives.\n\nPeoples of Africa and Asia have hunted elephants since long before written records. The ivory of the kill went from the interior to the coast and along the caravan routes to the workshops of the Mediterranean, of western Asia and of the Indian Ocean, where it was carved into figures, caskets and ornaments, while the meat was shared out, smoked or dried and the hide and the bones put to their own uses. The hunt was dangerous and the herd was followed for days, for a single animal repaid a whole camp.\n\nIn the city the herd is taken at a [ref:improvements:hunting_camp|hunting camp] by the [ref:professions:hunter|hunter], who brings in [ref:products:elephant_meat|elephant meat] for the table and [ref:products:ivory|ivory] for the craftsmen. The trade opens with [ref:technologies:hunting|hunting]."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "Emery is a rock rather than a mineral: a dark grey-brown stone in which grains of corundum, the hardest of the common minerals, are bound in an iron-stained matrix. It is the alumina of the rock that gives the stone its bite, and the grains are what do the work, so emery is judged by its grit and not by its colour. It forms where alumina-rich rock has been altered by heat and pressure, and it comes to the surface in the hills and mountains, where the outcrop shows as a dark band against the paler rock around it.\n\nIts use is as old as the polishing of metal and stone, and the oldest emery was not a quarry product but a beach product, a heavy black sand the smiths of the eastern Mediterranean gathered from the shore. The workshops of Egypt and Mesopotamia ground it on stone blocks to dress the harder stones and to give metal its finish, and the gem cutters of the Indus valley and of the classical world knew it as the stone that cut every stone but the diamond. The Greeks and the Romans used it in their workshops, the medieval armourers polished their steel with it, and in the modern workshops it became the grinding wheel, the emery paper and the lap that brings a blade to a true edge.\n\nIn the town emery is won from the [ref:improvements:quarry|quarry] and kept as the abrasive of the trades that smooth a surface: the [ref:professions:mason|mason] dresses his stone with it, the [ref:professions:jeweler|jeweler] brings a setting to its polish, and the [ref:professions:glassmaker|glassmaker] uses it on the cut edge of a finished vessel. Crushed and graded, it is the grit that works between the hands and the material, and a steady supply from the quarry keeps the polishers at work."
 msgstr ""
 
@@ -10559,6 +10595,14 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "Iron weapons are the weapons of the working metal, and they changed the arming of armies more than any single invention before powder. Wrought iron does not hold an edge by itself, but it is fibrous and tough, and a smith who knows how to put carbon into the edge and leave the body soft can produce a blade that bends rather than breaks and takes an edge again. The iron sword is also a plain working object: it is hammered from bar stock on an anvil, repaired, re-hardened, and its fittings are riveted on the field rather than cast in a temple workshop. Its virtue is that it can be made where there is charcoal and ore.\n\nThe iron weapon spread out of Anatolia and the Levant, where the Hittites and the Assyrians forged the earliest such blades, and it reached China early, where the cast bronze sword gave way to the forged blade of the Warring States period. Greek and Roman infantry fought with the iron gladius and the spear, and the Roman military workshops supplied the frontier with standard patterns of blade and fittings. In the medieval world the arming sword and the war axe of the forge were carried through Europe, and the smithy of the town became the place where the community decided what it could defend itself with.\n\nIn the town the [ref:products:iron_ore|Iron Ore] comes from the [ref:improvements:mine|mine] and the [ref:buildings:bloomery|Bloomery] gives the bloom, which the [ref:buildings:forge|Forge] and the [ref:buildings:smithing_workshop|Smithing Workshop] work into [ref:products:iron_weapons|Iron Weapons]: the sword, the spear, the axe and the fittings of the shields. The [ref:professions:blacksmith|blacksmith] decides how much carbon the edge will take, and the watch of the town is armed from what he makes. Unlike the blade of older metal, the iron blade can be repaired on the spot, which is why the smith stands beside the company of the town when the field is done."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Ivory is the dentine of the elephant's tusk: dense, fine-grained and pale as cream, it carves like a hard wood and takes a polish like a stone. The tusk grows through the life of the animal in layers, and a cross-cut shows the lines of that growth; the whole tusk is curved, and the carver follows the curve rather than fighting it. Kept dry it lasts for centuries, though it cracks in a dry heat and warps in the damp.\n\nThe trade in ivory is as old as the oldest states: tusks went from Africa and from India to Egypt, Mesopotamia, Persia and China, and from the East African coast across the sea to Arabia and India. The ivory of the warm forests and savannas became the carver's material for figures, caskets, combs, handles, inlay and jewellery in many lands at once, from the courts of West Africa and the Kongo to the workshops of the Mediterranean, of India and of the Far East. A tusk was worth carrying across a continent because it was light, lasting and without equal in the hands of a carver.\n\nIn the city the ivory comes from the [ref:improvements:hunting_camp|hunting camp] on the [ref:resources:elephants|elephants] of the warm plains and hills. The [ref:buildings:jeweler_house|jeweler's house] works it into [ref:products:ivory_jewelry|ivory jewelry], and the [ref:buildings:furniture_maker_house|furniture maker's house] takes it as an inlay for [ref:products:luxury_furniture|fine furniture]. The trade opens with [ref:technologies:hunting|hunting]."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Ivory jewelry is made of the tusk cut, turned and polished: bangles and bracelets, combs and hairpins, ear pendants, beads and rings, often stained with dye or inlaid with gold, enamel or precious stones. Ivory is softer than stone and harder than wood, it takes a polish that keeps its warmth and colour for centuries, and it can be sawn, drilled and carved into forms that a gemstone will not allow.\n\nThe ivory bangle of India and of the Nilotic and West African courts, the combs and caskets of the Mediterranean and of the Far East and the inlaid pendants of the caravan towns all belong to the same craft: the tusk is split along its curve, the piece is turned or cut to shape and then rubbed down with pumice and a burnisher. A bracelet was often cut from the solid tusk so that the grain ran round the arm, and the value of the piece lay as much in the weight of the material as in the work.\n\nIn the city the ivory comes from the [ref:improvements:hunting_camp|hunting camp] and is worked in the [ref:buildings:jeweler_house|jeweler's house] by the [ref:professions:jeweler|jeweler], who turns the [ref:products:ivory|ivory] into bangles, combs and pendants. It stands beside the [ref:products:amber_jewelry|amber jewelry] and the [ref:products:pearl_jewelry|pearl jewelry] as an ornament that needs no metal of its own, and it is sold with the other jewelry of the city."
 msgstr ""
 
 msgctxt "resources.description"
@@ -13274,6 +13318,14 @@ msgid "Eggs"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Elephant Meat"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Elephants"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Elixir"
 msgstr ""
 
@@ -13627,6 +13679,14 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Iron Weapons"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Ivory"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Ivory Jewelry"
 msgstr ""
 
 msgctxt "resources.name"
@@ -15270,6 +15330,10 @@ msgid "Allows you to build [ref:improvements:farm|farms]."
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Allows you to build [ref:improvements:hunting_camp|hunting camps] and hunt the [ref:resources:elephants|elephants] of the warm plains and forests."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Allows you to build [ref:improvements:irrigation_canal|canals] to bring water to remote areas."
 msgstr ""
 
@@ -15898,6 +15962,10 @@ msgid "Hops made beer keep. Grain alone gave a drink that soured within days; a 
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "Hunting is older than farming: tracking, the ambush at the water and the sharing out of the kill taught people to read the country and to take only what the herd could spare."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "In scriptoriums scribes copied, translated, rewrote and recensioned texts on administration, the worship of the gods, magic and the curing of disease."
 msgstr ""
 
@@ -16383,6 +16451,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Horse Collar"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Hunting"
 msgstr ""
 
 msgctxt "technologies.name"

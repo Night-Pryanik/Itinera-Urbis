@@ -131,6 +131,22 @@
       "flavor": "Pigs were domesticated independently in several regions and are kept close to the dwelling rather than driven to pasture. A sty keeps them out of the crops and turns household scraps into meat and fertilizer. It is a small structure with a large return."
     },
     {
+      // The hunting camp is the harvest point of the wild animals that are not
+      // domesticated: it stands on a hex with an elephant resource and its
+      // hunter takes the animal for meat and ivory. The camp is not a pasture:
+      // it has its own worker (hunter), its own construction and its own
+      // technology (hunting), so the wild herd is a trade of its own.
+      "id": "hunting_camp",
+      "name": "Hunting Camp",
+      "icon": "hunting_camp.png",
+      "color": [ 120, 85, 50 ],
+      "work_cost": 18,
+      "maintenance_cost": 100.0,
+      "unlock_tech": "hunting",
+      "profession": "hunter",
+      "flavor": "A hunting camp is pitched where the game passes: hides stretched on frames, meat smoking over a low fire, and a rack of tusks waiting for the carriers. The camp follows the herd rather than the season, and the hunter takes only what the town can use — the meat for the table and the ivory for the craftsmen."
+    },
+    {
       "id": "mine",
       "name": "Mine",
       "icon": "mine.png",
