@@ -91,26 +91,30 @@ func _run() -> void:
     _check(city.get_pending_specialization_picks() == 1, "challenge grants one pick")
     _sell(city, trade, "leather_clothes", 10, "exceptional")
     _check(city.get_pending_specialization_picks() == 1, "challenge cannot grant twice")
-    push_error("DIAG counter_before=" + str(fame.tier_counter(product, product["challenge"])))
-    push_error("DIAG sold_keys=" + str(fame.sold_by_quality.keys()))
+    var counter_b4 = fame.tier_counter(product, product["challenge"])
     var saved: Dictionary = fame.serialize()
-    push_error("DIAG serialized=" + str(saved))
     fame.deserialize(saved)
-    push_error("DIAG counter_after=" + str(fame.tier_counter(product, product["challenge"])))
     _check(fame.is_challenge_completed("leather_challenge"), "completion survives save")
     _check(fame.tier_counter(product, product["challenge"]) == 1010, "mixed sales survive save")
     _check(is_equal_approx(fame.get_fame_trade_price_share(dyed), 0.10), "dyed reputation survives save")
-    push_error("DIAG specs_size=" + str(gd.specializations.size()))
-    push_error("DIAG spec_empty=" + str(city.get_specialization("leather_specialization").is_empty()))
-    push_error("DIAG chosen=" + str(city.is_specialization_chosen("leather_specialization")))
     var sp = city.get_specialization("leather_specialization")
-    push_error("DIAG prereqs=" + str(city.are_specialization_prerequisites_met(sp)))
-    push_error("DIAG unlock_met=" + str(city._specialization_unlock_met(sp)))
-    push_error("DIAG pending=" + str(city.get_pending_specialization_picks())
-            + " earned=" + str(city.get_specialization_picks_earned())
-            + " chal_picks=" + str(city.specialization_challenge_picks)
-            + " claimed=" + str(city.specialization_claimed))
-    push_error("DIAG available=" + str(city.is_specialization_available(sp)))
+    push_error("DIAG all: specs_size=%d spec_empty=%s chosen=%s prereqs=%s unlock=%s chal_city=%s chal_fame=%s pending=%d earned=%d chal_picks=%d claimed=%d available=%s counter_b4=%d counter_after=%d sold=%s" % [
+        gd.specializations.size(),
+        str(sp.is_empty()),
+        str(city.is_specialization_chosen("leather_specialization")),
+        str(city.are_specialization_prerequisites_met(sp)),
+        str(city._specialization_unlock_met(sp)),
+        str(city._is_challenge_completed("leather_challenge")),
+        str(fame.is_challenge_completed("leather_challenge")),
+        city.get_pending_specialization_picks(),
+        city.get_specialization_picks_earned(),
+        city.specialization_challenge_picks,
+        city.specialization_claimed,
+        str(city.is_specialization_available(sp)),
+        counter_b4,
+        fame.tier_counter(product, product["challenge"]),
+        str(fame.sold_by_quality.keys()),
+    ])
     push_error("DIAG choose=" + str(city.choose_specialization("leather_specialization")))
     _check(true, "diagnostic only")
     for pid in ["leather_clothes", "morocco_leather_clothes", "branded_leather_clothes", dyed, branded_dyed]:
