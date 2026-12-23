@@ -98,7 +98,8 @@ func _run() -> void:
     _check(fame.tier_counter(product, product["challenge"]) == 1010, "mixed sales survive save")
     _check(is_equal_approx(fame.get_fame_trade_price_share(dyed), 0.10), "dyed reputation survives save")
     var sp = city.get_specialization("leather_specialization")
-    push_error("DIAG all: specs_size=%d spec_empty=%s chosen=%s prereqs=%s unlock=%s chal_city=%s chal_fame=%s pending=%d earned=%d chal_picks=%d claimed=%d available=%s counter_b4=%d counter_after=%d sold=%s" % [
+    var chosen_res = city.choose_specialization("leather_specialization")
+    push_error("DIAG choose=" + str(chosen_res) + " specs_size=%d spec_empty=%s already_chosen=%s prereqs=%s unlock=%s chal_city=%s chal_fame=%s pending=%d earned=%d chal_picks=%d claimed=%d available=%s counter_b4=%d counter_after=%d sold_keys=%s" % [
         gd.specializations.size(),
         str(sp.is_empty()),
         str(city.is_specialization_chosen("leather_specialization")),
@@ -115,7 +116,6 @@ func _run() -> void:
         fame.tier_counter(product, product["challenge"]),
         str(fame.sold_by_quality.keys()),
     ])
-    push_error("DIAG choose=" + str(city.choose_specialization("leather_specialization")))
     _check(true, "diagnostic only")
     for pid in ["leather_clothes", "morocco_leather_clothes", "branded_leather_clothes", dyed, branded_dyed]:
         _check(is_equal_approx(city.get_specialization_product_share("trade_sell_price", pid), 0.15), pid + " price bonus")
