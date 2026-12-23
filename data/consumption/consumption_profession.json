@@ -553,8 +553,8 @@
       // Ground lenses are a different supply chain from metal instruments, so the
       // scholar's two group bonuses add up. One optical aid is drawn at a time, the
       // better one first: a simple magnifier, then spectacles, then the flint-glass
-      // prism — the finest aid, ground from the lead-fluxed glass chemistry unlocks,
-      // which also outlasts the others.
+      // prism, and last the microscope of biology — the finest aid of all. The prism,
+      // ground from the lead-fluxed glass chemistry unlocks, also outlasts the others.
       "resource": "@optical_instruments",
       "profession": [ "scientist" ],
       "amount": 10,
@@ -562,7 +562,8 @@
       "members": {
         "magnifying_glass": { "production_bonus": 0.25 },
         "spectacles": { "production_bonus": 0.35 },
-        "prism": { "production_bonus": 0.45, "interval": 25 }
+        "prism": { "production_bonus": 0.45, "interval": 25 },
+        "microscope": { "production_bonus": 0.6 }
       }
     },
     {

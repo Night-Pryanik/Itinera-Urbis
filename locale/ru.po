@@ -5676,6 +5676,10 @@ msgid "Fires the clay of the city into the thin, ringing ware the towns pay a na
 msgstr "Глина города обжигается в тонкую звонкую посуду, за которую платят по имени."
 
 msgctxt "crafts.description"
+msgid "Fits paired ground lenses into a tube forged of any solid metal, opening the small world to the eye."
+msgstr "Вставляет пару шлифованных линз в трубу из любого твёрдого металла, открывая глазу мир малых вещей."
+
+msgctxt "crafts.description"
 msgid "Foldes and quenches the watered bar into blades that keep their edge."
 msgstr "Складывает и закаляет узорчатую полосу в клинки, что держат заточку"
 
@@ -7242,6 +7246,10 @@ msgstr "Металлическая посуда"
 msgctxt "crafts.name"
 msgid "Mezcal"
 msgstr "Мескаль"
+
+msgctxt "crafts.name"
+msgid "Microscope"
+msgstr "Микроскоп"
 
 msgctxt "crafts.name"
 msgid "Millstones"
@@ -10784,6 +10792,10 @@ msgid "Opal jewelry is ornament of the stone with no crystal structure at all: s
 msgstr "Опаловые украшения — украшение из камня, у которого вовсе нет кристаллической структуры: кремнезём, несущий немного воды, образованный как гель в трещинах выветренной породы и затвердевший там за века в массу крошечных сфер. Цвет — не пигмент, а действие света: сферы преломляют его в полосы, которые сдвигаются и вспыхивают, когда поворачивают камень, так что опал читают по движению, а не по оттенку.\n\nБлагородный опал пришёл сперва из вулканической земли старого Средиземноморья, а затем, в куда большем количестве, из австралийских внутренних областей, где слои лежат неглубоко в песчанике и месторождение копают и переворачивают руками. Чёрный опал более глубокой земли — вожделенный: его тело так темно, что огонь цветов выступает на нём, а огненный опал мексиканского вулканического плато держит своё красное вовсе без фона.\n\nВ городе опал добывают из [ref:improvements:quarry|каменоломен] как [ref:products:opal|опал] и вправляют в [ref:buildings:jeweler_house|доме ювелира]. Верстак обходится с ним так, как ни с чем иным: его нужно беречь от жары, которая вызовет сетку трещин, и его нельзя полировать обычными средствами. [ref:products:opal_glass|Опаловое стекло] стекольной мастерской — подделка, которую можно резать, как любой камень, и вся разница между ними — цена."
 
 msgctxt "resources.description"
+msgid "Paired ground lenses in a metal tube that reveal the small world."
+msgstr "Пара шлифованных линз в металлической трубе, открывающая глазу мир малых вещей."
+
+msgctxt "resources.description"
 msgid "Pale sand of pure silica, the glassmaker's feedstock."
 msgstr "Бледный песок чистого кремнезёма — сырьё для стеклодела."
 
@@ -13796,6 +13808,10 @@ msgid "Mezcal"
 msgstr "Мескаль"
 
 msgctxt "resources.name"
+msgid "Microscope"
+msgstr "Микроскоп"
+
+msgctxt "resources.name"
 msgid "Millet"
 msgstr "Просо"
 
@@ -15600,8 +15616,8 @@ msgid "Unlocks the [ref:buildings:oil_mill]."
 msgstr "Открывает [ref:buildings:oil_mill|маслобойню]."
 
 msgctxt "technologies.description"
-msgid "Unlocks the [ref:buildings:optical_workshop]: ground lenses, magnifying glasses and spectacles for the scholar's work. The later chemistry of flint glass adds the prism, the scholar's finest optical aid."
-msgstr "Открывает [ref:buildings:optical_workshop|оптическую мастерскую]: шлифованные линзы, лупы и очки для работы учёного. Более поздняя химия флинтгласа добавляет призму — лучшее оптическое средство учёного."
+msgid "Unlocks the [ref:buildings:optical_workshop]: ground lenses, magnifying glasses and spectacles for the scholar's work. The later chemistry of flint glass adds the prism, and microscopy crowns the series with the [ref:products:microscope|microscope]."
+msgstr "Открывает [ref:buildings:optical_workshop|оптическую мастерскую]: шлифованные линзы, лупы и очки для работы учёного. Более поздняя химия флинтгласа добавляет призму, а микроскопия венчает ряд [ref:products:microscope|микроскопом]."
 
 msgctxt "technologies.description"
 msgid "Unlocks the [ref:buildings:ropewalk]."
@@ -15622,6 +15638,10 @@ msgstr "Открывает [ref:buildings:water_mill|водяную мельни
 msgctxt "technologies.description"
 msgid "Unlocks the [ref:buildings:weaver_workshop]."
 msgstr "Открывает [ref:buildings:weaver_workshop|ткацкую мастерскую]."
+
+msgctxt "technologies.description"
+msgid "Unlocks the [ref:products:microscope|microscope], ground in the [ref:buildings:optical_workshop], and scholars supplied with microscopes produce 60% more."
+msgstr "Открывает [ref:products:microscope|микроскоп], шлифуемый в [ref:buildings:optical_workshop|оптической мастерской], и учёные, снабжённые микроскопами, производят на 60% больше."
 
 msgctxt "technologies.description"
 msgid "Unlocks the ability to find and gather native metals.\nUnlocks metal ores ([ref:products:gold], [ref:products:silver], [ref:products:copper]) and metalloids ([ref:products:antimony] and [ref:products:arsenic]).\nAllows you to build the [ref:buildings:forge]."
@@ -15702,6 +15722,10 @@ msgstr "Закалённая пластина с суженным отверст
 msgctxt "technologies.flavor"
 msgid "A hotter fire changes the clay itself: the body vitrifies and mineral glazes melt into a skin that holds water. Potters reached such heat in East Asia and in the workshops of the Islamic world long before it became common elsewhere, reading the flame and mixing fluxes from ash and metal oxides. With a kiln that holds the heat through a whole firing, a workshop turns a household craft into a daily trade."
 msgstr "Более жаркий огонь меняет саму глину: черепок спекается, а минеральные глазури плавятся в гладкую плёнку, не пропускающую воду. Гончары достигали такого жара в Восточной Азии и в мастерских исламского мира задолго до того, как он стал обычным в других краях, — они читали пламя и смешивали флюсы из золы и оксидов металлов. Печь, выдерживающая жар весь обжиг, превращает домашнее ремесло в повседневный промысел."
+
+msgctxt "technologies.flavor"
+msgid "A lens had always enlarged the letter on the page; set behind a second lens in a brass tube, it enlarged the water in a ditch. Hooke drew the pores of cork and named them cells; Leeuwenhoek ground his own beads of glass and found a drop of pond water populous with creatures no one had imagined. The armed eye reported a second world waiting inside the first, and grinding lenses to enter it became a discipline of its own."
+msgstr "Линза всегда увеличивала букву на странице; вставленная за второй линзой в латунную трубу, она увеличила воду из канавы. Гук зарисовал поры пробки и назвал их клетками; Левенгук сам шлифовал свои стеклянные бусины и нашёл в капле прудовой воды существ, каких никто не воображал. Вооружённый глаз доложил о втором мире, скрытом в первом, и шлифовка линз, чтобы войти в него, стала отдельной наукой."
 
 msgctxt "technologies.flavor"
 msgid "A magnetized steel needle balanced in a graduated bowl keeps a steady bearing under fog, clouds, and forest canopy alike. Described in Song-dynasty Chinese manuals for both land surveyors and mariners and carried across the Indian Ocean and Mediterranean, the magnetic compass turned open water and trackless wilderness into charted routes."
@@ -16390,6 +16414,10 @@ msgstr "Медицина"
 msgctxt "technologies.name"
 msgid "Metallurgy"
 msgstr "Металлургия"
+
+msgctxt "technologies.name"
+msgid "Microscopy"
+msgstr "Микроскопия"
 
 msgctxt "technologies.name"
 msgid "Mineral Firing"

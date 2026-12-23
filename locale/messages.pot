@@ -5678,6 +5678,10 @@ msgid "Fires the clay of the city into the thin, ringing ware the towns pay a na
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Fits paired ground lenses into a tube forged of any solid metal, opening the small world to the eye."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Foldes and quenches the watered bar into blades that keep their edge."
 msgstr ""
 
@@ -7243,6 +7247,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Mezcal"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Microscope"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -10786,6 +10794,10 @@ msgid "Opal jewelry is ornament of the stone with no crystal structure at all: s
 msgstr ""
 
 msgctxt "resources.description"
+msgid "Paired ground lenses in a metal tube that reveal the small world."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "Pale sand of pure silica, the glassmaker's feedstock."
 msgstr ""
 
@@ -13798,6 +13810,10 @@ msgid "Mezcal"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Microscope"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Millet"
 msgstr ""
 
@@ -15602,7 +15618,7 @@ msgid "Unlocks the [ref:buildings:oil_mill]."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks the [ref:buildings:optical_workshop]: ground lenses, magnifying glasses and spectacles for the scholar's work. The later chemistry of flint glass adds the prism, the scholar's finest optical aid."
+msgid "Unlocks the [ref:buildings:optical_workshop]: ground lenses, magnifying glasses and spectacles for the scholar's work. The later chemistry of flint glass adds the prism, and microscopy crowns the series with the [ref:products:microscope|microscope]."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -15623,6 +15639,10 @@ msgstr ""
 
 msgctxt "technologies.description"
 msgid "Unlocks the [ref:buildings:weaver_workshop]."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Unlocks the [ref:products:microscope|microscope], ground in the [ref:buildings:optical_workshop], and scholars supplied with microscopes produce 60% more."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -15703,6 +15723,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "A hotter fire changes the clay itself: the body vitrifies and mineral glazes melt into a skin that holds water. Potters reached such heat in East Asia and in the workshops of the Islamic world long before it became common elsewhere, reading the flame and mixing fluxes from ash and metal oxides. With a kiln that holds the heat through a whole firing, a workshop turns a household craft into a daily trade."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "A lens had always enlarged the letter on the page; set behind a second lens in a brass tube, it enlarged the water in a ditch. Hooke drew the pores of cork and named them cells; Leeuwenhoek ground his own beads of glass and found a drop of pond water populous with creatures no one had imagined. The armed eye reported a second world waiting inside the first, and grinding lenses to enter it became a discipline of its own."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -16391,6 +16415,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Metallurgy"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Microscopy"
 msgstr ""
 
 msgctxt "technologies.name"
