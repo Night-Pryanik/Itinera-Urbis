@@ -75,6 +75,20 @@
       "prerequisites": [ [ "microscopy" ] ],
       "description": "The knowledge of contagion cuts the excess health drain of city crowding by 30%: a large city keeps the health dynamics of a smaller one.",
       "flavor": "Pasteur bent the necks of his flasks and showed that life does not spring from broth by itself; Koch grew his colonies on a clear slab of jelly and matched a single rod to a single disease. The microscope that had opened the small world made it legible: the fevers that emptied streets had carriers one could name, and a city that knew its enemy could keep its drains, its wells and its crowds under a stricter rule. The crowding of a great city no longer had to be paid for in the health of its people."
+    },
+    {
+      // The science of epidemics: quarantine, microbiology and medicine together
+      // deepen the thresholds of the city's sickness — poor health now spans −1..−7,
+      // widespread illness −8..−14, and the epidemic begins only at −15 and below.
+      // The epidemic itself always remains reachable.
+      "id": "epidemiology",
+      "name": "Epidemiology",
+      "era": "renaissance",
+      "science_cost": 10.0,
+      "icon": "epidemiology.png",
+      "prerequisites": [ [ "quarantine", "microbiology", "medicine" ] ],
+      "description": "The science of epidemics deepens the thresholds of urban sickness: poor health spans a deficit of −1 to −7, widespread illness −8 to −14, and the epidemic begins only at −15 and below.",
+      "flavor": "John Snow marked the dead of Soho on a street map and took the handle off the Broad Street pump; William Farr counted the fevers of London and found the laws hidden in the columns of figures. The quarantine had learned to close the gates, microbiology had learned to name the carrier, medicine had learned to tend the sick — epidemiology learned to read the disease itself: where it walks, how fast it spreads, and where the line runs that a city must not cross. A city that could read the line could afford to stand nearer to it."
     }
   ]
 }

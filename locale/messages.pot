@@ -8366,6 +8366,10 @@ msgid "Construction: -10% labor cost"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
+msgid "Epidemiology: deeper thresholds of illness and epidemic"
+msgstr ""
+
+msgctxt "modifiers.tech_modifiers.name"
 msgid "External-market trade income: +10%"
 msgstr ""
 
@@ -15526,6 +15530,10 @@ msgid "The master of the [ref:buildings:mint] now tests the metal as well as str
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "The science of epidemics deepens the thresholds of urban sickness: poor health spans a deficit of −1 to −7, widespread illness −8 to −14, and the epidemic begins only at −15 and below."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "The study of nature itself: what things are made of, how they move and why they change."
 msgstr ""
 
@@ -15911,6 +15919,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "Iron with a little carbon is another metal. Charcoal driven into a hot bloom and a flux that keeps the melt clean give a smith an edge that holds and a blade that does not bend."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "John Snow marked the dead of Soho on a street map and took the handle off the Broad Street pump; William Farr counted the fevers of London and found the laws hidden in the columns of figures. The quarantine had learned to close the gates, microbiology had learned to name the carrier, medicine had learned to tend the sick — epidemiology learned to read the disease itself: where it walks, how fast it spreads, and where the line runs that a city must not cross. A city that could read the line could afford to stand nearer to it."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -16331,6 +16343,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Emporia"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Epidemiology"
 msgstr ""
 
 msgctxt "technologies.name"

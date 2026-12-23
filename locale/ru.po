@@ -8364,6 +8364,10 @@ msgid "Construction: -10% labor cost"
 msgstr "Строительство: -10% к затратам труда"
 
 msgctxt "modifiers.tech_modifiers.name"
+msgid "Epidemiology: deeper thresholds of illness and epidemic"
+msgstr "Эпидемиология: пороги болезни и эпидемии глубже"
+
+msgctxt "modifiers.tech_modifiers.name"
 msgid "External-market trade income: +10%"
 msgstr "Доход от торговли на внешнем рынке: +10%"
 
@@ -15524,6 +15528,10 @@ msgid "The master of the [ref:buildings:mint] now tests the metal as well as str
 msgstr "Мастер [ref:buildings:mint|монетного двора] теперь не только чеканит, но и испытывает металл: +50% к сеньоражу монет.\nРасходует точные инструменты."
 
 msgctxt "technologies.description"
+msgid "The science of epidemics deepens the thresholds of urban sickness: poor health spans a deficit of −1 to −7, widespread illness −8 to −14, and the epidemic begins only at −15 and below."
+msgstr "Наука об эпидемиях углубляет пороги городской болезни: слабое здоровье длится при дефиците от −1 до −7, повальная болезнь — от −8 до −14, а эпидемия начинается лишь с −15 и ниже."
+
+msgctxt "technologies.description"
 msgid "The study of nature itself: what things are made of, how they move and why they change."
 msgstr "Сама природа как предмет изучения: из чего состоят вещи, как они движутся и почему изменяются."
 
@@ -15910,6 +15918,10 @@ msgstr "Индия первой научилась уваривать сок т�
 msgctxt "technologies.flavor"
 msgid "Iron with a little carbon is another metal. Charcoal driven into a hot bloom and a flux that keeps the melt clean give a smith an edge that holds and a blade that does not bend."
 msgstr "Железо с малой долей углерода — уже другой металл. Уголь, вогнанный в раскалённую крицу, и флюс, что держит плав чистым, дают кузнецу лезвие, которое держит заточку, и клинок, который не гнётся."
+
+msgctxt "technologies.flavor"
+msgid "John Snow marked the dead of Soho on a street map and took the handle off the Broad Street pump; William Farr counted the fevers of London and found the laws hidden in the columns of figures. The quarantine had learned to close the gates, microbiology had learned to name the carrier, medicine had learned to tend the sick — epidemiology learned to read the disease itself: where it walks, how fast it spreads, and where the line runs that a city must not cross. A city that could read the line could afford to stand nearer to it."
+msgstr "Джон Сноу отметил умерших Сохо на уличной карте и снял рукоять с насоса на Брод-стрит; Уильям Фарр считал лондонские лихорадки и находил законы, скрытые в столбцах цифр. Карантин умел закрывать ворота, микробиология — называть переносчика, медицина — ходить за больными; эпидемиология научилась читать саму болезнь: где она ходит, как быстро ширится и где проходит черта, которую городу нельзя переходить. Город, умеющий читать эту черту, мог позволить себе стоять к ней ближе."
 
 msgctxt "technologies.flavor"
 msgid "Knowledge kept on one shelf dies with the man who read it. Teaching makes it survive: a master reads aloud, pupils copy, question and correct, and the next generation begins where the last one stopped. Academies in China, madrasas, monastery schools and houses of learning in Africa and India kept that same cycle in their own way. A university is what a scriptorium becomes when copying gives way to teaching."
@@ -16330,6 +16342,10 @@ msgstr "Красильное дело"
 msgctxt "technologies.name"
 msgid "Emporia"
 msgstr "Эмпории"
+
+msgctxt "technologies.name"
+msgid "Epidemiology"
+msgstr "Эпидемиология"
 
 msgctxt "technologies.name"
 msgid "Farming"

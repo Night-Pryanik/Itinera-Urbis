@@ -241,6 +241,20 @@
         "modifiers": [ { "target": "health_crowding", "type": "percent", "value": -30 } ]
       },
       {
+        // The science of epidemics (epidemiology): the thresholds of the tier 2 and of
+        // the tier 3 move deeper — −8 and −15 instead of −5 and −10 — so poor health
+        // spans −1..−7, widespread illness −8..−14, and the epidemic begins only at −15
+        // and below (CityData.get_health_tier_thresholds). The epidemic itself always
+        // remains reachable — the knowledge only lets the city stand closer to the line.
+        "tech_id": "epidemiology",
+        "icon": "health.png",
+        "name": "Epidemiology: deeper thresholds of illness and epidemic",
+        "modifiers": [
+          { "target": "health_tier2_threshold", "value": -8 },
+          { "target": "health_tier3_threshold", "value": -15 }
+        ]
+      },
+      {
         "tech_id": "compass",
         "icon": "production_bonus.png",
         "name": "Fishermen: +25% production",
