@@ -4118,6 +4118,10 @@ msgid "Provides 1 public order per second. A [ref:professions:lawkeeper|lawkeepe
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "Provides 3 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "Raises the price of goods sold on the internal market by 10%."
 msgstr ""
 
@@ -4518,6 +4522,10 @@ msgid "Water-driven stampers beat fibre into pulp far faster than hands can, so 
 msgstr ""
 
 msgctxt "buildings.flavor"
+msgid "Where the sick were gathered and watched, care became a craft of its own. The temples of Egypt and Greece kept rooms where the sufferers slept in hope of cure, the emperor Ashoka ordered houses of healing along the Indian roads, the Chinese kept their court physicians and their dispensaries, the monasteries and the caravanserais of the Islamic world opened rooms for the stricken traveler, and in the Andes the healers tended their patients with the plants of the mountain terraces. The infirmary is such a room in this city: beds, remedies, and hands that do not leave the sick alone."
+msgstr ""
+
+msgctxt "buildings.flavor"
 msgid "Where water is scarce but wind is steady, sails can drive the same millstones. The cloth sail is light, cheap to replace and quick to mend, so a windmill can stand where a water wheel cannot. Its two sets of stones let one building serve more than one batch of grain."
 msgstr ""
 
@@ -4659,6 +4667,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Herbalist's House"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Infirmary"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -15172,6 +15184,10 @@ msgid "Allows you to build [ref:buildings:healer_house|herbalists' houses] and g
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Allows you to build [ref:buildings:infirmary|infirmaries]."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Allows you to build [ref:buildings:library|libraries]."
 msgstr ""
 
@@ -15964,6 +15980,10 @@ msgid "The grape is one of the oldest crops, from which people learned to make w
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "The healing art was written down wherever sickness was studied: the papyri of Egypt list their remedies, the tablets of Mesopotamia record the signs of disease, the Indian physicians set the knowledge of Ayurveda into verses, the Chinese scribes compiled their classic treatise of medicine, and the Tibetan physicians carried that learning over the high passes. Across the mountains of South America the healers knew their plants and their ways of mending. What they all shared was method: watching the sick, weighing the remedy, and keeping the knowledge for the next hand that would need it."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "The idea of value and exchange led to money, the basis of trade and city growth."
 msgstr ""
 
@@ -16313,6 +16333,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Mechanics"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Medicine"
 msgstr ""
 
 msgctxt "technologies.name"
