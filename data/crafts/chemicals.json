@@ -72,6 +72,16 @@
       "description": "Redistils a fermented drink into concentrated rectified spirit."
     },
     {
+      "id": "elixir",
+      "name": "Elixir",
+      "produced_in": [ "alchemist_house", "chemical_workshop" ],
+      "resources": { "healing_herbs": 10, "rectified_spirit": 10 },
+      "result": { "elixir": 10 },
+      "time": 8.0,
+      "unlock_tech": "distillation",
+      "description": "The [ref:professions:alchemist|alchemist] steeps [ref:products:healing_herbs|healing herbs] in [ref:products:rectified_spirit|rectified spirit] and draws off the concentrated [ref:products:elixir|elixir]."
+    },
+    {
       // Closed-still distillation splits oleoresin cleanly into volatile turpentine
       // overhead and solid rosin in the pot.
       "id": "resin_distillation",

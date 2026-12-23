@@ -815,11 +815,16 @@
       "production_bonus": 0.2
     },
     {
-      "resource": "healing_herbs",
+      // The remedies of the healer: the raw leaf of the physic garden or the
+      // distilled elixir — the better supply earns the better bonus, as with the boats.
+      "resource": "@remedies",
       "profession": [ "healer" ],
       "amount": 10,
       "interval": 10,
-      "production_bonus": 0.2
+      "members": {
+        "healing_herbs": { "production_bonus": 0.2 },
+        "elixir": { "production_bonus": 0.3 }
+      }
     },
     {
       // The healer's knives and grinders: the tools of the craft, best material first.

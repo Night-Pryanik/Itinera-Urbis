@@ -221,6 +221,14 @@
       "products": [ "floral_water", "perfume", "incense", "attar", "spirit_perfume", "branded_perfume" ]
     },
     {
+      "id": "remedies",
+      "name": "Remedies",
+      "products": [
+        "healing_herbs",
+        "elixir"
+      ]
+    },
+    {
       // The apothecary chest: the substances the healers mix into their salves and potions.
       // Listed weakest first — the soft bases and mild remedies before the potent ones; the
       // consumption rule sets the bonus of each tier by the strength of the actual effect.
