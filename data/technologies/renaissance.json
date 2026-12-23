@@ -64,31 +64,33 @@
       "flavor": "A lens had always enlarged the letter on the page; set behind a second lens in a brass tube, it enlarged the water in a ditch. Hooke drew the pores of cork and named them cells; Leeuwenhoek ground his own beads of glass and found a drop of pond water populous with creatures no one had imagined. The armed eye reported a second world waiting inside the first, and grinding lenses to enter it became a discipline of its own."
     },
     {
-      // The germ theory of disease: the knowledge of contagion cuts the excess health
-      // drain of the city's crowding by thirty percent, so a large city keeps the
-      // health dynamics of a smaller one. The epidemic itself is never touched.
+      // The germ theory of disease: with the agents of contagion named and remedies
+      // found against them the illness runs a milder course — the thresholds of the
+      // city's sickness move deeper, so poor health spans −1..−7, widespread illness
+      // −8..−14, and the epidemic begins only at −15 and below. The epidemic itself
+      // always remains reachable.
       "id": "microbiology",
       "name": "Microbiology",
       "era": "renaissance",
       "science_cost": 9.0,
       "icon": "microbiology.png",
       "prerequisites": [ [ "microscopy" ] ],
-      "description": "The knowledge of contagion cuts the excess health drain of city crowding by 30%: a large city keeps the health dynamics of a smaller one.",
-      "flavor": "Pasteur bent the necks of his flasks and showed that life does not spring from broth by itself; Koch grew his colonies on a clear slab of jelly and matched a single rod to a single disease. The microscope that had opened the small world made it legible: the fevers that emptied streets had carriers one could name, and a city that knew its enemy could keep its drains, its wells and its crowds under a stricter rule. The crowding of a great city no longer had to be paid for in the health of its people."
+      "description": "Germ theory names the agents of disease and remedies are found against them, so the illness runs a milder course: poor health spans a deficit of −1 to −7, widespread illness −8 to −14, and the epidemic begins only at −15 and below.",
+      "flavor": "Pasteur bent the necks of his flasks and showed that life does not spring from broth by itself; Koch grew his colonies on a clear slab of jelly and matched a single rod to a single disease. The fevers that emptied streets stood named at last, and against a named enemy remedies could be found. A people that knew what it was fighting sickened more rarely and bore the illness more lightly: the city could stand longer in the mild degrees of sickness and reached the grave ones later."
     },
     {
-      // The science of epidemics: quarantine, microbiology and medicine together
-      // deepen the thresholds of the city's sickness — poor health now spans −1..−7,
-      // widespread illness −8..−14, and the epidemic begins only at −15 and below.
-      // The epidemic itself always remains reachable.
+      // The science of epidemics: quarantine, microbiology and medicine together teach
+      // the city how the contagion travels through the crowd, and by its order the
+      // people keep their distance — the excess health drain of the crowding is cut by
+      // thirty percent, so a large city keeps the health dynamics of a smaller one.
       "id": "epidemiology",
       "name": "Epidemiology",
       "era": "renaissance",
       "science_cost": 10.0,
       "icon": "epidemiology.png",
       "prerequisites": [ [ "quarantine", "microbiology", "medicine" ] ],
-      "description": "The science of epidemics deepens the thresholds of urban sickness: poor health spans a deficit of −1 to −7, widespread illness −8 to −14, and the epidemic begins only at −15 and below.",
-      "flavor": "John Snow marked the dead of Soho on a street map and took the handle off the Broad Street pump; William Farr counted the fevers of London and found the laws hidden in the columns of figures. The quarantine had learned to close the gates, microbiology had learned to name the carrier, medicine had learned to tend the sick — epidemiology learned to read the disease itself: where it walks, how fast it spreads, and where the line runs that a city must not cross. A city that could read the line could afford to stand nearer to it."
+      "description": "The science of epidemics shows that contagion thickens in the crowd; by order of the city its people keep their distance, and the excess health drain of crowding is cut by 30%: a large city keeps the health dynamics of a smaller one.",
+      "flavor": "John Snow marked the dead of Soho on a street map and took the handle off the Broad Street pump; William Farr counted the fevers of London and traced them to the density of its quarters. The quarantine had learned to close the gates, microbiology had named the carrier, medicine had tended the sick — epidemiology read the road of the disease through the crowd and gave the simple answer: contagion thrives where people press together. By order of the city its people kept their distance, and the crowding of a great city no longer had to be paid for in the health of its people."
     }
   ]
 }
