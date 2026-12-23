@@ -31,6 +31,15 @@ const SEARCH_RESULT_SEPARATION: float = 2.0
 const SEARCH_POPUP_MAX_HEIGHT: float = 240.0
 const SEARCH_POPUP_GAP: float = 2.0
 
+# --- The focusing of a technology from the search ---
+# The tree glides to the found technology instead of jumping, and a pulsing ring
+# around its button shows where it landed.
+const FOCUS_SCROLL_DURATION: float = 0.35
+const FOCUS_PULSE_DURATION: float = 1.1
+const FOCUS_PULSE_PERIOD: float = 0.55
+const FOCUS_PULSE_GROW: float = 22.0 # how far the ring expands beyond the button, layout px
+const FOCUS_PULSE_WIDTH: int = 3
+
 # --- The dimensions ---
 # The metrics of the layout are variables, not constants: they are multiplied by the zoom of
 # the tree (see _update_metrics). The BASE_* constants hold the values at zoom = 1.
@@ -171,6 +180,15 @@ var _search_scroll: ScrollContainer = null
 var _search_list: VBoxContainer = null
 var _search_results: Array = []
 
+# The glide of the scroll to the focused technology and the pulse around its button.
+var _focus_scroll_active: bool = false
+var _focus_scroll_elapsed: float = 0.0
+var _focus_scroll_from: Vector2 = Vector2.ZERO
+var _focus_scroll_to: Vector2 = Vector2.ZERO
+var _focus_pulse_tech_id: String = ""
+var _focus_pulse_elapsed: float = 0.0
+var _focus_pulse_style: StyleBoxFlat = null
+
 # --- The internal nodes ---
 var _scroll: ScrollContainer
 # The LMB pan: the offsets are taken at the press and applied to the scroll as the cursor moves.
@@ -256,6 +274,9 @@ func setup(parent: Control, current_lbl: Label, science_lbl: Label = null):
     _zoom = 1.0
     _zoom_target = _zoom
     _zoom_visual = _zoom
+    _focus_scroll_active = false
+    _focus_pulse_tech_id = ""
+    _focus_pulse_elapsed = 0.0
     _update_metrics()
     _build_msdf_font()
     _build_ui(parent)
@@ -354,6 +375,7 @@ func zoom_by(factor: float, global_pos: Vector2) -> void:
     var target: float = clampf(_zoom_target * factor, ZOOM_MIN, ZOOM_MAX)
     if is_equal_approx(target, _zoom_target):
         return
+    _stop_focus_scroll()
     _zoom_target = target
     _capture_zoom_anchor(global_pos)
     _zoom_animating = true
@@ -429,6 +451,7 @@ func _compensate_scroll(wanted_h: float, wanted_v: float) -> void:
 # them. Recapturing the anchor on every drag would accumulate the rounding of the
 # scroll bars and let the tree drift away from the fingers.
 func zoom_to(value: float, global_pos: Vector2) -> void:
+    _stop_focus_scroll()
     var target: float = clampf(value, ZOOM_MIN, ZOOM_MAX)
     _zoom_cursor = global_pos - _scroll.global_position
     _zoom_target = target
@@ -917,7 +940,8 @@ func _on_search_result_pressed(tech_id: String) -> void:
     focus_tech(tech_id)
 
 # Brings the technology into the view and selects it: its button gets the highlight frame
-# together with its direct predecessors and children.
+# together with its direct predecessors and children. The scroll glides to the technology
+# and a pulsing ring marks its button.
 func focus_tech(tech_id: String) -> void:
     if tech_id.is_empty():
         return
@@ -927,7 +951,11 @@ func focus_tech(tech_id: String) -> void:
         if not _tech_nodes.has(tech_id):
             return
     _hide_tech_tooltip()
+    # A zoom still in flight would move the tree while the scroll glides to the technology.
+    if _zoom_animating:
+        _settle_zoom()
     _set_selected(tech_id)
+    _start_focus_pulse(tech_id)
     _scroll_tech_into_view(tech_id)
 
 func _scroll_tech_into_view(tech_id: String) -> void:
@@ -952,9 +980,63 @@ func _scroll_tech_into_view(tech_id: String) -> void:
     var limit_v: float = maxf(0.0, _inner.size.y - _scroll.size.y)
     var wanted_h: float = clampf(center_inner.x - _scroll.size.x * 0.5, 0.0, limit_h)
     var wanted_v: float = clampf(center_inner.y - _scroll.size.y * 0.5, 0.0, limit_v)
-    _scroll.scroll_horizontal = int(round(wanted_h))
-    _scroll.scroll_vertical = int(round(wanted_v))
-    _compensate_scroll(wanted_h, wanted_v)
+    var target := Vector2(round(wanted_h), round(wanted_v))
+    var from := Vector2(_scroll.scroll_horizontal, _scroll.scroll_vertical)
+    if not is_visible_in_tree() or from.distance_to(target) < 1.0:
+        _stop_focus_scroll()
+        _apply_scroll_position(target.x, target.y)
+        return
+    _focus_scroll_active = true
+    _focus_scroll_elapsed = 0.0
+    _focus_scroll_from = from
+    _focus_scroll_to = target
+
+func _apply_scroll_position(h: float, v: float) -> void:
+    _scroll.scroll_horizontal = int(round(h))
+    _scroll.scroll_vertical = int(round(v))
+    _compensate_scroll(h, v)
+
+# The user has taken the scroll: the glide to the found technology gives way at once.
+func _stop_focus_scroll() -> void:
+    if not _focus_scroll_active:
+        return
+    _focus_scroll_active = false
+    if _scroll != null and is_instance_valid(_scroll):
+        _compensate_scroll(float(_scroll.scroll_horizontal), float(_scroll.scroll_vertical))
+
+func _start_focus_pulse(tech_id: String) -> void:
+    _focus_pulse_tech_id = tech_id
+    _focus_pulse_elapsed = 0.0
+    if is_instance_valid(_arrows_layer):
+        _arrows_layer.queue_redraw()
+
+func _clear_focus_pulse() -> void:
+    if _focus_pulse_tech_id.is_empty():
+        return
+    _focus_pulse_tech_id = ""
+    _focus_pulse_elapsed = 0.0
+    if is_instance_valid(_arrows_layer):
+        _arrows_layer.queue_redraw()
+
+func _process_focus_animation(delta: float) -> void:
+    if _focus_scroll_active:
+        _focus_scroll_elapsed += delta
+        var t: float = clampf(_focus_scroll_elapsed / FOCUS_SCROLL_DURATION, 0.0, 1.0)
+        var eased: float = 1.0 - pow(1.0 - t, 3.0)
+        var current: Vector2 = _focus_scroll_from.lerp(_focus_scroll_to, eased)
+        if t >= 1.0:
+            _focus_scroll_active = false
+            _apply_scroll_position(_focus_scroll_to.x, _focus_scroll_to.y)
+        else:
+            _apply_scroll_position(current.x, current.y)
+    if _focus_pulse_tech_id.is_empty():
+        return
+    _focus_pulse_elapsed += delta
+    if _focus_pulse_elapsed >= FOCUS_PULSE_DURATION:
+        _focus_pulse_tech_id = ""
+        _focus_pulse_elapsed = 0.0
+    if is_instance_valid(_arrows_layer):
+        _arrows_layer.queue_redraw()
 
 func _input(event: InputEvent) -> void:
     if _scroll == null:
@@ -1002,6 +1084,8 @@ func _input(event: InputEvent) -> void:
         if mb.button_index != MOUSE_BUTTON_LEFT:
             return
         if mb.pressed:
+            # The user takes the scroll: the glide to the found technology stops.
+            _stop_focus_scroll()
             # A fresh press lifts the suppression left by the previous pan, so the
             # next click on a technology works normally.
             _suppress_click = false
@@ -1716,6 +1800,8 @@ func rebuild():
     _hide_tech_tooltip()
     _hovered_tooltip_tech_id = ""
     hide_search_results()
+    _stop_focus_scroll()
+    _clear_focus_pulse()
     # A full rebuild: we clear and create from scratch.
     # It is called on the structural changes (a new research, a completion and so on).
     for col in _columns:
@@ -2692,6 +2778,8 @@ func _on_tech_pressed(tech_id: String):
 func _set_selected(tech_id: String):
     if _selected_tech_id == tech_id:
         return
+    if tech_id != _focus_pulse_tech_id:
+        _clear_focus_pulse()
     _selected_tech_id = tech_id
     if tech_id.is_empty():
         _related_techs.clear()
@@ -2834,6 +2922,42 @@ func _on_arrows_draw():
                 Vector2(plan["edge"]["child_left"].x, plan["entry_y"]),
                 Vector2(-1.0, 0.0), color_hover, line_width
             )
+
+    _draw_focus_pulse()
+
+func _draw_focus_pulse() -> void:
+    if _focus_pulse_tech_id.is_empty() or _arrows_layer == null:
+        return
+    if not _tech_nodes.has(_focus_pulse_tech_id):
+        return
+    var entry: Dictionary = _tech_nodes[_focus_pulse_tech_id]
+    var btn: Button = entry["button"]
+    var col: int = int(entry["column"])
+    if btn == null or not is_instance_valid(btn) or col < 0 or col >= _columns.size():
+        return
+    var col_container: Control = _columns[col]
+    if col_container == null or not is_instance_valid(col_container):
+        return
+    var base_rect := Rect2(col_container.position + btn.position, btn.size)
+    var info: Color = UI_THEME.color("info")
+    var base_radius: int = int(UI_THEME.metric("panel_radius"))
+    if _focus_pulse_style == null:
+        _focus_pulse_style = StyleBoxFlat.new()
+        _focus_pulse_style.bg_color = Color(0.0, 0.0, 0.0, 0.0)
+    # Two rings offset by half a period: a new ring starts as the previous one fades.
+    for i in range(2):
+        var local_time: float = _focus_pulse_elapsed - float(i) * FOCUS_PULSE_PERIOD * 0.5
+        if local_time < 0.0:
+            continue
+        var phase: float = fposmod(local_time, FOCUS_PULSE_PERIOD) / FOCUS_PULSE_PERIOD
+        var grow: float = FOCUS_PULSE_GROW * phase
+        var alpha: float = (1.0 - phase) * (1.0 - phase) * 0.9
+        if alpha <= 0.01:
+            continue
+        _focus_pulse_style.border_color = Color(info.r, info.g, info.b, alpha)
+        _focus_pulse_style.set_border_width_all(FOCUS_PULSE_WIDTH)
+        _focus_pulse_style.set_corner_radius_all(base_radius + int(round(grow)))
+        _arrows_layer.draw_style_box(_focus_pulse_style, base_rect.grow(grow))
 
 func _merge_shared_routes(plans: Array) -> void:
     # When an arrow repeats the route of an earlier one to the same button, it stops
@@ -3186,6 +3310,7 @@ func _process_tech_tooltip(delta: float) -> void:
 
 func _process(_delta: float) -> void:
     _process_tech_tooltip(_delta)
+    _process_focus_animation(_delta)
 
     # ScrollContainer has no per-pixel scroll signal, so the pinned headings follow the
     # scroll from the frame tick. The city UI keeps processing during the active pause.

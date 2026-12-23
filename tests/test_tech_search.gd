@@ -115,6 +115,12 @@ func _run() -> void:
     check(target_row != null, "the dropdown holds the row of the target technology", state)
     if target_row != null:
         target_row.pressed.emit()
+    check(tree._focus_scroll_active, "picking a match starts the glide of the scroll", state)
+    check(tree._focus_pulse_tech_id == "silvered_glass",
+        "picking a match starts the pulse around the technology", state)
+    var wait_until: int = Time.get_ticks_msec() + 2000
+    while tree._focus_scroll_active and Time.get_ticks_msec() < wait_until:
+        await create_timer(0.02).timeout
     for _i in range(SETTLE_FRAMES):
         await process_frame
     check(not popup.visible, "picking a match hides the dropdown", state)
