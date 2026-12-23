@@ -37,6 +37,19 @@
       "prerequisites": [ [ "precision_instruments", "optics" ] ],
       "description": "Unlocks the [ref:buildings:watchmaker_house] and [ref:products:watch|pocket watches] driven by wound springs and gears.",
       "flavor": "A spring stores work by winding; gears let it out slowly and evenly; a balance wheel turns the escaping force into a steady tick. The result is a clock small enough to carry — the same mechanism that marked the tower now marks a pocket. It measures no new truth about time; it carries the art of dividing it into a hand and a dial."
+    },
+    {
+      // The study of living things as a discipline of its own: the plant and the
+      // animal understood through their growth and their breeding. The effect is the
+      // improved selection of what the fields and the folds already grow.
+      "id": "biology",
+      "name": "Biology",
+      "era": "renaissance",
+      "science_cost": 7.0,
+      "icon": "biology.png",
+      "prerequisites": [ [ "pharmacopoeia", "natural_philosophy" ] ],
+      "description": "+10% to the production of agricultural workers: the [ref:professions:farmer|farmers], [ref:professions:herder|herders], [ref:professions:stockman|stockmen], [ref:professions:swineherd|swineherds], [ref:professions:vinedresser|vinedressers], [ref:professions:planter|planters], [ref:professions:gardener|gardeners] and [ref:professions:beekeeper|beekeepers] of the city.",
+      "flavor": "The herbals of the sixteenth century described plants with a care the ancients had never asked for, and the same habit of close observation passed from the page to the field and the fold: which ear gave the fullest grain, which ewe the finest wool, which vine ripened truest. Knowing how a plant grows and how a beast breeds turned the old choosing of seed and sire into a craft, and the same work in the fields and the folds began to answer with a tenth more."
     }
   ]
 }

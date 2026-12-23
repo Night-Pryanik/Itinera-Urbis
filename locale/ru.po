@@ -8336,6 +8336,10 @@ msgid "The citizens celebrate! +50% production."
 msgstr "Жители празднуют! +50% к производству."
 
 msgctxt "modifiers.tech_modifiers.name"
+msgid "Agricultural workers: +10% production"
+msgstr "Работники сельского хозяйства: +10% к производству"
+
+msgctxt "modifiers.tech_modifiers.name"
 msgid "Assaying: +50% to the mint worker's output"
 msgstr "Пробирное дело: +50% к продукции монетчика"
 
@@ -15156,6 +15160,10 @@ msgid "+10% to the production of [ref:improvements:mine|mines], [ref:improvement
 msgstr "+10% к добыче [ref:improvements:mine|шахт], [ref:improvements:quarry|каменоломен] и [ref:buildings:builders_yard|двора строителей]."
 
 msgctxt "technologies.description"
+msgid "+10% to the production of agricultural workers: the [ref:professions:farmer|farmers], [ref:professions:herder|herders], [ref:professions:stockman|stockmen], [ref:professions:swineherd|swineherds], [ref:professions:vinedresser|vinedressers], [ref:professions:planter|planters], [ref:professions:gardener|gardeners] and [ref:professions:beekeeper|beekeepers] of the city."
+msgstr "+10% к производству работников сельского хозяйства: [ref:professions:farmer|фермеров], [ref:professions:herder|скотоводов], [ref:professions:stockman|животноводов], [ref:professions:swineherd|свиноводов], [ref:professions:vinedresser|виноградарей], [ref:professions:planter|плантаторов], [ref:professions:gardener|садовников] и [ref:professions:beekeeper|пчеловодов] города."
+
+msgctxt "technologies.description"
 msgid "+20% to resource production on [ref:improvements:farm|farms] and [ref:buildings:animal_mill|animal mills].\nReduces the effect of distance from the city on the work cost of building improvements by 20%."
 msgstr "+20% к производству ресурсов на [ref:improvements:farm|фермах] и [ref:buildings:animal_mill|мельницах с тягой животных].\nСнижает влияние расстояния до города на стоимость работ по возведению улучшений на 20%."
 
@@ -16016,6 +16024,10 @@ msgid "The healing art was written down wherever sickness was studied: the papyr
 msgstr "Целительное искусство записывали всюду, где изучали болезни: папирусы Египта перечисляют свои снадобья, таблички Месопотамии хранят признаки недугов, индийские врачи вложили знания Аюрведы в стихи, китайские книжники свели свой классический трактат о медицине, а тибетские лекари пронесли это учение через высокие перевалы. За горами Южной Америки знахари знали свои растения и способы лечения. Их объединял метод: наблюдать больного, взвешивать снадобье и сохранять знание для той руки, которой оно понадобится."
 
 msgctxt "technologies.flavor"
+msgid "The herbals of the sixteenth century described plants with a care the ancients had never asked for, and the same habit of close observation passed from the page to the field and the fold: which ear gave the fullest grain, which ewe the finest wool, which vine ripened truest. Knowing how a plant grows and how a beast breeds turned the old choosing of seed and sire into a craft, and the same work in the fields and the folds began to answer with a tenth more."
+msgstr "Травники XVI века описывали растения с тщанием, какого античность не требовала, и та же привычка пристального наблюдения перешла со страницы на поле и на двор: какой колос даёт полное зерно, какая овца — тончайшую шерсть, какая лоза поспевает вернее. Знание о том, как растёт растение и как размножается животное, превратило старый отбор семени и производителя в ремесло, и та же работа на полях и на дворах стала отвечать десятой долей больше."
+
+msgctxt "technologies.flavor"
 msgid "The idea of value and exchange led to money, the basis of trade and city growth."
 msgstr "Понятие стоимости и обмена привело к появлению денег — основы торговли и роста городов."
 
@@ -16154,6 +16166,10 @@ msgstr "Пчеловодство"
 msgctxt "technologies.name"
 msgid "Bills of Exchange"
 msgstr "Вексели"
+
+msgctxt "technologies.name"
+msgid "Biology"
+msgstr "Биология"
 
 msgctxt "technologies.name"
 msgid "Blast Furnace"
