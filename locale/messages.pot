@@ -480,6 +480,9 @@ msgstr ""
 msgid ": %d / %d (%s/sec)"
 msgstr ""
 
+msgid "A crowded city needs more care per citizen: above %d residents the crowding raises the health drain."
+msgstr ""
+
 msgid "A lawkeeper may decide guilt, pass sentence and carry it out immediately. There is no right of appeal."
 msgstr ""
 
@@ -1246,6 +1249,9 @@ msgid "Crime"
 msgstr ""
 
 msgid "Crime losses on income"
+msgstr ""
+
+msgid "Crowding"
 msgstr ""
 
 msgid "Culture:"

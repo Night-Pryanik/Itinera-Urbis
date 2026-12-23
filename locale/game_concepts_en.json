@@ -347,7 +347,10 @@
         the resort are kept by the [ref:professions:attendant|attendant], whose care is the room and the guest. 
         Sewers and baths want water: they cannot be built where the city has no access to 
         fresh water. Every citizen, in turn, writes off a part of the care simply by 
-        living. While the care exceeds the need, the surplus quietly feeds happiness — just as the surplus of 
+        living — and the more crowded the city, the more each one writes off: up to the size 
+        of a small town the drain stays one unit of care per citizen, and past it the 
+        crowding multiplies the drain, so the need outpaces the headcount. While the care 
+        exceeds the need, the surplus quietly feeds happiness — just as the surplus of 
         order does.\n\n
         And when the need exceeds the care, the sickness comes — by degrees. It spreads through the workshops 
         first: hands grow slower, the output wilts and gloom settles on the streets. Deeper yet, the illness 
@@ -359,12 +362,13 @@
         their like sharpen the healer’s work, yet no city doses itself out of neglect: herbs are a bonus to the 
         care, not a substitute for it.\n\n
         How to get the most from health:\n
-        • Remember that the need grows with the city: while the citizens are few, the care of the city itself 
-        covers them; as the streets fill, the herbalist’s houses must keep pace.\n• Staff the houses: a house with a working healer is the strongest care the city can hold; an empty one 
+        • Remember that the need outgrows the city: while the citizens are few, the care of the city itself 
+        covers them; as the streets fill, the crowding makes every new citizen cost more care than the 
+        last, and the herbalist’s houses must do more than keep pace.\n• Staff the houses: a house with a working healer is the strongest care the city can hold; an empty one 
         is little more than a roof over the sick.\n• Take the mineral springs into use: a resort with an [ref:professions:attendant|attendant] adds to the 
         health of the city — and to its amusement 
-        besides, which the springs have always given.\n• Keep the herbs as a bonus and the healers as the rule: remedies multiply the work but never replace it.\n• Watch the Health section on the Resources tab: it shows where the care comes from and what the citizens 
-        write off.\n\n
+        besides, which the springs have always given.\n• Keep the herbs as a bonus and the healers as the rule: remedies multiply the work but never replace it.\n• Watch the Health section on the Resources tab: it shows where the care comes from, what the citizens 
+        write off, and how much the crowding adds to it.\n\n
         Seen whole, history teaches a simple thing: health is neither manufactured nor bought — it is kept, day 
         by day, by water and food, clean air and careful hands. If education is the occupation of the few, 
         amusement the need of all, order a paid service and happiness the reward the city earns by all of it, 

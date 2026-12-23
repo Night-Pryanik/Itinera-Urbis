@@ -107,6 +107,7 @@ var health_warning: Label
 var health_total: Label
 var health_income: Label
 var health_expense: Label
+var health_crowding: Label
 var culture_section: Control = null
 var storage_list: Node = null
 var tamed_list: Node = null
@@ -1102,6 +1103,7 @@ func _fill_health_section() -> void:
     health_total = _culture_group_header("", true)
     health_income = _flow_label(true)
     health_expense = _flow_label(false)
+    health_crowding = _flow_label(false)
     health_list.add_child(health_total)
     health_warning = Label.new()
     health_warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -1110,6 +1112,7 @@ func _fill_health_section() -> void:
     health_list.add_child(health_income)
     health_list.add_child(_culture_group_header(tr("Expense")))
     health_list.add_child(health_expense)
+    health_list.add_child(health_crowding)
     _update_health_values()
 
 func _update_health_values() -> void:
@@ -1136,6 +1139,13 @@ func _update_health_values() -> void:
     health_income.text = "\n".join(income_lines)
     health_expense.text = _flow_source_text(tr("Citizens"),
             CityData.get_health_expense(), false)
+    var crowding := CityData.get_health_crowding_multiplier()
+    health_crowding.visible = crowding > 1.0
+    if health_crowding.visible:
+        health_crowding.text = CULTURE_BULLET + tr("Crowding") + ": +%d%%" \
+                % roundi((crowding - 1.0) * 100.0)
+        health_crowding.tooltip_text = tr("A crowded city needs more care per citizen: above %d residents the crowding raises the health drain.") \
+                % int(GameData.game_balance.get("health_crowding_reference", 10.0))
 
 func _fill_happiness_section() -> void:
     if happiness_section == null:

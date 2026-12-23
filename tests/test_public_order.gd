@@ -42,17 +42,17 @@ func _run() -> void:
     city.total_population = 20
     # The health dynamics is kept neutral (income = expense) so the samples isolate the
     # crime: the sickness tiers would otherwise deduct happiness on their own.
-    city.health_worker_income = city.total_population - 10.0
+    city.health_worker_income = city.get_health_expense() - city.get_health_base_income()
     var growth: float = city.get_happiness_rate_per_sec()
     city.total_population = 30
-    city.health_worker_income = city.total_population - 10.0
+    city.health_worker_income = city.get_health_expense() - city.get_health_base_income()
     if not is_equal_approx(city.get_happiness_rate_per_sec(), growth * 0.8):
         push_error("Expected reduced happiness growth")
         quit(1)
         return
     city._start_celebration()
     city.total_population = 40
-    city.health_worker_income = city.total_population - 10.0
+    city.health_worker_income = city.get_health_expense() - city.get_health_base_income()
     city._tick_happiness()
     if city.is_celebration_active() or city.get_happiness_rate_per_sec() > 0:
         push_error("Lawlessness must stop celebrations and happiness growth")

@@ -534,6 +534,8 @@ var working_lawkeepers := 0
 # citizens consume (get_health_income / get_health_expense). There is no stored pool:
 # the balance of the last tick IS the state, and its tiers drive the production penalty,
 # the happiness deduction, the stop of the growth and the epidemic (health_tier).
+# The need of the citizens is not linear in the headcount: above the reference
+# population the crowding raises the drain per citizen (get_health_crowding_multiplier).
 var health_building_income := 0.0
 var health_worker_income := 0.0
 # Published per tick: the merged income of the map improvements (a resort on a mineral
@@ -648,14 +650,49 @@ func get_health_income() -> float:
     return get_health_base_income() + health_building_income + health_worker_income \
             + get_health_improvement_income()
 
-# The health one citizen writes off per tick.
+# The health the citizens write off per tick before the quarantine: the headcount times
+# the per-citizen rate, raised by the crowding of the city (get_health_crowding_multiplier).
+func get_health_population_expense() -> float:
+    return float(total_population) * float(GameData.game_balance.get("health_per_citizen", 1.0)) \
+            * get_health_crowding_multiplier()
+
+# The total health the citizens write off per tick: the population drain with the crowding,
+# cut by the "Quarantine" decree — the contagion is contained, so the population wastes
+# the health at the reduced rate while the decree is in force.
 func get_health_expense() -> float:
-    var expense := float(total_population) * float(GameData.game_balance.get("health_per_citizen", 1.0))
-    # The "Quarantine" decree contains the contagion: the population wastes the health
-    # at the reduced rate while the decree is in force.
+    var expense := get_health_population_expense()
     if is_decree_active("quarantine"):
         expense *= float(GameData.game_balance.get("quarantine_health_expense_factor", 0.5))
     return expense
+
+# The crowding multiplier of the health drain: 1 + ((N / reference)^exponent − 1) × relief.
+# The need of a city grows faster than its headcount, so a crowded city spends more care
+# per citizen than a small one. Up to the reference population the drain stays linear —
+# one citizen, one unit of health. The relief is the share of the crowding excess the
+# city avoids through its knowledge (get_health_crowding_relief).
+func get_health_crowding_multiplier() -> float:
+    var reference := float(GameData.game_balance.get("health_crowding_reference", 10.0))
+    var exponent := float(GameData.game_balance.get("health_crowding_exponent", 0.0))
+    if exponent <= 0.0 or reference <= 0.0 or float(total_population) <= reference:
+        return 1.0
+    var excess := pow(float(total_population) / reference, exponent) - 1.0
+    return 1.0 + excess * get_health_crowding_relief()
+
+# The crowding relief: 1.0 means the whole crowding excess applies. A technology lowers it
+# through the modifier target "health_crowding" (data/modifiers.json, tech_modifiers, a
+# percentage: −30 → 0.7), so the knowledge of the contagion lets a large city keep the
+# health drain of a smaller one.
+func get_health_crowding_relief() -> float:
+    var relief := 1.0
+    for tm in GameData.modifiers.get("tech_modifiers", []):
+        var tech_id := String(tm.get("tech_id", ""))
+        if tech_id == "" or not is_tech_unlocked(tech_id):
+            continue
+        for mod in tm.get("modifiers", []):
+            if String(mod.get("target", "")) != "health_crowding":
+                continue
+            relief *= 1.0 + float(mod.get("value", 0.0)) / 100.0
+    return clampf(relief, 0.0, 1.0)
 
 # The net health dynamics of the last tick (income − expense); may be negative.
 func get_health_balance() -> float:

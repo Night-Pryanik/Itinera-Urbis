@@ -747,6 +747,8 @@ const GAME_BALANCE_BLOCKS := {
         "celebration_duration_sec": LEAF,
         "health_base_growth": LEAF,
         "health_per_citizen": LEAF,
+        "health_crowding_reference": LEAF,
+        "health_crowding_exponent": LEAF,
         "health_happiness_threshold": LEAF,
         "happiness_health_ratio": LEAF,
         "health_death_rate_base": LEAF,
