@@ -83,8 +83,10 @@ func _run() -> void:
 
     # --- 4. The epidemic before the decree, and the issue ---
     city.total_population = 20
-    _check(is_equal_approx(city.get_health_expense(), 20.0),
-            "twenty citizens must drain the health of 20")
+    # Twenty citizens above the crowding reference of ten: the drain is 20 × 2^0.1.
+    var crowded_drain := 20.0 * pow(2.0, 0.1)
+    _check(is_equal_approx(city.get_health_expense(), crowded_drain),
+            "twenty citizens must drain the health of 20 × the crowding factor")
     _check(city.health_tier() == 3,
             "the dynamics of −10 must open the epidemic tier")
     city.celebration_active = true
@@ -103,10 +105,10 @@ func _run() -> void:
             "the timer must start at the full duration")
 
     # --- 5. The quarantine halves the health drain and lifts the epidemic ---
-    _check(is_equal_approx(city.get_health_expense(), 10.0),
-            "the quarantine must halve the health drain: 20 down to 10")
-    _check(is_equal_approx(city.get_health_balance(), 0.0),
-            "the halved drain must lift the dynamics by 10")
+    _check(is_equal_approx(city.get_health_expense(), crowded_drain * 0.5),
+            "the quarantine must halve the health drain")
+    _check(is_equal_approx(city.get_health_balance(), 10.0 - crowded_drain * 0.5),
+            "the halved drain must lift the dynamics")
     _check(city.health_tier() == 0,
             "the lifted dynamics must leave the epidemic tier")
 
@@ -137,7 +139,7 @@ func _run() -> void:
             "the expired decree must leave the force")
     _check(not city.decree_timers.has("quarantine"),
             "the expired timer must be removed")
-    _check(is_equal_approx(city.get_health_expense(), 20.0),
+    _check(is_equal_approx(city.get_health_expense(), crowded_drain),
             "the health drain must return to the full rate after the expiry")
     _check(city.health_tier() == 3,
             "the dynamics must fall back into the epidemic without the decree")

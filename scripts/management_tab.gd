@@ -222,7 +222,7 @@ func _build_decrees() -> void:
 func _update_decree(id: String) -> void:
     var row: Dictionary = decree_rows[id]
     var saved := 1.0 - float(GameData.game_balance.get("quarantine_health_expense_factor", 0.5))
-    var gain := float(CityData.total_population) * float(GameData.game_balance.get("health_per_citizen", 1.0)) * saved
+    var gain := CityData.get_health_population_expense() * saved
     row.effect.text = tr("Health drain of the population: −%d%%") % roundi(saved * 100.0) \
             + " · " + tr("Health dynamics: +%s per second") % str(snappedf(gain, 0.01))
     row.price.text = tr("Cost: %d coins") % CityData.decree_cost(id) \

@@ -477,6 +477,9 @@ msgstr "300 пикс/с"
 msgid ": %d / %d (%s/sec)"
 msgstr ": %d / %d (%s/сек)"
 
+msgid "A crowded city needs more care per citizen: above %d residents the crowding raises the health drain."
+msgstr "Тесный город требует больше заботы на жителя: сверх %d жителей теснота повышает расход здоровья."
+
 msgid "A lawkeeper may decide guilt, pass sentence and carry it out immediately. There is no right of appeal."
 msgstr "Законник вправе единолично установить вину, вынести приговор и немедленно привести его в исполнение. Обжаловать решение нельзя."
 
@@ -1244,6 +1247,9 @@ msgstr "Преступность"
 
 msgid "Crime losses on income"
 msgstr "Потери доходов из-за преступности"
+
+msgid "Crowding"
+msgstr "Теснота"
 
 msgid "Culture:"
 msgstr "Культура:"
