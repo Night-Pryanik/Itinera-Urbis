@@ -15176,8 +15176,8 @@ msgid "+10% to the production of [ref:improvements:mine|mines], [ref:improvement
 msgstr "+10% к добыче [ref:improvements:mine|шахт], [ref:improvements:quarry|каменоломен] и [ref:buildings:builders_yard|двора строителей]."
 
 msgctxt "technologies.description"
-msgid "+10% to the production of agricultural workers: the [ref:professions:farmer|farmers], [ref:professions:herder|herders], [ref:professions:stockman|stockmen], [ref:professions:swineherd|swineherds], [ref:professions:vinedresser|vinedressers], [ref:professions:planter|planters], [ref:professions:gardener|gardeners] and [ref:professions:beekeeper|beekeepers] of the city. Unlocks the [ref:products:microscope|microscope], ground in the [ref:buildings:optical_workshop]: scholars supplied with microscopes produce 60% more."
-msgstr "+10% к производству работников сельского хозяйства: [ref:professions:farmer|фермеров], [ref:professions:herder|скотоводов], [ref:professions:stockman|животноводов], [ref:professions:swineherd|свиноводов], [ref:professions:vinedresser|виноградарей], [ref:professions:planter|плантаторов], [ref:professions:gardener|садовников] и [ref:professions:beekeeper|пчеловодов] города. Открывает [ref:products:microscope|микроскоп], шлифуемый в [ref:buildings:optical_workshop|оптической мастерской]: учёные, снабжённые микроскопами, производят на 60% больше."
+msgid "+10% to the production of agricultural workers: the [ref:professions:farmer|farmers], [ref:professions:herder|herders], [ref:professions:stockman|stockmen], [ref:professions:swineherd|swineherds], [ref:professions:vinedresser|vinedressers], [ref:professions:planter|planters], [ref:professions:gardener|gardeners] and [ref:professions:beekeeper|beekeepers] of the city."
+msgstr "+10% к производству работников сельского хозяйства: [ref:professions:farmer|фермеров], [ref:professions:herder|скотоводов], [ref:professions:stockman|животноводов], [ref:professions:swineherd|свиноводов], [ref:professions:vinedresser|виноградарей], [ref:professions:planter|плантаторов], [ref:professions:gardener|садовников] и [ref:professions:beekeeper|пчеловодов] города."
 
 msgctxt "technologies.description"
 msgid "+20% to resource production on [ref:improvements:farm|farms] and [ref:buildings:animal_mill|animal mills].\nReduces the effect of distance from the city on the work cost of building improvements by 20%."
@@ -15616,8 +15616,8 @@ msgid "Unlocks the [ref:buildings:oil_mill]."
 msgstr "Открывает [ref:buildings:oil_mill|маслобойню]."
 
 msgctxt "technologies.description"
-msgid "Unlocks the [ref:buildings:optical_workshop]: ground lenses, magnifying glasses and spectacles for the scholar's work. The later chemistry of flint glass adds the prism, and biology crowns the series with the [ref:products:microscope|microscope]."
-msgstr "Открывает [ref:buildings:optical_workshop|оптическую мастерскую]: шлифованные линзы, лупы и очки для работы учёного. Более поздняя химия флинтгласа добавляет призму, а биология венчает ряд [ref:products:microscope|микроскопом]."
+msgid "Unlocks the [ref:buildings:optical_workshop]: ground lenses, magnifying glasses and spectacles for the scholar's work. The later chemistry of flint glass adds the prism, and microscopy crowns the series with the [ref:products:microscope|microscope]."
+msgstr "Открывает [ref:buildings:optical_workshop|оптическую мастерскую]: шлифованные линзы, лупы и очки для работы учёного. Более поздняя химия флинтгласа добавляет призму, а микроскопия венчает ряд [ref:products:microscope|микроскопом]."
 
 msgctxt "technologies.description"
 msgid "Unlocks the [ref:buildings:ropewalk]."
@@ -15638,6 +15638,10 @@ msgstr "Открывает [ref:buildings:water_mill|водяную мельни
 msgctxt "technologies.description"
 msgid "Unlocks the [ref:buildings:weaver_workshop]."
 msgstr "Открывает [ref:buildings:weaver_workshop|ткацкую мастерскую]."
+
+msgctxt "technologies.description"
+msgid "Unlocks the [ref:products:microscope|microscope], ground in the [ref:buildings:optical_workshop], and scholars supplied with microscopes produce 60% more."
+msgstr "Открывает [ref:products:microscope|микроскоп], шлифуемый в [ref:buildings:optical_workshop|оптической мастерской], и учёные, снабжённые микроскопами, производят на 60% больше."
 
 msgctxt "technologies.description"
 msgid "Unlocks the ability to find and gather native metals.\nUnlocks metal ores ([ref:products:gold], [ref:products:silver], [ref:products:copper]) and metalloids ([ref:products:antimony] and [ref:products:arsenic]).\nAllows you to build the [ref:buildings:forge]."
@@ -15718,6 +15722,10 @@ msgstr "Закалённая пластина с суженным отверст
 msgctxt "technologies.flavor"
 msgid "A hotter fire changes the clay itself: the body vitrifies and mineral glazes melt into a skin that holds water. Potters reached such heat in East Asia and in the workshops of the Islamic world long before it became common elsewhere, reading the flame and mixing fluxes from ash and metal oxides. With a kiln that holds the heat through a whole firing, a workshop turns a household craft into a daily trade."
 msgstr "Более жаркий огонь меняет саму глину: черепок спекается, а минеральные глазури плавятся в гладкую плёнку, не пропускающую воду. Гончары достигали такого жара в Восточной Азии и в мастерских исламского мира задолго до того, как он стал обычным в других краях, — они читали пламя и смешивали флюсы из золы и оксидов металлов. Печь, выдерживающая жар весь обжиг, превращает домашнее ремесло в повседневный промысел."
+
+msgctxt "technologies.flavor"
+msgid "A lens had always enlarged the letter on the page; set behind a second lens in a brass tube, it enlarged the water in a ditch. Hooke drew the pores of cork and named them cells; Leeuwenhoek ground his own beads of glass and found a drop of pond water populous with creatures no one had imagined. The armed eye reported a second world waiting inside the first, and grinding lenses to enter it became a discipline of its own."
+msgstr "Линза всегда увеличивала букву на странице; вставленная за второй линзой в латунную трубу, она увеличила воду из канавы. Гук зарисовал поры пробки и назвал их клетками; Левенгук сам шлифовал свои стеклянные бусины и нашёл в капле прудовой воды существ, каких никто не воображал. Вооружённый глаз доложил о втором мире, скрытом в первом, и шлифовка линз, чтобы войти в него, стала отдельной наукой."
 
 msgctxt "technologies.flavor"
 msgid "A magnetized steel needle balanced in a graduated bowl keeps a steady bearing under fog, clouds, and forest canopy alike. Described in Song-dynasty Chinese manuals for both land surveyors and mariners and carried across the Indian Ocean and Mediterranean, the magnetic compass turned open water and trackless wilderness into charted routes."
@@ -16406,6 +16414,10 @@ msgstr "Медицина"
 msgctxt "technologies.name"
 msgid "Metallurgy"
 msgstr "Металлургия"
+
+msgctxt "technologies.name"
+msgid "Microscopy"
+msgstr "Микроскопия"
 
 msgctxt "technologies.name"
 msgid "Mineral Firing"

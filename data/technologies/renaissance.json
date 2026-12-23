@@ -41,16 +41,27 @@
     {
       // The study of living things as a discipline of its own: the plant and the
       // animal understood through their growth and their breeding. The effect is the
-      // improved selection of what the fields and the folds already grow, and the
-      // microscope that opens the small world to the scholar's eye.
+      // improved selection of what the fields and the folds already grow.
       "id": "biology",
       "name": "Biology",
       "era": "renaissance",
       "science_cost": 7.0,
       "icon": "biology.png",
       "prerequisites": [ [ "pharmacopoeia", "natural_philosophy" ] ],
-      "description": "+10% to the production of agricultural workers: the [ref:professions:farmer|farmers], [ref:professions:herder|herders], [ref:professions:stockman|stockmen], [ref:professions:swineherd|swineherds], [ref:professions:vinedresser|vinedressers], [ref:professions:planter|planters], [ref:professions:gardener|gardeners] and [ref:professions:beekeeper|beekeepers] of the city. Unlocks the [ref:products:microscope|microscope], ground in the [ref:buildings:optical_workshop]: scholars supplied with microscopes produce 60% more.",
+      "description": "+10% to the production of agricultural workers: the [ref:professions:farmer|farmers], [ref:professions:herder|herders], [ref:professions:stockman|stockmen], [ref:professions:swineherd|swineherds], [ref:professions:vinedresser|vinedressers], [ref:professions:planter|planters], [ref:professions:gardener|gardeners] and [ref:professions:beekeeper|beekeepers] of the city.",
       "flavor": "The herbals of the sixteenth century described plants with a care the ancients had never asked for, and the same habit of close observation passed from the page to the field and the fold: which ear gave the fullest grain, which ewe the finest wool, which vine ripened truest. Knowing how a plant grows and how a beast breeds turned the old choosing of seed and sire into a craft, and the same work in the fields and the folds began to answer with a tenth more."
+    },
+    {
+      // The craft of observing the small: biology and optics together unlock the compound
+      // microscope, and a supplied microscope is the finest of the scholar's optical aids.
+      "id": "microscopy",
+      "name": "Microscopy",
+      "era": "renaissance",
+      "science_cost": 8.0,
+      "icon": "microscopy.png",
+      "prerequisites": [ [ "biology", "optics" ] ],
+      "description": "Unlocks the [ref:products:microscope|microscope], ground in the [ref:buildings:optical_workshop], and scholars supplied with microscopes produce 60% more.",
+      "flavor": "A lens had always enlarged the letter on the page; set behind a second lens in a brass tube, it enlarged the water in a ditch. Hooke drew the pores of cork and named them cells; Leeuwenhoek ground his own beads of glass and found a drop of pond water populous with creatures no one had imagined. The armed eye reported a second world waiting inside the first, and grinding lenses to enter it became a discipline of its own."
     }
   ]
 }

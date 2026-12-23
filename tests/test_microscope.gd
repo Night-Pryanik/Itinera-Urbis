@@ -1,10 +1,11 @@
-# Headless regression test for the microscope of biology.
+# Headless regression test for the microscope and the microscopy technology.
 #
 # The microscope is the crown of the optical workshop and the fourth rung of the
-# scholar's optical ladder: biology unlocks the craft, and a supplied microscope
-# carries the scholar's work further than the magnifier, the spectacles or the prism.
-# The test follows the whole chain: gate, product, recipe, cycle, group and the
-# scholar's tiered bonus.
+# scholar's optical ladder: the microscopy technology (biology and optics together)
+# unlocks the craft, and a supplied microscope carries the scholar's work further
+# than the magnifier, the spectacles or the prism.
+# The test follows the whole chain: technology, gate, product, recipe, cycle,
+# group and the scholar's tiered bonus.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -23,7 +24,7 @@ func _run() -> void:
     var city = root.get_node("CityData")
     city.setup()
 
-    _test_biology(gd)
+    _test_microscopy(gd)
     _test_product(gd, city)
     _test_recipe(gd, city)
     _test_group(gd)
@@ -37,14 +38,20 @@ func _run() -> void:
     print("MICROSCOPE TEST FAILED" if _failed else "MICROSCOPE TEST OK")
     quit(1 if _failed else 0)
 
-func _test_biology(gd: Node) -> void:
-    var tech := _record(gd.technologies, "biology")
-    _check(not tech.is_empty(), "biology is a technology")
+func _test_microscopy(gd: Node) -> void:
+    var tech := _record(gd.technologies, "microscopy")
+    _check(not tech.is_empty(), "microscopy is a technology")
     if tech.is_empty():
         return
-    _check(str(tech.get("era", "")) == "renaissance", "biology belongs to the renaissance era")
+    _check(str(tech.get("era", "")) == "renaissance", "microscopy belongs to the renaissance era")
+    _check(float(tech.get("science_cost", 0)) == 8.0, "microscopy keeps its science cost")
+    _check(_option_has(tech, ["biology", "optics"]),
+        "microscopy needs both biology and optics")
+    _check(str(tech.get("icon", "")) == "microscopy.png", "microscopy names its icon")
+    _check(root.get_node("IconRegistry").get_texture("microscopy.png") != null,
+        "the microscopy icon loads")
     _check("[ref:products:microscope" in str(tech.get("description", "")),
-        "biology announces the microscope it unlocks")
+        "microscopy announces the microscope it unlocks")
     var optics := _record(gd.technologies, "optics")
     _check("[ref:products:microscope" in str(optics.get("description", "")),
         "optics narrates the microscope as the crown of the series")
@@ -57,7 +64,8 @@ func _test_product(gd: Node, city: Node) -> void:
     _check(str(product.get("type", "")) == "product", "the microscope is a product")
     _check(str(product.get("category", "")) == "tools", "the microscope is a tool, like the lenses")
     _check(int(product.get("price", 0)) == 130, "the microscope keeps its price")
-    _check(str(product.get("unlock_tech", "")) == "biology", "the microscope is opened by biology")
+    _check(str(product.get("unlock_tech", "")) == "microscopy",
+        "the microscope is opened by microscopy, not by biology alone")
     _check(str(product.get("icon", "")) == "microscope.png", "the microscope names its icon")
     _check(root.get_node("IconRegistry").get_texture("microscope.png") != null,
         "the microscope icon loads")
@@ -66,9 +74,11 @@ func _test_product(gd: Node, city: Node) -> void:
     var saved_ignore: bool = city.ignore_tech_requirements
     city.ignore_tech_requirements = false
     city.unlocked_technologies = []
-    _check(not city.is_product_available("microscope"), "the microscope is locked before biology")
+    _check(not city.is_product_available("microscope"), "the microscope is locked before microscopy")
     city.unlocked_technologies.append("biology")
-    _check(city.is_product_available("microscope"), "biology unlocks the microscope")
+    _check(not city.is_product_available("microscope"), "biology alone does not unlock the microscope")
+    city.unlocked_technologies.append("microscopy")
+    _check(city.is_product_available("microscope"), "microscopy unlocks the microscope")
     city.unlocked_technologies = saved_techs
     city.ignore_tech_requirements = saved_ignore
 
@@ -154,6 +164,18 @@ func _find_rule(rules: Array, key: String) -> Dictionary:
         if str(entry.get("display_key", "")) == key:
             return entry
     return {}
+
+func _option_has(tech: Dictionary, ids: Array) -> bool:
+    for option in tech.get("prerequisites", []):
+        if not option is Array:
+            continue
+        var matches := true
+        for id in ids:
+            if not option.has(id):
+                matches = false
+        if matches:
+            return true
+    return false
 
 func _record(records: Array, id: String) -> Dictionary:
     for record in records:

@@ -15178,7 +15178,7 @@ msgid "+10% to the production of [ref:improvements:mine|mines], [ref:improvement
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "+10% to the production of agricultural workers: the [ref:professions:farmer|farmers], [ref:professions:herder|herders], [ref:professions:stockman|stockmen], [ref:professions:swineherd|swineherds], [ref:professions:vinedresser|vinedressers], [ref:professions:planter|planters], [ref:professions:gardener|gardeners] and [ref:professions:beekeeper|beekeepers] of the city. Unlocks the [ref:products:microscope|microscope], ground in the [ref:buildings:optical_workshop]: scholars supplied with microscopes produce 60% more."
+msgid "+10% to the production of agricultural workers: the [ref:professions:farmer|farmers], [ref:professions:herder|herders], [ref:professions:stockman|stockmen], [ref:professions:swineherd|swineherds], [ref:professions:vinedresser|vinedressers], [ref:professions:planter|planters], [ref:professions:gardener|gardeners] and [ref:professions:beekeeper|beekeepers] of the city."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -15618,7 +15618,7 @@ msgid "Unlocks the [ref:buildings:oil_mill]."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks the [ref:buildings:optical_workshop]: ground lenses, magnifying glasses and spectacles for the scholar's work. The later chemistry of flint glass adds the prism, and biology crowns the series with the [ref:products:microscope|microscope]."
+msgid "Unlocks the [ref:buildings:optical_workshop]: ground lenses, magnifying glasses and spectacles for the scholar's work. The later chemistry of flint glass adds the prism, and microscopy crowns the series with the [ref:products:microscope|microscope]."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -15639,6 +15639,10 @@ msgstr ""
 
 msgctxt "technologies.description"
 msgid "Unlocks the [ref:buildings:weaver_workshop]."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Unlocks the [ref:products:microscope|microscope], ground in the [ref:buildings:optical_workshop], and scholars supplied with microscopes produce 60% more."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -15719,6 +15723,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "A hotter fire changes the clay itself: the body vitrifies and mineral glazes melt into a skin that holds water. Potters reached such heat in East Asia and in the workshops of the Islamic world long before it became common elsewhere, reading the flame and mixing fluxes from ash and metal oxides. With a kiln that holds the heat through a whole firing, a workshop turns a household craft into a daily trade."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "A lens had always enlarged the letter on the page; set behind a second lens in a brass tube, it enlarged the water in a ditch. Hooke drew the pores of cork and named them cells; Leeuwenhoek ground his own beads of glass and found a drop of pond water populous with creatures no one had imagined. The armed eye reported a second world waiting inside the first, and grinding lenses to enter it became a discipline of its own."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -16407,6 +16415,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Metallurgy"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Microscopy"
 msgstr ""
 
 msgctxt "technologies.name"
