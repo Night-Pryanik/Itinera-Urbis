@@ -83,8 +83,8 @@ func _run() -> void:
 
     # --- 4. The epidemic before the decree, and the issue ---
     city.total_population = 20
-    # Twenty citizens above the crowding reference of ten: the drain is 20 × 2^0.1.
-    var crowded_drain := 20.0 * pow(2.0, 0.1)
+    # Twenty citizens above the crowding reference of ten: the drain is 20 × 2^0.35.
+    var crowded_drain := 20.0 * pow(2.0, 0.35)
     _check(is_equal_approx(city.get_health_expense(), crowded_drain),
             "twenty citizens must drain the health of 20 × the crowding factor")
     _check(city.health_tier() == 3,
@@ -104,13 +104,13 @@ func _run() -> void:
             city.decree_duration("quarantine")),
             "the timer must start at the full duration")
 
-    # --- 5. The quarantine halves the health drain and lifts the epidemic ---
+    # --- 5. The quarantine halves the health drain and pulls the city out of the epidemic ---
     _check(is_equal_approx(city.get_health_expense(), crowded_drain * 0.5),
             "the quarantine must halve the health drain")
     _check(is_equal_approx(city.get_health_balance(), 10.0 - crowded_drain * 0.5),
             "the halved drain must lift the dynamics")
-    _check(city.health_tier() == 0,
-            "the lifted dynamics must leave the epidemic tier")
+    _check(city.health_tier() == 1,
+            "the halved drain must pull the city out of the epidemic tier")
 
     # --- 5a. "No feast during the plague": the city looks healthy again, but under the
     # quarantine the happiness does not accumulate and no celebration may start ---

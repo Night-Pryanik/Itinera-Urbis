@@ -45,13 +45,16 @@ func _run() -> void:
         _check(is_equal_approx(city.get_health_crowding_multiplier(), 1.0),
                 "the drain must stay linear up to the reference population (%d)" % n)
     city.total_population = 20
-    _check(is_equal_approx(city.get_health_crowding_multiplier(), pow(2.0, 0.1)),
+    _check(is_equal_approx(city.get_health_crowding_multiplier(), pow(2.0, 0.35)),
             "twenty citizens must raise the drain by the crowding factor")
+    city.total_population = 30
+    _check(is_equal_approx(city.get_health_crowding_multiplier(), pow(3.0, 0.35)),
+            "thirty citizens must raise the drain by the crowding factor")
     city.total_population = 100
-    _check(is_equal_approx(city.get_health_crowding_multiplier(), pow(10.0, 0.1)),
+    _check(is_equal_approx(city.get_health_crowding_multiplier(), pow(10.0, 0.35)),
             "a hundred citizens must raise the drain by the crowding factor")
     _check(is_equal_approx(city.get_health_population_expense(),
-            100.0 * pow(10.0, 0.1)),
+            100.0 * pow(10.0, 0.35)),
             "the crowding must multiply the population drain")
     # A technology lowers the crowding excess, not the linear part of the drain.
     city.total_population = 20
@@ -62,10 +65,10 @@ func _run() -> void:
     _check(is_equal_approx(city.get_health_crowding_relief(), 0.7),
             "a −30% crowding modifier must leave the relief of 0.7")
     _check(is_equal_approx(city.get_health_crowding_multiplier(),
-            1.0 + (pow(2.0, 0.1) - 1.0) * 0.7),
+            1.0 + (pow(2.0, 0.35) - 1.0) * 0.7),
             "the crowding relief must cut the excess over the linear drain")
     _check(is_equal_approx(city.get_health_population_expense(),
-            20.0 * (1.0 + (pow(2.0, 0.1) - 1.0) * 0.7)),
+            20.0 * (1.0 + (pow(2.0, 0.35) - 1.0) * 0.7)),
             "the relieved crowding must show in the expense")
     modifiers.pop_back()
     _check(is_equal_approx(city.get_health_crowding_relief(), 1.0),
@@ -80,7 +83,7 @@ func _run() -> void:
     city.total_population = 10
 
     # --- 2. The tiers of the deficit and the production multiplier ---
-    for sample in [[11, 0.9], [14, 0.9], [15, 0.75], [18, 0.75], [19, 0.5], [40, 0.5]]:
+    for sample in [[11, 0.9], [13, 0.9], [14, 0.75], [16, 0.75], [17, 0.5], [40, 0.5]]:
         city.total_population = sample[0]
         _check(city.health_tier() >= 1,
                 "the deficit must open a tier at population %d" % sample[0])
@@ -143,7 +146,7 @@ func _run() -> void:
     city.birth_cooldown = 0.0
     city._check_population_change()
     _check(city.total_population == 4, "the birth must resume after the cooldown")
-    city.health_worker_income = 0.0 # the dynamics -5 at the population of 15
+    city.health_worker_income = 0.0 # the dynamics −7.3 at the population of 15
     city.total_population = 15
     city.idle_population = 15
     city.birth_cooldown = 0.0
@@ -152,28 +155,28 @@ func _run() -> void:
 
     # --- 7. The epidemic deaths: slow at the edge, one per tick in the deep collapse ---
     city.health_death_debt = 0.0
-    city.total_population = 19 # the dynamics −10.26: a death every few ticks
-    city.idle_population = 19
+    city.total_population = 17 # the dynamics −10.47: a death every few ticks
+    city.idle_population = 17
     for i in range(4):
         city._check_population_change()
-    _check(city.total_population == 19, "the edge of the epidemic must kill slowly")
+    _check(city.total_population == 17, "the edge of the epidemic must kill slowly")
     city._check_population_change()
-    _check(city.total_population == 18,
+    _check(city.total_population == 16,
             "the fifth tick must take one citizen and stop at the healthier dynamics")
     # A debt piled up over a long collapse must not run past the end of the epidemic:
     # every death shrinks the population and lifts the dynamics, and the next citizen is
     # taken only while the third tier still holds.
     city.health_death_debt = 5.0
-    city.total_population = 19
-    city.idle_population = 19
+    city.total_population = 17
+    city.idle_population = 17
     city._check_population_change()
-    _check(city.total_population == 18,
+    _check(city.total_population == 16,
             "the big debt must stop at one death once the dynamics leave the epidemic")
     city._check_population_change()
-    _check(city.total_population == 18,
+    _check(city.total_population == 16,
             "the leftover debt must not take another citizen")
     city.health_death_debt = 0.0
-    city.total_population = 30 # the dynamics -20: the rate reaches the speed of the famine
+    city.total_population = 30 # the dynamics −34: the rate reaches the speed of the famine
     city.idle_population = 30
     for i in range(3):
         city._check_population_change()

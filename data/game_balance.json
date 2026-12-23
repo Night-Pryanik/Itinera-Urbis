@@ -106,13 +106,13 @@
       //                        crowding multiplier applies.
       // health_crowding_exponent — the exponent of the crowding: above the reference
       //                        the drain of the city is per_citizen × N × (N / reference)^exponent,
-      //                        so the need grows faster than the headcount (0.10 → at 100
-      //                        citizens the drain is ×1.26). A technology may lower the
-      //                        excess through the tech modifier target "health_crowding"
-      //                        (CityData.get_health_crowding_relief).
+      //                        so the need grows faster than the headcount (0.35 → at 30
+      //                        citizens the drain is ×1.47, at 50 ×1.76). A technology may
+      //                        lower the excess through the tech modifier target
+      //                        "health_crowding" (CityData.get_health_crowding_relief).
       "health_per_citizen": 1.0,
       "health_crowding_reference": 10,
-      "health_crowding_exponent": 0.10,
+      "health_crowding_exponent": 0.35,
       // health_happiness_threshold — the positive health dynamics above which the
       //                        surplus feeds the happiness, exactly like the surplus
       //                        of the public order.
