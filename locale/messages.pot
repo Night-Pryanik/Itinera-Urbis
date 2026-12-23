@@ -8402,6 +8402,10 @@ msgid "Lumberjack: +10% production"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
+msgid "Microbiology: -30% health drain from crowding"
+msgstr ""
+
+msgctxt "modifiers.tech_modifiers.name"
 msgid "Miner, quarryman, builder: +10% production"
 msgstr ""
 
@@ -15510,6 +15514,10 @@ msgid "Tax income: +10%.\nInternal-market trade income: +10%.\nExternal-market t
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "The knowledge of contagion cuts the excess health drain of city crowding by 30%: a large city keeps the health dynamics of a smaller one."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "The knowledge that opens the way to markets beyond the known world."
 msgstr ""
 
@@ -15947,6 +15955,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "Parchment became an important carrier of information in the ancient world."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "Pasteur bent the necks of his flasks and showed that life does not spring from broth by itself; Koch grew his colonies on a clear slab of jelly and matched a single rod to a single disease. The microscope that had opened the small world made it legible: the fevers that emptied streets had carriers one could name, and a city that knew its enemy could keep its drains, its wells and its crowds under a stricter rule. The crowding of a great city no longer had to be paid for in the health of its people."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -16415,6 +16427,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Metallurgy"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Microbiology"
 msgstr ""
 
 msgctxt "technologies.name"

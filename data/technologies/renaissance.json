@@ -62,6 +62,19 @@
       "prerequisites": [ [ "biology", "optics" ] ],
       "description": "Unlocks the [ref:products:microscope|microscope], ground in the [ref:buildings:optical_workshop], and scholars supplied with microscopes produce 60% more.",
       "flavor": "A lens had always enlarged the letter on the page; set behind a second lens in a brass tube, it enlarged the water in a ditch. Hooke drew the pores of cork and named them cells; Leeuwenhoek ground his own beads of glass and found a drop of pond water populous with creatures no one had imagined. The armed eye reported a second world waiting inside the first, and grinding lenses to enter it became a discipline of its own."
+    },
+    {
+      // The germ theory of disease: the knowledge of contagion cuts the excess health
+      // drain of the city's crowding by thirty percent, so a large city keeps the
+      // health dynamics of a smaller one. The epidemic itself is never touched.
+      "id": "microbiology",
+      "name": "Microbiology",
+      "era": "renaissance",
+      "science_cost": 9.0,
+      "icon": "microbiology.png",
+      "prerequisites": [ [ "microscopy" ] ],
+      "description": "The knowledge of contagion cuts the excess health drain of city crowding by 30%: a large city keeps the health dynamics of a smaller one.",
+      "flavor": "Pasteur bent the necks of his flasks and showed that life does not spring from broth by itself; Koch grew his colonies on a clear slab of jelly and matched a single rod to a single disease. The microscope that had opened the small world made it legible: the fevers that emptied streets had carriers one could name, and a city that knew its enemy could keep its drains, its wells and its crowds under a stricter rule. The crowding of a great city no longer had to be paid for in the health of its people."
     }
   ]
 }

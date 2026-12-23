@@ -231,6 +231,16 @@
         "modifiers": [ { "target": "scholar_production", "type": "percent", "value": 15 } ]
       },
       {
+        // The knowledge of contagion (microbiology): the excess of the health drain
+        // above the linear part is cut by thirty percent — a large city keeps the
+        // health dynamics of a smaller one (CityData.get_health_crowding_relief).
+        // The epidemic itself is never touched by this record.
+        "tech_id": "microbiology",
+        "icon": "health.png",
+        "name": "Microbiology: -30% health drain from crowding",
+        "modifiers": [ { "target": "health_crowding", "type": "percent", "value": -30 } ]
+      },
+      {
         "tech_id": "compass",
         "icon": "production_bonus.png",
         "name": "Fishermen: +25% production",
