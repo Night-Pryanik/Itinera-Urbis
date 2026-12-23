@@ -4105,6 +4105,10 @@ msgid "Provides 1 health per second."
 msgstr "Даёт 1 единицу здоровья в секунду."
 
 msgctxt "buildings.description"
+msgid "Provides 1 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%, [ref:products:elixir|elixirs] by 30%."
+msgstr "Даёт 1 единицу здоровья в секунду. Каждый [ref:professions:healer|лекарь] добавляет ещё 3. [ref:products:healing_herbs|Целебные травы] повышают выработку лекарей на 20%, [ref:products:elixir|снадобья] — на 30%."
+
+msgctxt "buildings.description"
 msgid "Provides 1 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%."
 msgstr "Даёт 1 единицу здоровья в секунду. [ref:professions:healer] добавляет ещё 3. [ref:products:healing_herbs|Целебные травы] повышают выработку лекаря на 20%."
 
@@ -4119,6 +4123,10 @@ msgstr "Даёт 1 единицу [ref:products:general_education|общего �
 msgctxt "buildings.description"
 msgid "Provides 1 public order per second. A [ref:professions:lawkeeper|lawkeeper] adds 2 more with ordinary powers. [ref:products:writing_set|Writing sets] increase lawkeeper output by 20%."
 msgstr "Даёт 1 единицу правопорядка в секунду. [ref:professions:lawkeeper] с обычными полномочиями даёт ещё 2. [ref:products:writing_set|Письменные наборы] повышают выработку законника на 20%."
+
+msgctxt "buildings.description"
+msgid "Provides 3 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%, [ref:products:elixir|elixirs] by 30%."
+msgstr "Даёт 3 единицы здоровья в секунду. Каждый [ref:professions:healer|лекарь] добавляет ещё 3. [ref:products:healing_herbs|Целебные травы] повышают выработку лекарей на 20%, [ref:products:elixir|снадобья] — на 30%."
 
 msgctxt "buildings.description"
 msgid "Provides 3 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%."
@@ -6344,6 +6352,10 @@ msgid "Tempers and grinds the watered bar of the city into master pivots, divide
 msgstr "Закаливает и шлифует узорчатую полосу города в эталонные оси, циркули, штихели и точные калибры."
 
 msgctxt "crafts.description"
+msgid "The [ref:professions:alchemist|alchemist] steeps [ref:products:healing_herbs|healing herbs] in [ref:products:rectified_spirit|rectified spirit] and draws off the concentrated [ref:products:elixir|elixir]."
+msgstr "[ref:professions:alchemist|Алхимик] настаивает [ref:products:healing_herbs|целебные травы] на [ref:products:rectified_spirit|спирте-ректификате] и снимает густое [ref:products:elixir|снадобье]."
+
+msgctxt "crafts.description"
 msgid "The [ref:professions:attendant|attendant] keeps the baths: the water, the towels, the rooms and the guests."
 msgstr "[ref:professions:attendant|Служитель] ведает банями: вода, полотенца, залы и гости."
 
@@ -6894,6 +6906,10 @@ msgstr "Дамасское оружие"
 msgctxt "crafts.name"
 msgid "Duck"
 msgstr "Утятина"
+
+msgctxt "crafts.name"
+msgid "Elixir"
+msgstr "Снадобье"
 
 msgctxt "crafts.name"
 msgid "Empty"
@@ -8640,6 +8656,10 @@ msgid "Processed Building Materials"
 msgstr "Обработанные стройматериалы"
 
 msgctxt "product_groups.name"
+msgid "Remedies"
+msgstr "Снадобья"
+
+msgctxt "product_groups.name"
 msgid "Rope Fibers"
 msgstr "Волокна для канатов"
 
@@ -9618,6 +9638,10 @@ msgstr "Обычный камень, обжигаемый в известь."
 msgctxt "resources.description"
 msgid "A common vein mineral used as a flux in glass and enamel."
 msgstr "Распространённый жильный минерал — флюс для стекла и эмали."
+
+msgctxt "resources.description"
+msgid "A concentrated remedy: healing herbs steeped in strong spirit until their strength passes into the liquid. The prepared dose acts quicker and stronger than the raw leaf."
+msgstr "Концентрированное снадобье: лечебные травы настаивают на крепком спирте, пока их сила не перейдёт в жидкость. Готовая доза действует быстрее и сильнее сырого листа."
 
 msgctxt "resources.description"
 msgid "A cordial is a sweet, spiced spirit, and the making of it is the work of the apothecary rather than of the brewer. The base is rectified spirit, a clean and neutral spirit that carries no taste of its own; into it go the fragrant botanicals and the spices, steeped in the closed vessel, and then the sugar or the honey that turns the result into a drink rather than a tincture.\n\nCordials were the great drink of the apothecary's shop in the seventeenth and eighteenth centuries: the vessels of the shop were the still and the jar, and the physician's cordial was drunk as a remedy and sold as a pleasant thing. The recipes were written down and guarded, and the names of the houses that made them became names in their own right. In the later centuries the drink became gentler and the recipes shorter, and the cordial of the modern shop is a mixture of the neutral spirit, the fruit and the sugar.\n\nThe cordial is compounded in the [ref:buildings:distillery|distillery] by the [ref:professions:distiller|distiller] from the [ref:products:rectified_spirit|rectified spirit], with [ref:products:chamomile|chamomile] or [ref:products:cinnamon|cinnamon] and the other spices of the shelf, and with [ref:products:honey|honey] or the sugar of the [ref:buildings:sugar_boiler|sugar boiler] to sweeten it. It is sold as [ref:products:cordial|cordial], and among the spirits of the town it is the one that is taken with the medicine."
@@ -13226,6 +13250,10 @@ msgstr "Эбеновое дерево"
 msgctxt "resources.name"
 msgid "Eggs"
 msgstr "Яйца"
+
+msgctxt "resources.name"
+msgid "Elixir"
+msgstr "Снадобье"
 
 msgctxt "resources.name"
 msgid "Emery"

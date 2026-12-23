@@ -67,6 +67,16 @@
       "icon": "healing_herbs.png"
     },
     {
+      "id": "elixir",
+      "price": 40,
+      "name": "Elixir",
+      "description": "A concentrated remedy: healing herbs steeped in strong spirit until their strength passes into the liquid. The prepared dose acts quicker and stronger than the raw leaf.",
+      "type": "product",
+      "category": "other",
+      "unlock_tech": "distillation",
+      "icon": "elixir.png"
+    },
+    {
       "id": "eucalyptus_leaves",
       "price": 9,
       "name": "Eucalyptus Leaves",

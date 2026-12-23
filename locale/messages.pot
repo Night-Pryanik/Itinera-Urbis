@@ -4108,6 +4108,10 @@ msgid "Provides 1 health per second."
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "Provides 1 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%, [ref:products:elixir|elixirs] by 30%."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "Provides 1 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%."
 msgstr ""
 
@@ -4121,6 +4125,10 @@ msgstr ""
 
 msgctxt "buildings.description"
 msgid "Provides 1 public order per second. A [ref:professions:lawkeeper|lawkeeper] adds 2 more with ordinary powers. [ref:products:writing_set|Writing sets] increase lawkeeper output by 20%."
+msgstr ""
+
+msgctxt "buildings.description"
+msgid "Provides 3 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%, [ref:products:elixir|elixirs] by 30%."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -6346,6 +6354,10 @@ msgid "Tempers and grinds the watered bar of the city into master pivots, divide
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "The [ref:professions:alchemist|alchemist] steeps [ref:products:healing_herbs|healing herbs] in [ref:products:rectified_spirit|rectified spirit] and draws off the concentrated [ref:products:elixir|elixir]."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "The [ref:professions:attendant|attendant] keeps the baths: the water, the towels, the rooms and the guests."
 msgstr ""
 
@@ -6895,6 +6907,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Duck"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Elixir"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -8642,6 +8658,10 @@ msgid "Processed Building Materials"
 msgstr ""
 
 msgctxt "product_groups.name"
+msgid "Remedies"
+msgstr ""
+
+msgctxt "product_groups.name"
 msgid "Rope Fibers"
 msgstr ""
 
@@ -9619,6 +9639,10 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "A common vein mineral used as a flux in glass and enamel."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A concentrated remedy: healing herbs steeped in strong spirit until their strength passes into the liquid. The prepared dose acts quicker and stronger than the raw leaf."
 msgstr ""
 
 msgctxt "resources.description"
@@ -13227,6 +13251,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Eggs"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Elixir"
 msgstr ""
 
 msgctxt "resources.name"
