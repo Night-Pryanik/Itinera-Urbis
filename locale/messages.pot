@@ -15490,7 +15490,7 @@ msgid "Enables water-powered upgrades for the [ref:buildings:paper_workshop] and
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Germ theory names the agents of disease and remedies are found against them, so the illness runs a milder course: poor health spans a deficit of −1 to −7, widespread illness −8 to −14, and the epidemic begins only at −15 and below."
+msgid "Germ theory names the agents of disease and remedies are found against them, so the illness runs a milder course and the thresholds of sickness deepen: poor health spans a deficit of −1 to −7, widespread illness −8 to −14, and the epidemic begins only at −15 and below."
 msgstr ""
 
 msgctxt "technologies.description"
