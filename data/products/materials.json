@@ -869,6 +869,16 @@
       "category": "material",
       "unlock_tech": "hunting",
       "icon": "ivory.png"
+    },
+    {
+      "id": "fur",
+      "price": 20,
+      "name": "Fur",
+      "description": "Fur is the dressed skin of a fur-bearing animal with its coat left on: a dense layer of soft underfur beneath longer, glossy guard hairs. It is light for the warmth it holds, supple when dressed and able to take a fine nap or a dark lustre, and the whole pelt is valued for the unbroken coat along the back and flanks.\n\nPeople have worn fur since the first cold winters: prehistoric hunters stitched animal skins with sinew, and across the boreal forests of northern Asia and North America pelts became both winter clothing and a store of wealth. Sable, marten, fox, beaver and otter skins moved along forest trails and river trade routes long before any European fur market set their price, paying for metal tools, salt and grain.\n\nIn the city fur comes from the [ref:resources:fur_animals|fur-bearing animals] taken at a [ref:improvements:hunting_camp|hunting camp] by the [ref:professions:hunter|hunter]. The [ref:professions:weaver|weaver] and the [ref:professions:tanner|tanner] lay it into the seams, collars and linings of [ref:products:wool_clothes|wool clothes], [ref:products:fabric_clothes|cloth clothes], [ref:products:leather_clothes|leather clothes] and other garments as an addition. The trade opens with [ref:technologies:hunting|hunting].",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "hunting",
+      "icon": "fur.png"
     }
   ]
 }

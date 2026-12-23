@@ -24,7 +24,8 @@
 #  14) re-selecting the base recipe from the list resets the "+1" mark of the additions
 #      button, and selecting a generated recipe from the list brings the mark back.
 #  15) a goods group in the registry stands for its members, and an explicit record of a
-#      good wins over the group.
+#      good wins over the group;
+#  16) clothing recipes accept fur as an addition alongside baleen.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -101,7 +102,7 @@ func check(cond: bool, msg: String, state: Dictionary):
         state["failed"] = true
 
 
-# Every recipe yielding a clothing-group product can make a baleen variant.
+# Every recipe yielding a clothing-group product can make a baleen or a fur variant.
 # Derive the products and recipes from the data rather than a fixed list.
 func _test_clothing_extras(gd, state: Dictionary) -> void:
     var clothing: Array = gd.product_groups.get("clothes", []).duplicate()
@@ -114,15 +115,18 @@ func _test_clothing_extras(gd, state: Dictionary) -> void:
             if not (product in clothing):
                 continue
             checked += 1
-            check("baleen" in craft.get("extra_kinds", []),
-                    "clothing recipe must accept baleen: %s" % str(craft.get("id", "")), state)
-            var generated_id := str(craft.get("id", "")) + "+baleen"
-            var generated: Dictionary = gd.get_craft(generated_id)
-            check(not generated.is_empty(), "baleen recipe must resolve: %s" % generated_id, state)
-            check(generated.get("result", {}).has(str(product) + "+baleen"),
-                    "baleen recipe must produce its clothing variant: %s" % generated_id, state)
-            check(str(product) + "+baleen" in gd.product_groups.get("clothes", []),
-                    "the variant must remain in the clothing consumption group: %s" % generated_id, state)
+            for extra in ["baleen", "fur"]:
+                var extra_id := str(extra)
+                var craft_id := str(craft.get("id", ""))
+                check(extra_id in craft.get("extra_kinds", []),
+                        "clothing recipe must accept %s: %s" % [extra_id, craft_id], state)
+                var generated_id := craft_id + "+" + extra_id
+                var generated: Dictionary = gd.get_craft(generated_id)
+                check(not generated.is_empty(), "extra recipe must resolve: %s" % generated_id, state)
+                check(generated.get("result", {}).has(str(product) + "+" + extra_id),
+                        "extra recipe must produce its clothing variant: %s" % generated_id, state)
+                check(str(product) + "+" + extra_id in gd.product_groups.get("clothes", []),
+                        "the variant must remain in the clothing consumption group: %s" % generated_id, state)
     check(checked > 0, "the clothing group must have craft recipes", state)
 
 
