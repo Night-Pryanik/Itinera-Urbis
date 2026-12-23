@@ -4115,6 +4115,10 @@ msgid "Provides 1 public order per second. A [ref:professions:lawkeeper|lawkeepe
 msgstr "Даёт 1 единицу правопорядка в секунду. [ref:professions:lawkeeper] с обычными полномочиями даёт ещё 2. [ref:products:writing_set|Письменные наборы] повышают выработку законника на 20%."
 
 msgctxt "buildings.description"
+msgid "Provides 3 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%."
+msgstr "Даёт 3 единицы здоровья в секунду. Каждый [ref:professions:healer|лекарь] добавляет ещё 3. [ref:products:healing_herbs|Лекарственные травы] повышают выработку лекарей на 20%."
+
+msgctxt "buildings.description"
 msgid "Raises the price of goods sold on the internal market by 10%."
 msgstr "Повышает на 10% цену товаров, продаваемых на внутреннем рынке."
 
@@ -4515,6 +4519,10 @@ msgid "Water-driven stampers beat fibre into pulp far faster than hands can, so 
 msgstr "Водяные толчеи взбивают волокно в массу куда быстрее рук, поэтому мельница может вести несколько партий сразу. Принцип тот же, что у водяной мельницы и сукновальни, только материал другой. Мельница делает бумагу массовым товаром."
 
 msgctxt "buildings.flavor"
+msgid "Where the sick were gathered and watched, care became a craft of its own. The temples of Egypt and Greece kept rooms where the sufferers slept in hope of cure, the emperor Ashoka ordered houses of healing along the Indian roads, the Chinese kept their court physicians and their dispensaries, the monasteries and the caravanserais of the Islamic world opened rooms for the stricken traveler, and in the Andes the healers tended their patients with the plants of the mountain terraces. The infirmary is such a room in this city: beds, remedies, and hands that do not leave the sick alone."
+msgstr "Там, где больных собирали и наблюдали, забота стала отдельным ремеслом. В храмах Египта и Греции держали комнаты, где страждущие спали в надежде на исцеление; царь Ашока велел устраивать лечебницы вдоль дорог Индии; в Китае держали придворных лекарей и общественные амбулатории; монастыри и караван-сараи исламского мира открывали комнаты для больного путника, а в Андах знахари лечили своих больных растениями горных террас. Лечебница — такая комната в этом городе: кровати, снадобья и руки, что не оставляют больных одних."
+
+msgctxt "buildings.flavor"
 msgid "Where water is scarce but wind is steady, sails can drive the same millstones. The cloth sail is light, cheap to replace and quick to mend, so a windmill can stand where a water wheel cannot. Its two sets of stones let one building serve more than one batch of grain."
 msgstr "Там, где воды мало, а ветер постоянен, те же жернова приводят в движение паруса. Полотняный парус лёгок, дёшев и легко чинится, поэтому ветряная мельница может стоять там, где нельзя поставить водяное колесо. Два комплекта жерновов позволяют одной мельнице обслуживать больше зерна."
 
@@ -4657,6 +4665,10 @@ msgstr "Ручная мельница"
 msgctxt "buildings.name"
 msgid "Herbalist's House"
 msgstr "Дом знахаря"
+
+msgctxt "buildings.name"
+msgid "Infirmary"
+msgstr "Лечебница"
 
 msgctxt "buildings.name"
 msgid "Jeweler's House"
@@ -15170,6 +15182,10 @@ msgid "Allows you to build [ref:buildings:healer_house|herbalists' houses] and g
 msgstr "Позволяет строить [ref:buildings:healer_house|дома знахаря] и собирать [ref:products:healing_herbs|целебные травы]."
 
 msgctxt "technologies.description"
+msgid "Allows you to build [ref:buildings:infirmary|infirmaries]."
+msgstr "Позволяет строить [ref:buildings:infirmary|лечебницы]."
+
+msgctxt "technologies.description"
 msgid "Allows you to build [ref:buildings:library|libraries]."
 msgstr "Позволяет строить [ref:buildings:library|библиотеки]."
 
@@ -15962,6 +15978,10 @@ msgid "The grape is one of the oldest crops, from which people learned to make w
 msgstr "Виноград — древнейшая культура, из которой люди научились делать вино, важный напиток для праздников и ритуалов."
 
 msgctxt "technologies.flavor"
+msgid "The healing art was written down wherever sickness was studied: the papyri of Egypt list their remedies, the tablets of Mesopotamia record the signs of disease, the Indian physicians set the knowledge of Ayurveda into verses, the Chinese scribes compiled their classic treatise of medicine, and the Tibetan physicians carried that learning over the high passes. Across the mountains of South America the healers knew their plants and their ways of mending. What they all shared was method: watching the sick, weighing the remedy, and keeping the knowledge for the next hand that would need it."
+msgstr "Целительное искусство записывали всюду, где изучали болезни: папирусы Египта перечисляют свои снадобья, таблички Месопотамии хранят признаки недугов, индийские врачи вложили знания Аюрведы в стихи, китайские книжники свели свой классический трактат о медицине, а тибетские лекари пронесли это учение через высокие перевалы. За горами Южной Америки знахари знали свои растения и способы лечения. Их объединял метод: наблюдать больного, взвешивать снадобье и сохранять знание для той руки, которой оно понадобится."
+
+msgctxt "technologies.flavor"
 msgid "The idea of value and exchange led to money, the basis of trade and city growth."
 msgstr "Понятие стоимости и обмена привело к появлению денег — основы торговли и роста городов."
 
@@ -16312,6 +16332,10 @@ msgstr "Медоварение"
 msgctxt "technologies.name"
 msgid "Mechanics"
 msgstr "Механика"
+
+msgctxt "technologies.name"
+msgid "Medicine"
+msgstr "Медицина"
 
 msgctxt "technologies.name"
 msgid "Metallurgy"

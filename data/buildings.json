@@ -1120,6 +1120,21 @@
       "default_recipes": ["herb_growing"]
     },
     {
+      "id": "infirmary",
+      "name": "Infirmary",
+      "description": "Provides 3 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%.",
+      "flavor": "Where the sick were gathered and watched, care became a craft of its own. The temples of Egypt and Greece kept rooms where the sufferers slept in hope of cure, the emperor Ashoka ordered houses of healing along the Indian roads, the Chinese kept their court physicians and their dispensaries, the monasteries and the caravanserais of the Islamic world opened rooms for the stricken traveler, and in the Andes the healers tended their patients with the plants of the mountain terraces. The infirmary is such a room in this city: beds, remedies, and hands that do not leave the sick alone.",
+      "work_cost": 50,
+      "maintenance_cost": 1.0,
+      "additional_cost": [{"planks": 120}, {"@processed_construction_materials": 60}],
+      "icon": "infirmary.png",
+      "profession": "healer",
+      "production_slots": 2.0,
+      "unlock_tech": "medicine",
+      "default_recipes": ["healing"],
+      "additional_yield": {"health": 3}
+    },
+    {
       "id": "well",
       "name": "Well",
       "description": "Provides 1 health per second.",
