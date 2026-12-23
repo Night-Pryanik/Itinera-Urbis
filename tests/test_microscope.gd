@@ -89,7 +89,7 @@ func _test_recipe(gd: Node, city: Node) -> void:
         return
     _check(recipe.get("produced_in", []) == ["optical_workshop"],
         "the microscope is assembled in the optical workshop")
-    _check(str(recipe.get("unlock_tech", "")) == "biology", "the microscope recipe keeps its gate")
+    _check(str(recipe.get("unlock_tech", "")) == "microscopy", "the microscope recipe keeps its gate")
     _check(float(recipe.get("time", 0)) == 20.0, "the microscope keeps its time")
     _check(int(recipe.get("result", {}).get("microscope", 0)) == 5,
         "the recipe yields five microscopes")
