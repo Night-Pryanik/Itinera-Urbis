@@ -58,6 +58,9 @@ func _run() -> void:
             "the infirmary must heal by default")
     _check(float(Dictionary(infirmary.get("additional_yield", {})).get("health", 0)) == 3.0,
             "the infirmary must provide 3 health per second of its own")
+    var house: Dictionary = gd.get_building_data("healer_house")
+    _check(str(house.get("upgrades_into", "")) == "infirmary",
+            "the herbalist's house must upgrade into the infirmary")
 
     # --- 3. The recipe of the sick wards ---
     var recipe: Dictionary = gd.find_craft("healing")

@@ -1103,7 +1103,8 @@
       "production_slots": 1.0,
       "unlock_tech": "herbalism",
       "default_recipes": ["healing"],
-      "additional_yield": {"health": 1}
+      "additional_yield": {"health": 1},
+      "upgrades_into": "infirmary"
     },
     {
       "id": "physic_garden",
