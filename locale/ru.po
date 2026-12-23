@@ -15442,6 +15442,10 @@ msgid "The master of the [ref:buildings:mint] now tests the metal as well as str
 msgstr "Мастер [ref:buildings:mint|монетного двора] теперь не только чеканит, но и испытывает металл: +50% к сеньоражу монет.\nРасходует точные инструменты."
 
 msgctxt "technologies.description"
+msgid "The study of nature itself: what things are made of, how they move and why they change."
+msgstr "Сама природа как предмет изучения: из чего состоят вещи, как они движутся и почему изменяются."
+
+msgctxt "technologies.description"
 msgid "Unlocks Great Highways (road level 4): up to 80 units/sec per section."
 msgstr "Открывает большие тракты (дорога 4-го уровня): до 80 ед./с на участок."
 
@@ -15832,6 +15836,10 @@ msgstr "Задолго до того, как металлический цинк
 msgctxt "technologies.flavor"
 msgid "Long before the physician there was the one who knew the herbs: which leaf eases the pain, which root breaks the fever, which flower is picked only in its bloom. Every land had its own such craft, passed from hand to hand, and the house where the sick were tended was among the first institutions of the village."
 msgstr "Задолго до врача был тот, кто знал травы: какой лист унимает боль, какой корень сбивает жар, какой цветок срывают лишь в его цветении. У каждого народа было своё такое умение, передававшееся из рук в руки, и дом, где ухаживали за больными, был одним из первых заведений деревни."
+
+msgctxt "technologies.flavor"
+msgid "Long before there were laboratories, there was the question itself: what is the world made of, and by what rules does it move? The Greeks set out the elements and the causes of things; the Vaisheshika of India took nature apart into categories and atoms; the Chinese traced the workings of the world through the yin and the yang and the five phases, and the Mohists wrote of weights, levers and light. The sky above the fields was watched and counted in every land — on the tablets of Mesopotamia, and by the solar towers of Chankillo on the coast of Peru. Natural philosophy is that question kept open: the habit of looking for the reason of things instead of accepting their appearance."
+msgstr "Задолго до лабораторий существовал сам вопрос: из чего устроен мир и по каким правилам он движется? Греки вывели стихии и причины вещей; вайшешика в Индии разобрала природу на категории и атомы; в Китае устройство мира прослеживали через инь и ян и пять стихий, а моисты писали о весах, рычагах и свете. Небо над полями наблюдали и считали в каждой земле — на табличках Месопотамии и по солнечным башням Чанкильо на побережье Перу. Натуральная философия — это открытый вопрос: привычка искать причину вещей, а не принимать их видимость."
 
 msgctxt "technologies.flavor"
 msgid "Managing water flows became the key to claiming new lands: irrigation did more than water the fields, it drained waterlogged ground and turned marshes into fertile plains."
@@ -16332,6 +16340,10 @@ msgstr "Сафьян"
 msgctxt "technologies.name"
 msgid "Native Metals"
 msgstr "Самородные металлы"
+
+msgctxt "technologies.name"
+msgid "Natural Philosophy"
+msgstr "Натуральная философия"
 
 msgctxt "technologies.name"
 msgid "Navigation"

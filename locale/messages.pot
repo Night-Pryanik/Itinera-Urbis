@@ -15444,6 +15444,10 @@ msgid "The master of the [ref:buildings:mint] now tests the metal as well as str
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "The study of nature itself: what things are made of, how they move and why they change."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Unlocks Great Highways (road level 4): up to 80 units/sec per section."
 msgstr ""
 
@@ -15833,6 +15837,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "Long before the physician there was the one who knew the herbs: which leaf eases the pain, which root breaks the fever, which flower is picked only in its bloom. Every land had its own such craft, passed from hand to hand, and the house where the sick were tended was among the first institutions of the village."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "Long before there were laboratories, there was the question itself: what is the world made of, and by what rules does it move? The Greeks set out the elements and the causes of things; the Vaisheshika of India took nature apart into categories and atoms; the Chinese traced the workings of the world through the yin and the yang and the five phases, and the Mohists wrote of weights, levers and light. The sky above the fields was watched and counted in every land — on the tablets of Mesopotamia, and by the solar towers of Chankillo on the coast of Peru. Natural philosophy is that question kept open: the habit of looking for the reason of things instead of accepting their appearance."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -16333,6 +16341,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Native Metals"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Natural Philosophy"
 msgstr ""
 
 msgctxt "technologies.name"
