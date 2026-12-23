@@ -218,6 +218,18 @@
       "category": "perfumery",
       "brand_of": "perfume",
       "icon": "perfume.png"
+    },
+    {
+      // The dried secretion of the male musk deer's pod: the strongest animal
+      // fixative of the perfumer, drawn on in the finest blends.
+      "id": "musk",
+      "price": 120,
+      "name": "Musk",
+      "description": "Musk is the dried secretion of the musk pod of the male musk deer: a dark, waxy, crumbly grain with a scent so strong and so lasting that a pinch of it perfumes a whole jar. The fresh pod smells harsh and rank; dried and aged, it softens into the warm, sweet, animal note that fixes a perfume and holds the lighter scents together.\n\nThe musk deer of the mountains of Asia gave the world its costliest perfume material. Musk was carried along the caravan routes from Siberia, China and the Himalayas to Persia, Arabia, India and the Mediterranean, and it was weighed out in small grains against silver and gold. It was used in perfume, in incense, in cosmetics and as a medicine, and the recipes of the perfumers of the Islamic world and of China are full of it. For centuries the musk of the wild animal could not be made by any art, and the perfume houses of the East and of Paris paid high prices for the pods.\n\nIn the city the musk comes from the [ref:improvements:hunting_camp|hunting camp] on the [ref:resources:musk_deer|musk deer] of the mountain taiga. The [ref:professions:perfumer|perfumer] of the [ref:buildings:perfumer_house|perfumer's house] and the [ref:buildings:perfumer_workshop|perfumer's workshop] blends it into [ref:products:perfume|perfume], [ref:products:attar|attar] and [ref:products:spirit_perfume|fragrant spirit], and the finest [ref:products:branded_essence|essence] of the city is drawn from it. The trade opens with [ref:technologies:hunting|hunting].",
+      "type": "product",
+      "category": "perfumery",
+      "unlock_tech": "hunting",
+      "icon": "musk.png"
     }
   ]
 }

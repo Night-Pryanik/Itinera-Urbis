@@ -144,7 +144,7 @@
       "maintenance_cost": 100.0,
       "unlock_tech": "hunting",
       "profession": "hunter",
-      "flavor": "A hunting camp is pitched where the game passes: hides stretched on frames, meat smoking over a low fire, and a rack of tusks waiting for the carriers. The camp follows the herd rather than the season, and the hunter takes only what the town can use — the meat for the table and the ivory for the craftsmen."
+      "flavor": "A hunting camp is pitched where the game passes: hides stretched on frames, meat smoking over a low fire, and the catch of the hunt waiting for the carriers. The camp follows the game rather than the season, and the hunter takes only what the town can use."
     },
     {
       "id": "mine",

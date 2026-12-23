@@ -7,7 +7,7 @@
       "name": "Perfume",
       "produced_in": [ "perfumer_house", "perfumer_workshop" ],
       "resources": [
-        [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "agarwood": 20 }, { "rose_oil": 20 }, { "roses": 20 }, { "cinnamon": 20 }, { "citrus_oil": 20 }, { "myrtle_oil": 20 }, { "eucalyptus_oil": 20 }, { "ambergris": 5 } ],
+        [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "agarwood": 20 }, { "rose_oil": 20 }, { "roses": 20 }, { "cinnamon": 20 }, { "citrus_oil": 20 }, { "myrtle_oil": 20 }, { "eucalyptus_oil": 20 }, { "ambergris": 5 }, { "musk": 5 } ],
         [ { "vegetable_oil": 10 }, { "almond_oil": 10 } ]
       ],
       "result": { "perfume": 10 },
@@ -21,7 +21,7 @@
       "id": "incense",
       "name": "Incense",
       "produced_in": [ "perfumer_house", "perfumer_workshop" ],
-      "resources": [ [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "agarwood": 20 }, { "sandalwood_oil": 20 } ], { "charcoal": 10 } ],
+      "resources": [ [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "agarwood": 20 }, { "sandalwood_oil": 20 }, { "musk": 5 } ], { "charcoal": 10 } ],
       "result": { "incense": 10 },
       "time": 5.0,
       "unlock_tech": "perfume_making",
@@ -85,7 +85,7 @@
       "id": "attar",
       "name": "Attar",
       "produced_in": [ "perfumer_house", "perfumer_workshop" ],
-      "resources": [ [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "agarwood": 20 }, { "roses": 20 }, { "chamomile": 20 }, { "myrtle_oil": 20 }, { "eucalyptus_oil": 20 }, { "cinnamon": 20 } ] ],
+      "resources": [ [ { "frankincense": 20 }, { "myrrh": 20 }, { "storax": 20 }, { "camphor": 20 }, { "agarwood": 20 }, { "roses": 20 }, { "chamomile": 20 }, { "myrtle_oil": 20 }, { "eucalyptus_oil": 20 }, { "cinnamon": 20 }, { "musk": 5 } ] ],
       "result": { "attar": 5 },
       "time": 8.0,
       "unlock_tech": "distillation",
@@ -130,7 +130,7 @@
       "produced_in": [ "perfumer_house", "perfumer_workshop" ],
       "resources": [
         { "rectified_spirit": 10 },
-        [ { "rose_oil": 10 }, { "citrus_oil": 10 }, { "sandalwood_oil": 10 }, { "chamomile_oil": 10 }, { "agarwood_oil": 10 }, { "storax": 10 }, { "camphor": 10 }, { "nutmeg": 10 }, { "vanilla": 10 }, { "saffron": 10 }, { "ambergris": 5 } ]
+        [ { "rose_oil": 10 }, { "citrus_oil": 10 }, { "sandalwood_oil": 10 }, { "chamomile_oil": 10 }, { "agarwood_oil": 10 }, { "storax": 10 }, { "camphor": 10 }, { "nutmeg": 10 }, { "vanilla": 10 }, { "saffron": 10 }, { "ambergris": 5 }, { "musk": 5 } ]
       ],
       "result": { "spirit_perfume": 10 },
       "time": 10.0,
