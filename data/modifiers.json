@@ -223,11 +223,13 @@
       {
         // The output of the scholars is not a good of the city: the ordinary
         // building_production_multiplier never reaches the science rate. The
-        // astronomy bonus therefore has a target of its own, applied to the
-        // work of the scholars and not to the base science of the city.
-        "tech_id": "astronomy",
+        // natural philosophy bonus therefore has a target of its own, applied
+        // to the work of the scholars and not to the base science of the city:
+        // the habit of seeking the reason of things, not the reading of the sky,
+        // is what speeds the scholars.
+        "tech_id": "natural_philosophy",
         "icon": "science.png",
-        "name": "Astronomy: +15% scholar output",
+        "name": "Natural Philosophy: +15% scholar output",
         "modifiers": [ { "target": "scholar_production", "type": "percent", "value": 15 } ]
       },
       {

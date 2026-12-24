@@ -8402,10 +8402,6 @@ msgid "Assaying: +50% to the mint worker's output"
 msgstr "Пробирное дело: +50% к продукции монетчика"
 
 msgctxt "modifiers.tech_modifiers.name"
-msgid "Astronomy: +15% scholar output"
-msgstr "Астрономия: +15% к выработке учёных"
-
-msgctxt "modifiers.tech_modifiers.name"
 msgid "Blacksmith and jeweler: +10% production"
 msgstr "Кузнец и ювелир: +10% к производству"
 
@@ -8468,6 +8464,10 @@ msgstr "Шахтёр, каменотёс, маслодел, ткач, шелко
 msgctxt "modifiers.tech_modifiers.name"
 msgid "Miner, quarryman, smelter: +25% production only where fresh water is available"
 msgstr "Шахтёр, каменотёс, плавильня: +25% к производству только при наличии пресной воды"
+
+msgctxt "modifiers.tech_modifiers.name"
+msgid "Natural Philosophy: +15% scholar output"
+msgstr "Натуральная философия: +15% к выработке учёных"
 
 msgctxt "modifiers.tech_modifiers.name"
 msgid "Optician: +10% production"
@@ -15654,10 +15654,6 @@ msgid "Germ theory names the agents of disease and remedies are found against th
 msgstr "Теория микробов называет возбудителей болезни, и найденные против них средства делают недуг легче, а пороги болезни углубляются: слабое здоровье длится при дефиците от −1 до −7, повальная болезнь — от −8 до −14, а эпидемия начинается лишь с −15 и ниже."
 
 msgctxt "technologies.description"
-msgid "Orientation by the stars lets scholars work 15% faster."
-msgstr "Ориентирование по звёздам позволяет учёным работать на 15% быстрее."
-
-msgctxt "technologies.description"
 msgid "Reduces the effect of distance from the city on the outpost fee by 20%."
 msgstr "Снижает вклад расстояния от города в плату за факторию на 20%."
 
@@ -15690,12 +15686,16 @@ msgid "The master of the [ref:buildings:mint] now tests the metal as well as str
 msgstr "Мастер [ref:buildings:mint|монетного двора] теперь не только чеканит, но и испытывает металл: +50% к сеньоражу монет.\nРасходует точные инструменты."
 
 msgctxt "technologies.description"
+msgid "The reading of the sky: the fixed points by which the traveller names the distant road and the husbandman counts the seasons."
+msgstr "Чтение неба: неподвижные точки, по которым путник находит дальнюю дорогу, а земледелец считает времена года."
+
+msgctxt "technologies.description"
 msgid "The science of epidemics shows that contagion thickens in the crowd; by order of the city its people keep their distance, and the excess health drain of crowding is cut by 30%: a large city keeps the health dynamics of a smaller one."
 msgstr "Наука об эпидемиях показывает, что зараза густеет в толпе; по распоряжению города жители держат расстояние, и избыточный расход здоровья от тесноты срезается на 30%: большой город сохраняет расход здоровья малого."
 
 msgctxt "technologies.description"
-msgid "The study of nature itself: what things are made of, how they move and why they change."
-msgstr "Сама природа как предмет изучения: из чего состоят вещи, как они движутся и почему изменяются."
+msgid "The study of nature itself: what things are made of, how they move and why they change. The habit of seeking the reason of things lets scholars work 15% faster."
+msgstr "Сама природа как предмет изучения: из чего состоят вещи, как они движутся и почему изменяются. Привычка искать причину вещей позволяет учёным работать на 15% быстрее."
 
 msgctxt "technologies.description"
 msgid "Unlocks Great Highways (road level 4): up to 80 units/sec per section."
@@ -16898,10 +16898,6 @@ msgid "Assaying: +50% to the Mint's seigniorage"
 msgstr "Пробирное дело: +50% к сеньоражу монетного двора"
 
 msgctxt "technologies.unlock_effects.name"
-msgid "Astronomy: +15% scholar output"
-msgstr "Астрономия: +15% к выработке учёных"
-
-msgctxt "technologies.unlock_effects.name"
 msgid "Automatically collects a poll tax from every citizen."
 msgstr "С каждого жителя автоматически взимается подушный налог."
 
@@ -16912,6 +16908,10 @@ msgstr "Позволяет определять полномочия закон�
 msgctxt "technologies.unlock_effects.name"
 msgid "Mint: coins struck from copper, silver or gold pay a seigniorage"
 msgstr "Монетный двор: монета из меди, серебра или золота приносит сеньораж"
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Natural Philosophy: +15% scholar output"
+msgstr "Натуральная философия: +15% к выработке учёных"
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Reveals coal seams and allows you to mine coal."
