@@ -10510,6 +10510,10 @@ msgid "Ginger of the warm lowlands, the pungent spice of the rhizome."
 msgstr ""
 
 msgctxt "resources.description"
+msgid "Ginseng is a low perennial herb of the ivy family, and the whole plant is little more than a single stem with a whorl of compound leaves and a cluster of small greenish flowers that ripen into bright red berries in autumn. The drug is the root: a pale, fleshy, slow-growing root that forks into two or three branches and is likened to the limbs of a man, whence the Chinese name rénshēn, 'man-root'. The wild plant is a thing of the forest floor: it wants the deep shade and the loose leaf-mould of the mountain woods of north-eastern Asia, the mixed and coniferous forests of Manchuria, Korea and northern China, and it takes many years to grow a root worth digging. The root of the eastern forests of North America is another kind of the same genus, and the two met in the trade of the Canton factories, where the American root was sold for tea and silk.\n\nThe root was prized in the Chinese materia medica before the first centuries of the common era: the old herbals ranked it among the superior drugs, the tonics that strengthen the vital breath and restore the strength of the weak and the convalescent. The wild root of the Manchurian and Korean mountains was gathered in autumn by root-diggers and carried to the markets of the Ming and Qing, where the court claimed the trade for itself; the wild root was so valuable that the diggers searched the woods bare. The cultivation of ginseng in shaded beds, roofed with boards or thatch and kept under the trees, was worked out in Korea and in northern China, and the cultivated root, lifted when it has grown for several years, gradually became the common root of the market. The physicians of the East and later of Europe knew it as a tonic of the eastern trade, and it kept its place in the apothecary's chest.\n\nIn the city the ginseng grows on the forested slopes of the cool wet belt: the [ref:professions:planter|planter] tends its beds at the [ref:improvements:plantation|plantation] and lifts the roots in autumn as [ref:products:ginseng|ginseng]. The dried root is the strongest of the medicinal materials the [ref:professions:healer|healer] keeps in the chest of the [ref:buildings:healer_house|herbalist's house], where it is brewed into the remedies of the sick and the convalescent, and a town that keeps a good supply of it earns the more health from the healer's work. The [ref:buildings:physic_garden|physic garden] of the [ref:professions:gardener|gardener] keeps the common [ref:products:healing_herbs|healing herbs]; the ginseng is not a bed of the garden but the slow root of the woods, and the forest is its field."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "Glass is not a crystal but a frozen liquid: silica, mostly from sand, melted with an alkali that lowers the melting point. Sand alone melts far too hot to be workable, so the alkali is the true flux of the craft: in older times it came from the ashes of plants, from potash, or from a mineral worked for its soda. What comes out of the furnace may be clear as a well of water, and it takes its colour from the oxides in the batch: copper gives ruby red, cobalt gives blue, iron gives green.\n\nGlass is among the oldest of the crafts. The first worked glass of Mesopotamia and Egypt was small, opaque and bead-like, made for the bead and the amulet, and the Egyptians worked a faience of glazed quartz to imitate the shine of a stone they could not match. The Romans changed the scale of the craft when they took up glassblowing in the first century before the common era: a bubble of molten glass could be opened and shaped at speed, and vessels became cheap and common. The glasshouses of the Islamic world kept the technique alive, and the furnaces of Murano held the reputation of the craft from the fifteenth century.\n\nIn the town the batch begins with [ref:products:quartz_sand|quartz sand] from the [ref:improvements:quarry|quarry] and with alkali, potash or soda, bought in or worked from the [ref:improvements:soda_quarry|soda quarry]. The [ref:buildings:glassmaker_house|Glassmaker's House] and the [ref:buildings:glass_workshop|Glass Workshop] melt, refine and blow it, and the [ref:professions:glassmaker|glassmaker] decides the colour of each melt. Plain [ref:products:glassware|glassware] leaves the same bench, and the piece that carries the name of the town is the one the buyer keeps: a mark that says where the glass was made and that the sand was well chosen and the fire hot enough. That signed glass, [ref:products:branded_glass], travels with its name on it."
 msgstr ""
 
@@ -11523,6 +11527,10 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "The dried flower buds of the clove tree."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "The dried root of the ginseng, forked like the limbs of a man and pale horn in colour: the strongest of the medicinal materials, which the healer brews for the weak and the convalescent."
 msgstr ""
 
 msgctxt "resources.description"
@@ -13523,6 +13531,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Ginger"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Ginseng"
 msgstr ""
 
 msgctxt "resources.name"
