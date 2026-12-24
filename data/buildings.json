@@ -1133,7 +1133,27 @@
       "production_slots": 2.0,
       "unlock_tech": "medicine",
       "default_recipes": ["healing"],
-      "additional_yield": {"health": 3}
+      "additional_yield": {"health": 3},
+      "upgrades_into": "hospital"
+    },
+    {
+      // The hospital: the third step of the town's healing house, like the university
+      // above the scriptorium — the infirmary grows into it, and it can also be built
+      // directly once the Hospitals technology is known. Three healers under one roof,
+      // more beds, and a rule of care that outlives any single pair of hands.
+      "id": "hospital",
+      "name": "Hospital",
+      "description": "Provides 5 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%, [ref:products:elixir|elixirs] by 30%.",
+      "flavor": "The hospital is not a larger infirmary: the town now keeps its sick not by the charity of one household but by rule. The bimaristan of Baghdad set the pattern — separate wards, a physician's round, remedies from its own dispensary — and the houses of the hospitallers, the town hospitals of the Hanseatic cities and the monastic infirmaries of Rus each kept that pattern in their own way. In this city the hospital rises where the infirmary stood, grown out of it: more beds under one roof, and healers whose craft is counted in the health of the whole town.",
+      "work_cost": 80,
+      "maintenance_cost": 1.0,
+      "additional_cost": [{"planks": 200}, {"@processed_construction_materials": 150}],
+      "icon": "hospital.png",
+      "profession": "healer",
+      "production_slots": 3.0,
+      "unlock_tech": "hospitals",
+      "default_recipes": ["healing"],
+      "additional_yield": {"health": 5}
     },
     {
       // The apothecary's shop: a production building, not a house of healing — the

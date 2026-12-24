@@ -4129,6 +4129,10 @@ msgid "Provides 3 health per second. A [ref:professions:healer|healer] adds 3 mo
 msgstr "Даёт 3 единицы здоровья в секунду. Каждый [ref:professions:healer|лекарь] добавляет ещё 3. [ref:products:healing_herbs|Целебные травы] повышают выработку лекарей на 20%, [ref:products:elixir|снадобья] — на 30%."
 
 msgctxt "buildings.description"
+msgid "Provides 5 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%, [ref:products:elixir|elixirs] by 30%."
+msgstr "Даёт 5 единицы здоровья в секунду. Каждый [ref:professions:healer|лекарь] добавляет ещё 3. [ref:products:healing_herbs|Целебные травы] повышают выработку лекарей на 20%, [ref:products:elixir|снадобья] — на 30%."
+
+msgctxt "buildings.description"
 msgid "Raises the price of goods sold on the internal market by 10%."
 msgstr "Повышает на 10% цену товаров, продаваемых на внутреннем рынке."
 
@@ -4509,6 +4513,10 @@ msgid "The glass workshop takes the melt a step beyond blowing vessels. A worker
 msgstr "Стеклянная мастерская проходит один шаг дальше выдувания сосудов. Рабочий берёт порцию стекла, выдувает её в шар, переносит на большую палочку и помещает во вращающуюся печь, где центробежная сила раскрывает её в огромный плоский диск. Радиальные резы превращают диск в стопку прозрачных оконных стёкол. Ремесло требует устойчивой печи и устойчивой руки, и оно даёт городу стекло, которое впускает дневной свет в стены его зданий."
 
 msgctxt "buildings.flavor"
+msgid "The hospital is not a larger infirmary: the town now keeps its sick not by the charity of one household but by rule. The bimaristan of Baghdad set the pattern — separate wards, a physician's round, remedies from its own dispensary — and the houses of the hospitallers, the town hospitals of the Hanseatic cities and the monastic infirmaries of Rus each kept that pattern in their own way. In this city the hospital rises where the infirmary stood, grown out of it: more beds under one roof, and healers whose craft is counted in the health of the whole town."
+msgstr "Госпиталь — не увеличенная лечебница: отныне город держит своих больных не милостью одного дома, а по уставу. Бимаристан Багдада задал образец — отдельные палаты, обход врача, снадобья из собственной аптечной кладовой, — и дома госпитальеров, городские больницы ганзейских городов и монастырские больницы Руси хранили этот образец каждый по-своему. В этом городе госпиталь встаёт там, где стояла лечебница, вырастая из неё: больше коек под одной крышей и лекари, чьё ремесло исчисляется здоровьем всего города."
+
+msgctxt "buildings.flavor"
 msgid "The medicinal garden is older than the pharmacy: beside the temples of Egypt and Mesopotamia grew plots of healing plants, and the same hands that gathered the leaf brewed the remedy. The Chinese kept imperial herb gardens, the Indian physicians their teaching plots, the Islamic hospitals their drug gardens, the Andean healers their terraced beds, and the monasteries of Europe their cloister plots. In such a garden the plant is kept alive and near at hand: the leaf is cut when it is needed, the root lifted in its own season, and the bed replanted so the supply does not fail."
 msgstr "Лекарственный сад старше аптеки: рядом с храмами Египта и Месопотамии росли грядки целебных растений, и те же руки, что собирали лист, варили снадобье. В Китае держали императорские травные сады, у индийских врачей были учебные участки, при исламских больницах — сады лекарств, у лекарей Анд — террасные грядки, у монастырей Европы — грядки в монастырском дворе. В таком саду растение держат живым и под рукой: лист срезают, когда он нужен, корень поднимают в свой сезон, а грядку засаживают заново, чтобы запас не иссяк."
 
@@ -4683,6 +4691,10 @@ msgstr "Ручная мельница"
 msgctxt "buildings.name"
 msgid "Herbalist's House"
 msgstr "Дом знахаря"
+
+msgctxt "buildings.name"
+msgid "Hospital"
+msgstr "Госпиталь"
 
 msgctxt "buildings.name"
 msgid "Infirmary"
@@ -15496,6 +15508,10 @@ msgid "Allows you to build the [ref:buildings:glassmaker_house]: [ref:products:q
 msgstr "Позволяет строить [ref:buildings:glassmaker_house|дом стеклодува]: [ref:products:quartz_sand|песок] с [ref:products:soda|содой] или [ref:products:potash|поташом] → [ref:products:glassware|стекло]."
 
 msgctxt "technologies.description"
+msgid "Allows you to build the [ref:buildings:hospital|hospital] and to upgrade [ref:buildings:infirmary|infirmaries] into it: the care of the sick grows from a craft into an institution."
+msgstr "Позволяет построить [ref:buildings:hospital|госпиталь] и улучшить в него [ref:buildings:infirmary|лечебницы]: уход за больными из ремесла становится учреждением."
+
+msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:leatherworker_house]: [ref:products:hide|hides] → [ref:products:leather]."
 msgstr "Позволяет строить [ref:buildings:leatherworker_house|дом кожевника]: [ref:products:hide|шкуры] → [ref:products:leather|кожа]."
 
@@ -16224,6 +16240,10 @@ msgid "The herbals of the sixteenth century described plants with a care the anc
 msgstr "Травники XVI века описывали растения с тщанием, какого античность не требовала, и та же привычка пристального наблюдения перешла со страницы на поле и на двор: какой колос даёт полное зерно, какая овца — тончайшую шерсть, какая лоза поспевает вернее. Знание о том, как растёт растение и как размножается животное, превратило старый отбор семени и производителя в ремесло, и та же работа на полях и на дворах стала отвечать десятой долей больше."
 
 msgctxt "technologies.flavor"
+msgid "The hospital is what care becomes when a town decides that the sick are its business. The cities of the caliphate raised bimaristans where physicians walked the wards and a drug garden stood in the courtyard; in Damascus the hospital of Nureddin, opened in 1154, received the poor and the traveler alike; in Jerusalem the brothers of the Order of St John kept their house for the pilgrims; in Paris the Hôtel-Dieu laid the sick beside the cathedral; and in Rus the monasteries kept infirmary cells where monk-healers tended both the brethren and the townspeople. The hospital gathered under one roof what the healer's porch could not: many beds, steady care, and a rule that outlives any single pair of hands."
+msgstr "Госпиталь — это то, чем становится уход, когда город решает, что больные — его забота. Города халифата возводили бимаристаны, где врачи обходили палаты, а во дворе стоял аптечный огород; в Дамаске больница Нур ад-Дина, открытая в 1154 году, принимала и бедных, и путников; в Иерусалиме братья ордена св. Иоанна держали свой дом для паломников; в Париже Отель-Дьё принимал больных подле собора; а на Руси монастыри держали больничные кельи, где монахи-лечники ходили и за братией, и за горожанами. Госпиталь собрал под одной крышей то, чего не могло крыльцо знахаря: много коек, постоянный уход и устав, который переживёт любые одни руки."
+
+msgctxt "technologies.flavor"
 msgid "The idea of value and exchange led to money, the basis of trade and city growth."
 msgstr "Понятие стоимости и обмена привело к появлению денег — основы торговли и роста городов."
 
@@ -16546,6 +16566,10 @@ msgstr "Хмелеварение"
 msgctxt "technologies.name"
 msgid "Horse Collar"
 msgstr "Хомут"
+
+msgctxt "technologies.name"
+msgid "Hospitals"
+msgstr "Госпитали"
 
 msgctxt "technologies.name"
 msgid "Hunting"
