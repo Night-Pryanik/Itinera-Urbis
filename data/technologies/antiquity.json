@@ -342,7 +342,8 @@
       "science_cost": 6.0,
       "icon": "deep_sea_fishing.png",
       "prerequisites": [ [ "navigation" ] ],
-      "description": "Reveals [ref:resources:whales] and [ref:resources:sperm_whales] and unlocks [ref:improvements:whaling_boats]."
+      "description": "Reveals [ref:resources:whales] and [ref:resources:sperm_whales] and unlocks [ref:improvements:whaling_boats].",
+      "flavor": "Coastal hunters had long taken whales driven ashore or followed close to the beach, but the great herds fed beyond the headlands, where a crew had to find its way home by swell and sky rather than by landmarks. Fishers of the northern seas, the Pacific and the Indian Ocean learned to read the spouts, the feeding birds and the drift of the currents, and to carry their boats far out of sight of land. With [ref:improvements:whaling_boats] the harvest of [ref:resources:whales] and [ref:resources:sperm_whales] becomes a voyage rather than a stranding, and the open sea gives up its stores to the harbour."
     },
     {
       // The applied craft of finding a bearing by the sky. The compass and the

@@ -11,14 +11,16 @@ extends Control
 const UI_THEME = preload("res://scripts/ui_theme.gd")
 const UiHelpers = preload("res://scripts/ui_helpers.gd")
 
-const PANEL_MIN_SIZE := Vector2(560, 520)
+const PANEL_MIN_SIZE := Vector2(620, 520)
 const CANVAS_MARGIN := 12.0
+
+var _ui_helpers: UiHelpers
 
 var center: CenterContainer
 var panel: Panel
 var title_label: Label
-var description_label: Label
-var flavor_label: Label
+var description_label: RichTextLabel
+var flavor_label: RichTextLabel
 var techs_btn: Button   # "Go to the technology list" — hidden if the player is already there
 # The labels that do not depend on the researched technology: they keep references
 # so that we can put them back on the new language (see _apply_static_text).
@@ -33,6 +35,7 @@ signal go_to_technologies()
 
 func _ready():
     process_mode = Node.PROCESS_MODE_ALWAYS
+    _ui_helpers = UiHelpers.new()
 
     var dim := Scrim.new()
     dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -44,9 +47,8 @@ func _ready():
 
     panel = Panel.new()
     # The dimensions — min. The Panel will grow in height if there is much content,
-    # but it will never shrink below these values. We set 560×520 instead of
-    # 560×420, so that the window by default is a bit taller and fits a typical
-    # long flavor text without scrolling.
+    # but it will never shrink below these values. 620×520 leaves room for a long
+    # title and a typical flavor text without scrolling.
     panel.custom_minimum_size = PANEL_MIN_SIZE
     center.add_child(panel)
 
@@ -61,6 +63,8 @@ func _ready():
 
     title_label = Label.new()
     title_label.add_theme_font_size_override("font_size", 22)
+    title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     vbox.add_child(title_label)
 
     # We wrap the long text (description + flavor + resources) in a
@@ -83,18 +87,20 @@ func _ready():
     desc_title = desc_title_local
     scroll_body.add_child(desc_title)
 
-    description_label = Label.new()
-    description_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    description_label = _ui_helpers.make_entity_link_text("", _on_entity_link_clicked)
     description_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    # A fixed minimum width keeps the wrap height from being computed at ~0 px
+    # (which would make the label report an enormous minimum height to the scroll).
+    description_label.custom_minimum_size = Vector2(420, 0)
     scroll_body.add_child(description_label)
 
     var flavor_title_local = Label.new()
     flavor_title = flavor_title_local
     scroll_body.add_child(flavor_title)
 
-    flavor_label = Label.new()
-    flavor_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    flavor_label = _ui_helpers.make_entity_link_text("", _on_entity_link_clicked)
     flavor_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    flavor_label.custom_minimum_size = Vector2(420, 0)
     scroll_body.add_child(flavor_label)
 
     var buttons = HBoxContainer.new()
@@ -127,7 +133,7 @@ func _apply_theme_colors() -> void:
     title_label.add_theme_color_override("font_color", UI_THEME.color("income").lightened(0.35))
     desc_title.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
     flavor_title.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
-    flavor_label.add_theme_color_override("font_color", UI_THEME.color("text_muted"))
+    flavor_label.add_theme_color_override("default_color", UI_THEME.color("text_muted"))
 
 # The window labels that do not depend on the technology. They are set once on creation and
 # once more on a language change: the nodes built in code are not translated by Godot itself.
@@ -162,8 +168,9 @@ func show_tech(tech_id: String, found_resources: Array = []):
     _current_found_resources = found_resources
 
     title_label.text = tr("Technology researched: %s") % tech_data.get("name", tech_id)
-    description_label.text = tech_data.get("description", tr("No description."))
-    flavor_label.text = tech_data.get("flavor", "")
+    _ui_helpers.set_entity_link_text(description_label,
+            str(tech_data.get("description", tr("No description."))))
+    _ui_helpers.set_entity_link_text(flavor_label, str(tech_data.get("flavor", "")))
 
     # If the player is already on the Technologies tab — the "Go to the technology
     # list" button is meaningless, we hide it.
@@ -187,8 +194,18 @@ func show_tech(tech_id: String, found_resources: Array = []):
 func _place_panel() -> void:
     UiHelpers.place_centered_over_panel(self, center, panel, PANEL_MIN_SIZE, CANVAS_MARGIN)
 
+func _on_entity_link_clicked(section: String, id: String) -> void:
+    hide()
+    var main_map = get_tree().root.find_child("MainMap", true, false)
+    if main_map != null and main_map.has_method("open_encyclopedia_from_map"):
+        main_map.open_encyclopedia_from_map(section, id)
+    _close_and_resume()
+
 func _on_ok_pressed():
     hide()
+    _close_and_resume()
+
+func _close_and_resume() -> void:
     # The flag belongs to the map: a menu, the active pause or an era offer may still
     # be holding the world stopped when this window closes.
     var main_map = get_tree().root.find_child("MainMap", true, false)
