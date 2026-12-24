@@ -2,10 +2,11 @@
 // The additional ingredients of the recipes.
 //
 // A recipe may accept goods on top of its own ("extra_kinds" in data/crafts/*.json): the player
-// picks one of them in the building panel, and the result is a good generated on the fly —
-// "Gold Jewelry (+Lazurite)" — that exists in no data file (see GameData, "Additional
-// ingredients of a recipe"). A good carries at most ONE addition: the radio buttons of the panel
-// share one group, so "with lazurite and with pearl" cannot be made.
+// picks one of EACH declared kind in the building panel, and the result is a good generated on the
+// fly — "Gold Jewelry (+Lazurite)" or "Wool Clothes (+Woad+Baleen+Fur)" — that exists in no data
+// file (see GameData, "Additional ingredients of a recipe"). The radio buttons of one kind share
+// a group, so "with lazurite and with pearl" (two gemstones) cannot be made, while "with woad,
+// baleen and fur" (three kinds) can.
 //
 // A record is addressed by the PRODUCT it spends: the id is the product id, or "@<id>" of a
 // goods group (data/product_groups) that stands for every member of the group. The same good is
@@ -15,14 +16,21 @@
 //   name        — the name inside the brackets, if it differs from the name of the good itself
 //                 ("Lazurite", not "Lazurite Ore"). Localized like every other display field.
 //                 It belongs to a single good: a group declaration has no name of its own;
-//   kind        — the group of the radio list, one of "craft_extra_kinds" below. A recipe
-//                 accepts the kinds it declares, and nothing else;
+//   kind        — the radio group, one of "craft_extra_kinds" below. A recipe accepts the kinds
+//                 it declares, at most one good of each kind;
 //   amount      — how many units are spent per ONE craft cycle of the recipe (not per unit of
 //                 the result: the batch of jewelry is 10 units, and it takes 10 stones). In the
 //                 vanilla data every recipe amount is at least 10 — the unit the goods are
 //                 measured in. It is a convention of the data, not a rule of the code: a mod may
 //                 lower it, and nothing here assumes the floor;
-//   unlock_tech — the technology that opens the radio button (optional).
+//   unlock_tech — the technology that makes the radio button selectable (optional). It names the
+//                 craft that WORKS the material, not the technology that produces it: a gemstone
+//                 needs jewelry, a dye needs dyeing. Goods that can simply be bought from a town
+//                 and applied to a craft whose recipe is already gated by its own unlock_tech
+//                 (fur, baleen, ivory, the chocolate additions) carry no gate of their own —
+//                 otherwise a bought material could not be used until its extraction technology
+//                 was researched. Until a declared technology is researched the good stays listed,
+//                 disabled, with the requirement in its tooltip.
 //
 // There is no price field: an addition is worth its own price, in full, at the quality of the
 // units that went into the good. A good with an addition costs the sum of its parts — the base at
@@ -73,7 +81,9 @@
     { "id": "sumac_yellow", "kind": "dye", "amount": 10, "unlock_tech": "dyeing" },
     { "id": "quebracho_brown", "kind": "dye", "amount": 10, "unlock_tech": "dyeing" },
 
-    { "id": "baleen", "kind": "baleen", "amount": 10, "unlock_tech": "deep_sea_fishing" },
+    // Baleen is a tradeable material: the clothing recipes that take it are gated by their own
+    // technologies, so a bought plate can be fitted without researching whaling.
+    { "id": "baleen", "kind": "baleen", "amount": 10 },
 
     // Ornamental glasses are colourants for the jeweler's glass jewelry, not textile dyes:
     // ground coloured glass adorns, it does not dye cloth.
@@ -84,21 +94,23 @@
 
     // The additions of the confectioner's chocolate (data/crafts/food_drinks.json): the milk of
     // the herd and the same fruit and nuts the sweets are made of. The kinds stand for the ways
-    // the confection is varied, and a batch carries one pick of them. The fruit and the nuts are
-    // the goods groups of data/product_groups, so a new member of a group joins the chocolate
-    // without a second line here.
+    // the confection is varied — one pick of each. The fruit and the nuts are the goods groups of
+    // data/product_groups, so a new member of a group joins the chocolate without a second line
+    // here.
     { "id": "raw_milk", "name": "Milk", "kind": "milk", "amount": 10 },
     { "id": "@sweet_fruits", "kind": "fruit", "amount": 10 },
     { "id": "@nuts", "kind": "nut", "amount": 10 },
 
-    // The ivory inlay of the furniture maker's fine pieces (data/crafts/crafts.json):
-    // the tusk is sawn into thin plates and set into the hardwood, the work of
-    // the carver's bench rather than of the joiner's alone.
-    { "id": "ivory", "kind": "ivory", "amount": 10, "unlock_tech": "hunting" },
+    // The ivory inlay of the furniture maker's fine pieces and the carver's ivory jewelry
+    // (data/crafts/crafts.json, data/crafts/jewelry.json): the tusk is sawn into thin plates
+    // and set into the hardwood or carved. Ivory serves crafts far from the hunt, so it carries
+    // no technology gate of its own — the recipe that spends it is already gated.
+    { "id": "ivory", "kind": "ivory", "amount": 10 },
 
     // Fur trim and lining for clothing (data/crafts/crafts.json). Like every other
-    // addition it shares the recipe's single extra slot with dyes and baleen, and
-    // opens with the hunting technology that works the fur-bearing animals.
-    { "id": "fur", "kind": "fur", "amount": 10, "unlock_tech": "hunting" }
+    // addition it is chosen in its own kind's radio group — alongside a dye and baleen.
+    // It is a tradeable material and the clothing recipes are gated by their own technologies,
+    // so a bought pelt can be sewn in without researching hunting.
+    { "id": "fur", "kind": "fur", "amount": 10 }
   ]
 }

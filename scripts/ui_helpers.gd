@@ -1471,9 +1471,9 @@ func show_flow_tooltip(mouse_pos: Vector2, prod_name: String, special_yield: Dic
     # account). It is called the base price because it is what every stage below is counted from:
     # the units in the storage may all be of a better level and cost more (the rows below show how
     # much more), so a bare "Price" would be read as the price of what the player has.
-    # A good with an addition has TWO base prices: the price of the plain good and the price of the
-    # addition per unit of the result. The chain below starts from both, so the addition is not a
-    # number out of nowhere in its formula.
+    # A good with additions has TWO base prices: the price of the plain good and the combined price
+    # of the additions per unit of the result. The chain below starts from both, so the additions
+    # are not a number out of nowhere in its formula.
     if price > 0.0:
         var parsed := GameData.parse_generated_id(resource_id)
         if parsed.is_empty():
@@ -1487,8 +1487,8 @@ func show_flow_tooltip(mouse_pos: Vector2, prod_name: String, special_yield: Dic
             var price_label = make_money_label()
             price_label.text = tr("Base prices: good: %s, addition: %s") % [
                 price_amount(GameData.format_coins(GameData.get_price(str(parsed["base"])))),
-                price_amount(GameData.format_coins(GameData.get_extra_base_price_part(
-                        str(parsed["base"]), str(parsed["extra"])))),
+                price_amount(GameData.format_coins(GameData.get_extras_base_price_part(
+                        str(parsed["base"]), parsed["extras"]))),
             ]
             price_label.add_theme_color_override("default_color", price_text_color())
             flow_tooltip_vbox.add_child(price_label)

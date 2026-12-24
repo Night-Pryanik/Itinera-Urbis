@@ -524,9 +524,10 @@ func _refresh():
                 row.add_child(craft_bar)
                 _slot_progress_bars["%d:%d" % [b_index, i]] = craft_bar
 
-            # The "Additional ingredients" button. It appears for a recipe that accepts them
-            # (extra_kinds) and only while at least one of the goods is open: the radio buttons
-            # choose one concrete good, and the result is a good generated on the fly
+            # The "Additional ingredients" button. It appears for every recipe that accepts them
+            # (extra_kinds), even before any technology has opened a good of those kinds: the
+            # player has to see what a recipe can take in order to plan research. The radio buttons
+            # choose one concrete good per kind, and the result is a good generated on the fly
             # (see GameData, "Additional ingredients of a recipe").
             var extras_btn = null
             if not _extra_options_for(str(current)).is_empty():
@@ -1797,7 +1798,7 @@ func _update_slot_button(button, craft_id: String):
     # display_result — a UI hint for the "non-material" outputs
     # (science and the future pseudo-resources): it is not read by the mechanics.
     var craft_result: Dictionary = recipe.get("display_result", recipe.get("result", {}))
-    if not str(recipe.get("extra", "")).is_empty():
+    if not recipe.get("extras", []).is_empty():
         craft_resources = {}
     # We remove the old content of the button
     for child in button.get_children():
@@ -1854,31 +1855,65 @@ func _on_close_pressed():
     _hide_upgrade_tooltip()
     hide()
 
-# --- THE ADDITIONAL INGREDIENT OF A RECIPE ---
+# --- THE ADDITIONAL INGREDIENTS OF A RECIPE ---
 #
-# The radio buttons of one slot. Picking a good puts it into the recipe id of the slot
-# ("gold_jewelry" -> "gold_jewelry+lazurite_ore"), and the slot starts the cycle from scratch —
-# the same rule as a change of the recipe itself. A good carries ONE addition, so the whole list
-# shares one button group; "no addition" is a radio of its own, which is what keeps the choice
-# reversible. The goods of a kind the technology has not opened yet are not offered at all.
+# The radio buttons of one kind. A recipe accepts one good of EACH declared kind, so every kind
+# has its own ButtonGroup and its own "No addition" radio: picking a good puts it into the recipe
+# id of the slot ("wool_clothes" -> "wool_clothes+woad+baleen"), replacing the previous pick of
+# that kind, and the slot starts the cycle from scratch — the same rule as a change of the recipe
+# itself. Goods whose technology is not researched yet stay in the list, disabled, with the
+# required technology in the tooltip: the player sees what the recipe can take and can plan
+# research (see _extra_item_selectable / _extra_item_tooltip). The list closes on "Done", on a
+# second press of "+", on Escape, or on a click outside it.
 func _extra_options_for(recipe_id: String) -> Array:
-    var out: Array = []
-    for group in GameData.get_recipe_extra_options(recipe_id):
-        var items: Array = []
-        for item in group.get("items", []):
-            var tech := str(item.get("unlock_tech", ""))
-            if tech != "" and not CityData.is_tech_unlocked(tech):
-                continue
-            items.append(item)
-        if not items.is_empty():
-            out.append({"kind": group["kind"], "name": group["name"], "items": items})
-    return out
+    return GameData.get_recipe_extra_options(recipe_id)
 
-# "+" — nothing chosen, "+1" — the addition is attached.
+# The technology that opens this addition, if any.
+func _extra_item_locked(item: Dictionary) -> bool:
+    var tech := str(item.get("unlock_tech", ""))
+    return not tech.is_empty() and not CityData.is_tech_unlocked(tech)
+
+# A locked good cannot be picked, except the one already in the slot — otherwise the player could
+# not take it back and the kind's radio group would be stuck with it.
+func _extra_item_selectable(item: Dictionary, chosen: Array) -> bool:
+    if _extra_item_locked(item):
+        return str(item.get("product", "")) in chosen
+    return bool(item.get("selectable", true))
+
+# The tooltip of an addition: the stock, plus the technology needed to unlock it when it is
+# still locked. Showing the requirement turns the disabled row into a hint for planning research.
+func _extra_item_tooltip(item: Dictionary) -> String:
+    var tip := _extra_stock_tooltip(int(item.get("in_stock", 0)))
+    var tech := str(item.get("unlock_tech", ""))
+    if not tech.is_empty() and not CityData.is_tech_unlocked(tech):
+        tip = (tr("Requires research: %s") % CityData.get_tech_name(tech)) + " — " + tip
+    return tip
+
+# The chosen good of one kind, or "" when the kind has no addition yet.
+func _chosen_extra_of_kind(group: Dictionary, chosen: Array) -> String:
+    for item in group.get("items", []):
+        var product_id := str(item["product"])
+        if product_id in chosen:
+            return product_id
+    return ""
+
+# "+" — nothing chosen, "+N" — the number of kinds with an addition attached.
 func _extras_button_text(recipe_id: String) -> String:
-    if str(GameData.parse_generated_id(recipe_id).get("extra", "")).is_empty():
+    var extras: Array = GameData.parse_generated_id(recipe_id).get("extras", [])
+    if extras.is_empty():
         return "+"
-    return "+1"
+    return "+%d" % extras.size()
+
+# The open list of additions of one slot, or null. Identified by the slot, not by open_popup:
+# _input() sets open_popup to the first visible list, which may be a recipe list of another slot.
+func _find_open_extras_popup(b_index: int, slot_idx: int):
+    for p in popups_list:
+        if not is_instance_valid(p) or not p.visible or not p.has_meta("extras_popup"):
+            continue
+        var slot_ref: Array = p.get_meta("extras_slot", [])
+        if slot_ref.size() == 2 and int(slot_ref[0]) == b_index and int(slot_ref[1]) == slot_idx:
+            return p
+    return null
 
 func _on_extras_pressed(b_index: int, slot_idx: int, recipe_button, extras_button):
     if b_index < 0 or b_index >= CityData.city_built_buildings.size():
@@ -1886,11 +1921,18 @@ func _on_extras_pressed(b_index: int, slot_idx: int, recipe_button, extras_butto
     var slots: Array = CityData.city_built_buildings[b_index].get("slots", [])
     if slot_idx < 0 or slot_idx >= slots.size():
         return
+    # Pressing "+" again closes the open list of this slot — the same toggle as the recipe list
+    # (_on_slot_button_pressed). A press on the opener is left out of the click-to-close rule of
+    # _input(), so this handler decides what the press does.
+    var open_extras = _find_open_extras_popup(b_index, slot_idx)
+    if open_extras != null:
+        _close_popup(open_extras)
+        return
     var recipe_id := str(slots[slot_idx])
     var groups := _extra_options_for(recipe_id)
     if groups.is_empty():
         return
-    var chosen := str(GameData.parse_generated_id(recipe_id).get("extra", ""))
+    var chosen: Array = GameData.parse_generated_id(recipe_id).get("extras", [])
 
     for p in popups_list:
         if is_instance_valid(p) and p.visible:
@@ -1910,36 +1952,51 @@ func _on_extras_pressed(b_index: int, slot_idx: int, recipe_button, extras_butto
     var scroll := _wrap_popup_scroll(popup, vbox, 8)
     popup.set_meta("popup_scroll", scroll)
 
-    # One group for the whole popup: the kinds are a way to find a good, not a separate choice.
-    # allow_unpress = false — a radio stays pressed once picked; the "no addition" radio is what
-    # takes the choice back.
-    var buttons := ButtonGroup.new()
-    buttons.allow_unpress = false
-
-    var none_radio := _make_extra_radio(buttons, tr("No addition"), "", "", 0, true,
-            chosen.is_empty())
-    none_radio.toggled.connect(_on_extra_toggled.bind(b_index, slot_idx, "",
-            recipe_button, extras_button))
-    vbox.add_child(none_radio)
+    # An explicit confirmation button at the top: the picks take effect on each radio press,
+    # so "Done" just closes the list. "+" and Escape close it too.
+    var done_row := HBoxContainer.new()
+    var done_spacer := Label.new()
+    done_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    done_row.add_child(done_spacer)
+    var done_btn := Button.new()
+    done_btn.text = tr("Done")
+    done_btn.tooltip_text = tr("Close")
+    done_btn.pressed.connect(_close_popup.bind(popup))
+    done_row.add_child(done_btn)
+    vbox.add_child(done_row)
 
     for group in groups:
+        var kind_id := str(group["kind"])
+        var chosen_for_kind := _chosen_extra_of_kind(group, chosen)
+        # One ButtonGroup per kind: a good replaces the previous pick of the SAME kind, while
+        # picks of other kinds stay. allow_unpress = false — the "No addition" radio is what takes
+        # the choice of this kind back.
+        var buttons := ButtonGroup.new()
+        buttons.allow_unpress = false
+
         var header := Label.new()
         header.text = str(group["name"])
         header.add_theme_color_override("font_color", UI_THEME.color("text_muted"))
         vbox.add_child(header)
+
+        var none_radio := _make_extra_radio(buttons, tr("No addition"), "", "", "", true,
+                chosen_for_kind.is_empty())
+        none_radio.toggled.connect(_on_extra_toggled.bind(b_index, slot_idx, kind_id, "",
+                recipe_button, extras_button))
+        vbox.add_child(none_radio)
+
         var grid := GridContainer.new()
         grid.columns = 2
         grid.add_theme_constant_override("h_separation", 10)
         vbox.add_child(grid)
         for item in group["items"]:
             var product_id := str(item["product"])
-            var in_stock := int(item.get("in_stock", 0))
-            # A good that is not in the warehouse cannot be chosen (GameData decides: the addition
-            # that is already in the slot stays clickable, or it could not be unchosen).
+            # A good that is locked by technology or missing from the warehouse cannot be chosen
+            # (an addition already in the slot stays clickable, or it could not be unchosen).
             var radio := _make_extra_radio(buttons, str(item["name"]), product_id,
-                    str(item.get("icon", "")), in_stock,
-                    bool(item.get("selectable", true)), product_id == chosen)
-            radio.toggled.connect(_on_extra_toggled.bind(b_index, slot_idx,
+                    str(item.get("icon", "")), _extra_item_tooltip(item),
+                    _extra_item_selectable(item, chosen), product_id == chosen_for_kind)
+            radio.toggled.connect(_on_extra_toggled.bind(b_index, slot_idx, kind_id,
                     product_id, recipe_button, extras_button))
             grid.add_child(radio)
 
@@ -1954,7 +2011,7 @@ func _on_extras_pressed(b_index: int, slot_idx: int, recipe_button, extras_butto
 # button_pressed emits toggled, and a listener would rewrite the slot right while the popup is
 # being built. An empty product_id is the "no addition" row, which carries no stock of its own.
 func _make_extra_radio(buttons: ButtonGroup, label: String, product_id: String, icon_file: String,
-        in_stock: int, selectable: bool, is_chosen: bool) -> CheckBox:
+        tooltip: String, selectable: bool, is_chosen: bool) -> CheckBox:
     var radio: CheckBox = EXTRAS_RADIO.new()
     radio.button_group = buttons
     radio.text = label
@@ -1967,7 +2024,7 @@ func _make_extra_radio(buttons: ButtonGroup, label: String, product_id: String, 
     radio.disabled = not selectable
     if not product_id.is_empty():
         radio.set_meta("extra_product", product_id)
-        radio.set_tooltip_amount(_extra_stock_tooltip(in_stock))
+        radio.set_tooltip_amount(tooltip)
     return radio
 
 func _extra_stock_tooltip(in_stock: int) -> String:
@@ -1988,6 +2045,7 @@ func _refresh_extras_popup():
     var slots: Array = CityData.city_built_buildings[b_index].get("slots", [])
     if slot_idx < 0 or slot_idx >= slots.size():
         return
+    var chosen: Array = GameData.parse_generated_id(str(slots[slot_idx])).get("extras", [])
     var fresh := {}
     for group in _extra_options_for(str(slots[slot_idx])):
         for item in group.get("items", []):
@@ -1997,13 +2055,13 @@ func _refresh_extras_popup():
         if not fresh.has(product_id):
             continue
         var item: Dictionary = fresh[product_id]
-        radio.disabled = not bool(item.get("selectable", true))
-        radio.set_tooltip_amount(_extra_stock_tooltip(int(item.get("in_stock", 0))))
+        radio.disabled = not _extra_item_selectable(item, chosen)
+        radio.set_tooltip_amount(_extra_item_tooltip(item))
 
 # Only the radio that has just been pressed writes the slot: the one that loses the choice emits
 # toggled(false) in the same click, and it says nothing about what the slot should hold.
-func _on_extra_toggled(pressed: bool, b_index: int, slot_idx: int, extra_id: String,
-        recipe_button, extras_button):
+func _on_extra_toggled(pressed: bool, b_index: int, slot_idx: int, kind_id: String,
+        extra_id: String, recipe_button, extras_button):
     if not pressed:
         return
     if b_index < 0 or b_index >= CityData.city_built_buildings.size():
@@ -2014,8 +2072,15 @@ func _on_extra_toggled(pressed: bool, b_index: int, slot_idx: int, extra_id: Str
         return
     var parsed := GameData.parse_generated_id(str(slots[slot_idx]))
     var base_id := str(parsed.get("base", slots[slot_idx]))
-    # An empty extra_id is the "no addition" radio: the id falls back to the base recipe.
-    var new_id := GameData.make_generated_id(base_id, extra_id)
+    var extras: Array = parsed.get("extras", []).duplicate()
+    # Replace the pick of this kind only; an empty extra_id is its "No addition" radio.
+    var kept: Array = []
+    for e in extras:
+        if str(GameData.craft_extras.get(str(e), {}).get("kind", "")) != kind_id:
+            kept.append(e)
+    if not extra_id.is_empty():
+        kept.append(extra_id)
+    var new_id := GameData.make_generated_id(base_id, kept)
     if new_id == str(slots[slot_idx]):
         return
     slots[slot_idx] = new_id
