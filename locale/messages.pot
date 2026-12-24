@@ -2922,6 +2922,9 @@ msgstr ""
 msgid "Show clock"
 msgstr ""
 
+msgid "Show only the latest versions of buildings"
+msgstr ""
+
 msgid "Side length"
 msgstr ""
 

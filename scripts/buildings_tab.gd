@@ -19,6 +19,14 @@ var buildings_group: ButtonGroup
 var build_button: Button
 var built_buildings_list: Node
 var food_label: Label
+# The textless checkbox in the header of the available builds column: when on, only the
+# latest version of each upgrade branch is offered for construction. Default on, persisted
+# in user://settings.cfg next to the other interface toggles.
+const SETTINGS_PATH := "user://settings.cfg"
+const SETTINGS_SECTION := "interface"
+const SETTINGS_KEY := "show_latest_building_versions"
+var only_latest_versions: bool = true
+var only_latest_checkbox: CheckBox = null
 var last_built_count: int = -1
 var last_construction_count: int = -1
 var _cached_build_manager = null
@@ -61,12 +69,22 @@ signal building_detail_requested(building_id: String)
 signal profession_link_clicked(prof_id: String)
 signal encyclopedia_link_clicked(section: String, id: String)
 
-func setup(list: Node, btn: Button, built_list: Node, food_lbl: Label, helpers: Node):
+func setup(list: Node, btn: Button, built_list: Node, food_lbl: Label, helpers: Node,
+        only_latest_check: CheckBox = null):
     buildings_list = list as VBoxContainer
     build_button = btn
     built_buildings_list = built_list
     food_label = food_lbl
     ui_helpers = helpers
+    only_latest_checkbox = only_latest_check
+
+    if only_latest_checkbox != null:
+        var config := ConfigFile.new()
+        only_latest_versions = true if config.load(SETTINGS_PATH) != OK \
+                else bool(config.get_value(SETTINGS_SECTION, SETTINGS_KEY, true))
+        only_latest_checkbox.set_pressed_no_signal(only_latest_versions)
+        if not only_latest_checkbox.toggled.is_connected(_on_only_latest_versions_toggled):
+            only_latest_checkbox.toggled.connect(_on_only_latest_versions_toggled)
 
     set_process(true)
 
@@ -112,6 +130,7 @@ func refresh_list():
         child.queue_free()
     selected_building_id = ""
     selected_button = null
+    _selected_bdata = {}
     building_buttons.clear()
     build_button.disabled = true
     # We hide the messages and the tooltips when updating the list
@@ -120,9 +139,12 @@ func refresh_list():
         ui_helpers.hide_group_tooltip()
         ui_helpers.hide_building_detail_tooltip()
     food_label.visible = false
+    var superseded := _superseded_building_ids() if only_latest_versions else {}
     for bld in buildings_data:
         # We filter the buildings: we show only those unlocked by the researched technologies
         if not CityData.is_building_unlocked(bld["id"]):
+            continue
+        if superseded.has(bld["id"]):
             continue
         var item_btn = Button.new()
         item_btn.text = bld["name"]
@@ -147,6 +169,57 @@ func refresh_list():
         item_btn.mouse_exited.connect(_on_building_unhovered.bind(bld["id"]))
         buildings_list.add_child(item_btn)
         building_buttons[bld["id"]] = item_btn
+
+# The unlocked buildings that have a newer version reachable through the upgrade graph
+# (the "upgrades_into" field of buildings.json): those older versions are hidden when
+# the filter is on, leaving only the last building of each unlocked branch. The walk
+# ignores the technologies of the intermediate links, so unlocking a late version early
+# still hides its ancestors; the newer version itself must be unlocked.
+func _superseded_building_ids() -> Dictionary:
+    var unlocked: Dictionary = {}
+    for bld in buildings_data:
+        var id := str(bld.get("id", ""))
+        if id != "" and CityData.is_building_unlocked(id):
+            unlocked[id] = true
+    var superseded: Dictionary = {}
+    for src in unlocked:
+        var stack: Array = CityData.get_building_upgrade_targets(src).duplicate()
+        var seen: Dictionary = {}
+        while not stack.is_empty():
+            var target := String(stack.pop_back())
+            if target == "" or seen.has(target):
+                continue
+            seen[target] = true
+            if unlocked.has(target):
+                superseded[src] = true
+                break
+            for nxt in CityData.get_building_upgrade_targets(target):
+                if not seen.has(nxt):
+                    stack.append(nxt)
+    return superseded
+
+func _on_only_latest_versions_toggled(pressed: bool) -> void:
+    only_latest_versions = pressed
+    var config := ConfigFile.new()
+    # A missing file is fine: set_value starts a fresh one, so the toggle is remembered
+    # even before the player has ever opened the settings menu.
+    config.load(SETTINGS_PATH)
+    config.set_value(SETTINGS_SECTION, SETTINGS_KEY, pressed)
+    config.save(SETTINGS_PATH)
+    # Keep the selection if the selected building survived the change of the filter.
+    var prev_selected := selected_building_id
+    refresh_list()
+    if prev_selected != "" and building_buttons.has(prev_selected):
+        for id in building_buttons:
+            building_buttons[id].set_pressed_no_signal(id == prev_selected)
+        selected_building_id = prev_selected
+        selected_button = building_buttons[prev_selected]
+        for b in buildings_data:
+            if b["id"] == prev_selected:
+                _selected_bdata = b
+                break
+        build_button.disabled = false
+        _refresh_build_button_text()
 
 func update_built_status():
     # A light refresh: we update the status text without recreating the rows.

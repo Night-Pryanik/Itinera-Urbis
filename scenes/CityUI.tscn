@@ -350,13 +350,37 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -27.0
+offset_top = -20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="AvailableBuildingsLabel" type="Label" parent="ContentPanel/BuildingsPanel/PanelsLayout/AvailableBuildingsPanel/VBoxContainer" unique_id=101904791]
+[node name="Header" type="HBoxContainer" parent="ContentPanel/BuildingsPanel/PanelsLayout/AvailableBuildingsPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="AvailableBuildingsLabel" type="Label" parent="ContentPanel/BuildingsPanel/PanelsLayout/AvailableBuildingsPanel/VBoxContainer/Header" unique_id=101904791]
 layout_mode = 2
 text = "Available buildings:"
+
+[node name="Spacer" type="Control" parent="ContentPanel/BuildingsPanel/PanelsLayout/AvailableBuildingsPanel/VBoxContainer/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="LatestVersionsIcon" type="TextureRect" parent="ContentPanel/BuildingsPanel/PanelsLayout/AvailableBuildingsPanel/VBoxContainer/Header"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+tooltip_text = "Show only the latest versions of buildings"
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 0
+
+[node name="LatestVersionsCheckBox" type="CheckBox" parent="ContentPanel/BuildingsPanel/PanelsLayout/AvailableBuildingsPanel/VBoxContainer/Header"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+tooltip_text = "Show only the latest versions of buildings"
+button_pressed = true
+size_flags_vertical = 4
 
 [node name="AvailableBuildingsScroll" type="ScrollContainer" parent="ContentPanel/BuildingsPanel/PanelsLayout/AvailableBuildingsPanel/VBoxContainer" unique_id=1295887837]
 custom_minimum_size = Vector2(300, 600)

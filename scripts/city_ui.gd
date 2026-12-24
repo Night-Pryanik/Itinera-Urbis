@@ -169,6 +169,7 @@ func _ready():
     # the original scene), therefore the panels are positioned manually, and when
     # the window size changes the layout is recalculated from scratch.
     _setup_tab_bar_icons()
+    _setup_buildings_header_icon()
     _layout_ui()
     get_viewport().size_changed.connect(_layout_ui)
     IconRegistry.overrides_changed.connect(_on_icons_changed)
@@ -188,7 +189,8 @@ func _ready():
         $ContentPanel/BuildingsPanel/BuildButton,
         $RightPanel/VBoxContainer/BuiltBuildingsList,
         $ContentPanel/BuildingsPanel/FoodLabel,
-        ui_helpers
+        ui_helpers,
+        $ContentPanel/BuildingsPanel/PanelsLayout/AvailableBuildingsPanel/VBoxContainer/Header/LatestVersionsCheckBox
     )
     buildings_tab.build_requested.connect(_on_build_requested)
     buildings_tab.building_detail_requested.connect(_on_building_detail_requested)
@@ -1134,10 +1136,21 @@ func _setup_tab_bar_icons() -> void:
             btn.add_theme_constant_override("icon_max_width", 56)
             btn.add_theme_constant_override("icon_max_height", 56)
 
+# The small upgrade arrow next to the "latest versions" checkbox in the header of the
+# buildings column. It comes from IconRegistry, so a tileset replaces it with the rest.
+func _setup_buildings_header_icon() -> void:
+    var icon_rect := get_node_or_null("ContentPanel/BuildingsPanel/PanelsLayout/AvailableBuildingsPanel/VBoxContainer/Header/LatestVersionsIcon")
+    if icon_rect == null:
+        return
+    var tex = IconRegistry.get_texture("building_upgrade.png")
+    if tex:
+        icon_rect.texture = tex
+
 # A tileset replaced some icons: the tab buttons and the open tab are built from the old
 # pictures, so both are rebuilt.
 func _on_icons_changed() -> void:
     _setup_tab_bar_icons()
+    _setup_buildings_header_icon()
     # The icon of a row of the lists is a texture that was set when the row was built, so
     # a new picture of a tileset needs the rows to be rebuilt.
     resources_tab.request_rebuild()
