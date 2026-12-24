@@ -1,6 +1,8 @@
 @tool
 extends Node
 
+const THEME_MANAGER = preload("res://scripts/theme_manager.gd")
+
 const HUD_MESSAGE_NORMAL := 0
 const HUD_MESSAGE_IMPORTANT := 1
 
@@ -1226,7 +1228,9 @@ func get_quality_stars(quality_id: String) -> String:
 # The colour is set as an [R, G, B] array in the range 0…255 — the same entry format as for
 # the covers (data/covers.json), the improvements and the resources. It paints the stars in the tooltip
 # of the quality breakdown, the rows of the price ladder in the row tooltip, and the percentages of the share
-# of the level in the row of the list (resources_tab._update_quality_label).
+# of the level in the row of the list (resources_tab._update_quality_label). The authored colour is
+# adapted to the active palette (ThemeManager.adapt_quality_color), so the same data stays readable
+# on dark and light themes.
 # A soft default: the color field is absent (old data) or it is not an array of three
 # numbers — a light grey, so that the interface does not go haywire on broken data.
 const QUALITY_COLOR_FALLBACK := Color(0.8, 0.8, 0.8)
@@ -1234,8 +1238,9 @@ const QUALITY_COLOR_FALLBACK := Color(0.8, 0.8, 0.8)
 func get_quality_color(quality_id: String) -> Color:
     var c = get_quality_data(quality_id).get("color", null)
     if c is Array and c.size() == 3:
-        return Color(float(c[0]) / 255.0, float(c[1]) / 255.0, float(c[2]) / 255.0)
-    return QUALITY_COLOR_FALLBACK
+        return THEME_MANAGER.adapt_quality_color(
+            Color(float(c[0]) / 255.0, float(c[1]) / 255.0, float(c[2]) / 255.0))
+    return THEME_MANAGER.adapt_quality_color(QUALITY_COLOR_FALLBACK)
 
 # --- THE PRICE BY QUALITY (data/qualities.json, the price_multiplier field) ---
 # The multiplier is multiplied by the price of one unit of the product: the better quality is more expensive.

@@ -13,9 +13,11 @@
     //         (exceptional, "epic") → gold (perfect,
     //         "legendary"). Grey on the common level does not clash with the
     //         quantity number, and the other three colours are distinguishable
-    //         even on the dark tooltip background. The field is optional: without
-    //         it the level is drawn with a soft light-grey default (GameData.
-    //         get_quality_color).
+    //         even on the dark tooltip background. The colours are adapted to the
+    //         active palette at display time (ThemeManager.adapt_quality_color),
+    //         so on light themes they are darkened to stay readable while keeping
+    //         their hue. The field is optional: without it the level is drawn with
+    //         a soft light-grey default (GameData.get_quality_color).
     // spawn_weight — relative weight when a resource quality is determined
     //               randomly as it spawns on the map.
     // price_multiplier — the MULTIPLIER of the price of one unit of goods of this

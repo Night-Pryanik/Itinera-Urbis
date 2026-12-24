@@ -708,3 +708,59 @@ static func _channel(value: float) -> float:
     if value <= 0.04045:
         return value / 12.92
     return pow((value + 0.055) / 1.055, 2.4)
+
+# The quality-level colours are authored in data/qualities.json for a dark tooltip; on a
+# light palette the same grey or gold would disappear against the panel. The palette's
+# contrasting direction (towards `text`) decides whether to darken or brighten the colour,
+# and the RGB channels are scaled together so the hue family of the level survives: grey
+# stays grey, green green, purple purple, gold gold. Every surface that carries the colour
+# is checked, so a star or a percentage stays readable both in a list row and in a tooltip.
+const QUALITY_COLOR_MIN_CONTRAST := 4.5
+const QUALITY_COLOR_STEPS := 24
+const QUALITY_COLOR_LERP_STEP := 0.04
+const QUALITY_COLOR_LERP_STEPS := 32
+static var _quality_color_cache: Dictionary = {}
+
+static func adapt_quality_color(base: Color) -> Color:
+    var panel := UI_THEME.color("panel_bg")
+    var tooltip := UI_THEME.color("tooltip_bg")
+    var body := UI_THEME.color("text")
+    var key := "%s|%s|%s|%s" % [base.to_html(false), panel.to_html(false),
+        tooltip.to_html(false), body.to_html(false)]
+    if _quality_color_cache.has(key):
+        return _quality_color_cache[key]
+    var out := _adapt_quality_to_surface(base, panel, body)
+    out = _adapt_quality_to_surface(out, tooltip, body)
+    _quality_color_cache[key] = out
+    return out
+
+static func _adapt_quality_to_surface(base: Color, surface: Color, body: Color) -> Color:
+    if contrast_ratio(base, surface) >= QUALITY_COLOR_MIN_CONTRAST:
+        return base
+    var darken := _linear_luminance(body) < _linear_luminance(surface)
+    var lo := 0.0 if darken else 1.0
+    var hi := 1.0 if darken else 4.0
+    var best := base
+    for i in QUALITY_COLOR_STEPS:
+        var mid := (lo + hi) * 0.5
+        var c := Color(clampf(base.r * mid, 0.0, 1.0),
+            clampf(base.g * mid, 0.0, 1.0),
+            clampf(base.b * mid, 0.0, 1.0))
+        if contrast_ratio(c, surface) >= QUALITY_COLOR_MIN_CONTRAST:
+            best = c
+            if darken:
+                lo = mid
+            else:
+                hi = mid
+        else:
+            if darken:
+                hi = mid
+            else:
+                lo = mid
+    # A pure black or white authored colour cannot be scaled away from a matching
+    # surface; blend towards the palette's contrasting text colour instead.
+    for i in QUALITY_COLOR_LERP_STEPS:
+        if contrast_ratio(best, surface) >= QUALITY_COLOR_MIN_CONTRAST:
+            break
+        best = best.lerp(body, QUALITY_COLOR_LERP_STEP)
+    return best

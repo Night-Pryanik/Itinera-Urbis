@@ -8,8 +8,8 @@
 #  1. Fields price_multiplier and color: the multiplier exists for every level and grows
 #     along the quality scale (1.0 for common, and 1.0 for an unknown level too —
 #     a soft default); colour is set for every level as an array [R, G, B] 0…255,
-#     differs between levels, get_quality_color returns the colour from the data, and for
-#     an unknown level — a light-grey default.
+#     differs between levels, get_quality_color adapts the authored colour to the
+#     active palette, and for an unknown level — a light-grey default.
 #  2. Level share in storage: get_quality_share_percent computes the percentage of the
 #     TOTAL amount (not the share of the best level against the rest);
 #     format_quality_share_text builds "(33%/67%)" — one percentage per
@@ -49,6 +49,7 @@ extends SceneTree
 # Hang watchdog: without it a broken _run() coroutine looks like eternal
 # silence from the outside. Details — in tests/watchdog.gd.
 const WATCHDOG = preload("res://tests/watchdog.gd")
+const THEME_SCRIPT = preload("res://scripts/theme_manager.gd")
 
 var _failed := false
 
@@ -87,7 +88,10 @@ func _run() -> void:
     # Field color: set for all levels as an array [R, G, B] in the range
     # 0…255 (the same shape as for tiles/improvements/resources), the level colours
     # are pairwise different — otherwise breakdown lines and tooltips could not be told
-    # apart, — and get_quality_color returns exactly the colour from the data.
+    # apart, — and get_quality_color returns the authored colour adapted to the active
+    # palette (contrast against both the panel and the tooltip surface).
+    var ui_theme = load("res://scripts/ui_theme.gd")
+    var min_contrast := THEME_SCRIPT.QUALITY_COLOR_MIN_CONTRAST
     var seen_colors := {}
     for qid in levels:
         var qd_color = gd.get_quality_data(qid).get("color", null)
@@ -98,20 +102,45 @@ func _run() -> void:
         for comp in qd_color:
             check(float(comp) >= 0.0 and float(comp) <= 255.0,
                 "the colour component of level \"%s\" is out of the 0…255 range: %s" % [qid, str(comp)])
-        var hex: String = gd.get_quality_color(qid).to_html(false)
-        check(hex == "%02x%02x%02x" % [int(qd_color[0]), int(qd_color[1]), int(qd_color[2])],
-            "get_quality_color must return the colour from the data of level \"%s\": %s instead of %02x%02x%02x"
-            % [qid, hex, int(qd_color[0]), int(qd_color[1]), int(qd_color[2])])
+        var raw := Color(float(qd_color[0]) / 255.0, float(qd_color[1]) / 255.0,
+                float(qd_color[2]) / 255.0)
+        var adapted: Color = gd.get_quality_color(qid)
+        check(adapted == THEME_SCRIPT.adapt_quality_color(raw),
+            "get_quality_color must adapt the authored colour of level \"%s\" to the palette"
+            % qid)
+        for surface in ["panel_bg", "tooltip_bg"]:
+            var ratio := THEME_SCRIPT.contrast_ratio(
+                adapted, ui_theme.color(surface))
+            check(ratio >= min_contrast,
+                "the colour of level \"%s\" must be readable on %s (%.1f:1, min %.1f)"
+                % [qid, surface, ratio, min_contrast])
+        var hex: String = adapted.to_html(false)
         check(not seen_colors.has(hex),
             "the colour of level \"%s\" matched the colour of level \"%s\" (%s) — levels must differ in colour"
             % [qid, str(seen_colors.get(hex, "")), hex])
         seen_colors[hex] = qid
     # Soft default for a level without a color field: an unknown id and an empty string
-    # are drawn light-grey (duplicated in GameData.QUALITY_COLOR_FALLBACK).
-    check(gd.get_quality_color("no_such_quality") == Color(0.8, 0.8, 0.8),
+    # are drawn light-grey (duplicated in GameData.QUALITY_COLOR_FALLBACK), adapted too.
+    var fallback := THEME_SCRIPT.adapt_quality_color(Color(0.8, 0.8, 0.8))
+    check(gd.get_quality_color("no_such_quality") == fallback,
         "for an unknown level the colour must be the light-grey default")
-    check(gd.get_quality_color("") == Color(0.8, 0.8, 0.8),
+    check(gd.get_quality_color("") == fallback,
         "for an empty level id the colour must be the light-grey default")
+    # End-to-end on a light palette: GameData must serve the adapted colours, not the
+    # raw dark-theme values, so the common quality is visible on light tooltips.
+    var manager = get_root().get_node("ThemeManager")
+    # In --script mode the autoload's _ready() may not have run yet, so rescan the
+    # presets before applying one and restore the fallback palette afterwards.
+    manager.rescan()
+    check(manager.apply_preset("parchment"), "the light preset applies")
+    for qid in levels:
+        for surface in ["panel_bg", "tooltip_bg"]:
+            var ratio := THEME_SCRIPT.contrast_ratio(
+                gd.get_quality_color(qid), manager.color(surface))
+            check(ratio >= min_contrast,
+                "on a light palette, level \"%s\" is readable on %s (%.1f:1, min %.1f)"
+                % [qid, surface, ratio, min_contrast])
+    manager.apply_preset("classic")
 
     # --- 2. Level share in storage: percentages and the breakdown string ---
     # Percentages are computed from the TOTAL amount of goods: a 30/10/60 breakdown gives

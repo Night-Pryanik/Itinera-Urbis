@@ -31,6 +31,7 @@ const WATCHDOG = preload("res://tests/watchdog.gd")
 const THEME_SCRIPT = preload("res://scripts/theme_manager.gd")
 const UI_THEME = preload("res://scripts/ui_theme.gd")
 const UI_ICONS = preload("res://scripts/ui_icons.gd")
+const JSON_UTILS = preload("res://scripts/json_utils.gd")
 
 const SETTINGS_PATH := "user://settings.cfg"
 const PRESET_DIR := "res://theme/presets"
@@ -644,6 +645,30 @@ func _check_contrast(manager, id: String, state: Dictionary) -> void:
     check(caption >= THEME_SCRIPT.POPUP_HOVER_MIN_TEXT_CONTRAST,
         "%s: the caption on a hovered popup item stays readable (%.1f:1)"
             % [id, caption], state)
+
+    # The quality levels are authored once for a dark tooltip; the active palette must
+    # bring every level to body-text contrast on both surfaces without merging the hues.
+    var qualities = JSON.parse_string(JSON_UTILS.strip_comments(
+        FileAccess.get_file_as_string("res://data/qualities.json")))
+    var seen := {}
+    for level in qualities.get("quality_levels", []):
+        var rgb: Array = level.get("color", [])
+        if rgb.size() != 3:
+            continue
+        var base := Color(float(rgb[0]) / 255.0, float(rgb[1]) / 255.0,
+                float(rgb[2]) / 255.0)
+        var adapted := THEME_SCRIPT.adapt_quality_color(base)
+        for surface in ["panel_bg", "tooltip_bg"]:
+            var ratio := THEME_SCRIPT.contrast_ratio(adapted, manager.color(surface))
+            check(ratio >= THEME_SCRIPT.QUALITY_COLOR_MIN_CONTRAST,
+                "%s: quality \"%s\" is readable on %s (%.1f:1, min %.1f)"
+                    % [id, level["id"], surface, ratio,
+                        THEME_SCRIPT.QUALITY_COLOR_MIN_CONTRAST], state)
+        var hex := adapted.to_html(false)
+        check(not seen.has(hex),
+            "%s: quality \"%s\" merged with \"%s\" (%s)"
+                % [id, level["id"], str(seen.get(hex, "")), hex], state)
+        seen[hex] = level["id"]
 
 func _count_presets() -> int:
     var dir := DirAccess.open(PRESET_DIR)
