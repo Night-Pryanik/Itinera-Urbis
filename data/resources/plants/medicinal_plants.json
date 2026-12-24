@@ -1,0 +1,27 @@
+{
+  // Ginseng is the medicinal root of the cool mountain forest: it grows in the shade
+  // of the trees and is worked at the plantation like the other crops of the planter.
+  "resources": [
+    {
+      "id": "ginseng_field",
+      "price": 16,
+      "name": "Ginseng",
+      "description": "Ginseng is a low perennial herb of the ivy family, and the whole plant is little more than a single stem with a whorl of compound leaves and a cluster of small greenish flowers that ripen into bright red berries in autumn. The drug is the root: a pale, fleshy, slow-growing root that forks into two or three branches and is likened to the limbs of a man, whence the Chinese name rénshēn, 'man-root'. The wild plant is a thing of the forest floor: it wants the deep shade and the loose leaf-mould of the mountain woods of north-eastern Asia, the mixed and coniferous forests of Manchuria, Korea and northern China, and it takes many years to grow a root worth digging. The root of the eastern forests of North America is another kind of the same genus, and the two met in the trade of the Canton factories, where the American root was sold for tea and silk.\n\nThe root was prized in the Chinese materia medica before the first centuries of the common era: the old herbals ranked it among the superior drugs, the tonics that strengthen the vital breath and restore the strength of the weak and the convalescent. The wild root of the Manchurian and Korean mountains was gathered in autumn by root-diggers and carried to the markets of the Ming and Qing, where the court claimed the trade for itself; the wild root was so valuable that the diggers searched the woods bare. The cultivation of ginseng in shaded beds, roofed with boards or thatch and kept under the trees, was worked out in Korea and in northern China, and the cultivated root, lifted when it has grown for several years, gradually became the common root of the market. The physicians of the East and later of Europe knew it as a tonic of the eastern trade, and it kept its place in the apothecary's chest.\n\nIn the city the ginseng grows on the forested slopes of the cool wet belt: the [ref:professions:planter|planter] tends its beds at the [ref:improvements:plantation|plantation] and lifts the roots in autumn as [ref:products:ginseng|ginseng]. The dried root is the strongest of the medicinal materials the [ref:professions:healer|healer] keeps in the chest of the [ref:buildings:healer_house|herbalist's house], where it is brewed into the remedies of the sick and the convalescent, and a town that keeps a good supply of it earns the more health from the healer's work. The [ref:buildings:physic_garden|physic garden] of the [ref:professions:gardener|gardener] keeps the common [ref:products:healing_herbs|healing herbs]; the ginseng is not a bed of the garden but the slow root of the woods, and the forest is its field.",
+      "type": "raw",
+      "category": "plants",
+      "group": "medicinal_plants",
+      "subgroup": "medicinal_plants",
+      "tech_required": "plantations",
+      "allowed_terrain": [ "plain", "hill", "mountain" ],
+      "allowed_cover": [
+        "temperate_rainforest", "temperate_rainforest_sparse",
+        "taiga", "taiga_sparse"
+      ],
+      "allowed_climate_zones": [ "boreal_wet", "prairie" ],
+      "improved_by": ["plantation"],
+      "produces": { "ginseng": 10 },
+      "icon": "ginseng_plant.png",
+      "color": [ 200, 170, 110 ]
+    }
+  ]
+}

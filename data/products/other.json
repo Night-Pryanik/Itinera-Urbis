@@ -84,6 +84,15 @@
       "type": "product",
       "category": "other",
       "icon": "eucalyptus_leaves.png"
+    },
+    {
+      "id": "ginseng",
+      "price": 40,
+      "name": "Ginseng",
+      "description": "The dried root of the ginseng, forked like the limbs of a man and pale horn in colour: the strongest of the medicinal materials, which the healer brews for the weak and the convalescent.",
+      "type": "product",
+      "category": "other",
+      "icon": "ginseng.png"
     }
   ]
 }
