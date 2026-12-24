@@ -103,6 +103,7 @@ func _ready():
         world_generating = true
         _update_loading_progress(0.05, tr("Restoring city..."))
         await _yield_loading_frame()
+        await _maybe_show_spline_reticulation()
         GameData.ensure_data_loaded()
         map_renderer.load_icons()
         SaveManager.apply_loaded_data()
@@ -340,6 +341,7 @@ func _ready():
         if _loading_overlay != null:
             _update_loading_progress(0.0, tr("Preparing world..."))
             await get_tree().process_frame
+            await _maybe_show_spline_reticulation()
         await _initialize_map()
         road_manager.initialize(city_row, city_col)
         # The road network of the city of the player is ready — it is possible to build the networks of the towns

@@ -2706,6 +2706,9 @@ msgstr "Возобновить "
 msgid "Resume the simulation (SPACE)"
 msgstr "Продолжить симуляцию (ПРОБЕЛ)"
 
+msgid "Reticulating splines"
+msgstr "Ретикуляция сплайнов"
+
 msgid "Return to game"
 msgstr "Вернуться в игру"
 

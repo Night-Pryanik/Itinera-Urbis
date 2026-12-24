@@ -2709,6 +2709,9 @@ msgstr ""
 msgid "Resume the simulation (SPACE)"
 msgstr ""
 
+msgid "Reticulating splines"
+msgstr ""
+
 msgid "Return to game"
 msgstr ""
 
