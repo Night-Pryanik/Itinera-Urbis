@@ -4132,6 +4132,10 @@ msgid "Provides 3 health per second. A [ref:professions:healer|healer] adds 3 mo
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "Provides 5 health per second. A [ref:professions:healer|healer] adds 3 more. [ref:products:healing_herbs|Healing herbs] increase healer output by 20%, [ref:products:elixir|elixirs] by 30%."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "Raises the price of goods sold on the internal market by 10%."
 msgstr ""
 
@@ -4512,6 +4516,10 @@ msgid "The glass workshop takes the melt a step beyond blowing vessels. A worker
 msgstr ""
 
 msgctxt "buildings.flavor"
+msgid "The hospital is not a larger infirmary: the town now keeps its sick not by the charity of one household but by rule. The bimaristan of Baghdad set the pattern — separate wards, a physician's round, remedies from its own dispensary — and the houses of the hospitallers, the town hospitals of the Hanseatic cities and the monastic infirmaries of Rus each kept that pattern in their own way. In this city the hospital rises where the infirmary stood, grown out of it: more beds under one roof, and healers whose craft is counted in the health of the whole town."
+msgstr ""
+
+msgctxt "buildings.flavor"
 msgid "The medicinal garden is older than the pharmacy: beside the temples of Egypt and Mesopotamia grew plots of healing plants, and the same hands that gathered the leaf brewed the remedy. The Chinese kept imperial herb gardens, the Indian physicians their teaching plots, the Islamic hospitals their drug gardens, the Andean healers their terraced beds, and the monasteries of Europe their cloister plots. In such a garden the plant is kept alive and near at hand: the leaf is cut when it is needed, the root lifted in its own season, and the bed replanted so the supply does not fail."
 msgstr ""
 
@@ -4685,6 +4693,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Herbalist's House"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Hospital"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -15498,6 +15510,10 @@ msgid "Allows you to build the [ref:buildings:glassmaker_house]: [ref:products:q
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Allows you to build the [ref:buildings:hospital|hospital] and to upgrade [ref:buildings:infirmary|infirmaries] into it: the care of the sick grows from a craft into an institution."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:leatherworker_house]: [ref:products:hide|hides] → [ref:products:leather]."
 msgstr ""
 
@@ -16226,6 +16242,10 @@ msgid "The herbals of the sixteenth century described plants with a care the anc
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "The hospital is what care becomes when a town decides that the sick are its business. The cities of the caliphate raised bimaristans where physicians walked the wards and a drug garden stood in the courtyard; in Damascus the hospital of Nureddin, opened in 1154, received the poor and the traveler alike; in Jerusalem the brothers of the Order of St John kept their house for the pilgrims; in Paris the Hôtel-Dieu laid the sick beside the cathedral; and in Rus the monasteries kept infirmary cells where monk-healers tended both the brethren and the townspeople. The hospital gathered under one roof what the healer's porch could not: many beds, steady care, and a rule that outlives any single pair of hands."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "The idea of value and exchange led to money, the basis of trade and city growth."
 msgstr ""
 
@@ -16547,6 +16567,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Horse Collar"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Hospitals"
 msgstr ""
 
 msgctxt "technologies.name"

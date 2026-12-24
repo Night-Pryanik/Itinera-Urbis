@@ -136,6 +136,22 @@
       "flavor": "The apothecary's shop is a child of the medieval city, and it grew in more than one civilization. The towns of the caliphate kept their druggists, whose rows of jars stood under the inspection of the market; the cities of Europe raised the craft under the law — the edict of Frederick II set the physician and the apothecary apart, and the apothecary swore to compound by the recipe and to sell nothing unchecked. Across the ocean the market of Tlatelolco held ranked rows of remedy-sellers, where prepared medicines, ointments and plasters were sold ready-made, and the Spanish, seeking a word for what they saw, wrote of houses like those of apothecaries. The remedy left the furnace of the alchemist and the mortar of the healer's porch and became the work of a shop with a counter, a pair of scales and a sealed jar on the shelf."
     },
     {
+      // The hospital: the medieval town takes the care of the sick upon itself and
+      // raises a house with many beds and a rule of its own — the bimaristans of the
+      // caliphate, the houses of the hospitallers, the Hôtel-Dieu and the infirmary
+      // cells of the monasteries. Grows from medicine alone: the craft of healing
+      // becomes an institution. Opens the hospital and the upgrade of the infirmary
+      // into it.
+      "id": "hospitals",
+      "name": "Hospitals",
+      "era": "medieval",
+      "science_cost": 5.5,
+      "icon": "hospitals.png",
+      "prerequisites": [ [ "medicine" ] ],
+      "description": "Allows you to build the [ref:buildings:hospital|hospital] and to upgrade [ref:buildings:infirmary|infirmaries] into it: the care of the sick grows from a craft into an institution.",
+      "flavor": "The hospital is what care becomes when a town decides that the sick are its business. The cities of the caliphate raised bimaristans where physicians walked the wards and a drug garden stood in the courtyard; in Damascus the hospital of Nureddin, opened in 1154, received the poor and the traveler alike; in Jerusalem the brothers of the Order of St John kept their house for the pilgrims; in Paris the Hôtel-Dieu laid the sick beside the cathedral; and in Rus the monasteries kept infirmary cells where monk-healers tended both the brethren and the townspeople. The hospital gathered under one roof what the healer's porch could not: many beds, steady care, and a rule that outlives any single pair of hands."
+    },
+    {
       "id": "soap_salting_out",
       "name": "Salting Out Soap",
       "era": "medieval",
