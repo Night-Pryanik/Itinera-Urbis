@@ -210,7 +210,8 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "oil_making", "screw_press" ] ],
       "icon": "wedge_oil_press.png",
-      "description": "Unlocks the [ref:buildings:oil_mill]."
+      "description": "Unlocks the [ref:buildings:oil_mill].",
+      "flavor": "Hand pressing leaves much of the oil locked in the cake. Wooden wedges driven between stout timbers multiply the blow of a mallet many times over, and a row of presses can work several batches at once while the [ref:products:vegetable_oil] runs into a common trough. Workshops from the Nile valley to South and East Asia and West Africa each shaped the press to their own timber and oilseed. The [ref:buildings:oil_mill] gathers them under one roof, turning seed into oil at a scale no household press can match."
     },
     {
       "id": "vat_fermentation",
@@ -219,7 +220,8 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "fermentation" ] ],
       "icon": "vat_fermentation.png",
-      "description": "Unlocks the [ref:buildings:fermentation_workshop]."
+      "description": "Unlocks the [ref:buildings:fermentation_workshop].",
+      "flavor": "A small jar holds one batch, and a household can watch it; a town cannot live on jars. Coopers learned to bind wide staves into vats that hold a whole harvest of mash, so that several fermentations could run side by side, each with its own time and warmth. From [ref:products:beer] and [ref:products:sake] to the [ref:products:vinegar] of Asian and Mediterranean kitchens and the fermented drinks of Africa and the Americas, the craft rests on the same judgement: knowing when to stop. The [ref:buildings:fermentation_workshop] gives that judgement room to work on more than one vat at a time."
     },
     {
       "id": "treadle_loom",

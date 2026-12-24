@@ -1010,8 +1010,13 @@ func make_entity_link_text(text: String, on_link_clicked: Callable) -> RichTextL
             var parts := str(meta).split(":", false, 1)
             if parts.size() == 2:
                     on_link_clicked.call(parts[0], parts[1]))
-    label.text = _entity_ref_bbcode(text)
+    set_entity_link_text(label, text)
     return label
+
+# Replaces the text of a RichTextLabel built by make_entity_link_text, keeping its
+# [ref:...] links clickable through the callback connected on creation.
+func set_entity_link_text(label: RichTextLabel, text: String) -> void:
+    label.text = _entity_ref_bbcode(text)
 
 func _entity_ref_bbcode(value: String) -> String:
     if value.is_empty():

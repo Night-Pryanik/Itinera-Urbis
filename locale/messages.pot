@@ -15944,6 +15944,10 @@ msgid "A shaft is only as deep as the rope that serves it. A drum on a windlass,
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "A small jar holds one batch, and a household can watch it; a town cannot live on jars. Coopers learned to bind wide staves into vats that hold a whole harvest of mash, so that several fermentations could run side by side, each with its own time and warmth. From [ref:products:beer] and [ref:products:sake] to the [ref:products:vinegar] of Asian and Mediterranean kitchens and the fermented drinks of Africa and the Americas, the craft rests on the same judgement: knowing when to stop. The [ref:buildings:fermentation_workshop] gives that judgement room to work on more than one vat at a time."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "A spring stores work by winding; gears let it out slowly and evenly; a balance wheel turns the escaping force into a steady tick. The result is a clock small enough to carry — the same mechanism that marked the tower now marks a pocket. It measures no new truth about time; it carries the art of dividing it into a hand and a dial."
 msgstr ""
 
@@ -16036,6 +16040,10 @@ msgid "Clear glass alone gives back a feeble reflection. A foil of tin wetted wi
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "Coastal hunters had long taken whales driven ashore or followed close to the beach, but the great herds fed beyond the headlands, where a crew had to find its way home by swell and sky rather than by landmarks. Fishers of the northern seas, the Pacific and the Indian Ocean learned to read the spouts, the feeding birds and the drift of the currents, and to carry their boats far out of sight of land. With [ref:improvements:whaling_boats] the harvest of [ref:resources:whales] and [ref:resources:sperm_whales] becomes a voyage rather than a stranding, and the open sea gives up its stores to the harbour."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "Draft animals let people harness animal strength for heavy work, greatly raising output and efficiency in farming and construction."
 msgstr ""
 
@@ -16057,6 +16065,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "For centuries potters watched sand and alkali turn in their kilns into a shining crust of glass. Then one day someone had the idea of doing it on purpose. Glassmaking became more than an accident: it became a deliberate craft. The new material changed the world: beads, amulets, and later tableware and windows. Transparency became a symbol of enlightenment."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "Hand pressing leaves much of the oil locked in the cake. Wooden wedges driven between stout timbers multiply the blow of a mallet many times over, and a row of presses can work several batches at once while the [ref:products:vegetable_oil] runs into a common trough. Workshops from the Nile valley to South and East Asia and West Africa each shaped the press to their own timber and oilseed. The [ref:buildings:oil_mill] gathers them under one roof, turning seed into oil at a scale no household press can match."
 msgstr ""
 
 msgctxt "technologies.flavor"
