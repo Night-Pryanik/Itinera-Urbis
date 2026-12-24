@@ -2919,6 +2919,9 @@ msgstr "Показывать границы между клетками"
 msgid "Show clock"
 msgstr "Показывать часы"
 
+msgid "Show only the latest versions of buildings"
+msgstr "Показывать только лучшие версии зданий"
+
 msgid "Side length"
 msgstr "Длина стороны"
 
