@@ -86,11 +86,11 @@ func _test_scouting(main_map, em, city, state: Dictionary) -> void:
     print("--- Scouting ---")
     city.ignore_build_requirements = false
 
-    var hex = _find_region_hex_near_known(main_map)
-    check(hex != null, "no unexplored Region hex found at the Ring border", state)
-    if hex == null:
+    var first := _find_scoutable_chunk(main_map, em)
+    check(not first.is_empty(), "no scoutable chunk found at the Ring border", state)
+    if first.is_empty():
         return
-    var chunk: Array = em.get_chunk_hexes(hex.row, hex.col)
+    var chunk: Array = first["chunk"]
     check(chunk.size() > 0, "the scouting chunk at the Ring border must not be empty", state)
 
     # Flag OFF: normal behavior — money is spent, the expedition proceeds.
@@ -107,11 +107,11 @@ func _test_scouting(main_map, em, city, state: Dictionary) -> void:
 
     # Flag ON: scouting is instant and free.
     city.ignore_build_requirements = true
-    var hex2 = _find_region_hex_near_known(main_map)
-    check(hex2 != null, "after the first scouting the next Region hex must be found", state)
-    if hex2 == null:
+    var second := _find_scoutable_chunk(main_map, em)
+    check(not second.is_empty(), "after the first scouting the next scoutable chunk must be found", state)
+    if second.is_empty():
         return
-    var chunk2: Array = em.get_chunk_hexes(hex2.row, hex2.col)
+    var chunk2: Array = second["chunk"]
     check(chunk2.size() > 0, "the second scouting chunk must not be empty", state)
     var before2: int = city.treasury
     main_map.start_scouting(chunk2)
@@ -355,19 +355,27 @@ func _test_inflight_expansion(main_map, em, bm, city, state: Dictionary) -> void
 
 # --- Helpers ------------------------------------------------------------
 
-# The first unexplored Region hex that has a known neighbor.
-func _find_region_hex_near_known(main_map):
+# The first unexplored hex bordering known territory from which scouting can
+# actually be sent: get_chunk_hexes assembles a non-empty chunk that passes the
+# adjacency gate. Adjacency alone is not enough — deep sea before Navigation, or
+# a hex outside the Region before Cartography, yields an empty chunk.
+func _find_scoutable_chunk(main_map, em) -> Dictionary:
     for row in range(main_map.map_rows):
         for col in range(main_map.map_cols):
-            if not main_map.is_valid_hex(row, col):
-                continue
             var tile = main_map.tile_data[row][col]
             if bool(tile.get("in_influence", false)) or bool(tile.get("is_explored", false)):
                 continue
+            var has_known_neighbor := false
             for n in HexUtils.get_neighbors_odd_r(row, col, main_map.map_rows, main_map.map_cols):
                 if main_map.is_hex_known(n.row, n.col):
-                    return {"row": row, "col": col}
-    return null
+                    has_known_neighbor = true
+                    break
+            if not has_known_neighbor:
+                continue
+            var chunk: Array = em.get_chunk_hexes(row, col)
+            if not chunk.is_empty() and main_map.is_chunk_adjacent_to_known(chunk):
+                return {"row": row, "col": col, "chunk": chunk}
+    return {}
 
 # The first Ring of Influence hex on which nothing stands and nothing
 # grows: suitable for both foraging and draining.
@@ -427,9 +435,9 @@ func _open_and_get_buy_chunk(main_map, em, row: int, col: int) -> Array:
     return em.get_chunk_hexes(row, col)
 
 # Finds a NON-EMPTY purchase chunk: iterates Region hexes near known
-# territory and takes the first whose chunk is actually assembled. A single
-# `_find_region_hex_near_known` is not enough for this purpose — a hex at the
-# Ring border may fall inside the town's influence ring, and then the purchase BFS is empty.
+# territory and takes the first whose chunk is actually assembled. Picking just
+# any hex at the Ring border is not enough — it may fall inside the town's
+# influence ring, and then the purchase BFS is empty.
 # Candidates whose chunk was not assembled simply stay explored: the map
 # does not break from this, the next check looks for its own chunk itself.
 func _open_buy_chunk(main_map, em) -> Array:
