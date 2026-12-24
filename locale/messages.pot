@@ -8404,10 +8404,6 @@ msgid "Assaying: +50% to the mint worker's output"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
-msgid "Astronomy: +15% scholar output"
-msgstr ""
-
-msgctxt "modifiers.tech_modifiers.name"
 msgid "Blacksmith and jeweler: +10% production"
 msgstr ""
 
@@ -8469,6 +8465,10 @@ msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
 msgid "Miner, quarryman, smelter: +25% production only where fresh water is available"
+msgstr ""
+
+msgctxt "modifiers.tech_modifiers.name"
+msgid "Natural Philosophy: +15% scholar output"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
@@ -15656,10 +15656,6 @@ msgid "Germ theory names the agents of disease and remedies are found against th
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Orientation by the stars lets scholars work 15% faster."
-msgstr ""
-
-msgctxt "technologies.description"
 msgid "Reduces the effect of distance from the city on the outpost fee by 20%."
 msgstr ""
 
@@ -15692,11 +15688,15 @@ msgid "The master of the [ref:buildings:mint] now tests the metal as well as str
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "The reading of the sky: the fixed points by which the traveller names the distant road and the husbandman counts the seasons."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "The science of epidemics shows that contagion thickens in the crowd; by order of the city its people keep their distance, and the excess health drain of crowding is cut by 30%: a large city keeps the health dynamics of a smaller one."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "The study of nature itself: what things are made of, how they move and why they change."
+msgid "The study of nature itself: what things are made of, how they move and why they change. The habit of seeking the reason of things lets scholars work 15% faster."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -16912,10 +16912,6 @@ msgid "Assaying: +50% to the Mint's seigniorage"
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
-msgid "Astronomy: +15% scholar output"
-msgstr ""
-
-msgctxt "technologies.unlock_effects.name"
 msgid "Automatically collects a poll tax from every citizen."
 msgstr ""
 
@@ -16925,6 +16921,10 @@ msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Mint: coins struck from copper, silver or gold pay a seigniorage"
+msgstr ""
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Natural Philosophy: +15% scholar output"
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
