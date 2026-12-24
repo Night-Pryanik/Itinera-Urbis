@@ -31,6 +31,24 @@ func _yield_loading_frame() -> void:
         return
     await get_tree().process_frame
 
+# A rare loading-screen joke: it does no work and only replaces the status caption for a
+# moment. A private RNG keeps the roll from shifting the sequence of the world's dice.
+const SPLINE_RETICULATION_CHANCE := 0.1
+const SPLINE_RETICULATION_SECONDS := 1.0
+
+func _maybe_show_spline_reticulation() -> void:
+    if _loading_overlay == null:
+        return
+    var rng := RandomNumberGenerator.new()
+    rng.randomize()
+    if rng.randf() >= SPLINE_RETICULATION_CHANCE:
+        return
+    var label := _loading_overlay.get_node_or_null("VBoxContainer/StatusLabel")
+    if label == null:
+        return
+    label.text = tr("Reticulating splines")
+    await get_tree().create_timer(SPLINE_RETICULATION_SECONDS).timeout
+
 func _initialize_map():
     world_generating = true
     GameData.ensure_data_loaded()
