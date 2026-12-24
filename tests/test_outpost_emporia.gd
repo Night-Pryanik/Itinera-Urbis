@@ -451,12 +451,11 @@ func _test_panel_and_preview(state: Dictionary) -> void:
 # -------------------------------------------------------
 
 func _test_sea_route_gate(state: Dictionary) -> void:
-    var main_map = await _new_map()
-    _explore_all(main_map)
-    var hex = await _find_coastal_target(main_map, state)
-    if hex.is_empty():
-        _free(main_map)
+    var found := await _find_coastal_target(state)
+    if found.is_empty():
         return
+    var main_map = found["map"]
+    var hex: Dictionary = found["hex"]
     var row := int(hex.row)
     var col := int(hex.col)
     var water: Dictionary = hex.water
@@ -507,12 +506,11 @@ func _test_sea_route_gate(state: Dictionary) -> void:
 # -------------------------------------------------------
 
 func _test_sea_route_gated_production(state: Dictionary) -> void:
-    var main_map = await _new_map()
-    _explore_all(main_map)
-    var hex = await _find_coastal_target(main_map, state)
-    if hex.is_empty():
-        _free(main_map)
+    var found := await _find_coastal_target(state)
+    if found.is_empty():
         return
+    var main_map = found["map"]
+    var hex: Dictionary = found["hex"]
     var row := int(hex.row)
     var col := int(hex.col)
     var tile: Dictionary = main_map.tile_data[row][col]
@@ -546,12 +544,11 @@ func _test_sea_route_gated_production(state: Dictionary) -> void:
 # -------------------------------------------------------
 
 func _test_sea_panel(state: Dictionary) -> void:
-    var main_map = await _new_map()
-    _explore_all(main_map)
-    var hex = await _find_coastal_target(main_map, state)
-    if hex.is_empty():
-        _free(main_map)
+    var found := await _find_coastal_target(state)
+    if found.is_empty():
         return
+    var main_map = found["map"]
+    var hex: Dictionary = found["hex"]
     var row := int(hex.row)
     var col := int(hex.col)
     var tile: Dictionary = main_map.tile_data[row][col]
@@ -586,6 +583,10 @@ func _test_sea_panel(state: Dictionary) -> void:
 # -------------------------------------------------------
 
 func _new_map():
+    # _initialize_map() seeds the world with CityData.world_seed. A retry in
+    # _find_coastal_target() only gets a genuinely different map if the seed
+    # changes: without this, all eight attempts rebuild the same coastline.
+    _cdata.world_seed = randi()
     var main_map = load("res://scenes/MainMap.tscn").instantiate()
     get_root().add_child(main_map)
     await process_frame
@@ -745,22 +746,22 @@ func _node_text_contains(node: Node, needle: String) -> bool:
             return true
     return false
 
-# The sea target of a case, or an empty dictionary after the case has failed. A
-# search that runs out of maps is not a defect of the rule under test — a map may
-# lack a coast the road plan cannot reach, whatever the seed gives — so the search
-# is repeated over fresh maps of the same new game.
+# The sea target of a case together with the map it lives on, or an empty
+# dictionary after the case has failed. A search that runs out of maps is not a
+# defect of the rule under test — a map may lack a coast the road plan cannot
+# reach, whatever the seed gives — so the search is repeated over fresh maps of
+# the same new game. The map is returned alongside the hex: on a retry the old
+# map is freed, so the caller must use the one that actually holds the target.
 const COASTAL_TARGET_MAPS := 8
 
-# `main_map` is replaced on a retry, so the caller keeps the map it received.
-func _find_coastal_target(main_map, state: Dictionary) -> Dictionary:
+func _find_coastal_target(state: Dictionary) -> Dictionary:
     for attempt in range(COASTAL_TARGET_MAPS):
+        var main_map = await _new_map()
+        _explore_all(main_map)
         var hex = _make_coastal_target_hex(main_map)
         if not hex.is_empty():
-            return hex
-        if attempt + 1 < COASTAL_TARGET_MAPS:
-            _free(main_map)
-            main_map = await _new_map()
-            _explore_all(main_map)
+            return {"map": main_map, "hex": hex}
+        _free(main_map)
     check(false, "no coastal outpost target found after %d maps" % COASTAL_TARGET_MAPS, state)
     return {}
 
