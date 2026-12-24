@@ -88,6 +88,10 @@ func _run() -> void:
     check(main_map.clock_label.text == expected,
         "the clock shows the system time %s (got: %s)"
             % [expected, main_map.clock_label.text], state)
+    # The bar sits on an opaque themed plate, so a hard-coded dark outline would
+    # thicken the digits on light palettes instead of helping contrast.
+    check(main_map.clock_label.get_theme_constant("outline_size") == 0,
+        "the clock has no font outline of its own", state)
 
     _finish(main_map, state)
 

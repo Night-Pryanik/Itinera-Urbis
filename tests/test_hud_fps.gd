@@ -86,6 +86,10 @@ func _run() -> void:
     main_map.fps_label._refresh()
     check(main_map.fps_label.text.begins_with("FPS: "),
         "the counter shows the frame rate (got: %s)" % main_map.fps_label.text, state)
+    # The bar sits on an opaque themed plate, so a hard-coded dark outline would
+    # thicken the digits on light palettes instead of helping contrast.
+    check(main_map.fps_label.get_theme_constant("outline_size") == 0,
+        "the FPS counter has no font outline of its own", state)
 
     var menu_min: Vector2 = main_map.menu_button.get_combined_minimum_size()
     check(main_map.menu_button.size.x <= menu_min.x + 1.0,

@@ -136,8 +136,6 @@ theme_override_constants/separation = 4
 [node name="ClockLabel" type="Label" parent="TopRightLayer/TopRightPanel/StatusBarBox/TopRightBox" unique_id=2000000007]
 custom_minimum_size = Vector2(48, 0)
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
 text = "00:00"
 
 [node name="PauseButton" type="Button" parent="TopRightLayer/TopRightPanel/StatusBarBox/TopRightBox" unique_id=2000000006]
@@ -150,8 +148,6 @@ expand_icon = true
 [node name="FpsLabel" type="Label" parent="TopRightLayer/TopRightPanel/StatusBarBox/TopRightBox" unique_id=796508940]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
 text = "FPS: 60"
 script = ExtResource("19_fpscnt")
 
