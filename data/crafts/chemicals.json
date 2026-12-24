@@ -72,14 +72,16 @@
       "description": "Redistils a fermented drink into concentrated rectified spirit."
     },
     {
+      // The remedy passes from the alchemist's furnace to the apothecary's counter:
+      // the elixir is compounded only in the apothecary and waits for the pharmacy.
       "id": "elixir",
       "name": "Elixir",
-      "produced_in": [ "alchemist_house", "chemical_workshop" ],
+      "produced_in": [ "apothecary" ],
       "resources": { "healing_herbs": 10, "rectified_spirit": 10 },
       "result": { "elixir": 10 },
       "time": 8.0,
-      "unlock_tech": "distillation",
-      "description": "The [ref:professions:alchemist|alchemist] steeps [ref:products:healing_herbs|healing herbs] in [ref:products:rectified_spirit|rectified spirit] and draws off the concentrated [ref:products:elixir|elixir]."
+      "unlock_tech": "pharmacy",
+      "description": "The [ref:professions:apothecary|apothecary] steeps [ref:products:healing_herbs|healing herbs] in [ref:products:rectified_spirit|rectified spirit] and draws off the concentrated [ref:products:elixir|elixir]."
     },
     {
       // Closed-still distillation splits oleoresin cleanly into volatile turpentine

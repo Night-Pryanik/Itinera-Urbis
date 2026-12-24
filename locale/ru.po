@@ -3945,6 +3945,10 @@ msgid "A tall shaft furnace that smelts iron ore with limestone or lime flux int
 msgstr "Высокая шахтная печь, выплавляющая из железной руды с флюсом из известняка или извести жидкий чугун."
 
 msgctxt "buildings.description"
+msgid "A town shop where the [ref:professions:apothecary|apothecary] compounds [ref:products:elixir|elixirs] from [ref:products:healing_herbs|healing herbs] and [ref:products:rectified_spirit|rectified spirit]."
+msgstr "Городская лавка, где [ref:professions:apothecary|аптекарь] готовит [ref:products:elixir|эликсиры] из [ref:products:healing_herbs|целебных трав] и [ref:products:rectified_spirit|спирта-ректификата]."
+
+msgctxt "buildings.description"
 msgid "A walled ball court where citizens play and watch the game. Provides 1 entertainment per second."
 msgstr "Огороженная площадка для игры в мяч, где горожане играют и смотрят. Даёт 1 единицу развлечения в секунду."
 
@@ -4361,6 +4365,10 @@ msgid "Before chemistry had a name, workers heated, dissolved and combined subst
 msgstr "Ещё до того, как химия получила имя, мастера нагревали, растворяли и соединяли вещества, ища полезные превращения. Традиция впитала знания кузнецов, врачей и красильщиков во многих краях. Дом алхимика — место, где такие опыты ведут намеренно."
 
 msgctxt "buildings.flavor"
+msgid "Behind the counter stood the ranked jars — the roots, the resins, the honey and the spirit — and above them the scales, with which every dose was weighed as if it were a small price. The apothecary's shop was the first place where a remedy could be had without knowing the hand that brewed it: the recipe was written, the jar was sealed, and the craft answered to the town for what it sold. Such shops stood in the cities of the caliphate, in the Italian communes and in the free towns of the Empire, and their sign was known everywhere."
+msgstr "За прилавком стояли ряды банок — коренья, смолы, мёд и спирт, — а над ними весы, которыми отвешивалась каждая доза, словно малая цена. Аптечная лавка стала первым местом, где снадобье можно было получить, не зная руки, что его сварила: рецепт был записан, банка запечатана, а ремесло отвечало перед городом за всё, что продавало. Такие лавки стояли в городах халифата, в итальянских коммунах и в вольных городах Империи, и вывеска их была известна повсюду."
+
+msgctxt "buildings.flavor"
 msgid "Bread needs only flour, water and fire, yet keeping a steady oven hot is work in itself. Communal ovens are known from the earliest farming towns in many parts of the world; a bakery makes that shared hearth a permanent place in the city. It turns the staple grain into a food that travels and keeps."
 msgstr "Для хлеба нужны только мука, вода и огонь, но держать печь постоянно горячей — работа сама по себе. Общие печи известны с первых земледельческих городов во многих частях света; пекарня делает этот общий очаг постоянным местом в городе. Она превращает зерно, основной продукт питания, в еду, которую легко переносить и хранить."
 
@@ -4547,6 +4555,10 @@ msgstr "Дом алхимика"
 msgctxt "buildings.name"
 msgid "Animal Mill"
 msgstr "Мельница с животной тягой"
+
+msgctxt "buildings.name"
+msgid "Apothecary"
+msgstr "Аптека"
 
 msgctxt "buildings.name"
 msgid "Art Workshop"
@@ -6356,8 +6368,8 @@ msgid "Tempers and grinds the watered bar of the city into master pivots, divide
 msgstr "Закаливает и шлифует узорчатую полосу города в эталонные оси, циркули, штихели и точные калибры."
 
 msgctxt "crafts.description"
-msgid "The [ref:professions:alchemist|alchemist] steeps [ref:products:healing_herbs|healing herbs] in [ref:products:rectified_spirit|rectified spirit] and draws off the concentrated [ref:products:elixir|elixir]."
-msgstr "[ref:professions:alchemist|Алхимик] настаивает [ref:products:healing_herbs|целебные травы] на [ref:products:rectified_spirit|спирте-ректификате] и снимает густое [ref:products:elixir|снадобье]."
+msgid "The [ref:professions:apothecary|apothecary] steeps [ref:products:healing_herbs|healing herbs] in [ref:products:rectified_spirit|rectified spirit] and draws off the concentrated [ref:products:elixir|elixir]."
+msgstr "[ref:professions:apothecary|Аптекарь] настаивает [ref:products:healing_herbs|целебные травы] на [ref:products:rectified_spirit|спирте-ректификате] и снимает густое [ref:products:elixir|снадобье]."
 
 msgctxt "crafts.description"
 msgid "The [ref:professions:attendant|attendant] keeps the baths: the water, the towels, the rooms and the guests."
@@ -8920,6 +8932,10 @@ msgid "The alchemist works by transformation: a solid is dissolved in an acid, a
 msgstr "Алхимик работает превращением: твёрдое вещество растворяют в кислоте, смесь нагревают в реторте и конденсируют пар, минерал толкут с [ref:products:charcoal|углём] и плавят в металл, соль очищают перекристаллизацией. Инструменты — реторта, алембик, тигель, горн и весы, а практика сводится к взвешиванию, нагреванию и ожиданию.\n\nАлхимией занимались в Китае и Индии задолго до Средиземноморья, а эллинистические и исламские учёные, опираясь на греческий корпус, выстроили подлинно химическую технику — перегонку кислот, получение солей, возгонку нашатыря, — как бы ни обрамляли её цель превращения металлов. Арабские сочинения перевели на латынь, и они стали учебниками средневековых университетов, а когда погоня за золотом угасла, тот же аппарат служил аптеке, обработке металлов и чеканке серебра.\n\nВ городе занятие идёт в [ref:buildings:alchemist_house|доме алхимика] и в [ref:buildings:chemical_workshop|химической мастерской], где горны, реторты и весы позволяют готовить несколько партий сразу. [ref:products:green_vitriol|Зелёный купорос] делают из [ref:products:pyrite|пирита], [ref:products:sulfuric_acid|серную кислоту] — из [ref:products:sulfur|серы] и купороса, [ref:products:nitric_acid|азотную кислоту] и [ref:products:hydrochloric_acid|соляную кислоту] — из [ref:products:saltpeter|селитры] и [ref:products:salt|соли], а вместе они дают [ref:products:aqua_regia|царскую водку]. [ref:products:alum|Квасцы], [ref:products:sal_ammoniac|нашатырь], [ref:products:mercury|ртуть], [ref:products:gunpowder|порох] и [ref:products:zinc|цинк] выходят из тех же горнов, а вместе с ними [ref:products:spirit_varnish|лак] и [ref:products:silvered_mirror|серебряное зеркало]. Ремесло открывается технологией [ref:technologies:alchemy|алхимии], а мастерская — технологией [ref:technologies:chemistry|химии]."
 
 msgctxt "professions.description"
+msgid "The apothecary keeps the [ref:buildings:apothecary|apothecary] and compounds remedies by written recipe: [ref:products:elixir|elixirs] from [ref:products:healing_herbs|healing herbs] and [ref:products:rectified_spirit|rectified spirit]. Unlike the [ref:professions:healer|healer], who comes to the sick, and the [ref:professions:alchemist|alchemist], who works the furnace, the apothecary answers for the dose."
+msgstr "Аптекарь держит [ref:buildings:apothecary|аптеку] и готовит снадобья по записанной рецептуре: [ref:products:elixir|эликсиры] из [ref:products:healing_herbs|целебных трав] и [ref:products:rectified_spirit|спирта-ректификата]. В отличие от [ref:professions:healer|лекаря], который приходит к больным, и от [ref:professions:alchemist|алхимика], который работает у печи, аптекарь отвечает за дозу."
+
+msgctxt "professions.description"
 msgid "The artist makes images. The word covers painters, sculptors, carvers, mosaicists and the makers of enamels and inlays, and behind all of them lies the same business: to set down a figure, a face, a pattern or a story in a form that other people will look at. Images are as old as the wish to leave a mark, and they are found on the walls of caves and on the rocks of the open country, on the pottery of the earliest villages, on the seals and the cloth of the ancient towns, and in the temples and the tombs of every civilisation that could raise a wall.\n\nThe traditions of the art differ from each other as much as the peoples who made them, and none of them is older than the others in the sense of priority. The painters of the Egyptian tombs worked with a canon of proportion that custom had fixed and that no one questioned; the Greek and Roman sculptors cut the marble and copied the statues of their own time; the painters of China carried on a tradition of landscape that was handed down for centuries and that few painters ever broke; the temples of the Indian subcontinent were covered with carved figures; the potters of the Andes and of Mesoamerica made images of a very different kind on their vessels and on their walls. The great renewal of Europe learned from all of them at once, and the craft afterwards passed through the hands of the guilds, the academies and the workshops, each with its own rules of training, of composition and of the finished surface. An artist's work has always been partly a trade and partly a claim.\n\nIn the city the artist works in the [ref:buildings:art_workshop|art workshop], where the pigments are ground — the [ref:products:ochre|ochre] of the earth, the [ref:products:malachite|malachite] and the [ref:products:ultramarine|ultramarine] of the mines, the [ref:products:gold|gold] and the [ref:products:silver|silver] of the leaf — and where the block of [ref:products:marble|marble] or the tablet of [ref:products:clay_tablets|clay tablets] waits to be cut. The finished picture and the finished figure are what the town keeps. The support of the craft is [ref:technologies:art_patronage|patronage of the arts]."
 msgstr "Художник создаёт образы. Слово это охватывает живописцев, скульпторов, резчиков, мозаистов и мастеров эмали и инкрустации, и за всеми ими стоит одно и то же дело: воплотить фигуру, лицо, узор или рассказ в той форме, на которую станут смотреть другие. Образы столь же древни, как желание оставить след, и их находят на стенах пещер и на камнях открытой местности, на посуде первых деревень, на печатях и ткани древних городов и в храмах и гробницах всякой цивилизации, способной поднять стену.\n\nТрадиции искусства различаются между собой так же, как различаются народы, их создавшие, и ни одна из них не старше прочих в смысле первенства. Живописцы египетских гробниц работали по канону пропорций, закреплённому обычаем и не подлежавшему сомнению; греческие и римские скульпторы резали мрамор и повторяли статуи своего времени; живописцы Китая несли традицию пейзажа, передававшуюся столетиями и которую мало кто из мастеров ломал; храмы Индостана были покрыты резьбой; гончары Анд и Месоамерики наносили образы совершенно иного рода на сосуды и на стены. Великое обновление Европы училось у всех их разом, а после ремесло прошло через руки гильдий, академий и мастерских, у каждой из которых были свои правила обучения, композиции и отделанной поверхности. Творчество художника всегда было отчасти ремеслом и отчасти притязанием.\n\nВ городе художник работает в [ref:buildings:art_workshop|мастерской художника], где растирают пигменты — [ref:products:ochre|охру] из земли, [ref:products:malachite|малахит] и [ref:products:ultramarine|ультрамарин] из рудников, [ref:products:gold|золото] и [ref:products:silver|серебро] листа, — а где ждут своей очереди блок [ref:products:marble|мрамора] или табличка [ref:products:clay_tablets|глиняные таблички]. Готовая картина и готовая фигура — то, что город хранит. Опора ремесла — [ref:technologies:art_patronage|покровительство искусству]."
 
@@ -9300,6 +9316,10 @@ msgid "The bowyer works wood into a spring: the stave is chosen for the straight
 msgstr "Лучник работает с деревом как с пружиной: заготовку выбирают по прямизне волокна, сушат и гнут, а тетиву крутят плотнее всякого каната. Рог, сухожилия и клей позволяют мастеру гнуть лук слоями — ламинированный лук бьёт дальше простого.\n\nРемесло это так же старо, как охота и война. Первые луки были просты и быстры в работе, а композитный лук степей был драгоценностью, что переходила от отца к сыну. Где город держит стрелков, там лучник держит город."
 
 msgctxt "professions.flavor"
+msgid "The medieval edicts set the apothecary apart from the physician, and the boundary made the craft: the apothecary did not walk to the sickbed and did not seek transmutations — he kept the shop, knew every jar on the shelf, and compounded what the recipe commanded. His sign hung over the door in every town of the Mediterranean and the Empire, and the town held him to account for the purity of what he sold."
+msgstr "Средневековые эдикты отделили аптекаря от врача, и эта граница создала ремесло: аптекарь не ходил к постели больного и не искал превращений металлов — он держал лавку, знал каждую банку на полке и готовил то, что предписывал рецепт. Его вывеска висела над дверью в каждом городе Средиземноморья и Империи, и город спрашивал с него за чистоту проданного."
+
+msgctxt "professions.flavor"
 msgid "Turning raw hide into stable leather is ancient and widespread: Egyptian and Mesopotamian workshops used vegetable tannins, while peoples of the Americas and the Pacific chewed or smoked skins and used fats and brains. Mineral tanning with alum and chrome came much later.\n\nThe trade was often kept outside town walls because of its smell and foul water. Tanners soaked hides in lime, worked them with bark or salts, then scraped and stretched them. Leather then moved into saddlery, footwear, bookbinding and harness wherever animals were raised."
 msgstr "Превращение сырой шкуры в стойкую кожу — древнее и повсеместное ремесло: египетские и месопотамские мастерские применяли растительные дубители, а народы Америки и Океании разминали или коптили шкуры, используя жир и мозг. Минеральное дубление квасцами и хромом пришло гораздо позже.\n\nРемесло часто выносили за городские стены из-за запаха и грязных стоков. Кожевники вымачивали шкуры в извести, обрабатывали корой или солями, затем соскабливали и растягивали. Кожа шла на сёдла, обувь, переплёты и упряжь там, где разводили животных."
 
@@ -9342,6 +9362,10 @@ msgstr "Алхимик"
 msgctxt "professions.name"
 msgid "All Citizens"
 msgstr "Все жители"
+
+msgctxt "professions.name"
+msgid "Apothecary"
+msgstr "Аптекарь"
 
 msgctxt "professions.name"
 msgid "Artist"
@@ -15408,6 +15432,10 @@ msgid "Allows you to build the [ref:buildings:alchemist_house], opens [ref:produ
 msgstr "Позволяет строить [ref:buildings:alchemist_house|дом алхимика], открывает залежи [ref:products:saltpeter|селитры], [ref:products:borax|буры] и [ref:products:sal_ammoniac|нашатыря], а также производство [ref:products:green_vitriol|железного купороса], [ref:products:blue_vitriol|медного купороса], железо-галловых чернил и [ref:products:ceramic_glaze|керамической глазури]."
 
 msgctxt "technologies.description"
+msgid "Allows you to build the [ref:buildings:apothecary|apothecary] and to brew [ref:products:elixir|elixirs] in it: the remedy passes from the alchemist's furnace to the apothecary's counter."
+msgstr "Позволяет построить [ref:buildings:apothecary|аптеку] и готовить в ней [ref:products:elixir|эликсиры]: снадобье переходит от печи алхимика к аптечному прилавку."
+
+msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:blast_furnace] and upgrade [ref:buildings:bloomery|bloomeries] into it, smelting [ref:products:iron_ore] with [ref:products:limestone] or [ref:products:lime] flux into [ref:products:cast_iron].\nUnlocks finery iron and [ref:products:steel] refined from cast iron, along with [ref:products:cast_iron_tools] and [ref:products:cast_iron_cookware]."
 msgstr "Позволяет строить [ref:buildings:blast_furnace|доменную печь] и улучшать [ref:buildings:bloomery|сыродутные печи] в неё, выплавляя из [ref:products:iron_ore|железной руды] с [ref:products:limestone|известняком] или [ref:products:lime|известковым флюсом] [ref:products:cast_iron|чугун].\nОткрывает кричное железо и [ref:products:steel|сталь], очищенные из чугуна, а также [ref:products:cast_iron_tools|чугунные инструменты] и [ref:products:cast_iron_cookware|чугунную посуду]."
 
@@ -16152,6 +16180,10 @@ msgid "The amalgam mirror was bright, but its vapour sickened the room that made
 msgstr "Амальгамное зеркало было ярким, но его пары отравляли мастерскую, а плёнка темнела с годами. Химия предлагала более чистый способ: серебро, растворённое в кислоте, ложилось тонким ровным слоем на прозрачное стекло. Отражение было точнее и служило дольше."
 
 msgctxt "technologies.flavor"
+msgid "The apothecary's shop is a child of the medieval city. The towns of the caliphate kept their druggists, whose rows of jars stood under the inspection of the market; the cities of Europe raised the same craft under the law — the edict of Frederick II set the physician and the apothecary apart, and the apothecary swore to compound by the recipe and to sell nothing unchecked. The remedy left the furnace of the alchemist and the mortar of the healer's porch and became the work of a shop with a counter, a pair of scales and a sealed jar on the shelf."
+msgstr "Аптечная лавка — дитя средневекового города. Города халифата держали своих аптекарей, чьи ряды банок стояли под надзором рынка; города Европы подняли то же ремесло на закон — эдикт Фридриха II отделил врача от аптекаря, и аптекарь клялся готовить по рецептуре и не отпускать ничего без проверки. Снадобье ушло от печи алхимика и от ступки на крыльце знахаря и стало делом лавки с прилавком, весами и запечатанной банкой на полке."
+
+msgctxt "technologies.flavor"
 msgid "The art of exploring the land and drawing maps of it."
 msgstr "Наука об исследовании местности и рисовании карт."
 
@@ -16622,6 +16654,10 @@ msgstr "Парфюмерия"
 msgctxt "technologies.name"
 msgid "Pharmacopoeia"
 msgstr "Фармакопея"
+
+msgctxt "technologies.name"
+msgid "Pharmacy"
+msgstr "Аптечное дело"
 
 msgctxt "technologies.name"
 msgid "Plantations"
