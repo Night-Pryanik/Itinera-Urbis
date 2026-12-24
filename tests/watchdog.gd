@@ -68,15 +68,18 @@ static func arm(tree: SceneTree, timeout: float = DEFAULT_TIMEOUT) -> void:
 # Nothing is written to user://settings.cfg — the machine's language setting is
 # left alone.
 #
-# LocalizationManager chooses the language in its own _ready(), which runs on the
-# first frame — after _initialize() and after arm(). It picks the machine's system
-# language and, because the game data is already loaded by then, re-reads the data
-# in that language as well. So the pin happens twice: immediately, for a test that
-# reads something before the first frame, and again on the first process_frame,
-# where both the locale and the already loaded data are switched to the source
-# language once the autoload has done its work.
+# LocalizationManager chooses the language in its own _ready(), which runs after
+# _initialize() and arm() and picks the machine's system language. That _ready()
+# finishes before root.ready, which in turn fires before both call_deferred("_run")
+# and the first process_frame. So the pin happens three times: immediately, at
+# root.ready (once the autoload has chosen its language, before a deferred _run
+# can load the data), and on the first process_frame as a backstop for a test that
+# reads the data on a later frame. Each re-pin switches both the locale and the
+# already loaded data to the source language.
 static func _pin_source_locale(tree: SceneTree) -> void:
     TranslationServer.set_locale("en")
+    tree.root.ready.connect(
+        func() -> void: _apply_source_locale(tree), CONNECT_ONE_SHOT)
     tree.process_frame.connect(
         func() -> void: _apply_source_locale(tree), CONNECT_ONE_SHOT)
 
