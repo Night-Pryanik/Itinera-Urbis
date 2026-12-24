@@ -122,6 +122,20 @@
       "flavor": "An alembic — a still of a retort and a cooled receiver — draws a fragrant essence from a heated mash or a steeped herb by boiling and condensing it. It stood in the workshops of Alexandria and in the courts of the caliphate, and perfumers everywhere learned to pass the same vapour through twice to make it purer. Where the scattered house mingled scents by hand, the workshop boils and condenses them, drawing more scent from less material."
     },
     {
+      // The organized apothecary craft: pharmacopoeia and distillation together teach
+      // the town to keep a pharmacy — a shop where remedies are compounded by written
+      // recipe, apart from both the healer and the alchemist, as the medieval edicts
+      // separated the crafts. Unlocks the apothecary and the brewing of elixirs.
+      "id": "pharmacy",
+      "name": "Pharmacy",
+      "era": "medieval",
+      "science_cost": 5.0,
+      "icon": "pharmacy.png",
+      "prerequisites": [ [ "pharmacopoeia", "distillation" ] ],
+      "description": "Allows you to build the [ref:buildings:apothecary|apothecary] and to brew [ref:products:elixir|elixirs] in it: the remedy passes from the alchemist's furnace to the apothecary's counter.",
+      "flavor": "The apothecary's shop is a child of the medieval city, and it grew in more than one civilization. The towns of the caliphate kept their druggists, whose rows of jars stood under the inspection of the market; the cities of Europe raised the craft under the law — the edict of Frederick II set the physician and the apothecary apart, and the apothecary swore to compound by the recipe and to sell nothing unchecked. Across the ocean the market of Tlatelolco held ranked rows of remedy-sellers, where prepared medicines, ointments and plasters were sold ready-made, and the Spanish, seeking a word for what they saw, wrote of houses like those of apothecaries. The remedy left the furnace of the alchemist and the mortar of the healer's porch and became the work of a shop with a counter, a pair of scales and a sealed jar on the shelf."
+    },
+    {
       "id": "soap_salting_out",
       "name": "Salting Out Soap",
       "era": "medieval",

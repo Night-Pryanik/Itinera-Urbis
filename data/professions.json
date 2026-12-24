@@ -517,6 +517,16 @@
       "description": "The healer tends the sick at the [ref:buildings:healer_house|herbalist's house] and keeps the citizens in health, brewing [ref:products:healing_herbs|healing herbs] into remedies. The craft is as old as illness itself: the one who knew which leaf eases the pain and which root breaks the fever stood beside every settlement from the first villages onward, and the knowledge of the plants was the oldest medicine the towns had.\n\nThe work is the work of the sickroom: to come when the fever rises, to read the signs of the body, to choose the remedy and the dose, and to keep the clean water and the quiet that the cure needs. Where the temples kept the healing gods, the sick were brought to the god and the keeper of the temple read the dreams and the signs; where the physicians took the practice over, the cure became a craft of observation, written down and taught. The great traditions of medicine — the Greek and the Roman, the Islamic, the Indian, the Chinese — each gathered its own materia medica and its own ways of the bedside, and the village healer carried the smallest and the oldest part of that knowledge.\n\nIn the city the healer's place is the [ref:buildings:healer_house|herbalist's house], where the remedies are brewed and the sick are tended. The care of the waters and the baths, of the towels and the guests, belongs to the [ref:professions:attendant|attendant]: the healer comes to the sick."
     },
     {
+      // The apothecary is set apart from both the healer and the alchemist, as the
+      // medieval edicts separated the crafts: the apothecary keeps the shop and
+      // compounds the remedy by the written recipe and answers for the dose.
+      "id": "apothecary",
+      "name": "Apothecary",
+      "icon": "profession_apothecary.png",
+      "description": "The apothecary keeps the [ref:buildings:apothecary|apothecary] and compounds remedies by written recipe: [ref:products:elixir|elixirs] from [ref:products:healing_herbs|healing herbs] and [ref:products:rectified_spirit|rectified spirit]. Unlike the [ref:professions:healer|healer], who comes to the sick, and the [ref:professions:alchemist|alchemist], who works the furnace, the apothecary answers for the dose.",
+      "flavor": "The medieval edicts set the apothecary apart from the physician, and the boundary made the craft: the apothecary did not walk to the sickbed and did not seek transmutations — he kept the shop, knew every jar on the shelf, and compounded what the recipe commanded. His sign hung over the door in every town of the Mediterranean and the Empire, and the town held him to account for the purity of what he sold."
+    },
+    {
       "id": "lawkeeper",
       "name": "Lawkeeper",
       "description": "Hears cases at the [ref:buildings:courthouse|courthouse], keeps the peace and enforces rulings. Uses [ref:products:writing_set|writing sets] to record decisions.",

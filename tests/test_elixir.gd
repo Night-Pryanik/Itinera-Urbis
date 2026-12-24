@@ -1,9 +1,11 @@
 # Headless test of the fifth step of the medicine branch — the healing elixir:
 #   godot --headless --path . --script res://tests/test_elixir.gd
 #
-# The elixir is the distilled remedy: healing herbs steeped in rectified spirit
-# in the alchemist's house. The healer's supply slot takes either the raw leaf
-# or the elixir — the better remedy earns the better bonus, as with the boats.
+# The elixir is the compounded remedy: healing herbs steeped in rectified spirit.
+# Since the apothecary step the remedy has left the alchemist's furnace: it is
+# brewed only in the apothecary's shop and waits for the pharmacy technology.
+# The healer's supply slot takes either the raw leaf or the elixir — the better
+# remedy earns the better bonus, as with the boats.
 extends SceneTree
 
 # Without the watchdog a broken coroutine inside _run() looks like a silent hang.
@@ -29,8 +31,8 @@ func _run() -> void:
     # --- 1. The product ---
     var product: Dictionary = gd.products.get("elixir", {})
     _check(not product.is_empty(), "the elixir must exist as a product")
-    _check(str(product.get("unlock_tech", "")) == "distillation",
-            "the elixir must wait for the distillation")
+    _check(str(product.get("unlock_tech", "")) == "pharmacy",
+            "the elixir must wait for the pharmacy")
     _check(str(product.get("icon", "")) == "elixir.png",
             "the elixir must keep its icon")
 
@@ -47,10 +49,10 @@ func _run() -> void:
     _check(float(recipe.get("time", 0)) == 8.0,
             "a batch must take the standard craft time")
     var places: Array = recipe.get("produced_in", [])
-    _check(places == ["alchemist_house", "chemical_workshop"],
-            "the elixir must be brewed in the alchemist's house and its upgrade")
-    _check(str(recipe.get("unlock_tech", "")) == "distillation",
-            "the recipe must wait for the distillation")
+    _check(places == ["apothecary"],
+            "the elixir must be compounded only in the apothecary's shop")
+    _check(str(recipe.get("unlock_tech", "")) == "pharmacy",
+            "the recipe must wait for the pharmacy")
 
     # --- 3. The supply of the healers (the boat mechanics) ---
     var groups: Dictionary = gd.product_groups
