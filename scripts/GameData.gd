@@ -756,41 +756,44 @@ func craft_alternatives(recipe: Dictionary) -> Array:
 
 # --- ADDITIONAL INGREDIENTS OF A RECIPE (the generated result) ---
 #
-# A recipe may accept additional ingredients: the player picks ONE concrete good of the declared
-# kinds in the building panel, and the result is a good that exists nowhere in the data. The
-# kinds are declared by the recipe ("extra_kinds": ["gemstone"]), the goods of those kinds — by
-# data/craft_extras.json.
+# A recipe may accept additional ingredients: the player picks ONE concrete good of EACH declared
+# kind in the building panel, and the result is a good that exists nowhere in the data. The kinds
+# are declared by the recipe ("extra_kinds": ["dye", "baleen", "fur"]), the goods of those kinds —
+# by data/craft_extras.json. A recipe therefore accepts at most one addition per kind, and any
+# number of kinds.
 #
-# A good carries at most ONE addition: "gold_jewelry+lazurite_ore" is the base recipe plus that
-# good, and a good with two of them does not exist. The mechanic is not tied to any category —
-# a recipe of any good may accept an addition, be it jewelry, clothing or furniture. The chosen
-# good is a part of the recipe id, so a combination has one canonical id. get_craft() builds such
-# a recipe on the fly — the addition becomes an ordinary AND-term of "resources", the result
-# becomes a generated product id — so every consumer of a recipe (the container, the planned
-# demand and supply, the panel) needs no knowledge of the mechanic.
+# The chosen goods are the tail of the recipe id ("wool_clothes+woad+baleen"), in the canonical
+# order of data/craft_extras.json, so a combination has one canonical id. The mechanic is not tied
+# to any category — a recipe of any good may accept an addition, be it jewelry, clothing or
+# furniture. get_craft() builds such a recipe on the fly — every addition becomes an ordinary
+# AND-term of "resources", the result becomes a generated product id — so every consumer of a
+# recipe (the container, the planned demand and supply, the panel) needs no knowledge of the
+# mechanic.
 #
 # The generated good is materialised into `products` on first use: it inherits the category, the
 # icon and the unlock technology of its base and joins every goods group the base is in — without
 # that the population would never consume it (data/consumption/*.json addresses goods by group)
 # and it would pile up in the storage forever.
 #
-# The name is the base name plus the addition in the nominative case and without a preposition:
-# "Gold Jewelry (+Lazurite)". The format is deliberately NOT translated: it is a plus sign and
+# The name is the base name plus one addition in brackets when there is a single kind
+# ("Gold Jewelry (+Lazurite)"), or the count of kinds when there are several ("Wool Clothes (+3)").
+# The full list of additions is kept for the tooltips of the "Resources" tab
+# (get_full_product_name). The format is deliberately NOT translated: it is a plus sign and
 # punctuation only, which is what keeps it short in every language. The good inside it is the
 # data name and is already localized.
 #
 # The price pays for every part of the good in full, at the quality of the units that went into
-# it: the base at the level of the base and the addition at the level of the addition, and the
-# sum is multiplied by the synergy coefficient of data/game_balance.json. There is no per-good
-# premium — a cheap dye cannot make a garment dearer than the dye is worth, and the value of an
-# addition follows its own price in the data.
-#   (base price × its level multiplier + the addition per unit × its level multiplier)
+# it: the base at the level of the base and all additions together at the level of the additions,
+# and the sum is multiplied by the synergy coefficient of data/game_balance.json. There is no
+# per-good premium — a cheap dye cannot make a garment dearer than the dye is worth, and the value
+# of an addition follows its own price in the data.
+#   (base price × its level multiplier + Σ addition per unit × their level multiplier)
 #   × (1 + craft_extra_synergy)
-# The addition is declared per craft cycle, so its price is divided by the output of the base
+# Every addition is declared per craft cycle, so its price is divided by the output of the base
 # recipe. See "THE QUALITY KEY OF A STORAGE ROW" below for how the two levels are kept apart.
 
 # The recipe by id, or an empty dictionary. An id with GENERATED_SEPARATOR is a base recipe plus
-# the additional ingredient; any other id is looked up as always.
+# its additional ingredients; any other id is looked up as always.
 func get_craft(recipe_id: String) -> Dictionary:
     if _craft_cache.has(recipe_id):
         return _craft_cache[recipe_id]
@@ -800,7 +803,7 @@ func get_craft(recipe_id: String) -> Dictionary:
         if not parsed.is_empty():
             var base := find_craft(str(parsed["base"]))
             if not base.is_empty():
-                recipe = build_recipe_with_extra(base, str(parsed["extra"]), recipe_id)
+                recipe = build_recipe_with_extra(base, parsed["extras"], recipe_id)
     _craft_cache[recipe_id] = recipe
     return recipe
 
@@ -811,16 +814,71 @@ func find_craft(recipe_id: String) -> Dictionary:
             return c
     return {}
 
-# Splits a generated id into the base and the addition. An empty dictionary — the id is not
-# generated (no separator, or more than one addition) or names an addition that does not exist.
+# The order of the additions in a generated id: by the order of their kinds in
+# data/craft_extras.json, then by product id. A combination has one canonical id regardless of
+# the order in which the player picked the kinds.
+func _extra_sort_key(extra: String) -> Array:
+    var kind := str(craft_extras.get(extra, {}).get("kind", ""))
+    var kind_index := craft_extra_kinds.size()
+    for i in range(craft_extra_kinds.size()):
+        if str(craft_extra_kinds[i].get("id", "")) == kind:
+            kind_index = i
+            break
+    return [kind_index, extra]
+
+# Normalises one addition or a list of them into the canonical order: known goods only, at most
+# one per kind (the first in canonical order wins).
+func canonical_extras(extras) -> Array:
+    var raw: Array = []
+    if extras is String:
+        if not str(extras).is_empty():
+            raw.append(str(extras))
+    elif extras is Array:
+        for e in extras:
+            if not str(e).is_empty():
+                raw.append(str(e))
+    var known: Array = []
+    for e in raw:
+        if craft_extras.has(e) and not known.has(e):
+            known.append(e)
+    known.sort_custom(func(a, b):
+        var ka := _extra_sort_key(str(a))
+        var kb := _extra_sort_key(str(b))
+        if int(ka[0]) != int(kb[0]):
+            return int(ka[0]) < int(kb[0])
+        return str(ka[1]) < str(kb[1]))
+    var out: Array = []
+    var kinds: Dictionary = {}
+    for e in known:
+        var kind := str(craft_extras[e].get("kind", ""))
+        if kind.is_empty() or not kinds.has(kind):
+            kinds[kind] = true
+            out.append(e)
+    return out
+
+# Splits a generated id into the base and its additions. An empty dictionary — the id is not
+# generated (no separator, an unknown addition, two additions of one kind, or a non-canonical
+# order) or names an addition that does not exist. "extra" is the first addition for callers that
+# handle a single one; "extras" is the full list.
 func parse_generated_id(pid: String) -> Dictionary:
     var at := pid.find(GENERATED_SEPARATOR)
     if at <= 0 or at >= pid.length() - 1:
         return {}
-    var extra := pid.substr(at + 1)
-    if extra.find(GENERATED_SEPARATOR) >= 0 or not craft_extras.has(extra):
+    var parts: PackedStringArray = pid.substr(at + 1).split(GENERATED_SEPARATOR, false)
+    if parts.is_empty():
         return {}
-    return {"base": pid.substr(0, at), "extra": extra}
+    var extras: Array = []
+    for part in parts:
+        if not craft_extras.has(str(part)):
+            return {}
+        extras.append(str(part))
+    var canonical := canonical_extras(extras)
+    if canonical.size() != extras.size():
+        return {}
+    for i in range(extras.size()):
+        if str(extras[i]) != str(canonical[i]):
+            return {}
+    return {"base": pid.substr(0, at), "extra": extras[0], "extras": extras}
 
 # A generated good inherits its base output multiplier even before its dynamic record has
 # been registered in the product groups. An explicit multiplier for the variant takes priority.
@@ -832,17 +890,22 @@ func product_output_multiplier(multipliers: Dictionary, pid: String) -> float:
         return float(multipliers.get(str(generated.get("base", "")), 1.0))
     return 1.0
 
-# The id of a good with the given addition. An empty or unknown addition — the base id itself.
-func make_generated_id(base: String, extra: String) -> String:
-    if extra.is_empty() or not craft_extras.has(extra):
+# The id of a good with the given additions. An empty or unknown list — the base id itself.
+func make_generated_id(base: String, extras) -> String:
+    var canon := canonical_extras(extras)
+    if canon.is_empty():
         return base
-    return base + GENERATED_SEPARATOR + extra
+    var tail := ""
+    for extra in canon:
+        tail += GENERATED_SEPARATOR + str(extra)
+    return base + tail
 
-# The base recipe with the addition merged into it: it is an AND-term of "resources" (the
+# The base recipe with the additions merged into it: each is an AND-term of "resources" (the
 # alternatives of the base are kept as they are) and the result is the generated good.
-func build_recipe_with_extra(base: Dictionary, extra: String, recipe_id: String) -> Dictionary:
+func build_recipe_with_extra(base: Dictionary, extras, recipe_id: String) -> Dictionary:
+    var extras_list := canonical_extras(extras)
     var base_result: Dictionary = base.get("result", {})
-    if base_result.is_empty() or extra.is_empty():
+    if base_result.is_empty() or extras_list.is_empty():
         return base
     var terms: Array = []
     var raw = base.get("resources", null)
@@ -851,11 +914,12 @@ func build_recipe_with_extra(base: Dictionary, extra: String, recipe_id: String)
             terms.append({str(key): int(raw[key])})
     elif raw is Array:
         terms = raw.duplicate(true)
-    terms.append({extra: int(craft_extras[extra].get("amount", 1))})
+    for extra in extras_list:
+        terms.append({extra: int(craft_extras[extra].get("amount", 1))})
 
     var result: Dictionary = {}
     for pid in base_result:
-        var generated := make_generated_id(str(pid), extra)
+        var generated := make_generated_id(str(pid), extras_list)
         materialise_generated(generated)
         result[generated] = int(base_result[pid])
 
@@ -865,8 +929,8 @@ func build_recipe_with_extra(base: Dictionary, extra: String, recipe_id: String)
     out["result"] = result
     # The pseudo-output of the "science" recipe is not a good and takes no addition.
     out.erase("display_result")
-    out["extra"] = extra
-    out["name"] = get_generated_name(str(base_result.keys()[0]), extra)
+    out["extras"] = extras_list
+    out["name"] = get_generated_name(str(base_result.keys()[0]), extras_list)
     return out
 
 # Creates the record of a generated good, if it is not there yet. Returns false for an id that
@@ -880,25 +944,46 @@ func materialise_generated(pid: String) -> bool:
     var base_pid := str(parsed["base"])
     if not products.has(base_pid):
         return false
-    var extra := str(parsed["extra"])
+    var extras: Array = parsed["extras"]
     var base: Dictionary = products[base_pid]
     products[pid] = {
         "id": pid,
-        "name": get_generated_name(base_pid, extra),
+        "name": get_generated_name(base_pid, extras),
         "type": "product",
         "category": base.get("category", "other"),
         "icon": base.get("icon", ""),
         "unlock_tech": base.get("unlock_tech", ""),
-        "price": get_generated_price(base_pid, extra),
+        "price": get_generated_price(base_pid, extras),
         "base": base_pid,
-        "extra": extra,
+        "extras": extras,
     }
     _register_generated_in_groups(pid, base_pid)
     return true
 
-# The name of a generated good: the base name plus the addition in brackets.
-func get_generated_name(base_pid: String, extra: String) -> String:
-    return "%s (+%s)" % [get_product_name(base_pid), get_extra_name(extra)]
+# The name of a generated good: the base name plus the additions in brackets. A single kind shows
+# the good itself ("Gold Jewelry (+Lazurite)"); several kinds show their count ("Wool Clothes
+# (+3)"), unless full is true — the tooltips of the "Resources" tab then spell every addition out.
+func get_generated_name(base_pid: String, extras, full := false) -> String:
+    var extras_list := canonical_extras(extras)
+    if extras_list.is_empty():
+        return get_product_name(base_pid)
+    var base_name := get_product_name(base_pid)
+    if extras_list.size() > 1 and not full:
+        return "%s (+%d)" % [base_name, extras_list.size()]
+    var tail := ""
+    for extra in extras_list:
+        if not tail.is_empty():
+            tail += ", "
+        tail += get_extra_name(str(extra))
+    return "%s (+%s)" % [base_name, tail]
+
+# The full name of a good for the tooltips of the "Resources" tab: a multi-type generated good
+# shows every added ingredient, not just the count.
+func get_full_product_name(pid: String) -> String:
+    var parsed := parse_generated_id(pid)
+    if parsed.is_empty():
+        return get_product_name(pid)
+    return get_generated_name(str(parsed["base"]), parsed["extras"], true)
 
 # The name of an additional ingredient as it is written inside the brackets: the override of the
 # registry if there is one (the stone is "Lazurite", not "Lazurite Ore"), otherwise the name of
@@ -1018,20 +1103,27 @@ func get_product_icon(pid: String) -> String:
 # The price of one unit at the ORDINARY quality of both parts. It is what a good with an
 # additional ingredient costs before any quality is taken into account, and it is the reference
 # the tooltips count the coefficients of the stages from.
-func get_generated_price(base_pid: String, extra: String) -> int:
-    return int(round(get_price_with_extra(base_pid, extra, "", "")))
+func get_generated_price(base_pid: String, extras) -> int:
+    return int(round(get_price_with_extra(base_pid, extras, "", "")))
 
-# The price of one unit of a good whose base and addition carry their own quality levels. The two
+# The price of one unit of a good whose base and additions carry their own quality levels. The two
 # levels are independent: a fine garment with a common dye is worth more than the common one but
 # less than the same garment with a fine dye.
-func get_price_with_extra(base_pid: String, extra: String, base_qid: String, extra_qid: String) -> float:
+func get_price_with_extra(base_pid: String, extras, base_qid: String, extra_qid: String) -> float:
     var total := get_price(base_pid) * get_quality_price_multiplier(base_qid)
-    total += get_extra_price_part(base_pid, extra, extra_qid)
+    total += get_extras_base_price_part(base_pid, extras) * get_quality_price_multiplier(extra_qid)
     return total * get_craft_extra_synergy_multiplier()
 
-# What the addition costs per ONE unit of the result at the ordinary level of quality. The addition
-# is declared per craft cycle, while the price is per unit — hence the division by the output of
-# the base recipe.
+# What all the additions together cost per ONE unit of the result at the ordinary level of quality.
+# Every addition is declared per craft cycle, while the price is per unit — hence the division by
+# the output of the base recipe.
+func get_extras_base_price_part(base_pid: String, extras) -> float:
+    var total := 0.0
+    for extra in canonical_extras(extras):
+        total += get_extra_base_price_part(base_pid, str(extra))
+    return total
+
+# What one addition costs per ONE unit of the result at the ordinary level of quality.
 func get_extra_base_price_part(base_pid: String, extra: String) -> float:
     if extra.is_empty():
         return 0.0
@@ -1122,20 +1214,23 @@ func get_good_stock(key: String, storage: Dictionary) -> int:
 
 # The additions a recipe offers, grouped by kind in the order of data/craft_extras.json:
 #   [ { "kind": "gemstone", "name": "Gemstones",
-#       "items": [ { "product", "name", "icon", "amount", "in_stock", "selectable" } ] } ]
-# The technology gate is the caller's business: GameData does not know what is researched.
+#       "items": [ { "product", "name", "icon", "amount", "unlock_tech", "in_stock",
+#                    "selectable" } ] } ]
+# Every good of every declared kind is listed, regardless of technology — the panel applies the
+# technology gate and shows locked ones disabled with the requirement in the tooltip. GameData
+# does not know what is researched.
 #
 # in_stock / selectable are the state of the radio button. A good that is not in the warehouse
 # cannot be chosen — the cycle would only stall waiting for it. It stays in the list, so that the
-# player sees what the recipe accepts and what is missing. The addition that is ALREADY chosen
+# player sees what the recipe accepts and what is missing. An addition that is ALREADY chosen
 # stays selectable even with an empty shelf: otherwise a good that has run out could not be
-# unchosen, and the slot would be stuck with it.
+# unchosen, and the kind's radio group would be stuck with it.
 func get_recipe_extra_options(recipe_id: String) -> Array:
     var kinds: Array = get_craft(recipe_id).get("extra_kinds", [])
     var out: Array = []
     if kinds.is_empty():
         return out
-    var chosen := str(parse_generated_id(recipe_id).get("extra", ""))
+    var chosen: Array = parse_generated_id(recipe_id).get("extras", [])
     for kind_entry in craft_extra_kinds:
         var kind_id := str(kind_entry.get("id", ""))
         if not (kind_id in kinds):
@@ -1153,7 +1248,7 @@ func get_recipe_extra_options(recipe_id: String) -> Array:
                 "amount": int(record.get("amount", 1)),
                 "unlock_tech": str(record.get("unlock_tech", "")),
                 "in_stock": in_stock,
-                "selectable": in_stock > 0 or str(product_id) == chosen,
+                "selectable": in_stock > 0 or str(product_id) in chosen,
             })
         if not items.is_empty():
             out.append({
@@ -1258,15 +1353,15 @@ func get_quality_price_multiplier(quality_id: String) -> float:
 
 # --- THE QUALITY KEY OF A STORAGE ROW ---
 # The storage keeps a breakdown {quality key: count}. For a plain good the key IS the level of its
-# units ("fine"). A good with an additional ingredient carries TWO levels — the base part and the
-# addition — because its price is the sum of the parts, each at its own level, and "fine base +
-# common dye" and "fine base + fine dye" are different units at different prices. Its key is
-# "base|extra" ("fine|common").
+# units ("fine"). A good with additional ingredients carries TWO levels — the base part and the
+# additions together (the best level among them) — because its price is the sum of the parts, each
+# at its own level, and "fine base + common dye" and "fine base + fine dye" are different units at
+# different prices. Its key is "base|extra" ("fine|common").
 #
 # The level of the good ITSELF — what the craft rule gives the result and what the rest of the
 # game reads (consumption, the breakdown tooltips) — is derived from the pair by the very rule the
-# container applies to the consumed ingredients: the base level, raised by the addition by
-# one level at most and never lowered by it. So the pair is the whole truth about a unit, and the
+# container applies to the consumed ingredients: the base level, raised by the additions by
+# one level at most and never lowered by them. So the pair is the whole truth about a unit, and the
 # level is a reading of it.
 #
 # A key of such a good whose two levels are equal is shortened to the plain level: such a
@@ -1334,7 +1429,7 @@ func get_price_for_quality(res_id: String, quality_key: String) -> float:
     var extra_qid := str(parts[1])
     if extra_qid.is_empty():
         extra_qid = base_qid
-    return get_price_with_extra(str(parsed["base"]), str(parsed["extra"]), base_qid, extra_qid)
+    return get_price_with_extra(str(parsed["base"]), parsed["extras"], base_qid, extra_qid)
 
 # The breakdown of the price of one unit of the product by quality for the tooltip:
 #   { "base": int, "multiplier": float, "total": int }
@@ -1449,15 +1544,15 @@ func format_quality_price_scale_rows(res_id: String, quality_breakdown: Dictiona
 # format_price_build_up_rows):
 #   base      — the price of the PLAIN good at the ordinary level, in coins;
 #   quality   — the base part at the level of the base of the key;
-#   additions — the addition at the level of the additions of the key;
+#   additions — all additions together at the level of the additions of the key;
 #   synergy   — the sum of the two after the synergy coefficient;
 #   total     — what the unit really costs.
-# Each stage is { "price": coins, "mult": the coefficient against the base }; the addition also
-# carries "base" (its price per unit of the result at the ordinary level) and "quality_mult" (its
-# own quality coefficient), because the price of the addition follows its own price in the data and
-# not the price of the base. The coefficients of the two parts ADD UP to the coefficient of their
-# sum: the price of such a good is a sum of parts, not a chain of surcharges, so there is nothing to
-# multiply.
+# Each stage is { "price": coins, "mult": the coefficient against the base }; the additions also
+# carry "base" (their combined price per unit of the result at the ordinary level) and
+# "quality_mult" (their quality coefficient), because the price of the additions follows their own
+# prices in the data and not the price of the base. The coefficients of the two parts ADD UP to the
+# coefficient of their sum: the price of such a good is a sum of parts, not a chain of surcharges,
+# so there is nothing to multiply.
 # An empty dictionary for a plain good: it has a single stage, and its ladder row IS the price.
 func get_price_stages(pid: String, quality_key: String) -> Dictionary:
     var parsed := parse_generated_id(pid)
@@ -1473,7 +1568,7 @@ func get_price_stages(pid: String, quality_key: String) -> Dictionary:
     if extra_qid.is_empty():
         extra_qid = base_qid
     var quality_price := get_price(base_pid) * get_quality_price_multiplier(base_qid)
-    var extras_base := get_extra_base_price_part(base_pid, str(parsed["extra"]))
+    var extras_base := get_extras_base_price_part(base_pid, parsed["extras"])
     var extras_quality_mult := get_quality_price_multiplier(extra_qid)
     var extras_price := extras_base * extras_quality_mult
     var synergy := get_craft_extra_synergy_multiplier()

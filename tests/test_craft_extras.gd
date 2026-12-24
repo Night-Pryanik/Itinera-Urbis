@@ -3,8 +3,8 @@
 #   godot --headless --path . --script res://tests/test_craft_extras.gd
 #
 # Checks:
-#   1) the generated id round-trips: one addition is accepted, an unknown one and a second one
-#      are rejected;
+#   1) the generated id round-trips: one addition per kind is accepted, an unknown one and a
+#      second one of the same kind are rejected;
 #   2) the recipe built on the fly keeps the ingredients of the base, adds the chosen good as
 #      an AND-term and yields the generated good;
 #   3) the generated good is materialised: category, icon and technology of the base, the price
@@ -25,7 +25,20 @@
 #      button, and selecting a generated recipe from the list brings the mark back.
 #  15) a goods group in the registry stands for its members, and an explicit record of a
 #      good wins over the group;
-#  16) clothing recipes accept fur as an addition alongside baleen.
+#  16) clothing recipes accept fur as an addition alongside baleen;
+#  17) several kinds combine in one canonical id, at most one good per kind;
+#  18) a multi-kind recipe spends every addition, shows the compact name ("+3") and the full
+#      name in the tooltips, and prices the sum of all parts;
+#  19) a full cycle of a multi-kind recipe spends every addition and applies the quality rule;
+#  20) the additions popup has one radio group per kind, and a pick replaces only its own kind;
+#  21) the "Resources" tab shows the compact name in the row and the full list of additions
+#      in its tooltip;
+#  22) the additions button is always visible for a recipe that accepts them, even before any
+#      technology is researched: locked goods stay listed as disabled with the required
+#      technology in the tooltip;
+#  23) the additions list closes on a second press of "+" and on its "Done" button;
+#  24) tradeable additions (fur, baleen, ivory) have no technology gate — a bought good is
+#      selectable without hunting or whaling, while a dye still requires dyeing.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -85,6 +98,22 @@ func _run() -> void:
         _test_groups_expanded(gd, state)
     if WATCHDOG.wants_case("clothing_extras"):
         _test_clothing_extras(gd, state)
+    if WATCHDOG.wants_case("multi_kind_id"):
+        _test_multi_kind_id(gd, state)
+    if WATCHDOG.wants_case("multi_kind_recipe"):
+        _test_multi_kind_recipe(gd, state)
+    if WATCHDOG.wants_case("multi_kind_cycle"):
+        _test_multi_kind_cycle(gd, city, state)
+    if WATCHDOG.wants_case("multi_kind_ui"):
+        _test_multi_kind_ui(gd, city, state)
+    if WATCHDOG.wants_case("resources_tooltip"):
+        _test_resources_tooltip(gd, state)
+    if WATCHDOG.wants_case("always_visible_button"):
+        _test_always_visible_button(gd, city, state)
+    if WATCHDOG.wants_case("extras_toggle_done"):
+        _test_extras_toggle_done(gd, city, state)
+    if WATCHDOG.wants_case("tradeable_additions_no_gate"):
+        _test_tradeable_additions_no_gate(gd, city, state)
 
     WATCHDOG.report_skipped()
     if state["failed"]:
@@ -149,9 +178,9 @@ func _test_id_roundtrip(gd, state: Dictionary) -> void:
 
     check(gd.parse_generated_id("gold_jewelry+onyx").is_empty(),
         "an unknown addition makes the id not generated", state)
-    # A good carries ONE addition: "with lazurite and with pearl" does not exist.
+    # One good per kind: "with lazurite and with pearl" (two gemstones) does not exist.
     check(gd.parse_generated_id("gold_jewelry+pearl+lazurite_ore").is_empty(),
-        "a second addition makes the id not generated", state)
+        "a second addition of the same kind makes the id not generated", state)
     check(gd.parse_generated_id("+pearl").is_empty(), "an empty base is not generated", state)
 
 
@@ -719,6 +748,403 @@ func _test_groups_expanded(gd, state: Dictionary) -> void:
         "the name override of a group is dropped", state)
 
     loader.free()
+
+
+# --- 17. Several kinds in one canonical id ---
+# One good of each kind, in the order of data/craft_extras.json regardless of the order of picks.
+func _test_multi_kind_id(gd, state: Dictionary) -> void:
+    var canonical := "wool_clothes+woad+baleen+fur"
+    check(str(gd.make_generated_id("wool_clothes", ["fur", "woad", "baleen"])) == canonical,
+        "the additions are ordered by kind (got %s)"
+                % str(gd.make_generated_id("wool_clothes", ["fur", "woad", "baleen"])), state)
+    check(str(gd.make_generated_id("wool_clothes", ["baleen", "fur", "woad"])) == canonical,
+        "the order of picks does not change the id", state)
+    var parsed: Dictionary = gd.parse_generated_id(canonical)
+    check(str(parsed.get("base", "")) == "wool_clothes", "the base is split off", state)
+    check(parsed.get("extras", []) == ["woad", "baleen", "fur"],
+        "all the additions are split off in canonical order", state)
+    check(str(parsed.get("extra", "")) == "woad", "the first addition is kept for single readers", state)
+
+    check(str(gd.make_generated_id("wool_clothes", "woad")) == "wool_clothes+woad",
+        "a single addition keeps the plain form", state)
+    var collapsed: Dictionary = gd.parse_generated_id(
+            str(gd.make_generated_id("wool_clothes", ["woad", "purple"])))
+    var collapsed_extras: Array = collapsed.get("extras", [])
+    check(collapsed_extras.size() == 1
+            and str(gd.craft_extras.get(str(collapsed_extras[0]), {}).get("kind", "")) == "dye",
+        "two goods of the same kind collapse into one", state)
+    check(str(gd.make_generated_id("wool_clothes", ["onyx", ""])) == "wool_clothes",
+        "unknown additions are dropped", state)
+
+    check(gd.parse_generated_id("wool_clothes+fur+woad").is_empty(),
+        "a non-canonical order is not a valid generated id", state)
+    check(gd.parse_generated_id("wool_clothes+woad+purple").is_empty(),
+        "two additions of one kind are not a valid generated id", state)
+    check(gd.parse_generated_id("wool_clothes+woad+onyx").is_empty(),
+        "an unknown addition invalidates the id", state)
+
+
+# --- 18. A multi-kind recipe, its names and its price ---
+func _test_multi_kind_recipe(gd, state: Dictionary) -> void:
+    var extras := ["woad", "baleen", "fur"]
+    var pid := str(gd.make_generated_id("wool_clothes", extras))
+    var recipe: Dictionary = gd.get_craft(pid)
+    check(not recipe.is_empty(), "a multi-kind recipe is built on the fly", state)
+    check(recipe.get("extras", []) == extras, "the recipe carries all its additions", state)
+    check(recipe.get("name", "") == "Wool Clothes (+3)",
+        "the name of a multi-kind good shows the number of kinds: %s"
+                % str(recipe.get("name", "")), state)
+    check(gd.get_product_name(pid) == "Wool Clothes (+3)",
+        "the display name is compact", state)
+    check(gd.get_full_product_name(pid) == "Wool Clothes (+Woad, Baleen, Fur)",
+        "the full name spells out every addition: %s" % gd.get_full_product_name(pid), state)
+
+    var single := str(gd.make_generated_id("wool_clothes", "woad"))
+    gd.get_craft(single)
+    check(gd.get_product_name(single) == "Wool Clothes (+Woad)",
+        "a single-kind good keeps the full display", state)
+    check(gd.get_full_product_name(single) == "Wool Clothes (+Woad)",
+        "the full name of a single-kind good is unchanged", state)
+
+    # The base resource plus one AND-term per addition.
+    var terms: Array = gd.craft_alternatives(recipe)
+    check(terms.size() == 4, "the recipe has its base term and three addition terms (got %d)"
+            % terms.size(), state)
+    var amounts := {}
+    for group in terms:
+        for variant in group:
+            amounts[str(variant.get("key", ""))] = int(variant.get("amount", 0))
+    check(amounts.has("wool"), "the base term is kept", state)
+    for extra in extras:
+        check(int(amounts.get(str(extra), 0)) == int(gd.craft_extras[str(extra)].get("amount", 0)),
+                "the recipe spends the declared amount of %s" % str(extra), state)
+    check(recipe.get("result", {}).has(pid), "the result is the multi-kind good", state)
+    check(pid in gd.product_groups.get("clothes", []),
+        "the generated good joins the goods group of its base", state)
+
+    # The price pays for the base and EVERY addition, times the synergy.
+    var expected: float = gd.get_price("wool_clothes")
+    var extras_base := 0.0
+    for extra in extras:
+        var part: float = gd.get_extra_base_price_part("wool_clothes", str(extra))
+        extras_base += part
+        expected += part
+    expected *= 1.0 + float(gd.game_balance.get("craft_extra_synergy", 0.0))
+    check(int(gd.products[pid].get("price", 0)) == int(round(expected)),
+        "the price sums all the additions (expected %d, got %d)"
+                % [int(round(expected)), int(gd.products[pid].get("price", 0))], state)
+    var stages: Dictionary = gd.get_price_stages(pid, gd.make_quality_key("fine", "common"))
+    check(is_equal_approx(float(stages["additions"]["base"]), extras_base),
+        "the additions stage sums every addition per unit of the result", state)
+
+
+# --- 19. A full cycle of a multi-kind recipe ---
+func _test_multi_kind_cycle(gd, city, state: Dictionary) -> void:
+    var main_map := Node.new()
+    main_map.name = "MainMap"
+    get_root().add_child(main_map)
+    var tm = load("res://scripts/townsfolk_manager.gd").new()
+    tm.name = "TownsfolkManager"
+    main_map.add_child(tm)
+
+    var pid := str(gd.make_generated_id("wool_clothes", ["woad", "baleen", "fur"]))
+    city.city_built_buildings = [ {"id": "weaver_house", "slots": [pid],
+            "quality_priority": "best"}]
+    city.total_population = 1
+    city.idle_population = 0
+    tm.assigned_buildings = {"0": true}
+
+    city.city_storage.clear()
+    city.city_quality_detail.clear()
+    city.add_to_storage("wool", 20, "common")
+    city.add_to_storage("woad", 10, "exceptional")
+    city.add_to_storage("baleen", 10, "fine")
+    city.add_to_storage("fur", 10, "common")
+    for _i in range(6):
+        city.do_tick()
+
+    for extra in ["woad", "baleen", "fur"]:
+        check(int(city.get_storage_amount(str(extra))) == 0,
+                "every addition is spent: %s" % str(extra), state)
+    check(int(city.get_storage_amount(pid)) == 10,
+        "the cycle yields 10 multi-kind goods (got %d)" % int(city.get_storage_amount(pid)), state)
+    var detail: Dictionary = city.city_quality_detail.get(pid, {})
+    var key: String = gd.make_quality_key("common", "exceptional")
+    check(detail == {key: 10},
+        "the units keep the base level and the best addition level (got %s)" % str(detail), state)
+    check(gd.quality_key_level(key) == "fine",
+        "the best addition raises the base by one level at most", state)
+
+    main_map.queue_free()
+
+
+# --- 20. The additions popup: one radio group per kind ---
+func _test_multi_kind_ui(gd, city, state: Dictionary) -> void:
+    var panel = (load("res://scripts/building_panel.gd") as Script).new()
+    get_root().add_child(panel)
+    for tech in ["dyeing", "deep_sea_fishing", "hunting"]:
+        if not city.unlocked_technologies.has(tech):
+            city.unlocked_technologies.append(tech)
+    city.city_storage.clear()
+    for extra in ["woad", "purple", "baleen", "fur"]:
+        city.add_to_storage(str(extra), 10, "common")
+    city.city_built_buildings = [ {"id": "weaver_house", "slots": ["wool_clothes"],
+            "quality_priority": "best"} ]
+
+    check(panel._extras_button_text("wool_clothes") == "+",
+        "no addition shows +", state)
+    check(panel._extras_button_text("wool_clothes+woad+baleen+fur") == "+3",
+        "three kinds show +3", state)
+
+    var extras_btn := Button.new()
+    panel._on_extras_pressed(0, 0, null, extras_btn)
+    var popup = panel.open_popup
+    check(popup != null, "the additions popup opens", state)
+    if popup != null:
+        var groups := {}
+        for radio in popup.find_children("*", "CheckBox", true, false):
+            groups[radio.button_group] = true
+        check(groups.size() == 3,
+            "each kind has its own radio group (got %d)" % groups.size(), state)
+
+    # Picking one good of each kind accumulates; replacing a kind keeps the other two.
+    panel._on_extra_toggled(true, 0, 0, "dye", "woad", null, extras_btn)
+    panel._on_extra_toggled(true, 0, 0, "baleen", "baleen", null, extras_btn)
+    panel._on_extra_toggled(true, 0, 0, "fur", "fur", null, extras_btn)
+    check(str(city.city_built_buildings[0]["slots"][0]) == "wool_clothes+woad+baleen+fur",
+        "picking one good per kind combines them (got %s)"
+                % str(city.city_built_buildings[0]["slots"][0]), state)
+    check(extras_btn.text == "+3", "the button counts the kinds, got \"%s\"" % extras_btn.text, state)
+
+    panel._on_extra_toggled(true, 0, 0, "dye", "purple", null, extras_btn)
+    check(str(city.city_built_buildings[0]["slots"][0]) == "wool_clothes+purple+baleen+fur",
+        "a new pick replaces only its own kind (got %s)"
+                % str(city.city_built_buildings[0]["slots"][0]), state)
+
+    panel._on_extra_toggled(true, 0, 0, "baleen", "", null, extras_btn)
+    check(str(city.city_built_buildings[0]["slots"][0]) == "wool_clothes+purple+fur",
+        "\"No addition\" of a kind removes only that kind (got %s)"
+                % str(city.city_built_buildings[0]["slots"][0]), state)
+    check(extras_btn.text == "+2", "the button counts the remaining kinds, got \"%s\""
+            % extras_btn.text, state)
+
+    # Chosen additions stay selectable even when the shelf runs out.
+    city.city_storage.clear()
+    var options := _options_by_product(gd, str(city.city_built_buildings[0]["slots"][0]))
+    check(bool(options.get("purple", {}).get("selectable", false))
+            and bool(options.get("fur", {}).get("selectable", false)),
+        "chosen additions of every kind stay clickable with an empty shelf", state)
+
+    panel.free()
+
+
+# --- 21. The "Resources" tab: compact row, full tooltip ---
+func _test_resources_tooltip(gd, state: Dictionary) -> void:
+    var pid := str(gd.make_generated_id("wool_clothes", ["woad", "baleen", "fur"]))
+    gd.get_craft(pid)
+
+    var parent := Node.new()
+    get_root().add_child(parent)
+    var panel := Control.new()
+    parent.add_child(panel)
+    var storage_section := VBoxContainer.new()
+    storage_section.name = "StorageSection"
+    panel.add_child(storage_section)
+    var scroll := ScrollContainer.new()
+    scroll.name = "ScrollContainer"
+    storage_section.add_child(scroll)
+    var list := VBoxContainer.new()
+    list.name = "StorageList"
+    scroll.add_child(list)
+
+    var tab = (load("res://scripts/resources_tab.gd") as Script).new()
+    tab.setup(panel, null)
+    parent.add_child(tab)
+    tab.products = gd.products
+    tab.city_storage = {pid: 10}
+    tab.city_quality_detail = {}
+    tab.refresh()
+
+    check(tab.amount_labels.has(pid), "the generated good has a row", state)
+    if tab.amount_labels.has(pid):
+        check(str(tab.amount_labels[pid].text).begins_with("Wool Clothes (+3)"),
+            "the row shows the compact name, got \"%s\"" % str(tab.amount_labels[pid].text), state)
+    var labels: Array = tab.row_flow_labels.get(pid, [])
+    check(labels.size() == 4, "the row wires its hover labels", state)
+    if not labels.is_empty():
+        labels[0].mouse_entered.emit()
+        check(tab.active_flow_name == "Wool Clothes (+Woad, Baleen, Fur)",
+            "the tooltip of the Resources tab shows every addition, got \"%s\""
+                    % tab.active_flow_name, state)
+
+    parent.free()
+
+
+# --- 22. The additions button is always visible ---
+# Even before any technology has opened a good of the kind, the player sees the button and the
+# full list of additions (disabled, with the required technology named in the tooltip), so that
+# a recipe's potential is discoverable and research can be planned.
+func _test_always_visible_button(gd, city, state: Dictionary) -> void:
+    var panel = (load("res://scripts/building_panel.gd") as Script).new()
+    get_root().add_child(panel)
+    var helpers = (load("res://scripts/ui_helpers.gd") as Script).new()
+    get_root().add_child(helpers)
+    var host := Control.new()
+    get_root().add_child(host)
+    helpers.setup(host, Label.new())
+    panel.ui_helpers = helpers
+    panel.crafts_data = gd.crafts
+    panel.products = gd.products
+    panel.raw_resources = gd.raw_resources
+    panel.building_id = "weaver_house"
+    panel._setup_assignments_listener()
+
+    city.unlocked_technologies.clear()
+    city.city_storage.clear()
+    for extra in ["woad", "baleen", "fur"]:
+        city.add_to_storage(str(extra), 10, "common")
+    city.city_built_buildings = [{"id": "weaver_house", "slots": ["wool_clothes"],
+            "quality_priority": "best"}]
+    panel._refresh()
+
+    var extras_btn := _find_extras_button(panel)
+    check(extras_btn != null and extras_btn.text == "+",
+        "the additions button is visible with no technology unlocked", state)
+    if extras_btn == null:
+        _finish_always_visible(city, panel, host, helpers)
+        return
+
+    extras_btn.pressed.emit()
+    var popup = panel.open_popup
+    check(popup != null, "the additions popup opens with no technology unlocked", state)
+    if popup != null:
+        var radios: Array = popup.find_children("*", "CheckBox", true, false)
+        var groups := {}
+        for radio in radios:
+            groups[radio.button_group] = true
+        check(groups.size() == 3, "every kind of the recipe has its radio group", state)
+        var woad_radio = null
+        for radio in radios:
+            if str(radio.get_meta("extra_product", "")) == "woad":
+                woad_radio = radio
+                break
+        check(woad_radio != null,
+            "a good whose technology is not unlocked is still listed", state)
+        check(woad_radio != null and woad_radio.disabled,
+            "a locked good cannot be chosen", state)
+        if woad_radio != null:
+            var expected_tip: String = (TranslationServer.translate("Requires research: %s")
+                    % city.get_tech_name("dyeing")) + " — " + (
+                    TranslationServer.translate("In storage: %d") % 10)
+            check(woad_radio.tooltip_text == expected_tip,
+                "the tooltip names the technology needed for the addition, got \"%s\""
+                    % woad_radio.tooltip_text, state)
+
+            # Unlocking the technology enables the good in place and clears the requirement.
+            city.unlocked_technologies.append("dyeing")
+            panel._refresh_extras_popup()
+            check(not woad_radio.disabled,
+                "an addition becomes selectable once its technology is researched", state)
+            check(woad_radio.tooltip_text == TranslationServer.translate("In storage: %d") % 10,
+                "the requirement disappears from the tooltip once researched, got \"%s\""
+                    % woad_radio.tooltip_text, state)
+
+            # A chosen addition stays clickable even if its technology no longer counts as
+            # unlocked, so that the choice can be taken back.
+            panel._on_extra_toggled(true, 0, 0, "dye", "woad", null, extras_btn)
+            city.unlocked_technologies.clear()
+            panel._refresh_extras_popup()
+            check(not woad_radio.disabled,
+                "the chosen addition stays clickable to be unchosen", state)
+
+    _finish_always_visible(city, panel, host, helpers)
+
+
+func _finish_always_visible(city, panel, host, helpers) -> void:
+    if city.city_updated.is_connected(panel._on_assignments_changed):
+        city.city_updated.disconnect(panel._on_assignments_changed)
+    panel.free()
+    host.free()
+    helpers.free()
+
+
+# --- 23. Closing the additions list ---
+# The list of additions is a toggle: pressing "+" again closes it (as the recipe list already
+# does), and a "Done" button inside the list confirms the choice explicitly.
+func _test_extras_toggle_done(gd, city, state: Dictionary) -> void:
+    var panel = (load("res://scripts/building_panel.gd") as Script).new()
+    get_root().add_child(panel)
+    city.city_built_buildings = [{"id": "weaver_house",
+            "slots": ["wool_clothes", "fabric"], "quality_priority": "best"}]
+    var opener := Button.new()
+    panel.add_child(opener)
+
+    # First press opens the list of this slot.
+    panel._on_extras_pressed(0, 0, null, opener)
+    var popup = panel.open_popup
+    check(popup != null and popup.visible, "the first press opens the additions list", state)
+    if popup == null:
+        panel.free()
+        return
+
+    # A second press on the same "+" closes it instead of rebuilding it.
+    panel._on_extras_pressed(0, 0, null, opener)
+    check(panel.open_popup == null, "a second press closes the list", state)
+    check(popup.is_queued_for_deletion(),
+        "the closed list of additions is freed", state)
+
+    # "Done" closes the list too.
+    panel._on_extras_pressed(0, 0, null, opener)
+    popup = panel.open_popup
+    check(popup != null and popup.visible, "the list opens again", state)
+    if popup != null:
+        var done_btn = null
+        for b in popup.find_children("*", "Button", true, false):
+            if b.text == TranslationServer.translate("Done"):
+                done_btn = b
+                break
+        check(done_btn != null, "the list has a \"Done\" button", state)
+        if done_btn != null:
+            done_btn.pressed.emit()
+            check(panel.open_popup == null, "\"Done\" closes the list", state)
+            check(popup.is_queued_for_deletion(),
+                "the list closed by \"Done\" is freed", state)
+
+    panel.free()
+
+
+# --- 24. Tradeable additions carry no technology gate ---
+# Fur, baleen and ivory can be bought from a town, and the recipes that spend them are gated by
+# their own unlock_tech (weaving, wood_processing, jewelry, ...). Their own unlock_tech must not
+# be the extraction technology: a bought pelt, plate or tusk is usable with no research.
+func _test_tradeable_additions_no_gate(gd, city, state: Dictionary) -> void:
+    for extra in ["fur", "baleen", "ivory"]:
+        check(str(gd.craft_extras.get(extra, {}).get("unlock_tech", "")) == "",
+            "the addition \"%s\" has no technology gate" % extra, state)
+    # A dye still names the craft that works it.
+    check(str(gd.craft_extras["woad"].get("unlock_tech", "")) == "dyeing",
+        "a dye keeps the technology of its craft", state)
+
+    var panel = (load("res://scripts/building_panel.gd") as Script).new()
+    get_root().add_child(panel)
+    city.unlocked_technologies.clear()
+    city.city_storage.clear()
+    for extra in ["woad", "baleen", "fur"]:
+        city.add_to_storage(str(extra), 10, "common")
+    city.city_built_buildings = [{"id": "weaver_house", "slots": ["wool_clothes"],
+            "quality_priority": "best"}]
+
+    # With no technology researched, the bought fur and baleen are selectable, while the dye
+    # is locked behind dyeing.
+    var options := _options_by_product(gd, "wool_clothes")
+    check(panel._extra_item_selectable(options["fur"], [])
+            and panel._extra_item_selectable(options["baleen"], []),
+        "bought fur and baleen are selectable without hunting or whaling", state)
+    check(not panel._extra_item_selectable(options["woad"], [])
+            and panel._extra_item_locked(options["woad"]),
+        "a dye stays locked behind its craft technology", state)
+
+    panel.free()
 
 
 # The rows of a rebuild are freed with queue_free, so within one frame the container

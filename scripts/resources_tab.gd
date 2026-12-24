@@ -553,6 +553,9 @@ func _fill_storage_section() -> void:
             var amount = city_storage[prod_id]
             var pdata = products.get(prod_id, {})
             var product_name = GameData.get_product_name(prod_id)
+            # The row shows the compact name ("Wool Clothes (+3)"), while its tooltips spell out
+            # every added ingredient of a multi-type good ("Wool Clothes (+Woad, Baleen, Fur)").
+            var tooltip_name = GameData.get_full_product_name(prod_id)
             var is_food = pdata.get("category") == "food"
             var row = HBoxContainer.new()
             row.add_theme_constant_override("separation", 6)
@@ -621,13 +624,13 @@ func _fill_storage_section() -> void:
             # Hovering over the name or the dynamics shows the tooltip of the sources
             var flow_row_labels_arr: Array = []
             for flow_lbl in [name_label, green_label, slash_label, red_label]:
-                flow_lbl.mouse_entered.connect(_on_flow_hover.bind(prod_id, product_name))
+                flow_lbl.mouse_entered.connect(_on_flow_hover.bind(prod_id, tooltip_name))
                 flow_lbl.mouse_exited.connect(_on_flow_exit.bind(prod_id))
                 flow_row_labels_arr.append(flow_lbl)
             row_flow_labels[prod_id] = flow_row_labels_arr
 
             # The breakdown by quality for this product
-            _add_quality_label(row, prod_id, product_name)
+            _add_quality_label(row, prod_id, tooltip_name)
 
             displayed_products[prod_id] = true
 

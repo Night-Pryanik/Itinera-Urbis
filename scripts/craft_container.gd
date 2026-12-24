@@ -31,9 +31,9 @@
 #
 # THE QUALITY OF THE RESULT
 # The base ingredients give a weighted average of their qualities, rounded to the nearest level.
-# The additional ingredient is a minority of the mass — 10 units of dye against 20 of wool — so
+# Additional ingredients are a minority of the mass — 10 units of dye against 20 of wool — so
 # a plain average over everything would let a cheap addition DILUTE a good base: exceptional wool
-# with a common dye averages 2.33 and drops to "fine". Instead the additional ingredient
+# with a common dye averages 2.33 and drops to "fine". Instead the best level among the additions
 # RAISES the level of the base by one at most, and never lowers it: a plain garment with an
 # exceptional dye becomes "fine", a perfect garment stays perfect even with a common dye. That is
 # why the slot knows whether it is an additional ingredient.
@@ -362,13 +362,14 @@ func reset():
         virtual_paid[key] = 0
 
 # The quality of the result at the moment of the call — it is applied to each portion of the
-# output. The base ingredients give the weighted average of their qualities; the additional
-# ingredient raises that level by one at most, and never lowers it (see the header of the file).
+# output. The base ingredients give the weighted average of their qualities; the best level among
+# the additional ingredients raises that level by one at most, and never lowers it (see the header
+# of the file).
 #
-# The result is a quality KEY, not a level: a good with an additional ingredient keeps the level
-# of its base and the level of its addition apart, because its price is the sum of the two parts,
+# The result is a quality KEY, not a level: a good with additional ingredients keeps the level
+# of its base and the level of its additions apart, because its price is the sum of the parts,
 # each at its own level (see GameData, "THE QUALITY KEY OF A STORAGE ROW"). The level of the good
-# itself is read from the key by the same rule — the base raised by the addition by one at most.
+# itself is read from the key by the same rule — the base raised by the additions by one at most.
 func _compute_quality_from_consumed() -> String:
     var levels: Array = []
     if is_instance_valid(GameData):
@@ -377,8 +378,8 @@ func _compute_quality_from_consumed() -> String:
         return "common"
 
     var base := {}
-    # The highest level among the units of the additional ingredient taken so far: its shelf may
-    # hold a mix, and the addition counts at its best.
+    # The highest level among the units of all the additional ingredients taken so far: a shelf
+    # may hold a mix, and the additions count at their best.
     var extra_level := -1
     for slot in ingredient_slots:
         var is_extra := bool(slot.get("extra", false))
@@ -522,7 +523,7 @@ func _restore_from_slot_data(recipe: Dictionary, slot_data: Dictionary):
 # (see the alternative ingredients in the header of GameData.gd).
 func _build_slots_from_recipe(recipe: Dictionary) -> Array:
     var out: Array = []
-    var extra_pid := str(recipe.get("extra", ""))
+    var extra_pids: Array = recipe.get("extras", [])
     for or_group in GameData.craft_alternatives(recipe):
         if or_group.is_empty():
             continue
@@ -544,7 +545,7 @@ func _build_slots_from_recipe(recipe: Dictionary) -> Array:
         }
         if or_group.size() == 1:
             _apply_variant_to_slot(slot, or_group[0])
-            slot["extra"] = not extra_pid.is_empty() and str(slot["pid"]) == extra_pid
+            slot["extra"] = str(slot["pid"]) in extra_pids
         else:
             slot["kind"] = "alternatives"
             slot["variants"] = or_group
