@@ -61,13 +61,14 @@ func _run() -> void:
             "an empty chunk cannot border known territory", state)
 
     # ============ 1. Scouting at the border of the Ring of Influence ============
-    var front_hex = _find_region_hex_near_known(main_map)
-    check(front_hex != null, "no unexplored Region hex found at the border of the Ring", state)
-    if front_hex == null:
+    var front := _find_scoutable_chunk(main_map, em)
+    check(not front.is_empty(), "no scoutable chunk found at the border of the Ring", state)
+    if front.is_empty():
         _finish(main_map, state)
         return
 
-    var front_chunk: Array = em.get_chunk_hexes(front_hex.row, front_hex.col)
+    var front_hex: Dictionary = front["hex"]
+    var front_chunk: Array = front["chunk"]
     check(front_chunk.size() > 0, "the scouting chunk at the border of the Ring must not be empty", state)
     check(main_map.is_chunk_adjacent_to_known(front_chunk),
             "the chunk at the border of the Ring must border known territory", state)
@@ -213,9 +214,11 @@ func _check_frontier_invariant(main_map, state: Dictionary) -> Dictionary:
                                 % [row, col, str(action.get("tooltip", ""))], state)
     return {"available": available, "detached": detached, "empty_chunks": empty_chunks}
 
-# The first unexplored Region hex that has a known neighbour
-# (the border of the known world passes nearby).
-func _find_region_hex_near_known(main_map):
+# The first unexplored Region hex bordering the known territory from which
+# scouting can actually be sent: get_chunk_hexes assembles a non-empty chunk
+# that passes the adjacency gate. Adjacency alone is not enough — deep sea before
+# Navigation yields an empty chunk.
+func _find_scoutable_chunk(main_map, em) -> Dictionary:
     for row in range(main_map.map_rows):
         for col in range(main_map.map_cols):
             if not main_map.is_valid_hex(row, col):
@@ -223,9 +226,12 @@ func _find_region_hex_near_known(main_map):
             var tile = main_map.tile_data[row][col]
             if bool(tile.get("in_influence", false)) or bool(tile.get("is_explored", false)):
                 continue
-            if _hex_has_known_neighbor(main_map, row, col):
-                return {"row": row, "col": col}
-    return null
+            if not _hex_has_known_neighbor(main_map, row, col):
+                continue
+            var chunk: Array = em.get_chunk_hexes(row, col)
+            if not chunk.is_empty() and main_map.is_chunk_adjacent_to_known(chunk):
+                return {"hex": {"row": row, "col": col}, "chunk": chunk}
+    return {}
 
 # The first fog-of-war hex whose chunk does not border known territory.
 func _find_detached_fog_hex(main_map, em):
