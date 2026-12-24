@@ -133,7 +133,7 @@
       "icon": "pharmacy.png",
       "prerequisites": [ [ "pharmacopoeia", "distillation" ] ],
       "description": "Allows you to build the [ref:buildings:apothecary|apothecary] and to brew [ref:products:elixir|elixirs] in it: the remedy passes from the alchemist's furnace to the apothecary's counter.",
-      "flavor": "The apothecary's shop is a child of the medieval city. The towns of the caliphate kept their druggists, whose rows of jars stood under the inspection of the market; the cities of Europe raised the same craft under the law — the edict of Frederick II set the physician and the apothecary apart, and the apothecary swore to compound by the recipe and to sell nothing unchecked. The remedy left the furnace of the alchemist and the mortar of the healer's porch and became the work of a shop with a counter, a pair of scales and a sealed jar on the shelf."
+      "flavor": "The apothecary's shop is a child of the medieval city, and it grew in more than one civilization. The towns of the caliphate kept their druggists, whose rows of jars stood under the inspection of the market; the cities of Europe raised the craft under the law — the edict of Frederick II set the physician and the apothecary apart, and the apothecary swore to compound by the recipe and to sell nothing unchecked. Across the ocean the market of Tlatelolco held ranked rows of remedy-sellers, where prepared medicines, ointments and plasters were sold ready-made, and the Spanish, seeking a word for what they saw, wrote of houses like those of apothecaries. The remedy left the furnace of the alchemist and the mortar of the healer's porch and became the work of a shop with a counter, a pair of scales and a sealed jar on the shelf."
     },
     {
       "id": "soap_salting_out",
