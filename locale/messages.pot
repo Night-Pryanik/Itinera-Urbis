@@ -5226,6 +5226,10 @@ msgid "Fruit"
 msgstr ""
 
 msgctxt "craft_extra_kinds.name"
+msgid "Fur"
+msgstr ""
+
+msgctxt "craft_extra_kinds.name"
 msgid "Gemstones"
 msgstr ""
 
@@ -10466,6 +10470,14 @@ msgid "Fruit wine is the fermented juice of the fruit other than the grape: the 
 msgstr ""
 
 msgctxt "resources.description"
+msgid "Fur is the dressed skin of a fur-bearing animal with its coat left on: a dense layer of soft underfur beneath longer, glossy guard hairs. It is light for the warmth it holds, supple when dressed and able to take a fine nap or a dark lustre, and the whole pelt is valued for the unbroken coat along the back and flanks.\n\nPeople have worn fur since the first cold winters: prehistoric hunters stitched animal skins with sinew, and across the boreal forests of northern Asia and North America pelts became both winter clothing and a store of wealth. Sable, marten, fox, beaver and otter skins moved along forest trails and river trade routes long before any European fur market set their price, paying for metal tools, salt and grain.\n\nIn the city fur comes from the [ref:resources:fur_animals|fur-bearing animals] taken at a [ref:improvements:hunting_camp|hunting camp] by the [ref:professions:hunter|hunter]. The [ref:professions:weaver|weaver] and the [ref:professions:tanner|tanner] lay it into the seams, collars and linings of [ref:products:wool_clothes|wool clothes], [ref:products:fabric_clothes|cloth clothes], [ref:products:leather_clothes|leather clothes] and other garments as an addition. The trade opens with [ref:technologies:hunting|hunting]."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Fur-bearing animals are the mammals of the boreal and temperate woods whose winter coat is prized above their meat: the sable and the pine marten of the dense taiga, the red fox of the forest edge, the mink and the otter along wooded streams, and the beaver by its dam. Their value lies in the whole pelt — the soft, dense underfur and the glossy guard hairs that the furrier dresses and stitches without pulling the coat out.\n\nThe trapping of fur animals has clothed peoples across the cold and temperate forests of the world since prehistoric times. Pelts were stretched on wooden frames, dried and traded in bundles along forest and river routes, where a skin of sable or beaver could pay for tools, grain or a season of provisions. A fur animal is not kept in a pen: its coat follows the wild season, and the trapper reads the tracks in snow and mud.\n\nIn the city fur-bearing animals are hunted and trapped at a [ref:improvements:hunting_camp|hunting camp] by the [ref:professions:hunter|hunter], who brings in [ref:products:fur|fur] for clothing. The trade opens with [ref:technologies:hunting|hunting]."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "Galena is the ore of lead, and it is the densest, dullest and most deceptive of the common ores: a heavy grey cubic stone, cleaved into bright cubes that glitter like silver when freshly broken, and often carrying that silver in itself. The great lead ores carry silver so consistently that most of the world's silver has been recovered from lead furnaces rather than from silver veins, and the smelter who wants silver has to begin with galena.\n\nLead is one of the oldest worked metals, and its uses are ancient and slightly uncomfortable. The Romans drew it from the veins of Iberia and cast it into pipes for the water of the houses, into weights, and into the glaze of the pots that held their wine; the metal was cheap, soft and easy to work, and it poisoned more of them than they knew. In the Middle Ages the lead of the German mining mountains was smelted into the white pigment called lead white, made more quickly by treating the metal with vinegar and air, and into the red minium of the painters. Its alloys were the common ones: the pewter of the table and, later, the type metal of the printing house, which needed a metal that would not smear on the paper.\n\nIn the town the ore comes from the [ref:improvements:mine|mine] as [ref:products:galena_ore], and the [ref:buildings:smelter] gives back both [ref:products:lead] and the [ref:products:silver] that lay in the stone. The lead goes to the [ref:buildings:dyeing_workshop] for [ref:products:lead_white] and [ref:products:minium], to the [ref:buildings:smelter] for [ref:products:pewter] and [ref:products:type_metal], and to the [ref:buildings:glass_workshop] for the heavy clear glass called [ref:products:crystal_glassware]. The [ref:professions:smelter|smelter worker] manages the fume, and the [ref:buildings:chemical_workshop] works the metal into the leaded glass of the [ref:products:spectacles]."
 msgstr ""
 
@@ -13454,6 +13466,14 @@ msgid "Fruit Wine"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Fur"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Fur-Bearing Animals"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Furniture"
 msgstr ""
 
@@ -15350,7 +15370,7 @@ msgid "Allows you to build [ref:improvements:farm|farms]."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build [ref:improvements:hunting_camp|hunting camps] and hunt the [ref:resources:elephants|elephants] of the warm plains and forests and the [ref:resources:musk_deer|musk deer] of the mountain taiga."
+msgid "Allows you to build [ref:improvements:hunting_camp|hunting camps] and hunt the [ref:resources:elephants|elephants] of the warm plains and forests, the [ref:resources:musk_deer|musk deer] of the mountain taiga and the [ref:resources:fur_animals|fur-bearing animals] of the boreal and temperate woods."
 msgstr ""
 
 msgctxt "technologies.description"

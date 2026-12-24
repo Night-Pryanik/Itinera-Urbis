@@ -615,6 +615,35 @@
       "color": [ 125, 95, 70 ],
       "breedable": false,
       "spawn_count": 1
+    },
+    {
+      // Wild fur-bearers: not domesticated and not bred, trapped at a hunting camp
+      // for the whole pelt (fur). They live in the woods of the cold and mild belts
+      // and appear as several separate populations rather than a single den.
+      "id": "fur_animals", "price": 40,
+      "name": "Fur-Bearing Animals",
+      "description": "Fur-bearing animals are the mammals of the boreal and temperate woods whose winter coat is prized above their meat: the sable and the pine marten of the dense taiga, the red fox of the forest edge, the mink and the otter along wooded streams, and the beaver by its dam. Their value lies in the whole pelt — the soft, dense underfur and the glossy guard hairs that the furrier dresses and stitches without pulling the coat out.\n\nThe trapping of fur animals has clothed peoples across the cold and temperate forests of the world since prehistoric times. Pelts were stretched on wooden frames, dried and traded in bundles along forest and river routes, where a skin of sable or beaver could pay for tools, grain or a season of provisions. A fur animal is not kept in a pen: its coat follows the wild season, and the trapper reads the tracks in snow and mud.\n\nIn the city fur-bearing animals are hunted and trapped at a [ref:improvements:hunting_camp|hunting camp] by the [ref:professions:hunter|hunter], who brings in [ref:products:fur|fur] for clothing. The trade opens with [ref:technologies:hunting|hunting].",
+      "type": "raw",
+      "category": "animals",
+      "group": "wild_animals",
+      "subgroup": [ "wild_animals", "fur_animals" ],
+      "strategic": true,
+      "tech_required": "hunting",
+      "allowed_terrain": [ "plain", "hill" ],
+      "allowed_cover": [
+        "taiga", "taiga_sparse",
+        "temperate_dry_forest", "temperate_dry_forest_sparse",
+        "temperate_rainforest", "temperate_rainforest_sparse"
+      ],
+      "allowed_climate_zones": [ "boreal_dry", "boreal_wet", "steppe", "prairie" ],
+      "improved_by": [ "hunting_camp" ],
+      "produces": { "fur": 2 },
+      "feed_consumption": 0,
+      "time_to_mature": 0,
+      "icon": "fur_animals.png",
+      "color": [ 110, 82, 58 ],
+      "breedable": false,
+      "spawn_count": [ 3, 6 ]
     }
   ]
 }

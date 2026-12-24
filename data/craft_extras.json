@@ -39,7 +39,8 @@
     { "id": "milk", "name": "Milk" },
     { "id": "fruit", "name": "Fruit" },
     { "id": "nut", "name": "Nuts" },
-    { "id": "ivory", "name": "Ivory" }
+    { "id": "ivory", "name": "Ivory" },
+    { "id": "fur", "name": "Fur" }
   ],
   "craft_extras": [
     { "id": "lazurite_ore", "name": "Lazurite", "kind": "gemstone", "amount": 10, "unlock_tech": "jewelry" },
@@ -93,6 +94,11 @@
     // The ivory inlay of the furniture maker's fine pieces (data/crafts/crafts.json):
     // the tusk is sawn into thin plates and set into the hardwood, the work of
     // the carver's bench rather than of the joiner's alone.
-    { "id": "ivory", "kind": "ivory", "amount": 10, "unlock_tech": "hunting" }
+    { "id": "ivory", "kind": "ivory", "amount": 10, "unlock_tech": "hunting" },
+
+    // Fur trim and lining for clothing (data/crafts/crafts.json). Like every other
+    // addition it shares the recipe's single extra slot with dyes and baleen, and
+    // opens with the hunting technology that works the fur-bearing animals.
+    { "id": "fur", "kind": "fur", "amount": 10, "unlock_tech": "hunting" }
   ]
 }
