@@ -269,7 +269,10 @@ func _fill_diversity_section() -> void:
     if bonuses.is_empty():
         diversity_list.add_child(_build_empty_label(tr("No diversity bonuses yet")))
         return
-    for bonus in bonuses:
+    for i in bonuses.size():
+        if i > 0:
+            diversity_list.add_child(HSeparator.new())
+        var bonus = bonuses[i]
         if str(bonus.get("bonus_type", "")) == "food_variety":
             diversity_list.add_child(_build_food_variety_row(bonus))
         else:
