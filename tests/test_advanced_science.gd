@@ -14,17 +14,26 @@ var _failed := false
 
 func _initialize() -> void:
     WATCHDOG.arm(self)
-    call_deferred("_run")
+    _run()
 
 func _run() -> void:
-    get_root().get_node("SaveManager").new_game()
-    var city = get_root().get_node("CityData")
-    var gdata = get_root().get_node("GameData")
+    var main_map = load("res://scenes/MainMap.tscn").instantiate()
+    root.add_child(main_map)
+    await process_frame
+    await process_frame
+    var gd = root.get_node("GameData")
+    var city = root.get_node("CityData")
+    city.total_population = 0
+    city.specialization_claimed = 0
+    city.specialization_challenge_picks = 0
+    city.chosen_specialization_ids.clear()
+    city.city_storage.clear()
 
     _test_data(city)
     _test_availability(city)
     _test_claim_and_bonus(city)
 
+    main_map.queue_free()
     WATCHDOG.report_skipped()
     print("ADVANCED SCIENCE TEST FAILED" if _failed else "ADVANCED SCIENCE TEST OK")
     quit(1 if _failed else 0)
@@ -77,10 +86,10 @@ func _test_claim_and_bonus(city: Node) -> void:
         return
     city.chosen_specialization_ids.clear()
     city.chosen_specialization_ids.append("science")
-    city.unlocked_technologies.append("education")
+    if "education" not in city.unlocked_technologies:
+        city.unlocked_technologies.append("education")
     city.specialization_claimed = 0
     city.specialization_challenge_picks = 0
-    city.total_population = 0
     city.grant_specialization_pick()
     _check(city.choose_specialization("advanced_science"),
         "the earned pick may be spent on the advanced science")
