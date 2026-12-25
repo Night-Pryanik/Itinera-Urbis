@@ -1,13 +1,15 @@
 # Headless integration test for the river floodplain generation:
 #   godot --headless --path . --script res://tests/test_floodplain_generation.gd
 #
-# The post-processing _apply_floodplains (world.gd) turns the empty plains along
+# The post-processing _apply_floodplains (world.gd) turns the plains along
 # a flooding river system into floodplains. Every floodplain hex must:
 #   - be of the family "floodplain";
 #   - sit outside the starting Influence Ring (the guaranteed farmland is never
 #     touched);
 #   - be adjacent to at least one river hex (a hex with river_edges);
-#   - carry no resource and no improvement;
+#   - carry no bred crop; a river resource may stand on it (the resources are placed
+#     AFTER the floodplains), and so may a decorative improvement of a town standing on
+#     that resource;
 #   - have a terrain_icon re-picked for the new terrain (so the tileset texture
 #     is drawn instead of a flat coloured polygon);
 #   - carry a cover re-rolled for the floodplain (flooded forests, reeds), not
@@ -79,11 +81,13 @@ func _check_floodplain_hex(main_map, row: int, col: int, tile: Dictionary) -> vo
     # Outside the starting Influence Ring.
     _check(not bool(tile.get("in_influence", false)),
             "a floodplain must lie outside the starting Influence Ring", {row: row, col: col})
-    # No resource and no improvement.
-    _check(tile.get("resource", null) == null and tile.get("crop_bred", null) == null,
-            "a floodplain must carry no resource", {row: row, col: col})
-    _check(tile.get("improvement", null) == null,
-            "a floodplain must carry no improvement", {row: row, col: col})
+    # No bred crop; a resource is allowed (the resources are placed after the floodplains).
+    # An improvement may only be a decorative one of a town standing on that resource.
+    _check(tile.get("crop_bred", null) == null,
+            "a floodplain must carry no bred crop", {row: row, col: col})
+    if tile.get("improvement", null) != null:
+        _check(bool(tile.get("decorative", false)),
+                "an improvement on a floodplain must be a decorative town one", {row: row, col: col})
     # Adjacent to a river hex.
     var touches_river := false
     for n in HexUtils.get_neighbors_odd_r(row, col, main_map.map_rows, main_map.map_cols):

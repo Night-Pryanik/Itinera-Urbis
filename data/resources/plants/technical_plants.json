@@ -65,7 +65,7 @@
       "category": "technical_plants",
       "group": "technical_plants",
       "subgroup": "textile_plants",
-      "allowed_terrain": [ "plain" ],
+      "allowed_terrain": [ "plain", "floodplain" ],
       "allowed_cover": [
         "none"
       ],
