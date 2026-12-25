@@ -34,22 +34,24 @@ var management_panel := preload("res://scripts/management_tab.gd").new()
 @onready var tech_search_field = $ContentPanel/TechnologiesPanel/TechSearchField
 
 # The top bar
-# TopFoodLabel — an HBox container with three child labels: food / population /
-# treasury. The treasury is a separate label with a hover, because the tooltip is needed only
-# on it (the breakdown by the sources of income/expense of the treasury).
-#
-# All three labels share one baseline. A Label takes the height of its text and is
-# centred in the row, while the treasury is a RichTextLabel: its line is taller than
-# the text (the coin icon) and its baseline sits half of that extra height lower.
-# The treasury is centred as well (size_flags_vertical = SIZE_SHRINK_CENTER in the
-# scene) — otherwise its row would be a few pixels higher than the other two.
+# TopFoodLabel — an HBox container with three icon+value segments (food, population,
+# treasury) separated by vertical rules, like the status bar over the map. The icons
+# come from IconRegistry so tileset overrides reach them too. The treasury value has
+# its own hover: it shows the breakdown by the sources of income/expense.
+const TOP_FOOD_ICON := "bread.png"
+const TOP_POPULATION_ICON := "population.png"
+const TOP_TREASURY_ICON := "coin_stack.png"
+
 @onready var top_food_label = $TabBarPanel/TopFoodLabel
+@onready var top_food_icon = $TabBarPanel/TopFoodLabel/FoodIcon
 @onready var top_food_value_label = $TabBarPanel/TopFoodLabel/FoodLabel
+@onready var top_pop_icon = $TabBarPanel/TopFoodLabel/PopIcon
 @onready var top_pop_value_label = $TabBarPanel/TopFoodLabel/PopLabel
+@onready var top_treasury_icon = $TabBarPanel/TopFoodLabel/TreasuryIcon
 @onready var top_treasury_value_label = $TabBarPanel/TopFoodLabel/TreasuryLabel
 @onready var message_label = $BottomPanel/MessageLabel
 
-# The hover state on "Treasury: N" in the top bar of the city. The snapshot of the sources
+# The hover state on the treasury segment in the top bar of the city. The snapshot of the sources
 # of income/expense is updated once per resource era through _refresh_light, so that
 # the "/sec" counter does not flicker every tick.
 var _treasury_display_epoch: int = -1
@@ -169,6 +171,7 @@ func _ready():
     # the original scene), therefore the panels are positioned manually, and when
     # the window size changes the layout is recalculated from scratch.
     _setup_tab_bar_icons()
+    _setup_top_bar_icons()
     _setup_buildings_header_icon()
     _layout_ui()
     get_viewport().size_changed.connect(_layout_ui)
@@ -302,7 +305,7 @@ func _ready():
     # in _update_food_label on every resource era.
     _displayed_treasury = CityData.treasury
 
-    # Hovering over the "Treasury: N" label in the top bar — showing the tooltip of the breakdown
+    # Hovering over the treasury segment in the top bar — showing the tooltip of the breakdown
     # of the treasury by the sources of income/expense. The approach is polling + the grace timer
     # (see building_detail_tooltip below) — it works independently of
     # mouse_filter and correctly "survives" the transition of the cursor from the label to
@@ -315,7 +318,7 @@ func _ready():
     # changes the treasury every tick, and without throttling the top bar would
     # be updated every tick (the values would flicker).
 
-    # The population in the top row of the city ("… | Population: N …") is updated by
+    # The population in the top row of the city is updated by
     # the event (growth/death), without waiting for the resource display interval.
     if not CityData.population_changed.is_connected(_on_population_changed_label):
         CityData.population_changed.connect(_on_population_changed_label)
@@ -734,8 +737,9 @@ func _update_food_label():
         if total_cons > 0:
             cons_mark = "≈"
 
-    var food_str = tr("Food: %d [+%d%s / -%d%s]") % [food_sum, total_prod, prod_mark, total_cons, cons_mark]
-    var pop_str = tr("Population: %d (free: %d)") % [CityData.total_population, CityData.idle_population]
+    # Pure numeric format: the leading FoodIcon names the quantity.
+    var food_str = "%d [+%d%s / -%d%s]" % [food_sum, total_prod, prod_mark, total_cons, cons_mark]
+    var pop_str = tr("%d (free: %d)") % [CityData.total_population, CityData.idle_population]
     # We capture the value of the treasury in the cache — this same cache is read by the breakdown tooltip
     # of the treasury (see _show_treasury_tooltip). The synchronisation is important, otherwise with
     # a display interval > 1 sec the TopFoodLabel label shows the old
@@ -743,15 +747,13 @@ func _update_food_label():
     # ahead", see developer_diary).
     _displayed_treasury = CityData.treasury
     # The dynamics of the profit/expense of the treasury — by the same window data as the breakdown
-    # tooltip (CityData.get_treasury_flow_text), but per second. Exactly the same
-    # text as in the HUD label of the map: both rows are assembled from one method,
-    # therefore they cannot diverge.
-    var treasury_str = tr("Treasury: %s %s") % [
-        UiHelpers.money(str(_displayed_treasury)), CityData.get_treasury_flow_text()
-    ]
+    # tooltip (CityData.get_treasury_flow_text), but per second. Assembled like the treasury
+    # segment of the map status bar: a value next to the coin icon and the flow text after it.
+    var treasury_str := str(_displayed_treasury)
+    var treasury_flow := str(CityData.get_treasury_flow_text())
+    if not treasury_flow.is_empty():
+        treasury_str += "  " + treasury_flow
 
-    # TopFoodLabel — an HBoxContainer with three child labels
-    # (FoodLabel/PopLabel/TreasuryLabel), see the scene CityUI.tscn.
     if top_food_value_label:
         top_food_value_label.text = food_str
     if top_pop_value_label:
@@ -759,11 +761,14 @@ func _update_food_label():
     if top_treasury_value_label:
         top_treasury_value_label.text = treasury_str
 
-# The cursor is now over the treasury label — exactly and only this starts
+# The cursor is now over the treasury icon or value — exactly and only this starts
 # the hover timer of "sticking" the treasury breakdown tooltip.
 func _is_treasury_label_hovered(mouse_pos: Vector2) -> bool:
     if not visible:
         return false
+    if is_instance_valid(top_treasury_icon) \
+            and top_treasury_icon.get_global_rect().has_point(mouse_pos):
+        return true
     return is_instance_valid(top_treasury_value_label) \
         and top_treasury_value_label.get_global_rect().has_point(mouse_pos)
 
@@ -1136,6 +1141,21 @@ func _setup_tab_bar_icons() -> void:
             btn.add_theme_constant_override("icon_max_width", 56)
             btn.add_theme_constant_override("icon_max_height", 56)
 
+# The icons of the food / population / treasury segments in the top row. Like the tab
+# icons they come from IconRegistry, so a tileset replaces them together with the rest.
+func _setup_top_bar_icons() -> void:
+    var icons = {
+        top_food_icon: TOP_FOOD_ICON,
+        top_pop_icon: TOP_POPULATION_ICON,
+        top_treasury_icon: TOP_TREASURY_ICON,
+    }
+    for rect in icons:
+        if rect == null:
+            continue
+        var tex = IconRegistry.get_texture(icons[rect])
+        if tex:
+            rect.texture = tex
+
 # The small upgrade arrow next to the "latest versions" checkbox in the header of the
 # buildings column. It comes from IconRegistry, so a tileset replaces it with the rest.
 func _setup_buildings_header_icon() -> void:
@@ -1150,6 +1170,7 @@ func _setup_buildings_header_icon() -> void:
 # pictures, so both are rebuilt.
 func _on_icons_changed() -> void:
     _setup_tab_bar_icons()
+    _setup_top_bar_icons()
     _setup_buildings_header_icon()
     # The icon of a row of the lists is a texture that was set when the row was built, so
     # a new picture of a tileset needs the rows to be rebuilt.
@@ -1175,10 +1196,15 @@ func _layout_ui() -> void:
     if tab_bar:
         tab_bar.position = Vector2(8, 4)
         # The top row of the values follows the actual width of the buttons, so a change of
-        # their number does not leave a gap or an overlap.
+        # their number does not leave a gap or an overlap. A vertical rule stands in the
+        # middle of the 20 px gap between the buttons and the row of icons.
+        var top_bar_sep = $TabBarPanel/TopBarSeparator
         var top_food = $TabBarPanel/TopFoodLabel
         if top_food:
-            top_food.offset_left = tab_bar.position.x + tab_bar.get_combined_minimum_size().x + 16.0
+            var row_left: float = tab_bar.position.x + tab_bar.get_combined_minimum_size().x + 20.0
+            top_food.offset_left = row_left
+            if top_bar_sep:
+                top_bar_sep.position = Vector2(row_left - 10.0, (tab_bar_panel.offset_bottom - top_bar_sep.get_combined_minimum_size().y) * 0.5)
 
     # The bottom panel of messages — over the whole width of the window.
     $BottomPanel.offset_left = 0
