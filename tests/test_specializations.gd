@@ -219,6 +219,7 @@ func _test_choice(state: Dictionary) -> void:
 
 func _test_prerequisites(state: Dictionary) -> void:
     _reset_specs()
+    var unlocked_technologies_before: Array = _cdata.unlocked_technologies.duplicate()
     _cdata.total_population = int(_cdata.get_specialization_thresholds()[-1])
 
     var gated: Array = []
@@ -238,15 +239,17 @@ func _test_prerequisites(state: Dictionary) -> void:
         check(not _cdata.get_specialization_prerequisites_text(spec).is_empty(),
             "the branch \"%s\" must name what it requires" % id, state)
 
-        # Every predecessor of the branch, chosen one by one, opens it.
+        # Every predecessor of the branch, chosen one by one, is necessary. A branch may also have
+        # its own unlock conditions; satisfy technology conditions before the positive assertion.
         for group in prerequisites:
             for required in (group if group is Array else [group]):
                 if _cdata.is_specialization_chosen(str(required)):
                     continue
                 check(_cdata.choose_specialization(str(required)),
                     "the predecessor \"%s\" must be chooseable" % str(required), state)
+        _meet_technology_unlocks(spec)
         check(_cdata.is_specialization_available(spec),
-            "the branch \"%s\" must open once its predecessors are chosen" % id, state)
+            "the branch \"%s\" must open once its predecessors and unlock conditions are met" % id, state)
         check(_cdata.choose_specialization(id),
             "the branch \"%s\" must be chooseable once it is open" % id, state)
         _reset_specs()
@@ -281,6 +284,7 @@ func _test_prerequisites(state: Dictionary) -> void:
             "the branch \"%s\" waits for a predecessor and must be listed as unavailable"
                 % str(spec.get("id", "")), state)
     _reset_specs()
+    _cdata.unlocked_technologies = unlocked_technologies_before
 
 # --- 5. The bonuses ---
 
@@ -1253,6 +1257,24 @@ func _group_size_by_name(group_name: String) -> int:
     return -1
 
 # --- The helpers of the data ---
+
+# A branch can wait for a technology in addition to its predecessor branches. The positive
+# prerequisite check supplies those conditions from the data instead of assuming that every branch
+# opens with predecessors alone. The caller restores the original technology list afterwards.
+func _meet_technology_unlocks(spec: Dictionary) -> void:
+    var unlock = spec.get("unlock", [])
+    if unlock is Dictionary:
+        unlock = [unlock]
+    if not (unlock is Array):
+        return
+    for condition in unlock:
+        if not (condition is Dictionary):
+            continue
+        if str(condition.get("type", "")) != "technology":
+            continue
+        var tech_id := str(condition.get("id", ""))
+        if not _cdata.is_tech_unlocked(tech_id):
+            _cdata.unlocked_technologies.append(tech_id)
 
 # The first branch that gives the type. With open_only the search is limited to the branches that
 # need no predecessor — the ones the test can rely on at the start of a game.

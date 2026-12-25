@@ -2961,6 +2961,9 @@ msgstr "Специализация требует несуществующую �
 msgid "Specialization waits for a nonexistent challenge"
 msgstr "Специализация ждёт несуществующего испытания"
 
+msgid "Specialization waits for a nonexistent technology"
+msgstr "Специализация ждёт несуществующей технологии"
+
 msgid "Specialization: %s"
 msgstr "Специализация: %s"
 
@@ -15082,6 +15085,10 @@ msgid "The city digs deeper. The mines, the quarries and the pits of the city yi
 msgstr "Город копает глубже. Шахты, карьеры и ямы города дают значительно больше, чем прежде."
 
 msgctxt "specializations.description"
+msgid "The city is a place of learning second to none. The science of every building and the studies of the city advance faster still."
+msgstr "Город — средоточие учёности, какой нет ни у кого. Наука каждого здания и исследования города продвигаются ещё быстрее."
+
+msgctxt "specializations.description"
 msgid "The city is a place of merchants. Towns pay more for the goods of the city and ask less for their own."
 msgstr "Город — место торговцев. Городки платят больше за товары города и просят меньше за свои."
 
@@ -15232,6 +15239,10 @@ msgstr "Специализация виноделия"
 msgctxt "specializations.full_name"
 msgid "Specialization of wool"
 msgstr "Специализация шерсти"
+
+msgctxt "specializations.name"
+msgid "Advanced Science"
+msgstr "Продвинутая научная"
 
 msgctxt "specializations.name"
 msgid "Agrarian"
