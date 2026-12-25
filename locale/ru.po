@@ -414,9 +414,6 @@ msgstr "+%d%% (Доступ к пресной воде)"
 msgid "+%d%% construction speed"
 msgstr "+%d%% к скорости строительства"
 
-msgid "+%d%% food variety"
-msgstr "+%d%% к разнообразию пищи"
-
 msgid "+%s happiness per second"
 msgstr "+%s счастья в секунду"
 
@@ -482,6 +479,9 @@ msgstr ": %d / %d (%s/сек)"
 
 msgid "A crowded city needs more care per citizen: above %d residents the crowding raises the health drain."
 msgstr "Тесный город требует больше заботы на жителя: сверх %d жителей теснота повышает расход здоровья."
+
+msgid "A diet category lists only unbranded products of category \"food\": a branded good resolves to its base when the bonus is counted, and a non-food product never counts."
+msgstr "Категория диеты перечисляет только небрендовые товары категории «food»: брендовый товар при подсчёте бонуса сводится к своему базовому товару, а непищевой товар не учитывается никогда."
 
 msgid "A lawkeeper may decide guilt, pass sentence and carry it out immediately. There is no right of appeal."
 msgstr "Законник вправе единолично установить вину, вынести приговор и немедленно привести его в исполнение. Обжаловать решение нельзя."
@@ -708,6 +708,9 @@ msgstr "Бореальный"
 msgid "Brand"
 msgstr "Бренд"
 
+msgid "Breadth"
+msgstr "Широта"
+
 msgid "Build"
 msgstr "Построить"
 
@@ -887,6 +890,9 @@ msgstr "Освоить нельзя: территория чужого горо�
 
 msgid "Carving rivers..."
 msgstr "Проведение рек..."
+
+msgid "Categories"
+msgstr "Категории"
 
 msgid "Ceiling"
 msgstr "Потолок"
@@ -1320,6 +1326,9 @@ msgstr "Снос %s"
 msgid "Demolishing %s will flood this cell, and the improvement %s will be flooded and destroyed. Do you really want to demolish %s?"
 msgstr "Снос %s вызовет паводок на этой клетке, и улучшение %s будет затоплено и разрушено. Вы действительно хотите снести %s?"
 
+msgid "Depth per category (cap: −%d%%):"
+msgstr "Глубина по категориям (предел: −%d%%):"
+
 msgid "Descending"
 msgstr "По убыванию"
 
@@ -1341,6 +1350,12 @@ msgstr "Куда: до самого городка «%s», на выбранно
 msgid "Developed by improvement:"
 msgstr "Разрабатывается улучшением:"
 
+msgid "Diet category \"%s\" lists \"%s\", which is not a base food product."
+msgstr "Категория диеты «%s» перечисляет «%s», который не является базовым пищевым товаром."
+
+msgid "Diet category lists a product that is not a base food"
+msgstr "Категория диеты перечисляет товар, не являющийся базовым пищевым"
+
 msgid "Disabled"
 msgstr "Отключена"
 
@@ -1361,6 +1376,24 @@ msgstr "Расстояние до города: от %d до %d гекс(а)"
 
 msgid "Diversity"
 msgstr "Разнообразие"
+
+msgid "Diversity bonus has an unknown type"
+msgstr "У бонуса разнообразия неизвестный тип"
+
+msgid "Diversity bonus has unknown type \"%s\"."
+msgstr "У бонуса разнообразия неизвестный тип «%s»."
+
+msgid "Diversity bonus is missing required fields"
+msgstr "В бонусе разнообразия нет обязательных полей"
+
+msgid "Diversity bonus of type \"%s\" is missing required fields: %s."
+msgstr "В бонусе разнообразия типа «%s» нет обязательных полей: %s."
+
+msgid "Diversity bonus references a nonexistent goods group"
+msgstr "Бонус разнообразия ссылается на несуществующую группу товаров"
+
+msgid "Diversity bonus references goods group \"%s\", which does not exist or is empty."
+msgstr "Бонус разнообразия ссылается на группу товаров «%s», которой нет или которая пуста."
 
 msgid "Domestic market: %s to the price"
 msgstr "Внутренний рынок: %s к цене"
@@ -1428,8 +1461,14 @@ msgstr "Эпоха: %s"
 msgid "Errors in the game data"
 msgstr "Ошибки в игровых данных"
 
+msgid "Every bonus must declare the fields its type reads; otherwise part of the bonus is silently ignored."
+msgstr "Каждый бонус должен объявлять поля, которые читает его тип; иначе часть бонуса молча игнорируется."
+
 msgid "Every milestone has been reached."
 msgstr "Все вехи достигнуты."
+
+msgid "Every non-branded product with category \"food\" must be listed in exactly one of the category_groups of the food_variety bonus."
+msgstr "Каждый небрендовый товар категории «food» должен быть перечислен ровно в одной из category_groups бонуса food_variety."
 
 msgid "Every zone maps each family the generator places — plain, hill, mountain, swamp, the keys of terrain_config — to a terrain that carries the same \"family\" field. Otherwise the hexes of that family keep the raw family name on the map instead of a terrain: no icon, no yields, no vegetation."
 msgstr "Каждая зона сопоставляет каждое семейство, которое размещает генератор (равнина, холмы, горы, болота — ключи terrain_config), местности с тем же значением поля \"family\". Иначе гексы этого семейства остаются на карте с именем семейства вместо местности: без значка, без добычи и без растительности."
@@ -1535,6 +1574,24 @@ msgstr "Потребление еды включено: жители снова 
 
 msgid "Food is not affected"
 msgstr "Еда не затронута"
+
+msgid "Food product \"%s\" belongs to more than one diet category: \"%s\" and \"%s\"."
+msgstr "Пищевой товар «%s» входит более чем в одну категорию диеты: «%s» и «%s»."
+
+msgid "Food product \"%s\" belongs to no diet category."
+msgstr "Пищевой товар «%s» не входит ни в одну категорию диеты."
+
+msgid "Food product belongs to no diet category"
+msgstr "Пищевой товар не входит ни в одну категорию диеты"
+
+msgid "Food product is listed in more than one diet category"
+msgstr "Пищевой товар перечислен более чем в одной категории диеты"
+
+msgid "Food variety"
+msgstr "Разнообразие еды"
+
+msgid "Food variety lowers the health drain: breadth of %d categories −%d%% and depth −%d%%."
+msgstr "Разнообразие еды снижает расходы на здоровье: широта %d категорий −%d%% и глубина −%d%%."
 
 msgid "Food: %d [+%.1f%s / -%.1f%s]"
 msgstr "Еда: %d [+%.1f%s / -%.1f%s]"
@@ -1682,6 +1739,9 @@ msgstr "Расход здоровья населения: −%d%%"
 
 msgid "Health dynamics: +%s per second"
 msgstr "Динамика здоровья: +%s в секунду"
+
+msgid "Health relief"
+msgstr "Облегчение расходов на здоровье"
 
 msgid "Herd: extinct"
 msgstr "Поголовье: вымерло"
@@ -1857,6 +1917,9 @@ msgstr "Оставить сделку"
 msgid "Key of a dictionary names a nonexistent entity"
 msgstr "Ключ словаря указывает на несуществующую сущность"
 
+msgid "Known types are: %s. A bonus of an unknown type is ignored by the game."
+msgstr "Известные типы: %s. Бонус неизвестного типа игра игнорирует."
+
 msgid "Lake"
 msgstr "Озеро"
 
@@ -1895,6 +1958,12 @@ msgstr "Беззаконие: −50% поступлений в казну, −30
 
 msgid "Left-click on a hex to place: %s"
 msgstr "Кликните левой кнопкой по гексу, чтобы разместить: %s"
+
+msgid "Legendary people cannot be paused"
+msgstr "Легендарного деятеля нельзя снять с работы"
+
+msgid "Legendary person references a nonexistent entity"
+msgstr "Легендарный деятель ссылается на несуществующую сущность"
 
 msgid "Licenses"
 msgstr "Лицензии"
@@ -2952,6 +3021,9 @@ msgstr "Бонус специализации ссылается на несущ
 msgid "Specialization requires a nonexistent specialization"
 msgstr "Специализация требует несуществующую специализацию"
 
+msgid "Specialization waits for a nonexistent building"
+msgstr "Специализация ждёт несуществующего здания"
+
 msgid "Specialization waits for a nonexistent challenge"
 msgstr "Специализация ждёт несуществующего испытания"
 
@@ -3228,6 +3300,9 @@ msgstr "Наибольшая глубина отмели у берега, в г�
 msgid "The dependency \"%s\" is not a valid identifier."
 msgstr "Зависимость «%s» — недопустимый идентификатор."
 
+msgid "The diet categories of the food_variety bonus must be pairwise disjoint: a good in two categories would count as a variety of each."
+msgstr "Категории диеты бонуса food_variety должны быть попарно непересекающимися: товар в двух категориях считался бы сортом каждой из них."
+
 msgid "The elevation hill around the city: it guarantees that the city starts on a continent."
 msgstr "Возвышенность вокруг города: она гарантирует, что город начнётся на материке."
 
@@ -3242,6 +3317,9 @@ msgstr "Слава товара ссылается на несуществующ
 
 msgid "The fame of a good rewards a nonexistent entity"
 msgstr "Слава товара награждает несуществующую сущность"
+
+msgid "The field %s of the bonus names a group from data/product_groups/."
+msgstr "Поле %s бонуса называет группу из data/product_groups/."
 
 msgid "The full texts of the licenses are in the LICENSE and LICENSE-ASSETS.md files of the repository."
 msgstr "Полные тексты лицензий лежат в файлах LICENSE и LICENSE-ASSETS.md репозитория."
@@ -3275,6 +3353,9 @@ msgstr "Наименьшая длина главной реки, в гексах
 
 msgid "The least length of a tributary, in hexes."
 msgstr "Наименьшая длина притока, в гексах."
+
+msgid "The legendary resident cannot work in the improved building"
+msgstr "Легендарный деятель не может работать в улучшенном здании"
 
 msgid "The loader does not read this key, so everything under it is ignored. Check the spelling of the collection name."
 msgstr "Загрузчик не читает этот ключ, поэтому всё, что под ним, игнорируется. Проверьте написание имени коллекции."
@@ -3866,6 +3947,9 @@ msgstr "← Назад"
 
 msgid "−%d (Ctrl: −10, Shift: −100)"
 msgstr "−%d (Ctrl: −10, Shift: −100)"
+
+msgid "−%d%% health drain"
+msgstr "−%d%% к расходам на здоровье"
 
 msgid "≈ in the \"Treasury\" row — average profit and expenses over the last window, per second"
 msgstr "≈ в строке «Казна» — средние прибыль и расход за последнее окно, в секунду"
@@ -8339,6 +8423,14 @@ msgctxt "language.name"
 msgid "ru"
 msgstr "Русский"
 
+msgctxt "legendary_persons.description"
+msgid "An immortal scholar who works only in the [ref:buildings:academy|Academy]. They produce science 50% faster than an ordinary [ref:professions:scientist|scientist], use the same work goods and scientist bonuses, and cannot be dismissed or reassigned."
+msgstr "Бессмертный учёный работает только в [ref:buildings:academy|Академии]. Он производит науку на 50% быстрее обычного [ref:professions:scientist|учёного], использует те же рабочие товары и бонусы учёного и не может быть уволен или переведён."
+
+msgctxt "legendary_persons.name"
+msgid "Legendary Scholar"
+msgstr "Легендарный учёный"
+
 msgctxt "messages.text"
 msgid "%s"
 msgstr "%s"
@@ -8652,6 +8744,10 @@ msgid "Consumer Goods"
 msgstr "Потребительские товары"
 
 msgctxt "product_groups.name"
+msgid "Dairy"
+msgstr "Молочные продукты"
+
+msgctxt "product_groups.name"
 msgid "Enamel Metals"
 msgstr "Металлы для эмали"
 
@@ -8662,6 +8758,10 @@ msgstr "Оксиды для эмали"
 msgctxt "product_groups.name"
 msgid "Fine Lubricants"
 msgstr "Смазки для точных работ"
+
+msgctxt "product_groups.name"
+msgid "Fish"
+msgstr "Рыба"
 
 msgctxt "product_groups.name"
 msgid "Fluxes"
@@ -8696,6 +8796,10 @@ msgid "Glass"
 msgstr "Стекло"
 
 msgctxt "product_groups.name"
+msgid "Grains"
+msgstr "Зерновые"
+
+msgctxt "product_groups.name"
 msgid "Grains and Pods"
 msgstr "Зерно и бобы"
 
@@ -8722,6 +8826,10 @@ msgstr "Ламповые масла"
 msgctxt "product_groups.name"
 msgid "Leather Clothes"
 msgstr "Кожаная одежда"
+
+msgctxt "product_groups.name"
+msgid "Legumes"
+msgstr "Бобовые"
 
 msgctxt "product_groups.name"
 msgid "Malted Grains"
@@ -8864,8 +8972,16 @@ msgid "Textile Crops"
 msgstr "Текстильные культуры"
 
 msgctxt "product_groups.name"
+msgid "Tubers, Roots and Starches"
+msgstr "Клубни, корни и крахмалы"
+
+msgctxt "product_groups.name"
 msgid "Universal Lubricants"
 msgstr "Универсальные смазки"
+
+msgctxt "product_groups.name"
+msgid "Vegetables and Greens"
+msgstr "Овощи и зелень"
 
 msgctxt "product_groups.name"
 msgid "Vessels"
@@ -17271,6 +17387,10 @@ msgctxt "validator_entity_ref_improvement"
 msgid "this improvement"
 msgstr "это улучшение"
 
+msgctxt "validator_entity_ref_legendary_person"
+msgid "this legendary person"
+msgstr "этого легендарного деятеля"
+
 msgctxt "validator_entity_ref_modifier_block"
 msgid "this modifier block"
 msgstr "этот блок модификаторов"
@@ -17378,6 +17498,10 @@ msgstr "группе"
 msgctxt "validator_entity_source_improvement"
 msgid "improvement"
 msgstr "улучшении"
+
+msgctxt "validator_entity_source_legendary_person"
+msgid "legendary person"
+msgstr "легендарного деятеля"
 
 msgctxt "validator_entity_source_modifier_block"
 msgid "modifier block"
@@ -17487,6 +17611,10 @@ msgctxt "validator_entity_title_improvement"
 msgid "Improvement"
 msgstr "Улучшения"
 
+msgctxt "validator_entity_title_legendary_person"
+msgid "Legendary person"
+msgstr "Легендарный деятель"
+
 msgctxt "validator_entity_title_modifier_block"
 msgid "Modifier block"
 msgstr "Блока модификаторов"
@@ -17538,35 +17666,3 @@ msgstr "Семейство местности"
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
 msgstr "Триггер славы"
-
-msgctxt "legendary_persons.name"
-msgid "Legendary Scholar"
-msgstr "Легендарный учёный"
-
-msgctxt "legendary_persons.description"
-msgid "An immortal scholar who works only in the [ref:buildings:academy|Academy]. They produce science 50% faster than an ordinary [ref:professions:scientist|scientist], use the same work goods and scientist bonuses, and cannot be dismissed or reassigned."
-msgstr "Бессмертный учёный работает только в [ref:buildings:academy|Академии]. Он производит науку на 50% быстрее обычного [ref:professions:scientist|учёного], использует те же рабочие товары и бонусы учёного и не может быть уволен или переведён."
-
-msgid "Legendary people cannot be paused"
-msgstr "Легендарного деятеля нельзя снять с работы"
-
-msgctxt "validator_entity_title_legendary_person"
-msgid "Legendary person"
-msgstr "Легендарный деятель"
-
-msgctxt "validator_entity_ref_legendary_person"
-msgid "this legendary person"
-msgstr "этого легендарного деятеля"
-
-msgctxt "validator_entity_source_legendary_person"
-msgid "legendary person"
-msgstr "легендарного деятеля"
-
-msgid "Specialization waits for a nonexistent building"
-msgstr "Специализация ждёт несуществующего здания"
-
-msgid "Legendary person references a nonexistent entity"
-msgstr "Легендарный деятель ссылается на несуществующую сущность"
-
-msgid "The legendary resident cannot work in the improved building"
-msgstr "Легендарный деятель не может работать в улучшенном здании"

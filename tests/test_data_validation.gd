@@ -64,6 +64,8 @@ func _initialize():
         _test_lumberjack_depends_on_data(state)
     if WATCHDOG.wants_case("schema_whitelist"):
         _test_schema_whitelist(state)
+    if WATCHDOG.wants_case("food_variety_bonus"):
+        _test_food_variety_bonus(state)
     if WATCHDOG.wants_case("legendary_person_references"):
         _test_legendary_person_references(state)
     if WATCHDOG.wants_case("dict_keys"):
@@ -499,6 +501,106 @@ func _test_schema_whitelist(state: Dictionary):
     check(_only_unknown_fields(DataValidator.new().validate(bare)).is_empty(),
         "data without the tree must not produce whitelist problems", state)
     bare.free()
+
+    gd.free()
+
+
+# --- 4b) The food-variety bonus -------------------------------------------
+#
+# The diet categories of food_variety must be real, non-empty groups, list only
+# base food products, be pairwise disjoint and cover every non-branded product of
+# category "food". The bonus itself must carry the type and fields the game reads.
+func _test_food_variety_bonus(state: Dictionary):
+    var gd = load("res://scripts/GameData.gd").new()
+    gd.products = {
+        "wheat": {"id": "wheat", "name": "Wheat", "category": "food"},
+        "flour": {"id": "flour", "name": "Flour", "category": "food"},
+        "cheese": {"id": "cheese", "name": "Cheese", "category": "food"},
+        "branded_cheese": {"id": "branded_cheese", "name": "Cheese of Test",
+                "category": "food", "brand_of": "cheese"},
+        "tools": {"id": "tools", "name": "Tools", "category": "other"},
+    }
+    gd.product_groups = {
+        "grains": ["wheat", "flour"],
+        "dairy": ["cheese"],
+    }
+    gd.product_group_names = {
+        "grains": "Grains",
+        "dairy": "Dairy",
+    }
+    var bonus := {
+        "bonus_type": "food_variety",
+        "category_groups": ["grains", "dairy"],
+        "breadth_tiers": [{"min_categories": 2, "value": 0.05}],
+        "depth_tiers": [{"min_varieties": 2, "value": 0.01}],
+        "depth_cap": 0.1,
+    }
+    gd.diversity_bonuses = [bonus]
+
+    var problems: Array = DataValidator.new().validate(gd)
+    var food_kinds := ["bonus_type", "bonus_fields", "bonus_group",
+            "food_variety_member", "food_variety_overlap", "food_variety_uncovered"]
+    for kind in food_kinds:
+        check(_only_kind(problems, kind).is_empty(),
+            "valid food variety data must not report %s" % kind, state)
+
+    # An unknown bonus type is reported with the known list.
+    bonus["bonus_type"] = "flying"
+    problems = DataValidator.new().validate(gd)
+    var bad_type := _find(problems, "bonus_type", "flying", "")
+    check(not bad_type.is_empty(), "an unknown bonus type is not reported", state)
+    check(str(bad_type.get("where", "")).contains("food_variety"),
+        "the message of an unknown bonus type must list the known types", state)
+    bonus["bonus_type"] = "food_variety"
+
+    # A missing required field of the type is reported.
+    bonus.erase("depth_cap")
+    problems = DataValidator.new().validate(gd)
+    var missing := _find(problems, "bonus_fields", "food_variety", "")
+    check(not missing.is_empty(), "a missing required bonus field is not reported", state)
+    check(str(missing.get("headline", "")).contains("depth_cap"),
+        "the message must name the missing field", state)
+    bonus["depth_cap"] = 0.1
+
+    # A category group that does not exist or is empty.
+    bonus["category_groups"] = ["grains", "dairy", "ghost_group"]
+    problems = DataValidator.new().validate(gd)
+    check(not _find(problems, "bonus_group", "ghost_group", "").is_empty(),
+        "a missing category group is not reported", state)
+    bonus["category_groups"] = ["grains", "dairy"]
+
+    # A group of the generic bonus that does not exist.
+    var generic := {"group_id": "ghost_group", "bonus_type": "happiness",
+            "tiers": [{"min_varieties": 2, "value": 0.5}]}
+    gd.diversity_bonuses = [bonus, generic]
+    problems = DataValidator.new().validate(gd)
+    check(not _find(problems, "bonus_group", "ghost_group", "").is_empty(),
+        "a missing group_id of a diversity bonus is not reported", state)
+    gd.diversity_bonuses = [bonus]
+
+    # A branded product in a diet category is not a base food product.
+    gd.product_groups["dairy"] = ["cheese", "branded_cheese"]
+    problems = DataValidator.new().validate(gd)
+    check(not _find(problems, "food_variety_member", "branded_cheese", "dairy").is_empty(),
+        "a branded product in a diet category is not reported", state)
+    gd.product_groups["dairy"] = ["cheese", "tools"]
+    problems = DataValidator.new().validate(gd)
+    check(not _find(problems, "food_variety_member", "tools", "dairy").is_empty(),
+        "a non-food product in a diet category is not reported", state)
+    gd.product_groups["dairy"] = ["cheese"]
+
+    # A product listed in two diet categories.
+    gd.product_groups["dairy"] = ["cheese", "wheat"]
+    problems = DataValidator.new().validate(gd)
+    check(not _find(problems, "food_variety_overlap", "wheat", "dairy").is_empty(),
+        "a food product in two diet categories is not reported", state)
+    gd.product_groups["dairy"] = ["cheese"]
+
+    # A non-branded food product that belongs to no diet category.
+    gd.products["bread"] = {"id": "bread", "name": "Bread", "category": "food"}
+    problems = DataValidator.new().validate(gd)
+    check(not _find(problems, "food_variety_uncovered", "bread", "").is_empty(),
+        "a food product in no diet category is not reported", state)
 
     gd.free()
 
@@ -1503,6 +1605,15 @@ func _only_unknown_fields(problems: Array) -> Array:
     var result: Array = []
     for problem in problems:
         if str(problem.get("kind", "")) == "unknown_field":
+            result.append(problem)
+    return result
+
+
+# Only the problems of one kind, for the checks whose fixture carries unrelated breakages.
+func _only_kind(problems: Array, kind: String) -> Array:
+    var result: Array = []
+    for problem in problems:
+        if str(problem.get("kind", "")) == kind:
             result.append(problem)
     return result
 

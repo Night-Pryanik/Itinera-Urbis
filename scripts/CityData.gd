@@ -660,10 +660,12 @@ func get_health_population_expense() -> float:
             * get_health_crowding_multiplier()
 
 # The total health the citizens write off per tick: the population drain with the crowding,
-# cut by the "Quarantine" decree — the contagion is contained, so the population wastes
-# the health at the reduced rate while the decree is in force.
+# cut by the food-variety relief and by the "Quarantine" decree — the contagion is contained,
+# so the population wastes the health at the reduced rate while the decree is in force. Both
+# reliefs multiply the drain independently.
 func get_health_expense() -> float:
     var expense := get_health_population_expense()
+    expense *= maxf(0.0, 1.0 - get_food_variety_relief())
     if is_decree_active("quarantine"):
         expense *= float(GameData.game_balance.get("quarantine_health_expense_factor", 0.5))
     return expense
@@ -3995,15 +3997,194 @@ func check_building_additional_req(building_id: String) -> Dictionary:
 # --- DIVERSITY BONUSES (data/bonuses.json) ---
 const BONUS_CONSTRUCTION_SPEED := "construction_speed"
 const BONUS_HAPPINESS := "happiness"
+const BONUS_FOOD_VARIETY := "food_variety"
 
-# The diversity bonuses and the tiers the city has reached at the moment. Each row:
-# { "group_id": String, "name": String, "bonus_type": String, "varieties": int,
-#   "value": float, "next_min": int, "next_value": float }.
+# The food-variety bonus declaration, or an empty dictionary when data/bonuses.json
+# does not declare one.
+func _food_variety_bonus_config() -> Dictionary:
+    for bonus in GameData.diversity_bonuses:
+        if bonus is Dictionary and str(bonus.get("bonus_type", "")) == BONUS_FOOD_VARIETY:
+            return bonus
+    return {}
+
+# The branded food products by the base product they are a brand of. A branded good
+# resolves to its base in the diet: it never counts as a second variety of a category.
+func _food_variety_brands() -> Dictionary:
+    var brands := {}
+    for pid in GameData.products:
+        var product: Dictionary = GameData.products[pid]
+        if str(product.get("category", "")) != "food":
+            continue
+        var base := str(product.get("brand_of", ""))
+        if base.is_empty():
+            continue
+        if not brands.has(base):
+            brands[base] = []
+        brands[base].append(str(pid))
+    return brands
+
+# Whether one concrete food good is available during the current tick: it must hold
+# at least one resident's ration and have had a flow within the window.
+func _food_variety_present_single(pid: String) -> bool:
+    if not is_food_product(pid):
+        return false
+    if not present_this_tick.has(pid):
+        return false
+    # A good must be in circulation: produced, bought, spent or sold
+    # recently. A banned hoard that nothing touches does not count.
+    return int(diversity_flow_age.get(pid, DIVERSITY_FLOW_WINDOW_TICKS + 1)) <= DIVERSITY_FLOW_WINDOW_TICKS
+
+# Whether a base food product stands on the table itself or through any of its brands.
+func _food_variety_present(pid: String, brands: Dictionary) -> bool:
+    if _food_variety_present_single(pid):
+        return true
+    for child in brands.get(pid, []):
+        if _food_variety_present_single(str(child)):
+            return true
+    return false
+
+# The state of the two-level food-variety bonus:
+#   category_count — how many diet categories have at least one variety on the table;
+#   total_varieties — the distinct base varieties across all categories;
+#   breadth_value — the reached breadth tier;
+#   depth_value — the sum of the reached depth tiers, capped by depth_cap;
+#   value — the total relief of the health drain (breadth_value + depth_value);
+#   categories — one row per diet category: { group_id, name, varieties, value,
+#                next_min, next_value };
+#   breadth_tiers / depth_tiers — normalized tier records for the UI.
+func get_food_variety_state() -> Dictionary:
+    var state := {
+        "category_count": 0,
+        "total_varieties": 0,
+        "breadth_value": 0.0,
+        "next_breadth_min": 0,
+        "next_breadth_value": 0.0,
+        "depth_value": 0.0,
+        "depth_cap": 0.0,
+        "value": 0.0,
+        "breadth_tiers": [],
+        "depth_tiers": [],
+        "categories": [],
+    }
+    var bonus := _food_variety_bonus_config()
+    if bonus.is_empty():
+        return state
+    var breadth_tiers: Array = []
+    for tier in bonus.get("breadth_tiers", []):
+        if not (tier is Dictionary):
+            continue
+        breadth_tiers.append({
+            "min_categories": int(tier.get("min_categories", 0)),
+            "value": float(tier.get("value", 0.0)),
+        })
+    var depth_tiers: Array = []
+    for tier in bonus.get("depth_tiers", []):
+        if not (tier is Dictionary):
+            continue
+        depth_tiers.append({
+            "min_varieties": int(tier.get("min_varieties", 0)),
+            "value": float(tier.get("value", 0.0)),
+        })
+    var brands := _food_variety_brands()
+    var categories: Array = []
+    var category_count := 0
+    var total_varieties := 0
+    var depth_sum := 0.0
+    for group_id in bonus.get("category_groups", []):
+        var gid := str(group_id)
+        var members: Array = GameData.product_groups.get(gid, [])
+        if members.is_empty():
+            continue
+        var varieties := 0
+        for pid in members:
+            if _food_variety_present(str(pid), brands):
+                varieties += 1
+        var depth_value := 0.0
+        var next_min := 0
+        var next_value := 0.0
+        for tier in depth_tiers:
+            var need := int(tier.get("min_varieties", 0))
+            var gain := float(tier.get("value", 0.0))
+            if varieties >= need:
+                depth_value = maxf(depth_value, gain)
+            elif next_min == 0 or need < next_min:
+                next_min = need
+                next_value = gain
+        if varieties > 0:
+            category_count += 1
+        total_varieties += varieties
+        depth_sum += depth_value
+        categories.append({
+            "group_id": gid,
+            "name": GameData.get_product_group_name("@" + gid),
+            "varieties": varieties,
+            "value": depth_value,
+            "next_min": next_min,
+            "next_value": next_value,
+        })
+    var breadth_value := 0.0
+    var next_breadth_min := 0
+    var next_breadth_value := 0.0
+    for tier in breadth_tiers:
+        var need := int(tier.get("min_categories", 0))
+        var gain := float(tier.get("value", 0.0))
+        if category_count >= need:
+            breadth_value = maxf(breadth_value, gain)
+        elif next_breadth_min == 0 or need < next_breadth_min:
+            next_breadth_min = need
+            next_breadth_value = gain
+    var depth_cap := maxf(0.0, float(bonus.get("depth_cap", 0.0)))
+    var depth_value := minf(depth_sum, depth_cap)
+    state["category_count"] = category_count
+    state["total_varieties"] = total_varieties
+    state["breadth_value"] = breadth_value
+    state["next_breadth_min"] = next_breadth_min
+    state["next_breadth_value"] = next_breadth_value
+    state["depth_value"] = depth_value
+    state["depth_cap"] = depth_cap
+    state["value"] = clampf(breadth_value + depth_value, 0.0, 1.0)
+    state["breadth_tiers"] = breadth_tiers
+    state["depth_tiers"] = depth_tiers
+    state["categories"] = categories
+    return state
+
+# The relief of the health drain granted by the food variety of the city: the breadth
+# of the diet plus the capped depth within its categories. Feeds get_health_expense().
+func get_food_variety_relief() -> float:
+    return float(get_food_variety_state().get("value", 0.0))
+
+# The diversity bonuses and the tiers the city has reached at the moment. Each group
+# row: { "group_id": String, "name": String, "bonus_type": String, "varieties": int,
+#   "value": float, "next_min": int, "next_value": float, "tiers": Array }.
+# The food-variety row carries the two-level state: varieties, categories, value
+# (relief), breadth_value, depth_value, depth_cap, breadth_tiers, depth_tiers and
+# category_rows (one row per diet category).
 # Only the highest reached tier applies; "next_*" is the nearest unmet one, for the UI.
 func get_diversity_bonuses() -> Array:
     var result: Array = []
     for bonus in GameData.diversity_bonuses:
         if not (bonus is Dictionary):
+            continue
+        var bonus_type := str(bonus.get("bonus_type", ""))
+        if bonus_type == BONUS_FOOD_VARIETY:
+            var food_state := get_food_variety_state()
+            result.append({
+                "group_id": BONUS_FOOD_VARIETY,
+                "name": tr("Food variety"),
+                "bonus_type": bonus_type,
+                "varieties": int(food_state.get("total_varieties", 0)),
+                "categories": int(food_state.get("category_count", 0)),
+                "value": float(food_state.get("value", 0.0)),
+                "breadth_value": float(food_state.get("breadth_value", 0.0)),
+                "next_min": int(food_state.get("next_breadth_min", 0)),
+                "next_value": float(food_state.get("next_breadth_value", 0.0)),
+                "depth_value": float(food_state.get("depth_value", 0.0)),
+                "depth_cap": float(food_state.get("depth_cap", 0.0)),
+                "breadth_tiers": food_state.get("breadth_tiers", []),
+                "depth_tiers": food_state.get("depth_tiers", []),
+                "category_rows": food_state.get("categories", []),
+                "tiers": [],
+            })
             continue
         var group_id := str(bonus.get("group_id", ""))
         var members: Array = GameData.product_groups.get(group_id, [])
@@ -4037,7 +4218,7 @@ func get_diversity_bonuses() -> Array:
         result.append({
             "group_id": group_id,
             "name": GameData.get_product_group_name("@" + group_id),
-            "bonus_type": str(bonus.get("bonus_type", "")),
+            "bonus_type": bonus_type,
             "varieties": varieties,
             "value": value,
             "next_min": next_min,
@@ -4057,7 +4238,7 @@ func get_construction_speed_multiplier() -> float:
 
 # The happiness rate the reached diversity tiers add to the pool of the city. The
 # value of a happiness tier is a rate in units per second, and only the reached
-# tiers count; construction and display-only bonuses do not feed happiness.
+# tiers count; construction and food-variety bonuses do not feed happiness.
 func get_diversity_happiness_rate() -> float:
     var sum := 0.0
     for row in get_diversity_bonuses():
