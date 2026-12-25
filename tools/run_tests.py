@@ -161,6 +161,7 @@ SLOW = {
     "test_new_game_loading",
     "test_start_paused",
     "test_era_requirements",
+    "test_near_river_spawn",
 }
 
 
