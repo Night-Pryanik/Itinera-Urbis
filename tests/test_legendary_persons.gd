@@ -35,6 +35,7 @@ func _run() -> void:
     _test_assignment_pruning()
     _test_duplicate_validity()
     _test_actual_and_planned_efficiency()
+    _test_scholar_preserves_citizen_needs()
     _test_seigniorage_efficiency()
     _test_virtual_yield_efficiency()
     _test_consumption_headcounts()
@@ -376,6 +377,101 @@ func _test_actual_and_planned_efficiency() -> void:
             "the ordinary actual output must match the unscaled plan")
     _gdata.crafts.pop_back()
     _gdata._craft_cache.erase(recipe_id)
+
+func _test_scholar_preserves_citizen_needs() -> void:
+    _reset_city()
+    _city.total_population = 4
+    _city.idle_population = 4
+    _city.city_built_buildings = [
+        {"id": "academy", "slots": ["science"]},
+        {"id": "courthouse", "slots": ["court_hearing"]},
+        {"id": "healer_house", "slots": ["healing"]},
+        {"id": "theater", "slots": ["entertainment"]},
+    ]
+    _city.unlocked_technologies = ["writing", "judiciary", "herbalism", "art_patronage"]
+    _city.chosen_specialization_ids.clear()
+    # Start from neutral flow-dependent modifiers so the two ticks differ only
+    # by the arrival of the legendary scholar.
+    _city.entertainment_balance = 0.0
+    _city.entertainment_amount = 0.0
+    _city.celebration_active = false
+    _city.happiness_amount = 0.0
+    _city.happiness_next_threshold = 1000000.0
+    _city.health_death_debt = 0.0
+    _city.birth_cooldown = 0.0
+    _city.enacted_laws.clear()
+    _city.law_cooldowns.clear()
+    _city.decree_timers.clear()
+    _city.health_improvements_income.clear()
+    _city.entertainment_improvements_income.clear()
+
+    # These ordinary workers make the control values non-zero. The Academy is
+    # intentionally vacant until the legendary scholar arrives.
+    _check(_tm.assign_townsfolk(1), "the control lawkeeper must be assigned")
+    _check(_tm.assign_townsfolk(2), "the control healer must be assigned")
+    _check(_tm.assign_townsfolk(3), "the control performer must be assigned")
+    _city.do_tick()
+    var before := _citizen_needs_snapshot()
+    _check(int(before["working_lawkeepers"]) == 1
+            and float(before["public_order_worker_income"]) > 0.0,
+            "the control lawkeeper must produce public order")
+    _check(float(before["health_worker_income"]) > 0.0,
+            "the control healer must produce health")
+    var theater_source: String = _gdata.building_source_id("theater")
+    _check(float(before["entertainment_income"].get(theater_source, 0.0))
+            > _city.ENTERTAINMENT_BASE_YIELD,
+            "the control performer must add entertainment above the theater base")
+    _check(float(before["entertainment_expense"].get(_city.ENTERTAINMENT_SOURCE_CITIZENS, 0.0)) > 0.0,
+            "the control population must consume entertainment")
+    _check(float(before["health_expense"]) > 0.0
+            and float(before["public_order_expense"]) > 0.0,
+            "the control population must have health and public-order expenses")
+
+    # Keep the unlock claim out of the baseline tick: otherwise the automatic
+    # assignment would happen before the baseline snapshot.
+    _city.chosen_specialization_ids = ["science", "advanced_science", "higher_science"]
+    _check(_tm.assign_legendary_person("legendary_scholar", 0),
+            "the legendary scholar must arrive in the Academy")
+    _check(_tm.is_legendary(0)
+            and _tm.get_legendary_person_id(0) == "legendary_scholar",
+            "the Academy must contain the legendary scholar for the comparison")
+    _city.do_tick()
+    var after := _citizen_needs_snapshot()
+
+    # A non-population scholar must not change either the headcount or any of
+    # the citizen-needs flows. Compare the complete snapshots, including the
+    # source dictionaries, rather than checking only one aggregate number.
+    for key in before:
+        var expected = before[key]
+        var actual = after.get(key)
+        if expected is Dictionary:
+            _check(expected == actual,
+                    "the scholar must not change %s (before %s, after %s)"
+                            % [key, expected, actual])
+        else:
+            _check(is_equal_approx(float(expected), float(actual)),
+                    "the scholar must not change %s (before %s, after %s)"
+                            % [key, expected, actual])
+
+
+func _citizen_needs_snapshot() -> Dictionary:
+    return {
+        "population": _city.total_population,
+        "idle_population": _city.idle_population,
+        "entertainment_income": _city.get_entertainment_income_sources().duplicate(true),
+        "entertainment_expense": _city.get_entertainment_expense_sources().duplicate(true),
+        "entertainment_balance": _city.get_entertainment_balance(),
+        "health_expense": _city.get_health_expense(),
+        "health_income": _city.get_health_income(),
+        "health_balance": _city.get_health_balance(),
+        "health_worker_income": _city.health_worker_income,
+        "public_order_expense": _city.get_public_order_expense(),
+        "public_order_income": _city.get_public_order_income(),
+        "public_order_balance": _city.get_public_order_balance(),
+        "public_order_worker_income": _city.public_order_worker_income,
+        "working_lawkeepers": _city.working_lawkeepers,
+    }
+
 
 func _test_seigniorage_efficiency() -> void:
     _reset_city()
