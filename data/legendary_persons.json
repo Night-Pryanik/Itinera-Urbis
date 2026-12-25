@@ -1,0 +1,23 @@
+{
+  // Legendary people are unique residents with their own assignment rules. The
+  // manager reads these records instead of containing scholar-specific checks:
+  // future traders and industrialists can use the same assignment and production
+  // pipeline with a different profession, workplace and unlock condition.
+  "legendary_persons": [
+    {
+      "id": "legendary_scholar",
+      "name": "Legendary Scholar",
+      "description": "An immortal scholar who works only in the [ref:buildings:academy|Academy]. They produce science 50% faster than an ordinary [ref:professions:scientist|scientist], use the same work goods and scientist bonuses, and cannot be dismissed or reassigned.",
+      "icon": "open_book.png",
+      "profession": "scientist",
+      "buildings": [ "academy" ],
+      "unlock": { "type": "specialization", "id": "higher_science" },
+      "efficiency_multiplier": 1.5,
+      "counts_as_population": false,
+      "immortal": true,
+      "automatic_assignment": true,
+      "replace_worker": true,
+      "reassignable": false
+    }
+  ]
+}

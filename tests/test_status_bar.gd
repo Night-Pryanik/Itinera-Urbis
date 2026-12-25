@@ -145,6 +145,21 @@ func _run() -> void:
         "the population tooltip shows the food and the settler threshold (got: %s)"
             % (pop_tooltip.text if pop_tooltip != null else "<none>"), state)
 
+    # The tooltip uses the same population snapshot as the bar, rather than
+    # reading a different idle count from CityData while the HUD is refreshed.
+    var old_population: int = city.total_population
+    var old_idle: int = city.idle_population
+    bar.update_population(123, 7)
+    city.idle_population = 99
+    bar._show_population_tooltip(Vector2(100, 100))
+    _check(pop_tooltip != null and pop_tooltip.text.contains("Population: 123")
+            and pop_tooltip.text.contains("Free citizens: 7"),
+        "the population tooltip follows the HUD snapshot (got: %s)"
+            % (pop_tooltip.text if pop_tooltip != null else "<none>"), state)
+    city.total_population = old_population
+    city.idle_population = old_idle
+    bar.update_population(old_population, old_idle)
+
     city.happiness_amount = 140.0
     city.happiness_next_threshold = 1000.0
     bar._show_flow_tooltip(Vector2(100, 100))

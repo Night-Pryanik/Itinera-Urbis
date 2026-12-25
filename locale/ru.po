@@ -17538,3 +17538,35 @@ msgstr "Семейство местности"
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
 msgstr "Триггер славы"
+
+msgctxt "legendary_persons.name"
+msgid "Legendary Scholar"
+msgstr "Легендарный учёный"
+
+msgctxt "legendary_persons.description"
+msgid "An immortal scholar who works only in the [ref:buildings:academy|Academy]. They produce science 50% faster than an ordinary [ref:professions:scientist|scientist], use the same work goods and scientist bonuses, and cannot be dismissed or reassigned."
+msgstr "Бессмертный учёный работает только в [ref:buildings:academy|Академии]. Он производит науку на 50% быстрее обычного [ref:professions:scientist|учёного], использует те же рабочие товары и бонусы учёного и не может быть уволен или переведён."
+
+msgid "Legendary people cannot be paused"
+msgstr "Легендарного деятеля нельзя снять с работы"
+
+msgctxt "validator_entity_title_legendary_person"
+msgid "Legendary person"
+msgstr "Легендарный деятель"
+
+msgctxt "validator_entity_ref_legendary_person"
+msgid "this legendary person"
+msgstr "этого легендарного деятеля"
+
+msgctxt "validator_entity_source_legendary_person"
+msgid "legendary person"
+msgstr "легендарного деятеля"
+
+msgid "Specialization waits for a nonexistent building"
+msgstr "Специализация ждёт несуществующего здания"
+
+msgid "Legendary person references a nonexistent entity"
+msgstr "Легендарный деятель ссылается на несуществующую сущность"
+
+msgid "The legendary resident cannot work in the improved building"
+msgstr "Легендарный деятель не может работать в улучшенном здании"

@@ -220,6 +220,7 @@ func _test_choice(state: Dictionary) -> void:
 func _test_prerequisites(state: Dictionary) -> void:
     _reset_specs()
     var unlocked_technologies_before: Array = _cdata.unlocked_technologies.duplicate()
+    var buildings_before: Array = _cdata.city_built_buildings.duplicate(true)
     _cdata.total_population = int(_cdata.get_specialization_thresholds()[-1])
 
     var gated: Array = []
@@ -240,7 +241,7 @@ func _test_prerequisites(state: Dictionary) -> void:
             "the branch \"%s\" must name what it requires" % id, state)
 
         # Every predecessor of the branch, chosen one by one, is necessary. A branch may also have
-        # its own unlock conditions; satisfy technology conditions before the positive assertion.
+        # its own unlock conditions; satisfy them before the positive assertion.
         for group in prerequisites:
             for required in (group if group is Array else [group]):
                 if _cdata.is_specialization_chosen(str(required)):
@@ -285,6 +286,7 @@ func _test_prerequisites(state: Dictionary) -> void:
                 % str(spec.get("id", "")), state)
     _reset_specs()
     _cdata.unlocked_technologies = unlocked_technologies_before
+    _cdata.city_built_buildings = buildings_before
 
 # --- 5. The bonuses ---
 
@@ -858,6 +860,9 @@ func _test_group_building_production(state: Dictionary) -> void:
     var outside := _pick_production_building([], line)
     var townsfolk = _main_map.get_node("TownsfolkManager")
     _cdata.idle_population = maxi(_cdata.idle_population, 2)
+    # Create the workplace before assigning: invalid building indices are
+    # rejected instead of being allowed to leak into a later fixture setup.
+    _open_production(inside)
     townsfolk.assign_townsfolk(0)
     check(townsfolk.has_townsfolk(0), "a townsfolk must be assigned to the building", state)
 
@@ -1258,11 +1263,11 @@ func _group_size_by_name(group_name: String) -> int:
 
 # --- The helpers of the data ---
 
-# A branch can wait for a technology in addition to its predecessor branches. The positive
-# prerequisite check supplies those conditions from the data instead of assuming that every branch
-# opens with predecessors alone. The caller restores the original technology list afterwards.
-# Choose a predecessor together with its own predecessors and technology gates. The science
-# line now has three tiers, so a single-level lookup is not enough to prepare a later branch.
+# A branch can wait for technologies or buildings in addition to its predecessor branches. The
+# positive prerequisite check supplies those conditions from the data instead of assuming that every
+# branch opens with predecessors alone. The caller restores the original state afterwards.
+# Choose a predecessor together with its own predecessors and unlock conditions. The science line
+# has three tiers, so a single-level lookup is not enough to prepare a later branch.
 func _choose_predecessor_recursively(id: String) -> bool:
     if _cdata.is_specialization_chosen(id):
         return true
@@ -1285,11 +1290,13 @@ func _meet_technology_unlocks(spec: Dictionary) -> void:
     for condition in unlock:
         if not (condition is Dictionary):
             continue
-        if str(condition.get("type", "")) != "technology":
-            continue
-        var tech_id := str(condition.get("id", ""))
-        if not _cdata.is_tech_unlocked(tech_id):
-            _cdata.unlocked_technologies.append(tech_id)
+        var condition_type := str(condition.get("type", ""))
+        var condition_id := str(condition.get("id", ""))
+        if condition_type == "technology":
+            if not _cdata.is_tech_unlocked(condition_id):
+                _cdata.unlocked_technologies.append(condition_id)
+        elif condition_type == "building" and not _cdata._has_building(condition_id):
+            _cdata.city_built_buildings.append({"id": condition_id, "slots": []})
 
 # The first branch that gives the type. With open_only the search is limited to the branches that
 # need no predecessor — the ones the test can rely on at the start of a game.

@@ -820,7 +820,7 @@
     },
     {
       // The academy is a unique learning centre, not another university: it has the
-      // same construction cost and three scholar slots, no upkeep, and boosts the
+      // same construction cost and three recipe slots with one resident, no upkeep, and boosts the
       // fixed science yield of the other learning buildings.
       "id": "academy",
       "name": "Academy",

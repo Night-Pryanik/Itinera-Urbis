@@ -513,6 +513,7 @@ var science_buildings_rate_per_sec: float = 0.0
 #         "fixed": 3.0,             # additional_yield.science, WITHOUT the bonus
 #         "mediums": 2.0,           # the weighted average of the special_yield of the mixture, WITHOUT the bonus
 #         "bonus": 1.25,            # the multiplier of the profession (the writing set)
+#         "efficiency_bonus": 1.5,  # the legendary resident's own efficiency
 #         "tech_bonus": 1.15,       # the multiplier of Astronomy, kept separate from the consumption
 #         "mediums_names": ["Papyrus"],        # what is actually consumed
 #         "bonus_names": ["Writing Set"],            # what gives the bonus of the consumption
@@ -520,8 +521,9 @@ var science_buildings_rate_per_sec: float = 0.0
 #     ],
 #     "total": 7.5,                 # = get_science_rate_per_sec()
 #   }
-# The total of a building = (fixed + academy_bonus + mediums) × bonus × tech_bonus — it is
-# assembled in the tooltip. The academy bonus is kept separate from the building's own base.
+# The total of a building = (fixed + academy_bonus + mediums) × bonus × efficiency × tech_bonus
+# × (1 + education) — it is assembled in the tooltip. The academy bonus is kept separate from the
+# building's own base.
 # Before the first tick — an empty dictionary (the tooltip shows only the base).
 var science_breakdown: Dictionary = {}
 
@@ -1830,18 +1832,20 @@ func _get_active_pause() -> Node:
         _active_pause_ref = main_map.get_node_or_null("ActivePause")
     return _active_pause_ref
 
-# The number of WORKING citizens by the professions: prof_id -> count. The profession is taken
-# from the building (the field "profession" in data/buildings.json). Only the buildings
-# where there is a citizen AND at least one non-empty slot are taken into account: an idle
+# The number of WORKING citizens by the professions: prof_id -> count. The profession comes
+# from the actual resident, so a legendary record can override the building declaration. Only
+# buildings with a citizen AND at least one non-empty slot are taken into account: an idle
 # building does not spend the supplies, therefore its expense does not enter the plan
 # (see worker_manager.get_planned_consumption_map).
-func get_townsfolk_professions_count() -> Dictionary:
+func get_townsfolk_professions_count(include_legendary: bool = true) -> Dictionary:
     var result: Dictionary = {}
     var tm = _get_townsfolk()
     if tm == null:
         return result
     for i in range(city_built_buildings.size()):
         if not tm.has_townsfolk(i):
+            continue
+        if not include_legendary and not tm.counts_as_population(i):
             continue
         if are_all_slots_empty(i):
             continue
@@ -1854,7 +1858,7 @@ func get_townsfolk_professions_count() -> Dictionary:
 # The number of WORKING built buildings by building id: building_id -> count. Uses the
 # same working condition as get_townsfolk_professions_count (assigned citizen and at
 # least one non-empty slot) so building-scoped consumption rules count only active copies.
-func get_working_buildings_count() -> Dictionary:
+func get_working_buildings_count(include_legendary: bool = true) -> Dictionary:
     var result: Dictionary = {}
     var tm = _get_townsfolk()
     if tm == null:
@@ -1862,12 +1866,39 @@ func get_working_buildings_count() -> Dictionary:
     for i in range(city_built_buildings.size()):
         if not tm.has_townsfolk(i):
             continue
+        if not include_legendary and not tm.counts_as_population(i):
+            continue
         if are_all_slots_empty(i):
             continue
         var bld_id := str(city_built_buildings[i].get("id", ""))
         if bld_id.is_empty():
             continue
         result[bld_id] = int(result.get(bld_id, 0)) + 1
+    return result
+
+# Working residents grouped by building and by the profession they actually hold.
+# A building can have several copies with different residents, so the nested counts
+# are needed by building-scoped consumption rules.
+func get_working_buildings_profession_count(include_legendary: bool = true) -> Dictionary:
+    var result: Dictionary = {}
+    var tm = _get_townsfolk()
+    if tm == null:
+        return result
+    for i in range(city_built_buildings.size()):
+        if not tm.has_townsfolk(i):
+            continue
+        if not include_legendary and not tm.counts_as_population(i):
+            continue
+        if are_all_slots_empty(i):
+            continue
+        var bld_id := str(city_built_buildings[i].get("id", ""))
+        var prof_id: String = tm.get_profession(i)
+        if bld_id.is_empty() or prof_id.is_empty():
+            continue
+        if not result.has(bld_id):
+            result[bld_id] = {}
+        var by_profession: Dictionary = result[bld_id]
+        by_profession[prof_id] = int(by_profession.get(prof_id, 0)) + 1
     return result
 
 # Returns the planned demand of the BUILT buildings for the resources per one crafting of the
@@ -1987,6 +2018,8 @@ func get_building_planned_production() -> Dictionary:
         var prof_multiplier := 1.0
         if wm != null and not are_all_slots_empty(i):
             prof_multiplier = wm.get_building_production_bonus(i)
+        if tm:
+            prof_multiplier *= tm.get_efficiency_multiplier(i)
         # The same specialization multiplier the tick of the production applies, so that the
         # planned "≈" of the tab "Resources" matches what the building really gives.
         prof_multiplier *= get_specialization_multiplier(SPEC_BUILDING_PRODUCTION)
@@ -1994,7 +2027,7 @@ func get_building_planned_production() -> Dictionary:
         # water-driven bellows at a bloomery): the same rows do_tick() folds into
         # output_multiplier, so the plan cannot promise more than the craft gives.
         var water_multiplier := get_building_production_multiplier(
-                str(bld.get("id", "")), city_water)
+                str(bld.get("id", "")), city_water, tm.get_profession(i))
         # The identifier of the building is the source of the output (it coincides with the source of
         # the actual production in do_tick, so that in the tooltip it is one and
         # the same subject).
@@ -2798,19 +2831,25 @@ func do_tick(outdoor_workers: Dictionary = {}):
         # best member of every group contribute their bonus (see
         # worker_manager._aggregate_production_bonus).
         var prof_multiplier := 1.0
-        if not are_all_slots_empty(i) and GameData.get_profession_for_building(str(bld.get("id", ""))) == "lawkeeper":
+        var efficiency_multiplier := 1.0
+        var resident_profession: String = ""
+        if tm:
+            efficiency_multiplier = tm.get_efficiency_multiplier(i)
+            resident_profession = tm.get_profession(i)
+        if not are_all_slots_empty(i) and resident_profession == "lawkeeper":
             lawkeeper_count += 1
         if wm != null and not are_all_slots_empty(i):
             prof_multiplier = wm.tick_building_consumption(i, SIMULATION_TICK)
 
-        # The specialization of the city speeds up every working building. It is folded into the
-        # output of the recipe and not into prof_multiplier: the science of a library is not a
-        # good of the city, and the rate of the research has a branch of its own.
-        # The water/technology bonuses of the building go into the output for the same reason:
-        # a wheel at the bellows makes iron, not science, and the scholars keep prof_multiplier.
-        var output_multiplier := prof_multiplier \
+        # A legendary resident has their own efficiency, independently of the
+        # ordinary supplies bonus. It is not folded into prof_multiplier so the
+        # tooltip can show the two sources honestly.
+        var output_multiplier := prof_multiplier * efficiency_multiplier \
                 * get_specialization_multiplier(SPEC_BUILDING_PRODUCTION) \
-                * get_building_production_multiplier(str(bld.get("id", "")), city_water)
+                * get_building_production_multiplier(str(bld.get("id", "")), city_water, resident_profession)
+        # Virtual yields that predate the full building multiplier still use the
+        # resident and supply factors. Include legendary efficiency here too.
+        var resident_multiplier := prof_multiplier * efficiency_multiplier
 
         # Every cultural building yields its base entertainment, even before its recipes run;
         # a working recipe adds its own yield on top of it.
@@ -2910,8 +2949,8 @@ func do_tick(outdoor_workers: Dictionary = {}):
                             building_mediums += yield_sum / float(qty_sum)
                 var scholar_mult := get_scholar_production_mult()
                 # Scholars and lawkeepers bypass the ordinary workshop output multiplier.
-                var training := education_bonus("scientist")
-                var science_instant := (building_fixed + academy_bonus + building_mediums) * prof_multiplier * scholar_mult * (1.0 + training)
+                var training := education_bonus(resident_profession)
+                var science_instant := (building_fixed + academy_bonus + building_mediums) * prof_multiplier * efficiency_multiplier * scholar_mult * (1.0 + training)
                 science_buildings_rate_per_sec += science_instant
                 # The breakdown for the tooltip: fixed/mediums are written WITHOUT the profession,
                 # technology and education bonuses; academy_bonus is kept as its own source. The
@@ -2919,9 +2958,7 @@ func do_tick(outdoor_workers: Dictionary = {}):
                 # products whose consumption gives the bonus of the profession of the building.
                 var bonus_names: Array = []
                 var sci_bld_id: String = str(bld.get("id", ""))
-                var bld_prof: String = str(bld.get("profession", ""))
-                if bld_prof.is_empty():
-                    bld_prof = GameData.get_profession_for_building(sci_bld_id)
+                var bld_prof: String = resident_profession
                 if bld_prof != "" and prof_multiplier > 1.001:
                     for cons_entry in GameData.get_profession_consumption(bld_prof, sci_bld_id):
                         if float(cons_entry.get("production_bonus", 0.0)) <= 0.0:
@@ -2933,6 +2970,9 @@ func do_tick(outdoor_workers: Dictionary = {}):
                     "academy_bonus": academy_bonus,
                     "mediums": building_mediums,
                     "bonus": prof_multiplier,
+                    "efficiency_bonus": efficiency_multiplier,
+                    "legendary_person": tm.get_legendary_person_id(i) if tm and tm.is_legendary(i) else "",
+                    "legendary_name": tm.get_legendary_person(i).get("name", "") if tm and tm.is_legendary(i) else "",
                     "tech_bonus": scholar_mult,
                     "education_bonus": training,
                     "mediums_names": mediums_names,
@@ -2962,11 +3002,12 @@ func do_tick(outdoor_workers: Dictionary = {}):
             # A staffed science slot still produces its fixed yield without writing media.
             if (recipe_id == "science" or tick_res.get("missing", []).is_empty()) and is_craft_available(recipe_data):
                 if not worker_counted:
-                    count_education_worker(active_workers, GameData.get_profession_for_building(str(bld.id)))
+                    count_education_worker(active_workers, resident_profession)
                     worker_counted = true
-                _record_education(next_education, recipe_yield, true, prof_multiplier)
+                _record_education(next_education, recipe_yield, true, resident_multiplier)
             if recipe_yield.has("public_order") and tick_res.get("missing", []).is_empty():
-                worker_order += float(recipe_yield["public_order"]) * prof_multiplier * (1.0 + education_bonus("lawkeeper"))
+                worker_order += float(recipe_yield["public_order"]) * resident_multiplier \
+                        * (1.0 + education_bonus(resident_profession))
 
             # The service of the baths declares its entertainment here and not through the
             # cultural flag of the theater: a cultural building has its amateur base even without
@@ -2981,8 +3022,8 @@ func do_tick(outdoor_workers: Dictionary = {}):
                 # The training of the healer raises the cure of the herbalist's house and the
                 # training of the attendant the service of the baths: the bonus of the education
                 # follows the profession that works the building.
-                worker_health += float(recipe_yield["health"]) * prof_multiplier \
-                        * (1.0 + education_bonus(GameData.get_profession_for_building(str(bld.id))))
+                worker_health += float(recipe_yield["health"]) * resident_multiplier \
+                        * (1.0 + education_bonus(resident_profession))
 
             # THE RECIPE "TAX COLLECTION": a staffed Tax Yard raises the poll tax.
             # One unit of "coinage" is +1% of the tax, not a good in storage. The share is
@@ -3429,10 +3470,10 @@ func _check_population_change():
 
     # --- THE FAMINE (the death from the lack of the food) ---
     elif available_food == 0 and food_demand > total_prod and total_population > 1:
-        _remove_one_citizen()
-        emit_signal("famine_death", total_population)
-        emit_signal("population_changed", total_population)
-        print("The population has decreased to ", total_population)
+        if _remove_one_citizen():
+            emit_signal("famine_death", total_population)
+            emit_signal("population_changed", total_population)
+            print("The population has decreased to ", total_population)
 
     # --- THE EPIDEMIC (the death from the negative health dynamics) ---
     # The tier 3 of the health kills at a rate that grows with the depth of the deficit:
@@ -3446,10 +3487,10 @@ func _check_population_change():
         # the next tick (the branch below resets it).
         while health_death_debt >= 1.0 and total_population > 1 and health_tier() == 3:
             health_death_debt -= 1.0
-            _remove_one_citizen()
-            emit_signal("health_death", total_population)
-            emit_signal("population_changed", total_population)
-            print("The population has decreased to ", total_population)
+            if _remove_one_citizen():
+                emit_signal("health_death", total_population)
+                emit_signal("population_changed", total_population)
+                print("The population has decreased to ", total_population)
     else:
         health_death_debt = 0.0
 
@@ -3458,22 +3499,31 @@ func _check_population_change():
 # nothing, so the working population (the residents of the city buildings and the workers
 # on the map improvements) is spared while at least one free resident remains. Only when
 # nobody is free does the death reach the workplaces — the buildings before the hexes.
-func _remove_one_citizen() -> void:
-    total_population -= 1
+func _remove_one_citizen() -> bool:
+    if total_population <= 0:
+        return false
     var main_map = get_tree().root.find_child("MainMap", true, false)
     var removed = false
     if idle_population > 0:
+        total_population -= 1
         idle_population -= 1
-        removed = true
+        if idle_population > total_population:
+            idle_population = total_population
+        return true
 
-    # The deceased does NOT pass into the category of the free, therefore the removal
-    # from the work is compensated by the increase of idle_population.
-    if not removed and main_map and main_map.has_node("TownsfolkManager"):
+    # The deceased does not pass into the free category. The manager removes
+    # the assignment without returning that resident to idle; the caller then
+    # decreases total_population. Non-population legendary people are not
+    # candidates, and immortal people are skipped.
+    if main_map and main_map.has_node("TownsfolkManager"):
         var tm = main_map.get_node("TownsfolkManager")
         for i in range(city_built_buildings.size()):
-            if tm.has_townsfolk(i):
-                tm.remove_townsfolk(i) # it will increase idle_population
-                idle_population -= 1 # the deceased does not become free
+            if not tm.has_townsfolk(i) or not tm.counts_as_population(i) or tm.is_immortal(i):
+                continue
+            if tm.remove_townsfolk(i, false):
+                # The deceased does not become free; the manager leaves the
+                # counted resident out of idle_population on this path.
+                total_population -= 1
                 removed = true
                 break
 
@@ -3481,15 +3531,18 @@ func _remove_one_citizen() -> void:
         var wm = main_map.get_node("WorkerManager")
         for key in wm.assigned_hexes.keys():
             var parts = key.split(",")
-            if parts.size() == 2:
-                wm.remove_worker(int(parts[0]), int(parts[1])) # it will increase idle_population
-                idle_population -= 1 # the deceased does not become free
+            if parts.size() == 2 and wm.remove_worker(int(parts[0]), int(parts[1])):
+                # remove_worker returns the resident to idle; the deceased
+                # does not, so cancel that return and decrease the total.
+                idle_population -= 1
+                total_population -= 1
                 removed = true
                 break
 
     # We correct idle_population, so that it does not exceed total_population
     if idle_population > total_population:
         idle_population = total_population
+    return removed
 
 # --- THE RESEARCH ---
 func start_research(tech_id: String) -> bool:
@@ -4074,13 +4127,26 @@ func get_city_effects() -> Array:
         })
 
     # Environmental bonuses depend on the city's water supply and built recipients.
+    # Resolve the profession per resident: a legendary worker can make a building
+    # eligible for a different trade's water bonus. The effects list is still
+    # deduplicated by building and profession, not by one building index.
     var listed := {}
-    for bld in city_built_buildings:
+    var townsfolk = _get_townsfolk()
+    for i in range(city_built_buildings.size()):
+        var bld = city_built_buildings[i]
         var building_id := str(bld.get("id", ""))
-        if building_id == "" or listed.has(building_id):
+        if building_id == "":
             continue
-        listed[building_id] = true
-        for row in get_water_production_modifiers(building_id, true, city_water):
+        var profession := GameData.get_profession_for_building(building_id)
+        if townsfolk and townsfolk.has_townsfolk(i):
+            var resident_profession: String = townsfolk.get_profession(i)
+            if not resident_profession.is_empty():
+                profession = resident_profession
+        var effect_key := building_id + "|" + profession
+        if listed.has(effect_key):
+            continue
+        listed[effect_key] = true
+        for row in get_water_production_modifiers(building_id, true, city_water, profession):
             effects.append({
                 "group": "environment",
                 "icon": "water_chain.png",
@@ -4352,8 +4418,33 @@ func get_available_building_upgrades(idx: int) -> Array:
     var options: Array = []
     for item in get_unlocked_building_upgrade_targets(from_id):
         var id := String(item)
+        if not _can_keep_legendary_resident(idx, from_id, id):
+            continue
         options.append({"id": id, "data": GameData.get_building_data(id)})
     return options
+
+# The id-only form used by the building panel. Keep this separate from the
+# record-bearing API above: the panel already resolves each id through
+# GameData, and using one filtered source prevents it from offering an upgrade
+# that CityData would reject because of the current legendary resident.
+func get_available_building_upgrade_ids(idx: int) -> Array:
+    var ids: Array = []
+    for option in get_available_building_upgrades(idx):
+        if option is Dictionary and not str(option.get("id", "")).is_empty():
+            ids.append(str(option["id"]))
+    return ids
+
+# An upgrade changes the workplace at the same building index. A legendary
+# resident may remain only when the improved building is one of their declared
+# workplaces and their record permits that change.
+func _can_keep_legendary_resident(idx: int, from_id: String, target_id: String) -> bool:
+    var tm = _get_townsfolk()
+    if tm == null or not tm.has_townsfolk(idx) or not tm.is_legendary(idx):
+        return true
+    var person: Dictionary = tm.get_legendary_person(idx)
+    if person.is_empty() or not (target_id in GameData.get_legendary_person_buildings(person)):
+        return false
+    return bool(person.get("reassignable", false)) or from_id == target_id
 
 # Returns the data of the going upgrade of the building by its index in the city
 # (an empty dictionary, if the upgrade is not going). It proxies the request into build_manager,
@@ -4377,7 +4468,7 @@ func can_upgrade_building(idx: int) -> bool:
     var from_id: String = city_built_buildings[idx].get("id", "")
     if from_id == "":
         return false
-    if get_unlocked_building_upgrade_targets(from_id).is_empty():
+    if get_available_building_upgrades(idx).is_empty():
         return false
     if not get_building_upgrade_data(idx).is_empty():
         return false
@@ -4398,15 +4489,23 @@ func start_building_upgrade(idx: int, upgrade_to: String = "") -> Dictionary:
         return {"ok": false, "reason": tr("This building has no improved version")}
     if upgrade_to == "":
         var unlocked: Array = get_unlocked_building_upgrade_targets(from_id)
-        if unlocked.is_empty():
-            return {"ok": false, "reason": tr("Research the technology that unlocks an improved version first")}
-        upgrade_to = String(unlocked[0])
+        var allowed: Array = []
+        for item in unlocked:
+            if _can_keep_legendary_resident(idx, from_id, String(item)):
+                allowed.append(item)
+        if allowed.is_empty():
+            if unlocked.is_empty():
+                return {"ok": false, "reason": tr("Research the technology that unlocks an improved version first")}
+            return {"ok": false, "reason": tr("The legendary resident cannot work in the improved building")}
+        upgrade_to = String(allowed[0])
     elif not declared.has(upgrade_to):
         return {"ok": false, "reason": tr("This building has no such upgrade")}
 
     var upgrade_data = GameData.get_building_data(upgrade_to)
     if upgrade_data.is_empty():
         return {"ok": false, "reason": tr("Improved building version not found")}
+    if not _can_keep_legendary_resident(idx, from_id, upgrade_to):
+        return {"ok": false, "reason": tr("The legendary resident cannot work in the improved building")}
 
     # The improved version must be unlocked by a technology.
     if not is_building_unlocked(upgrade_to):
@@ -4485,6 +4584,8 @@ func complete_building_upgrade(idx: int, upgrade_to: String) -> bool:
     var old_bld = city_built_buildings[idx]
     var from_id: String = old_bld.get("id", "")
     if from_id == "" or not get_building_upgrade_targets(from_id).has(upgrade_to):
+        return false
+    if not _can_keep_legendary_resident(idx, from_id, upgrade_to):
         return false
 
     # The settings of the old version: the selected recipes of the slots and the priority of the quality.
@@ -4933,7 +5034,7 @@ func has_city_fresh_water() -> bool:
 # requirement: fresh_water (irrigation / water as a material) is gated by it
 # alone.
 func get_water_production_modifiers(owner_id: String, is_building: bool,
-        has_fresh_water: bool) -> Array:
+        has_fresh_water: bool, profession_override: String = "") -> Array:
     var result: Array = []
     if owner_id == "" or not has_fresh_water:
         return result
@@ -4941,11 +5042,12 @@ func get_water_production_modifiers(owner_id: String, is_building: bool,
     # The profession this producer works with: a fresh-water block may target a
     # whole trade (the farmer, the planter, the tanner, the distiller), so one
     # entry reaches every building and map improvement of that profession.
-    var profession_id := ""
-    if is_building:
-        profession_id = GameData.get_profession_for_building(owner_id)
-    else:
-        profession_id = GameData.get_profession_for_improvement(owner_id)
+    var profession_id := profession_override
+    if profession_id.is_empty():
+        if is_building:
+            profession_id = GameData.get_profession_for_building(owner_id)
+        else:
+            profession_id = GameData.get_profession_for_improvement(owner_id)
     for block_id in WATER_BONUS_BLOCKS:
         var block: Dictionary = GameData.modifiers.get(block_id, {})
         if block.is_empty():
@@ -4991,7 +5093,7 @@ func get_water_production_modifiers(owner_id: String, is_building: bool,
 # that must not cover the whole trade (a geared mill, a water-driven bellows) and
 # for the buildings that have no profession at all.
 func get_tech_production_modifiers(owner_id: String, is_building: bool,
-        has_fresh_water: bool) -> Array:
+        has_fresh_water: bool, profession_override: String = "") -> Array:
     var result: Array = []
     if owner_id == "" or (is_building and GameData.get_building_data(owner_id).is_empty()):
         return result
@@ -5000,11 +5102,12 @@ func get_tech_production_modifiers(owner_id: String, is_building: bool,
     # profession-targeted bonuses that apply to it. A building carries the
     # profession in its own record, a map improvement in its own — both name the
     # trade the resident professional works at.
-    var profession_id := ""
-    if is_building:
-        profession_id = GameData.get_profession_for_building(owner_id)
-    else:
-        profession_id = GameData.get_profession_for_improvement(owner_id)
+    var profession_id := profession_override
+    if profession_id.is_empty():
+        if is_building:
+            profession_id = GameData.get_profession_for_building(owner_id)
+        else:
+            profession_id = GameData.get_profession_for_improvement(owner_id)
     for tm in GameData.modifiers.get("tech_modifiers", []):
         var tech_id = tm.get("tech_id", "")
         if tech_id == "" or not is_tech_unlocked(tech_id):
@@ -5135,22 +5238,29 @@ func get_improvement_production_modifiers(imp_id: String, has_fresh_water: bool,
 
 # The active production modifiers of a CITY BUILDING: the water bonuses (water
 # of the CITY hex, not of a hex of its own) and the technology bonuses. The
-# profession, the specialization and the per-good branch multipliers are applied
-# separately in get_building_planned_production() / do_tick().
-func get_building_production_modifiers(building_id: String, has_fresh_water: bool) -> Array:
+# optional profession is the actual resident's profession; it can differ from
+# the building default for a legendary person.
+func get_building_production_modifiers(building_id: String, has_fresh_water: bool,
+        profession_id: String = "") -> Array:
     var result: Array = []
     if building_id == "":
         return result
-    _append_education_modifier(result, GameData.get_profession_for_building(building_id))
-    result.append_array(get_water_production_modifiers(building_id, true, has_fresh_water))
-    result.append_array(get_tech_production_modifiers(building_id, true, has_fresh_water))
+    var resident_profession := profession_id
+    if resident_profession.is_empty():
+        resident_profession = GameData.get_profession_for_building(building_id)
+    _append_education_modifier(result, resident_profession)
+    result.append_array(get_water_production_modifiers(
+            building_id, true, has_fresh_water, resident_profession))
+    result.append_array(get_tech_production_modifiers(
+            building_id, true, has_fresh_water, resident_profession))
     return result
 
 # The product of the rows above — the share of the output the water/technology
 # bonuses add to one working building.
-func get_building_production_multiplier(building_id: String, has_fresh_water: bool) -> float:
+func get_building_production_multiplier(building_id: String, has_fresh_water: bool,
+        profession_id: String = "") -> float:
     var multiplier := 1.0
-    for mod in get_building_production_modifiers(building_id, has_fresh_water):
+    for mod in get_building_production_modifiers(building_id, has_fresh_water, profession_id):
         multiplier *= float(mod.get("multiplier", 1.0))
     # A running celebration raises the output of every building (+50%).
     return multiplier * get_celebration_production_multiplier()
@@ -5385,6 +5495,9 @@ func _specialization_condition_text(condition: Dictionary) -> String:
             return get_specialization_full_name(other) if not other.is_empty() else id
         "technology":
             return get_tech_name(id)
+        "building":
+            var building_name := GameData.get_building_display_name(id)
+            return building_name if not building_name.is_empty() else id
     return "%s: %s" % [str(condition.get("type", "")).capitalize(), id]
 
 # The counter of the fame tiers lives on the map, not in the city; without it the city has earned
@@ -5413,11 +5526,27 @@ func _specialization_unlock_met(spec: Dictionary) -> bool:
     if unlock is Dictionary:
         unlock = [unlock]
     if not (unlock is Array):
-        return true
+        return false
     for condition in unlock:
         if not _specialization_condition_met(condition):
             return false
     return true
+
+# Legendary people use the same ANDed unlock-condition vocabulary as a
+# specialization. In particular, the scholar's condition is a specialization id:
+# it cannot become true merely by offering the choice, only by a successful claim
+# (or by restoring that claim from a save).
+func is_legendary_person_unlocked(person: Dictionary) -> bool:
+    if person.is_empty():
+        return false
+    # The same absent/empty-list semantics as for specializations: no gate is
+    # open, while a malformed object or scalar is not silently accepted.
+    var unlock = person.get("unlock", [])
+    if unlock is Dictionary:
+        unlock = [unlock]
+    if not (unlock is Array):
+        return false
+    return _specialization_unlock_met({"unlock": unlock})
 
 # The branches the player may take right now, in the order of the data.
 func get_available_specializations() -> Array:

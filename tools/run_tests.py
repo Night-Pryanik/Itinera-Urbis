@@ -157,6 +157,7 @@ SLOW = {
     "test_quality_price",
     "test_journal_live",
     "test_specializations",
+    "test_legendary_persons",
     "test_save_window_live",
     "test_new_game_loading",
     "test_start_paused",

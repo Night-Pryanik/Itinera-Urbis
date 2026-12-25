@@ -690,9 +690,10 @@ func _rebuild_science_tooltip():
         var academy_bonus: float = float(bld_entry.get("academy_bonus", 0.0))
         var mediums: float = float(bld_entry.get("mediums", 0.0))
         var bonus: float = float(bld_entry.get("bonus", 1.0))
+        var efficiency: float = float(bld_entry.get("efficiency_bonus", 1.0))
         var training := float(bld_entry.get("education_bonus", 0.0))
         var tech_bonus: float = float(bld_entry.get("tech_bonus", 1.0))
-        var bld_total := (fixed + academy_bonus + mediums) * bonus * tech_bonus * (1.0 + training)
+        var bld_total := (fixed + academy_bonus + mediums) * bonus * efficiency * tech_bonus * (1.0 + training)
         science_tooltip_vbox.add_child(_make_bullet_row("•", tr("%s: %.1f/sec") % [bld_name, bld_total]))
         if fixed > 0.0:
             # The sub-item: the indent + "◦ text" (as the cost sub-items in the tooltip of a building).
@@ -708,6 +709,12 @@ func _rebuild_science_tooltip():
             var bonus_str := "+%d%%" % int(round((bonus - 1.0) * 100.0))
             var bonus_names_str := _join_unique_names(bld_entry.get("bonus_names", []))
             science_tooltip_vbox.add_child(_make_bullet_sub_row(tr("Consumption bonus: %s%s") % [bonus_str, bonus_names_str]))
+        if abs(efficiency - 1.0) > 0.001:
+            var legendary_name := str(bld_entry.get("legendary_name", ""))
+            if legendary_name.is_empty():
+                legendary_name = str(bld_entry.get("legendary_person", ""))
+            science_tooltip_vbox.add_child(_make_bullet_sub_row(
+                    legendary_name + ": " + CityData.format_signed_percent(efficiency - 1.0)))
         if training > 0:
             science_tooltip_vbox.add_child(_make_bullet_sub_row(tr("Education") + ": " + CityData.format_signed_percent(training)))
         if abs(tech_bonus - 1.0) > 0.001:
@@ -724,10 +731,9 @@ func _rebuild_science_tooltip():
     science_tooltip_vbox.add_child(_make_bullet_row("•", tr("Total: %.1f/sec") % total))
 
 # Reassembles the contents of the tooltip from the cache CityData.science_breakdown:
-# a bulleted list of the sources (the sub-items of the buildings — "◦"). The arithmetic of the
-# tooltip coincides with the label: the total of a building = (Building + Academy bonus +
-# Writing materials) ×
-# the Consumption bonus, "Total" = Base + the sums of the buildings.
+# a bulleted list of the sources (the sub-items of the buildings — "◦"). Each building applies
+# its consumption, legendary-efficiency, technology and education multipliers; the specialization
+# is a separate line.
 func _join_unique_names(names: Array) -> String:
     if names.is_empty():
         return ""

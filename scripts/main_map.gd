@@ -217,23 +217,16 @@ func _ready():
         # For the already researched technologies we guarantee the spawn of the resources opened by them
         CityData.ensure_tech_resources_spawned()
 
-        # We recalculate the free citizens by the actually restored assignments
-        var total_assigned = worker_manager.get_assigned_count() + townsfolk_manager.get_assigned_count()
+        # Remove stale assignments before deriving the free citizens. Restore
+        # legendary state only after buildings and ordinary assignments are
+        # present; a successful claim in the save is enough, while an unclaimed
+        # choice never creates a scholar. A legendary person occupies a building
+        # slot, and only records with counts_as_population reduce the free pool.
+        townsfolk_manager.prune_invalid_assignments()
+        townsfolk_manager.sync_legendary_people()
+        var total_assigned = worker_manager.get_assigned_count() \
+                + townsfolk_manager.get_population_assigned_count()
         CityData.idle_population = max(0, CityData.total_population - total_assigned)
-
-        # --- THE CHECK: if there are assignments of the citizens, but they do not coincide with the number of the buildings, we fix it ---
-        var current_buildings_count = CityData.city_built_buildings.size()
-        var invalid_keys = []
-        for key in townsfolk_manager.assigned_buildings.keys():
-            var idx = int(key)
-            if idx >= current_buildings_count:
-                invalid_keys.append(key)
-        for key in invalid_keys:
-            townsfolk_manager.assigned_buildings.erase(key)
-
-        if invalid_keys.size() > 0:
-            total_assigned = worker_manager.get_assigned_count() + townsfolk_manager.get_assigned_count()
-            CityData.idle_population = max(0, CityData.total_population - total_assigned)
 
         _update_population_hud()
 

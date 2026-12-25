@@ -17540,3 +17540,35 @@ msgstr ""
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
 msgstr ""
+
+msgctxt "legendary_persons.name"
+msgid "Legendary Scholar"
+msgstr ""
+
+msgctxt "legendary_persons.description"
+msgid "An immortal scholar who works only in the [ref:buildings:academy|Academy]. They produce science 50% faster than an ordinary [ref:professions:scientist|scientist], use the same work goods and scientist bonuses, and cannot be dismissed or reassigned."
+msgstr ""
+
+msgid "Legendary people cannot be paused"
+msgstr ""
+
+msgctxt "validator_entity_title_legendary_person"
+msgid "Legendary person"
+msgstr ""
+
+msgctxt "validator_entity_ref_legendary_person"
+msgid "this legendary person"
+msgstr ""
+
+msgctxt "validator_entity_source_legendary_person"
+msgid "legendary person"
+msgstr ""
+
+msgid "Specialization waits for a nonexistent building"
+msgstr ""
+
+msgid "Legendary person references a nonexistent entity"
+msgstr ""
+
+msgid "The legendary resident cannot work in the improved building"
+msgstr ""

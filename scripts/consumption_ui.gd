@@ -20,7 +20,8 @@
 # Public API:
 #   - format_rate(value)                        : String  — "2" / "0.5"
 #   - build_rows(prof_id, workers := 1)         : Array   — the display rows
-#   - build_rows_for_building(building_id, w := 1) : Array — the same by the building profession
+#   - build_rows_for_building(building_id, w := 1, profession := "") : Array — the same by the
+#     building profession, or by an explicit resident profession override
 class_name ConsumptionUi
 
 
@@ -152,11 +153,17 @@ static func build_rows(prof_id: String, workers: int = 1, building_id: String = 
 
 # The same as build_rows, scoped to building_id so both profession-wide rules and
 # rules restricted to that building via "buildings" are shown. For a building
-# without a profession — an empty array.
-static func build_rows_for_building(building_id: String, workers: int = 1) -> Array:
+# without a profession — an empty array. profession_id is an optional override for
+# the actual resident; an empty value preserves the building-type default used by
+# construction previews and by callers that do not have a resident.
+static func build_rows_for_building(building_id: String, workers: int = 1,
+        profession_id: String = "") -> Array:
     if building_id.is_empty():
         return []
-    return build_rows(GameData.get_profession_for_building(building_id), workers, building_id)
+    var prof_id := profession_id
+    if prof_id.is_empty():
+        prof_id = GameData.get_profession_for_building(building_id)
+    return build_rows(prof_id, workers, building_id)
 
 
 # The part of the row after the product name: "2 units/sec (+25% to production)".
