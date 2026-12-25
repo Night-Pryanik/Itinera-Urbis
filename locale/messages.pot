@@ -636,6 +636,9 @@ msgstr ""
 msgid "Assign a worker to the improvement"
 msgstr ""
 
+msgid "At most one building of this type per city"
+msgstr ""
+
 msgid "At most one building per %d residents"
 msgstr ""
 
@@ -3961,6 +3964,10 @@ msgid "A town shop where the [ref:professions:apothecary|apothecary] compounds [
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "A unique centre of learning. Its scholars produce science, and libraries, scriptoria and universities gain 50% of their base science output, with a minimum bonus of 1 science per second."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "A walled ball court where citizens play and watch the game. Provides 1 entertainment per second."
 msgstr ""
 
@@ -4566,6 +4573,10 @@ msgstr ""
 
 msgctxt "buildings.flavor"
 msgid "Wood can be joined into a chair, a chest or a table as well as cut into planks. Furniture traditions differ widely — low stools, raised beds, folding screens — but the joinery answers the same needs. The house makes the town's homes usable and, at its best, luxurious."
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Academy"
 msgstr ""
 
 msgctxt "buildings.name"

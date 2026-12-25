@@ -520,7 +520,8 @@ var science_buildings_rate_per_sec: float = 0.0
 #     ],
 #     "total": 7.5,                 # = get_science_rate_per_sec()
 #   }
-# The total of a building = (fixed + mediums) × bonus × tech_bonus — it is assembled in the tooltip.
+# The total of a building = (fixed + academy_bonus + mediums) × bonus × tech_bonus — it is
+# assembled in the tooltip. The academy bonus is kept separate from the building's own base.
 # Before the first tick — an empty dictionary (the tooltip shows only the base).
 var science_breakdown: Dictionary = {}
 
@@ -2876,11 +2877,13 @@ func do_tick(outdoor_workers: Dictionary = {}):
             #     the special_yield of the bases themselves (clay tablets +1, papyrus +2,
             #     parchment +3, silk +3, paper +5). While there is no composition —
             #     the contribution of the bases is 0.
+            #   * the academy adds its bonus to the fixed part only, never to the academy itself;
             #   * all of this is multiplied by the bonus of the profession of the scholar
-            #     (the writing set): (fixed + mediums) × prof_multiplier.
+            #     (the writing set): (fixed + academy_bonus + mediums) × prof_multiplier.
             if recipe_id == "science":
                 var missing: Array = tick_res.get("missing", [])
                 var building_fixed := float(GameData.get_building_additional_yield(bld.get("id", "")).get("science", 0))
+                var academy_bonus := get_academy_science_bonus(str(bld.get("id", "")), building_fixed)
                 var building_mediums := 0.0
                 var mediums_names: Array = []
                 if missing.is_empty():
@@ -2908,10 +2911,11 @@ func do_tick(outdoor_workers: Dictionary = {}):
                 var scholar_mult := get_scholar_production_mult()
                 # Scholars and lawkeepers bypass the ordinary workshop output multiplier.
                 var training := education_bonus("scientist")
-                var science_instant := (building_fixed + building_mediums) * prof_multiplier * scholar_mult * (1.0 + training)
+                var science_instant := (building_fixed + academy_bonus + building_mediums) * prof_multiplier * scholar_mult * (1.0 + training)
                 science_buildings_rate_per_sec += science_instant
-                # The breakdown for the tooltip: fixed/mediums are written WITHOUT the bonus —
-                # the multiplier is applied to the sum at the output. bonus_names are the
+                # The breakdown for the tooltip: fixed/mediums are written WITHOUT the profession,
+                # technology and education bonuses; academy_bonus is kept as its own source. The
+                # multipliers are applied to the sum at the output. bonus_names are the
                 # products whose consumption gives the bonus of the profession of the building.
                 var bonus_names: Array = []
                 var sci_bld_id: String = str(bld.get("id", ""))
@@ -2926,6 +2930,7 @@ func do_tick(outdoor_workers: Dictionary = {}):
                 var science_bld_entry := {
                     "name": building_source,
                     "fixed": building_fixed,
+                    "academy_bonus": academy_bonus,
                     "mediums": building_mediums,
                     "bonus": prof_multiplier,
                     "tech_bonus": scholar_mult,
@@ -3840,6 +3845,12 @@ func _is_challenge_completed(challenge_id: String) -> bool:
     var manager := _challenge_manager()
     return manager != null and manager.is_challenge_completed(challenge_id)
 
+# A unique building is limited to one copy in the city. The count includes buildings already
+# standing, under construction and waiting in the active pause, so a queued copy cannot bypass
+# the limit either.
+func is_unique_building(building_id: String) -> bool:
+    return bool(GameData.get_building_data(building_id).get("unique", false))
+
 # A building without production slots works on its own and serves the residents instead of
 # employing them. The limit is derived from the data, so a modded building with no slots gets
 # the same rule without a new field in the save or in the catalogue.
@@ -3890,6 +3901,8 @@ func get_building_requirement_text(building_id: String) -> String:
                 RESIDENTS_PER_INFRASTRUCTURE_BUILDING,
                 get_building_count(building_id),
                 get_infrastructure_building_limit(building_id)])
+    if is_unique_building(building_id):
+        parts.append(tr("At most one building of this type per city"))
     return ", ".join(parts)
 
 # Checks the additional conditions of the construction of the building from buildings.json.
@@ -3918,6 +3931,9 @@ func check_building_additional_req(building_id: String) -> Dictionary:
             and get_building_count(building_id) >= get_infrastructure_building_limit(building_id):
         reasons.append(tr("At most one building per %d residents") \
                 % RESIDENTS_PER_INFRASTRUCTURE_BUILDING)
+
+    if is_unique_building(building_id) and get_building_count(building_id) >= 1:
+        reasons.append(tr("At most one building of this type per city"))
 
     if reasons.is_empty():
         return {"ok": true, "reason": ""}
@@ -5154,6 +5170,27 @@ func get_scholar_production_mult() -> float:
                 continue
             multiplier *= 1.0 + float(mod.get("value", 0)) / 100.0
     return multiplier
+
+# --- THE ACADEMY ---
+# Once the academy is built, its scholars strengthen the fixed science output of the other
+# learning buildings. The bonus is added to additional_yield.science before the profession,
+# technology, education and specialization multipliers. It is deliberately not applied to the
+# academy itself: its own five points of base science remain its own output.
+const ACADEMY_BUILDING_ID := "academy"
+const ACADEMY_SCIENCE_TARGETS := ["library", "scriptorium", "university"]
+const ACADEMY_SCIENCE_BONUS := 0.5
+const ACADEMY_SCIENCE_MIN_BONUS := 1.0
+
+# The additive bonus to ONE fixed science yield of a learning building. A zero base is left
+# alone, so a modded building without a declared science yield cannot receive free science.
+func get_academy_science_bonus(building_id: String, base_fixed: float) -> float:
+    if base_fixed <= 0.0 or building_id == ACADEMY_BUILDING_ID:
+        return 0.0
+    if building_id not in ACADEMY_SCIENCE_TARGETS:
+        return 0.0
+    if not _has_building(ACADEMY_BUILDING_ID):
+        return 0.0
+    return maxf(base_fixed * ACADEMY_SCIENCE_BONUS, ACADEMY_SCIENCE_MIN_BONUS)
 
 # --- THE SPECIALIZATIONS OF THE CITY ---
 #
