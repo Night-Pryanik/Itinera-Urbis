@@ -2,8 +2,8 @@
 #   godot --headless --path . --script res://tests/test_near_river_spawn.gd
 #
 # The rivers and the floodplains along them are carved BEFORE the resources are placed,
-# so the resources with the near_river condition (clay, rice, taro, jute) spawn on the
-# riverbanks. The test checks:
+# so the resources with the near_river condition (clay, rice, taro, jute, the platinum
+# placer) spawn on the riverbanks. The test checks:
 #   - the geometric condition: a hex with river_edges passes near_river, a hex without
 #     them does not (the plain, the floodplain and the swamp branches of clay);
 #   - the food-plant guarantee (ensure_food_plant) respects spawn_conditions: with only a
@@ -21,7 +21,7 @@ const COLS := 11
 const CITY_ROW := 5
 const CITY_COL := 5
 const RIVER_PLANTS := ["rice_field", "taro_field", "jute_field"]
-const RIVER_RESOURCES := ["clay_deposit", "rice_field", "taro_field", "jute_field"]
+const RIVER_RESOURCES := ["clay_deposit", "rice_field", "taro_field", "jute_field", "platinum_placer"]
 const SEED_ATTEMPTS := [111, 333, 444, 112, 113, 114]
 
 var _failed := false
@@ -135,7 +135,7 @@ func _test_generated_map(gd: Node) -> void:
                 if counts.has(res):
                     counts[res] += 1
                     var near: bool = tile.get("river_edges", []).size() > 0
-                    if res in RIVER_PLANTS:
+                    if res in RIVER_PLANTS or res == "platinum_placer":
                         _check(near, "%s at (%d,%d) must stand by a river" % [res, r, c])
                     else:
                         var on_swamp: bool = gd.terrain_family(str(tile.get("terrain", ""))) == "swamp"
@@ -153,7 +153,7 @@ func _test_generated_map(gd: Node) -> void:
         await process_frame
         if chosen:
             break
-    _check(chosen, "a generated map holds clay, rice, taro and jute on the riverbanks")
+    _check(chosen, "a generated map holds clay, rice, taro, jute and the platinum placer on the riverbanks")
 
 func _plain_grid() -> Array:
     var grid: Array = []

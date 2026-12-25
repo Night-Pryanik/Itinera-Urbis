@@ -323,11 +323,12 @@
       "group": "",
       "subgroup": "",
       "tech_reveal": "native_metals",
-      "allowed_terrain": [ "plain", "hill" ],
-      "allowed_cover": [ "none", "temperate_rainforest_sparse", "temperate_dry_forest_sparse", "temperate_rainforest", "temperate_dry_forest", "tropical_rainforest_sparse", "tropical_dry_forest_sparse", "tropical_rainforest", "tropical_dry_forest" ],
+      "allowed_terrain": [ "plain", "floodplain", "hill" ],
+      "allowed_cover": [ "none", "reeds", "flooded_forest", "flooded_forest_sparse", "temperate_rainforest_sparse", "temperate_dry_forest_sparse", "temperate_rainforest", "temperate_dry_forest", "tropical_rainforest_sparse", "tropical_dry_forest_sparse", "tropical_rainforest", "tropical_dry_forest" ],
       "improved_by": [ "mine" ],
       "produces": { "platinum_grains": 5 },
       "spawn_count": [ 2, 5 ],
+      "spawn_conditions": [ [ { "type": "near_river", "chance": 100 } ] ],
       "icon": "platinum_placer.png",
       "color": [ 200, 205, 210 ]
     }
