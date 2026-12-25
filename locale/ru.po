@@ -633,6 +633,9 @@ msgstr "По возрастанию"
 msgid "Assign a worker to the improvement"
 msgstr "Назначить рабочего на улучшение"
 
+msgid "At most one building of this type per city"
+msgstr "Не более одного здания этого типа в городе"
+
 msgid "At most one building per %d residents"
 msgstr "Не более одного здания на %d жителей"
 
@@ -3958,6 +3961,10 @@ msgid "A town shop where the [ref:professions:apothecary|apothecary] compounds [
 msgstr "Городская лавка, где [ref:professions:apothecary|аптекарь] готовит [ref:products:elixir|эликсиры] из [ref:products:healing_herbs|целебных трав] и [ref:products:rectified_spirit|спирта-ректификата]."
 
 msgctxt "buildings.description"
+msgid "A unique centre of learning. Its scholars produce science, and libraries, scriptoria and universities gain 50% of their base science output, with a minimum bonus of 1 science per second."
+msgstr "Уникальный центр учёности. Его учёные производят науку, а библиотеки, скриптории и университеты получают дополнительный выход науки: 50% от базового, но не менее 1 единицы науки в секунду."
+
+msgctxt "buildings.description"
 msgid "A walled ball court where citizens play and watch the game. Provides 1 entertainment per second."
 msgstr "Огороженная площадка для игры в мяч, где горожане играют и смотрят. Даёт 1 единицу развлечения в секунду."
 
@@ -4564,6 +4571,10 @@ msgstr "Дерево горит жарче и чище, если сначала 
 msgctxt "buildings.flavor"
 msgid "Wood can be joined into a chair, a chest or a table as well as cut into planks. Furniture traditions differ widely — low stools, raised beds, folding screens — but the joinery answers the same needs. The house makes the town's homes usable and, at its best, luxurious."
 msgstr "Дерево можно соединить в стул, сундук или стол так же, как распилить на доски. Традиции мебели сильно различаются — низкие табуретки, высокие кровати, складные ширмы — но соединения отвечают одним и тем же нуждам. Мастерская делает дома города удобными, а на лучших образцах — роскошными."
+
+msgctxt "buildings.name"
+msgid "Academy"
+msgstr "Академия"
 
 msgctxt "buildings.name"
 msgid "Alchemist's House"

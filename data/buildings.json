@@ -819,6 +819,23 @@
       "additional_yield": { "science": 5 }
     },
     {
+      // The academy is a unique learning centre, not another university: it has the
+      // same construction cost and three scholar slots, no upkeep, and boosts the
+      // fixed science yield of the other learning buildings.
+      "id": "academy",
+      "name": "Academy",
+      "description": "A unique centre of learning. Its scholars produce science, and libraries, scriptoria and universities gain 50% of their base science output, with a minimum bonus of 1 science per second.",
+      "work_cost": 80,
+      "maintenance_cost": 0,
+      "additional_cost": [ { "planks": 200 }, { "@processed_construction_materials": 150 } ],
+      "profession": "scientist",
+      "production_slots": 3.0,
+      "unlock_tech": "education",
+      "default_recipes": [ "science" ],
+      "additional_yield": { "science": 5 },
+      "unique": true
+    },
+    {
       "id": "dyer_house",
       "name": "Dyer's House",
       "description": "A building where dyes are extracted from all sorts of organic and inorganic materials.",

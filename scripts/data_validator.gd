@@ -385,6 +385,8 @@ const BUILDING_FIELDS := {
     "unlock_tech": LEAF,
     "upgrades_into": LEAF,
     "requires_tech": LEAF,
+    # A unique building may exist only once in a city, including its queued construction.
+    "unique": LEAF,
 }
 
 const IMPROVEMENT_FIELDS := {

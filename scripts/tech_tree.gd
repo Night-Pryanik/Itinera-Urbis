@@ -687,15 +687,19 @@ func _rebuild_science_tooltip():
         if bld_name.is_empty():
             bld_name = tr("Building")
         var fixed: float = float(bld_entry.get("fixed", 0.0))
+        var academy_bonus: float = float(bld_entry.get("academy_bonus", 0.0))
         var mediums: float = float(bld_entry.get("mediums", 0.0))
         var bonus: float = float(bld_entry.get("bonus", 1.0))
         var training := float(bld_entry.get("education_bonus", 0.0))
         var tech_bonus: float = float(bld_entry.get("tech_bonus", 1.0))
-        var bld_total := (fixed + mediums) * bonus * tech_bonus * (1.0 + training)
+        var bld_total := (fixed + academy_bonus + mediums) * bonus * tech_bonus * (1.0 + training)
         science_tooltip_vbox.add_child(_make_bullet_row("•", tr("%s: %.1f/sec") % [bld_name, bld_total]))
         if fixed > 0.0:
             # The sub-item: the indent + "◦ text" (as the cost sub-items in the tooltip of a building).
             science_tooltip_vbox.add_child(_make_bullet_sub_row(tr("Building: %.1f/sec") % fixed))
+        if academy_bonus > 0.0:
+            science_tooltip_vbox.add_child(_make_bullet_sub_row(
+                    tr("%s: %.1f/sec") % [GameData.get_building_display_name(CityData.ACADEMY_BUILDING_ID), academy_bonus]))
         if mediums > 0.0:
             var names_str := _join_unique_names(bld_entry.get("mediums_names", []))
             # The pure weighted average of the special_yield of the mixture, without the bonuses.
@@ -721,7 +725,8 @@ func _rebuild_science_tooltip():
 
 # Reassembles the contents of the tooltip from the cache CityData.science_breakdown:
 # a bulleted list of the sources (the sub-items of the buildings — "◦"). The arithmetic of the
-# tooltip coincides with the label: the total of a building = (Building + Writing materials) ×
+# tooltip coincides with the label: the total of a building = (Building + Academy bonus +
+# Writing materials) ×
 # the Consumption bonus, "Total" = Base + the sums of the buildings.
 func _join_unique_names(names: Array) -> String:
     if names.is_empty():

@@ -12,7 +12,7 @@
     {
       "id": "science",
       "name": "Science",
-      "produced_in": [ "library", "scriptorium" ],
+      "produced_in": [ "library", "scriptorium", "university", "academy" ],
       "resources": { "@writing_materials": 20 },
       "result": {  },
       "display_result": { "science": 1 },
