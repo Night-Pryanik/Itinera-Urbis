@@ -28,6 +28,7 @@ func _run() -> void:
 
     _reset_city()
     _test_data()
+    _test_sync_fast_path()
     _test_assignment_and_immortality()
     _test_unlock_signal()
     _test_upgrade_protection()
@@ -84,6 +85,54 @@ func _test_data() -> void:
     _check(not bool(person.get("counts_as_population", true)),
             "the legendary scholar is not an ordinary city resident")
     _check(bool(person.get("immortal", false)), "the legendary scholar is immortal")
+
+func _test_sync_fast_path() -> void:
+    _reset_city()
+    _check(not _tm._legendary_sync_needed(),
+            "a clean city without an unlock must not request a full sync")
+
+    _city.chosen_specialization_ids = ["science", "advanced_science", "higher_science"]
+    _city.city_built_buildings.clear()
+    _check(not _tm._legendary_sync_needed(),
+            "an unlocked person without a workplace must not cause repeated full syncs")
+
+    _city.city_built_buildings = [{"id": "academy", "slots": ["science"]}]
+    _check(_tm._legendary_sync_needed(),
+            "a newly available Academy must request synchronization")
+    _tm.sync_legendary_people()
+    _check(_tm.is_legendary(0), "the fast-path test must assign the unlocked scholar")
+    _check(not _tm._legendary_sync_needed(),
+            "a clean assigned city must take the fast path")
+
+    _tm.assigned_buildings["1"] = true
+    _check(_tm._legendary_sync_needed(),
+            "a stale assignment must still request pruning")
+    _tm.prune_invalid_assignments()
+    _check(not _tm._legendary_sync_needed(),
+            "after pruning the fast path must be clean again")
+
+    _city.city_built_buildings.append({"id": "academy", "slots": ["science"]})
+    var entry := {"legendary_person": "legendary_scholar"}
+    _tm.assigned_buildings = {"0": entry.duplicate(), "1": entry.duplicate()}
+    _check(_tm._legendary_sync_needed(), "a duplicate legendary assignment must request sync")
+    _tm.sync_legendary_people()
+    _check(_tm.is_legendary(0) and not _tm.assigned_buildings.has("1"),
+            "sync must prune duplicate assignments before automatic assignment")
+
+    _tm.assigned_buildings["0"] = {}
+    _check(_tm._legendary_sync_needed(), "a malformed legendary value must request sync")
+    _tm.sync_legendary_people()
+    _check(_tm.is_legendary(0), "sync must repair a malformed assignment")
+
+    _reset_city()
+    _city.chosen_specialization_ids = ["science", "advanced_science", "higher_science"]
+    _tm.assigned_buildings = {"0": true}
+    _city.idle_population = 0
+    _check(_tm._legendary_sync_needed(), "a replaceable ordinary worker must request sync")
+    _tm.sync_legendary_people()
+    _check(_tm.is_legendary(0) and _city.idle_population == 1,
+            "sync must preserve the ordinary worker replacement behavior")
+
 
 func _test_assignment_and_immortality() -> void:
     _reset_city()
@@ -325,7 +374,8 @@ func _test_actual_and_planned_efficiency() -> void:
     # only science contribution, making the 1.5x factor unambiguous.
     _city.do_tick()
     _check(is_equal_approx(_city.science_buildings_rate_per_sec, 7.5),
-            "actual Academy science must be 5 × 1.5 (got %f)" % _city.science_buildings_rate_per_sec)
+            "actual Academy science must be 5 × 1.5 (got %f)"
+                    % _city.science_buildings_rate_per_sec)
     var entry := _science_entry()
     _check(is_equal_approx(float(entry.get("efficiency_bonus", 1.0)), 1.5),
             "the science breakdown must carry the legendary efficiency")
@@ -421,7 +471,9 @@ func _test_scholar_preserves_citizen_needs() -> void:
     _check(float(before["entertainment_income"].get(theater_source, 0.0))
             > _city.ENTERTAINMENT_BASE_YIELD,
             "the control performer must add entertainment above the theater base")
-    _check(float(before["entertainment_expense"].get(_city.ENTERTAINMENT_SOURCE_CITIZENS, 0.0)) > 0.0,
+    var citizen_entertainment := float(before["entertainment_expense"].get(
+            _city.ENTERTAINMENT_SOURCE_CITIZENS, 0.0))
+    _check(citizen_entertainment > 0.0,
             "the control population must consume entertainment")
     _check(float(before["health_expense"]) > 0.0
             and float(before["public_order_expense"]) > 0.0,

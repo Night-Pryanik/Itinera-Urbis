@@ -12,7 +12,8 @@ var assigned_buildings = {}
 
 func _ready() -> void:
     # A claim is the event that unlocks a legendary person. city_updated also
-    # covers a building completed after that claim and a newly restored map.
+    # covers a building completed after that claim and a newly restored map,
+    # but its handler is only a cheap precheck; full sync runs when needed.
     if not CityData.specialization_changed.is_connected(sync_legendary_people):
         CityData.specialization_changed.connect(sync_legendary_people)
     if not CityData.city_updated.is_connected(sync_legendary_people):
@@ -141,8 +142,14 @@ func assign_townsfolk(index: int = -1) -> bool:
 # sync_legendary_people only after the unlock condition (for the scholar, the
 # successful higher_science claim) holds. An occupied ordinary building may be
 # replaced only when the record explicitly allows it.
-func assign_legendary_person(person_id: String, index: int = -1, require_unlock: bool = true) -> bool:
+func assign_legendary_person(person_id: String, index: int = -1,
+        require_unlock: bool = true) -> bool:
     prune_invalid_assignments()
+    return _assign_legendary_person(person_id, index, require_unlock)
+
+# The caller has already pruned the raw assignments. Keeping this separate from
+# the public entry point avoids doing the same expensive pass twice during sync.
+func _assign_legendary_person(person_id: String, index: int, require_unlock: bool) -> bool:
     if index < -1:
         return false
     var person := GameData.get_legendary_person(person_id)
@@ -150,22 +157,16 @@ func assign_legendary_person(person_id: String, index: int = -1, require_unlock:
         return false
     var existing := find_legendary_building(person_id)
     if existing >= 0:
-        if not bool(person.get("reassignable", false)) or index < 0 or index == existing:
-            return false
         return _move_legendary_person(person, existing, index)
-    if require_unlock and not CityData.is_legendary_person_unlocked(person):
-        return false
-    if not bool(person.get("automatic_assignment", false)) and index == -1:
+    if (require_unlock and not CityData.is_legendary_person_unlocked(person)) \
+            or (not bool(person.get("automatic_assignment", false)) and index == -1):
         return false
 
     var target := index
-    if target >= 0:
-        if not _can_place_legendary(person, target):
-            return false
-    else:
+    if target < 0:
         target = _find_legendary_target(person)
-        if target < 0:
-            return false
+    if target < 0 or (index >= 0 and not _can_place_legendary(person, target)):
+        return false
     return _place_new_legendary_person(person, target)
 
 func _place_new_legendary_person(person: Dictionary, index: int) -> bool:
@@ -190,7 +191,8 @@ func _place_new_legendary_person(person: Dictionary, index: int) -> bool:
     return true
 
 func _move_legendary_person(person: Dictionary, old_index: int, new_index: int) -> bool:
-    if not bool(person.get("reassignable", false)) or not _can_place_legendary(person, new_index):
+    if not bool(person.get("reassignable", false)) or new_index < 0 \
+            or new_index == old_index or not _can_place_legendary(person, new_index):
         return false
     var new_key := _key(new_index)
     if assigned_buildings.has(new_key):
@@ -227,9 +229,71 @@ func _find_legendary_target(person: Dictionary) -> int:
 func find_legendary_building(person_id: String) -> int:
     return _canonical_legendary_index(person_id)
 
-# Assigns every unlocked person who does not have a resident slot yet. It is
-# deliberately idempotent: city_updated arrives on every simulation tick.
+# A cheap read-only check for the city_updated fast path. It deliberately does
+# not sort keys or run the full pruning passes: on a clean city there is no
+# reason to pay for those passes on every simulation tick. Invalid entries still
+# request a real prune, so hand-edited saves are repaired.
+func _legendary_sync_needed() -> bool:
+    # Avoid allocating a duplicate-tracking dictionary in the common zero/one-
+    # legendary case; it is needed only when multiple entries require tracking.
+    var seen_people: Variant = null
+    var single_person_id := ""
+    var legendary_count := 0
+    for key in assigned_buildings:
+        var index := _index_from_key(key)
+        if index < 0 or index >= CityData.city_built_buildings.size():
+            return true
+        var value = assigned_buildings[key]
+        if not _is_legendary_value(value):
+            if not (value is bool) or not bool(value):
+                return true
+            continue
+
+        var person_id := _legendary_id_from_value(value)
+        var person := GameData.get_legendary_person(person_id)
+        var building_id := str(CityData.city_built_buildings[index].get("id", ""))
+        if person_id.is_empty() or person.is_empty() \
+                or not CityData.is_legendary_person_unlocked(person) \
+                or not (building_id in GameData.get_legendary_person_buildings(person)):
+            return true
+        legendary_count += 1
+        if legendary_count == 1:
+            single_person_id = person_id
+            continue
+        if legendary_count == 2:
+            seen_people = {single_person_id: true}
+        if seen_people.has(person_id):
+            return true
+        seen_people[person_id] = true
+
+    for person in GameData.legendary_persons:
+        if not (person is Dictionary):
+            continue
+        var person_id := str(person.get("id", ""))
+        if person_id.is_empty() or not bool(person.get("automatic_assignment", false)):
+            continue
+        if not CityData.is_legendary_person_unlocked(person):
+            continue
+        var present := false
+        if legendary_count == 1:
+            present = person_id == single_person_id
+        elif legendary_count > 1:
+            present = seen_people.has(person_id)
+        if present:
+            continue
+        # An unlocked person without a legal workplace is not a reason to
+        # repeat the full sync on every tick. A later building or assignment
+        # change makes this check true again.
+        if _find_legendary_target(person) >= 0:
+            return true
+    return false
+
+# Assigns every unlocked person who does not have a resident slot yet. The
+# read-only precheck keeps ordinary simulation ticks cheap; a real sync still
+# prunes once before assigning, and the internal assignment does not prune again.
 func sync_legendary_people() -> void:
+    if not _legendary_sync_needed():
+        return
     prune_invalid_assignments()
     for person in GameData.legendary_persons:
         if not (person is Dictionary):
@@ -241,7 +305,7 @@ func sync_legendary_people() -> void:
             continue
         if not CityData.is_legendary_person_unlocked(person):
             continue
-        assign_legendary_person(person_id)
+        _assign_legendary_person(person_id, -1, true)
 
 # The death path passes false: the caller then decreases total_population and
 # the deceased does not return to the idle pool. An ordinary dismissal passes
