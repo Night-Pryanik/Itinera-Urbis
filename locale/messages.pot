@@ -2964,6 +2964,9 @@ msgstr ""
 msgid "Specialization waits for a nonexistent challenge"
 msgstr ""
 
+msgid "Specialization waits for a nonexistent technology"
+msgstr ""
+
 msgid "Specialization: %s"
 msgstr ""
 
@@ -15084,6 +15087,10 @@ msgid "The city digs deeper. The mines, the quarries and the pits of the city yi
 msgstr ""
 
 msgctxt "specializations.description"
+msgid "The city is a place of learning second to none. The science of every building and the studies of the city advance faster still."
+msgstr ""
+
+msgctxt "specializations.description"
 msgid "The city is a place of merchants. Towns pay more for the goods of the city and ask less for their own."
 msgstr ""
 
@@ -15233,6 +15240,10 @@ msgstr ""
 
 msgctxt "specializations.full_name"
 msgid "Specialization of wool"
+msgstr ""
+
+msgctxt "specializations.name"
+msgid "Advanced Science"
 msgstr ""
 
 msgctxt "specializations.name"

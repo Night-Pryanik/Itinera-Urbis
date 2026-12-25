@@ -91,6 +91,23 @@
       ]
     },
     {
+      // The second step of the science branch: the city raises its learning over the
+      // ordinary measure, and every study advances faster still. Opened by the Higher
+      // Education of the medieval era — the university is its seedbed — and built on the
+      // base Science specialization. The first branch of the tree that is a second step
+      // of another: the tiers of a line are branches of their own, bound by prerequisites
+      // and unlock conditions.
+      "id": "advanced_science",
+      "name": "Advanced Science",
+      "description": "The city is a place of learning second to none. The science of every building and the studies of the city advance faster still.",
+      "icon": "education.png",
+      "prerequisites": [ [ "science" ] ],
+      "unlock": { "type": "technology", "id": "education" },
+      "bonuses": [
+        { "type": "research_speed", "value": 0.10 }
+      ]
+    },
+    {
       // A development of the raw materials: the land, and only the land worked by the farm trades.
       // The mines and the quarries belong to the mining branch below.
       "id": "agrarian",

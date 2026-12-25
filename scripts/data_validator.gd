@@ -1269,6 +1269,8 @@ static func check_title(kind: String) -> String:
             return TranslationServer.translate("The prestige good is granted by no rung of the fame")
         "specialization_challenge":
             return TranslationServer.translate("Specialization waits for a nonexistent challenge")
+        "specialization_technology":
+            return TranslationServer.translate("Specialization waits for a nonexistent technology")
         "recipe_challenge":
             return TranslationServer.translate("Recipe waits for a nonexistent challenge")
         "specialization_product":
@@ -1390,6 +1392,7 @@ const CHECK_ORDER := [
     "fame_reward",
     "brand_ungranted",
     "specialization_challenge",
+    "specialization_technology",
     "recipe_challenge",
     "specialization_product",
     "specialization_group",
@@ -1491,7 +1494,7 @@ func validate(gd: Object) -> Array:
         "professions": professions,
     }, blacklisted, gd.get("game_concepts") if gd.get("game_concepts") is Array else [], problems)
     _validate_specializations(gd.specializations, improvements, all_resources, product_groups,
-            challenge_ids, removed_challenge_ids, problems)
+            challenge_ids, removed_challenge_ids, technologies, problems)
     _validate_fame(all_resources, _quality_levels(gd), _index_by_id(gd.specializations),
             challenges, _known_challenge_conditions(), product_groups, fame_groups, problems)
     _validate_roads(gd.roads, technologies, problems)
@@ -2787,7 +2790,7 @@ func _source_kind_of(collection: String) -> String:
 # the bonus acts on nothing), so the author has to hear about it here.
 func _validate_specializations(specializations: Array, improvements: Dictionary,
         products: Dictionary, groups: Dictionary, challenge_ids: Dictionary,
-        removed_challenge_ids: Dictionary, problems: Array) -> void:
+        removed_challenge_ids: Dictionary, technologies: Dictionary, problems: Array) -> void:
     var by_id := {}
     for spec in specializations:
         if spec is Dictionary and not str(spec.get("id", "")).is_empty():
@@ -2800,6 +2803,14 @@ func _validate_specializations(specializations: Array, improvements: Dictionary,
                 _add(problems, "specialization_prerequisite", "specialization", required,
                         "specialization", name, spec_id, "prerequisites")
         for condition in _unlock_conditions(spec):
+            if str(condition.get("type", "")) == "technology":
+                # A branch that waits for a technology must name one that exists: a typo here
+                # leaves the branch closed forever, and the player is never told why.
+                var tech_id := str(condition.get("id", ""))
+                if not technologies.has(tech_id):
+                    _add(problems, "specialization_technology", "technology", tech_id,
+                            "specialization", name, spec_id, "unlock")
+                continue
             if str(condition.get("type", "")) != "challenge":
                 continue
             # A branch that waits for a task a blacklist removed stands dormant, not broken: the

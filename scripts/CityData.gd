@@ -5346,6 +5346,8 @@ func _specialization_condition_text(condition: Dictionary) -> String:
         "specialization":
             var other := get_specialization(id)
             return get_specialization_full_name(other) if not other.is_empty() else id
+        "technology":
+            return get_tech_name(id)
     return "%s: %s" % [str(condition.get("type", "")).capitalize(), id]
 
 # The counter of the fame tiers lives on the map, not in the city; without it the city has earned
