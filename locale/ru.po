@@ -4185,8 +4185,8 @@ msgid "Strands laid along a long covered lane are twisted into full-length ropes
 msgstr "Пряди, уложенные вдоль длинного крытого двора, скручивают на всю длину каната или троса."
 
 msgctxt "buildings.description"
-msgid "Strikes the city's coins out of copper, silver or gold, and takes a seigniorage on every batch."
-msgstr "Чеканит монету города из меди, серебра или золота и берёт сеньораж с каждой партии."
+msgid "Strikes the city's coins out of [ref:products:copper|copper], [ref:products:silver|silver], [ref:products:gold|gold] or [ref:products:platinum|platinum], and takes a seigniorage on every batch."
+msgstr "Чеканит городские монеты из [ref:products:copper|меди], [ref:products:silver|серебра], [ref:products:gold|золота] или [ref:products:platinum|платины] и берёт с каждой партии сеньораж."
 
 msgctxt "buildings.description"
 msgid "Tans and finishes leather and sews leather goods."
@@ -5328,6 +5328,10 @@ msgid "Bakes coal without air into hard, clean-burning metallurgical coke."
 msgstr "Выжигает каменный уголь без доступа воздуха в твёрдый, чисто горящий металлургический кокс."
 
 msgctxt "crafts.description"
+msgid "Beats clean [ref:products:platinum|platinum] sheet into corrosion-proof [ref:products:platinum_vessels|platinum vessels] for alchemical bench work."
+msgstr "Выковывает листы из чистой [ref:products:platinum|платины] в [ref:products:platinum_vessels|платиновые сосуды], не боящиеся кислот, для работы на алхимическом верстаке."
+
+msgctxt "crafts.description"
 msgid "Binds sheets of parchment or paper with leather and glue into a book."
 msgstr "Связывает листы пергамента или бумаги кожей и клеем в книгу."
 
@@ -5492,6 +5496,10 @@ msgid "Casts the finest cannon of steel."
 msgstr "Льёт лучшую пушку — стальную."
 
 msgctxt "crafts.description"
+msgid "Cements finely milled [ref:products:copper|copper] powder and [ref:products:calamine_ore|calamine ore] in sealed vessels, driving more zinc into the batch to yield [ref:products:brass|brass]."
+msgstr "Подвергает цементации тонко размолотый порошок [ref:products:copper|меди] с [ref:products:calamine_ore|каламиновой рудой] в запаянных сосудах: в шихту переходит больше цинка, и выход [ref:products:brass|латуни] выше."
+
+msgctxt "crafts.description"
 msgid "Clarifies [ref:products:tallow] into a grease for gears and axles."
 msgstr "Очищает [ref:products:tallow|сало] и превращает его в смазку для шестерён и осей."
 
@@ -5566,6 +5574,10 @@ msgstr "Вытесняет азотную кислоту из селитры с�
 msgctxt "crafts.description"
 msgid "Dissolves [ref:products:copper], [ref:products:malachite_ore] or [ref:products:verdigris] in [ref:products:sulfuric_acid] and crystallizes [ref:products:blue_vitriol]."
 msgstr "Растворяет [ref:products:copper|медь], [ref:products:malachite_ore|малахитовую руду] или [ref:products:verdigris|ярь-медянку] в [ref:products:sulfuric_acid|серной кислоте] и кристаллизует [ref:products:blue_vitriol|медный купорос]."
+
+msgctxt "crafts.description"
+msgid "Dissolves [ref:products:platinum_grains|platinum grains] in [ref:products:aqua_regia|aqua regia], precipitates the salt with [ref:products:sal_ammoniac|sal ammoniac], and burns and compacts it into clean [ref:products:platinum|platinum]."
+msgstr "Растворяет [ref:products:platinum_grains|платиновые зёрна] в [ref:products:aqua_regia|царской водке], осаждает соль [ref:products:sal_ammoniac|нашатырем], а затем прокаливает её и уплотняет в чистую [ref:products:platinum|платину]."
 
 msgctxt "crafts.description"
 msgid "Dissolves distilled oils, fragrant balsams or rare spices in rectified spirit to make a lasting perfume."
@@ -5798,6 +5810,10 @@ msgstr "Шлифует две согласованные линзы из сте�
 msgctxt "crafts.description"
 msgid "Hammers and chases silver into fine goblets, dishes and ewers."
 msgstr "Выколачивает и чеканит из серебра изящные кубки, блюда и кувшины."
+
+msgctxt "crafts.description"
+msgid "Hammers clean refined [ref:products:platinum|platinum] directly into bright [ref:products:platinum_jewelry|platinum jewelry] with no added binder."
+msgstr "Куёт чистую рафинированную [ref:products:platinum|платину] прямо в блестящие [ref:products:platinum_jewelry|платиновые украшения], без добавления связующего металла."
 
 msgctxt "crafts.description"
 msgid "Hammers trumpets and horns out of sheet metal."
@@ -6256,6 +6272,10 @@ msgid "Roasts pyrite to obtain sulfur."
 msgstr "Получает серу обжигом пирита"
 
 msgctxt "crafts.description"
+msgid "Rolls compacted [ref:products:platinum|platinum] into blank strip, anneals it and strikes dense, untarnishing coin for the city."
+msgstr "Прокатывает уплотнённую [ref:products:platinum|платину] в заготовочную ленту, отжигает её и чеканит для города плотные монеты, которые не тускнеют."
+
+msgctxt "crafts.description"
 msgid "Saws timber into planks for construction."
 msgstr "Распиливает древесину на доски для строительства"
 
@@ -6314,6 +6334,18 @@ msgstr "Формует именное стекло города в именну�
 msgctxt "crafts.description"
 msgid "Silver struck into coin for the great payments of the city."
 msgstr "Серебро, отчеканенное в монету для крупных платежей города."
+
+msgctxt "crafts.description"
+msgid "Sinters [ref:products:platinum_grains|platinum grains] in a gold-copper alloy binder that flows at a lower heat and stretches the gold further, yielding [ref:products:platinum_jewelry|platinum jewelry]."
+msgstr "Спекает [ref:products:platinum_grains|платиновые зёрна] в связке из золото-медного сплава (тумбаги), плавящейся при меньшем жаре и экономящей золото, получая [ref:products:platinum_jewelry|платиновые украшения]."
+
+msgctxt "crafts.description"
+msgid "Sinters [ref:products:platinum_grains|platinum grains] in a liquid [ref:products:gold|gold] binder into [ref:products:platinum_jewelry|platinum jewelry]."
+msgstr "Спекает [ref:products:platinum_grains|платиновые зёрна] в жидком связующем слое [ref:products:gold|золота] в [ref:products:platinum_jewelry|платиновые украшения]."
+
+msgctxt "crafts.description"
+msgid "Sinters [ref:products:platinum_grains|platinum grains] into [ref:products:platinum_jewelry|platinum jewelry] without gold, using [ref:products:copper|copper] under a reducing charcoal bed."
+msgstr "Спекает [ref:products:platinum_grains|платиновые зёрна] в [ref:products:platinum_jewelry|платиновые украшения] без золота, используя связку из [ref:products:copper|меди] под восстановительным слоем угля."
 
 msgctxt "crafts.description"
 msgid "Smelts a heavy charge of iron ore over porous coke with limestone or lime flux into molten cast iron."
@@ -6686,6 +6718,10 @@ msgstr "Латунь (цементация)"
 msgctxt "crafts.name"
 msgid "Brass (from zinc)"
 msgstr "Латунь (из цинка)"
+
+msgctxt "crafts.name"
+msgid "Brass (powder metallurgy)"
+msgstr "Латунь (порошковая металлургия)"
 
 msgctxt "crafts.name"
 msgid "Brass Jewelry"
@@ -7416,6 +7452,30 @@ msgid "Planks"
 msgstr "Доски"
 
 msgctxt "crafts.name"
+msgid "Platinum Jewelry (copper binder)"
+msgstr "Платиновые украшения (медная связка)"
+
+msgctxt "crafts.name"
+msgid "Platinum Jewelry (gold binder)"
+msgstr "Платиновые украшения (золотая связка)"
+
+msgctxt "crafts.name"
+msgid "Platinum Jewelry (tumbaga binder)"
+msgstr "Платиновые украшения (золото-медная связка)"
+
+msgctxt "crafts.name"
+msgid "Platinum Jewelry (wrought)"
+msgstr "Платиновые украшения (кованые)"
+
+msgctxt "crafts.name"
+msgid "Platinum Refining"
+msgstr "Рафинирование платины"
+
+msgctxt "crafts.name"
+msgid "Platinum Vessels"
+msgstr "Платиновые сосуды"
+
+msgctxt "crafts.name"
 msgid "Porcelain"
 msgstr "Фарфор"
 
@@ -7658,6 +7718,10 @@ msgstr "Чеканка медных монет"
 msgctxt "crafts.name"
 msgid "Strike Gold Coins"
 msgstr "Чеканка золотых монет"
+
+msgctxt "crafts.name"
+msgid "Strike Platinum Coins"
+msgstr "Чеканка платиновых монет"
 
 msgctxt "crafts.name"
 msgid "Strike Silver Coins"
@@ -10616,6 +10680,10 @@ msgid "Heavy cast pots and pans of the kitchen."
 msgstr "Тяжёлые чугунные котлы и сковороды кухни."
 
 msgctxt "resources.description"
+msgid "Heavy silvery-white grains of native platinum lying in river gravel beside sand and black iron sand, washed down from mountain rocks. The grains never rust or tarnish, but they resist a charcoal fire and do not flow into a mould.\n\nPlacers like this were worked along the Pacific rivers of South America, where streams draining the western cordillera carry the heavy metal down to the coastal plain. In the world the placer is washed with a [ref:improvements:mine|mine] once [ref:technologies:sintering|sintering] unlocks the use of [ref:products:platinum_grains|platinum grains]."
+msgstr "Тяжёлые серебристо-белые зёрна самородной платины, лежащие в речной гальке рядом с песком и чёрным железистым песком и смытые с горных скал. Эти зёрна не ржавеют и не темнеют, но переносят жар угольного горна без плавления и не текут в литейную форму.\n\nТакие россыпи промывали по рекам Тихоокеанского побережья Южной Америки, где потоки, стекающие с западного хребта Кордильер, несут тяжёлый металл на прибрежную равнину. В мире игры россыпь промывают [ref:improvements:mine|шахтой] после того, как [ref:technologies:sintering|спекание] открывает применение [ref:products:platinum_grains|платиновых зёрен]."
+
+msgctxt "resources.description"
 msgid "Hemp is the bast fibre of Cannabis sativa, a tall annual of the hemp family with a rough stalk, palmate leaves and, in the male plant, a flower that sheds a shower of pollen. The fibre lies under the bark and is separated much as flax is, by retting the cut stalks and then breaking and scutching them; the work is coarser than the flax work and the fibre is harsher to the hand. The seed is oily and edible, and the plant grows so vigorously that a field of it chokes the weeds.\n\nHemp is among the oldest cultivated plants, native to Central Asia and carried west and south from there in the earliest centuries of farming. Herodotus describes the Scythians using it for clothing, and it was known to the Chinese before the first millennium, where it served for cordage, for sails and later for paper. From China and Central Asia it reached Europe, where by the Middle Ages it was the fibre of the great sailcloth of the north, and the word canvas comes from it. Hemp paper was made in the East for centuries before the beating of mulberry bark was placed on the record there in the second century, and hemp rags remained a standard furnish of the European paper mills into the nineteenth century.\n\nHemp stands in the [ref:improvements:plantation|plantation] of the town, where the stalks are cut and retted in the water. The [ref:buildings:ropemaker_house|Ropemaker's House] and the long [ref:buildings:ropewalk|ropewalk] twist it into the [ref:products:ropes|ropes and cables] that the [ref:buildings:boatyard|boatyard] and the well of every building site use, and the [ref:buildings:tar_distillery|tar distillery] soaks it into [ref:products:tarred_ropes|tarred ropes]. The same fibre goes to the loom of the [ref:buildings:weaver_house|Weaver's House] for sailcloth and to the [ref:buildings:paper_workshop|paper workshop] for pulp, and the seed is pressed in the [ref:buildings:oil_mill|oil mill] for oil."
 msgstr "Конопля — это лубяное волокно Cannabis sativa, высокого однолетника семейства коноплёвых с шершавым стеблем, пальчатыми листьями и — у мужского растения — цветком, роняющим дождь пыльцы. Волокно лежит под корой, и его отделяют почти как лён: мочат срезанные стебли, а затем мнут и треплют; работа грубее льняной, и волокно жёстче на ощупь. Семя маслянисто и съедобно, а растёт растение так буйно, что поле его заглушает сорняки.\n\nКонопля — среди древнейших культурных растений, родом из Средней Азии, откуда её в древнейшие века земледелия принесли на запад и на юг. Геродот описывает, как скифы использовали её для одежды, а китайцам она была известна ещё до первого тысячелетия, где служила для верёвок, парусов и позже для бумаги. Из Китая и Средней Азии она достигла Европы, где к Средним векам стала волокном великой парусины севера, и слово canvas происходит от неё. Конопляную бумагу делали на Востоке веками, прежде чем разбивание коры шелковицы было внесено в записи во втором веке, и конопляные тряпки оставались обычным сырьём европейских бумажных мельниц вплоть до девятнадцатого века.\n\nКонопля стоит в [ref:improvements:plantation|плантации] города, где стебли срезают и мочат в воде. [ref:buildings:ropemaker_house|Дом канатчика] и длинный [ref:buildings:ropewalk|канатный двор] скручивают её в [ref:products:ropes|канаты и тросы], которыми пользуются [ref:buildings:boatyard|лодочная мастерская] и колодец всякой стройки, а [ref:buildings:tar_distillery|смолокурня] пропитывает её в [ref:products:tarred_ropes|смолёные канаты]. То же волокно идёт на станок [ref:buildings:weaver_house|дома ткача] для парусины и в [ref:buildings:paper_workshop|бумажную мастерскую] для массы, а семя жмут в [ref:buildings:oil_mill|маслобойне] на масло."
 
@@ -10970,6 +11038,22 @@ msgstr "Сосна — древесина холодного пояса, тай�
 msgctxt "resources.description"
 msgid "Pitch boiled from wood and resin."
 msgstr "Дёготь, вываренный из дерева и смолы."
+
+msgctxt "resources.description"
+msgid "Platinum grains are the small heavy shot of native platinum recovered from river gravel: a pale, steel-white metal with a bright metallic lustre, so dense that it sinks readily in a washing pan. They are not pure metal. Native grains carry iron and copper dissolved in them and specks of hard, high-melting companions from the same rock, which is why a grain is tougher than pure gold and cracks rather than flows when worked without care. The clean metal itself will not melt on a charcoal hearth at all.\n\nThe finest early work with these grains grew up in the river basins of the Pacific coast of South America, above all the region between Esmeraldas and the Chocó where placer beds are rich. Goldsmiths there learned to fuse fine platinum grains into a gold matrix over a charcoal fire blown with a pipe, hammering and reheating the piece again and again until grains and gold became one sheet. They also clad gold cores in thin beaten platinum sheets. What they never did was cast pure platinum from a crucible.\n\nIn the town the grains are washed from a [ref:resources:platinum_placer|platinum placer] by a [ref:improvements:mine|mine] once [ref:technologies:sintering|sintering] is known. A [ref:professions:jeweler|jeweler] sinters them with [ref:products:gold|gold], gold-copper alloy or [ref:products:copper|copper] into [ref:products:platinum_jewelry|platinum jewelry] in the [ref:buildings:jeweler_house|jeweler's house], or, after [ref:technologies:powder_metallurgy|powder metallurgy], dissolves and precipitates them in an [ref:buildings:alchemist_house|alchemist's house] into clean [ref:products:platinum|platinum]."
+msgstr "Платиновые зёрна — это мелкий тяжёлый дробовидный самородный металл, промытый из речной гальки: бледный, стально-белый материал с ярким металлическим блеском, настолько плотный, что легко тонет в промывальном лотке. Чистой платиной эти зёрна не являются. В природном зерне растворены железо и медь и застряли крупинки твёрдых тугоплавких спутников из той же породы, поэтому зерно крепче чистого золота, а при неумелой работе скорее трескается, чем течёт. Сама же чистая платина вообще не плавится на угольном горне.\n\nЛучшая ранняя работа с такими зёрнами выросла в речных бассейнах Тихоокеанского побережья Южной Америки, прежде всего в области между Эсмеральдасом и Чоко, где россыпи особенно богаты. Золотых дел мастера научились спекать тонкие платиновые зёрна в золотой матрице над угольным огнём, раздуваемым мехами, снова и снова проковывая и подогревая изделие, пока зёрна и золото не сливались в один лист. Они же накладывали тонкие выкованные пластины платины на золотую основу. Отливать чистую платину из тигля они не умели.\n\nВ городе зёрна промывают из [ref:resources:platinum_placer|платиновой россыпи] на [ref:improvements:mine|шахте] после изучения [ref:technologies:sintering|спекания]. [ref:professions:jeweler|Ювелир] спекает их с [ref:products:gold|золотом], золото-медным сплавом или [ref:products:copper|медью] в [ref:products:platinum_jewelry|платиновые украшения] в [ref:buildings:jeweler_house|доме ювелира], либо, после открытия [ref:technologies:powder_metallurgy|порошковой металлургии], растворяет и осаждает их в [ref:buildings:alchemist_house|доме алхимика] в виде чистой [ref:products:platinum|платины]."
+
+msgctxt "resources.description"
+msgid "Platinum is the pale heavy metal in its clean, compacted form: silvery-white where it is burnished, slightly greyer where a hammer has left it matt, and untouched by air, water, sweat or strong acids. It is softer than hardened steel and far tougher than it looks, bending without breaking and taking a deep polish that never needs to be rubbed off. Its practical virtue is not that it looks rich but that almost nothing in a workshop can spoil it.\n\nTo get such metal without a furnace hot enough to melt it, the dirty grains have to be dissolved and brought down again as a pure salt, then burnt to a pale sponge and pressed solid under heat. Metalworkers who understood acids and high-temperature firing achieved this centuries before a torch existed that could melt the clean metal outright, and struck coins and forged bars from the compacted sponge.\n\nIn the town clean platinum is refined in the [ref:buildings:alchemist_house|alchemist's house] and the [ref:buildings:chemical_workshop|chemical workshop] — from [ref:products:platinum_grains|platinum grains] with [ref:products:aqua_regia|aqua regia] and [ref:products:sal_ammoniac|sal ammoniac] — once [ref:technologies:powder_metallurgy|powder metallurgy] is mastered. The [ref:buildings:jeweler_house|jeweler's house] hammers it into [ref:products:platinum_jewelry|platinum jewelry], the [ref:buildings:alchemist_house|alchemist's house] beats out [ref:products:platinum_vessels|platinum vessels] for the [ref:professions:alchemist|alchemist], and the [ref:buildings:mint|mint] strikes it into [ref:products:coinage|coinage]."
+msgstr "Платина — это бледный тяжёлый металл в чистом уплотнённом виде: серебристо-белый на отполированной поверхности, чуть более серый там, где его оставил молот, и совершенно неуязвимый для воздуха, воды, пота и сильных кислот. Она мягче закалённой стали, но куда вязче, чем кажется: гнётся, не ломаясь, и берёт глубокий блеск, который не нужно вытирать. Её практическое достоинство не в том, что она выглядит богато, а в том, что в мастерской её почти нечем испортить.\n\nЧтобы получить такой металл без печи, способной его расплавить, загрязнённые зёрна приходится растворить и вывести обратно в виде чистой соли, а затем выжечь её до бледной губки и уплотнить под жаром. Мастера, знавшие сильные кислоты и высокотемпературный обжиг, добивались этого за столетия до того, как появилась горелка, способная плавить саму чистую платину, и чеканили монеты и ковали слитки из уплотнённой губки.\n\nВ городе чистую платину рафинируют в [ref:buildings:alchemist_house|доме алхимика] и в [ref:buildings:chemical_workshop|химической мастерской] — из [ref:products:platinum_grains|платиновых зёрен] с [ref:products:aqua_regia|царской водкой] и [ref:products:sal_ammoniac|нашатырем] — после освоения [ref:technologies:powder_metallurgy|порошковой металлургии]. [ref:buildings:jeweler_house|Дом ювелира] куёт её в [ref:products:platinum_jewelry|платиновые украшения], [ref:buildings:alchemist_house|дом алхимика] выбивает из неё [ref:products:platinum_vessels|платиновые сосуды] для [ref:professions:alchemist|алхимика], а [ref:buildings:mint|монетный двор] чеканит из неё [ref:products:coinage|монеты]."
+
+msgctxt "resources.description"
+msgid "Platinum jewelry is pale, cool-coloured ornament in a metal that never blackens as silver does and never wears away at the clasp as gold does. On the bench it behaves like a cross between silver and well-hardened gold: it can be drawn into wire and rolled into thin sheet, yet a finished ring resists dents and scratches better than a pure gold band. Sintered pieces made from grains keep a fine, close-grained texture; pieces forged from clean refined metal are smoother and brighter.\n\nWhite precious metal held a special place where silver had to be polished and gold was expected to be yellow. Ornaments combining silvery grains with a warm gold matrix were made in the Pacific South American workshops long before clean platinum sheets could be forged anywhere, and much later the same whiteness, hardness and resistance to acids brought the clean metal into fine chains, settings and bright unchased work.\n\nIn the town platinum jewelry is made in the [ref:buildings:jeweler_house|jeweler's house] by the [ref:professions:jeweler|jeweler]. Sintering joins [ref:products:platinum_grains|platinum grains] to [ref:products:gold|gold] or [ref:products:copper|copper] binders, while cleaner and heavier pieces are forged straight from refined [ref:products:platinum|platinum] after [ref:technologies:powder_metallurgy|powder metallurgy]. A piece can be set with a gemstone, though vitreous enamel bonds poorly to clean platinum."
+msgstr "Платиновые украшения — это бледные, холодноватые на вид изделия из металла, который никогда не чернеет, как серебро, и не стирается на застёжке, как золото. На верстаке он ведёт себя как нечто среднее между серебром и хорошо наклёпанным золотом: тянется в проволоку и прокатывается в тонкий лист, но готовое кольцо лучше чистого золотого ободка сопротивляется вмятинам и царапинам. Спечённые из зёрен вещи сохраняют мелкозернистую фактуру; выкованные из чистой рафинированной платины получаются более гладкими и яркими.\n\nБелый драгоценный металл ценился там, где серебро требовалось полировать, а от золота ожидали жёлтого цвета. Украшения, в которых серебристые зёрна сочетались с тёплой золотой основой, делали в мастерских Тихоокеанской Южной Америки задолго до того, как чистые платиновые листы научились ковать где-либо ещё. Позднее та же белизна, твёрдость и стойкость к кислотам привели чистый металл в тонкие цепи, оправы и гладкую негравированную работу.\n\nВ городе платиновые украшения изготавливают в [ref:buildings:jeweler_house|доме ювелира] руками [ref:professions:jeweler|ювелира]. При спекании [ref:products:platinum_grains|платиновые зёрна] соединяются с [ref:products:gold|золотой] или [ref:products:copper|медной] связкой, а более чистые и тяжёлые изделия куются прямо из рафинированной [ref:products:platinum|платины] после открытия [ref:technologies:powder_metallurgy|порошковой металлургии]. В такие украшения можно ставить самоцветы, хотя эмаль плохо держится на чистой платине."
+
+msgctxt "resources.description"
+msgid "Platinum vessels are shallow dishes, crucibles, evaporating basins and flasks beaten out of clean platinum sheet. Their merit is practical rather than ornamental: boiling acid that eats holes through copper and stains iron leaves their walls untouched, molten salts do not fuse into a glaze on them, and a dish lifted red-hot from the fire can be set down to cool without cracking as earthenware does. They also give nothing back to the liquid inside — no rust, no verdigris, no chalky scale from a poorly washed pot.\n\nLaboratory ware of such metal followed the mastery of clean, compact metalworking. Before vessels could be raised from solid platinum, alchemists worked with glazed clay, glass and platinum-lined dishes, putting up with crazed glaze and metal leached into a batch. Clean sheet that kept its shape under heat and corrosive liquids removed both faults.\n\nIn the town the [ref:buildings:alchemist_house|alchemist's house] beats vessels from refined [ref:products:platinum|platinum] after [ref:technologies:powder_metallurgy|powder metallurgy]. They serve the [ref:professions:alchemist|alchemist] alone, as bench ware rather than tableware: a supply of these dishes keeps corrosive charges pure and lasts so long that an alchemist's household gets through them slowly. Their value at the counter is therefore modest beside their usefulness on the bench — they are not cast in decorative moulds and carry no stones."
+msgstr "Платиновые сосуды — это мелкие чаши, тигли, выпарительные бассейны и колбы, выкованные из чистого платинового листа. Их достоинство практическое, а не нарядное: кипящая кислота, проедающая дыры в меди и окрашивающая железо, оставляет их стенки нетронутыми, расплавленные соли не спекаются на них в глазурь, а чаша, вынутая из огня добела и поставленная на холод, не трескается, как глиняная. Они также не отдают жидкости внутри ничего своего — ни ржавчины, ни медянки, ни меловой накипи от плохо промытого горшка.\n\nЛабораторная посуда из такого металла пришла вслед за освоением чистого, плотного листового металла. До того как сосуды стали отковывать из цельной платины, алхимики работали с глазурованной глиной, стеклом и выстланными платиной чашами, мирясь с трещинами глазури и металлом, переходящим в настой. Чистый лист, держащий форму под жаром и в едких жидкостях, устранял оба порока.\n\nВ городе [ref:buildings:alchemist_house|дом алхимика] выковывает сосуды из рафинированной [ref:products:platinum|платины] после [ref:technologies:powder_metallurgy|порошковой металлургии]. Они служат только [ref:professions:alchemist|алхимику] — как верстачная, а не столовая посуда: запас таких чаш защищает едкие смеси от примесей и служит настолько долго, что расходуется хозяйством алхимика крайне медленно. Поэтому и цена их на прилавке скромнее пользы на верстаке — их не льют в нарядные формы и не украшают камнями."
 
 msgctxt "resources.description"
 msgid "Porphyry is a hard igneous rock in which large crystals of feldspar float in a fine-grained ground, and the contrast between the two is what the eye reads: a purple-red or a wine-red body crossed by pale veins. It is a rock of the ancient intrusions, and it is quarried in the mountains of Egypt and in the highlands of Anatolia, where the same red stone comes to the surface in great blocks. The stone takes a polish that keeps the crystals standing in relief, so that a cut face shows the pattern as clearly as a mosaic.\n\nThe red porphyry of Egypt was worked under the Pharaohs and then, centuries later, was carried away by the Romans in quantity: the columns of porphyry that the emperors set up in their own city and in Constantinople were quarried in the Egyptian hills and shipped down the river and across the sea, and the building programmes of the late empire left whole shafts of it lying in the ruins. The Greek name porphyra, the purple, was given to it because that colour had belonged to the ruler, and the stone kept the name wherever it was set. Its fashion returned with the Renaissance and the Baroque, when the marble halls of Europe were given columns of red porphyry once more.\n\nIn the town porphyry is won from the [ref:improvements:quarry|quarry]. It comes to the [ref:buildings:jeweler_house|jeweler's house], where the [ref:professions:jeweler|jeweler] cuts it into small plates and rounds them into [ref:products:porphyry_jewelry|porphyry jewelry], the deep red stone that sets off a gold mount. The block is hard and the crystal brittle, so the cutter works it slowly with grit and never lets the wheel run free."
@@ -14264,6 +14348,26 @@ msgid "Planks"
 msgstr "Доски"
 
 msgctxt "resources.name"
+msgid "Platinum"
+msgstr "Платина"
+
+msgctxt "resources.name"
+msgid "Platinum Grains"
+msgstr "Платиновые зёрна"
+
+msgctxt "resources.name"
+msgid "Platinum Jewelry"
+msgstr "Платиновые украшения"
+
+msgctxt "resources.name"
+msgid "Platinum Placer"
+msgstr "Платиновая россыпь"
+
+msgctxt "resources.name"
+msgid "Platinum Vessels"
+msgstr "Платиновые сосуды"
+
+msgctxt "resources.name"
 msgid "Pomegranates"
 msgstr "Гранаты"
 
@@ -15804,6 +15908,10 @@ msgid "Unlocks recipes for making jewelry out of metals."
 msgstr "Открывает рецепты изготовления ювелирных изделий из металлов."
 
 msgctxt "technologies.description"
+msgid "Unlocks refining clean [ref:products:platinum|platinum] from [ref:products:platinum_grains|platinum grains] with [ref:products:aqua_regia|aqua regia] and [ref:products:sal_ammoniac|sal ammoniac] in the [ref:buildings:alchemist_house|alchemist's house] and the [ref:buildings:chemical_workshop|chemical workshop]. Also unlocks forged [ref:products:platinum_jewelry|platinum jewelry], [ref:products:platinum_vessels|platinum vessels], a fine-charge cementation recipe for [ref:products:brass|brass] and platinum [ref:products:coinage|coinage] at the [ref:buildings:mint|mint]."
+msgstr "Открывает рафинирование чистой [ref:products:platinum|платины] из [ref:products:platinum_grains|платиновых зёрен] с помощью [ref:products:aqua_regia|царской водки] и [ref:products:sal_ammoniac|нашатыря] в [ref:buildings:alchemist_house|доме алхимика] и [ref:buildings:chemical_workshop|химической мастерской]. Также открывает кованые [ref:products:platinum_jewelry|платиновые украшения], [ref:products:platinum_vessels|платиновые сосуды], рецепт цементации [ref:products:brass|латуни] из тонкого порошка и чеканку платиновых [ref:products:coinage|монет] на [ref:buildings:mint|монетном дворе]."
+
+msgctxt "technologies.description"
 msgid "Unlocks the School of Administration curriculum at the [ref:buildings:school|school]."
 msgstr "Открывает направление «Школа управления» в [ref:buildings:school|школе]."
 
@@ -15870,6 +15978,10 @@ msgstr "Открывает зубчатое колесо: шестерни, пе
 msgctxt "technologies.description"
 msgid "Unlocks the use of draft animals to turn millstones."
 msgstr "Открывает использование тягловых животных для вращения мельничных жерновов."
+
+msgctxt "technologies.description"
+msgid "Unlocks washing [ref:products:platinum_grains|platinum grains] with a [ref:improvements:mine|mine] on [ref:resources:platinum_placer|platinum placers] and unlocks sintering [ref:products:platinum_jewelry|platinum jewelry] in the [ref:buildings:jeweler_house|jeweler's house] with [ref:products:gold|gold], gold-copper alloy or [ref:products:copper|copper] as a binder."
+msgstr "Открывает промывку [ref:products:platinum_grains|платиновых зёрен] [ref:improvements:mine|шахтой] на [ref:resources:platinum_placer|платиновых россыпях] и спекание [ref:products:platinum_jewelry|платиновых украшений] в [ref:buildings:jeweler_house|доме ювелира] с использованием [ref:products:gold|золота], золото-медного сплава или [ref:products:copper|меди] в качестве связки."
 
 msgctxt "technologies.description"
 msgid "[ref:improvements:fishing_boats|Fishing boats]: +25% production.\nScouting: up to 7 tiles per area, up to 2 simultaneous expeditions, -30% distance surcharge on scouting cost, and +25% maximum map scroll distance from the city.\nAllows sea trade with coastal towns through [ref:improvements:harbor|harbors] without a road."
@@ -15958,6 +16070,10 @@ msgstr "Страница, вырезанная на дереве или отли
 msgctxt "technologies.flavor"
 msgid "A plow yoked to oxen made it possible to work heavy soils and raised yields."
 msgstr "Плуг, запряжённый волами, позволил обрабатывать тяжёлые почвы и поднял урожайность."
+
+msgctxt "technologies.flavor"
+msgid "A powder is not a heap of small ingots. Milled fine, dissolved and precipitated as a pure salt, then burnt down to sponge, metal can be pressed into a coherent cake and consolidated white-hot without ever being melted as a bulk liquid. Stronger acids distilled in glass vessels and hotter, steadier furnaces together made this route practical: they supplied both the pure salt and the clean refractory hearth on which sponge platinum compacts into malleable bar."
+msgstr "Порошок — это не груда маленьких слитков. Тонко размолотый, растворённый и осаждённый в виде чистой соли, а затем выжженный до губки, металл можно спрессовать в сплошной брусок и уплотнить при белом калении, ни разу не расплавив его как объёмную жидкость. Более сильные кислоты, перегнанные в стеклянных сосудах, и более горячие, ровные печи вместе сделали этот путь реальным: они дали и чистую соль, и чистый огнеупорный под, на котором платиновая губка слеживается в ковкий слиток."
 
 msgctxt "technologies.flavor"
 msgid "A protoscience of attempts to turn base metals into gold."
@@ -16238,6 +16354,10 @@ msgstr "Соль не делает мыло; она отделяет его. К�
 msgctxt "technologies.flavor"
 msgid "Silk became a valuable material for clothing and trade, opening new possibilities for crafts and the economy."
 msgstr "Шёлк стал ценным материалом для одежды и торговли, открывая новые возможности для ремесел и экономики."
+
+msgctxt "technologies.flavor"
+msgid "Some metals refuse to flow on an ordinary charcoal hearth and yet can still be welded solid. Where grains of native platinum could not be melted into a pool, smiths packed them into a bed of gold and blew air over the charcoal until the gold alone ran liquid between the grains, binding them as it cooled. Repeated hammering and gentle reheating squeezed the pores shut and drove the piece into one dense sheet. Pacific South American goldsmiths brought this grain-and-matrix welding to a high art long before crucible furnaces could touch pure platinum."
+msgstr "Некоторые металлы отказываются течь на обычном угольном горне, и всё же их можно спаять в сплошную массу. Там, где зёрна самородной платины нельзя было расплавить в лужу, мастера укладывали их в ложе из золота и нагнетали воздух на угли через трубку, пока золото одно не становилось жидким между зёрнами, связывая их при остывании. Многократная ковка и умеренный повторный нагрев заставляли поры смыкаться и сгоняли заготовку в единый плотный лист. Золотых дел мастера Тихоокеанской Южной Америки довели эту сварку зёрен в металлической матрице до высокого искусства задолго до того, как тигельные печи смогли взять чистую платину."
 
 msgctxt "technologies.flavor"
 msgid "Taming animals gave people a steady source of meat, milk and hides."
@@ -16756,6 +16876,10 @@ msgid "Potash"
 msgstr "Поташ"
 
 msgctxt "technologies.name"
+msgid "Powder Metallurgy"
+msgstr "Порошковая металлургия"
+
+msgctxt "technologies.name"
 msgid "Precision Instruments"
 msgstr "Точные инструменты"
 
@@ -16826,6 +16950,10 @@ msgstr "Кораблестроение"
 msgctxt "technologies.name"
 msgid "Silvered Glass"
 msgstr "Серебрение стекла"
+
+msgctxt "technologies.name"
+msgid "Sintering"
+msgstr "Спекание"
 
 msgctxt "technologies.name"
 msgid "Soap Making"

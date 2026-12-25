@@ -381,6 +381,16 @@
       "icon": "civil_service.png",
       "description": "Unlocks the School of Administration curriculum at the [ref:buildings:school|school].",
       "flavor": "A governor might leave his post before the next harvest. The people who kept the land registers, checked the accounts and drafted his orders often stayed to serve his successor. In Han China the Imperial Academy prepared students for careers in government."
+    },
+    {
+      "id": "sintering",
+      "name": "Sintering",
+      "era": "antiquity",
+      "science_cost": 4.0,
+      "prerequisites": [ [ "metallurgy", "jewelry" ] ],
+      "icon": "sintering.png",
+      "description": "Unlocks washing [ref:products:platinum_grains|platinum grains] with a [ref:improvements:mine|mine] on [ref:resources:platinum_placer|platinum placers] and unlocks sintering [ref:products:platinum_jewelry|platinum jewelry] in the [ref:buildings:jeweler_house|jeweler's house] with [ref:products:gold|gold], gold-copper alloy or [ref:products:copper|copper] as a binder.",
+      "flavor": "Some metals refuse to flow on an ordinary charcoal hearth and yet can still be welded solid. Where grains of native platinum could not be melted into a pool, smiths packed them into a bed of gold and blew air over the charcoal until the gold alone ran liquid between the grains, binding them as it cooled. Repeated hammering and gentle reheating squeezed the pores shut and drove the piece into one dense sheet. Pacific South American goldsmiths brought this grain-and-matrix welding to a high art long before crucible furnaces could touch pure platinum."
     }
   ]
 }

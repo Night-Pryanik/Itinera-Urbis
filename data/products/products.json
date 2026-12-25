@@ -697,6 +697,16 @@
       "category": "household_items",
       "unlock_tech": "candle_making",
       "icon": "wax_candles.png"
+    },
+    {
+      "id": "platinum_vessels",
+      "price": 130,
+      "name": "Platinum Vessels",
+      "description": "Platinum vessels are shallow dishes, crucibles, evaporating basins and flasks beaten out of clean platinum sheet. Their merit is practical rather than ornamental: boiling acid that eats holes through copper and stains iron leaves their walls untouched, molten salts do not fuse into a glaze on them, and a dish lifted red-hot from the fire can be set down to cool without cracking as earthenware does. They also give nothing back to the liquid inside — no rust, no verdigris, no chalky scale from a poorly washed pot.\n\nLaboratory ware of such metal followed the mastery of clean, compact metalworking. Before vessels could be raised from solid platinum, alchemists worked with glazed clay, glass and platinum-lined dishes, putting up with crazed glaze and metal leached into a batch. Clean sheet that kept its shape under heat and corrosive liquids removed both faults.\n\nIn the town the [ref:buildings:alchemist_house|alchemist's house] beats vessels from refined [ref:products:platinum|platinum] after [ref:technologies:powder_metallurgy|powder metallurgy]. They serve the [ref:professions:alchemist|alchemist] alone, as bench ware rather than tableware: a supply of these dishes keeps corrosive charges pure and lasts so long that an alchemist's household gets through them slowly. Their value at the counter is therefore modest beside their usefulness on the bench — they are not cast in decorative moulds and carry no stones.",
+      "type": "product",
+      "category": "household_items",
+      "unlock_tech": "powder_metallurgy",
+      "icon": "platinum_vessels.png"
     }
   ]
 }
