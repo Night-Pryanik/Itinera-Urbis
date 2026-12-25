@@ -339,8 +339,8 @@ func _run() -> void:
     var city_treasury_label = main_map.city_ui.get_node_or_null("TabBarPanel/TopFoodLabel/TreasuryLabel")
     check(city_treasury_label != null, "the treasury label in the city top bar was not found", state)
     if city_treasury_label != null:
-        check(city_treasury_label.text == "Treasury: %s %s" % [_money(str(city.treasury)), flow_text],
-                "the top bar must show \"Treasury: N %s\", got \"%s\""
+        check(city_treasury_label.text == "%d  %s" % [city.treasury, flow_text],
+                "the top bar must show \"N %s\" next to the coin icon, got \"%s\""
                         % [flow_text, city_treasury_label.text], state)
     # The treasury segment of the status bar keeps a width of its own; the strip spans
     # the whole top of the screen, so a long row does not spill onto the map.

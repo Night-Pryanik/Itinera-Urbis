@@ -207,6 +207,9 @@ msgstr "%d  +%s"
 msgid "%d  -%s"
 msgstr "%d  -%s"
 
+msgid "%d (free: %d)"
+msgstr "%d (свободных: %d)"
+
 msgid "%d / %.1f sec"
 msgstr "%d / %.1f сек"
 
@@ -1536,12 +1539,6 @@ msgstr "Еда не затронута"
 msgid "Food: %d [+%.1f%s / -%.1f%s]"
 msgstr "Еда: %d [+%.1f%s / -%.1f%s]"
 
-msgid "Food: %d [+%d%s / -%d%s]"
-msgstr "Еда: %d [+%d%s / -%d%s]"
-
-msgid "Food: 0"
-msgstr "Еда: 0"
-
 msgid "Forecast: one new teacher without writing sets. Each new school adds %s general capacity."
 msgstr "Прогноз: новый учитель без письменных наборов. Каждая школа дополнительно даёт %s ед. общего образования."
 
@@ -2361,14 +2358,8 @@ msgstr "Питание населения"
 msgid "Population: %d"
 msgstr "Население: %d"
 
-msgid "Population: %d (free: %d)"
-msgstr "Население: %d (свободных: %d)"
-
 msgid "Population: %d. Choose a specialization — the choice is permanent."
 msgstr "Население: %d. Выберите специализацию — выбор окончательный."
-
-msgid "Population: 1"
-msgstr "Население: 1"
 
 msgid "Postpone"
 msgstr "Отложить выбор"
@@ -3521,9 +3512,6 @@ msgstr "Торговля с городками"
 
 msgid "Treasury: %s"
 msgstr "Казна: %s"
-
-msgid "Treasury: %s %s"
-msgstr "Казна: %s %s"
 
 msgid "Treasury: 0"
 msgstr "Казна: 0"
@@ -15204,10 +15192,6 @@ msgid "The city is a place of learning second to none. The science of every buil
 msgstr "Город — средоточие учёности, какой нет ни у кого. Наука каждого здания и исследования города продвигаются ещё быстрее."
 
 msgctxt "specializations.description"
-msgid "The city's scholars reach a higher level of learning. The science of every building and the studies of the city advance faster still."
-msgstr "Учёные города достигают высшего уровня знаний. Наука каждого здания и исследования города продвигаются ещё быстрее."
-
-msgctxt "specializations.description"
 msgid "The city is a place of merchants. Towns pay more for the goods of the city and ask less for their own."
 msgstr "Город — место торговцев. Городки платят больше за товары города и просят меньше за свои."
 
@@ -15226,6 +15210,10 @@ msgstr "Город живёт за счёт земли. Каждое улучш�
 msgctxt "specializations.description"
 msgid "The city's perfume is asked for by name. It brings more, and the perfumers of the city make it faster."
 msgstr "Духи города спрашивают по имени. Они приносят больше, а парфюмеры города делают их быстрее."
+
+msgctxt "specializations.description"
+msgid "The city's scholars reach a higher level of learning. The science of every building and the studies of the city advance faster still."
+msgstr "Учёные города достигают высшего уровня знаний. Наука каждого здания и исследования города продвигаются ещё быстрее."
 
 msgctxt "specializations.description"
 msgid "The cloth clothes of the city are asked for by name. All clothes bring more, and its workshops produce them faster."

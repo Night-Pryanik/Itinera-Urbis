@@ -210,6 +210,9 @@ msgstr ""
 msgid "%d  -%s"
 msgstr ""
 
+msgid "%d (free: %d)"
+msgstr ""
+
 msgid "%d / %.1f sec"
 msgstr ""
 
@@ -1539,12 +1542,6 @@ msgstr ""
 msgid "Food: %d [+%.1f%s / -%.1f%s]"
 msgstr ""
 
-msgid "Food: %d [+%d%s / -%d%s]"
-msgstr ""
-
-msgid "Food: 0"
-msgstr ""
-
 msgid "Forecast: one new teacher without writing sets. Each new school adds %s general capacity."
 msgstr ""
 
@@ -2364,13 +2361,7 @@ msgstr ""
 msgid "Population: %d"
 msgstr ""
 
-msgid "Population: %d (free: %d)"
-msgstr ""
-
 msgid "Population: %d. Choose a specialization — the choice is permanent."
-msgstr ""
-
-msgid "Population: 1"
 msgstr ""
 
 msgid "Postpone"
@@ -3523,9 +3514,6 @@ msgid "Trade with towns"
 msgstr ""
 
 msgid "Treasury: %s"
-msgstr ""
-
-msgid "Treasury: %s %s"
 msgstr ""
 
 msgid "Treasury: 0"
@@ -15206,10 +15194,6 @@ msgid "The city is a place of learning second to none. The science of every buil
 msgstr ""
 
 msgctxt "specializations.description"
-msgid "The city's scholars reach a higher level of learning. The science of every building and the studies of the city advance faster still."
-msgstr ""
-
-msgctxt "specializations.description"
 msgid "The city is a place of merchants. Towns pay more for the goods of the city and ask less for their own."
 msgstr ""
 
@@ -15227,6 +15211,10 @@ msgstr ""
 
 msgctxt "specializations.description"
 msgid "The city's perfume is asked for by name. It brings more, and the perfumers of the city make it faster."
+msgstr ""
+
+msgctxt "specializations.description"
+msgid "The city's scholars reach a higher level of learning. The science of every building and the studies of the city advance faster still."
 msgstr ""
 
 msgctxt "specializations.description"
