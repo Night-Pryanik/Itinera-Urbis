@@ -105,17 +105,19 @@ func assign_worker(row: int = -1, col: int = -1) -> bool:
     emit_signal("assignment_changed")
     return true
 
-func remove_worker(row: int, col: int):
+func remove_worker(row: int, col: int) -> bool:
     var key = str(row) + "," + str(col)
-    if assigned_hexes.has(key):
-        assigned_hexes.erase(key)
-        # The mark of a profession is removed AUTOMATICALLY together with the removal of a worker
-        # (it was derived from the improvement, see assign_worker).
-        # We reset the timer of the consumption, so that on a repeated assignment
-        # the countdown starts from scratch, and not from the "remains" of the past shift.
-        consumption_timers.erase(key)
-        CityData.idle_population += 1
-        emit_signal("assignment_changed")
+    if not assigned_hexes.has(key):
+        return false
+    assigned_hexes.erase(key)
+    # The mark of a profession is removed AUTOMATICALLY together with the removal of a worker
+    # (it was derived from the improvement, see assign_worker).
+    # We reset the timer of the consumption, so that on a repeated assignment
+    # the countdown starts from scratch, and not from the "remains" of the past shift.
+    consumption_timers.erase(key)
+    CityData.idle_population += 1
+    emit_signal("assignment_changed")
+    return true
 
 func has_worker(row: int, col: int) -> bool:
     var key = str(row) + "," + str(col)
@@ -176,12 +178,21 @@ func get_building_id(b_index: int) -> String:
         return ""
     return str(CityData.city_built_buildings[b_index].get("id", ""))
 
-# The profession of a resident in an urban building (the field "profession" in
-# data/buildings.json). An empty string - the building has no profession.
+# The profession of a resident in an urban building. A legendary record can
+# override the building's declared profession; ordinary residents use that
+# declaration. An empty string means that the resident has no profession.
 func get_building_profession(b_index: int) -> String:
     var bld_id := get_building_id(b_index)
     if bld_id.is_empty():
         return ""
+    var main_map = get_tree().root.find_child("MainMap", true, false)
+    if main_map == null:
+        main_map = get_parent()
+    var tm = main_map.get_node_or_null("TownsfolkManager") if main_map else null
+    if tm and tm.has_townsfolk(b_index):
+        var resident_profession: String = tm.get_profession(b_index)
+        if not resident_profession.is_empty():
+            return resident_profession
     return GameData.get_profession_for_building(bld_id)
 
 # The consumption and the bonus of the profession of a resident in a building: the same mechanic as for a
@@ -193,7 +204,7 @@ func tick_building_consumption(b_index: int, delta: float) -> float:
     var bld_id := get_building_id(b_index)
     if bld_id.is_empty():
         return 1.0
-    var prof := GameData.get_profession_for_building(bld_id)
+    var prof := get_building_profession(b_index)
     if prof.is_empty():
         return 1.0
     return _tick_profession_consumption(prof, "b" + str(b_index), building_consumption_timers, delta, bld_id)
@@ -206,7 +217,7 @@ func get_building_production_bonus(b_index: int) -> float:
     var bld_id := get_building_id(b_index)
     if bld_id.is_empty():
         return 1.0
-    var prof := GameData.get_profession_for_building(bld_id)
+    var prof := get_building_profession(b_index)
     if prof.is_empty():
         return 1.0
     return 1.0 + _aggregate_production_bonus(GameData.get_profession_consumption(prof, bld_id))
@@ -654,9 +665,13 @@ func tick_city_consumption(delta: float) -> void:
     var all_source = GameData.profession_source_id("all")
     if cons_list.is_empty():
         return
+    # Legendary people consume through their own professional rule, but they are
+    # not part of total_population. The urban "all" headcount therefore subtracts
+    # only ordinary residents, avoiding a negative/double-counted population.
     var profession_counts := _merge_profession_counts(
-            count_workers_by_profession(), CityData.get_townsfolk_professions_count())
-    var working_buildings: Dictionary = CityData.get_working_buildings_count()
+            count_workers_by_profession(), CityData.get_townsfolk_professions_count(false))
+    var working_buildings: Dictionary = CityData.get_working_buildings_count(false)
+    var working_buildings_by_profession: Dictionary = CityData.get_working_buildings_profession_count(false)
     for entry in cons_list:
         var iv = float(entry.get("interval", 0))
         if iv <= 0:
@@ -682,7 +697,8 @@ func tick_city_consumption(delta: float) -> void:
         # How much needs to be written off per tick: amount is per one resident.
         # The citizens of a profession with its own rule for this resource are
         # excluded — that rule writes the resource off for them and grants the bonus.
-        var residents := _resident_consumer_count(dkey, profession_counts, working_buildings)
+        var residents := _resident_consumer_count(
+                dkey, profession_counts, working_buildings, working_buildings_by_profession)
         if residents <= 0:
             continue
         var amt = int(entry.get("amount", 0)) * residents
@@ -817,18 +833,34 @@ func _merge_profession_counts(improvement_workers: Dictionary, town_workers: Dic
 # dedicated professional rule for the same resource are subtracted so the resource is
 # written off only once: unrestricted rules subtract the full profession headcount, while
 # building-scoped rules subtract only citizens working in the listed buildings.
-func _resident_consumer_count(display_key: String, profession_counts: Dictionary, working_buildings: Dictionary = {}) -> int:
+func _resident_consumer_count(display_key: String, profession_counts: Dictionary,
+        working_buildings: Dictionary = {}, working_buildings_by_profession: Dictionary = {}) -> int:
     var count := CityData.total_population
     for prof_id in GameData.get_resource_consumer_professions(display_key):
         count -= int(profession_counts.get(str(prof_id), 0))
-    if not working_buildings.is_empty():
+    if not working_buildings_by_profession.is_empty():
+        var scoped := GameData.get_resource_consumer_building_professions(display_key)
+        for bld_id in scoped:
+            var counts = working_buildings_by_profession.get(bld_id, {})
+            if not (counts is Dictionary):
+                continue
+            for prof_id in (scoped[bld_id] as Dictionary):
+                count -= int(counts.get(str(prof_id), 0))
+    elif not working_buildings.is_empty():
         for bld_id in GameData.get_resource_consumer_buildings(display_key):
             count -= int(working_buildings.get(str(bld_id), 0))
     return maxi(count, 0)
 
 # Active working copies of buildings in `buildings` whose assigned profession is prof_id.
-func _scoped_building_consumer_count(prof_id: String, buildings: Array, working_buildings: Dictionary) -> int:
+func _scoped_building_consumer_count(prof_id: String, buildings: Array,
+        working_buildings: Dictionary, working_buildings_by_profession: Dictionary = {}) -> int:
     var total := 0
+    if not working_buildings_by_profession.is_empty():
+        for bld_id in buildings:
+            var counts = working_buildings_by_profession.get(str(bld_id), {})
+            if counts is Dictionary:
+                total += int(counts.get(prof_id, 0))
+        return total
     for bld_id in buildings:
         var bid := str(bld_id)
         if GameData.get_profession_for_building(bid) != prof_id:
@@ -854,7 +886,15 @@ func get_planned_consumption_map(include_production_inputs: bool = true) -> Dict
     var workers: Dictionary = count_workers_by_profession()
     var town_workers: Dictionary = CityData.get_townsfolk_professions_count()
     var working_buildings: Dictionary = CityData.get_working_buildings_count()
+    var working_buildings_by_profession: Dictionary = CityData.get_working_buildings_profession_count()
     var profession_counts := _merge_profession_counts(workers, town_workers)
+    # The professional rows include legendary people. The pseudo-profession
+    # "all" starts from ordinary population only, so its subtraction must use
+    # the matching ordinary counts rather than subtracting a non-resident.
+    var population_town_workers: Dictionary = CityData.get_townsfolk_professions_count(false)
+    var population_working_buildings: Dictionary = CityData.get_working_buildings_count(false)
+    var population_working_buildings_by_profession: Dictionary = CityData.get_working_buildings_profession_count(false)
+    var population_profession_counts := _merge_profession_counts(workers, population_town_workers)
     for prof_id in profession_counts:
         if prof_id == "all":
             continue
@@ -862,10 +902,12 @@ func get_planned_consumption_map(include_production_inputs: bool = true) -> Dict
     for prof_id in town_workers:
         if prof_id == "all":
             continue
-        _record_scoped_profession_planned(result, str(prof_id), working_buildings)
+        _record_scoped_profession_planned(
+                result, str(prof_id), working_buildings, working_buildings_by_profession)
     if CityData.total_population > 0:
         _record_profession_planned(result, "all", CityData.total_population, true,
-                profession_counts, working_buildings)
+                population_profession_counts, population_working_buildings,
+                population_working_buildings_by_profession)
     if not include_production_inputs:
         _planned_prod_cache_valid = false
         return result
@@ -954,17 +996,24 @@ func get_population_consumption_map() -> Dictionary:
     # The professional consumption of the urban buildings (the field "profession").
     var town_workers = CityData.get_townsfolk_professions_count()
     var working_buildings: Dictionary = CityData.get_working_buildings_count()
+    var working_buildings_by_profession: Dictionary = CityData.get_working_buildings_profession_count()
     for prof_id in town_workers:
         if prof_id == "all":
             continue
         _record_population_row(result, str(prof_id), int(town_workers[prof_id]), false)
-        _record_scoped_population_rows(result, str(prof_id), working_buildings)
+        _record_scoped_population_rows(
+                result, str(prof_id), working_buildings, working_buildings_by_profession)
     # The pseudo-profession "all" - always, as long as there is a population. Each of
-    # its rules loses the citizens covered by a dedicated rule for the same resource,
-    # so the two rules do not spend it twice.
+    # its rules loses the ordinary citizens covered by a dedicated rule for the same
+    # resource. Legendary people have their own professional rows and are not in
+    # total_population, so they must not be subtracted from this headcount.
+    var population_town_workers: Dictionary = CityData.get_townsfolk_professions_count(false)
+    var population_working_buildings: Dictionary = CityData.get_working_buildings_count(false)
+    var population_working_buildings_by_profession: Dictionary = CityData.get_working_buildings_profession_count(false)
     if CityData.total_population > 0:
         _record_population_row(result, "all", CityData.total_population, true,
-                _merge_profession_counts(workers, town_workers), working_buildings)
+                _merge_profession_counts(workers, population_town_workers), population_working_buildings,
+                population_working_buildings_by_profession)
     # We count the totals for each row.
     for display_key in result:
         _finalize_population_row(result, display_key)
@@ -1006,25 +1055,30 @@ func is_resource_obtainable(row: Dictionary, planned: Variant = null) -> bool:
 # Adds/complements a row of the card by the profession prof_id with count
 # consumers. The same profession can come from two sources
 # (the workers on the map and the residents in the buildings) - their amounts add up.
-func _record_population_row(result: Dictionary, prof_id: String, count: int, is_population: bool, profession_counts: Dictionary = {}, working_buildings: Dictionary = {}) -> void:
+func _record_population_row(result: Dictionary, prof_id: String, count: int, is_population: bool,
+        profession_counts: Dictionary = {}, working_buildings: Dictionary = {},
+        working_buildings_by_profession: Dictionary = {}) -> void:
     if count <= 0:
         return
     var source_id: String = GameData.profession_source_id(prof_id)
     for entry in GameData.get_profession_consumption(prof_id):
         var consumer_count := count
         if is_population:
-            consumer_count = _resident_consumer_count(_entry_display_key(entry), profession_counts, working_buildings)
+            consumer_count = _resident_consumer_count(_entry_display_key(entry), profession_counts,
+                    working_buildings, working_buildings_by_profession)
         _append_population_entry(result, source_id, entry, consumer_count, is_population)
 
 # Adds building-scoped consumption rules of prof_id, scaled only by active working
 # copies of the buildings named in each rule's "buildings" field.
-func _record_scoped_population_rows(result: Dictionary, prof_id: String, working_buildings: Dictionary) -> void:
-    if working_buildings.is_empty():
+func _record_scoped_population_rows(result: Dictionary, prof_id: String, working_buildings: Dictionary,
+        working_buildings_by_profession: Dictionary = {}) -> void:
+    if working_buildings.is_empty() and working_buildings_by_profession.is_empty():
         return
     var source_id: String = GameData.profession_source_id(prof_id)
     for entry in GameData.get_profession_building_scoped_consumption(prof_id):
         var scoped: Array = entry.get("buildings", [])
-        var consumer_count := _scoped_building_consumer_count(prof_id, scoped, working_buildings)
+        var consumer_count := _scoped_building_consumer_count(
+                prof_id, scoped, working_buildings, working_buildings_by_profession)
         _append_population_entry(result, source_id, entry, consumer_count, false)
 
 func _append_population_entry(result: Dictionary, source_id: String, entry: Dictionary, consumer_count: int, is_population: bool) -> void:
@@ -1263,9 +1317,10 @@ func _planned_seigniorage_per_sec() -> float:
         var prof_multiplier := 1.0
         if wm != null and not CityData.are_all_slots_empty(i):
             prof_multiplier = wm.get_building_production_bonus(i)
-        var output_multiplier: float = prof_multiplier \
+        var output_multiplier: float = prof_multiplier * tm.get_efficiency_multiplier(i) \
                 * CityData.get_specialization_multiplier(CityData.SPEC_BUILDING_PRODUCTION) \
-                * CityData.get_building_production_multiplier(str(bld.get("id", "")), city_water)
+                * CityData.get_building_production_multiplier(str(bld.get("id", "")), city_water,
+                        tm.get_profession(i))
         for recipe_id in bld.get("slots", []):
             var recipe: Dictionary = CityData.get_craft_by_id(str(recipe_id))
             if recipe.is_empty():
@@ -1463,23 +1518,28 @@ func _fill_consumption_income(result: Dictionary) -> void:
 # consumers into the result. For the pseudo-profession "all" count = the population of the city and
 # is_population = true (the tooltip shows "(N persons)"); each of its rules is then
 # reduced by the citizens of the professions with a dedicated rule for the same resource.
-func _record_profession_planned(result: Dictionary, prof_id: String, count: int, is_population: bool, profession_counts: Dictionary = {}, working_buildings: Dictionary = {}):
+func _record_profession_planned(result: Dictionary, prof_id: String, count: int, is_population: bool,
+        profession_counts: Dictionary = {}, working_buildings: Dictionary = {},
+        working_buildings_by_profession: Dictionary = {}):
     if count <= 0:
         return
     var source_id: String = GameData.profession_source_id(prof_id)
     for entry in GameData.get_profession_consumption(prof_id):
         var consumer_count := count
         if is_population:
-            consumer_count = _resident_consumer_count(_entry_display_key(entry), profession_counts, working_buildings)
+            consumer_count = _resident_consumer_count(_entry_display_key(entry), profession_counts,
+                    working_buildings, working_buildings_by_profession)
         _append_planned_consumption_entry(result, source_id, entry, consumer_count, is_population)
 
-func _record_scoped_profession_planned(result: Dictionary, prof_id: String, working_buildings: Dictionary) -> void:
-    if working_buildings.is_empty():
+func _record_scoped_profession_planned(result: Dictionary, prof_id: String, working_buildings: Dictionary,
+        working_buildings_by_profession: Dictionary = {}) -> void:
+    if working_buildings.is_empty() and working_buildings_by_profession.is_empty():
         return
     var source_id: String = GameData.profession_source_id(prof_id)
     for entry in GameData.get_profession_building_scoped_consumption(prof_id):
         var scoped: Array = entry.get("buildings", [])
-        var consumer_count := _scoped_building_consumer_count(prof_id, scoped, working_buildings)
+        var consumer_count := _scoped_building_consumer_count(
+                prof_id, scoped, working_buildings, working_buildings_by_profession)
         _append_planned_consumption_entry(result, source_id, entry, consumer_count, false)
 
 func _append_planned_consumption_entry(result: Dictionary, source_id: String, entry: Dictionary, consumer_count: int, is_population: bool) -> void:

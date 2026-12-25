@@ -600,12 +600,17 @@ func _on_city_data_updated():
             _show_treasury_tooltip(get_viewport().get_mouse_position(), true)
 
 func _on_assignment_changed():
-    # An assignment only lights the icon of the improvement up or down: the map itself does
-    # not change, so only the light state layer is re-recorded.
+    # Map workers and building residents draw from the same idle pool. Refresh
+    # the population readout as well as the improvement icon when either kind
+    # of assignment changes.
+    _update_population_hud()
     improvement_state_layer.queue_redraw()
     if city_ui.visible:
         city_ui.refresh_light()
 
 func _on_townsfolk_assignment_changed():
+    # Assigning or replacing a resident changes the idle pool without changing
+    # total_population, so the population signal alone cannot refresh the bar.
+    _update_population_hud()
     if city_ui.visible:
         city_ui.refresh_light()

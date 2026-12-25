@@ -199,6 +199,7 @@ const IDENT_COLLECTIONS := [
     {"field": "roads", "kind": "road"},
     {"field": "challenges", "kind": "challenge"},
     {"field": "specializations", "kind": "specialization"},
+    {"field": "legendary_persons", "kind": "legendary_person"},
     {"field": "climate_zones", "kind": "climate_zone"},
     {"field": "craft_extras", "kind": "craft_extra"},
     {"field": "craft_extra_kinds", "kind": "craft_extra_kind"},
@@ -296,6 +297,7 @@ const OWNER_KINDS := {
     "covers": "cover",
     "climate_zones": "climate_zone",
     "improvements": "improvement",
+    "legendary_persons": "legendary_person",
 }
 
 # The id maps of the model, by the registry of their keys.
@@ -855,6 +857,7 @@ const BLACKLIST_COLLECTIONS := [
     "challenges",
     "fame_groups",
     "consumption",
+    "legendary_persons",
 ]
 const BLACKLIST_FIELDS := {
     "resources": BLACKLIST_ENTRY,
@@ -876,6 +879,7 @@ const BLACKLIST_FIELDS := {
     "challenges": BLACKLIST_ENTRY,
     "fame_groups": BLACKLIST_ENTRY,
     "consumption": BLACKLIST_ENTRY,
+    "legendary_persons": BLACKLIST_ENTRY,
 }
 
 # The condition that keeps a specialization unavailable (data/specializations.json). One record is
@@ -972,6 +976,25 @@ const SPECIALIZATION_CONFIG_FIELDS := {
     "thresholds": {"array": LEAF},
 }
 
+const LEGENDARY_PERSON_FIELDS := {
+    "id": LEAF,
+    "name": LEAF,
+    "description": LEAF,
+    "icon": LEAF,
+    "profession": LEAF,
+    "buildings": {"array": LEAF},
+    "unlock": {"any": [
+        {"array": SPECIALIZATION_CONDITION_FIELDS},
+        SPECIALIZATION_CONDITION_FIELDS,
+    ]},
+    "efficiency_multiplier": LEAF,
+    "counts_as_population": LEAF,
+    "immortal": LEAF,
+    "automatic_assignment": LEAF,
+    "replace_worker": LEAF,
+    "reassignable": LEAF,
+}
+
 const MESSAGE_FIELDS := {
     "id": LEAF,
     "text": LEAF,
@@ -1006,6 +1029,7 @@ const BLACKLIST_KINDS := {
     "challenges": "challenge",
     "fame_groups": "fame_group",
     "consumption": "consumption_rule",
+    "legendary_persons": "legendary_person",
 }
 
 # The root of data/*.json: every top-level key of every file, merged into one tree. A key outside
@@ -1035,6 +1059,7 @@ const SCHEMA := {
     "map_config": MAP_CONFIG_FIELDS,
     "game_balance": {"blocks": GAME_BALANCE_BLOCKS},
     "specializations": {"array": SPECIALIZATION_FIELDS},
+    "legendary_persons": {"array": LEGENDARY_PERSON_FIELDS},
     "challenges": {"array": CHALLENGE_FIELDS},
     "fame_groups": {"array": FAME_GROUP_FIELDS},
     "messages": {"array": MESSAGE_FIELDS},
@@ -1057,7 +1082,7 @@ const ENTITIES := [
     "building", "product", "improvement", "technology", "profession", "concept",
     "category", "group", "recipe", "road", "terrain", "terrain_family", "cover", "climate_zone", "era",
     "quality_level", "priority_option", "special_action", "consumption_rule",
-    "craft_extra", "craft_extra_kind", "specialization",
+    "craft_extra", "craft_extra_kind", "specialization", "legendary_person",
     "challenge", "fame_group", "trigger", "condition", "modifier_block",
 ]
 
@@ -1178,6 +1203,10 @@ static func entity_forms(kind: String, fallback: String = "product") -> Dictiona
             return {"title": TranslationServer.translate("Specialization", "validator_entity_title_specialization"),
                 "ref": TranslationServer.translate("this specialization", "validator_entity_ref_specialization"),
                 "source": TranslationServer.translate("specialization", "validator_entity_source_specialization")}
+        "legendary_person":
+            return {"title": TranslationServer.translate("Legendary person", "validator_entity_title_legendary_person"),
+                "ref": TranslationServer.translate("this legendary person", "validator_entity_ref_legendary_person"),
+                "source": TranslationServer.translate("legendary person", "validator_entity_source_legendary_person")}
         "challenge":
             return {"title": TranslationServer.translate("Challenge", "validator_entity_title_challenge"),
                 "ref": TranslationServer.translate("this challenge", "validator_entity_ref_challenge"),
@@ -1273,6 +1302,10 @@ static func check_title(kind: String) -> String:
             return TranslationServer.translate("Specialization waits for a nonexistent challenge")
         "specialization_technology":
             return TranslationServer.translate("Specialization waits for a nonexistent technology")
+        "specialization_building":
+            return TranslationServer.translate("Specialization waits for a nonexistent building")
+        "legendary_person_reference":
+            return TranslationServer.translate("Legendary person references a nonexistent entity")
         "recipe_challenge":
             return TranslationServer.translate("Recipe waits for a nonexistent challenge")
         "specialization_product":
@@ -1356,6 +1389,7 @@ const SOURCE_COLLECTIONS := {
     # A prestige branch is owned by the specialization that waits for the fame of a good, and an era
     # task by the challenge record that declares it: both are the source of a problem now.
     "specialization": "specializations",
+    "legendary_person": "legendary_persons",
     "challenge": "challenges",
 }
 
@@ -1395,6 +1429,8 @@ const CHECK_ORDER := [
     "brand_ungranted",
     "specialization_challenge",
     "specialization_technology",
+    "specialization_building",
+    "legendary_person_reference",
     "recipe_challenge",
     "specialization_product",
     "specialization_group",
@@ -1487,6 +1523,9 @@ func validate(gd: Object) -> Array:
             buildings, blacklisted_buildings, blacklisted_resources, problems)
     _validate_technologies(technologies, problems)
     _validate_tech_modifiers(gd.modifiers, technologies, problems)
+    var legendary_person_records = gd.get("legendary_persons")
+    if not (legendary_person_records is Array):
+        legendary_person_records = []
     _validate_authored_links({
         "resources": raw_resources,
         "products": products,
@@ -1494,9 +1533,13 @@ func validate(gd: Object) -> Array:
         "buildings": buildings,
         "improvements": improvements,
         "professions": professions,
+        "legendary_persons": _index_by_id(legendary_person_records),
     }, blacklisted, gd.get("game_concepts") if gd.get("game_concepts") is Array else [], problems)
     _validate_specializations(gd.specializations, improvements, all_resources, product_groups,
-            challenge_ids, removed_challenge_ids, technologies, problems)
+            challenge_ids, removed_challenge_ids, technologies, buildings, blacklisted_buildings, problems)
+    _validate_legendary_persons(legendary_person_records, professions, buildings,
+            technologies, _index_by_id(gd.specializations), improvements, all_resources,
+            challenge_ids, removed_challenge_ids, blacklisted_buildings, problems)
     _validate_fame(all_resources, _quality_levels(gd), _index_by_id(gd.specializations),
             challenges, _known_challenge_conditions(), product_groups, fame_groups, problems)
     _validate_roads(gd.roads, technologies, problems)
@@ -2780,6 +2823,8 @@ func _source_kind_of(collection: String) -> String:
             return "improvement"
         "professions":
             return "profession"
+        "legendary_persons":
+            return "legendary_person"
         "concept":
             return "concept"
     return "product"
@@ -2792,7 +2837,8 @@ func _source_kind_of(collection: String) -> String:
 # the bonus acts on nothing), so the author has to hear about it here.
 func _validate_specializations(specializations: Array, improvements: Dictionary,
         products: Dictionary, groups: Dictionary, challenge_ids: Dictionary,
-        removed_challenge_ids: Dictionary, technologies: Dictionary, problems: Array) -> void:
+        removed_challenge_ids: Dictionary, technologies: Dictionary, buildings: Dictionary,
+        removed_buildings: Dictionary, problems: Array) -> void:
     var by_id := {}
     for spec in specializations:
         if spec is Dictionary and not str(spec.get("id", "")).is_empty():
@@ -2805,12 +2851,20 @@ func _validate_specializations(specializations: Array, improvements: Dictionary,
                 _add(problems, "specialization_prerequisite", "specialization", required,
                         "specialization", name, spec_id, "prerequisites")
         for condition in _unlock_conditions(spec):
+            if not (condition is Dictionary):
+                continue
             if str(condition.get("type", "")) == "technology":
                 # A branch that waits for a technology must name one that exists: a typo here
                 # leaves the branch closed forever, and the player is never told why.
                 var tech_id := str(condition.get("id", ""))
                 if not technologies.has(tech_id):
                     _add(problems, "specialization_technology", "technology", tech_id,
+                            "specialization", name, spec_id, "unlock")
+                continue
+            if str(condition.get("type", "")) == "building":
+                var building_id := str(condition.get("id", ""))
+                if not buildings.has(building_id) and not removed_buildings.has(building_id):
+                    _add(problems, "specialization_building", "building", building_id,
                             "specialization", name, spec_id, "unlock")
                 continue
             if str(condition.get("type", "")) != "challenge":
@@ -2846,6 +2900,62 @@ func _validate_specializations(specializations: Array, improvements: Dictionary,
                         _add(problems, "specialization_product", "product", key,
                                 "specialization", name, spec_id, "bonuses",
                                 _at_sign_hint(key, products, groups))
+
+
+# Legendary people use the same references as other data records. A missing
+# target makes the person impossible to assign, so report it at the person's
+# own declaration rather than attributing the error to a recipe or branch.
+func _validate_legendary_persons(persons: Array, professions: Dictionary, buildings: Dictionary,
+        technologies: Dictionary, specializations: Dictionary, improvements: Dictionary,
+        all_resources: Dictionary, challenge_ids: Dictionary, removed_challenge_ids: Dictionary,
+        removed_buildings: Dictionary, problems: Array) -> void:
+    if not (persons is Array):
+        return
+    for person in persons:
+        if not (person is Dictionary):
+            continue
+        var person_id := str(person.get("id", ""))
+        if person_id.is_empty():
+            continue
+        var name := _entity_name(person, person_id)
+        var profession_id := str(person.get("profession", ""))
+        if not profession_id.is_empty() and not professions.has(profession_id):
+            _add(problems, "legendary_person_reference", "profession", profession_id,
+                    "legendary_person", name, person_id, "profession")
+        for building_id in _as_string_list(person.get("buildings", [])):
+            if not buildings.has(building_id) and not removed_buildings.has(building_id):
+                _add(problems, "legendary_person_reference", "building", building_id,
+                        "legendary_person", name, person_id, "buildings")
+        for condition in _unlock_conditions(person):
+            if not (condition is Dictionary):
+                continue
+            var condition_id := str(condition.get("id", ""))
+            var condition_type := str(condition.get("type", ""))
+            var missing := false
+            var target_kind := ""
+            match condition_type:
+                "technology":
+                    missing = not technologies.has(condition_id)
+                    target_kind = "technology"
+                "building":
+                    missing = not buildings.has(condition_id) and not removed_buildings.has(condition_id)
+                    target_kind = "building"
+                "improvement":
+                    missing = not improvements.has(condition_id)
+                    target_kind = "improvement"
+                "specialization":
+                    missing = not specializations.has(condition_id)
+                    target_kind = "specialization"
+                "storage":
+                    missing = not all_resources.has(condition_id)
+                    target_kind = "product"
+                "challenge":
+                    if not challenge_ids.has(condition_id) and not removed_challenge_ids.has(condition_id):
+                        _add(problems, "legendary_person_reference", "challenge", condition_id,
+                                "legendary_person", name, person_id, "unlock")
+            if missing:
+                _add(problems, "legendary_person_reference", target_kind, condition_id,
+                        "legendary_person", name, person_id, "unlock")
 
 
 # The "unlock" of a branch as a list, whether the author wrote one condition or a list of them.

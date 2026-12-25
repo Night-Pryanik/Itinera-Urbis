@@ -108,15 +108,17 @@
       ]
     },
     {
-      // The third step of the science branch. TEMPORARY: Chemistry is a Renaissance
-      // placeholder until Early Modern technologies are available; replace this unlock
-      // with the appropriate Early Modern technology when that part of the tree exists.
+      // The third step of the science branch requires Chemistry and a completed
+      // Academy. Both unlock conditions must hold before this branch can be claimed.
       "id": "higher_science",
       "name": "Higher Science",
       "description": "The city's scholars reach a higher level of learning. The science of every building and the studies of the city advance faster still.",
       "icon": "open_book.png",
       "prerequisites": [ [ "advanced_science" ] ],
-      "unlock": { "type": "technology", "id": "chemistry" },
+      "unlock": [
+        { "type": "technology", "id": "chemistry" },
+        { "type": "building", "id": "academy" }
+      ],
       "bonuses": [
         { "type": "research_speed", "value": 0.10 }
       ]

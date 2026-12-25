@@ -64,6 +64,7 @@ var game_balance: Dictionary = {} # the game balance (data/game_balance.json)
 # SPECIALIZATIONS OF THE CITY").
 var specializations: Array = []
 var specialization_config: Dictionary = {}
+var legendary_persons: Array = []
 # The challenges of the era (data/challenges.json): the one-off tasks whose condition is checked in
 # the code (see ChallengeManager).
 var challenges: Array = []
@@ -264,6 +265,7 @@ func _assign_from(loader) -> void:
     game_balance = loader.game_balance
     specializations = loader.specializations
     specialization_config = loader.specialization_config
+    legendary_persons = loader.legendary_persons
     challenges = loader.challenges
     fame_groups = loader.fame_groups
     message_types = loader.message_types
@@ -1809,6 +1811,42 @@ func get_improvement_maintenance_cost(imp_id: String) -> float:
         return 0.0
     return maxf(0.0, float(improvements.get(imp_id, {}).get("maintenance_cost", 0.0)))
 
+# Legendary people are data records, not scholar-specific branches in the manager.
+func get_legendary_person(person_id: String) -> Dictionary:
+    if person_id.is_empty():
+        return {}
+    for person in legendary_persons:
+        if person is Dictionary and str(person.get("id", "")) == person_id:
+            return person
+    return {}
+
+func get_legendary_person_buildings(person: Dictionary) -> Array:
+    var raw = person.get("buildings", [])
+    if raw is String:
+        return [raw] if not str(raw).is_empty() else []
+    return raw if raw is Array else []
+
+func get_legendary_person_for_building(building_id: String) -> Dictionary:
+    for person in legendary_persons:
+        if person is Dictionary and building_id in get_legendary_person_buildings(person):
+            return person
+    return {}
+
+func get_legendary_person_for_profession(profession_id: String) -> Dictionary:
+    if profession_id.is_empty():
+        return {}
+    for person in legendary_persons:
+        if person is Dictionary and str(person.get("profession", "")) == profession_id:
+            return person
+    return {}
+
+func get_legendary_person_for_building_and_profession(building_id: String, profession_id: String) -> Dictionary:
+    for person in legendary_persons:
+        if person is Dictionary and building_id in get_legendary_person_buildings(person) \
+                and str(person.get("profession", "")) == profession_id:
+            return person
+    return {}
+
 # Returns the profession of the citizen working in the building (the "profession" field in
 # data/buildings.json). Empty — the building has no profession: it works by the general
 # slot model, without the expense of supplies and without a bonus (see docs.md,
@@ -2370,6 +2408,21 @@ func get_resource_consumer_professions(display_key: String) -> Array:
 # other buildings still take part in an "all" rule for that resource.
 func get_resource_consumer_buildings(display_key: String) -> Array:
     var result: Array = []
+    var scoped := get_resource_consumer_building_professions(display_key)
+    var unrestricted := get_resource_consumer_professions(display_key)
+    for bid in scoped:
+        var bprof := get_profession_for_building(str(bid))
+        if bprof.is_empty() or bprof == "all" or unrestricted.has(bprof):
+            continue
+        if (scoped[bid] as Dictionary).has(bprof):
+            result.append(str(bid))
+    return result
+
+# Building ids and the professions covered by their building-scoped rules for one
+# resource. The profession dimension matters when a legendary resident works in a
+# building whose default profession is different.
+func get_resource_consumer_building_professions(display_key: String) -> Dictionary:
+    var result: Dictionary = {}
     if display_key.is_empty():
         return result
     var valid: bool
@@ -2390,14 +2443,21 @@ func get_resource_consumer_buildings(display_key: String) -> Array:
         var scoped := _rule_buildings(rule)
         if scoped.is_empty():
             continue
-        var rule_profs: Array = rule.get("profession", [])
-        for raw_bid in scoped:
-            var bid := str(raw_bid)
-            var bprof := get_profession_for_building(bid)
-            if bprof.is_empty() or bprof == "all" or unrestricted.has(bprof):
+        var rule_profs = rule.get("profession", [])
+        if not (rule_profs is Array):
+            continue
+        for raw_prof in rule_profs:
+            var prof_id := str(raw_prof)
+            if prof_id.is_empty() or prof_id == "all" or unrestricted.has(prof_id):
                 continue
-            if rule_profs.has(bprof) and not result.has(bid):
-                result.append(bid)
+            for raw_bid in scoped:
+                var bid := str(raw_bid)
+                if bid.is_empty():
+                    continue
+                if not result.has(bid):
+                    result[bid] = {}
+                var covered_professions: Dictionary = result[bid]
+                covered_professions[prof_id] = true
     return result
 
 # Returns the array of the consumption records for a profession. When building_id is

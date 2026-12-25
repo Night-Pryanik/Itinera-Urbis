@@ -412,7 +412,11 @@ func _refresh():
         var toggle_btn = Button.new()
         toggle_btn.custom_minimum_size = Vector2(28, 28)
         toggle_btn.expand_icon = true
-        if has_worker:
+        var legendary_resident = tm and tm.has_method("is_legendary") and tm.is_legendary(b_index)
+        if legendary_resident:
+            toggle_btn.disabled = true
+            toggle_btn.tooltip_text = tr("Legendary people cannot be paused")
+        elif has_worker:
             toggle_btn.icon = _get_toggle_icon("pause")
             toggle_btn.tooltip_text = tr("Pause")
             toggle_btn.pressed.connect(_on_toggle_pressed.bind(b_index, false))
@@ -605,21 +609,68 @@ func _refresh():
 # page of the profession in the encyclopedia.
 func _fill_profession_section() -> void:
     _clear_profession_section()
-    var prof_id := GameData.get_profession_for_building(building_id)
-    if prof_id == "" or not GameData.professions.has(prof_id):
-        return
-    var row = HBoxContainer.new()
-    row.add_theme_constant_override("separation", 4)
-    row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    var prefix = Label.new()
-    prefix.text = tr("Profession:")
-    prefix.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
-    prefix.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    row.add_child(prefix)
-    row.add_child(ui_helpers.make_profession_link(prof_id,
-            func(p: String): profession_link_clicked.emit(p)))
-    profession_box.add_child(row)
-    profession_box.visible = true
+    var main_map = get_tree().root.find_child("MainMap", true, false)
+    var tm = main_map.get_node("TownsfolkManager") if main_map else null
+    var indices: Array = []
+    for idx in range(CityData.city_built_buildings.size()):
+        if CityData.city_built_buildings[idx].get("id", "") == building_id:
+            indices.append(idx)
+    var professions := _professions_for_indices(tm, indices)
+    for prof_id in professions:
+        if not GameData.professions.has(prof_id):
+            continue
+        var row = HBoxContainer.new()
+        row.add_theme_constant_override("separation", 4)
+        row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        var prefix = Label.new()
+        prefix.text = tr("Profession:")
+        prefix.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
+        prefix.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        row.add_child(prefix)
+        row.add_child(ui_helpers.make_profession_link(prof_id,
+                func(p: String): profession_link_clicked.emit(p)))
+        profession_box.add_child(row)
+    profession_box.visible = profession_box.get_child_count() > 0
+
+
+# The professions actually held by the residents of this building type. If
+# several copies have different residents, show every distinct profession rather
+# than attributing all of them to the building's default trade. With no resident,
+# retain the type-level preview used before construction.
+func _professions_for_indices(tm, indices: Array) -> Array:
+    var result: Array = []
+    var default_profession := GameData.get_profession_for_building(building_id)
+    for idx in indices:
+        if tm == null or not tm.has_townsfolk(idx):
+            continue
+        var prof_id: String = tm.get_profession(idx)
+        if prof_id.is_empty():
+            prof_id = default_profession
+        if not prof_id.is_empty() and not result.has(prof_id):
+            result.append(prof_id)
+    if result.is_empty() and not default_profession.is_empty():
+        result.append(default_profession)
+    return result
+
+
+# Working residents grouped by their actual profession. The count is the number
+# of buildings sharing that profession, which is exactly the multiplier expected
+# by ConsumptionUi. If nobody is working, keep the default per-building preview.
+func _working_consumption_groups(tm, indices: Array) -> Dictionary:
+    var result: Dictionary = {}
+    var default_profession := GameData.get_profession_for_building(building_id)
+    for idx in indices:
+        if tm == null or not tm.has_townsfolk(idx) or CityData.are_all_slots_empty(idx):
+            continue
+        var prof_id: String = tm.get_profession(idx)
+        if prof_id.is_empty():
+            prof_id = default_profession
+        if prof_id.is_empty():
+            continue
+        result[prof_id] = int(result.get(prof_id, 0)) + 1
+    if result.is_empty() and not default_profession.is_empty():
+        result[default_profession] = 0
+    return result
 
 # Clears the profession row and hides the section: for a building without a
 # profession there is nothing to show.
@@ -643,9 +694,14 @@ func _clear_profession_section() -> void:
 # width of the panel together with the slots and the popups.
 func _fill_consumption_section(tm, indices: Array) -> float:
     _clear_consumption_section()
-    var rows = ConsumptionUi.build_rows_for_building(
-        building_id, _count_working_buildings(tm, indices))
-    if rows.is_empty():
+    var groups := _working_consumption_groups(tm, indices)
+    var display_groups: Array = []
+    for prof_id in groups:
+        var rows = ConsumptionUi.build_rows_for_building(
+                building_id, int(groups[prof_id]), str(prof_id))
+        if not rows.is_empty():
+            display_groups.append({"profession": str(prof_id), "rows": rows})
+    if display_groups.is_empty():
         return 0.0
 
     var header_box := HBoxContainer.new()
@@ -673,39 +729,51 @@ func _fill_consumption_section(tm, indices: Array) -> float:
     var font = get_theme_default_font()
     var font_size = get_theme_default_font_size()
     var content_width := font.get_string_size(tr("Consumes:"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 32.0
-    for row in rows:
-        var line = HBoxContainer.new()
-        line.add_theme_constant_override("separation", 6)
-        line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        var indent = Control.new()
-        indent.custom_minimum_size.x = 18
-        indent.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        line.add_child(indent)
-        var bullet = Label.new()
-        bullet.text = "◦"
-        bullet.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
-        bullet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        line.add_child(bullet)
-        # The name of the resource with the icon is drawn by the shared helper
-        # (for an @-group it is an underlined name with the composition on
-        # hover), the rate and the bonus are appended to the right.
-        line.add_child(ui_helpers.make_resource_entry(
-            str(row.get("display_key", "")), all_resources))
-        var rate_label = Label.new()
-        rate_label.text = ": %s" % str(row.get("rate_label", ""))
-        rate_label.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
-        rate_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        line.add_child(rate_label)
-        _consumption_rows.add_child(line)
-        # The width of the row: the name of the resource + ": " + the tail of the
-        # label, plus the indent, the marker, the icon (20 px) and the separators
-        # of the HBox.
-        var row_width := font.get_string_size(
-                str(row.get("name", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x \
-            + font.get_string_size(" " + str(row.get("rate_label", "")),
-                HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x \
-            +18.0 + 12.0 + 20.0 + 24.0
-        content_width = maxf(content_width, row_width)
+    var multiple_professions := display_groups.size() > 1
+    for group in display_groups:
+        var prof_id := str(group.get("profession", ""))
+        if multiple_professions:
+            # A panel can contain several copies of one building with different
+            # residents. Label each group so its rows are not attributed to the
+            # wrong trade.
+            var profession_label = Label.new()
+            profession_label.text = GameData.get_profession_name(prof_id)
+            profession_label.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
+            profession_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+            _consumption_rows.add_child(profession_label)
+        for row in group.get("rows", []):
+            var line = HBoxContainer.new()
+            line.add_theme_constant_override("separation", 6)
+            line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+            var indent = Control.new()
+            indent.custom_minimum_size.x = 18
+            indent.mouse_filter = Control.MOUSE_FILTER_IGNORE
+            line.add_child(indent)
+            var bullet = Label.new()
+            bullet.text = "◦"
+            bullet.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
+            bullet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+            line.add_child(bullet)
+            # The name of the resource with the icon is drawn by the shared helper
+            # (for an @-group it is an underlined name with the composition on
+            # hover), the rate and the bonus are appended to the right.
+            line.add_child(ui_helpers.make_resource_entry(
+                str(row.get("display_key", "")), all_resources))
+            var rate_label = Label.new()
+            rate_label.text = ": %s" % str(row.get("rate_label", ""))
+            rate_label.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
+            rate_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+            line.add_child(rate_label)
+            _consumption_rows.add_child(line)
+            # The width of the row: the name of the resource + ": " + the tail of the
+            # label, plus the indent, the marker, the icon (20 px) and the separators
+            # of the HBox.
+            var row_width := font.get_string_size(
+                    str(row.get("name", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x \
+                + font.get_string_size(" " + str(row.get("rate_label", "")),
+                    HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x \
+                +18.0 + 12.0 + 20.0 + 24.0
+            content_width = maxf(content_width, row_width)
     _apply_consumption_collapse()
     consumption_box.visible = true
     return content_width
@@ -902,6 +970,7 @@ func _collect_panel_state(tm) -> Dictionary:
             "slots": (bld.get("slots", []) as Array).duplicate(),
             "priority": bld.get("quality_priority", GameData.get_quality_priority_default()),
             "has_worker": has_worker,
+            "legendary": tm != null and tm.has_method("is_legendary") and tm.is_legendary(idx),
             # The availability of the upgrade: the start of the upgrade and the
             # research of the technology that opens it have to rebuild the panel
             # (the "Upgrade" button <-> the progress bar). During the upgrade
@@ -929,6 +998,8 @@ func _panel_state_equal(a: Dictionary, b: Dictionary) -> bool:
             return false
         if ai.get("has_worker", false) != bi.get("has_worker", false):
             return false
+        if ai.get("legendary", false) != bi.get("legendary", false):
+            return false
         if ai.get("can_upgrade", false) != bi.get("can_upgrade", false):
             return false
         var a_slots: Array = ai.get("slots", [])
@@ -944,6 +1015,10 @@ func _on_toggle_pressed(b_index: int, enable: bool):
     var main_map = get_tree().root.find_child("MainMap", true, false)
     var tm = main_map.get_node("TownsfolkManager") if main_map else null
     if not tm:
+        return
+
+    if not enable and tm.has_method("is_legendary") and tm.is_legendary(b_index):
+        # A legendary resident is not an ordinary worker the player can dismiss.
         return
 
     if enable:
@@ -1205,8 +1280,7 @@ func _fill_upgrade_tooltip_content(b_index: int) -> bool:
 
     if b_index < 0 or b_index >= CityData.city_built_buildings.size():
         return false
-    var from_id: String = CityData.city_built_buildings[b_index].get("id", "")
-    var targets: Array = CityData.get_unlocked_building_upgrade_targets(from_id)
+    var targets: Array = CityData.get_available_building_upgrade_ids(b_index)
     if targets.is_empty():
         return false
 
@@ -1350,8 +1424,7 @@ func _on_cancel_queued_upgrade_pressed(b_index: int):
 func _on_upgrade_pressed(b_index: int, button = null):
     if b_index < 0 or b_index >= CityData.city_built_buildings.size():
         return
-    var from_id: String = CityData.city_built_buildings[b_index].get("id", "")
-    var targets: Array = CityData.get_unlocked_building_upgrade_targets(from_id)
+    var targets: Array = CityData.get_available_building_upgrade_ids(b_index)
     if targets.is_empty():
         return
     if targets.size() > 1:
@@ -1544,8 +1617,7 @@ func _on_upgrade_choice_selected(b_index: int, upgrade_to: String):
         return
     if b_index < 0 or b_index >= CityData.city_built_buildings.size():
         return
-    var from_id: String = CityData.city_built_buildings[b_index].get("id", "")
-    var targets: Array = CityData.get_unlocked_building_upgrade_targets(from_id)
+    var targets: Array = CityData.get_available_building_upgrade_ids(b_index)
     if targets.size() <= 1:
         _close_popup(upgrade_choice_popup)
         return

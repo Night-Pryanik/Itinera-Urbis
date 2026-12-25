@@ -63,6 +63,9 @@ var _health_root: Control = null
 # reuses ui_helpers.treasury_tooltip_panel.
 var _population_tooltip_panel: Panel = null
 var _population_tooltip_label: Label = null
+var _population: int = 0
+var _idle_population: int = 0
+var _population_snapshot_valid := false
 var _flow_tooltip_panel: Panel = null
 var _flow_tooltip_content: VBoxContainer = null
 var _flow_tooltip_snapshot: Dictionary = {}
@@ -80,6 +83,7 @@ const TOOLTIP_LEAVE_GRACE := 0.25
 
 func setup(map_node: Node) -> void:
     main_map = map_node
+    _population_snapshot_valid = false
     if main_map != null and main_map.has_method("get_ui_helpers"):
         map_ui_helpers = main_map.get_ui_helpers()
     # The bar sits on an opaque panel of its own: the icons must not be drawn over
@@ -216,6 +220,9 @@ func _make_tooltip_panel(name: String) -> Panel:
 # --- updates ---------------------------------------------------------------
 
 func update_population(population: int, idle: int) -> void:
+    _population = population
+    _idle_population = idle
+    _population_snapshot_valid = true
     var label: Label = _value_labels.get(SEG_POPULATION)
     if label != null and is_instance_valid(label):
         label.text = str(population)
@@ -358,9 +365,14 @@ func _hover_delay() -> float:
 func _show_population_tooltip(mouse_pos: Vector2) -> bool:
     if _population_tooltip_panel == null or CityData == null:
         return false
-    var text := tr("Population: %d") % CityData.total_population
-    if CityData.idle_population > 0:
-        text += "\n" + tr("Free citizens: %d") % CityData.idle_population
+    var population := CityData.total_population
+    var idle := CityData.idle_population
+    if _population_snapshot_valid:
+        population = _population
+        idle = _idle_population
+    var text := tr("Population: %d") % population
+    if idle > 0:
+        text += "\n" + tr("Free citizens: %d") % idle
 
     # The food of the citizens and its dynamics: the same facts the city top bar
     # shows, but here they answer the player's question "is the population going

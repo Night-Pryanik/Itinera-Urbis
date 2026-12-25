@@ -39,6 +39,8 @@ var roads_by_level: Dictionary = {}
 # file, and the config block with the thresholds of the population.
 var specializations: Array = []
 var specialization_config: Dictionary = {}
+# Legendary people and their assignment rules (data/legendary_persons.json).
+var legendary_persons: Array = []
 # The challenges of the era (data/challenges.json): the one-off tasks whose condition is checked in
 # the code, in the order of the file.
 var challenges: Array = []
@@ -137,6 +139,7 @@ const BLACKLIST_COLLECTIONS := [
     "challenges",
     "fame_groups",
     "consumption",
+    "legendary_persons",
 ]
 
 # The top-level keys whose elements have an "id" — by them we search
@@ -168,6 +171,7 @@ const SOURCE_COLLECTIONS := [
     "quality_levels",
     "special_actions",
     "specializations",
+    "legendary_persons",
     "messages",
 ]
 
@@ -181,6 +185,7 @@ const ENTITY_COLLECTIONS := [
     "buildings",
     "technologies",
     "special_actions",
+    "legendary_persons",
 ]
 
 # Reads the vanilla data and lays the enabled mods on top of it.
@@ -368,6 +373,14 @@ func load_all_data(mod_dirs: Array = []):
             specializations.append(spec)
     var spec_config = merged_data.get("specialization_config", {})
     specialization_config = spec_config if spec_config is Dictionary else {}
+
+    legendary_persons = []
+    var legendary_records = merged_data.get("legendary_persons", [])
+    if legendary_records is Array:
+        for person in legendary_records:
+            if person is Dictionary and person.get("id", "") is String \
+                    and not str(person.get("id", "")).is_empty():
+                legendary_persons.append(person)
 
     fame_groups = []
     for fame_group in merged_data.get("fame_groups", []):

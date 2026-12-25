@@ -357,7 +357,75 @@ func _test_city_water(gdata: Node, cdata: Node, state: Dictionary) -> void:
             "the water wheel must appear once among the technology effects (got %d)"
                     % water_wheel_rows, state)
 
+    # A legendary resident's actual profession, rather than the building's
+    # declaration, selects both the panel grouping and the water modifier.
+    var legendary_id := "test_legendary_farmer_in_tannery"
+    gdata.legendary_persons.append({
+        "id": legendary_id,
+        "name": "Test Farmer in Tannery",
+        "profession": "farmer",
+        "buildings": ["leatherworker_house"],
+        "unlock": [],
+        "efficiency_multiplier": 1.0,
+        "counts_as_population": false,
+        "immortal": false,
+        "automatic_assignment": false,
+        "replace_worker": false,
+        "reassignable": false,
+    })
+    var tm = load("res://scripts/townsfolk_manager.gd").new()
+    tm.name = "TownsfolkManager"
+    stub.add_child(tm)
+    cdata._townsfolk_ref = tm
+    cdata.city_built_buildings = [
+        {"id": "leatherworker_house", "slots": ["leather"]},
+        {"id": "leatherworker_house", "slots": ["leather"]},
+    ]
+    tm.assigned_buildings = {
+        "0": true,
+        "1": {"legendary_person": legendary_id},
+    }
+
+    var panel = load("res://scripts/building_panel.gd").new()
+    panel.building_id = "leatherworker_house"
+    var professions: Array = panel._professions_for_indices(tm, [0, 1])
+    check(professions == ["tanner", "farmer"],
+            "the building panel must list both actual resident professions", state)
+    var groups: Dictionary = panel._working_consumption_groups(tm, [0, 1])
+    check(int(groups.get("tanner", 0)) == 1 and int(groups.get("farmer", 0)) == 1,
+            "the panel must group working residents by profession", state)
+    panel.free()
+
+    var tab = load("res://scripts/buildings_tab.gd").new()
+    stub.add_child(tab)
+    check(tab._display_profession_for_building({"id": "leatherworker_house"}) == "tanner",
+            "mixed building copies must fall back to the type profession", state)
+    tm.assigned_buildings = {"0": {"legendary_person": legendary_id}}
+    check(tab._display_profession_for_building({"id": "leatherworker_house"}) == "farmer",
+            "one staffed copy must use the legendary resident's profession", state)
+    tab.free()
+
+    # Restore the mixed fixture for the Effects assertion: the ordinary copy
+    # receives the tanner bonus and the legendary copy receives the farmer bonus.
+    tm.assigned_buildings = {
+        "0": true,
+        "1": {"legendary_person": legendary_id},
+    }
+    var tanner_effects := 0
+    var farmer_effects := 0
+    for effect in cdata.get_city_effects():
+        if str(effect.get("group", "")) != "environment" \
+                or str(effect.get("name", "")) != gdata.get_building_display_name("leatherworker_house"):
+            continue
+        if str(effect.get("value", "")) == "+25%":
+            tanner_effects += 1
+        elif str(effect.get("value", "")) == "+50%":
+            farmer_effects += 1
+    check(tanner_effects == 1 and farmer_effects == 1,
+            "Effects must resolve water bonuses per resident profession", state)
+
     cdata.city_built_buildings.clear()
+    gdata.legendary_persons.pop_back()
     # Remove it at once: do_tick() resolves "MainMap" by name and would find a
     # queued-but-still-alive stub first, with no TownsfolkManager under it.
     stub.free()

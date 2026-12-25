@@ -2,9 +2,10 @@
 #   godot --headless --path . --script res://tests/test_academy.gd
 #
 # The Academy is a unique, upkeep-free learning centre with the same construction
-# profile as a university and three ordinary scholar slots. Once it is built, each
-# library, scriptorium and university receives max(50% of its fixed
-# additional_yield.science, 1) before the other science multipliers. The Academy
+# profile as a university and three production/recipe slots, but only one resident.
+# Once it is built, each library, scriptorium and university receives
+# max(50% of its fixed additional_yield.science, 1) before the other science multipliers.
+# The Academy
 # itself does not receive this bonus.
 extends SceneTree
 
@@ -151,11 +152,17 @@ func _test_science_bonus() -> void:
             "the helper must not activate before the Academy is built")
 
     # Add one Academy and one scholar. The other three buildings keep one scholar each;
-    # the Academy's two remaining slots stay empty, as they are in a new building.
+    # the Academy's two remaining recipe slots stay empty. Three recipe slots do not
+    # mean three residents: the building still has exactly one ordinary scholar.
     _city.city_built_buildings.append({
         "id": "academy", "slots": ["science", "empty", "empty"], "quality_priority": "best"})
     _city.idle_population = 1
     _check(tm.assign_townsfolk(3), "the Academy must accept one ordinary scholar")
+    _check(not tm.assign_townsfolk(3),
+            "the other recipe slots must not admit additional residents")
+    _check(tm.get_assigned_count() == 4 and tm.get_population_assigned_count() == 4,
+            "the Academy staffing count is one resident, not three recipe slots")
+    _check(not tm.is_legendary(3), "an ordinary Academy resident is not legendary before the claim")
     _city.do_tick()
 
     var expected := {

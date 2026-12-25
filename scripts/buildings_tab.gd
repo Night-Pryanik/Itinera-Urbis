@@ -871,6 +871,31 @@ func _make_bullet_row(symbol: String, text: String) -> HBoxContainer:
     row.add_child(label)
     return row
 
+# Resolve the trade shown in a building-type details tooltip. A construction
+# preview has no resident and keeps the declaration; when built copies have a
+# resident, use that resident's profession if all staffed copies agree. Mixed
+# professions fall back to the type declaration instead of displaying one
+# resident's trade as though it belonged to every copy.
+func _display_profession_for_building(bdata: Dictionary) -> String:
+    var building_id := str(bdata.get("id", ""))
+    var default_profession := GameData.get_profession_for_building(building_id)
+    var main_map = get_tree().root.find_child("MainMap", true, false)
+    var tm = main_map.get_node("TownsfolkManager") if main_map else null
+    if tm == null:
+        return default_profession
+    var professions: Array = []
+    for idx in range(CityData.city_built_buildings.size()):
+        if str(CityData.city_built_buildings[idx].get("id", "")) != building_id \
+                or not tm.has_townsfolk(idx):
+            continue
+        var prof_id: String = tm.get_profession(idx)
+        if prof_id.is_empty():
+            prof_id = default_profession
+        if not prof_id.is_empty() and not professions.has(prof_id):
+            professions.append(prof_id)
+    return professions[0] if professions.size() == 1 else default_profession
+
+
 # The "Profession:" row with the name as a clickable blue underlined link. On a
 # left click it emits profession_link_clicked, which city_ui routes to the page
 # of the profession in the encyclopedia.
@@ -928,8 +953,9 @@ func _show_building_details(bdata: Dictionary):
 
     # The profession that will work in the building: a property of the type (the
     # "profession" field in data/buildings.json) — a clickable link to its page in
-    # the encyclopedia. It is visible before the construction, next to the description.
-    var prof_id := GameData.get_profession_for_building(str(bdata.get("id", "")))
+    # the encyclopedia. If a built resident has a different trade, show that trade;
+    # before construction the type declaration remains the preview.
+    var prof_id := _display_profession_for_building(bdata)
     if prof_id != "" and GameData.professions.has(prof_id):
         content.add_child(_make_profession_row(prof_id))
 
@@ -1051,7 +1077,8 @@ func _show_building_details(bdata: Dictionary):
     # the rows is given by the common
     # ConsumptionUi — the same as in the "Consumes:" section of the hex tooltip
     # and in the left column of the control panel (see docs.md).
-    var cons_rows = ConsumptionUi.build_rows_for_building(bdata.get("id", ""))
+    var cons_rows = ConsumptionUi.build_rows_for_building(
+            bdata.get("id", ""), 1, _display_profession_for_building(bdata))
     if not cons_rows.is_empty():
         content.add_child(_make_bullet_row("•", tr("Consumes:")))
         for cons in cons_rows:
@@ -1110,7 +1137,8 @@ func _show_building_details(bdata: Dictionary):
     # the production tick uses, so the tooltip cannot promise a bonus the craft
     # does not apply.
     var bonus_rows = CityData.get_building_production_modifiers(
-            str(bdata.get("id", "")), CityData.has_city_fresh_water())
+            str(bdata.get("id", "")), CityData.has_city_fresh_water(),
+            _display_profession_for_building(bdata))
     if not bonus_rows.is_empty():
         var bonuses_header = Label.new()
         bonuses_header.text = tr("Production bonuses:")

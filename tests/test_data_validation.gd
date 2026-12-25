@@ -64,6 +64,8 @@ func _initialize():
         _test_lumberjack_depends_on_data(state)
     if WATCHDOG.wants_case("schema_whitelist"):
         _test_schema_whitelist(state)
+    if WATCHDOG.wants_case("legendary_person_references"):
+        _test_legendary_person_references(state)
     if WATCHDOG.wants_case("dict_keys"):
         _test_dict_keys(state)
     if WATCHDOG.wants_case("blacklisted_modifier_buildings"):
@@ -499,6 +501,104 @@ func _test_schema_whitelist(state: Dictionary):
     bare.free()
 
     gd.free()
+
+
+# --- 4a) Legendary people -------------------------------------------------
+#
+# Legendary records use the same reference and authored-link rules as other
+# entities. Keep the valid record beside broken ones so a missing target cannot
+# be hidden by a wholesale failure of the validator.
+func _test_legendary_person_references(state: Dictionary):
+    var gd = _make_data()
+    gd.legendary_persons = [
+        {
+            "id": "valid_scholar",
+            "name": "Valid Scholar",
+            "description": "Works in [ref:buildings:bakery].",
+            "profession": "farmer",
+            "buildings": ["bakery"],
+            "unlock": [
+                {"type": "technology", "id": "t_fire"},
+                {"type": "specialization", "id": "cheese_branch"},
+            ],
+        },
+        {
+            "id": "broken_scholar",
+            "name": "Broken Scholar",
+            "description": "Works in [ref:buildings:ghost_mill].",
+            "profession": "ghost_prof",
+            "buildings": ["ghost_hall"],
+            "unlock": [
+                {"type": "technology", "id": "ghost_tech"},
+                {"type": "specialization", "id": "ghost_spec"},
+            ],
+        },
+        "malformed records are skipped by the reference walker",
+    ]
+    gd.specializations.append({
+        "id": "building_gate",
+        "name": "Building Gate",
+        "unlock": {"type": "building", "id": "ghost_building"},
+    })
+    gd.specializations.append({
+        "id": "valid_building_gate",
+        "name": "Valid Building Gate",
+        "unlock": {"type": "building", "id": "bakery"},
+    })
+    var problems: Array = DataValidator.new().validate(gd)
+
+    for pair in [
+        ["ghost_prof", "broken_scholar"],
+        ["ghost_hall", "broken_scholar"],
+        ["ghost_tech", "broken_scholar"],
+        ["ghost_spec", "broken_scholar"],
+    ]:
+        check(not _find(problems, "legendary_person_reference", str(pair[0]), str(pair[1])).is_empty(),
+            "missing legendary reference not reported: %s" % str(pair), state)
+    check(not _find(problems, "specialization_building", "ghost_building", "building_gate").is_empty(),
+        "a specialization building gate must name its missing building", state)
+    check(_find(problems, "specialization_building", "bakery", "valid_building_gate").is_empty(),
+        "an existing specialization building gate must stay valid", state)
+    var link := _find(problems, "entity_link", "ghost_mill", "broken_scholar")
+    check(not link.is_empty(), "a broken authored link on a legendary person must be reported", state)
+    check(str(link.get("field", "")) == "description",
+        "the legendary authored-link problem must point at description", state)
+    for kind in ["legendary_person_reference", "entity_link"]:
+        for ref_id in ["ghost_prof", "ghost_hall", "ghost_tech", "ghost_spec", "ghost_mill"]:
+            check(_find(problems, kind, ref_id, "valid_scholar").is_empty(),
+                "a valid legendary record must not produce reference problems", state)
+
+    # The raw-tree whitelist sees the same fields as the assembled records. A
+    # typo is attached to the person, not to an unrelated collection.
+    var schema_gd = _make_data()
+    schema_gd.legendary_persons = []
+    schema_gd.raw_data = {
+        "legendary_persons": [
+            {
+                "id": "valid_scholar",
+                "name": "Valid Scholar",
+                "profession": "farmer",
+                "buildings": ["bakery"],
+                "unlock": {"type": "technology", "id": "t_fire"},
+                "efficiency_multiplier": 1.5,
+                "counts_as_population": false,
+                "immortal": true,
+                "automatic_assignment": true,
+                "replace_worker": true,
+                "reassignable": false,
+            },
+            {"id": "bad_field_scholar", "efficientcy_multiplier": 1.5},
+        ],
+    }
+    var schema_problems: Array = _only_unknown_fields(DataValidator.new().validate(schema_gd))
+    check(schema_problems.size() == 1,
+        "the legendary schema must report exactly its one typo: %s" % _str_messages(schema_problems), state)
+    var typo := _find(schema_problems, "unknown_field", "efficientcy_multiplier", "bad_field_scholar")
+    check(not typo.is_empty() and str(typo.get("field", "")) == "efficientcy_multiplier",
+        "the legendary field typo must retain its path and owner", state)
+
+    gd.free()
+    schema_gd.free()
 
 
 # --- 4b) The free keys of the dictionaries --------------------------------
