@@ -250,6 +250,16 @@
       "description": "Melts copper directly with metallic zinc into a cleaner, richer batch of brass."
     },
     {
+      "id": "brass_powder_metallurgy",
+      "name": "Brass (powder metallurgy)",
+      "produced_in": [ "smelter" ],
+      "resources": { "copper": 20, "calamine_ore": 10, "@smelting_fuel": 10 },
+      "result": { "brass": 15 },
+      "time": 8.0,
+      "unlock_tech": "powder_metallurgy",
+      "description": "Cements finely milled [ref:products:copper|copper] powder and [ref:products:calamine_ore|calamine ore] in sealed vessels, driving more zinc into the batch to yield [ref:products:brass|brass]."
+    },
+    {
       "id": "brass_tools",
       "name": "Brass Tools",
       "produced_in": [ "forge", "smithing_workshop" ],
@@ -361,6 +371,16 @@
       "time": 6.0,
       "unlock_tech": "metallurgy",
       "description": "Shapes copper, bronze, brass or pewter into durable plates, pitchers and bowls."
+    },
+    {
+      "id": "platinum_vessels",
+      "name": "Platinum Vessels",
+      "produced_in": [ "alchemist_house", "chemical_workshop" ],
+      "resources": { "platinum": 10, "@smelting_fuel": 10 },
+      "result": { "platinum_vessels": 10 },
+      "time": 15.0,
+      "unlock_tech": "powder_metallurgy",
+      "description": "Beats clean [ref:products:platinum|platinum] sheet into corrosion-proof [ref:products:platinum_vessels|platinum vessels] for alchemical bench work."
     },
     {
       // Continuous fluxed smelting doubles the metal yield per batch of iron ore over a bloomery.

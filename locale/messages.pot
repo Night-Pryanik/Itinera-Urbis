@@ -4181,7 +4181,7 @@ msgid "Strands laid along a long covered lane are twisted into full-length ropes
 msgstr ""
 
 msgctxt "buildings.description"
-msgid "Strikes the city's coins out of copper, silver or gold, and takes a seigniorage on every batch."
+msgid "Strikes the city's coins out of [ref:products:copper|copper], [ref:products:silver|silver], [ref:products:gold|gold] or [ref:products:platinum|platinum], and takes a seigniorage on every batch."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -5319,6 +5319,10 @@ msgid "Bakes coal without air into hard, clean-burning metallurgical coke."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Beats clean [ref:products:platinum|platinum] sheet into corrosion-proof [ref:products:platinum_vessels|platinum vessels] for alchemical bench work."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Binds sheets of parchment or paper with leather and glue into a book."
 msgstr ""
 
@@ -5483,6 +5487,10 @@ msgid "Casts the finest cannon of steel."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Cements finely milled [ref:products:copper|copper] powder and [ref:products:calamine_ore|calamine ore] in sealed vessels, driving more zinc into the batch to yield [ref:products:brass|brass]."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Clarifies [ref:products:tallow] into a grease for gears and axles."
 msgstr ""
 
@@ -5556,6 +5564,10 @@ msgstr ""
 
 msgctxt "crafts.description"
 msgid "Dissolves [ref:products:copper], [ref:products:malachite_ore] or [ref:products:verdigris] in [ref:products:sulfuric_acid] and crystallizes [ref:products:blue_vitriol]."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Dissolves [ref:products:platinum_grains|platinum grains] in [ref:products:aqua_regia|aqua regia], precipitates the salt with [ref:products:sal_ammoniac|sal ammoniac], and burns and compacts it into clean [ref:products:platinum|platinum]."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -5788,6 +5800,10 @@ msgstr ""
 
 msgctxt "crafts.description"
 msgid "Hammers and chases silver into fine goblets, dishes and ewers."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Hammers clean refined [ref:products:platinum|platinum] directly into bright [ref:products:platinum_jewelry|platinum jewelry] with no added binder."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -6247,6 +6263,10 @@ msgid "Roasts pyrite to obtain sulfur."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Rolls compacted [ref:products:platinum|platinum] into blank strip, anneals it and strikes dense, untarnishing coin for the city."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Saws timber into planks for construction."
 msgstr ""
 
@@ -6304,6 +6324,18 @@ msgstr ""
 
 msgctxt "crafts.description"
 msgid "Silver struck into coin for the great payments of the city."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Sinters [ref:products:platinum_grains|platinum grains] in a gold-copper alloy binder that flows at a lower heat and stretches the gold further, yielding [ref:products:platinum_jewelry|platinum jewelry]."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Sinters [ref:products:platinum_grains|platinum grains] in a liquid [ref:products:gold|gold] binder into [ref:products:platinum_jewelry|platinum jewelry]."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Sinters [ref:products:platinum_grains|platinum grains] into [ref:products:platinum_jewelry|platinum jewelry] without gold, using [ref:products:copper|copper] under a reducing charcoal bed."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -6676,6 +6708,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Brass (from zinc)"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Brass (powder metallurgy)"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -7407,6 +7443,30 @@ msgid "Planks"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Platinum Jewelry (copper binder)"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Platinum Jewelry (gold binder)"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Platinum Jewelry (tumbaga binder)"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Platinum Jewelry (wrought)"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Platinum Refining"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Platinum Vessels"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Porcelain"
 msgstr ""
 
@@ -7648,6 +7708,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Strike Gold Coins"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Strike Platinum Coins"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -10607,6 +10671,10 @@ msgid "Heavy cast pots and pans of the kitchen."
 msgstr ""
 
 msgctxt "resources.description"
+msgid "Heavy silvery-white grains of native platinum lying in river gravel beside sand and black iron sand, washed down from mountain rocks. The grains never rust or tarnish, but they resist a charcoal fire and do not flow into a mould.\n\nPlacers like this were worked along the Pacific rivers of South America, where streams draining the western cordillera carry the heavy metal down to the coastal plain. In the world the placer is washed with a [ref:improvements:mine|mine] once [ref:technologies:sintering|sintering] unlocks the use of [ref:products:platinum_grains|platinum grains]."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "Hemp is the bast fibre of Cannabis sativa, a tall annual of the hemp family with a rough stalk, palmate leaves and, in the male plant, a flower that sheds a shower of pollen. The fibre lies under the bark and is separated much as flax is, by retting the cut stalks and then breaking and scutching them; the work is coarser than the flax work and the fibre is harsher to the hand. The seed is oily and edible, and the plant grows so vigorously that a field of it chokes the weeds.\n\nHemp is among the oldest cultivated plants, native to Central Asia and carried west and south from there in the earliest centuries of farming. Herodotus describes the Scythians using it for clothing, and it was known to the Chinese before the first millennium, where it served for cordage, for sails and later for paper. From China and Central Asia it reached Europe, where by the Middle Ages it was the fibre of the great sailcloth of the north, and the word canvas comes from it. Hemp paper was made in the East for centuries before the beating of mulberry bark was placed on the record there in the second century, and hemp rags remained a standard furnish of the European paper mills into the nineteenth century.\n\nHemp stands in the [ref:improvements:plantation|plantation] of the town, where the stalks are cut and retted in the water. The [ref:buildings:ropemaker_house|Ropemaker's House] and the long [ref:buildings:ropewalk|ropewalk] twist it into the [ref:products:ropes|ropes and cables] that the [ref:buildings:boatyard|boatyard] and the well of every building site use, and the [ref:buildings:tar_distillery|tar distillery] soaks it into [ref:products:tarred_ropes|tarred ropes]. The same fibre goes to the loom of the [ref:buildings:weaver_house|Weaver's House] for sailcloth and to the [ref:buildings:paper_workshop|paper workshop] for pulp, and the seed is pressed in the [ref:buildings:oil_mill|oil mill] for oil."
 msgstr ""
 
@@ -10960,6 +11028,22 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "Pitch boiled from wood and resin."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Platinum grains are the small heavy shot of native platinum recovered from river gravel: a pale, steel-white metal with a bright metallic lustre, so dense that it sinks readily in a washing pan. They are not pure metal. Native grains carry iron and copper dissolved in them and specks of hard, high-melting companions from the same rock, which is why a grain is tougher than pure gold and cracks rather than flows when worked without care. The clean metal itself will not melt on a charcoal hearth at all.\n\nThe finest early work with these grains grew up in the river basins of the Pacific coast of South America, above all the region between Esmeraldas and the Chocó where placer beds are rich. Goldsmiths there learned to fuse fine platinum grains into a gold matrix over a charcoal fire blown with a pipe, hammering and reheating the piece again and again until grains and gold became one sheet. They also clad gold cores in thin beaten platinum sheets. What they never did was cast pure platinum from a crucible.\n\nIn the town the grains are washed from a [ref:resources:platinum_placer|platinum placer] by a [ref:improvements:mine|mine] once [ref:technologies:sintering|sintering] is known. A [ref:professions:jeweler|jeweler] sinters them with [ref:products:gold|gold], gold-copper alloy or [ref:products:copper|copper] into [ref:products:platinum_jewelry|platinum jewelry] in the [ref:buildings:jeweler_house|jeweler's house], or, after [ref:technologies:powder_metallurgy|powder metallurgy], dissolves and precipitates them in an [ref:buildings:alchemist_house|alchemist's house] into clean [ref:products:platinum|platinum]."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Platinum is the pale heavy metal in its clean, compacted form: silvery-white where it is burnished, slightly greyer where a hammer has left it matt, and untouched by air, water, sweat or strong acids. It is softer than hardened steel and far tougher than it looks, bending without breaking and taking a deep polish that never needs to be rubbed off. Its practical virtue is not that it looks rich but that almost nothing in a workshop can spoil it.\n\nTo get such metal without a furnace hot enough to melt it, the dirty grains have to be dissolved and brought down again as a pure salt, then burnt to a pale sponge and pressed solid under heat. Metalworkers who understood acids and high-temperature firing achieved this centuries before a torch existed that could melt the clean metal outright, and struck coins and forged bars from the compacted sponge.\n\nIn the town clean platinum is refined in the [ref:buildings:alchemist_house|alchemist's house] and the [ref:buildings:chemical_workshop|chemical workshop] — from [ref:products:platinum_grains|platinum grains] with [ref:products:aqua_regia|aqua regia] and [ref:products:sal_ammoniac|sal ammoniac] — once [ref:technologies:powder_metallurgy|powder metallurgy] is mastered. The [ref:buildings:jeweler_house|jeweler's house] hammers it into [ref:products:platinum_jewelry|platinum jewelry], the [ref:buildings:alchemist_house|alchemist's house] beats out [ref:products:platinum_vessels|platinum vessels] for the [ref:professions:alchemist|alchemist], and the [ref:buildings:mint|mint] strikes it into [ref:products:coinage|coinage]."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Platinum jewelry is pale, cool-coloured ornament in a metal that never blackens as silver does and never wears away at the clasp as gold does. On the bench it behaves like a cross between silver and well-hardened gold: it can be drawn into wire and rolled into thin sheet, yet a finished ring resists dents and scratches better than a pure gold band. Sintered pieces made from grains keep a fine, close-grained texture; pieces forged from clean refined metal are smoother and brighter.\n\nWhite precious metal held a special place where silver had to be polished and gold was expected to be yellow. Ornaments combining silvery grains with a warm gold matrix were made in the Pacific South American workshops long before clean platinum sheets could be forged anywhere, and much later the same whiteness, hardness and resistance to acids brought the clean metal into fine chains, settings and bright unchased work.\n\nIn the town platinum jewelry is made in the [ref:buildings:jeweler_house|jeweler's house] by the [ref:professions:jeweler|jeweler]. Sintering joins [ref:products:platinum_grains|platinum grains] to [ref:products:gold|gold] or [ref:products:copper|copper] binders, while cleaner and heavier pieces are forged straight from refined [ref:products:platinum|platinum] after [ref:technologies:powder_metallurgy|powder metallurgy]. A piece can be set with a gemstone, though vitreous enamel bonds poorly to clean platinum."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Platinum vessels are shallow dishes, crucibles, evaporating basins and flasks beaten out of clean platinum sheet. Their merit is practical rather than ornamental: boiling acid that eats holes through copper and stains iron leaves their walls untouched, molten salts do not fuse into a glaze on them, and a dish lifted red-hot from the fire can be set down to cool without cracking as earthenware does. They also give nothing back to the liquid inside — no rust, no verdigris, no chalky scale from a poorly washed pot.\n\nLaboratory ware of such metal followed the mastery of clean, compact metalworking. Before vessels could be raised from solid platinum, alchemists worked with glazed clay, glass and platinum-lined dishes, putting up with crazed glaze and metal leached into a batch. Clean sheet that kept its shape under heat and corrosive liquids removed both faults.\n\nIn the town the [ref:buildings:alchemist_house|alchemist's house] beats vessels from refined [ref:products:platinum|platinum] after [ref:technologies:powder_metallurgy|powder metallurgy]. They serve the [ref:professions:alchemist|alchemist] alone, as bench ware rather than tableware: a supply of these dishes keeps corrosive charges pure and lasts so long that an alchemist's household gets through them slowly. Their value at the counter is therefore modest beside their usefulness on the bench — they are not cast in decorative moulds and carry no stones."
 msgstr ""
 
 msgctxt "resources.description"
@@ -14255,6 +14339,26 @@ msgid "Planks"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Platinum"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Platinum Grains"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Platinum Jewelry"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Platinum Placer"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Platinum Vessels"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Pomegranates"
 msgstr ""
 
@@ -15787,6 +15891,10 @@ msgid "Unlocks recipes for making jewelry out of metals."
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Unlocks refining clean [ref:products:platinum|platinum] from [ref:products:platinum_grains|platinum grains] with [ref:products:aqua_regia|aqua regia] and [ref:products:sal_ammoniac|sal ammoniac] in the [ref:buildings:alchemist_house|alchemist's house] and the [ref:buildings:chemical_workshop|chemical workshop]. Also unlocks forged [ref:products:platinum_jewelry|platinum jewelry], [ref:products:platinum_vessels|platinum vessels], a fine-charge cementation recipe for [ref:products:brass|brass] and platinum [ref:products:coinage|coinage] at the [ref:buildings:mint|mint]."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Unlocks the School of Administration curriculum at the [ref:buildings:school|school]."
 msgstr ""
 
@@ -15852,6 +15960,10 @@ msgstr ""
 
 msgctxt "technologies.description"
 msgid "Unlocks the use of draft animals to turn millstones."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Unlocks washing [ref:products:platinum_grains|platinum grains] with a [ref:improvements:mine|mine] on [ref:resources:platinum_placer|platinum placers] and unlocks sintering [ref:products:platinum_jewelry|platinum jewelry] in the [ref:buildings:jeweler_house|jeweler's house] with [ref:products:gold|gold], gold-copper alloy or [ref:products:copper|copper] as a binder."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -15940,6 +16052,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "A plow yoked to oxen made it possible to work heavy soils and raised yields."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "A powder is not a heap of small ingots. Milled fine, dissolved and precipitated as a pure salt, then burnt down to sponge, metal can be pressed into a coherent cake and consolidated white-hot without ever being melted as a bulk liquid. Stronger acids distilled in glass vessels and hotter, steadier furnaces together made this route practical: they supplied both the pure salt and the clean refractory hearth on which sponge platinum compacts into malleable bar."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -16220,6 +16336,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "Silk became a valuable material for clothing and trade, opening new possibilities for crafts and the economy."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "Some metals refuse to flow on an ordinary charcoal hearth and yet can still be welded solid. Where grains of native platinum could not be melted into a pool, smiths packed them into a bed of gold and blew air over the charcoal until the gold alone ran liquid between the grains, binding them as it cooled. Repeated hammering and gentle reheating squeezed the pores shut and drove the piece into one dense sheet. Pacific South American goldsmiths brought this grain-and-matrix welding to a high art long before crucible furnaces could touch pure platinum."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -16739,6 +16859,10 @@ msgid "Potash"
 msgstr ""
 
 msgctxt "technologies.name"
+msgid "Powder Metallurgy"
+msgstr ""
+
+msgctxt "technologies.name"
 msgid "Precision Instruments"
 msgstr ""
 
@@ -16808,6 +16932,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Silvered Glass"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Sintering"
 msgstr ""
 
 msgctxt "technologies.name"

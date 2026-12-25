@@ -348,6 +348,16 @@
       "icon": "buttresses.png",
       "description": "Adds one production slot to the [ref:buildings:builders_yard] and the [ref:buildings:mason_workshop].",
       "flavor": "A wall that rises high leans outward under its own weight and the thrust of its vault. A pier of stone set against the wall — a buttress — holds it back; carried higher and thrown across the aisle as an arch — a flying buttress — it takes the thrust of the vault to a pier standing clear of the wall, and the wall between can be raised higher and opened wider. Masons from the Nile valley to the Andes knew the wall pier; the arch in the air, worked out by the master builders of the great churches, let stone vaults climb where no thick wall could follow."
+    },
+    {
+      "id": "powder_metallurgy",
+      "name": "Powder Metallurgy",
+      "era": "medieval",
+      "science_cost": 6.0,
+      "prerequisites": [ [ "distillation", "high_temperature_firing" ] ],
+      "icon": "powder_metallurgy.png",
+      "description": "Unlocks refining clean [ref:products:platinum|platinum] from [ref:products:platinum_grains|platinum grains] with [ref:products:aqua_regia|aqua regia] and [ref:products:sal_ammoniac|sal ammoniac] in the [ref:buildings:alchemist_house|alchemist's house] and the [ref:buildings:chemical_workshop|chemical workshop]. Also unlocks forged [ref:products:platinum_jewelry|platinum jewelry], [ref:products:platinum_vessels|platinum vessels], a fine-charge cementation recipe for [ref:products:brass|brass] and platinum [ref:products:coinage|coinage] at the [ref:buildings:mint|mint].",
+      "flavor": "A powder is not a heap of small ingots. Milled fine, dissolved and precipitated as a pure salt, then burnt down to sponge, metal can be pressed into a coherent cake and consolidated white-hot without ever being melted as a bulk liquid. Stronger acids distilled in glass vessels and hotter, steadier furnaces together made this route practical: they supplied both the pure salt and the clean refractory hearth on which sponge platinum compacts into malleable bar."
     }
   ]
 }
