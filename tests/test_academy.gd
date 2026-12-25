@@ -184,7 +184,7 @@ func _test_science_bonus() -> void:
             "a building without a fixed science base must not receive free science")
 
 func _science_entry(building_id: String) -> Dictionary:
-    var source := _gdata.building_source_id(building_id)
+    var source: String = _gdata.building_source_id(building_id)
     for entry in _city.science_breakdown.get("buildings", []):
         if str(entry.get("name", "")) == source:
             return entry
