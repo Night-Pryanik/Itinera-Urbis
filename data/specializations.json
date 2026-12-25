@@ -108,6 +108,20 @@
       ]
     },
     {
+      // The third step of the science branch. TEMPORARY: Chemistry is a Renaissance
+      // placeholder until Early Modern technologies are available; replace this unlock
+      // with the appropriate Early Modern technology when that part of the tree exists.
+      "id": "higher_science",
+      "name": "Higher Science",
+      "description": "The city's scholars reach a higher level of learning. The science of every building and the studies of the city advance faster still.",
+      "icon": "open_book.png",
+      "prerequisites": [ [ "advanced_science" ] ],
+      "unlock": { "type": "technology", "id": "chemistry" },
+      "bonuses": [
+        { "type": "research_speed", "value": 0.10 }
+      ]
+    },
+    {
       // A development of the raw materials: the land, and only the land worked by the farm trades.
       // The mines and the quarries belong to the mining branch below.
       "id": "agrarian",

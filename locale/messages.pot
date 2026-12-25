@@ -15102,6 +15102,10 @@ msgid "The city is a place of learning second to none. The science of every buil
 msgstr ""
 
 msgctxt "specializations.description"
+msgid "The city's scholars reach a higher level of learning. The science of every building and the studies of the city advance faster still."
+msgstr ""
+
+msgctxt "specializations.description"
 msgid "The city is a place of merchants. Towns pay more for the goods of the city and ask less for their own."
 msgstr ""
 
@@ -15287,6 +15291,10 @@ msgstr ""
 
 msgctxt "specializations.name"
 msgid "Glass"
+msgstr ""
+
+msgctxt "specializations.name"
+msgid "Higher Science"
 msgstr ""
 
 msgctxt "specializations.name"

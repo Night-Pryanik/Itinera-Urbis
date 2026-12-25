@@ -15100,6 +15100,10 @@ msgid "The city is a place of learning second to none. The science of every buil
 msgstr "Город — средоточие учёности, какой нет ни у кого. Наука каждого здания и исследования города продвигаются ещё быстрее."
 
 msgctxt "specializations.description"
+msgid "The city's scholars reach a higher level of learning. The science of every building and the studies of the city advance faster still."
+msgstr "Учёные города достигают высшего уровня знаний. Наука каждого здания и исследования города продвигаются ещё быстрее."
+
+msgctxt "specializations.description"
 msgid "The city is a place of merchants. Towns pay more for the goods of the city and ask less for their own."
 msgstr "Город — место торговцев. Городки платят больше за товары города и просят меньше за свои."
 
@@ -15286,6 +15290,10 @@ msgstr "Внешняя торговля"
 msgctxt "specializations.name"
 msgid "Glass"
 msgstr "Стекло"
+
+msgctxt "specializations.name"
+msgid "Higher Science"
+msgstr "Высшая научная"
 
 msgctxt "specializations.name"
 msgid "Industry"

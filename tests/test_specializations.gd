@@ -245,7 +245,7 @@ func _test_prerequisites(state: Dictionary) -> void:
             for required in (group if group is Array else [group]):
                 if _cdata.is_specialization_chosen(str(required)):
                     continue
-                check(_cdata.choose_specialization(str(required)),
+                check(_choose_predecessor_recursively(str(required)),
                     "the predecessor \"%s\" must be chooseable" % str(required), state)
         _meet_technology_unlocks(spec)
         check(_cdata.is_specialization_available(spec),
@@ -1261,6 +1261,21 @@ func _group_size_by_name(group_name: String) -> int:
 # A branch can wait for a technology in addition to its predecessor branches. The positive
 # prerequisite check supplies those conditions from the data instead of assuming that every branch
 # opens with predecessors alone. The caller restores the original technology list afterwards.
+# Choose a predecessor together with its own predecessors and technology gates. The science
+# line now has three tiers, so a single-level lookup is not enough to prepare a later branch.
+func _choose_predecessor_recursively(id: String) -> bool:
+    if _cdata.is_specialization_chosen(id):
+        return true
+    var spec: Dictionary = _cdata.get_specialization(id)
+    if spec.is_empty():
+        return false
+    for group in spec.get("prerequisites", []):
+        for required in (group if group is Array else [group]):
+            if not _choose_predecessor_recursively(str(required)):
+                return false
+    _meet_technology_unlocks(spec)
+    return _cdata.choose_specialization(id)
+
 func _meet_technology_unlocks(spec: Dictionary) -> void:
     var unlock = spec.get("unlock", [])
     if unlock is Dictionary:
