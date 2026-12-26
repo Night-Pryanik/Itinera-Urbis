@@ -61,6 +61,7 @@ func _run() -> void:
     _test_pause_hides(main_map, ap, panel, label_center)
     _test_settings_hides(main_map, ap, panel, label_center)
     _test_city_hides(main_map, panel, label_center)
+    await _test_touch_lock(main_map, panel, label_center)
 
     _finish()
 
@@ -152,6 +153,40 @@ func _test_city_hides(main_map, panel: Panel, label_center: Vector2) -> void:
     main_map.city_ui.close_city()
     await process_frame
     check(main_map.hud.visible, "3: the HUD must come back with the map")
+
+func _test_touch_lock(main_map, panel: Panel, label_center: Vector2) -> void:
+    var bar = main_map.top_right_panel
+    var press := InputEventScreenTouch.new()
+    press.index = 0
+    press.position = label_center
+    press.pressed = true
+    bar._input(press)
+    var away: Vector2 = Vector2(1000, 700)
+    bar._process_tooltips(main_map.building_detail_delay + 0.1, away)
+    check(panel.visible, "5: a long tap on the treasury opens the breakdown")
+    check(main_map._treasury_touch_locked, "5: the breakdown belongs to the touch")
+    var release := InputEventScreenTouch.new()
+    release.index = 0
+    release.position = label_center
+    release.pressed = false
+    bar._input(release)
+    check(not main_map.is_city_ui_visible(),
+        "5: the long tap on the treasury does not open the city screen")
+    for _i in range(6):
+        main_map._update_treasury_tooltip(0.1, away)
+    check(panel.visible, "5: the touch breakdown stays while the cursor is away")
+    var dismiss := InputEventScreenTouch.new()
+    dismiss.index = 0
+    dismiss.position = away
+    dismiss.pressed = true
+    bar._input(dismiss)
+    check(not panel.visible, "5: a new touch dismisses the treasury breakdown")
+    check(not main_map._treasury_touch_locked, "5: the dismissal clears the touch lock")
+    var dismiss_release := InputEventScreenTouch.new()
+    dismiss_release.index = 0
+    dismiss_release.position = away
+    dismiss_release.pressed = false
+    bar._input(dismiss_release)
 
 func _finish() -> void:
     WATCHDOG.report_skipped()

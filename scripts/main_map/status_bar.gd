@@ -10,7 +10,8 @@ extends Control
 # breakdown on hover (the treasury reuses the panel of the HUD) and answers a
 # click with a jump to the city screen — population opens the window, the coins
 # go to Policies of city management, and the other four readouts go to their
-# own sections of the Resources tab.
+# own sections of the Resources tab. A touch has no hover: a single tap makes
+# the same jump, while a long tap opens the breakdown tooltip of the segment.
 #
 # The bar is built for the map only: it is not shown over the city window (the
 # window has its own top bar). It survives the active pause — its per-frame
@@ -80,6 +81,21 @@ var _population_locked := false
 var _hover_leave_timer := 0.0
 
 const TOOLTIP_LEAVE_GRACE := 0.25
+
+# --- touch gestures --------------------------------------------------------
+
+# A finger has no hover, so the bar times the hold of a touch itself: a short
+# tap jumps to the city screen on release, a hold opens the breakdown tooltip
+# of the segment at the finger. The tooltip stays after the lift until a new
+# touch, a click or a window dismisses it.
+const LONG_TAP_MOVE_TOLERANCE := 12.0
+var _touch_index: int = -1
+var _touch_segment: String = ""
+var _touch_start_pos: Vector2 = Vector2.ZERO
+var _touch_elapsed: float = 0.0
+var _touch_long_shown: bool = false
+var _touch_tooltip_segment: String = ""
+var _touch_tooltip_pos: Vector2 = Vector2.ZERO
 
 func setup(map_node: Node) -> void:
     main_map = map_node
@@ -173,6 +189,10 @@ func _make_segment(key: String, icon_name: String, richtext: bool) -> HBoxContai
 
 func _on_segment_gui_input(event: InputEvent, seg_key: String) -> void:
     if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+        # The emulated mouse of a touch must not jump on the press: the touch
+        # handler decides on the release whether the gesture is a tap or a hold.
+        if event.device == InputEvent.DEVICE_ID_EMULATION or _touch_index >= 0:
+            return
         _on_segment_clicked(seg_key)
 
 func _build_population_segment(segments_box: HBoxContainer) -> void:
@@ -295,6 +315,11 @@ static func _fmt_flow_rate(rate: float) -> String:
 # visible and no window (the pause or settings menu, the city window) may cover
 # the bar.
 func _is_segment_hovered(mouse_pos: Vector2) -> String:
+    return _segment_at(mouse_pos)
+
+# The segment under a point, or an empty string. The bar must be visible and no
+# window may cover it.
+func _segment_at(pos: Vector2) -> String:
     if not is_instance_valid(self) or not visible:
         return ""
     if main_map != null and is_instance_valid(main_map) \
@@ -305,7 +330,7 @@ func _is_segment_hovered(mouse_pos: Vector2) -> String:
         return ""
     for key in _segment_roots:
         var seg: Control = _segment_roots[key]
-        if seg != null and seg.visible and seg.get_global_rect().has_point(mouse_pos):
+        if seg != null and seg.visible and seg.get_global_rect().has_point(pos):
             return key
     return ""
 
@@ -318,8 +343,17 @@ func segment_global_rect(seg_key: String) -> Rect2:
     return seg.get_global_rect()
 
 func _process_tooltips(delta: float, mouse_pos: Vector2) -> void:
-    if main_map != null and is_instance_valid(main_map) and main_map.has_method("_process_treasury_tooltip"):
-        main_map._process_treasury_tooltip(delta)
+    _advance_touch(delta)
+    if _touch_index >= 0 and not _touch_long_shown:
+        # The hold is being timed: the emulated mouse under the finger must not
+        # turn it into an ordinary hover before the long tap fires.
+        return
+    if not _touch_tooltip_segment.is_empty():
+        if _touch_tooltip_segment == SEG_TREASURY:
+            _forward_treasury_tooltip(delta)
+        _refresh_touch_tooltip()
+        return
+    _forward_treasury_tooltip(delta)
     _poll_segment_tooltip(delta, mouse_pos, SEG_POPULATION, _population_tooltip_panel)
     # Happiness and public order share one breakdown panel and hover delay.
     var hovered := _is_segment_hovered(mouse_pos)
@@ -330,6 +364,130 @@ func _process_tooltips(delta: float, mouse_pos: Vector2) -> void:
         _flow_tooltip_panel.hide()
     _poll_segment_tooltip(delta, mouse_pos, _flow_segment, _flow_tooltip_panel)
     _refresh_flow_tooltip()
+
+func _forward_treasury_tooltip(delta: float) -> void:
+    if main_map != null and is_instance_valid(main_map) and main_map.has_method("_process_treasury_tooltip"):
+        main_map._process_treasury_tooltip(delta)
+
+# --- touch gestures ---------------------------------------------------------
+
+func _input(event: InputEvent) -> void:
+    if event is InputEventScreenTouch:
+        _handle_touch(event as InputEventScreenTouch)
+    elif event is InputEventScreenDrag:
+        _handle_touch_drag(event as InputEventScreenDrag)
+
+func _handle_touch(touch: InputEventScreenTouch) -> void:
+    if touch.pressed:
+        if _touch_index >= 0:
+            # A second finger cancels the hold instead of starting another one.
+            _cancel_touch_hold()
+            if not _touch_tooltip_segment.is_empty():
+                _hide_touch_tooltip()
+            return
+        if not _touch_tooltip_segment.is_empty():
+            _hide_touch_tooltip()
+        var seg_key := _segment_at(touch.position)
+        if seg_key.is_empty():
+            return
+        _touch_index = touch.index
+        _touch_segment = seg_key
+        _touch_start_pos = touch.position
+        _touch_elapsed = 0.0
+        _touch_long_shown = false
+        return
+    if touch.index != _touch_index:
+        return
+    var seg_key := _touch_segment
+    var long_shown := _touch_long_shown
+    _cancel_touch_hold()
+    if long_shown:
+        return
+    if _segment_at(touch.position) == seg_key:
+        _on_segment_clicked(seg_key)
+
+func _handle_touch_drag(drag: InputEventScreenDrag) -> void:
+    if drag.index != _touch_index or _touch_long_shown:
+        return
+    if drag.position.distance_to(_touch_start_pos) > LONG_TAP_MOVE_TOLERANCE:
+        _cancel_touch_hold()
+
+func _cancel_touch_hold() -> void:
+    _touch_index = -1
+    _touch_segment = ""
+    _touch_elapsed = 0.0
+    _touch_long_shown = false
+
+func _advance_touch(delta: float) -> void:
+    if _touch_index < 0 or _touch_long_shown:
+        return
+    if _segment_at(_touch_start_pos) != _touch_segment:
+        _cancel_touch_hold()
+        return
+    _touch_elapsed += delta
+    if _touch_elapsed < _hover_delay():
+        return
+    _touch_long_shown = true
+    _show_touch_tooltip(_touch_segment, _touch_start_pos)
+
+func _show_touch_tooltip(seg_key: String, pos: Vector2) -> void:
+    _touch_tooltip_segment = seg_key
+    _touch_tooltip_pos = pos
+    match seg_key:
+        SEG_POPULATION:
+            _population_hover_timer = 0.0
+            _population_locked = _show_population_tooltip(pos)
+            if not _population_locked:
+                _touch_tooltip_segment = ""
+        SEG_TREASURY:
+            var shown := false
+            if main_map != null and is_instance_valid(main_map) \
+                    and main_map.has_method("show_map_treasury_tooltip_touch"):
+                shown = bool(main_map.show_map_treasury_tooltip_touch(pos))
+            if not shown:
+                _touch_tooltip_segment = ""
+        _:
+            _flow_segment = seg_key
+            _flow_hover_timer = 0.0
+            _flow_locked = _show_flow_tooltip(pos)
+            if not _flow_locked:
+                _touch_tooltip_segment = ""
+
+func _refresh_touch_tooltip() -> void:
+    if _touch_tooltip_segment.is_empty():
+        return
+    if _touch_tooltip_segment == SEG_POPULATION:
+        if not _show_population_tooltip(_touch_tooltip_pos):
+            _hide_touch_tooltip()
+        return
+    if _touch_tooltip_segment == SEG_TREASURY:
+        return
+    if _flow_tooltip_panel == null or not _flow_tooltip_panel.visible:
+        _hide_touch_tooltip()
+        return
+    _refresh_flow_tooltip()
+
+func _hide_touch_tooltip() -> void:
+    var seg_key := _touch_tooltip_segment
+    _touch_tooltip_segment = ""
+    _touch_tooltip_pos = Vector2.ZERO
+    match seg_key:
+        SEG_POPULATION:
+            _population_locked = false
+            _population_hover_timer = 0.0
+            if is_instance_valid(_population_tooltip_panel):
+                _population_tooltip_panel.hide()
+        SEG_TREASURY:
+            if main_map != null and is_instance_valid(main_map) \
+                    and main_map.has_method("hide_map_treasury_tooltip"):
+                main_map.hide_map_treasury_tooltip()
+        "":
+            pass
+        _:
+            _flow_locked = false
+            _flow_hover_timer = 0.0
+            if is_instance_valid(_flow_tooltip_panel):
+                _flow_tooltip_panel.hide()
 
 func _poll_segment_tooltip(delta: float, mouse_pos: Vector2, seg_key: String, panel: Panel) -> void:
     if panel == null or not is_instance_valid(panel):
@@ -559,8 +717,13 @@ func _place_panel(panel: Panel, mouse_pos: Vector2) -> bool:
     return true
 
 func hide_all_tooltips() -> void:
+    _cancel_touch_hold()
+    _touch_tooltip_segment = ""
+    _touch_tooltip_pos = Vector2.ZERO
     _population_locked = false
     _flow_locked = false
+    _population_hover_timer = 0.0
+    _flow_hover_timer = 0.0
     if is_instance_valid(_population_tooltip_panel):
         _population_tooltip_panel.hide()
     if is_instance_valid(_flow_tooltip_panel):

@@ -19,6 +19,45 @@ func _check(condition: bool, label: String, state: Dictionary) -> void:
         state["failed"] = true
         print("FAIL: " + label)
 
+class MockMap:
+    extends Node
+    var opened: Array = []
+    var city_visible: bool = false
+    var blocked: bool = false
+    var treasury_shown: bool = false
+    var hide_treasury_calls: int = 0
+    func is_city_ui_visible() -> bool:
+        return city_visible
+    func is_status_bar_blocked() -> bool:
+        return blocked or city_visible
+    func open_city() -> void:
+        opened.append("city")
+    func open_city_resources(section_id: String) -> void:
+        opened.append("resources:" + section_id)
+    func open_city_management_policies() -> void:
+        opened.append("policies")
+    func show_map_treasury_tooltip_touch(_pos: Vector2) -> bool:
+        treasury_shown = true
+        return true
+    func hide_map_treasury_tooltip() -> void:
+        treasury_shown = false
+        hide_treasury_calls += 1
+    func _process_treasury_tooltip(_delta: float) -> void:
+        pass
+
+func _touch(bar: Control, index: int, pos: Vector2, pressed: bool) -> void:
+    var event := InputEventScreenTouch.new()
+    event.index = index
+    event.position = pos
+    event.pressed = pressed
+    bar._input(event)
+
+func _touch_drag(bar: Control, index: int, pos: Vector2) -> void:
+    var event := InputEventScreenDrag.new()
+    event.index = index
+    event.position = pos
+    bar._input(event)
+
 func _run() -> void:
     var state := {"failed": false}
 
@@ -204,6 +243,99 @@ func _run() -> void:
     bar._process_tooltips(0.1, order_pos)
     _check(rows.get_child_count() == 6 and rows.get_child(0).text.contains("+0.5"),
         "order refreshes when the lawkeeper stops working", state)
+
+    # Touch gestures: a single tap jumps to the city screen on release, a long
+    # tap opens the breakdown tooltip and does not navigate.
+    bar.hide_all_tooltips()
+    var mock := MockMap.new()
+    bar.main_map = mock
+    var away := Vector2(500, 500)
+    var tap_map := {
+        "population": ["city", ""],
+        "treasury": ["policies", ""],
+        "happiness": ["resources:happiness", "Happiness"],
+        "entertainment": ["resources:culture", "Entertainment"],
+        "public_order": ["resources:public_order", "Public Order"],
+        "health": ["resources:health", "Health"],
+    }
+    for key in tap_map:
+        var pos: Vector2 = bar.segment_global_rect(key).get_center()
+        mock.opened.clear()
+        _touch(bar, 0, pos, true)
+        _check(mock.opened.is_empty(), "a touch press on %s does not navigate yet" % key, state)
+        var emulated := InputEventMouseButton.new()
+        emulated.button_index = MOUSE_BUTTON_LEFT
+        emulated.pressed = true
+        emulated.device = InputEvent.DEVICE_ID_EMULATION
+        bar._on_segment_gui_input(emulated, key)
+        _check(mock.opened.is_empty(), "the emulated mouse press of %s does not navigate" % key, state)
+        _touch(bar, 0, pos, false)
+        _check(mock.opened == [tap_map[key][0]],
+            "a single tap on %s navigates on release (got %s)" % [key, str(mock.opened)], state)
+        bar.hide_all_tooltips()
+        mock.treasury_shown = false
+        mock.hide_treasury_calls = 0
+        _touch(bar, 0, pos, true)
+        bar._process_tooltips(0.1, away)
+        _check(not bar._touch_long_shown, "the long tap of %s waits out the delay" % key, state)
+        bar._process_tooltips(1.0, away)
+        var shown := false
+        match key:
+            "population":
+                shown = bar._population_tooltip_panel.visible
+            "treasury":
+                shown = mock.treasury_shown
+            _:
+                shown = bar._flow_tooltip_panel.visible \
+                        and bar._flow_segment == key \
+                        and bar._flow_tooltip_content.get_child(0).text.contains(tap_map[key][1])
+        _check(shown, "a long tap on %s opens its tooltip" % key, state)
+        _touch(bar, 0, pos, false)
+        _check(mock.opened == [tap_map[key][0]],
+            "the long tap on %s does not navigate" % key, state)
+        bar._process_tooltips(0.1, away)
+        var still_shown := false
+        match key:
+            "population":
+                still_shown = bar._population_tooltip_panel.visible
+            "treasury":
+                still_shown = mock.treasury_shown
+            _:
+                still_shown = bar._flow_tooltip_panel.visible
+        _check(still_shown, "the %s tooltip stays after the lift" % key, state)
+        _touch(bar, 0, away, true)
+        var dismissed := false
+        match key:
+            "population":
+                dismissed = not bar._population_tooltip_panel.visible
+            "treasury":
+                dismissed = not mock.treasury_shown and mock.hide_treasury_calls > 0
+            _:
+                dismissed = not bar._flow_tooltip_panel.visible
+        _check(dismissed, "a new touch dismisses the %s tooltip" % key, state)
+        _touch(bar, 0, away, false)
+        mock.opened.clear()
+
+    # A moving finger cancels the hold instead of opening a tooltip or a tab.
+    bar.hide_all_tooltips()
+    var pop_pos: Vector2 = bar.segment_global_rect("population").get_center()
+    mock.opened.clear()
+    _touch(bar, 0, pop_pos, true)
+    _touch_drag(bar, 0, pop_pos + Vector2(30, 0))
+    bar._process_tooltips(1.0, away)
+    _check(not bar._population_tooltip_panel.visible,
+        "a drag cancels the hold before the tooltip opens", state)
+    _touch(bar, 0, pop_pos + Vector2(30, 0), false)
+    _check(mock.opened.is_empty(), "a drag does not navigate", state)
+
+    # A real mouse press keeps its immediate jump.
+    mock.opened.clear()
+    var mouse := InputEventMouseButton.new()
+    mouse.button_index = MOUSE_BUTTON_LEFT
+    mouse.pressed = true
+    mouse.device = 0
+    bar._on_segment_gui_input(mouse, "population")
+    _check(mock.opened == ["city"], "a real mouse press still navigates at once", state)
 
     bar.queue_free()
     if state["failed"]:
