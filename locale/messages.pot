@@ -6327,7 +6327,7 @@ msgid "Presses the apples and ferments the juice into cider."
 msgstr ""
 
 msgctxt "crafts.description"
-msgid "Prints paper credit against the city's paper stock and pays its virtual seigniorage into the treasury. No physical banknote is produced."
+msgid "Prints paper credit against the city's [ref:products:paper] stock and pays its virtual seigniorage into the treasury. No physical banknote is produced."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -15675,7 +15675,7 @@ msgid "Allows scouts to explore areas in the fog of war."
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows the Mint to use paper credit. Choose Coins only, Paper only, or Mixed in City management → Currency. Paper money produces virtual seigniorage; it does not create a storable banknote good."
+msgid "Allows the [ref:buildings:mint] to use paper credit. Choose Coins only, Paper only, or Mixed in City management → Currency. Paper money produces virtual seigniorage; it does not create a storable banknote good."
 msgstr ""
 
 msgctxt "technologies.description"

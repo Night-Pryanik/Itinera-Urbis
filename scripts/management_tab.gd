@@ -186,32 +186,32 @@ func _build_currency() -> void:
     var selector := OptionButton.new()
     selector.name = "CurrencyModeSelector"
     for mode in CityData.CURRENCY_MODES:
-        selector.add_item(tr(_currency_mode_name(mode)))
+        selector.add_item(_currency_mode_name(mode))
         selector.set_item_metadata(selector.item_count - 1, mode)
     selector.select(maxi(0, CityData.CURRENCY_MODES.find(CityData.currency_mode)))
     selector.item_selected.connect(_on_currency_mode_selected)
     content.add_child(selector)
-    var details := _label(content, tr(_currency_mode_description(CityData.currency_mode)))
+    var details := _label(content, _currency_mode_description(CityData.currency_mode))
     details.name = "CurrencyModeDetails"
     details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 func _currency_mode_name(mode: String) -> String:
     match mode:
         "paper":
-            return "Paper only"
+            return tr("Paper only")
         "mixed":
-            return "Mixed"
+            return tr("Mixed")
         _:
-            return "Coins only"
+            return tr("Coins only")
 
 func _currency_mode_description(mode: String) -> String:
     match mode:
         "paper":
-            return "Paper only: the Mint uses paper credit, coin strikes and Assaying are disabled, and Mint and Tax Yard upkeep is increased. No physical banknote or trade bonus is created."
+            return tr("Paper only: the Mint uses paper credit, coin strikes and Assaying are disabled, and Mint and Tax Yard upkeep is increased. No physical banknote or trade bonus is created.")
         "mixed":
-            return "Mixed: one coin-production slot and one virtual paper-credit slot. Upkeep of all built buildings is slightly increased."
+            return tr("Mixed: one coin-production slot and one virtual paper-credit slot. Upkeep of all built buildings is slightly increased.")
         _:
-            return "Coins only: the default mode, with the ordinary coin strikes, seigniorage and building upkeep."
+            return tr("Coins only: the default mode, with the ordinary coin strikes, seigniorage and building upkeep.")
 
 func _on_currency_mode_selected(index: int) -> void:
     if index < 0 or index >= CityData.CURRENCY_MODES.size():

@@ -95,7 +95,7 @@
       "display_result": { "seigniorage": 30 },
       "time": 10.0,
       "unlock_tech": "paper_money",
-      "description": "Prints paper credit against the city's paper stock and pays its virtual seigniorage into the treasury. No physical banknote is produced."
+      "description": "Prints paper credit against the city's [ref:products:paper] stock and pays its virtual seigniorage into the treasury. No physical banknote is produced."
     },
     {
       "id": "strike_platinum_coins",

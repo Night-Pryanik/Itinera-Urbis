@@ -3807,6 +3807,55 @@ func currency_recipe_allowed(recipe_id: String, building_id: String = "mint") ->
         return currency_mode == CURRENCY_COINS or currency_mode == CURRENCY_MIXED
     return true
 
+# The kind of recipe that can occupy a Mint slot. Generated coin recipes are
+# classified by their base recipe, just like the mode gate.
+func _mint_slot_recipe_kind(recipe_id: String) -> String:
+    if recipe_id.is_empty() or recipe_id == "empty":
+        return "empty"
+    if is_coin_strike_recipe(recipe_id):
+        return "coin"
+    if _base_recipe_id(recipe_id) == PAPER_MONEY_RECIPE:
+        return "paper"
+    return "other"
+
+# Whether a recipe can be assigned to one concrete slot. In Paper-only mode the
+# single slot is the paper slot; in the other modes slot 0 is the coin slot and
+# Mixed mode reserves slot 1 for paper. There can be only one recipe of either
+# currency kind in a Mint. Empty remains a valid choice in every existing slot.
+func can_assign_recipe_to_slot(recipe_id: String, building_id: String, slot_idx: int, slots: Array = []) -> bool:
+    if slot_idx < 0:
+        return false
+    var selected_id := str(recipe_id)
+    if selected_id.is_empty() or selected_id == "empty":
+        return slot_idx < slots.size() or slot_idx < get_production_slot_count(building_id)
+    if not can_craft_in(selected_id, building_id):
+        return false
+    if building_id != "mint":
+        return true
+    if slot_idx >= get_production_slot_count("mint"):
+        return false
+
+    var kind := _mint_slot_recipe_kind(selected_id)
+    if slot_idx == 0:
+        var required_kind := "paper" if currency_mode == CURRENCY_PAPER else "coin"
+        if kind != required_kind:
+            return false
+    elif slot_idx == 1:
+        if currency_mode != CURRENCY_MIXED or kind != "paper":
+            return false
+    elif kind != "other":
+        # Technology-granted extra slots retain ordinary mod recipes, not a
+        # second currency recipe.
+        return false
+
+    if kind == "coin" or kind == "paper":
+        for i in range(slots.size()):
+            if i == slot_idx:
+                continue
+            if _mint_slot_recipe_kind(str(slots[i])) == kind:
+                return false
+    return true
+
 # The recipe used when a mode creates a fresh Mint slot. Existing compatible
 # recipes are preserved by _sync_currency_slots(); this is only the fallback.
 func _default_mint_recipe(slot_index: int) -> String:
@@ -5137,10 +5186,10 @@ func sync_production_slots() -> void:
 func _fit_slots_to_capacity(record: Dictionary, building_id: String) -> bool:
     var slots: Array = record.get("slots", [])
     var want := get_production_slot_count(building_id)
-    # Technologies normally only grow a slot array. A currency mode can also
-    # shrink or re-layout the Mint's array, so compact that array instead of
-    # leaving an inactive second slot behind after a load or a mode switch.
-    if building_id == "mint" and _should_normalize_mint_slots(slots):
+    # Mint layouts depend on both capacity and mode. Reconcile them even when
+    # the array already has the requested size, so a second slot cannot survive
+    # a return to Coins-only mode.
+    if building_id == "mint":
         var compact := _normalize_mint_slots(slots, want)
         if compact == slots:
             return false
@@ -5154,67 +5203,85 @@ func _fit_slots_to_capacity(record: Dictionary, building_id: String) -> bool:
     record["slots"] = slots
     return true
 
-# Ordinary coin saves keep the old grow-only slot behaviour. A paper recipe is
-# the one saved value that requires reconciliation even after returning to
-# Coins-only mode; Paper and Mixed always normalize the layout.
+# Coins-only saves normally need no reconciliation. A second slot, a misplaced
+# recipe, or a duplicate currency recipe still requires the normalizer; Paper
+# and Mixed always check their mode-specific layout.
 func _should_normalize_mint_slots(old_slots: Array) -> bool:
     if currency_mode != CURRENCY_COINS:
         return true
-    for value in old_slots:
-        if _base_recipe_id(str(value)) == PAPER_MONEY_RECIPE:
+    if old_slots.size() > get_production_slot_count("mint"):
+        return true
+    var coin_seen := false
+    for i in range(old_slots.size()):
+        var kind := _mint_slot_recipe_kind(str(old_slots[i]))
+        if kind == "empty":
+            continue
+        if kind == "paper":
+            return true
+        if kind == "coin":
+            if coin_seen or i != 0:
+                return true
+            coin_seen = true
+        elif i < 2:
             return true
     return false
 
-# Normalizes the Mint slots for the active mode. Compatible choices are kept;
-# when a mode needs a recipe that is not present, its ordinary default is used.
-# The first slot is the coin production slot in Mixed mode and the second is
-# the virtual paper-credit slot. Other technology-granted slots, if a mod adds
-# any, are retained after those two.
+# Normalizes the Mint slots for the active mode. At most one coin and one paper
+# recipe survive, in their mode-specific positions. Explicit empty choices are
+# preserved; a newly introduced slot receives its ordinary default recipe.
 func _normalize_mint_slots(old_slots: Array, want: int) -> Array:
     if want <= 0:
         return []
-    var coin_recipes: Array = []
-    var paper_recipes: Array = []
+    var coin_recipe := ""
+    var paper_recipe := ""
     var other_recipes: Array = []
     for value in old_slots:
         var recipe_id := str(value)
         if recipe_id.is_empty() or recipe_id == "empty":
             continue
         if is_coin_strike_recipe(recipe_id):
-            coin_recipes.append(recipe_id)
+            if coin_recipe.is_empty():
+                coin_recipe = recipe_id
         elif _base_recipe_id(recipe_id) == PAPER_MONEY_RECIPE:
-            paper_recipes.append(recipe_id)
+            if paper_recipe.is_empty():
+                paper_recipe = recipe_id
         else:
             other_recipes.append(recipe_id)
 
     var result: Array = []
-    if currency_mode == CURRENCY_PAPER:
-        result.append(paper_recipes[0] if not paper_recipes.is_empty() \
-                else _default_mint_recipe(0))
-    elif currency_mode == CURRENCY_MIXED:
-        result.append(coin_recipes[0] if not coin_recipes.is_empty() \
-                else _default_mint_recipe(0))
-        result.append(paper_recipes[0] if not paper_recipes.is_empty() \
-                else _default_mint_recipe(1))
-    else:
-        result.append(coin_recipes[0] if not coin_recipes.is_empty() \
-                else _default_mint_recipe(0))
+    var coin_used := false
+    var paper_used := false
+    var other_index := 0
+    for slot_idx in range(want):
+        var value := "empty"
+        var required_kind := ""
+        if slot_idx == 0:
+            required_kind = "paper" if currency_mode == CURRENCY_PAPER else "coin"
+        elif slot_idx == 1 and currency_mode == CURRENCY_MIXED:
+            required_kind = "paper"
 
-    # Keep any additional compatible choices for modded slot grants, without
-    # allowing an inactive recipe to occupy a slot in the current mode.
-    var extras: Array = other_recipes.duplicate()
-    if currency_mode == CURRENCY_COINS or currency_mode == CURRENCY_MIXED:
-        extras.append_array(coin_recipes.slice(1))
-    if currency_mode == CURRENCY_PAPER or currency_mode == CURRENCY_MIXED:
-        extras.append_array(paper_recipes.slice(1))
-    for recipe_id in extras:
-        if result.size() >= want:
-            break
-        result.append(recipe_id)
-    while result.size() < want:
-        result.append("empty")
-    if result.size() > want:
-        result.resize(want)
+        if required_kind == "coin" and not coin_used and not coin_recipe.is_empty() \
+                and currency_recipe_allowed(coin_recipe, "mint"):
+            value = coin_recipe
+            coin_used = true
+        elif required_kind == "paper" and not paper_used and not paper_recipe.is_empty() \
+                and currency_recipe_allowed(paper_recipe, "mint"):
+            value = paper_recipe
+            paper_used = true
+        elif not required_kind.is_empty():
+            var old_value := str(old_slots[slot_idx]) if slot_idx < old_slots.size() else ""
+            if old_value.is_empty() or old_value == "empty":
+                # An empty slot is a player choice, not a missing recipe that
+                # should be replaced during a save or a mode change.
+                value = "empty"
+            else:
+                value = _default_mint_recipe(slot_idx)
+        elif slot_idx >= 2 and other_index < other_recipes.size():
+            # Extra slots granted by a mod can retain ordinary recipes, but not
+            # another coin or paper recipe.
+            value = other_recipes[other_index]
+            other_index += 1
+        result.append(value)
     return result
 
 # Applies a mode change (and restores it from a save) to standing and queued

@@ -39,6 +39,8 @@ func _run() -> void:
                 "Paper Money must belong to Medieval", state)
         check(paper_tech.get("prerequisites", []) == [["paper", "banking"]],
                 "Paper Money must require exactly paper and banking", state)
+        check(str(paper_tech.get("description", "")).contains("[ref:buildings:mint"),
+                "Paper Money must link to the Mint", state)
         check(not ("printing" in paper_tech.get("prerequisites", [])) \
                 and not ("assaying" in paper_tech.get("prerequisites", [])),
                 "Printing and Assaying are not direct prerequisites", state)
@@ -56,6 +58,8 @@ func _run() -> void:
                 "one paper-credit cycle must take 10 seconds", state)
         check(paper_recipe.get("result", {}).is_empty(),
                 "paper credit must not create a physical result", state)
+        check(str(paper_recipe.get("description", "")).contains("[ref:products:paper"),
+                "the paper recipe must link to paper", state)
     check(gdata.is_virtual_product("seigniorage"),
             "seigniorage must remain a virtual yield", state)
     check(gdata.get_price("seigniorage") <= 0.0,
@@ -241,12 +245,184 @@ func _run() -> void:
     check(not "print_paper_money" in city.city_built_buildings[0].get("slots", []),
             "the fallback mode must also remove paper slots from the save", state)
 
+    _test_slot_assignment_regressions(city, save_manager, state)
+    _test_currency_text_regressions(state)
+
     if state["failed"]:
         print("PAPER MONEY TEST FAILED")
         quit(1)
     else:
         print("PAPER MONEY TEST OK")
         quit(0)
+
+func _test_slot_assignment_regressions(city, save_manager, state: Dictionary) -> void:
+    city.unlocked_technologies = ["coinage", "paper_money"]
+    city.currency_mode = city.CURRENCY_MIXED
+    city.building_construction = {}
+    city.city_built_buildings = [{
+        "id": "mint",
+        "slots": ["strike_copper_coins", "print_paper_money"],
+        "slot_containers": [],
+    }]
+    var slots: Array = city.city_built_buildings[0]["slots"]
+
+    check(city.can_assign_recipe_to_slot(
+            "strike_silver_coins", "mint", 0, slots),
+            "slot 0 must accept another coin strike", state)
+    check(not city.can_assign_recipe_to_slot(
+            "print_paper_money", "mint", 0, slots),
+            "slot 0 must reject paper in Mixed mode", state)
+    check(not city.can_assign_recipe_to_slot(
+            "strike_silver_coins", "mint", 1, slots),
+            "slot 1 must reject a coin strike", state)
+    check(city.can_assign_recipe_to_slot("empty", "mint", 0, slots),
+            "an empty choice must remain available", state)
+
+    city.currency_mode = city.CURRENCY_PAPER
+    var paper_slots := ["print_paper_money"]
+    check(city.can_assign_recipe_to_slot(
+            "print_paper_money", "mint", 0, paper_slots),
+            "Paper-only must keep its single paper slot assignable", state)
+    check(not city.can_assign_recipe_to_slot(
+            "strike_copper_coins", "mint", 0, paper_slots),
+            "Paper-only must reject coin strikes", state)
+    city.currency_mode = city.CURRENCY_COINS
+    var coin_slots := ["strike_copper_coins"]
+    check(city.can_assign_recipe_to_slot(
+            "strike_silver_coins", "mint", 0, coin_slots),
+            "Coins-only must keep its single coin slot assignable", state)
+    check(not city.can_assign_recipe_to_slot(
+            "print_paper_money", "mint", 0, coin_slots),
+            "Coins-only must reject paper", state)
+    city.currency_mode = city.CURRENCY_MIXED
+
+    var duplicate_coins := ["strike_copper_coins", "strike_silver_coins"]
+    check(not city.can_assign_recipe_to_slot(
+            "strike_gold_coins", "mint", 0, duplicate_coins),
+            "a second coin recipe must be rejected", state)
+    var duplicate_papers := ["print_paper_money", "print_paper_money"]
+    check(not city.can_assign_recipe_to_slot(
+            "print_paper_money", "mint", 1, duplicate_papers),
+            "a second paper recipe must be rejected", state)
+    check(city._normalize_mint_slots(duplicate_coins, 2) ==
+            ["strike_copper_coins", "print_paper_money"],
+            "normalization must remove a second coin recipe", state)
+    var same_coins := ["strike_copper_coins", "strike_copper_coins"]
+    check(city._normalize_mint_slots(same_coins, 2) ==
+            ["strike_copper_coins", "print_paper_money"],
+            "normalization must remove a repeated coin recipe", state)
+    check(city._normalize_mint_slots(duplicate_papers, 2) ==
+            ["strike_copper_coins", "print_paper_money"],
+            "normalization must remove a second paper recipe", state)
+
+    # Exercise the same callback used by the recipe popup, including its guard
+    # for callers that bypass the filtered list.
+    var panel = load("res://scripts/building_panel.gd").new()
+    var button := Button.new()
+    panel._on_craft_item_selected(0, 0, "strike_silver_coins", null, button)
+    check(city.city_built_buildings[0]["slots"][0] == "strike_silver_coins",
+            "a valid manual coin assignment must be applied", state)
+    panel._on_craft_item_selected(0, 0, "print_paper_money", null, button)
+    check(city.city_built_buildings[0]["slots"][0] == "strike_silver_coins",
+            "an invalid manual paper assignment must be ignored", state)
+    panel._on_craft_item_selected(0, 1, "strike_gold_coins", null, button)
+    check(city.city_built_buildings[0]["slots"][1] == "print_paper_money",
+            "an invalid manual coin assignment to slot 1 must be ignored", state)
+    panel._on_craft_item_selected(0, 0, "empty", null, button)
+    panel._on_craft_item_selected(0, 1, "empty", null, button)
+    check(city.city_built_buildings[0]["slots"] == ["empty", "empty"],
+            "manual assignment must allow empty slots", state)
+    button.free()
+    panel.free()
+
+    # Ordinary mode transitions retain the existing Paper Money layout.
+    city.city_built_buildings = [{
+        "id": "mint", "slots": ["strike_copper_coins", "print_paper_money"],
+        "slot_containers": [],
+    }]
+    city.currency_mode = city.CURRENCY_MIXED
+    check(city.set_currency_mode(city.CURRENCY_PAPER),
+            "Mixed must switch to Paper-only", state)
+    check(city.city_built_buildings[0]["slots"] == ["print_paper_money"],
+            "Paper-only must retain one paper slot", state)
+    check(city.set_currency_mode(city.CURRENCY_MIXED),
+            "Paper-only must switch back to Mixed", state)
+    check(city.city_built_buildings[0]["slots"] ==
+            ["strike_copper_coins", "print_paper_money"],
+            "Mixed must restore the coin and paper slots", state)
+    check(city.set_currency_mode(city.CURRENCY_COINS),
+            "Mixed must switch to Coins-only", state)
+    check(city.city_built_buildings[0]["slots"] == ["strike_copper_coins"],
+            "Coins-only must shrink to one slot", state)
+
+    # The reported regression: a second empty or coin slot must not survive a
+    # return from Mixed to Coins-only, even without a paper recipe in slot 0.
+    city.currency_mode = city.CURRENCY_MIXED
+    city.city_built_buildings[0]["slots"] = ["strike_copper_coins", "empty"]
+    check(city.set_currency_mode(city.CURRENCY_COINS),
+            "Mixed with an empty second slot must switch to Coins-only", state)
+    check(city.city_built_buildings[0]["slots"] == ["strike_copper_coins"],
+            "an empty second slot must be removed in Coins-only", state)
+    city.currency_mode = city.CURRENCY_MIXED
+    city.city_built_buildings[0]["slots"] = ["strike_copper_coins", "strike_silver_coins"]
+    check(city.set_currency_mode(city.CURRENCY_COINS),
+            "Mixed with two coin slots must switch to Coins-only", state)
+    check(city.city_built_buildings[0]["slots"] == ["strike_copper_coins"],
+            "two coin slots must be compacted in Coins-only", state)
+
+    # Save restoration uses the same validation and preserves explicit empties.
+    save_manager.saved_data = {
+        "city_name": "Slot Test",
+        "unlocked_technologies": ["coinage", "paper_money"],
+        "currency_mode": "mixed",
+        "city_built_buildings": [{
+            "id": "mint", "slots": ["empty", "print_paper_money"],
+            "slot_containers": [],
+        }],
+        "building_construction": {},
+    }
+    save_manager.apply_loaded_data()
+    check(city.city_built_buildings[0]["slots"] == ["empty", "print_paper_money"],
+            "loading must preserve an empty Mixed slot", state)
+    save_manager.saved_data["currency_mode"] = "coins"
+    save_manager.saved_data["city_built_buildings"] = [{
+        "id": "mint", "slots": ["strike_copper_coins", "empty"],
+        "slot_containers": [],
+    }]
+    save_manager.apply_loaded_data()
+    check(city.city_built_buildings[0]["slots"] == ["strike_copper_coins"],
+            "loading Coins-only must remove a stale second slot", state)
+    save_manager.saved_data["currency_mode"] = "mixed"
+    save_manager.saved_data["city_built_buildings"] = [{
+        "id": "mint", "slots": ["print_paper_money", "print_paper_money"],
+        "slot_containers": [],
+    }]
+    save_manager.apply_loaded_data()
+    check(city.city_built_buildings[0]["slots"] ==
+            ["strike_copper_coins", "print_paper_money"],
+            "loading must normalize duplicate paper recipes", state)
+
+
+func _test_currency_text_regressions(state: Dictionary) -> void:
+    var source := FileAccess.get_file_as_string("res://scripts/management_tab.gd")
+    var template := FileAccess.get_file_as_string("res://locale/messages.pot")
+    var russian := FileAccess.get_file_as_string("res://locale/ru.po")
+    var texts := [
+        "Coins only",
+        "Paper only",
+        "Mixed",
+        "Coins only: the default mode, with the ordinary coin strikes, seigniorage and building upkeep.",
+        "Paper only: the Mint uses paper credit, coin strikes and Assaying are disabled, and Mint and Tax Yard upkeep is increased. No physical banknote or trade bonus is created.",
+        "Mixed: one coin-production slot and one virtual paper-credit slot. Upkeep of all built buildings is slightly increased.",
+    ]
+    for text in texts:
+        check(source.contains("tr(\"" + text + "\")"),
+                "currency text must have a literal tr() key: " + text, state)
+        check(template.contains("msgid \"" + text + "\""),
+                "the template must contain currency text: " + text, state)
+        check(russian.contains("msgid \"" + text + "\""),
+                "the Russian catalog must contain currency text: " + text, state)
+
 
 func check(condition: bool, message: String, state: Dictionary) -> void:
     if condition:
