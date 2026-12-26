@@ -333,7 +333,7 @@ func _test_slot_assignment_regressions(city, save_manager, state: Dictionary) ->
             "manual assignment must allow empty slots", state)
     panel.free()
 
-    # Ordinary mode transitions retain the existing Paper Money layout.
+    # Mode transitions keep the active Paper Money layout.
     city.city_built_buildings = [{
         "id": "mint", "slots": ["strike_copper_coins", "print_paper_money"],
         "slot_containers": [],
@@ -353,8 +353,8 @@ func _test_slot_assignment_regressions(city, save_manager, state: Dictionary) ->
     check(city.city_built_buildings[0]["slots"] == ["strike_copper_coins"],
             "Coins-only must shrink to one slot", state)
 
-    # The reported regression: a second empty or coin slot must not survive a
-    # return from Mixed to Coins-only, even without a paper recipe in slot 0.
+    # Coins-only capacity must shrink even when the old second slot is empty
+    # or contains another coin, without a paper recipe in slot 0.
     city.currency_mode = city.CURRENCY_MIXED
     city.city_built_buildings[0]["slots"] = ["strike_copper_coins", "empty"]
     check(city.set_currency_mode(city.CURRENCY_COINS),
