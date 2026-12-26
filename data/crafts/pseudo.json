@@ -85,6 +85,19 @@
       "description": "Gold struck into the heaviest coin of the city, kept for its largest bargains."
     },
     {
+      // Paper credit is virtual, just like struck coin: the recipe spends paper and pays
+      // seigniorage directly to the treasury. No banknote product enters the warehouse.
+      "id": "print_paper_money",
+      "name": "Print Paper Money",
+      "produced_in": [ "mint" ],
+      "resources": { "paper": 20 },
+      "result": {  },
+      "display_result": { "seigniorage": 30 },
+      "time": 10.0,
+      "unlock_tech": "paper_money",
+      "description": "Prints paper credit against the city's paper stock and pays its virtual seigniorage into the treasury. No physical banknote is produced."
+    },
+    {
       // A pass recipe, like "Science": it spends no material, and the building's fixed
       // yield (additional_yield.entertainment) is the real output (see CityData.do_tick).
       "id": "entertainment",
