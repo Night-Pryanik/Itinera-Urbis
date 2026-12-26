@@ -359,6 +359,15 @@
       "production_bonus": 0.15
     },
     {
+      // Platinum labware survives aqua regia and strong heat, giving nothing to the liquid
+      // and wearing away so slowly that an alchemist's bench consumes it at a low rate.
+      "resource": "platinum_vessels",
+      "profession": [ "alchemist" ],
+      "amount": 10,
+      "interval": 30,
+      "production_bonus": 0.15
+    },
+    {
       // Turpentine protects and dresses worked timber for carpenters and furniture makers
       // and dissolves oils and stains in the dyer's workshop.
       "resource": "turpentine",

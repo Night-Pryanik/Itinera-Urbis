@@ -164,7 +164,7 @@
       "group": "food_plants",
       "subgroup": "cereals",
       "tech_required": "irrigation",
-      "allowed_terrain": [ "plain" ],
+      "allowed_terrain": [ "plain", "floodplain" ],
       "allowed_cover": [
         "none"
       ],
@@ -400,7 +400,7 @@
       "group": "food_plants",
       "subgroup": "tubers",
       "tech_required": "irrigation",
-      "allowed_terrain": [ "plain" ],
+      "allowed_terrain": [ "plain", "floodplain" ],
       "allowed_cover": [
         "none"
       ],

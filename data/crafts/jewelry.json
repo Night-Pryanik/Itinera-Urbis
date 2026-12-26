@@ -229,6 +229,50 @@
       "time": 18,
       "unlock_tech": "jewelry",
       "description": "Turns ivory into bangles, combs, pendants and beads."
+    },
+    {
+      "id": "platinum_jewelry_gold_sinter",
+      "name": "Platinum Jewelry (gold binder)",
+      "produced_in": [ "jeweler_house" ],
+      "resources": { "platinum_grains": 20, "gold": 10, "@smelting_fuel": 10 },
+      "result": { "platinum_jewelry": 10 },
+      "extra_kinds": [ "gemstone" ],
+      "time": 15,
+      "unlock_tech": "sintering",
+      "description": "Sinters [ref:products:platinum_grains|platinum grains] in a liquid [ref:products:gold|gold] binder into [ref:products:platinum_jewelry|platinum jewelry]."
+    },
+    {
+      "id": "platinum_jewelry_tumbaga_sinter",
+      "name": "Platinum Jewelry (tumbaga binder)",
+      "produced_in": [ "jeweler_house" ],
+      "resources": { "platinum_grains": 30, "gold": 5, "copper": 10, "@smelting_fuel": 10 },
+      "result": { "platinum_jewelry": 10 },
+      "extra_kinds": [ "gemstone" ],
+      "time": 20,
+      "unlock_tech": "sintering",
+      "description": "Sinters [ref:products:platinum_grains|platinum grains] in a gold-copper alloy binder that flows at a lower heat and stretches the gold further, yielding [ref:products:platinum_jewelry|platinum jewelry]."
+    },
+    {
+      "id": "platinum_jewelry_copper_sinter",
+      "name": "Platinum Jewelry (copper binder)",
+      "produced_in": [ "jeweler_house" ],
+      "resources": { "platinum_grains": 40, "copper": 20, "@smelting_fuel": 10 },
+      "result": { "platinum_jewelry": 10 },
+      "extra_kinds": [ "gemstone" ],
+      "time": 20,
+      "unlock_tech": "sintering",
+      "description": "Sinters [ref:products:platinum_grains|platinum grains] into [ref:products:platinum_jewelry|platinum jewelry] without gold, using [ref:products:copper|copper] under a reducing charcoal bed."
+    },
+    {
+      "id": "platinum_jewelry_wrought",
+      "name": "Platinum Jewelry (wrought)",
+      "produced_in": [ "jeweler_house" ],
+      "resources": { "platinum": 10, "@smelting_fuel": 10 },
+      "result": { "platinum_jewelry": 10 },
+      "extra_kinds": [ "gemstone" ],
+      "time": 20,
+      "unlock_tech": "powder_metallurgy",
+      "description": "Hammers clean refined [ref:products:platinum|platinum] directly into bright [ref:products:platinum_jewelry|platinum jewelry] with no added binder."
     }
   ]
 }

@@ -333,6 +333,16 @@
       "time": 10.0,
       "unlock_tech": "gunpowder",
       "description": "Mills saltpeter, sulfur and charcoal into black powder for blasting rock."
+    },
+    {
+      "id": "platinum_refining",
+      "name": "Platinum Refining",
+      "produced_in": [ "alchemist_house", "chemical_workshop" ],
+      "resources": { "platinum_grains": 20, "aqua_regia": 10, "sal_ammoniac": 10, "@smelting_fuel": 10 },
+      "result": { "platinum": 20 },
+      "time": 20.0,
+      "unlock_tech": "powder_metallurgy",
+      "description": "Dissolves [ref:products:platinum_grains|platinum grains] in [ref:products:aqua_regia|aqua regia], precipitates the salt with [ref:products:sal_ammoniac|sal ammoniac], and burns and compacts it into clean [ref:products:platinum|platinum]."
     }
   ]
 }

@@ -312,6 +312,24 @@
       "spawn_count": [ 1, 10 ],
       "icon": "galena.png",
       "color": [ 130, 135, 145 ]
+    },
+    {
+      "id": "platinum_placer",
+      "price": 30,
+      "name": "Platinum Placer",
+      "description": "Heavy silvery-white grains of native platinum lying in river gravel beside sand and black iron sand, washed down from mountain rocks. The grains never rust or tarnish, but they resist a charcoal fire and do not flow into a mould.\n\nPlacers like this were worked along the Pacific rivers of South America, where streams draining the western cordillera carry the heavy metal down to the coastal plain. In the world the placer is washed with a [ref:improvements:mine|mine] once [ref:technologies:sintering|sintering] unlocks the use of [ref:products:platinum_grains|platinum grains].",
+      "type": "raw",
+      "category": "metals",
+      "group": "",
+      "subgroup": "",
+      "tech_reveal": "native_metals",
+      "allowed_terrain": [ "plain", "hill" ],
+      "allowed_cover": [ "none", "temperate_rainforest_sparse", "temperate_dry_forest_sparse", "temperate_rainforest", "temperate_dry_forest", "tropical_rainforest_sparse", "tropical_dry_forest_sparse", "tropical_rainforest", "tropical_dry_forest" ],
+      "improved_by": [ "mine" ],
+      "produces": { "platinum_grains": 5 },
+      "spawn_count": [ 2, 5 ],
+      "icon": "platinum_placer.png",
+      "color": [ 200, 205, 210 ]
     }
   ]
 }

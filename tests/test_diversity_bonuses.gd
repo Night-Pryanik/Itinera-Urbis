@@ -1,7 +1,8 @@
 # Test of the diversity bonuses of data/bonuses.json: the tiers count the kinds
 # of a product group available during the tick, not the leftovers in the storage
-# and not the ration that happened to be eaten. The construction speed multiplier
-# reads the reached tier of the stone bonus.
+# and not the ration that happened to be eaten. The food-variety bonus is two-level:
+# breadth counts the diet categories on the table and depth counts varieties within
+# each category; it lowers the health drain.
 #   godot --headless --path . --script res://tests/test_diversity_bonuses.gd
 extends SceneTree
 
@@ -103,9 +104,7 @@ func _run() -> void:
     if goods.size() < 5:
         _finish(state)
         return
-    city.city_storage.clear()
-    city.city_quality_detail.clear()
-    city.reset_counters()
+    _clear(city)
     for i in range(2):
         city.add_to_storage(str(goods[i]), 20)
     var goods_row: Dictionary = _row(city, "consumer_goods")
@@ -126,68 +125,238 @@ func _run() -> void:
     check(is_equal_approx(city.get_diversity_happiness_rate(), 2.0),
         "five kinds must give +2.0 happiness/sec", state)
 
-    # --- The meat bonus counts the opportunity to eat a variety, not the ration ---
-    var meat: Array = gdata.product_groups.get("meat", [])
-    check(meat.size() >= 3, "the meat group must hold at least three kinds", state)
-    check(_row(city, "meat").get("bonus_type", "") == "food_variety",
-        "the meat bonus must be declared as food_variety", state)
+    # --- The two-level food-variety bonus ---
+    var food_config: Dictionary = _food_bonus(gdata)
+    check(not food_config.is_empty(),
+        "the food-variety bonus must be declared in data/bonuses.json", state)
+    if food_config.is_empty():
+        _finish(state)
+        return
+    var food_row: Dictionary = _row(city, "food_variety")
+    check(str(food_row.get("bonus_type", "")) == "food_variety",
+        "the food variety must be declared as food_variety", state)
 
-    # do_tick() resolves MainMap/TownsfolkManager for the population change.
-    var main_map := Node.new()
-    main_map.name = "MainMap"
-    get_root().add_child(main_map)
-    var townsfolk = load("res://scripts/townsfolk_manager.gd").new()
-    townsfolk.name = "TownsfolkManager"
-    main_map.add_child(townsfolk)
+    var categories: Array = []
+    for gid in food_config.get("category_groups", []):
+        var group_members: Array = gdata.product_groups.get(str(gid), [])
+        if not group_members.is_empty():
+            categories.append({"id": str(gid), "members": group_members})
+    check(categories.size() >= 5,
+        "the food variety bonus must watch at least five non-empty diet categories", state)
+    if categories.size() < 5:
+        _finish(state)
+        return
 
-    city.city_storage.clear()
-    city.city_quality_detail.clear()
-    city.city_food_pool.clear()
-    city.total_population = 11
-    var kinds: Array = [str(meat[0]), str(meat[1]), str(meat[2])]
-    var ration: int = max(0, city.total_population - 1) * int(city.food_per_citizen)
-    for pid in kinds:
-        city.city_food_pool[pid] = true
-        city.add_to_storage(pid, ration)
-    city.reset_counters()
-    var meat_row: Dictionary = _row(city, "meat")
-    check(int(meat_row.get("varieties", -1)) == 3 and is_equal_approx(float(meat_row.get("value", 0.0)), 0.10),
-        "three kinds of meat in stock must give +10%", state)
+    # Breadth: one variety from each of the first five categories.
+    _clear(city)
+    var expected_breadth: Array = [0.0, 0.05, 0.10, 0.10, 0.20]
+    for i in range(5):
+        city.add_to_storage(str(categories[i]["members"][0]), 20)
+        food_row = _row(city, "food_variety")
+        check(int(food_row.get("categories", -1)) == i + 1,
+            "the category count must grow by one with each new category", state)
+        check(is_equal_approx(float(food_row.get("breadth_value", -1.0)), float(expected_breadth[i])),
+            "the breadth tier at %d categories" % (i + 1), state)
+        check(is_equal_approx(float(food_row.get("depth_value", -1.0)), 0.0),
+            "one variety per category must not give depth", state)
+        check(is_equal_approx(float(food_row.get("value", -1.0)), float(expected_breadth[i])),
+            "the relief must equal the breadth value with no depth", state)
 
-    # Eating the ration must not turn the bonus off: availability during the tick
-    # is what counts, not whether a particular kind was on the plate.
-    city.do_tick()
-    meat_row = _row(city, "meat")
-    check(int(meat_row.get("varieties", -1)) == 3 and is_equal_approx(float(meat_row.get("value", 0.0)), 0.10),
-        "the tier must stay after the ration is eaten", state)
-    for pid in kinds:
-        check(int(city.get_storage_amount(pid)) < ration,
-            "the basket must feed on every kind of meat: %s" % pid, state)
+    # Depth: within one category, 2 / 3 / 5 varieties give +1% / +2% / +3%.
+    var deep: Dictionary = {}
+    for category in categories:
+        if (category["members"] as Array).size() >= 5:
+            deep = category
+            break
+    check(not deep.is_empty(),
+        "the diet must have a category with at least five varieties", state)
+    if not deep.is_empty():
+        _clear(city)
+        var deep_members: Array = deep["members"]
+        var expected_depth: Array = [0.0, 0.01, 0.02, 0.02, 0.03]
+        for count in range(1, 6):
+            city.add_to_storage(str(deep_members[count - 1]), 20)
+            food_row = _row(city, "food_variety")
+            check(int(food_row.get("categories", -1)) == 1,
+                "varieties of one category must stay one category", state)
+            check(is_equal_approx(float(food_row.get("breadth_value", -1.0)), 0.0),
+                "one category must not give a breadth bonus", state)
+            check(is_equal_approx(float(food_row.get("depth_value", -1.0)), float(expected_depth[count - 1])),
+                "the depth tier at %d varieties" % count, state)
+            var category_row: Dictionary = _category_row(food_row, str(deep["id"]))
+            check(is_equal_approx(float(category_row.get("value", -1.0)), float(expected_depth[count - 1])),
+                "the category row must report the same depth value", state)
+
+    # Depth sums across categories and is capped by depth_cap.
+    var deep_categories: Array = []
+    for category in categories:
+        if (category["members"] as Array).size() >= 5:
+            deep_categories.append(category)
+    check(deep_categories.size() >= 4,
+        "the diet must have at least four categories with five varieties", state)
+    if deep_categories.size() >= 4:
+        _clear(city)
+        for i in range(4):
+            var deep_members: Array = deep_categories[i]["members"]
+            for j in range(5):
+                city.add_to_storage(str(deep_members[j]), 20)
+        food_row = _row(city, "food_variety")
+        var cap := float(food_config.get("depth_cap", 0.0))
+        check(is_equal_approx(float(food_row.get("depth_cap", -1.0)), cap),
+            "the state must report the configured depth cap", state)
+        check(is_equal_approx(float(food_row.get("depth_value", -1.0)), cap),
+            "the depth sum must be capped at depth_cap", state)
+        check(is_equal_approx(float(food_row.get("value", 0.0)),
+                float(food_row.get("breadth_value", 0.0)) + float(food_row.get("depth_value", 0.0))),
+            "the total relief must be breadth plus capped depth", state)
+        check(is_equal_approx(float(food_row.get("value", 0.0)), 0.20),
+            "four categories and a capped depth must give 20% relief", state)
+
+    # A branded food resolves to its base and never counts as a second variety.
+    var brand_pid := ""
+    var brand_base := ""
+    for pid in gdata.products:
+        var product: Dictionary = gdata.products[pid]
+        if str(product.get("category", "")) != "food":
+            continue
+        var base := str(product.get("brand_of", ""))
+        if not base.is_empty():
+            brand_pid = str(pid)
+            brand_base = base
+            break
+    check(not brand_pid.is_empty(),
+        "the data must hold a branded food product", state)
+    if not brand_pid.is_empty():
+        var base_group := ""
+        for category in categories:
+            if (category["members"] as Array).has(brand_base):
+                base_group = str(category["id"])
+                break
+        check(not base_group.is_empty(),
+            "the base of a branded food must belong to a diet category", state)
+        if not base_group.is_empty():
+            _clear(city)
+            city.add_to_storage(brand_pid, 20)
+            food_row = _row(city, "food_variety")
+            check(int(food_row.get("categories", -1)) == 1,
+                "a branded food must give its base category", state)
+            check(int(food_row.get("varieties", -1)) == 1,
+                "a branded food must count as one variety of its base", state)
+            check(int(_category_row(food_row, base_group).get("varieties", -1)) == 1,
+                "the category row must count the base once for the brand", state)
+            city.add_to_storage(brand_base, 20)
+            food_row = _row(city, "food_variety")
+            check(int(food_row.get("varieties", -1)) == 1,
+                "a brand and its base must count as one variety, not two", state)
+            check(int(_category_row(food_row, base_group).get("varieties", -1)) == 1,
+                "the category row must not count the brand and its base twice", state)
+
+    # The food relief lowers the health expense and multiplies with the quarantine.
+    _clear(city)
+    city.total_population = 10
+    var base_expense: float = city.get_health_expense()
+    check(is_equal_approx(city.get_food_variety_relief(), 0.0),
+        "without food there must be no food relief", state)
+    city.add_to_storage(str(categories[0]["members"][0]), 20)
+    city.add_to_storage(str(categories[1]["members"][0]), 20)
+    check(is_equal_approx(city.get_food_variety_relief(), 0.05),
+        "two diet categories must give 5% food relief", state)
+    check(is_equal_approx(city.get_health_expense(), base_expense * 0.95),
+        "the food relief must cut the health expense by its value", state)
     check(is_equal_approx(city.get_construction_speed_multiplier(), 1.0),
-        "a display-only bonus must not change the construction speed", state)
+        "the food variety must not change the construction speed", state)
+    check(is_equal_approx(city.get_diversity_happiness_rate(), 0.0),
+        "the food variety must not feed the happiness rate", state)
+    city.decree_timers["quarantine"] = 10.0
+    check(is_equal_approx(city.get_health_expense(), base_expense * 0.95 * 0.5),
+        "the food relief and the quarantine must multiply", state)
+    city.decree_timers.erase("quarantine")
 
-    # A hoard nobody touches is not a variety: once the flow window passes,
-    # the bonus drops even though the meat is still on the shelves.
-    for i in range(city.DIVERSITY_FLOW_WINDOW_TICKS + 1):
+    # --- The food bonus counts the opportunity to eat a variety, not the ration ---
+    var three_category: Dictionary = {}
+    for category in categories:
+        if (category["members"] as Array).size() >= 3:
+            three_category = category
+            break
+    check(not three_category.is_empty(),
+        "the diet must have a category with at least three varieties", state)
+    if not three_category.is_empty():
+        # do_tick() resolves MainMap/TownsfolkManager for the population change.
+        var main_map := Node.new()
+        main_map.name = "MainMap"
+        get_root().add_child(main_map)
+        var townsfolk = load("res://scripts/townsfolk_manager.gd").new()
+        townsfolk.name = "TownsfolkManager"
+        main_map.add_child(townsfolk)
+
+        _clear(city)
+        city.total_population = 11
+        var kinds: Array = []
+        var three_members: Array = three_category["members"]
+        for i in range(3):
+            kinds.append(str(three_members[i]))
+        var ration: int = max(0, city.total_population - 1) * int(city.food_per_citizen)
+        for pid in kinds:
+            city.city_food_pool[pid] = true
+            city.add_to_storage(pid, ration)
         city.reset_counters()
-    meat_row = _row(city, "meat")
-    check(int(meat_row.get("varieties", -1)) == 0,
-        "a static hoard must not give a bonus after the flow window", state)
-    city.add_to_storage(str(kinds[0]), 1)
-    meat_row = _row(city, "meat")
-    check(int(meat_row.get("varieties", -1)) == 1,
-        "one kind back in circulation must count again", state)
-    for pid in kinds:
-        city.add_to_storage(str(pid), 1)
-    meat_row = _row(city, "meat")
-    check(int(meat_row.get("varieties", -1)) == 3,
-        "all three kinds in circulation must restore +10%", state)
+        food_row = _row(city, "food_variety")
+        check(int(food_row.get("varieties", -1)) == 3 and int(food_row.get("categories", -1)) == 1,
+            "three kinds of one category must count one category", state)
+        check(is_equal_approx(float(food_row.get("value", 0.0)), 0.02),
+            "three kinds of one category must give +2% depth", state)
 
-    main_map.free()
+        # Eating the ration must not turn the bonus off: availability during the tick
+        # is what counts, not whether a particular kind was on the plate.
+        city.do_tick()
+        food_row = _row(city, "food_variety")
+        check(int(food_row.get("varieties", -1)) == 3 and is_equal_approx(float(food_row.get("value", 0.0)), 0.02),
+            "the tier must stay after the ration is eaten", state)
+        for pid in kinds:
+            check(int(city.get_storage_amount(pid)) < ration,
+                "the basket must feed on every kind: %s" % pid, state)
+
+        # A hoard nobody touches is not a variety: once the flow window passes,
+        # the bonus drops even though the food is still on the shelves.
+        for i in range(city.DIVERSITY_FLOW_WINDOW_TICKS + 1):
+            city.reset_counters()
+        food_row = _row(city, "food_variety")
+        check(int(food_row.get("categories", -1)) == 0 and is_equal_approx(float(food_row.get("value", 0.0)), 0.0),
+            "a static hoard must not give a bonus after the flow window", state)
+        city.add_to_storage(str(kinds[0]), 1)
+        food_row = _row(city, "food_variety")
+        check(int(food_row.get("varieties", -1)) == 1,
+            "one kind back in circulation must count again", state)
+        for pid in kinds:
+            city.add_to_storage(str(pid), 1)
+        food_row = _row(city, "food_variety")
+        check(int(food_row.get("varieties", -1)) == 3 and is_equal_approx(float(food_row.get("value", 0.0)), 0.02),
+            "all three kinds in circulation must restore +2%", state)
+
+        main_map.free()
     city.city_storage.clear()
     city.city_quality_detail.clear()
     city.city_food_pool.clear()
     _finish(state)
+
+func _clear(city) -> void:
+    city.city_storage.clear()
+    city.city_quality_detail.clear()
+    city.city_food_pool.clear()
+    city.decree_timers.erase("quarantine")
+    city.reset_counters()
+
+func _food_bonus(gdata) -> Dictionary:
+    for entry in gdata.diversity_bonuses:
+        if entry is Dictionary and str(entry.get("bonus_type", "")) == "food_variety":
+            return entry
+    return {}
+
+func _category_row(row: Dictionary, group_id: String) -> Dictionary:
+    for entry in row.get("category_rows", []):
+        if entry is Dictionary and str(entry.get("group_id", "")) == group_id:
+            return entry
+    return {}
 
 func _row(city, group_id: String = "building_stone") -> Dictionary:
     for entry in city.get_diversity_bonuses():

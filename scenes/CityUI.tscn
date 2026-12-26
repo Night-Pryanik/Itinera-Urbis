@@ -111,6 +111,15 @@ custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 tooltip_text = "Encyclopedia"
 
+[node name="TopBarSeparator" type="VSeparator" parent="TabBarPanel"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 0
+offset_left = 280.0
+offset_top = 12.0
+offset_right = 281.0
+offset_bottom = 52.0
+mouse_filter = 2
+
 [node name="TopFoodLabel" type="HBoxContainer" parent="TabBarPanel" unique_id=1528058809]
 layout_mode = 1
 anchors_preset = 10
@@ -119,22 +128,60 @@ offset_left = 300.0
 offset_top = 15.0
 offset_right = -60.0
 offset_bottom = 49.0
-theme_override_constants/separation = 8
+theme_override_constants/separation = 10
+
+[node name="FoodIcon" type="TextureRect" parent="TabBarPanel/TopFoodLabel"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="FoodLabel" type="Label" parent="TabBarPanel/TopFoodLabel" unique_id=1528058810]
 layout_mode = 2
-text = "Food: 0"
+size_flags_vertical = 4
+text = "0"
+
+[node name="Separator1" type="VSeparator" parent="TabBarPanel/TopFoodLabel"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="PopIcon" type="TextureRect" parent="TabBarPanel/TopFoodLabel"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="PopLabel" type="Label" parent="TabBarPanel/TopFoodLabel" unique_id=1528058811]
 layout_mode = 2
-text = "Population: 1"
+size_flags_vertical = 4
+text = "0"
+
+[node name="Separator2" type="VSeparator" parent="TabBarPanel/TopFoodLabel"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="TreasuryIcon" type="TextureRect" parent="TabBarPanel/TopFoodLabel"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TreasuryLabel" type="RichTextLabel" parent="TabBarPanel/TopFoodLabel" unique_id=1528058812]
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 bbcode_enabled = true
-text = "Treasury: 0"
+text = "0"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0

@@ -107,6 +107,7 @@ var health_warning: Label
 var health_total: Label
 var health_income: Label
 var health_expense: Label
+var health_food_variety: Label
 var health_crowding: Label
 var culture_section: Control = null
 var storage_list: Node = null
@@ -1106,6 +1107,9 @@ func _fill_health_section() -> void:
     health_total = _culture_group_header("", true)
     health_income = _flow_label(true)
     health_expense = _flow_label(false)
+    health_food_variety = Label.new()
+    health_food_variety.add_theme_color_override("font_color", UI_THEME.color("income"))
+    health_food_variety.mouse_filter = Control.MOUSE_FILTER_PASS
     health_crowding = _flow_label(false)
     health_list.add_child(health_total)
     health_warning = Label.new()
@@ -1115,6 +1119,7 @@ func _fill_health_section() -> void:
     health_list.add_child(health_income)
     health_list.add_child(_culture_group_header(tr("Expense")))
     health_list.add_child(health_expense)
+    health_list.add_child(health_food_variety)
     health_list.add_child(health_crowding)
     _update_health_values()
 
@@ -1142,6 +1147,16 @@ func _update_health_values() -> void:
     health_income.text = "\n".join(income_lines)
     health_expense.text = _flow_source_text(tr("Citizens"),
             CityData.get_health_expense(), false)
+    var food_relief := CityData.get_food_variety_relief()
+    health_food_variety.visible = food_relief > 0.0
+    if health_food_variety.visible:
+        var food_state := CityData.get_food_variety_state()
+        health_food_variety.text = CULTURE_BULLET + tr("Food variety") + ": −%d%%" \
+                % roundi(food_relief * 100.0)
+        health_food_variety.tooltip_text = tr("Food variety lowers the health drain: breadth of %d categories −%d%% and depth −%d%%.") \
+                % [int(food_state.get("category_count", 0)),
+                   roundi(float(food_state.get("breadth_value", 0.0)) * 100.0),
+                   roundi(float(food_state.get("depth_value", 0.0)) * 100.0)]
     var crowding := CityData.get_health_crowding_multiplier()
     health_crowding.visible = crowding > 1.0
     if health_crowding.visible:

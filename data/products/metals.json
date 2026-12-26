@@ -106,6 +106,26 @@
       "category": "metals",
       "unlock_tech": "printing",
       "icon": "type_metal.png"
+    },
+    {
+      "id": "platinum_grains",
+      "price": 30,
+      "name": "Platinum Grains",
+      "description": "Platinum grains are the small heavy shot of native platinum recovered from river gravel: a pale, steel-white metal with a bright metallic lustre, so dense that it sinks readily in a washing pan. They are not pure metal. Native grains carry iron and copper dissolved in them and specks of hard, high-melting companions from the same rock, which is why a grain is tougher than pure gold and cracks rather than flows when worked without care. The clean metal itself will not melt on a charcoal hearth at all.\n\nThe finest early work with these grains grew up in the river basins of the Pacific coast of South America, above all the region between Esmeraldas and the Chocó where placer beds are rich. Goldsmiths there learned to fuse fine platinum grains into a gold matrix over a charcoal fire blown with a pipe, hammering and reheating the piece again and again until grains and gold became one sheet. They also clad gold cores in thin beaten platinum sheets. What they never did was cast pure platinum from a crucible.\n\nIn the town the grains are washed from a [ref:resources:platinum_placer|platinum placer] by a [ref:improvements:mine|mine] once [ref:technologies:sintering|sintering] is known. A [ref:professions:jeweler|jeweler] sinters them with [ref:products:gold|gold], gold-copper alloy or [ref:products:copper|copper] into [ref:products:platinum_jewelry|platinum jewelry] in the [ref:buildings:jeweler_house|jeweler's house], or, after [ref:technologies:powder_metallurgy|powder metallurgy], dissolves and precipitates them in an [ref:buildings:alchemist_house|alchemist's house] into clean [ref:products:platinum|platinum].",
+      "type": "product",
+      "category": "metals",
+      "unlock_tech": "sintering",
+      "icon": "platinum_grains.png"
+    },
+    {
+      "id": "platinum",
+      "price": 100,
+      "name": "Platinum",
+      "description": "Platinum is the pale heavy metal in its clean, compacted form: silvery-white where it is burnished, slightly greyer where a hammer has left it matt, and untouched by air, water, sweat or strong acids. It is softer than hardened steel and far tougher than it looks, bending without breaking and taking a deep polish that never needs to be rubbed off. Its practical virtue is not that it looks rich but that almost nothing in a workshop can spoil it.\n\nTo get such metal without a furnace hot enough to melt it, the dirty grains have to be dissolved and brought down again as a pure salt, then burnt to a pale sponge and pressed solid under heat. Metalworkers who understood acids and high-temperature firing achieved this centuries before a torch existed that could melt the clean metal outright, and struck coins and forged bars from the compacted sponge.\n\nIn the town clean platinum is refined in the [ref:buildings:alchemist_house|alchemist's house] and the [ref:buildings:chemical_workshop|chemical workshop] — from [ref:products:platinum_grains|platinum grains] with [ref:products:aqua_regia|aqua regia] and [ref:products:sal_ammoniac|sal ammoniac] — once [ref:technologies:powder_metallurgy|powder metallurgy] is mastered. The [ref:buildings:jeweler_house|jeweler's house] hammers it into [ref:products:platinum_jewelry|platinum jewelry], the [ref:buildings:alchemist_house|alchemist's house] beats out [ref:products:platinum_vessels|platinum vessels] for the [ref:professions:alchemist|alchemist], and the [ref:buildings:mint|mint] strikes it into [ref:products:coinage|coinage].",
+      "type": "product",
+      "category": "metals",
+      "unlock_tech": "powder_metallurgy",
+      "icon": "platinum.png"
     }
   ]
 }

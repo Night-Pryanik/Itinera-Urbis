@@ -126,6 +126,15 @@ func update_celebration() -> void:
     refresh()
     _had_celebration = celebrating
 
+# Rebuilds only the diversity list from the current city state. The food variety changes with
+# the stocks and the flow ages, so the list follows the resource display interval while the
+# tab is open.
+func update_diversity() -> void:
+    if diversity_list == null or not is_instance_valid(diversity_list):
+        return
+    _clear_list(diversity_list)
+    _fill_diversity_section()
+
 # Empties the list of a section. The rows are recreated from scratch on every full refresh.
 func _clear_list(list: Node) -> void:
     if list == null or not is_instance_valid(list):
@@ -269,8 +278,129 @@ func _fill_diversity_section() -> void:
     if bonuses.is_empty():
         diversity_list.add_child(_build_empty_label(tr("No diversity bonuses yet")))
         return
-    for bonus in bonuses:
-        diversity_list.add_child(_build_diversity_row(bonus))
+    for i in bonuses.size():
+        if i > 0:
+            diversity_list.add_child(HSeparator.new())
+        var bonus = bonuses[i]
+        if str(bonus.get("bonus_type", "")) == "food_variety":
+            diversity_list.add_child(_build_food_variety_row(bonus))
+        else:
+            diversity_list.add_child(_build_diversity_row(bonus))
+
+# The two-level food-variety bonus: the breadth of the diet (how many diet categories are on
+# the table) with its tiers, the depth per category with its reached value, and the total
+# relief the Health section applies to the drain.
+func _build_food_variety_row(bonus: Dictionary) -> Control:
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 6)
+
+    var tex := IconRegistry.get_texture(ICON_SECTION_DIVERSITY)
+    if tex != null:
+        var icon_rect := TextureRect.new()
+        icon_rect.texture = tex
+        icon_rect.custom_minimum_size = Vector2(32, 32)
+        icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        icon_rect.stretch_mode = TextureRect.STRETCH_SCALE
+        icon_rect.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+        row.add_child(icon_rect)
+
+    var column := VBoxContainer.new()
+    column.add_theme_constant_override("separation", 2)
+    column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+    var header := HBoxContainer.new()
+    header.add_theme_constant_override("separation", 2)
+    var name_label := Label.new()
+    name_label.text = tr(str(bonus.get("name", "")))
+    header.add_child(name_label)
+    var summary := Label.new()
+    summary.text = " (%s: %d, %s: %s)" % [
+            tr("Categories"),
+            int(bonus.get("categories", 0)),
+            tr("Health relief"),
+            _bonus_value_label(float(bonus.get("value", 0.0)), "food_variety")]
+    summary.add_theme_color_override("font_color", UI_THEME.color("text_muted"))
+    header.add_child(summary)
+    column.add_child(header)
+
+    _append_tier_strip(column, "%s:" % tr("Breadth"),
+            bonus.get("breadth_tiers", []), "min_categories",
+            int(bonus.get("categories", 0)), "food_variety")
+
+    var depth_caption := Label.new()
+    depth_caption.text = tr("Depth per category (cap: −%d%%):") \
+            % int(round(float(bonus.get("depth_cap", 0.0)) * 100.0))
+    depth_caption.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
+    column.add_child(depth_caption)
+
+    var depth_tier_tooltip := _tier_list_tooltip(bonus.get("depth_tiers", []),
+            "min_varieties", "food_variety")
+    for entry in bonus.get("category_rows", []):
+        if not (entry is Dictionary):
+            continue
+        var category_name := str(entry.get("name", ""))
+        if category_name.is_empty():
+            category_name = str(entry.get("group_id", ""))
+        var varieties := int(entry.get("varieties", 0))
+        var gain := float(entry.get("value", 0.0))
+        var line := Label.new()
+        if gain > 0.0:
+            line.text = "• %s: %d — %s" % [category_name, varieties,
+                    _bonus_value_label(gain, "food_variety")]
+            line.add_theme_color_override("font_color", UI_THEME.color("income"))
+        else:
+            line.text = "• %s: %d" % [category_name, varieties]
+            line.add_theme_color_override("font_color", UI_THEME.color("text_muted"))
+        line.tooltip_text = depth_tier_tooltip
+        column.add_child(line)
+
+    row.add_child(column)
+    return row
+
+# A line of the diversity section: the caption of a tier set and every tier with its threshold
+# and grant; the reached tiers stand out in the income colour, the rest are muted.
+func _append_tier_strip(parent: Control, caption_text: String, tiers: Array,
+        threshold_key: String, reached_value: int, bonus_type: String) -> void:
+    var line := HBoxContainer.new()
+    line.add_theme_constant_override("separation", 2)
+    var caption := Label.new()
+    caption.text = caption_text
+    caption.add_theme_color_override("font_color", UI_THEME.color("text_secondary"))
+    line.add_child(caption)
+    var first := true
+    for tier in tiers:
+        if not (tier is Dictionary):
+            continue
+        var need := int(tier.get(threshold_key, 0))
+        var gain := float(tier.get("value", 0.0))
+        if not first:
+            var comma := Label.new()
+            comma.text = ","
+            comma.add_theme_color_override("font_color", UI_THEME.color("text_muted"))
+            line.add_child(comma)
+        first = false
+        var threshold := Label.new()
+        threshold.text = " %d:" % need
+        threshold.add_theme_color_override("font_color", UI_THEME.color("text_muted"))
+        line.add_child(threshold)
+        var value_label := Label.new()
+        value_label.text = _bonus_value_label(gain, bonus_type)
+        value_label.add_theme_color_override("font_color",
+                UI_THEME.color("income") if reached_value >= need else UI_THEME.color("text_muted"))
+        value_label.tooltip_text = _bonus_text(gain, bonus_type)
+        line.add_child(value_label)
+    parent.add_child(line)
+
+# The full list of tiers as a tooltip: "2: −1% health drain\n3: −2% health drain".
+func _tier_list_tooltip(tiers: Array, threshold_key: String, bonus_type: String) -> String:
+    var parts := PackedStringArray()
+    for tier in tiers:
+        if not (tier is Dictionary):
+            continue
+        parts.append("%d: %s" % [
+                int(tier.get(threshold_key, 0)),
+                _bonus_text(float(tier.get("value", 0.0)), bonus_type)])
+    return "\n".join(parts)
 
 func _build_diversity_row(bonus: Dictionary) -> Control:
     var row := HBoxContainer.new()
@@ -375,6 +505,8 @@ func _bonus_value_label(value: float, bonus_type: String) -> String:
     match bonus_type:
         "happiness":
             return tr("+%.1f/s") % value
+        "food_variety":
+            return "−%d%%" % int(round(value * 100.0))
     return "+%d%%" % int(round(value * 100.0))
 
 # The effect a reached tier grants. A type without its own implementation is
@@ -385,7 +517,7 @@ func _bonus_text(value: float, bonus_type: String) -> String:
         "construction_speed":
             return tr("+%d%% construction speed") % pct
         "food_variety":
-            return tr("+%d%% food variety") % pct
+            return tr("−%d%% health drain") % pct
         "happiness":
             return tr("+%.1f happiness per second") % value
     return tr("Bonus: +%d%% (%s)") % [pct, bonus_type]

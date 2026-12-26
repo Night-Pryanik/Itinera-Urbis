@@ -1432,6 +1432,9 @@ static func calc_offsets(
 ## and its neighbours (3×3) are excluded from the search, so that the resource does
 ## not spawn on the city.
 ## This agrees with the exclusion in _build_hex_index / _place_resources.
+## A plant is chosen among the food_plants whose spawn_conditions are met: the chance
+## is rolled once per plant, and the hex must satisfy the geometric conditions (for
+## example, a rice field stands only by a river).
 ## Returns the terrain of the hex the guaranteed plant stands on (an existing one or the
 ## forcibly spawned one), so the caller can repair a scarcity of that terrain; "" if no
 ## plant could be guaranteed.
@@ -1450,6 +1453,19 @@ static func ensure_food_plant(
                 var res_data: Dictionary = GameData.raw_resources.get(res, {})
                 if res_data.get("group") == "food_plants":
                     return str(tile_data[row][col].get("terrain", ""))
+    var eligible := []
+    for res_id in GameData.raw_resources:
+        var res: Dictionary = GameData.raw_resources[res_id]
+        if res.get("group") != "food_plants":
+            continue
+        var tech_required: String = res.get("tech_required", "")
+        if tech_required != "" and not CityData.is_tech_unlocked(tech_required):
+            continue
+        if not spawn_conditions_met(res):
+            continue
+        eligible.append(res_id)
+    if eligible.is_empty():
+        return ""
     var possible := []
     for row in range(min_row, max_row + 1):
         for col in range(min_col, max_col + 1):
@@ -1459,15 +1475,12 @@ static func ensure_food_plant(
                 continue
             var terrain: String = tile_data[row][col]["terrain"]
             var cover: String = tile_data[row][col].get("cover", "none")
-            for res_id in GameData.raw_resources:
+            for res_id in eligible:
                 var res: Dictionary = GameData.raw_resources[res_id]
-                if res.get("group") != "food_plants":
-                    continue
                 if not (terrain_in_list(terrain, res.get("allowed_terrain", [])) \
                         and cover in res.get("allowed_cover", [])):
                     continue
-                var tech_required: String = res.get("tech_required", "")
-                if tech_required != "" and not CityData.is_tech_unlocked(tech_required):
+                if not is_hex_conditions_met(tile_data, row, col, res):
                     continue
                 possible.append({"row": row, "col": col, "id": res_id})
     if possible.size() > 0:

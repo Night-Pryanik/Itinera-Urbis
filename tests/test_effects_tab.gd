@@ -251,8 +251,58 @@ func _run() -> void:
             check(not city_ui.get_node("ContentPanel/EffectsPanel/EffectsSection").visible,
                 "the effects section is not hidden", state)
             effects_tab.refresh()
-            check(effects_tab.diversity_list != null and effects_tab.diversity_list.get_child_count() > 0,
+            await process_frame
+            var bonuses: Array = city.get_diversity_bonuses()
+            var rows := 0
+            var separators := 0
+            var leading_or_trailing := false
+            if effects_tab.diversity_list != null:
+                var children: Array = effects_tab.diversity_list.get_children()
+                for child in children:
+                    if child is HSeparator:
+                        separators += 1
+                    else:
+                        rows += 1
+                if not children.is_empty():
+                    leading_or_trailing = children[0] is HSeparator \
+                            or children[children.size() - 1] is HSeparator
+            check(effects_tab.diversity_list != null and rows == bonuses.size() and rows > 0,
                 "the diversity section must show the declared bonuses", state)
+            check(separators == maxi(0, bonuses.size() - 1) and not leading_or_trailing,
+                "the diversity bonuses must be separated by horizontal rules between them", state)
+
+            # The diversity section follows the city state on the resource display interval.
+            city.city_storage.clear()
+            city.city_quality_detail.clear()
+            city.city_food_pool.clear()
+            city.reset_counters()
+            effects_tab.refresh()
+            await process_frame
+            var food_bonus: Dictionary = {}
+            for entry in gdata.diversity_bonuses:
+                if entry is Dictionary and str(entry.get("bonus_type", "")) == "food_variety":
+                    food_bonus = entry
+                    break
+            var diet_groups: Array = food_bonus.get("category_groups", [])
+            check(diet_groups.size() >= 2,
+                "the food-variety bonus must declare at least two diet categories", state)
+            if diet_groups.size() >= 2:
+                for i in range(2):
+                    var members: Array = gdata.product_groups.get(str(diet_groups[i]), [])
+                    if not members.is_empty():
+                        city.add_to_storage(str(members[0]), 20)
+                check(is_equal_approx(city.get_food_variety_relief(), 0.05),
+                    "two diet categories must build a 5% relief for the live test", state)
+                check(not _tree_has_label_text(effects_tab.diversity_list, "Health relief: −5%"),
+                    "the diversity section must not change before the display interval", state)
+                city_ui._cached_built_count = city.city_built_buildings.size()
+                city_ui._cached_research_id = city.current_research_tech_id
+                city_ui.show()
+                city.resource_display_epoch += 1
+                city_ui._refresh_light()
+                await process_frame
+                check(_tree_has_label_text(effects_tab.diversity_list, "Health relief: −5%"),
+                    "the diversity section must follow the city state on the display interval", state)
             effects_tab._switch_section("effects")
 
         main_map.queue_free()
@@ -263,6 +313,14 @@ func _run() -> void:
     else:
         print("EFFECTS TAB TEST OK")
         quit(0)
+
+func _tree_has_label_text(node: Node, needle: String) -> bool:
+    if node is Label and str(node.text).contains(needle):
+        return true
+    for child in node.get_children():
+        if _tree_has_label_text(child, needle):
+            return true
+    return false
 
 func _rows_of(effects: Array, group: String) -> Array:
     var rows: Array = []

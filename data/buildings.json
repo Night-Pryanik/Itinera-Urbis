@@ -705,7 +705,7 @@
     {
       "id": "mint",
       "name": "Mint",
-      "description": "Strikes the city's coins out of copper, silver or gold, and takes a seigniorage on every batch.",
+      "description": "Strikes the city's coins out of [ref:products:copper|copper], [ref:products:silver|silver], [ref:products:gold|gold] or [ref:products:platinum|platinum], and takes a seigniorage on every batch.",
       "flavor": "A coin is a piece of metal of a known weight and mark, which saves weighing it at every exchange. Striking coins needs a die, a hammer and a ruler whose mark is trusted. The mint gives the town's trade a measure that travels beyond it.",
       "work_cost": 80,
       "maintenance_cost": 2.0,

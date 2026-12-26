@@ -122,7 +122,32 @@ func _initialize_map():
     await _yield_loading_frame()
     generator.apply_climate_and_covers(tile_data, map_rows, map_cols)
 
-    _update_loading_progress(0.65, tr("Placing resources..."))
+    # The flags of the starting Influence Ring are set BEFORE the rivers and the resources:
+    # the floodplains skip the Ring (so the guaranteed starting farmland is never flooded),
+    # and the resource generators refer to "in_influence".
+    for row in range(map_rows):
+        for col in range(map_cols):
+            var tile = tile_data[row][col]
+            tile["in_influence"] = is_in_influence(row, col)
+            tile["is_explored"] = false
+
+    # We generate the river system (the main rivers + the tributaries) over the whole map
+    # and mark the river edges in the data of the hexes. The rivers are carved BEFORE the
+    # resources are placed: the spawn condition "near_river" reads river_edges, and the
+    # floodplains (the post-processing right below) are the land the river resources grow on.
+    _update_loading_progress(0.60, tr("Carving rivers..."))
+    await _yield_loading_frame()
+    river_manager.generate_rivers(map_rows, map_cols, HEX_RADIUS, tile_data)
+    river_manager.mark_river_edges(tile_data, map_rows, map_cols, HEX_RADIUS, river_manager.get_cached_graph())
+
+    # The floodplains along the rivers (the post-processing after the river system):
+    # every river turns the plains and deserts along its banks into floodplains. It runs
+    # after mark_river_edges, because it only has the river_edges to find the banks, and
+    # before the resources, so that the resources with the "near_river" condition see the
+    # floodplains already in place.
+    _apply_floodplains()
+
+    _update_loading_progress(0.70, tr("Placing resources..."))
     await _yield_loading_frame()
     generator.place_all_resources(tile_data, GameData.raw_resources, map_rows, map_cols, city_row, city_col)
 
@@ -136,15 +161,6 @@ func _initialize_map():
 
     # We guarantee that the city is on a permitted terrain (a plain or the hills)
     _ensure_city_valid_terrain()
-
-    # We mark the starting Influence Ring and reset the research.
-    # The flags are set for the WHOLE map, because the generators (place_wild_food and so on)
-    # iterate over all the hexes and refer to "in_influence".
-    for row in range(map_rows):
-        for col in range(map_cols):
-            var tile = tile_data[row][col]
-            tile["in_influence"] = is_in_influence(row, col)
-            tile["is_explored"] = false
 
     # We collect the hexes of a unique terrain (for example, a soda lake).
     # They are displayed on the map even beyond the visible Region
@@ -228,20 +244,6 @@ func _initialize_map():
                 else:
                     tile["terrain_icon"] = ""
 
-    # We generate the river system (the main rivers + the tributaries) over the whole map
-    # and mark the river edges in the data of the hexes. We pass tile_data (for the mountains/lakes).
-    _update_loading_progress(0.90, tr("Carving rivers..."))
-    await _yield_loading_frame()
-    river_manager.generate_rivers(map_rows, map_cols, HEX_RADIUS, tile_data)
-    river_manager.mark_river_edges(tile_data, map_rows, map_cols, HEX_RADIUS, river_manager.get_cached_graph())
-
-    # The floodplains along the rivers (the post-processing after the river
-    # system): every river turns the empty plains and deserts along its banks
-    # into floodplains. It runs after mark_river_edges, because it only has the
-    # river_edges to find the banks; it runs before the towns, so a town never
-    # sits on a floodplain.
-    _apply_floodplains()
-
     # --- The towns (the small settlements) ---
     # They are placed AFTER the rivers, so that river_edges have already been set and
     # are used as the points of attraction (priority 2). The number of the towns is chosen
@@ -257,7 +259,7 @@ func _initialize_map():
     #     get there, so that on the transition to the 2nd era the player can immediately
     #     see someone and start trading.
     var era2_region_bounds: Dictionary = _compute_era2_region_bounds()
-    _update_loading_progress(0.95, tr("Founding towns..."))
+    _update_loading_progress(0.90, tr("Founding towns..."))
     await _yield_loading_frame()
     # The trade pools are rebuilt by _place_decorative_town_improvements at the end of
     # generate_towns; the first pass over the rings would be repeated with the same result.
@@ -306,14 +308,14 @@ func _mark_city_hex() -> void:
 func _ensure_city_valid_terrain() -> void:
     MapHelpers.ensure_city_valid_terrain(tile_data, city_row, city_col, map_rows, map_cols)
 
-# The post-processing that turns the empty plains and deserts along every river
-# into floodplains. A "system" is a set of river hexes connected by the water:
-# the rivers of the system share the river_edges, so a flood-fill over the river
-# hexes groups them. Every river floods — there is no roll, and the number of
-# floodplains is bounded only by how many suitable banks the rivers have.
-# Only the empty plain/desert hexes (no resource, no improvement) outside the
-# starting Influence Ring become floodplains, so the guaranteed starting farmland
-# and the towns are never touched.
+# The post-processing that turns the plains and deserts along every river into floodplains.
+# It runs right after the rivers are carved and before the resources are placed: the
+# floodplains are the riverbanks the resources with the "near_river" condition grow on.
+# A "system" is a set of river hexes connected by the water: the rivers of the system share
+# the river_edges, so a flood-fill over the river hexes groups them. Every river floods —
+# there is no roll, and the number of floodplains is bounded only by how many suitable
+# banks the rivers have. The hexes of the starting Influence Ring stay plain, so the
+# guaranteed starting farmland is never flooded.
 func _apply_floodplains() -> void:
     var river_hexes := []
     for r in range(map_rows):

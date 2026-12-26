@@ -98,6 +98,17 @@
       "description": "Prints paper credit against the city's paper stock and pays its virtual seigniorage into the treasury. No physical banknote is produced."
     },
     {
+      "id": "strike_platinum_coins",
+      "name": "Strike Platinum Coins",
+      "produced_in": [ "mint" ],
+      "resources": { "platinum": 20, "@smelting_fuel": 10 },
+      "result": {  },
+      "display_result": { "seigniorage": 20 },
+      "time": 10.0,
+      "unlock_tech": "powder_metallurgy",
+      "description": "Rolls compacted [ref:products:platinum|platinum] into blank strip, anneals it and strikes dense, untarnishing coin for the city."
+    },
+    {
       // A pass recipe, like "Science": it spends no material, and the building's fixed
       // yield (additional_yield.entertainment) is the real output (see CityData.do_tick).
       "id": "entertainment",

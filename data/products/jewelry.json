@@ -233,6 +233,16 @@
       "category": "luxury",
       "unlock_tech": "clockwork",
       "icon": "luxury_watch.png"
+    },
+    {
+      "id": "platinum_jewelry",
+      "price": 175,
+      "name": "Platinum Jewelry",
+      "description": "Platinum jewelry is pale, cool-coloured ornament in a metal that never blackens as silver does and never wears away at the clasp as gold does. On the bench it behaves like a cross between silver and well-hardened gold: it can be drawn into wire and rolled into thin sheet, yet a finished ring resists dents and scratches better than a pure gold band. Sintered pieces made from grains keep a fine, close-grained texture; pieces forged from clean refined metal are smoother and brighter.\n\nWhite precious metal held a special place where silver had to be polished and gold was expected to be yellow. Ornaments combining silvery grains with a warm gold matrix were made in the Pacific South American workshops long before clean platinum sheets could be forged anywhere, and much later the same whiteness, hardness and resistance to acids brought the clean metal into fine chains, settings and bright unchased work.\n\nIn the town platinum jewelry is made in the [ref:buildings:jeweler_house|jeweler's house] by the [ref:professions:jeweler|jeweler]. Sintering joins [ref:products:platinum_grains|platinum grains] to [ref:products:gold|gold] or [ref:products:copper|copper] binders, while cleaner and heavier pieces are forged straight from refined [ref:products:platinum|platinum] after [ref:technologies:powder_metallurgy|powder metallurgy]. A piece can be set with a gemstone, though vitreous enamel bonds poorly to clean platinum.",
+      "type": "product",
+      "category": "luxury",
+      "unlock_tech": "sintering",
+      "icon": "platinum_jewelry.png"
     }
   ]
 }

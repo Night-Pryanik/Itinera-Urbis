@@ -189,7 +189,7 @@
       "subgroup": "",
       "strategic": true,
       "tech_required": "pottery",
-      "allowed_terrain": [ "plain", "swamp" ],
+      "allowed_terrain": [ "plain", "floodplain", "swamp" ],
       "allowed_cover": [
         "none",
         "temperate_rainforest_sparse",
@@ -204,6 +204,7 @@
       "color": [ 180, 130, 100 ],
       "spawn_conditions": [
         [ { "type": "terrain", "terrain_id": "plain", "chance": 100 }, { "type": "near_river", "chance": 100 } ],
+        [ { "type": "terrain", "terrain_id": "floodplain", "chance": 100 }, { "type": "near_river", "chance": 100 } ],
         [ { "type": "terrain", "terrain_id": "swamp", "chance": 100 } ]
       ]
     },
