@@ -44,6 +44,9 @@ jobs:
           python3 tools/test_validate_json.py
           python3 tools/test_run_tests.py
           python3 tools/test_check_indentation.py
+          python3 tools/i18n_build_po.py
+          git diff --exit-code -- locale
+          python3 tools/i18n_check_po.py
 
       - name: Install Godot
         run: |
