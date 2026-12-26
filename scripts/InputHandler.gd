@@ -50,8 +50,8 @@ var _pinch_ended_msec: int = -PINCH_RELEASE_GRACE_MSEC
 # A finger has no hover: the emulated mouse of a single touch gives the map a click, but
 # nothing feeds the "wait on a hex" timer of the ordinary tooltip. A held finger therefore
 # starts its own timer from the raw touch and opens the same tooltip. It stays after the
-# finger is lifted — there is no cursor to keep a hover tooltip alive — until the next
-# gesture or a pan removes it.
+# finger is lifted — there is no cursor to keep a hover tooltip alive — and scrolling the
+# map keeps it on screen; a short tap, a pinch or a new hold dismisses or replaces it.
 const LONG_TAP_MOVE_TOLERANCE: float = 12.0
 const LONG_TAP_RELEASE_GRACE_MSEC: int = 250
 var _long_tap_index: int = -1
@@ -61,6 +61,8 @@ var _long_tap_shown: bool = false
 var _long_tap_ended_msec: int = -LONG_TAP_RELEASE_GRACE_MSEC
 var _touch_tooltip: bool = false
 var _touch_tooltip_pos: Vector2 = Vector2.ZERO
+var _touch_tooltip_before_gesture: bool = false
+var _touch_scrolled: bool = false
 
 var tooltip_delay: float = 0.5
 var extended_tooltip_delay: float = 1.0
@@ -499,8 +501,15 @@ func _handle_touch(event: InputEvent) -> void:
     if event is InputEventScreenTouch:
         var touch := event as InputEventScreenTouch
         if touch.pressed:
-            # A new gesture dismisses the tooltip left by the previous long tap.
-            _hide_tooltip()
+            var first_touch := _touches.is_empty()
+            if first_touch:
+                _touch_scrolled = false
+                _touch_tooltip_before_gesture = _touch_tooltip
+            # A touch on the map may scroll it while the tooltip of a previous long tap
+            # is still being read, so the dismissal waits for the gesture to end. A touch
+            # on the interface or without a touch tooltip dismisses immediately.
+            if not _touch_tooltip or not _map_input_allowed_at(touch.position):
+                _hide_tooltip()
             _touches[touch.index] = touch.position
             if _touches.size() == 2 and not _pinching:
                 _begin_pinch()
@@ -510,8 +519,14 @@ func _handle_touch(event: InputEvent) -> void:
             _touches.erase(touch.index)
             if _pinching and _touches.size() < 2:
                 _end_pinch()
+            var long_tap_shown_here: bool = touch.index == _long_tap_index and _long_tap_shown
             if touch.index == _long_tap_index:
                 _end_long_tap()
+            # A short tap on the map still dismisses the tooltip left by a previous long
+            # tap; a drag that scrolled the map leaves it on screen.
+            if _touches.is_empty() and _touch_tooltip and _touch_tooltip_before_gesture \
+                    and not _touch_scrolled and not long_tap_shown_here:
+                _hide_tooltip()
         return
     if event is InputEventScreenDrag:
         var drag := event as InputEventScreenDrag
@@ -519,11 +534,10 @@ func _handle_touch(event: InputEvent) -> void:
             _touches[drag.index] = drag.position
         if drag.index == _long_tap_index \
                 and drag.position.distance_to(_long_tap_pos) > LONG_TAP_MOVE_TOLERANCE:
-            # A moving finger is panning the map, not inspecting a hex: there is no
-            # hold to time and no tooltip to leave behind under the moving picture.
+            # A moving finger pans the map instead of inspecting a hex: the hold timer is
+            # cancelled, but a tooltip that is already open stays on screen.
+            _touch_scrolled = true
             _cancel_long_tap()
-            if _touch_tooltip:
-                _hide_tooltip()
         if _pinching:
             if not _map_input_allowed():
                 _end_pinch()
@@ -759,7 +773,7 @@ func _handle_mouse_motion(event: InputEventMouseMotion):
                 is_dragging = true
         if is_dragging:
             if _touch_tooltip:
-                _hide_tooltip()
+                _touch_scrolled = true
             var delta = mouse_pos - drag_start_mouse
             # The map must stay glued to the cursor: the delta is in screen pixels, and
             # one screen pixel covers 1 / zoom world units.

@@ -518,6 +518,16 @@ func _show_treasury_tooltip(mouse_pos: Vector2, keep_position: bool = false) -> 
     var panel = _map_ui_helpers.treasury_tooltip_panel if is_instance_valid(_map_ui_helpers) else null
     return is_instance_valid(panel) and panel.visible
 
+# Shows the breakdown tooltip at the point of a long tap on the treasury segment.
+# The panel stays at the finger until the status bar or a window dismisses it.
+func show_map_treasury_tooltip_touch(pos: Vector2) -> bool:
+    if not worker_manager:
+        return false
+    _treasury_touch_locked = _show_treasury_tooltip(pos)
+    if _treasury_touch_locked:
+        _treasury_locked = true
+    return _treasury_touch_locked
+
 # The polling of the cursor over the label of the treasury of the HUD: the tooltip of the
 # breakdown appears after the delay and "sticks" — the cursor can be moved onto the panel
 # itself, and the panel stands until the cursor leaves both of them.
@@ -547,6 +557,10 @@ func _update_treasury_tooltip(delta: float, mouse_pos: Vector2) -> void:
             or is_status_bar_blocked():
         hide_map_treasury_tooltip()
         return
+    if _treasury_touch_locked:
+        _treasury_hover_timer = 0.0
+        _treasury_hover_leave_timer = 0.0
+        return
     var hovered_treasury := _is_treasury_hovered(mouse_pos)
     var hovered_treasury_label := _is_treasury_label_hovered(mouse_pos)
     if hovered_treasury:
@@ -571,6 +585,7 @@ func hide_map_treasury_tooltip() -> void:
     _treasury_hover_timer = 0.0
     _treasury_hover_leave_timer = 0.0
     _treasury_locked = false
+    _treasury_touch_locked = false
     if _map_ui_helpers and is_instance_valid(_map_ui_helpers):
         _map_ui_helpers.hide_treasury_tooltip()
 

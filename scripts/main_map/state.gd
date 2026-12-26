@@ -294,6 +294,9 @@ var _treasury_hover_leave_timer: float = 0.0
 # moved to the tooltip itself. It is removed by the grace timer of leaving (an analogue
 # of building_detail_locked at the tooltip of the building details, see city_ui.gd).
 var _treasury_locked: bool = false
+# The breakdown tooltip opened by a long tap on the treasury segment: it belongs
+# to the finger, so the mouse hover polling must not hide it.
+var _treasury_touch_locked: bool = false
 var _treasury_tooltip_display_epoch: int = -1
 # The cache of the value of the treasury, shown in the HUD label and in the tooltip of the breakdown. Both
 # of a consumer are REQUIRED to show one and the same value — otherwise in the tooltip
