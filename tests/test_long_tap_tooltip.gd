@@ -56,14 +56,34 @@ func _run() -> void:
     check(not main_map.control_panel.has_selection(),
         "the emulated release of a long tap does not select the hex", state)
 
+    # Scrolling the map with a new finger keeps the tooltip on screen.
     _touch(ih, 0, pos + Vector2(60, 0), true)
-    check(not main_map.hex_tooltip.visible, "the next touch dismisses the tooltip", state)
+    check(main_map.hex_tooltip.visible, "a new touch on the map keeps the tooltip until it scrolls", state)
+    _touch_drag(ih, 0, pos + Vector2(90, 0))
+    check(main_map.hex_tooltip.visible, "dragging the map keeps the tooltip", state)
+    _touch(ih, 0, pos + Vector2(90, 0), false)
+    check(main_map.hex_tooltip.visible, "the tooltip stays after scrolling the map", state)
+
+    # A short tap still dismisses the tooltip left by the long tap.
+    _touch(ih, 0, pos + Vector2(60, 0), true)
     _touch(ih, 0, pos + Vector2(60, 0), false)
+    check(not main_map.hex_tooltip.visible, "a short tap dismisses the tooltip", state)
+
+    # A drag that follows the hold itself also pans without removing the tooltip.
+    _touch(ih, 0, pos, true)
+    ih.handle_process(0.6)
+    check(main_map.hex_tooltip.visible, "the hold shows the tooltip again", state)
+    _touch_drag(ih, 0, pos + Vector2(30, 0))
+    check(main_map.hex_tooltip.visible, "scrolling right after the hold keeps the tooltip", state)
+    _touch(ih, 0, pos + Vector2(30, 0), false)
+    check(main_map.hex_tooltip.visible, "the tooltip stays after the scrolling finger is lifted", state)
+    _touch(ih, 0, pos, true)
+    _touch(ih, 0, pos, false)
 
     # A second finger is a pinch, not an inspection: it cancels a hold in progress.
     _touch(ih, 0, pos, true)
     ih.handle_process(0.6)
-    check(main_map.hex_tooltip.visible, "the hold shows the tooltip again", state)
+    check(main_map.hex_tooltip.visible, "the hold shows the tooltip for the pinch check", state)
     _touch(ih, 1, pos + Vector2(60, 0), true)
     check(not main_map.hex_tooltip.visible, "a pinch dismisses the tooltip", state)
     _touch(ih, 0, pos, false)
@@ -82,6 +102,12 @@ func _touch(ih, index: int, pos: Vector2, pressed: bool) -> void:
     event.index = index
     event.position = pos
     event.pressed = pressed
+    ih.handle_input(event)
+
+func _touch_drag(ih, index: int, pos: Vector2) -> void:
+    var event := InputEventScreenDrag.new()
+    event.index = index
+    event.position = pos
     ih.handle_input(event)
 
 func _mouse(ih, pos: Vector2, pressed: bool) -> void:
