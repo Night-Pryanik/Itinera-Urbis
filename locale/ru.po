@@ -1386,6 +1386,12 @@ msgstr "У бонуса разнообразия неизвестный тип �
 msgid "Diversity bonus is missing required fields"
 msgstr "В бонусе разнообразия нет обязательных полей"
 
+msgid "Diversity bonus lists a goods group more than once"
+msgstr "Бонус разнообразия перечисляет одну группу товаров более одного раза"
+
+msgid "Diversity bonus lists goods group \"%s\" more than once."
+msgstr "Бонус разнообразия перечисляет группу товаров «%s» более одного раза."
+
 msgid "Diversity bonus of type \"%s\" is missing required fields: %s."
 msgstr "В бонусе разнообразия типа «%s» нет обязательных полей: %s."
 
@@ -1463,6 +1469,9 @@ msgstr "Ошибки в игровых данных"
 
 msgid "Every bonus must declare the fields its type reads; otherwise part of the bonus is silently ignored."
 msgstr "Каждый бонус должен объявлять поля, которые читает его тип; иначе часть бонуса молча игнорируется."
+
+msgid "Every group id of category_groups must be unique: a repeated category would count twice in the breadth and in the depth of the bonus."
+msgstr "Каждый id группы в category_groups должен быть уникальным: повторённая категория считалась бы дважды и в широте, и в глубине бонуса."
 
 msgid "Every milestone has been reached."
 msgstr "Все вехи достигнуты."

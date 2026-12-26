@@ -126,6 +126,15 @@ func update_celebration() -> void:
     refresh()
     _had_celebration = celebrating
 
+# Rebuilds only the diversity list from the current city state. The food variety changes with
+# the stocks and the flow ages, so the list follows the resource display interval while the
+# tab is open.
+func update_diversity() -> void:
+    if diversity_list == null or not is_instance_valid(diversity_list):
+        return
+    _clear_list(diversity_list)
+    _fill_diversity_section()
+
 # Empties the list of a section. The rows are recreated from scratch on every full refresh.
 func _clear_list(list: Node) -> void:
     if list == null or not is_instance_valid(list):

@@ -1287,6 +1287,8 @@ static func check_title(kind: String) -> String:
             return TranslationServer.translate("Diversity bonus is missing required fields")
         "bonus_group":
             return TranslationServer.translate("Diversity bonus references a nonexistent goods group")
+        "bonus_group_duplicate":
+            return TranslationServer.translate("Diversity bonus lists a goods group more than once")
         "food_variety_member":
             return TranslationServer.translate("Diet category lists a product that is not a base food")
         "food_variety_overlap":
@@ -1441,6 +1443,7 @@ const CHECK_ORDER := [
     "bonus_type",
     "bonus_fields",
     "bonus_group",
+    "bonus_group_duplicate",
     "food_variety_member",
     "food_variety_overlap",
     "food_variety_uncovered",
@@ -2725,10 +2728,16 @@ func _bonus_field_is_empty(bonus: Dictionary, field: String) -> bool:
 func _validate_food_variety_categories(group_ids: Array, products: Dictionary,
         product_groups: Dictionary, group_names: Dictionary, covered: Dictionary,
         problems: Array) -> void:
+    var seen_ids := {}
     for group_value in group_ids:
         var gid := str(group_value)
         if gid.is_empty():
             continue
+        if seen_ids.has(gid):
+            _push(problems, "bonus_group_duplicate", "group", gid, "", "", "", "category_groups",
+                    {}, "@key:product_group_bonuses")
+            continue
+        seen_ids[gid] = true
         var members = product_groups.get(gid, [])
         if not (members is Array) or (members as Array).is_empty():
             _push(problems, "bonus_group", "group", gid, "", "", "", "category_groups",
@@ -3485,6 +3494,9 @@ static func build_text(problem: Dictionary) -> void:
         "bonus_group":
             headline = TranslationServer.translate("Diversity bonus references goods group \"%s\", which does not exist or is empty.") % str(problem.get("ref_id", ""))
             where = TranslationServer.translate("The field %s of the bonus names a group from data/product_groups/.") % str(problem.get("field", ""))
+        "bonus_group_duplicate":
+            headline = TranslationServer.translate("Diversity bonus lists goods group \"%s\" more than once.") % str(problem.get("ref_id", ""))
+            where = TranslationServer.translate("Every group id of category_groups must be unique: a repeated category would count twice in the breadth and in the depth of the bonus.")
         "food_variety_member":
             headline = TranslationServer.translate("Diet category \"%s\" lists \"%s\", which is not a base food product.") % [str(problem.get("source_name", "")), str(problem.get("ref_id", ""))]
             where = TranslationServer.translate("A diet category lists only unbranded products of category \"food\": a branded good resolves to its base when the bonus is counted, and a non-food product never counts.")

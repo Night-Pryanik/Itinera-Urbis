@@ -1389,6 +1389,12 @@ msgstr ""
 msgid "Diversity bonus is missing required fields"
 msgstr ""
 
+msgid "Diversity bonus lists a goods group more than once"
+msgstr ""
+
+msgid "Diversity bonus lists goods group \"%s\" more than once."
+msgstr ""
+
 msgid "Diversity bonus of type \"%s\" is missing required fields: %s."
 msgstr ""
 
@@ -1465,6 +1471,9 @@ msgid "Errors in the game data"
 msgstr ""
 
 msgid "Every bonus must declare the fields its type reads; otherwise part of the bonus is silently ignored."
+msgstr ""
+
+msgid "Every group id of category_groups must be unique: a repeated category would count twice in the breadth and in the depth of the bonus."
 msgstr ""
 
 msgid "Every milestone has been reached."

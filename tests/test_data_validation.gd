@@ -538,7 +538,7 @@ func _test_food_variety_bonus(state: Dictionary):
     gd.diversity_bonuses = [bonus]
 
     var problems: Array = DataValidator.new().validate(gd)
-    var food_kinds := ["bonus_type", "bonus_fields", "bonus_group",
+    var food_kinds := ["bonus_type", "bonus_fields", "bonus_group", "bonus_group_duplicate",
             "food_variety_member", "food_variety_overlap", "food_variety_uncovered"]
     for kind in food_kinds:
         check(_only_kind(problems, kind).is_empty(),
@@ -567,6 +567,13 @@ func _test_food_variety_bonus(state: Dictionary):
     problems = DataValidator.new().validate(gd)
     check(not _find(problems, "bonus_group", "ghost_group", "").is_empty(),
         "a missing category group is not reported", state)
+    bonus["category_groups"] = ["grains", "dairy"]
+
+    # The same category listed twice.
+    bonus["category_groups"] = ["grains", "grains", "dairy"]
+    problems = DataValidator.new().validate(gd)
+    check(not _find(problems, "bonus_group_duplicate", "grains", "").is_empty(),
+        "a repeated category group is not reported", state)
     bonus["category_groups"] = ["grains", "dairy"]
 
     # A group of the generic bonus that does not exist.
