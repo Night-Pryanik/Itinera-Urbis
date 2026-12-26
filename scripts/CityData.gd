@@ -5269,13 +5269,16 @@ func _normalize_mint_slots(old_slots: Array, want: int) -> Array:
             value = paper_recipe
             paper_used = true
         elif not required_kind.is_empty():
-            var old_value := str(old_slots[slot_idx]) if slot_idx < old_slots.size() else ""
-            if old_value.is_empty() or old_value == "empty":
-                # An empty slot is a player choice, not a missing recipe that
-                # should be replaced during a save or a mode change.
-                value = "empty"
-            else:
+            if slot_idx >= old_slots.size():
                 value = _default_mint_recipe(slot_idx)
+            else:
+                var old_value := str(old_slots[slot_idx])
+                if old_value.is_empty() or old_value == "empty":
+                    # An empty slot is a player choice, not a missing recipe
+                    # that should be replaced during a save or a mode change.
+                    value = "empty"
+                else:
+                    value = _default_mint_recipe(slot_idx)
         elif slot_idx >= 2 and other_index < other_recipes.size():
             # Extra slots granted by a mod can retain ordinary recipes, but not
             # another coin or paper recipe.

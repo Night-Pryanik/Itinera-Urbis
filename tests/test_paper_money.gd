@@ -318,21 +318,19 @@ func _test_slot_assignment_regressions(city, save_manager, state: Dictionary) ->
     # Exercise the same callback used by the recipe popup, including its guard
     # for callers that bypass the filtered list.
     var panel = load("res://scripts/building_panel.gd").new()
-    var button := Button.new()
-    panel._on_craft_item_selected(0, 0, "strike_silver_coins", null, button)
+    panel._on_craft_item_selected(0, 0, "strike_silver_coins", null, null)
     check(city.city_built_buildings[0]["slots"][0] == "strike_silver_coins",
             "a valid manual coin assignment must be applied", state)
-    panel._on_craft_item_selected(0, 0, "print_paper_money", null, button)
+    panel._on_craft_item_selected(0, 0, "print_paper_money", null, null)
     check(city.city_built_buildings[0]["slots"][0] == "strike_silver_coins",
             "an invalid manual paper assignment must be ignored", state)
-    panel._on_craft_item_selected(0, 1, "strike_gold_coins", null, button)
+    panel._on_craft_item_selected(0, 1, "strike_gold_coins", null, null)
     check(city.city_built_buildings[0]["slots"][1] == "print_paper_money",
             "an invalid manual coin assignment to slot 1 must be ignored", state)
-    panel._on_craft_item_selected(0, 0, "empty", null, button)
-    panel._on_craft_item_selected(0, 1, "empty", null, button)
+    panel._on_craft_item_selected(0, 0, "empty", null, null)
+    panel._on_craft_item_selected(0, 1, "empty", null, null)
     check(city.city_built_buildings[0]["slots"] == ["empty", "empty"],
             "manual assignment must allow empty slots", state)
-    button.free()
     panel.free()
 
     # Ordinary mode transitions retain the existing Paper Money layout.

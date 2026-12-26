@@ -1738,7 +1738,8 @@ func _on_craft_item_selected(b_index: int, slot_idx: int, craft_id: String, popu
     # progress of the slot is reset, so that the old crafting is not
     # "finished off".
     CityData.reset_slot_progress(b_index, slot_idx)
-    _update_slot_button(button, craft_id)
+    if button != null:
+        _update_slot_button(button, craft_id)
     # The list closes BEFORE the signal: _on_assignments_changed skips the rebuild
     # while a popup is open, and the row would keep the look of the previous recipe
     # (the "+1" mark of the additions, the progress bar of the old craft time).
