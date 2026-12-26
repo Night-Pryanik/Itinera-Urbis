@@ -31,6 +31,9 @@ func _run() -> void:
     city.setup()
     city.entertainment_balance = 10.0
 
+    _check(not city.is_tech_unlocked("herbalism"),
+            "a new city must research herbalism itself")
+
     # --- 1. The dynamics: base care minus a unit per citizen ---
     city.total_population = 1
     _check(is_equal_approx(city.get_health_balance(), 9.0),
@@ -59,7 +62,7 @@ func _run() -> void:
     # A technology lowers the crowding excess, not the linear part of the drain.
     city.total_population = 20
     var modifiers: Array = root.get_node("GameData").modifiers.get("tech_modifiers", [])
-    modifiers.append({"tech_id": "herbalism", "icon": "production_bonus.png",
+    modifiers.append({"tech_id": "farming", "icon": "production_bonus.png",
             "name": "Crowding test", "modifiers": [
                     {"target": "health_crowding", "type": "percent", "value": -30}]})
     _check(is_equal_approx(city.get_health_crowding_relief(), 0.7),

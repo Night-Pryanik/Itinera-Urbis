@@ -1063,9 +1063,6 @@ func setup():
     unlocked_technologies.clear()
     # Crop farming is always available at the start of the game
     unlocked_technologies.append("farming")
-    # The craft of the herbs is the same kind of foundation: the city may tend its sick
-    # from the first day (the healer's house is unlocked by it).
-    unlocked_technologies.append("herbalism")
     current_research_tech_id = ""
     current_research_science_cost = 0
     research_progress = 0.0

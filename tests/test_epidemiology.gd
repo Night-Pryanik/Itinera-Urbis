@@ -64,7 +64,7 @@ func _test_record(gd: Node) -> void:
         "the modifier cuts the excess by thirty percent")
 
 func _test_effect(city: Node) -> void:
-    # A new city knows farming and herbalism — neither of them eases the crowding.
+    # A new city knows farming, which does not ease the crowding.
     city.total_population = 20
     _check(is_equal_approx(city.get_health_crowding_relief(), 1.0),
         "without epidemiology the full crowding excess applies")
