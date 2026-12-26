@@ -7,7 +7,16 @@
   // applies; the value is a fraction (0.05 = +5%).
   //
   // "group_id" names an id from data/product_groups/. "bonus_type" says what the bonus acts on:
-  // "construction_speed" changes the speed of builds, "food_variety" is displayed only.
+  // "construction_speed" changes the speed of builds, "happiness" adds a rate to the happiness
+  // pool, "food_variety" reduces the health drain of the population.
+  //
+  // A food_variety bonus is built of two independent parts: "breadth_tiers" count how many diet
+  // categories ("category_groups", each a non-empty group of base food products) are on the
+  // table, and "depth_tiers" count the varieties within one category. Breadth gives the value of
+  // the highest reached breadth tier; depth sums the highest reached depth tier of every category
+  // and is capped by "depth_cap". The total relief is breadth + depth (multiplicative with the
+  // quarantine relief of the health expense).
+  //
   // The tiers are ordered from the smallest threshold to the largest.
   "product_group_bonuses": [
     {
@@ -22,16 +31,31 @@
       ]
     },
     {
-      // A varied diet: the bonus counts the kinds of meat the citizens can eat —
-      // those in stock or arriving during the tick, not only the ones actually
-      // eaten. The effect is displayed only for now.
-      "group_id": "meat",
+      // A varied diet: every represented diet category lowers the health drain, and
+      // a wider choice within a category lowers it a little more. Branded goods
+      // resolve to their base product, so the cheese of the city does not count as a
+      // second dairy variety.
       "bonus_type": "food_variety",
-      "tiers": [
-        { "min_varieties": 2, "value": 0.05 },
-        { "min_varieties": 3, "value": 0.10 },
-        { "min_varieties": 5, "value": 0.20 }
-      ]
+      "category_groups": [
+        "grains",
+        "legumes",
+        "tubers",
+        "vegetables",
+        "meat",
+        "fish",
+        "dairy"
+      ],
+      "breadth_tiers": [
+        { "min_categories": 2, "value": 0.05 },
+        { "min_categories": 3, "value": 0.10 },
+        { "min_categories": 5, "value": 0.20 }
+      ],
+      "depth_tiers": [
+        { "min_varieties": 2, "value": 0.01 },
+        { "min_varieties": 3, "value": 0.02 },
+        { "min_varieties": 5, "value": 0.03 }
+      ],
+      "depth_cap": 0.10
     },
     {
       // A well-stocked pantry of household goods makes the citizens more content.

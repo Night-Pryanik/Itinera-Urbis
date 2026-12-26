@@ -417,9 +417,6 @@ msgstr ""
 msgid "+%d%% construction speed"
 msgstr ""
 
-msgid "+%d%% food variety"
-msgstr ""
-
 msgid "+%s happiness per second"
 msgstr ""
 
@@ -484,6 +481,9 @@ msgid ": %d / %d (%s/sec)"
 msgstr ""
 
 msgid "A crowded city needs more care per citizen: above %d residents the crowding raises the health drain."
+msgstr ""
+
+msgid "A diet category lists only unbranded products of category \"food\": a branded good resolves to its base when the bonus is counted, and a non-food product never counts."
 msgstr ""
 
 msgid "A lawkeeper may decide guilt, pass sentence and carry it out immediately. There is no right of appeal."
@@ -711,6 +711,9 @@ msgstr ""
 msgid "Brand"
 msgstr ""
 
+msgid "Breadth"
+msgstr ""
+
 msgid "Build"
 msgstr ""
 
@@ -889,6 +892,9 @@ msgid "Cannot claim: another town's territory"
 msgstr ""
 
 msgid "Carving rivers..."
+msgstr ""
+
+msgid "Categories"
 msgstr ""
 
 msgid "Ceiling"
@@ -1323,6 +1329,9 @@ msgstr ""
 msgid "Demolishing %s will flood this cell, and the improvement %s will be flooded and destroyed. Do you really want to demolish %s?"
 msgstr ""
 
+msgid "Depth per category (cap: −%d%%):"
+msgstr ""
+
 msgid "Descending"
 msgstr ""
 
@@ -1344,6 +1353,12 @@ msgstr ""
 msgid "Developed by improvement:"
 msgstr ""
 
+msgid "Diet category \"%s\" lists \"%s\", which is not a base food product."
+msgstr ""
+
+msgid "Diet category lists a product that is not a base food"
+msgstr ""
+
 msgid "Disabled"
 msgstr ""
 
@@ -1363,6 +1378,30 @@ msgid "Distance to city: %d to %d hex(es)"
 msgstr ""
 
 msgid "Diversity"
+msgstr ""
+
+msgid "Diversity bonus has an unknown type"
+msgstr ""
+
+msgid "Diversity bonus has unknown type \"%s\"."
+msgstr ""
+
+msgid "Diversity bonus is missing required fields"
+msgstr ""
+
+msgid "Diversity bonus lists a goods group more than once"
+msgstr ""
+
+msgid "Diversity bonus lists goods group \"%s\" more than once."
+msgstr ""
+
+msgid "Diversity bonus of type \"%s\" is missing required fields: %s."
+msgstr ""
+
+msgid "Diversity bonus references a nonexistent goods group"
+msgstr ""
+
+msgid "Diversity bonus references goods group \"%s\", which does not exist or is empty."
 msgstr ""
 
 msgid "Domestic market: %s to the price"
@@ -1431,7 +1470,16 @@ msgstr ""
 msgid "Errors in the game data"
 msgstr ""
 
+msgid "Every bonus must declare the fields its type reads; otherwise part of the bonus is silently ignored."
+msgstr ""
+
+msgid "Every group id of category_groups must be unique: a repeated category would count twice in the breadth and in the depth of the bonus."
+msgstr ""
+
 msgid "Every milestone has been reached."
+msgstr ""
+
+msgid "Every non-branded product with category \"food\" must be listed in exactly one of the category_groups of the food_variety bonus."
 msgstr ""
 
 msgid "Every zone maps each family the generator places — plain, hill, mountain, swamp, the keys of terrain_config — to a terrain that carries the same \"family\" field. Otherwise the hexes of that family keep the raw family name on the map instead of a terrain: no icon, no yields, no vegetation."
@@ -1537,6 +1585,24 @@ msgid "Food consumption is enabled: the citizens are eating again."
 msgstr ""
 
 msgid "Food is not affected"
+msgstr ""
+
+msgid "Food product \"%s\" belongs to more than one diet category: \"%s\" and \"%s\"."
+msgstr ""
+
+msgid "Food product \"%s\" belongs to no diet category."
+msgstr ""
+
+msgid "Food product belongs to no diet category"
+msgstr ""
+
+msgid "Food product is listed in more than one diet category"
+msgstr ""
+
+msgid "Food variety"
+msgstr ""
+
+msgid "Food variety lowers the health drain: breadth of %d categories −%d%% and depth −%d%%."
 msgstr ""
 
 msgid "Food: %d [+%.1f%s / -%.1f%s]"
@@ -1684,6 +1750,9 @@ msgid "Health drain of the population: −%d%%"
 msgstr ""
 
 msgid "Health dynamics: +%s per second"
+msgstr ""
+
+msgid "Health relief"
 msgstr ""
 
 msgid "Herd: extinct"
@@ -1860,6 +1929,9 @@ msgstr ""
 msgid "Key of a dictionary names a nonexistent entity"
 msgstr ""
 
+msgid "Known types are: %s. A bonus of an unknown type is ignored by the game."
+msgstr ""
+
 msgid "Lake"
 msgstr ""
 
@@ -1897,6 +1969,12 @@ msgid "Lawlessness: −50% treasury income, −30% goods. No happiness growth or
 msgstr ""
 
 msgid "Left-click on a hex to place: %s"
+msgstr ""
+
+msgid "Legendary people cannot be paused"
+msgstr ""
+
+msgid "Legendary person references a nonexistent entity"
 msgstr ""
 
 msgid "Licenses"
@@ -2955,6 +3033,9 @@ msgstr ""
 msgid "Specialization requires a nonexistent specialization"
 msgstr ""
 
+msgid "Specialization waits for a nonexistent building"
+msgstr ""
+
 msgid "Specialization waits for a nonexistent challenge"
 msgstr ""
 
@@ -3231,6 +3312,9 @@ msgstr ""
 msgid "The dependency \"%s\" is not a valid identifier."
 msgstr ""
 
+msgid "The diet categories of the food_variety bonus must be pairwise disjoint: a good in two categories would count as a variety of each."
+msgstr ""
+
 msgid "The elevation hill around the city: it guarantees that the city starts on a continent."
 msgstr ""
 
@@ -3244,6 +3328,9 @@ msgid "The fame of a good names a nonexistent quality"
 msgstr ""
 
 msgid "The fame of a good rewards a nonexistent entity"
+msgstr ""
+
+msgid "The field %s of the bonus names a group from data/product_groups/."
 msgstr ""
 
 msgid "The full texts of the licenses are in the LICENSE and LICENSE-ASSETS.md files of the repository."
@@ -3277,6 +3364,9 @@ msgid "The least length of a main river, in hexes."
 msgstr ""
 
 msgid "The least length of a tributary, in hexes."
+msgstr ""
+
+msgid "The legendary resident cannot work in the improved building"
 msgstr ""
 
 msgid "The loader does not read this key, so everything under it is ignored. Check the spelling of the collection name."
@@ -3868,6 +3958,9 @@ msgid "← Back"
 msgstr ""
 
 msgid "−%d (Ctrl: −10, Shift: −100)"
+msgstr ""
+
+msgid "−%d%% health drain"
 msgstr ""
 
 msgid "≈ in the \"Treasury\" row — average profit and expenses over the last window, per second"
@@ -8341,6 +8434,14 @@ msgctxt "language.name"
 msgid "ru"
 msgstr ""
 
+msgctxt "legendary_persons.description"
+msgid "An immortal scholar who works only in the [ref:buildings:academy|Academy]. They produce science 50% faster than an ordinary [ref:professions:scientist|scientist], use the same work goods and scientist bonuses, and cannot be dismissed or reassigned."
+msgstr ""
+
+msgctxt "legendary_persons.name"
+msgid "Legendary Scholar"
+msgstr ""
+
 msgctxt "messages.text"
 msgid "%s"
 msgstr ""
@@ -8654,6 +8755,10 @@ msgid "Consumer Goods"
 msgstr ""
 
 msgctxt "product_groups.name"
+msgid "Dairy"
+msgstr ""
+
+msgctxt "product_groups.name"
 msgid "Enamel Metals"
 msgstr ""
 
@@ -8663,6 +8768,10 @@ msgstr ""
 
 msgctxt "product_groups.name"
 msgid "Fine Lubricants"
+msgstr ""
+
+msgctxt "product_groups.name"
+msgid "Fish"
 msgstr ""
 
 msgctxt "product_groups.name"
@@ -8698,6 +8807,10 @@ msgid "Glass"
 msgstr ""
 
 msgctxt "product_groups.name"
+msgid "Grains"
+msgstr ""
+
+msgctxt "product_groups.name"
 msgid "Grains and Pods"
 msgstr ""
 
@@ -8723,6 +8836,10 @@ msgstr ""
 
 msgctxt "product_groups.name"
 msgid "Leather Clothes"
+msgstr ""
+
+msgctxt "product_groups.name"
+msgid "Legumes"
 msgstr ""
 
 msgctxt "product_groups.name"
@@ -8866,7 +8983,15 @@ msgid "Textile Crops"
 msgstr ""
 
 msgctxt "product_groups.name"
+msgid "Tubers, Roots and Starches"
+msgstr ""
+
+msgctxt "product_groups.name"
 msgid "Universal Lubricants"
+msgstr ""
+
+msgctxt "product_groups.name"
+msgid "Vegetables and Greens"
 msgstr ""
 
 msgctxt "product_groups.name"
@@ -17273,6 +17398,10 @@ msgctxt "validator_entity_ref_improvement"
 msgid "this improvement"
 msgstr ""
 
+msgctxt "validator_entity_ref_legendary_person"
+msgid "this legendary person"
+msgstr ""
+
 msgctxt "validator_entity_ref_modifier_block"
 msgid "this modifier block"
 msgstr ""
@@ -17379,6 +17508,10 @@ msgstr ""
 
 msgctxt "validator_entity_source_improvement"
 msgid "improvement"
+msgstr ""
+
+msgctxt "validator_entity_source_legendary_person"
+msgid "legendary person"
 msgstr ""
 
 msgctxt "validator_entity_source_modifier_block"
@@ -17489,6 +17622,10 @@ msgctxt "validator_entity_title_improvement"
 msgid "Improvement"
 msgstr ""
 
+msgctxt "validator_entity_title_legendary_person"
+msgid "Legendary person"
+msgstr ""
+
 msgctxt "validator_entity_title_modifier_block"
 msgid "Modifier block"
 msgstr ""
@@ -17539,36 +17676,4 @@ msgstr ""
 
 msgctxt "validator_entity_title_trigger"
 msgid "Fame trigger"
-msgstr ""
-
-msgctxt "legendary_persons.name"
-msgid "Legendary Scholar"
-msgstr ""
-
-msgctxt "legendary_persons.description"
-msgid "An immortal scholar who works only in the [ref:buildings:academy|Academy]. They produce science 50% faster than an ordinary [ref:professions:scientist|scientist], use the same work goods and scientist bonuses, and cannot be dismissed or reassigned."
-msgstr ""
-
-msgid "Legendary people cannot be paused"
-msgstr ""
-
-msgctxt "validator_entity_title_legendary_person"
-msgid "Legendary person"
-msgstr ""
-
-msgctxt "validator_entity_ref_legendary_person"
-msgid "this legendary person"
-msgstr ""
-
-msgctxt "validator_entity_source_legendary_person"
-msgid "legendary person"
-msgstr ""
-
-msgid "Specialization waits for a nonexistent building"
-msgstr ""
-
-msgid "Legendary person references a nonexistent entity"
-msgstr ""
-
-msgid "The legendary resident cannot work in the improved building"
 msgstr ""

@@ -643,6 +643,21 @@ const PRODUCT_GROUP_BONUS_FIELDS := {
     "group_id": LEAF,
     "bonus_type": LEAF,
     "tiers": {"array": {"min_varieties": LEAF, "value": LEAF}},
+    "category_groups": LEAF,
+    "breadth_tiers": {"array": {"min_categories": LEAF, "value": LEAF}},
+    "depth_tiers": {"array": {"min_varieties": LEAF, "value": LEAF}},
+    "depth_cap": LEAF,
+}
+
+# The bonus types the game implements (the BONUS_* constants of CityData).
+const PRODUCT_GROUP_BONUS_TYPES := ["construction_speed", "happiness", "food_variety"]
+
+# The fields each type of bonus reads. A bonus missing one of them is reported, because
+# the runtime silently ignores the part of the bonus that has no data for it.
+const PRODUCT_GROUP_BONUS_REQUIRED := {
+    "construction_speed": ["group_id", "tiers"],
+    "happiness": ["group_id", "tiers"],
+    "food_variety": ["category_groups", "breadth_tiers", "depth_tiers", "depth_cap"],
 }
 
 # A bonus block of a source that is NOT a technology (fresh_water). The maps
@@ -1266,6 +1281,20 @@ static func check_title(kind: String) -> String:
             return TranslationServer.translate("Nonexistent goods group in a goods group")
         "group_cycle":
             return TranslationServer.translate("Cyclic nesting of goods groups")
+        "bonus_type":
+            return TranslationServer.translate("Diversity bonus has an unknown type")
+        "bonus_fields":
+            return TranslationServer.translate("Diversity bonus is missing required fields")
+        "bonus_group":
+            return TranslationServer.translate("Diversity bonus references a nonexistent goods group")
+        "bonus_group_duplicate":
+            return TranslationServer.translate("Diversity bonus lists a goods group more than once")
+        "food_variety_member":
+            return TranslationServer.translate("Diet category lists a product that is not a base food")
+        "food_variety_overlap":
+            return TranslationServer.translate("Food product is listed in more than one diet category")
+        "food_variety_uncovered":
+            return TranslationServer.translate("Food product belongs to no diet category")
         "resource_group":
             return TranslationServer.translate("Recipe references a nonexistent goods group")
         "resource":
@@ -1411,6 +1440,13 @@ const CHECK_ORDER := [
     "group_member",
     "group_member_group",
     "group_cycle",
+    "bonus_type",
+    "bonus_fields",
+    "bonus_group",
+    "bonus_group_duplicate",
+    "food_variety_member",
+    "food_variety_overlap",
+    "food_variety_uncovered",
     "resource_group",
     "resource",
     "consumption_resource",
@@ -1519,6 +1555,8 @@ func validate(gd: Object) -> Array:
                     "product", str(product.get("name", pid)), pid, "education_professions")
     _validate_product_sources(products, _produced_ids(gd, all_resources), problems)
     _validate_product_groups(declared_groups, group_names, products, problems)
+    _validate_diversity_bonuses(gd.get("diversity_bonuses"), products, product_groups,
+            group_names, problems)
     _validate_consumption(gd.consumption_rules, products, product_groups, professions,
             buildings, blacklisted_buildings, blacklisted_resources, problems)
     _validate_technologies(technologies, problems)
@@ -2621,6 +2659,112 @@ func _walk_product_group(gid: String, product_groups: Dictionary, group_names: D
     finished[gid] = true
 
 
+# --- THE DIVERSITY BONUSES (data/bonuses.json) --------------------------------
+#
+# A bonus either names one goods group ("group_id") or, for the two-level food variety,
+# a list of diet categories ("category_groups"). The categories list only base food
+# products, are pairwise disjoint and together cover every non-branded product of the
+# category "food": the bonus resolves a branded good to its base, so a brand in a category
+# would count one variety twice, and an omitted food never feeds the relief.
+func _validate_diversity_bonuses(bonuses, products: Dictionary, product_groups: Dictionary,
+        group_names: Dictionary, problems: Array) -> void:
+    if not (bonuses is Array):
+        return
+    var covered := {}
+    var has_food_variety := false
+    for bonus in bonuses:
+        if not (bonus is Dictionary):
+            continue
+        var bonus_type := str(bonus.get("bonus_type", ""))
+        if not PRODUCT_GROUP_BONUS_TYPES.has(bonus_type):
+            _push(problems, "bonus_type", "", bonus_type, "", "", "", "bonus_type",
+                    {"known": PRODUCT_GROUP_BONUS_TYPES}, "@key:product_group_bonuses")
+            continue
+        var missing: Array = []
+        for field in PRODUCT_GROUP_BONUS_REQUIRED.get(bonus_type, []):
+            if _bonus_field_is_empty(bonus, str(field)):
+                missing.append(str(field))
+        if not missing.is_empty():
+            _push(problems, "bonus_fields", "", bonus_type, "", "", "", "bonus_type",
+                    {"missing": missing}, "@key:product_group_bonuses")
+        if bonus_type != "food_variety":
+            var group_id := str(bonus.get("group_id", ""))
+            if not group_id.is_empty() and not product_groups.has(group_id):
+                _push(problems, "bonus_group", "group", group_id, "", "", "", "group_id",
+                        {}, "@key:product_group_bonuses")
+            continue
+        var group_ids = bonus.get("category_groups", null)
+        if group_ids is Array and not (group_ids as Array).is_empty():
+            has_food_variety = true
+            _validate_food_variety_categories(group_ids, products, product_groups,
+                    group_names, covered, problems)
+    if not has_food_variety:
+        return
+    for pid in products:
+        var product: Dictionary = products[pid]
+        if str(product.get("category", "")) != "food":
+            continue
+        if not str(product.get("brand_of", "")).is_empty():
+            continue
+        if not covered.has(str(pid)):
+            _push(problems, "food_variety_uncovered", "product", str(pid),
+                    "", "", "", "", {}, "@key:product_group_bonuses")
+
+
+func _bonus_field_is_empty(bonus: Dictionary, field: String) -> bool:
+    if not bonus.has(field):
+        return true
+    var value = bonus.get(field)
+    match field:
+        "group_id":
+            return str(value).is_empty()
+        "tiers", "category_groups", "breadth_tiers", "depth_tiers":
+            return not (value is Array) or (value as Array).is_empty()
+        "depth_cap":
+            return not (value is int or value is float)
+    return value == null
+
+
+func _validate_food_variety_categories(group_ids: Array, products: Dictionary,
+        product_groups: Dictionary, group_names: Dictionary, covered: Dictionary,
+        problems: Array) -> void:
+    var seen_ids := {}
+    for group_value in group_ids:
+        var gid := str(group_value)
+        if gid.is_empty():
+            continue
+        if seen_ids.has(gid):
+            _push(problems, "bonus_group_duplicate", "group", gid, "", "", "", "category_groups",
+                    {}, "@key:product_group_bonuses")
+            continue
+        seen_ids[gid] = true
+        var members = product_groups.get(gid, [])
+        if not (members is Array) or (members as Array).is_empty():
+            _push(problems, "bonus_group", "group", gid, "", "", "", "category_groups",
+                    {}, "@key:product_group_bonuses")
+            continue
+        var gname := str(group_names.get(gid, gid))
+        for member in members:
+            var pid := str(member)
+            var product = products.get(pid, null)
+            if not (product is Dictionary):
+                continue
+            var is_food := str(product.get("category", "")) == "food"
+            var is_brand := not str(product.get("brand_of", "")).is_empty()
+            if not is_food or is_brand:
+                _push(problems, "food_variety_member", "product", pid,
+                        "group", gname, gid, "products")
+                continue
+            if covered.has(pid):
+                if str(covered[pid]) != gid:
+                    var other_gid := str(covered[pid])
+                    _push(problems, "food_variety_overlap", "product", pid,
+                            "group", gname, gid, "products",
+                            {"other_name": str(group_names.get(other_gid, other_gid))})
+                continue
+            covered[pid] = gid
+
+
 # --- THE CONSUMPTION RULES (data/consumption.json) ---------------------------
 #
 # resource → a product OR an @-group of products; profession → a profession.
@@ -3341,6 +3485,27 @@ static func build_text(problem: Dictionary) -> void:
         "group_cycle":
             headline = TranslationServer.translate("Goods group \"%s\" contains itself through \"%s\".") % [str(problem.get("source_name", "")), str(problem.get("ref_id", ""))]
             where = TranslationServer.translate("The nesting chain is %s. Groups are expanded into their members when the data is loaded, so such a chain never ends: break it by listing the goods themselves instead of one of the @references.") % str(problem.get("chain", ""))
+        "bonus_type":
+            headline = TranslationServer.translate("Diversity bonus has unknown type \"%s\".") % str(problem.get("ref_id", ""))
+            where = TranslationServer.translate("Known types are: %s. A bonus of an unknown type is ignored by the game.") % _allowed_fields_text(problem.get("known", []))
+        "bonus_fields":
+            headline = TranslationServer.translate("Diversity bonus of type \"%s\" is missing required fields: %s.") % [str(problem.get("ref_id", "")), _allowed_fields_text(problem.get("missing", []))]
+            where = TranslationServer.translate("Every bonus must declare the fields its type reads; otherwise part of the bonus is silently ignored.")
+        "bonus_group":
+            headline = TranslationServer.translate("Diversity bonus references goods group \"%s\", which does not exist or is empty.") % str(problem.get("ref_id", ""))
+            where = TranslationServer.translate("The field %s of the bonus names a group from data/product_groups/.") % str(problem.get("field", ""))
+        "bonus_group_duplicate":
+            headline = TranslationServer.translate("Diversity bonus lists goods group \"%s\" more than once.") % str(problem.get("ref_id", ""))
+            where = TranslationServer.translate("Every group id of category_groups must be unique: a repeated category would count twice in the breadth and in the depth of the bonus.")
+        "food_variety_member":
+            headline = TranslationServer.translate("Diet category \"%s\" lists \"%s\", which is not a base food product.") % [str(problem.get("source_name", "")), str(problem.get("ref_id", ""))]
+            where = TranslationServer.translate("A diet category lists only unbranded products of category \"food\": a branded good resolves to its base when the bonus is counted, and a non-food product never counts.")
+        "food_variety_overlap":
+            headline = TranslationServer.translate("Food product \"%s\" belongs to more than one diet category: \"%s\" and \"%s\".") % [str(problem.get("ref_id", "")), str(problem.get("source_name", "")), str(problem.get("other_name", ""))]
+            where = TranslationServer.translate("The diet categories of the food_variety bonus must be pairwise disjoint: a good in two categories would count as a variety of each.")
+        "food_variety_uncovered":
+            headline = TranslationServer.translate("Food product \"%s\" belongs to no diet category.") % str(problem.get("ref_id", ""))
+            where = TranslationServer.translate("Every non-branded product with category \"food\" must be listed in exactly one of the category_groups of the food_variety bonus.")
         "consumption_member":
             headline = TranslationServer.translate("Consumption rule %s lists \"%s\" in members, which does not belong to \"%s\".") % [_quote_owner(str(problem.get("source_name", "")), str(problem.get("source_id", ""))), str(problem.get("ref_id", "")), str(problem.get("source_id", ""))]
             where = TranslationServer.translate("Per-member interval and bonus overrides apply only to products declared inside the rule's @-group. Add the product to the group or remove the key from members.")

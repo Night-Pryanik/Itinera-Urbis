@@ -464,6 +464,10 @@ func _refresh_light(force_resources := false):
             # The external column lives on the same interval: the towns discovered since the last
             # update appear in the list of the partners without a reopening of the tab.
             external_trade_tab.update_values()
+        # The diversity bonuses depend on the stocks and the flow ages, so the open effects tab
+        # follows the same interval as the resource values.
+        if active_tab == "effects":
+            effects_tab.update_diversity()
         # On a change of the resource era we update the open tooltip of the treasury breakdown
         # with the fresh data (the planned income is recalculated, the snapshot of the expenses
         # is updated, see CityData.tick_resource_display → rotate_treasury_window).

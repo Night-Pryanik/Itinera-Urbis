@@ -82,6 +82,43 @@ func _run() -> void:
     city.decree_timers.clear()
     city.total_population = 10
 
+    # The food variety lowers the health drain and multiplies with the quarantine.
+    city.city_storage.clear()
+    city.city_quality_detail.clear()
+    city.city_food_pool.clear()
+    city.reset_counters()
+    city.total_population = 20
+    var base_expense: float = city.get_health_expense()
+    var food_bonus: Dictionary = {}
+    var gdata = root.get_node("GameData")
+    for entry in gdata.diversity_bonuses:
+        if entry is Dictionary and str(entry.get("bonus_type", "")) == "food_variety":
+            food_bonus = entry
+            break
+    var food_groups: Array = food_bonus.get("category_groups", [])
+    _check(food_groups.size() >= 2,
+            "the food-variety bonus must declare at least two diet categories")
+    if food_groups.size() >= 2:
+        for i in range(2):
+            var group_members: Array = gdata.product_groups.get(str(food_groups[i]), [])
+            if not group_members.is_empty():
+                city.add_to_storage(str(group_members[0]), 20)
+        _check(is_equal_approx(city.get_food_variety_relief(), 0.05),
+                "two diet categories must give 5% food relief")
+        _check(is_equal_approx(city.get_health_expense(), base_expense * 0.95),
+                "the food relief must cut the health expense")
+        city.decree_timers["quarantine"] = 10.0
+        _check(is_equal_approx(city.get_health_expense(), base_expense * 0.95 * 0.5),
+                "the food relief and the quarantine must multiply")
+        city.decree_timers.erase("quarantine")
+    city.city_storage.clear()
+    city.city_quality_detail.clear()
+    city.city_food_pool.clear()
+    city.reset_counters()
+    city.total_population = 10
+    _check(is_equal_approx(city.get_food_variety_relief(), 0.0),
+            "an empty storage must carry no food relief")
+
     # --- 2. The tiers of the deficit and the production multiplier ---
     for sample in [[11, 0.9], [13, 0.9], [14, 0.75], [16, 0.75], [17, 0.5], [40, 0.5]]:
         city.total_population = sample[0]
