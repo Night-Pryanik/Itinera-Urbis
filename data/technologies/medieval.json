@@ -275,7 +275,7 @@
       "era": "medieval",
       "science_cost": 6.0,
       "prerequisites": [ [ "paper", "banking" ] ],
-      "icon": "paper_tech.png",
+      "icon": "paper_money.png",
       "description": "Allows the [ref:buildings:mint] to use paper credit. Choose Coins only, Paper only, or Mixed in City management → Currency. Paper money produces virtual seigniorage; it does not create a storable banknote good.",
       "flavor": "In Song-dynasty China, merchants and later the government issued paper notes that could be exchanged for coin-based money. The city can follow the same idea as an accounting abstraction: paper credit changes how the treasury earns its seigniorage, not the goods kept in the warehouse."
     },
