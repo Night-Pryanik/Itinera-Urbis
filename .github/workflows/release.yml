@@ -94,17 +94,7 @@ jobs:
         if: github.ref == 'refs/heads/master'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          ASSET="$DIST/ItineraUrbis-windows-${GITHUB_RUN_NUMBER}.zip"
-          cp "$DIST/ItineraUrbis-windows.zip" "$ASSET"
-          if gh release view dev >/dev/null 2>&1; then
-            gh release upload dev "$ASSET" --clobber
-          else
-            gh release create dev "$ASSET" \
-              --title "Dev build ($(date -u +%Y-%m-%d %H:%M))" \
-              --notes "Automatic build from the master branch." \
-              --prerelease
-          fi
+        run: bash .github/scripts/publish_dev.sh windows "$DIST/ItineraUrbis-windows.zip"
 
   build-android:
     name: Build Android
@@ -237,14 +227,4 @@ jobs:
         if: github.ref == 'refs/heads/master'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          ASSET="$DIST/ItineraUrbis-android-${GITHUB_RUN_NUMBER}.apk"
-          cp "$DIST/ItineraUrbis.apk" "$ASSET"
-          if gh release view dev >/dev/null 2>&1; then
-            gh release upload dev "$ASSET" --clobber
-          else
-            gh release create dev "$ASSET" \
-              --title "Dev build ($(date -u +%Y-%m-%d %H:%M))" \
-              --notes "Automatic build from the master branch." \
-              --prerelease
-          fi
+        run: bash .github/scripts/publish_dev.sh android "$DIST/ItineraUrbis.apk"
