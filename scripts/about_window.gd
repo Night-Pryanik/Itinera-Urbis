@@ -25,9 +25,11 @@ const REPOSITORY_URL := "https://github.com/Night-Pryanik/Itinera-Urbis"
 const CODE_LICENSE_URL := "https://creativecommons.org/licenses/by-nc-sa/4.0/"
 const ASSETS_LICENSE_URL := "https://creativecommons.org/licenses/by/4.0/"
 
-# The plate of the window: the text is a list of paragraphs, and the panel takes the
-# room it needs — the list itself scrolls.
-const PANEL_MIN_SIZE := Vector2(700, 680)
+# The preferred plate of the window: the text is a list of paragraphs, and the panel
+# takes the room it needs — the list itself scrolls. A smaller screen shrinks the plate
+# down to the screen edges and keeps the close button on it.
+const PANEL_SIZE := Vector2(700, 680)
+const SCREEN_MARGIN := 12
 
 # The nodes whose wording changes with the language. They are rebuilt by hand: the
 # auto-translation of Control covers only what is set in a scene, and this window is
@@ -35,11 +37,14 @@ const PANEL_MIN_SIZE := Vector2(700, 680)
 var _title_label: Label
 var _close_button: Button
 var _content_box: VBoxContainer
+var _panel: Panel
 
 
 func _ready() -> void:
     LocalizationManager.locale_changed.connect(_on_locale_changed)
     _build_ui()
+    get_viewport().size_changed.connect(_fit_to_screen)
+    _fit_to_screen()
     # The window shows itself: it is created only when the player asks for it, and
     # there is no state in which it exists and stays hidden.
     show_about()
@@ -50,8 +55,24 @@ func _ready() -> void:
 # the screen edges, and the plate would cover only part of the screen.
 func show_about() -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    _fit_to_screen()
     show()
     move_to_front()
+
+
+# The plate keeps its designed size while the screen has room for it. On a phone or at
+# a large interface size it shrinks to the screen, so the close button never falls
+# below the bottom edge; the paragraphs scroll in the room that is left.
+func _fit_to_screen() -> void:
+    if _panel == null:
+        return
+    var screen := get_viewport().get_visible_rect().size
+    if screen.x <= 0.0 or screen.y <= 0.0:
+        return
+    var room := Vector2(maxf(0.0, screen.x - SCREEN_MARGIN * 2.0),
+            maxf(0.0, screen.y - SCREEN_MARGIN * 2.0))
+    _panel.custom_minimum_size = Vector2(minf(PANEL_SIZE.x, room.x),
+            minf(PANEL_SIZE.y, room.y))
 
 
 func _build_ui() -> void:
@@ -66,14 +87,14 @@ func _build_ui() -> void:
     center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     add_child(center)
 
-    var panel := Panel.new()
-    panel.custom_minimum_size = PANEL_MIN_SIZE
+    _panel = Panel.new()
+    _panel.custom_minimum_size = PANEL_SIZE
     # The plate of the window is opaque: the menu of the main menu stands right behind
     # it, and a translucent plate would let its buttons shine through the text.
     var plate := UI_THEME.window_plate()
     plate.bg_color.a = 1.0
-    panel.add_theme_stylebox_override("panel", plate)
-    center.add_child(panel)
+    _panel.add_theme_stylebox_override("panel", plate)
+    center.add_child(_panel)
 
     var column := VBoxContainer.new()
     column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -82,7 +103,7 @@ func _build_ui() -> void:
     column.offset_right = -24
     column.offset_bottom = -20
     column.add_theme_constant_override("separation", 8)
-    panel.add_child(column)
+    _panel.add_child(column)
 
     _title_label = Label.new()
     _title_label.text = tr("About the game")
@@ -199,6 +220,8 @@ func _add_link(url: String, tooltip: String) -> void:
     label.bbcode_enabled = true
     label.fit_content = true
     label.scroll_active = false
+    label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     label.text = "[url=%s]%s[/url]" % [url, url]
     label.tooltip_text = tooltip
     # RichTextLabel has its own theme: without an explicit size the text would be
