@@ -751,6 +751,8 @@ const GAME_BALANCE_BLOCKS := {
         "tax_happiness_per_point": LEAF,
         "tax_order_per_point": LEAF,
         "maintenance_warning_interval_sec": LEAF,
+        "paper_money_upkeep_multiplier": LEAF,
+        "mixed_currency_upkeep_multiplier": LEAF,
         "food_per_citizen": LEAF,
         "food_for_new_settler": LEAF,
         "initial_treasury": LEAF,

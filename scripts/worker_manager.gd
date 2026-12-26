@@ -1325,12 +1325,19 @@ func _planned_seigniorage_per_sec() -> float:
             var recipe: Dictionary = CityData.get_craft_by_id(str(recipe_id))
             if recipe.is_empty():
                 continue
+            if not CityData.currency_recipe_allowed(str(recipe.get("id", recipe_id)),
+                    str(bld.get("id", ""))):
+                continue
             if not recipe.get("display_result", {}).has(CityData.SEIGNIORAGE_YIELD_KEY):
                 continue
             var craft_time: float = CityData.get_craft_time(recipe)
             if craft_time <= 0.0:
                 continue
-            planned += float(CityData.get_seigniorage_per_cycle(recipe, output_multiplier)) / craft_time
+            var recipe_output_multiplier := output_multiplier
+            if str(bld.get("id", "")) == "mint":
+                recipe_output_multiplier = CityData.get_building_production_multiplier_for_recipe(
+                        "mint", str(recipe_id), city_water, tm.get_profession(i), output_multiplier)
+            planned += float(CityData.get_seigniorage_per_cycle(recipe, recipe_output_multiplier)) / craft_time
     return planned
 
 # The income from the consumption on the inner market: the professional consumption

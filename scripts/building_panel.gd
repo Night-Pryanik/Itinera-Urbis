@@ -458,6 +458,9 @@ func _refresh():
                     continue
                 if not CityData.is_craft_available(craft):
                     continue
+                if not CityData.can_assign_recipe_to_slot(
+                        craft["id"], building_id, i, slots):
+                    continue
                 available.append(craft["id"])
 
             var current = slots[i]
@@ -1724,13 +1727,18 @@ func _on_craft_item_selected(b_index: int, slot_idx: int, craft_id: String, popu
         return
     var bld = CityData.city_built_buildings[b_index]
     var slots = bld.get("slots", [])
-    if slot_idx < slots.size():
-        slots[slot_idx] = craft_id
-        bld["slots"] = slots
-        # The new recipe may have a different time (time) — the accumulated
-        # progress of the slot is reset, so that the old crafting is not
-        # "finished off".
-        CityData.reset_slot_progress(b_index, slot_idx)
+    if slot_idx < 0 or slot_idx >= slots.size():
+        return
+    if not CityData.can_assign_recipe_to_slot(
+            craft_id, str(bld.get("id", building_id)), slot_idx, slots):
+        return
+    slots[slot_idx] = craft_id
+    bld["slots"] = slots
+    # The new recipe may have a different time (time) — the accumulated
+    # progress of the slot is reset, so that the old crafting is not
+    # "finished off".
+    CityData.reset_slot_progress(b_index, slot_idx)
+    if button != null:
         _update_slot_button(button, craft_id)
     # The list closes BEFORE the signal: _on_assignments_changed skips the rebuild
     # while a popup is open, and the row would keep the look of the previous recipe

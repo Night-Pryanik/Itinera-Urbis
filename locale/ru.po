@@ -936,6 +936,9 @@ msgstr "Выбрать"
 msgid "Choose an upgrade"
 msgstr "Выберите улучшение"
 
+msgid "Choose how the Mint produces virtual seigniorage. Paper credit is not a storable banknote good and creates no trade bonus."
+msgstr "Выберите, как монетный двор производит сеньораж. Бумажные кредитные деньги не являются товаром для склада и не дают бонусов торговли."
+
 msgid "Choose the mods for this game. Each save keeps its own set."
 msgstr "Выберите модификации для этой игры. У каждого сохранения свой набор."
 
@@ -1061,6 +1064,12 @@ msgstr "Берега — полосы с бухтами вдоль краёв к
 
 msgid "Coins earned"
 msgstr "Монет заработано"
+
+msgid "Coins only"
+msgstr "Только монеты"
+
+msgid "Coins only: the default mode, with the ordinary coin strikes, seigniorage and building upkeep."
+msgstr "Только монеты: режим по умолчанию с обычной чеканкой монет, сеньоражом и базовым содержанием зданий."
 
 msgid "Coins per citizen"
 msgstr "Монет с жителя"
@@ -1265,6 +1274,9 @@ msgstr "Теснота"
 
 msgid "Culture:"
 msgstr "Культура:"
+
+msgid "Currency"
+msgstr "Валюта"
 
 msgid "Current"
 msgstr "Сейчас"
@@ -2082,6 +2094,12 @@ msgstr "Прочее"
 msgid "Missing: "
 msgstr "Не хватает: "
 
+msgid "Mixed"
+msgstr "Смешанный"
+
+msgid "Mixed: one coin-production slot and one virtual paper-credit slot. Upkeep of all built buildings is slightly increased."
+msgstr "Смешанный: один слот чеканки монет и один виртуальный слот бумажного кредита. Содержание всех построенных зданий немного увеличено."
+
 msgid "Mode"
 msgstr "Режим"
 
@@ -2366,6 +2384,12 @@ msgstr "Перезаписать сохранение"
 
 msgid "Overwrite the save \"%s\"?"
 msgstr "Перезаписать сохранение «%s»?"
+
+msgid "Paper only"
+msgstr "Только бумажные деньги"
+
+msgid "Paper only: the Mint uses paper credit, coin strikes and Assaying are disabled, and Mint and Tax Yard upkeep is increased. No physical banknote or trade bonus is created."
+msgstr "Только бумажные деньги: монетный двор использует бумажный кредит, чеканка монет и пробирное дело отключены, а содержание монетного и податного дворов увеличено. Физические банкноты или бонус торговли не создаются."
 
 msgid "Pause"
 msgstr "Приостановить"
@@ -6301,6 +6325,10 @@ msgid "Presses the apples and ferments the juice into cider."
 msgstr "Давит яблоки и сбраживает сок в сидр"
 
 msgctxt "crafts.description"
+msgid "Prints paper credit against the city's [ref:products:paper] stock and pays its virtual seigniorage into the treasury. No physical banknote is produced."
+msgstr "Печатает бумажный кредит за счёт запасов [ref:products:paper|бумаги] города и выплачивает виртуальный сеньораж в казну. Физическая банкнота не создаётся."
+
+msgctxt "crafts.description"
 msgid "Produces alum from alunite by roasting, leaching and crystallization."
 msgstr "Производит квасцы из алунита обжигом, выщелачиванием и кристаллизацией."
 
@@ -7579,6 +7607,10 @@ msgstr "Глиняная посуда"
 msgctxt "crafts.name"
 msgid "Pozzolanic Concrete"
 msgstr "Пуццолановый бетон"
+
+msgctxt "crafts.name"
+msgid "Print Paper Money"
+msgstr "Печать бумажных денег"
 
 msgctxt "crafts.name"
 msgid "Prism"
@@ -15641,6 +15673,10 @@ msgid "Allows scouts to explore areas in the fog of war."
 msgstr "Даёт возможность разведчикам исследовать области в тумане войны."
 
 msgctxt "technologies.description"
+msgid "Allows the [ref:buildings:mint] to use paper credit. Choose Coins only, Paper only, or Mixed in City management → Currency. Paper money produces virtual seigniorage; it does not create a storable banknote good."
+msgstr "Позволяет [ref:buildings:mint|монетному двору] использовать бумажный кредит. Выберите «Только монеты», «Только бумажные деньги» или «Смешанный» в разделе «Валюта» управления городом. Бумажные деньги приносят виртуальный сеньораж и не создают товара банкноты для склада."
+
+msgctxt "technologies.description"
 msgid "Allows you to build [ref:buildings:healer_house|herbalists' houses] and gather [ref:products:healing_herbs|healing herbs]."
 msgstr "Позволяет строить [ref:buildings:healer_house|дома знахаря] и собирать [ref:products:healing_herbs|целебные травы]."
 
@@ -16341,6 +16377,10 @@ msgid "Hunting is older than farming: tracking, the ambush at the water and the 
 msgstr "Охота старше земледелия: следопытство, засада у водопоя и дележ добычи научили людей читать землю и брать лишь то, что стадо может отдать."
 
 msgctxt "technologies.flavor"
+msgid "In Song-dynasty China, merchants and later the government issued paper notes that could be exchanged for coin-based money. The city can follow the same idea as an accounting abstraction: paper credit changes how the treasury earns its seigniorage, not the goods kept in the warehouse."
+msgstr "В эпоху Сун в Китае купцы, а позже и правительство выпускали банкноты, которые можно было обменять на монетные деньги. Город может следовать той же идее как учётной абстракции: бумажный кредит меняет доход казны от сеньоража, а не товары, хранящиеся на складе."
+
+msgctxt "technologies.flavor"
 msgid "In scriptoriums scribes copied, translated, rewrote and recensioned texts on administration, the worship of the gods, magic and the curing of disease."
 msgstr "В скрипториях писцы копировали, переводили, переписывали и перекомпилировали тексты, связанные с управлением, культом божеств, магией и лечением болезней."
 
@@ -16951,6 +16991,10 @@ msgstr "Оптика"
 msgctxt "technologies.name"
 msgid "Paper"
 msgstr "Бумага"
+
+msgctxt "technologies.name"
+msgid "Paper Money"
+msgstr "Бумажные деньги"
 
 msgctxt "technologies.name"
 msgid "Parchment"

@@ -939,6 +939,9 @@ msgstr ""
 msgid "Choose an upgrade"
 msgstr ""
 
+msgid "Choose how the Mint produces virtual seigniorage. Paper credit is not a storable banknote good and creates no trade bonus."
+msgstr ""
+
 msgid "Choose the mods for this game. Each save keeps its own set."
 msgstr ""
 
@@ -1063,6 +1066,12 @@ msgid "Coasts — strips with bays along the map edges; Noise — the sea comes 
 msgstr ""
 
 msgid "Coins earned"
+msgstr ""
+
+msgid "Coins only"
+msgstr ""
+
+msgid "Coins only: the default mode, with the ordinary coin strikes, seigniorage and building upkeep."
 msgstr ""
 
 msgid "Coins per citizen"
@@ -1267,6 +1276,9 @@ msgid "Crowding"
 msgstr ""
 
 msgid "Culture:"
+msgstr ""
+
+msgid "Currency"
 msgstr ""
 
 msgid "Current"
@@ -2085,6 +2097,12 @@ msgstr ""
 msgid "Missing: "
 msgstr ""
 
+msgid "Mixed"
+msgstr ""
+
+msgid "Mixed: one coin-production slot and one virtual paper-credit slot. Upkeep of all built buildings is slightly increased."
+msgstr ""
+
 msgid "Mode"
 msgstr ""
 
@@ -2368,6 +2386,12 @@ msgid "Overwrite the save"
 msgstr ""
 
 msgid "Overwrite the save \"%s\"?"
+msgstr ""
+
+msgid "Paper only"
+msgstr ""
+
+msgid "Paper only: the Mint uses paper credit, coin strikes and Assaying are disabled, and Mint and Tax Yard upkeep is increased. No physical banknote or trade bonus is created."
 msgstr ""
 
 msgid "Pause"
@@ -6303,6 +6327,10 @@ msgid "Presses the apples and ferments the juice into cider."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Prints paper credit against the city's [ref:products:paper] stock and pays its virtual seigniorage into the treasury. No physical banknote is produced."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Produces alum from alunite by roasting, leaching and crystallization."
 msgstr ""
 
@@ -7580,6 +7608,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Pozzolanic Concrete"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Print Paper Money"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -15643,6 +15675,10 @@ msgid "Allows scouts to explore areas in the fog of war."
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Allows the [ref:buildings:mint] to use paper credit. Choose Coins only, Paper only, or Mixed in City management → Currency. Paper money produces virtual seigniorage; it does not create a storable banknote good."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Allows you to build [ref:buildings:healer_house|herbalists' houses] and gather [ref:products:healing_herbs|healing herbs]."
 msgstr ""
 
@@ -16343,6 +16379,10 @@ msgid "Hunting is older than farming: tracking, the ambush at the water and the 
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "In Song-dynasty China, merchants and later the government issued paper notes that could be exchanged for coin-based money. The city can follow the same idea as an accounting abstraction: paper credit changes how the treasury earns its seigniorage, not the goods kept in the warehouse."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "In scriptoriums scribes copied, translated, rewrote and recensioned texts on administration, the worship of the gods, magic and the curing of disease."
 msgstr ""
 
@@ -16952,6 +16992,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Paper"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Paper Money"
 msgstr ""
 
 msgctxt "technologies.name"

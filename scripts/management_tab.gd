@@ -2,8 +2,8 @@ extends VBoxContainer
 
 const UI_THEME = preload("res://scripts/ui_theme.gd")
 const UiHelpers = preload("res://scripts/ui_helpers.gd")
-const PAGE_ICONS := {"Policies": "laws.png", "Decrees": "decrees.png", "Administration": "administration.png"}
-const PAGES := {"Policies": "code_of_laws", "Decrees": "recordkeeping", "Administration": "civil_service"}
+const PAGE_ICONS := {"Policies": "laws.png", "Decrees": "decrees.png", "Administration": "administration.png", "Currency": "coin_stack.png"}
+const PAGES := {"Policies": "code_of_laws", "Decrees": "recordkeeping", "Administration": "civil_service", "Currency": "paper_money"}
 const ICON_GO_TO := "goto.svg"
 const GOTO_BUTTON_SIZE := 24
 const GOTO_ICON_SIZE := 18
@@ -86,7 +86,7 @@ func _refresh() -> void:
     if not is_visible_in_tree() or buttons.is_empty():
         fingerprint.clear()
         return
-    var state := [page, TranslationServer.get_locale(), CityData.unlocked_technologies.duplicate(), CityData.enacted_laws.duplicate()]
+    var state := [page, TranslationServer.get_locale(), CityData.unlocked_technologies.duplicate(), CityData.enacted_laws.duplicate(), CityData.currency_mode]
     if state != fingerprint:
         fingerprint = state
         _rebuild()
@@ -103,6 +103,8 @@ func _page_title(key: String) -> String:
             return tr("Decrees")
         "Administration":
             return tr("Administration")
+        "Currency":
+            return tr("Currency")
         _:
             return key
 
@@ -121,6 +123,9 @@ func _rebuild() -> void:
         return
     if page == "Decrees":
         _build_decrees()
+        return
+    if page == "Currency":
+        _build_currency()
         return
     if page != "Policies":
         _label(content, tr("No administrative actions available."))
@@ -169,6 +174,55 @@ func _research_requirement(tech: String) -> void:
     button.pressed.connect(func(): tech_focus_requested.emit(tech))
     row.add_child(button)
     _label(row, CityData.get_tech_name(tech)).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+# --- THE CURRENCY PAGE ---
+# Paper money is a monetary policy, not a law with a cooldown. The selector is
+# available as soon as its technology is researched and writes the same saved
+# CityData.currency_mode used by the simulation.
+func _build_currency() -> void:
+    _label(content, tr("Currency"), true)
+    var introduction := _label(content, tr("Choose how the Mint produces virtual seigniorage. Paper credit is not a storable banknote good and creates no trade bonus."))
+    introduction.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    var selector := OptionButton.new()
+    selector.name = "CurrencyModeSelector"
+    for mode in CityData.CURRENCY_MODES:
+        selector.add_item(_currency_mode_name(mode))
+        selector.set_item_metadata(selector.item_count - 1, mode)
+    selector.select(maxi(0, CityData.CURRENCY_MODES.find(CityData.currency_mode)))
+    selector.item_selected.connect(_on_currency_mode_selected)
+    content.add_child(selector)
+    var details := _label(content, _currency_mode_description(CityData.currency_mode))
+    details.name = "CurrencyModeDetails"
+    details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+func _currency_mode_name(mode: String) -> String:
+    match mode:
+        "paper":
+            return tr("Paper only")
+        "mixed":
+            return tr("Mixed")
+        _:
+            return tr("Coins only")
+
+func _currency_mode_description(mode: String) -> String:
+    match mode:
+        "paper":
+            return tr("Paper only: the Mint uses paper credit, coin strikes and Assaying are disabled, and Mint and Tax Yard upkeep is increased. No physical banknote or trade bonus is created.")
+        "mixed":
+            return tr("Mixed: one coin-production slot and one virtual paper-credit slot. Upkeep of all built buildings is slightly increased.")
+        _:
+            return tr("Coins only: the default mode, with the ordinary coin strikes, seigniorage and building upkeep.")
+
+func _on_currency_mode_selected(index: int) -> void:
+    if index < 0 or index >= CityData.CURRENCY_MODES.size():
+        return
+    # Defer the write so the city_updated signal cannot free the OptionButton
+    # while its own item_selected callback is still running.
+    call_deferred("_set_currency_mode", CityData.CURRENCY_MODES[index])
+
+func _set_currency_mode(mode: String) -> void:
+    CityData.set_currency_mode(mode)
+    _refresh()
 
 # --- THE DECREES PAGE ---
 #

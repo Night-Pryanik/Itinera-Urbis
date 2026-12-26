@@ -81,6 +81,21 @@ var maintenance_warning_cooldown: float = 0.0
 # The construction of the buildings: the key -> the data
 var building_construction: Dictionary = {}
 
+# --- THE CURRENCY MODES ---
+# There are no physical coin or banknote goods. Coin strikes and paper credit are
+# virtual recipes whose seigniorage goes straight to the treasury. The mode is a
+# city setting, not a technology bonus: Coins only is the ordinary game.
+const CURRENCY_COINS := "coins"
+const CURRENCY_PAPER := "paper"
+const CURRENCY_MIXED := "mixed"
+const CURRENCY_MODES := ["coins", "paper", "mixed"]
+const PAPER_MONEY_TECH := "paper_money"
+const PAPER_MONEY_RECIPE := "print_paper_money"
+const COIN_STRIKE_RECIPES := [
+    "strike_copper_coins", "strike_silver_coins", "strike_gold_coins",
+]
+var currency_mode: String = CURRENCY_COINS
+
 # The technologies
 var unlocked_technologies: Array = []
 var current_research_tech_id: String = ""
@@ -1060,6 +1075,7 @@ func setup():
     domesticated_animals.clear()
     domesticated_plants.clear()
     domesticated_resources.clear()
+    currency_mode = CURRENCY_COINS
     unlocked_technologies.clear()
     # Crop farming is always available at the start of the game
     unlocked_technologies.append("farming")
@@ -2037,6 +2053,9 @@ func get_building_planned_production() -> Dictionary:
             var recipe = get_craft_by_id(recipe_id)
             if recipe.is_empty():
                 continue
+            if not currency_recipe_allowed(str(recipe.get("id", recipe_id)),
+                    str(bld.get("id", ""))):
+                continue
             # The time of the crafting of the slot is the unit of measurement of the planned output.
             var craft_time := get_craft_time(recipe)
             var production: Dictionary = recipe.get("result", {})
@@ -2648,7 +2667,9 @@ func education_policy(id := "", option := "") -> Dictionary:
 
 func building_upkeep(building_id: String) -> float:
     var base := GameData.get_building_maintenance_cost(building_id)
-    return base * float(education_policy().upkeep) if building_id == "school" else base
+    if building_id == "school":
+        base *= float(education_policy().upkeep)
+    return base * currency_upkeep_multiplier(building_id)
 
 # Each curriculum funds its own enrolments. Passive capacity never draws tuition or stipends.
 func education_budget(id := "", option := "") -> Dictionary:
@@ -2663,7 +2684,10 @@ func education_budget(id := "", option := "") -> Dictionary:
     for building in city_built_buildings:
         if building.get("id") == "school":
             schools += 1
-    var upkeep := schools * GameData.get_building_maintenance_cost("school") * float(policy.upkeep)
+    # A school is a built building, so the active currency mode applies here too.
+    # Keep the supplied policy for draft forecasts, just as the original calculation did.
+    var upkeep := schools * GameData.get_building_maintenance_cost("school") \
+            * float(policy.upkeep) * currency_upkeep_multiplier("school")
     var teaching := students * float(policy.cost)
     return {"reach": policy.reach, "unit_cost": policy.cost, "upkeep_factor": policy.upkeep, "students": students, "upkeep": upkeep, "teaching": teaching,
             "total": upkeep + teaching, "happiness": students * float(policy.happiness), "bonuses": bonuses}
@@ -2867,6 +2891,16 @@ func do_tick(outdoor_workers: Dictionary = {}):
             var recipe_id = slots[slot_idx]
             if recipe_id == "" or recipe_id == "empty":
                 continue
+            var recipe_for_slot := get_craft_by_id(str(recipe_id))
+            if not recipe_for_slot.is_empty() and not currency_recipe_allowed(
+                    str(recipe_for_slot.get("id", recipe_id)), str(bld.get("id", ""))):
+                # A saved slot can outlive a mode change. It must not consume
+                # ingredients or pay virtual income while it is inactive.
+                continue
+            var slot_output_multiplier := output_multiplier
+            if str(bld.get("id", "")) == "mint":
+                slot_output_multiplier = get_building_production_multiplier_for_recipe(
+                        "mint", str(recipe_id), city_water, resident_profession, output_multiplier)
 
             var container: CraftContainer = _ensure_slot_container(i, slot_idx)
             if container == null:
@@ -2884,7 +2918,7 @@ func do_tick(outdoor_workers: Dictionary = {}):
             #              over the whole cycle.
             #   completed — true if the container is full AND craft_time has passed.
             var tick_res: Dictionary = container.tick(SIMULATION_TICK, has_worker, priority,
-                    output_multiplier, production_multipliers)
+                    slot_output_multiplier, production_multipliers)
 
             # --- THE RECORDING OF THE EXPENSE FOR THE TICK ---
             # We record the consumption source for the tooltip of the resources and the UI label
@@ -3047,7 +3081,7 @@ func do_tick(outdoor_workers: Dictionary = {}):
             # charge: no metal charged — no coin paid.
             if recipe_yield.has(SEIGNIORAGE_YIELD_KEY):
                 tick_mint_seigniorage(container,
-                        get_seigniorage_per_cycle(recipe_data, output_multiplier),
+                        get_seigniorage_per_cycle(recipe_data, slot_output_multiplier),
                         bool(tick_res.get("completed", false)))
 
             # --- THE GRADUAL RELEASE OF THE RESULT (every tick) ---
@@ -3712,6 +3746,133 @@ func _complete_research():
 func is_tech_unlocked(tech_id: String) -> bool:
     return tech_id in unlocked_technologies
 
+# --- THE CURRENCY MODE STATE ---
+func get_currency_mode() -> String:
+    return currency_mode
+
+# Changes the mode immediately. Paper modes require their technology; Coins only
+# remains available before that research and is the default on every new game.
+func set_currency_mode(mode: String) -> bool:
+    if not CURRENCY_MODES.has(mode):
+        return false
+    if mode != CURRENCY_COINS and not is_tech_unlocked(PAPER_MONEY_TECH):
+        return false
+    if mode == currency_mode:
+        return true
+    currency_mode = mode
+    # A mode change can remove or add a Mint slot. Normalize the saved slot
+    # arrays as well as the capacity resolver, so an inactive recipe cannot
+    # survive as a second visible slot after a load or a mode switch.
+    _sync_currency_slots()
+    sync_production_slots()
+    city_updated.emit()
+    return true
+
+# The base id of a recipe, including a runtime recipe with additional ingredients.
+func _base_recipe_id(recipe_id: String) -> String:
+    var parsed := GameData.parse_generated_id(recipe_id)
+    if not parsed.is_empty():
+        return str(parsed.get("base", recipe_id))
+    return recipe_id
+
+func is_coin_strike_recipe(recipe_id: String) -> bool:
+    var base_id := _base_recipe_id(recipe_id)
+    if COIN_STRIKE_RECIPES.has(base_id):
+        return true
+    if base_id == PAPER_MONEY_RECIPE:
+        return false
+    # Mods may add another virtual coin strike. Recognize its existing recipe
+    # declaration too, so paper-only mode cannot accidentally allow it.
+    var recipe: Dictionary = GameData.find_craft(base_id)
+    if recipe.is_empty() or not recipe.get("display_result", {}).has("seigniorage"):
+        return false
+    var produced_in = recipe.get("produced_in", [])
+    if produced_in is String:
+        produced_in = [produced_in]
+    return "mint" in produced_in or "*" in produced_in
+
+# Whether a recipe may run in the current monetary mode. Other buildings and
+# ordinary recipes are unaffected; the Mint alone has two kinds of virtual output.
+func currency_recipe_allowed(recipe_id: String, building_id: String = "mint") -> bool:
+    if building_id != "mint":
+        return true
+    var base_id := _base_recipe_id(recipe_id)
+    if base_id == PAPER_MONEY_RECIPE:
+        return is_tech_unlocked(PAPER_MONEY_TECH) \
+                and (currency_mode == CURRENCY_PAPER or currency_mode == CURRENCY_MIXED)
+    if is_coin_strike_recipe(base_id):
+        return currency_mode == CURRENCY_COINS or currency_mode == CURRENCY_MIXED
+    return true
+
+# The kind of recipe that can occupy a Mint slot. Generated coin recipes are
+# classified by their base recipe, just like the mode gate.
+func _mint_slot_recipe_kind(recipe_id: String) -> String:
+    if recipe_id.is_empty() or recipe_id == "empty":
+        return "empty"
+    if is_coin_strike_recipe(recipe_id):
+        return "coin"
+    if _base_recipe_id(recipe_id) == PAPER_MONEY_RECIPE:
+        return "paper"
+    return "other"
+
+# Whether a recipe can be assigned to one concrete slot. In Paper-only mode the
+# single slot is the paper slot; in the other modes slot 0 is the coin slot and
+# Mixed mode reserves slot 1 for paper. There can be only one recipe of either
+# currency kind in a Mint. Empty remains a valid choice in every existing slot.
+func can_assign_recipe_to_slot(recipe_id: String, building_id: String, slot_idx: int, slots: Array = []) -> bool:
+    if slot_idx < 0:
+        return false
+    var selected_id := str(recipe_id)
+    if selected_id.is_empty() or selected_id == "empty":
+        return slot_idx < slots.size() or slot_idx < get_production_slot_count(building_id)
+    if not can_craft_in(selected_id, building_id):
+        return false
+    if building_id != "mint":
+        return true
+    if slot_idx >= get_production_slot_count("mint"):
+        return false
+
+    var kind := _mint_slot_recipe_kind(selected_id)
+    if slot_idx == 0:
+        var required_kind := "paper" if currency_mode == CURRENCY_PAPER else "coin"
+        if kind != required_kind:
+            return false
+    elif slot_idx == 1:
+        if currency_mode != CURRENCY_MIXED or kind != "paper":
+            return false
+    elif kind != "other":
+        # Technology-granted extra slots retain ordinary mod recipes, not a
+        # second currency recipe.
+        return false
+
+    if kind == "coin" or kind == "paper":
+        for i in range(slots.size()):
+            if i == slot_idx:
+                continue
+            if _mint_slot_recipe_kind(str(slots[i])) == kind:
+                return false
+    return true
+
+# The recipe used when a mode creates a fresh Mint slot. Existing compatible
+# recipes are preserved by _sync_currency_slots(); this is only the fallback.
+func _default_mint_recipe(slot_index: int) -> String:
+    if currency_mode == CURRENCY_PAPER:
+        return PAPER_MONEY_RECIPE
+    if currency_mode == CURRENCY_MIXED and slot_index == 1:
+        return PAPER_MONEY_RECIPE
+    if is_tech_unlocked("coinage"):
+        return "strike_copper_coins"
+    return "empty"
+
+# Upkeep is a mode effect, not a technology production bonus. In particular,
+# Coins only returns exactly 1.0 and therefore cannot alter the old balance.
+func currency_upkeep_multiplier(building_id: String) -> float:
+    if currency_mode == CURRENCY_PAPER and building_id in ["mint", "tax_yard"]:
+        return float(GameData.game_balance.get("paper_money_upkeep_multiplier", 1.5))
+    if currency_mode == CURRENCY_MIXED:
+        return float(GameData.game_balance.get("mixed_currency_upkeep_multiplier", 1.1))
+    return 1.0
+
 # The human-readable name of the technology by its id (for the messages to the player and
 # the tooltips). If the technology is not found — the id itself is returned, so that in the
 # message there is not an empty string.
@@ -3862,6 +4023,12 @@ func is_building_unlocked(building_id: String) -> bool:
 # has granted what the good is worth. The panels read the recipe list through this, so a prestige
 # good cannot be crafted from a window that shows it before the city has earned it.
 func is_craft_available(craft: Dictionary) -> bool:
+    var produced_in = craft.get("produced_in", [])
+    if produced_in is String:
+        produced_in = [produced_in]
+    if ("mint" in produced_in or "*" in produced_in) \
+            and not currency_recipe_allowed(str(craft.get("id", "")), "mint"):
+        return false
     var required_tech = craft.get("unlock_tech", "")
     if required_tech != "" and not is_tech_unlocked(required_tech):
         return false
@@ -4338,6 +4505,8 @@ func get_city_effects() -> Array:
         var tech_id := String(mod.get("tech_id", ""))
         var icon := String(mod.get("icon", ""))
         if tech_id == "" or icon == "" or not is_tech_unlocked(tech_id):
+            continue
+        if tech_id == "assaying" and currency_mode == CURRENCY_PAPER:
             continue
         effects.append({
             "group": "technologies",
@@ -4990,6 +5159,11 @@ func get_production_slot_count(building_id: String) -> int:
         if not is_tech_unlocked(str(tm.get("tech_id", ""))):
             continue
         count += int(tm.get("building_production_slots", {}).get(building_id, 0))
+    # Mixed mode keeps the ordinary coin-production slot and adds one virtual
+    # paper-credit slot. Paper-only and Coins-only retain the base capacity.
+    if building_id == "mint" and currency_mode == CURRENCY_MIXED \
+            and is_tech_unlocked(PAPER_MONEY_TECH):
+        count += 1
     return count
 
 # A technology researched mid-game grants its slots to the buildings already
@@ -5009,12 +5183,132 @@ func sync_production_slots() -> void:
 func _fit_slots_to_capacity(record: Dictionary, building_id: String) -> bool:
     var slots: Array = record.get("slots", [])
     var want := get_production_slot_count(building_id)
+    # Mint layouts depend on both capacity and mode. Reconcile them even when
+    # the array already has the requested size, so a second slot cannot survive
+    # a return to Coins-only mode.
+    if building_id == "mint":
+        var compact := _normalize_mint_slots(slots, want)
+        if compact == slots:
+            return false
+        record["slots"] = compact
+        record["slot_containers"] = []
+        return true
     if slots.size() >= want:
         return false
     while slots.size() < want:
         slots.append("empty")
     record["slots"] = slots
     return true
+
+# Coins-only saves normally need no reconciliation. A second slot, a misplaced
+# recipe, or a duplicate currency recipe still requires the normalizer; Paper
+# and Mixed always check their mode-specific layout.
+func _should_normalize_mint_slots(old_slots: Array) -> bool:
+    if currency_mode != CURRENCY_COINS:
+        return true
+    if old_slots.size() > get_production_slot_count("mint"):
+        return true
+    var coin_seen := false
+    for i in range(old_slots.size()):
+        var kind := _mint_slot_recipe_kind(str(old_slots[i]))
+        if kind == "empty":
+            continue
+        if kind == "paper":
+            return true
+        if kind == "coin":
+            if coin_seen or i != 0:
+                return true
+            coin_seen = true
+        elif i < 2:
+            return true
+    return false
+
+# Normalizes the Mint slots for the active mode. At most one coin and one paper
+# recipe survive, in their mode-specific positions. Explicit empty choices are
+# preserved; a newly introduced slot receives its ordinary default recipe.
+func _normalize_mint_slots(old_slots: Array, want: int) -> Array:
+    if want <= 0:
+        return []
+    var coin_recipe := ""
+    var paper_recipe := ""
+    var other_recipes: Array = []
+    for value in old_slots:
+        var recipe_id := str(value)
+        if recipe_id.is_empty() or recipe_id == "empty":
+            continue
+        if is_coin_strike_recipe(recipe_id):
+            if coin_recipe.is_empty():
+                coin_recipe = recipe_id
+        elif _base_recipe_id(recipe_id) == PAPER_MONEY_RECIPE:
+            if paper_recipe.is_empty():
+                paper_recipe = recipe_id
+        else:
+            other_recipes.append(recipe_id)
+
+    var result: Array = []
+    var coin_used := false
+    var paper_used := false
+    var other_index := 0
+    for slot_idx in range(want):
+        var value := "empty"
+        var required_kind := ""
+        if slot_idx == 0:
+            required_kind = "paper" if currency_mode == CURRENCY_PAPER else "coin"
+        elif slot_idx == 1 and currency_mode == CURRENCY_MIXED:
+            required_kind = "paper"
+
+        if required_kind == "coin" and not coin_used and not coin_recipe.is_empty() \
+                and currency_recipe_allowed(coin_recipe, "mint"):
+            value = coin_recipe
+            coin_used = true
+        elif required_kind == "paper" and not paper_used and not paper_recipe.is_empty() \
+                and currency_recipe_allowed(paper_recipe, "mint"):
+            value = paper_recipe
+            paper_used = true
+        elif not required_kind.is_empty():
+            if slot_idx >= old_slots.size():
+                value = _default_mint_recipe(slot_idx)
+            else:
+                var old_value := str(old_slots[slot_idx])
+                if old_value.is_empty() or old_value == "empty":
+                    # An empty slot is a player choice, not a missing recipe
+                    # that should be replaced during a save or a mode change.
+                    value = "empty"
+                else:
+                    value = _default_mint_recipe(slot_idx)
+        elif slot_idx >= 2 and other_index < other_recipes.size():
+            # Extra slots granted by a mod can retain ordinary recipes, but not
+            # another coin or paper recipe.
+            value = other_recipes[other_index]
+            other_index += 1
+        result.append(value)
+    return result
+
+# Applies a mode change (and restores it from a save) to standing and queued
+# Mints. Container progress belongs to a recipe/slot pair, so a changed layout
+# starts with fresh containers rather than attaching progress to another recipe.
+func _sync_currency_slots() -> void:
+    for bld in city_built_buildings:
+        if str(bld.get("id", "")) != "mint":
+            continue
+        var old_slots: Array = bld.get("slots", [])
+        if not _should_normalize_mint_slots(old_slots):
+            continue
+        var normalized := _normalize_mint_slots(old_slots, get_production_slot_count("mint"))
+        if normalized != old_slots:
+            bld["slots"] = normalized
+            bld["slot_containers"] = []
+    for build_key in building_construction:
+        var rec: Dictionary = building_construction[build_key]
+        if str(rec.get("building_id", "")) != "mint":
+            continue
+        var old_slots: Array = rec.get("slots", [])
+        if not _should_normalize_mint_slots(old_slots):
+            continue
+        var normalized := _normalize_mint_slots(old_slots, get_production_slot_count("mint"))
+        if normalized != old_slots:
+            rec["slots"] = normalized
+            rec["slot_containers"] = []
 
 # The auto-assignment of the recipes to the slots on the construction of the building:
 # 1. We take the default_recipes of the building
@@ -5033,6 +5327,8 @@ func _auto_assign_slots(building_id: String) -> Array:
 
     var slot_count = get_production_slot_count(building_id)
     var default_recipes = bdata.get("default_recipes", [])
+    if building_id == "mint":
+        return _normalize_mint_slots(default_recipes, slot_count)
 
     for i in range(slot_count):
         if i < default_recipes.size():
@@ -5050,9 +5346,13 @@ func are_all_slots_empty(b_index: int) -> bool:
     var slots = bld.get("slots", [])
     if slots.is_empty():
         return false
+    var building_id := str(bld.get("id", ""))
     for recipe_id in slots:
-        if recipe_id != "" and recipe_id != "empty":
-            return false
+        if recipe_id == "" or recipe_id == "empty":
+            continue
+        if not currency_recipe_allowed(str(recipe_id), building_id):
+            continue
+        return false
     return true
 
 # Checks whether the recipe can be executed in the specified building.
@@ -5065,6 +5365,8 @@ func can_craft_in(craft_id: String, building_id: String) -> bool:
     # an upgraded building keeps a recipe with an addition whose base it still accepts.
     var recipe := get_craft_by_id(craft_id)
     if recipe.is_empty():
+        return false
+    if not currency_recipe_allowed(str(recipe.get("id", craft_id)), building_id):
         return false
 
     var produced_in = recipe.get("produced_in", [])
@@ -5290,6 +5592,11 @@ func get_tech_production_modifiers(owner_id: String, is_building: bool,
         var tech_id = tm.get("tech_id", "")
         if tech_id == "" or not is_tech_unlocked(tech_id):
             continue
+        # Assaying tests metal, not paper credit. Paper-only mode disables
+        # its Mint bonus; Mixed mode keeps it for coin strikes only.
+        if tech_id == "assaying" and owner_id == "mint" \
+                and currency_mode == CURRENCY_PAPER:
+            continue
         if bool(tm.get("requires_water", false)) and not has_fresh_water:
             continue
         var tech_name := get_tech_name(tech_id)
@@ -5442,6 +5749,29 @@ func get_building_production_multiplier(building_id: String, has_fresh_water: bo
         multiplier *= float(mod.get("multiplier", 1.0))
     # A running celebration raises the output of every building (+50%).
     return multiplier * get_celebration_production_multiplier()
+
+# The output multiplier for one recipe. Assaying belongs to metal strikes: in
+# Mixed mode it must not silently multiply the paper-credit recipe as well.
+func get_building_production_multiplier_for_recipe(building_id: String, recipe_id: String,
+        has_fresh_water: bool, profession_id: String = "", base_output_multiplier: float = -1.0) -> float:
+    var ordinary_building := get_building_production_multiplier(building_id, has_fresh_water, profession_id)
+    if building_id != "mint" or _base_recipe_id(recipe_id) != PAPER_MONEY_RECIPE:
+        return base_output_multiplier if base_output_multiplier >= 0.0 else ordinary_building
+    # Remove only the Assaying rows, retaining water, education and celebration
+    # factors. Division is used rather than a hard-coded 1.5 so a modded
+    # Assaying value remains correct.
+    var recipe_building := ordinary_building
+    for mod in get_building_production_modifiers(building_id, has_fresh_water, profession_id):
+        if str(mod.get("tech", "")) == "assaying":
+            recipe_building /= float(mod.get("multiplier", 1.0))
+    # With no base supplied this is the building-only multiplier. The simulation
+    # and forecast pass their complete output multiplier, so worker supplies,
+    # legendary efficiency and specialization factors are not discarded.
+    if base_output_multiplier < 0.0:
+        return recipe_building
+    if is_zero_approx(ordinary_building):
+        return base_output_multiplier
+    return base_output_multiplier * recipe_building / ordinary_building
 
 # The technology bonus to the work of the scholars. Their output is not a good
 # of the city, so the ordinary building_production_multiplier does not reach
