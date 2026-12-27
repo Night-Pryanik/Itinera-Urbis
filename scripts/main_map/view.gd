@@ -187,6 +187,14 @@ func screen_to_local(pos: Vector2) -> Vector2:
         return pos / zoom
     return (pos - map_renderer.position) / zoom
 
+# The inverse of screen_to_local: a point of the world on the screen. The renderer applies the
+# camera as (position, scale), so it is read from the renderer itself and follows a zoom
+# animation frame by frame.
+func local_to_screen(pos: Vector2) -> Vector2:
+    if map_renderer == null:
+        return pos * zoom
+    return map_renderer.position + pos * zoom
+
 # Redraws the layers that are drawn per frame or per interaction. The map itself is not
 # touched: its drawing is in the world coordinates and covers the whole reachable area, so a
 # change of the view only moves the transform of the renderer.
