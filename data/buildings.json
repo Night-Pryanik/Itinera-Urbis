@@ -345,6 +345,20 @@
       "profession": "weaver",
       "production_slots": 2.0,
       "unlock_tech": "treadle_loom",
+      "upgrades_into": "textile_manufactory",
+      "default_recipes": [  ]
+    },
+    {
+      "id": "textile_manufactory",
+      "name": "Textile Manufactory",
+      "description": "A large textile works where weaving, knitting, fulling and finishing run side by side.",
+      "flavor": "A manufactory is not a bigger loom but a house of many textile trades: weavers, knitters, fullers and finishers working under one roof, each craft keeping its own pace while the cloth moves from one bench to the next. Large workshops of this kind arose wherever cloth was a trade — in the great silk works of East Asia, the weaving quarters of South Asia and the Islamic world, and the cloth towns of the Mediterranean and northern Europe. Gathering the trades together let a master set several batches in hand at once and turn out many kinds of cloth in the same season.",
+      "work_cost": 70,
+      "maintenance_cost": 22.5,
+      "additional_cost": [ { "planks": 200 }, { "@processed_construction_materials": 150 } ],
+      "profession": "weaver",
+      "production_slots": 3.0,
+      "unlock_tech": "knitting_frame",
       "default_recipes": [  ]
     },
     {

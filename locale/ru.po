@@ -4051,6 +4051,10 @@ msgid "A garden of medicinal plants. A [ref:professions:gardener|gardener] tends
 msgstr "Сад лекарственных растений. [ref:professions:gardener|Садовник] ухаживает за грядками и собирает 10 [ref:products:healing_herbs|лекарственных трав] за рабочий цикл."
 
 msgctxt "buildings.description"
+msgid "A large textile works where weaving, knitting, fulling and finishing run side by side."
+msgstr "Крупное текстильное производство, где рядом идут ткачество, вязание, ворсование и отделка тканей."
+
+msgctxt "buildings.description"
 msgid "A loom for weaving cloth, clothes and carpets from fibers."
 msgstr "Ткацкий станок для производства тканей, одежды и ковров из волокон."
 
@@ -4421,6 +4425,10 @@ msgstr "Длинный крытый проход позволяет сверну
 msgctxt "buildings.flavor"
 msgid "A loom turns thread into cloth, crossing one thread after another. Simple looms were known to farmers and herders in many regions — flax in the north, cotton in South Asia, ramie in East Asia, wool on the steppes. The house keeps that daily work inside the town."
 msgstr "Ткацкий стан превращает нить в ткань, переплетая её по одной нити за раз. Простейшие станки знали земледельцы и скотоводы во многих краях — лён на севере, хлопок в Южной Азии, рами в Восточной Азии, шерсть в степи. Дом сохраняет эту повседневную работу внутри города."
+
+msgctxt "buildings.flavor"
+msgid "A manufactory is not a bigger loom but a house of many textile trades: weavers, knitters, fullers and finishers working under one roof, each craft keeping its own pace while the cloth moves from one bench to the next. Large workshops of this kind arose wherever cloth was a trade — in the great silk works of East Asia, the weaving quarters of South Asia and the Islamic world, and the cloth towns of the Mediterranean and northern Europe. Gathering the trades together let a master set several batches in hand at once and turn out many kinds of cloth in the same season."
+msgstr "Мануфактура — не увеличенный ткацкий станок, а дом многих текстильных ремёсел: ткачи, вязальщики, ворсовщики и отделочники трудятся под одной крышей, каждое ремесло держит свой темп, а ткань переходит от верстака к верстаку. Крупные мастерские такого рода возникали везде, где ткань становилась товаром, — в больших шёлковых мастерских Восточной Азии, ткацких кварталах Южной Азии и исламского мира, суконных городах Средиземноморья и Северной Европы. Собрав ремёсла вместе, хозяин мог вести несколько партий сразу и выпускать в один сезон много родов ткани."
 
 msgctxt "buildings.flavor"
 msgid "A market is a place where goods change hands regularly rather than by chance encounter. Such meeting places exist in every farming society, from the highlands of the Americas to the river towns of Asia and Africa. The town's market turns trade into a lasting institution."
@@ -4997,6 +5005,10 @@ msgstr "Смолокурня"
 msgctxt "buildings.name"
 msgid "Tax Yard"
 msgstr "Податный двор"
+
+msgctxt "buildings.name"
+msgid "Textile Manufactory"
+msgstr "Текстильная мануфактура"
 
 msgctxt "buildings.name"
 msgid "Theater"
@@ -16142,6 +16154,10 @@ msgid "Unlocks the [ref:buildings:sewers|sewers] and the [ref:buildings:public_b
 msgstr "Открывает [ref:buildings:sewers|канализацию] и [ref:buildings:public_baths|термы]."
 
 msgctxt "technologies.description"
+msgid "Unlocks the [ref:buildings:textile_manufactory] (3 production slots) and upgrades [ref:buildings:weaver_workshop|weaver's workshops] into it: the knitting frame sets the work of the knitter beside weaving, fulling and finishing."
+msgstr "Открывает [ref:buildings:textile_manufactory|текстильную мануфактуру] (3 производственных слота) и позволяет улучшать до неё [ref:buildings:weaver_workshop|ткацкие мастерские]: вязальный станок ставит работу вязальщика рядом с ткачеством, ворсованием и отделкой."
+
+msgctxt "technologies.description"
 msgid "Unlocks the [ref:buildings:watchmaker_house] and [ref:products:watch|pocket watches] driven by wound springs and gears."
 msgstr "Открывает [ref:buildings:watchmaker_house|дом часовщика] и [ref:products:watch|карманные часы] на заводных пружинах и шестернях."
 
@@ -16448,6 +16464,10 @@ msgstr "Железо с малой долей углерода — уже дру
 msgctxt "technologies.flavor"
 msgid "John Snow marked the dead of Soho on a street map and took the handle off the Broad Street pump; William Farr counted the fevers of London and traced them to the density of its quarters. The quarantine had learned to close the gates, microbiology had named the carrier, medicine had tended the sick — epidemiology read the road of the disease through the crowd and gave the simple answer: contagion thrives where people press together. By order of the city its people kept their distance, and the crowding of a great city no longer had to be paid for in the health of its people."
 msgstr "Джон Сноу отметил умерших Сохо на уличной карте и снял рукоять с насоса на Брод-стрит; Уильям Фарр считал лондонские лихорадки и вывел их из плотности кварталов. Карантин умел закрывать ворота, микробиология называла переносчика, медицина ходила за больными — эпидемиология прочла дорогу болезни сквозь толпу и дала простой ответ: зараза густеет там, где люди жмутся друг к другу. По распоряжению города жители держали расстояние — и теснота большого города больше не обязана оплачиваться здоровьем его жителей."
+
+msgctxt "technologies.flavor"
+msgid "Knitting draws a single thread into cloth loop by loop, and the hand knitter's craft is older than any machine, practiced wherever yarn was made. The knitting frame sets a row of hooked needles in a wooden bed and turns a bar to draw each new loop through the one before it, so that a flat or seamless piece grows row by row. The frame appeared in the late sixteenth century and took its place beside the loom, the fulling bath and the finishing bench in the larger textile works, where one master could set several textile crafts in hand at once."
+msgstr "Вязание превращает одну нить в полотно петля за петлёй, и ручное вязание старше любой машины — им занимались везде, где пряли пряжу. Вязальный станок ставит ряд крючковых игл в деревянную колоду и поворотом планки протягивает каждую новую петлю через предыдущую, так что плоское или бесшовное полотно растёт ряд за рядом. Станок появился в конце XVI века и занял место рядом с ткацким станком, ворсовкой и отделочным верстаком в крупной текстильной мастерской, где хозяин мог вести несколько текстильных ремёсел сразу."
 
 msgctxt "technologies.flavor"
 msgid "Knowledge kept on one shelf dies with the man who read it. Teaching makes it survive: a master reads aloud, pupils copy, question and correct, and the next generation begins where the last one stopped. Academies in China, madrasas, monastery schools and houses of learning in Africa and India kept that same cycle in their own way. A university is what a scriptorium becomes when copying gives way to teaching."
@@ -16960,6 +16980,10 @@ msgstr "Ювелирное дело"
 msgctxt "technologies.name"
 msgid "Judiciary"
 msgstr "Судопроизводство"
+
+msgctxt "technologies.name"
+msgid "Knitting Frame"
+msgstr "Вязальный станок"
 
 msgctxt "technologies.name"
 msgid "Leatherworking"
