@@ -1,0 +1,83 @@
+# Foreign Trade — design
+
+Foreign trade connects the city to **foreign partners**: named trading markets that exist
+outside the map. They have no hexes, no roads and no sea routes. The mechanic is opened by
+the technology `long_distance_trade` (Foreign Trade, Antiquity).
+
+## Partners
+
+- All partners are created at the start of a new game, like the towns on the map.
+- Their number is a new-game setting: default 6, range 4–12.
+- Each partner has a virtual production, generated from the catalogue of production chains
+  with the world seed, the same way as the dynamic pools of the towns. No manual data.
+- Its sell pool holds the unique raw resources (see below) and the products made from them.
+  Its buy pool is built from the inputs of the chains it does not produce itself.
+- Each partner has a distance, also generated from the seed. The distance sets the voyage time.
+
+## Unique resources
+
+A resource is **unique** when it lies outside every influence ring of every town on the map.
+Whether a town buys it does not matter: a resource bought by a town is still unique,
+because no town produces it.
+
+## Prices
+
+- A partner buys any raw resource and any product (local or unique) at **2× the local price**,
+  within its buy pool.
+- A partner sells only unique raw resources and the products made from them.
+- Reputation changes the price in both directions: the buy price falls and the sell price rises
+  as reputation grows.
+
+## Reputation
+
+- One reputation track, shared by all partners.
+- It grows with the total volume of goods traded with any partner: 1000 units per level.
+- It has a high ceiling, reached only in the late game.
+- It affects prices only. It does not unlock goods or change voyages.
+
+## Routes
+
+- A route is a standing deal with one partner, set up once by the player and repeated automatically.
+- A route is a list of goods. Each good has a direction: sell to the partner, or buy from it.
+  Buying a single good is a route with one line.
+- Cargo capacity is shared between the two directions of a voyage.
+- Routes appear in the "Deals" section of the Trade tab, next to the contracts with the towns.
+
+## Voyages
+
+- A voyage is a batch: the goods are settled when the vessel returns, not as a flow each tick.
+- A round trip lasts 5–10 minutes, depending on the distance. Technologies shorten it.
+- The base capacity of the first vessel (galley) is about 100 units per voyage.
+  Technologies increase it.
+- A voyage can be lost with a base chance of about 20%. Technologies reduce the chance.
+  Only the cargo is lost: the route continues on its own, and the next voyage starts at once.
+- No voyage gives a bonus beyond the normal sale and purchase revenue.
+
+## Vessels
+
+Vessels are typed by era. One or two types per era, each faster and larger than the previous one:
+
+- Antiquity: galley.
+- Medieval: cog or dhow.
+- Renaissance: caravel, then galleon.
+
+Vessels are not yet objects in the game. The types are recorded in the data now, so that the
+mechanic can later become objects (construction, upkeep, loss) without changing the data.
+
+## Trader and route slots
+
+- The recipe "Foreign Trade" (`long_distance_trade`) runs in the Market, performed by a trader.
+- One trader on that recipe provides one route slot. The slot is in use while the trader performs the recipe.
+- When the trader is taken off the recipe, the current voyage is completed, the route is removed,
+  and the goods not yet loaded return to the warehouse. The route must be created again when the trader returns.
+
+## Interface
+
+- Route setup: a standing deal in the "Deals" section of the Trade tab.
+- While a voyage runs: a timer and a progress bar in the deal row.
+- On arrival: a notification with the goods sold and bought and the revenue earned.
+
+## Open questions
+
+- Values of the technologies: voyage time, capacity, loss chance, price effects.
+- Balance of the 2× price against the existing trade bonuses (for example the Foreign Trade specialisation, +10% sale price).
