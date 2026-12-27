@@ -85,7 +85,7 @@ func _process(delta):
         return
 
     # Two labour pools share the sites: the citizens raise the improvements, the
-    # claims, the project steps and the two exception buildings, while the
+    # claims, the project steps and the citizen-raised exceptions, while the
     # builders of the staffed yards raise every other building. Each pool is
     # divided equally among its own active builds; the diversity bonus raises
     # the speed of every worker without adding ones to a pool.
@@ -566,7 +566,7 @@ func start_building_build(building_id: String) -> String:
         return ""
 
     # The limit of the simultaneous builds: one site per builder for the buildings
-    # the builders raise, the number of citizens for the two exceptions.
+    # the builders raise, the number of citizens for the citizen-raised exceptions.
     if CityData.is_builder_built(building_id):
         if CityData.get_builder_worker_count() <= 0:
             emit_signal("build_message", tr("No builders: staff a Builder's Yard before building"), 1)
@@ -586,7 +586,8 @@ func start_building_build(building_id: String) -> String:
         "building_name": building_name,
         "build_key": build_key,
         "status": "active",
-        "allocated_labor": 0.0
+        "allocated_labor": 0.0,
+        "labor_pool": "builders" if CityData.is_builder_built(building_id) else "people"
     }
     _active_build_count += 1
 
@@ -658,6 +659,7 @@ func start_building_upgrade(idx: int, from_id: String, upgrade_to: String) -> St
         "build_key": build_key,
         "status": "active",
         "allocated_labor": 0.0,
+        "labor_pool": "builders" if CityData.is_builder_built(upgrade_to) else "people",
         "is_upgrade": true,
         "upgrade_idx": idx,
         "upgrade_to": upgrade_to,
@@ -885,10 +887,15 @@ func get_total_active_builds() -> int:
 
 # Whether the build is raised by the builders: a city building (or a building
 # upgrade, by its target) that the citizens do not raise themselves. Improvements,
-# claims and project steps are always raised by the citizens.
+# claims and project steps are always raised by the citizens. The pool is fixed
+# when the build starts (data["labor_pool"]): for a Builder's Yard it depends on
+# whether a yard already stands, and a build must not change pools mid-way.
 func _is_builder_build(data: Dictionary) -> bool:
     if not data.has("building_id"):
         return false
+    var pool := str(data.get("labor_pool", ""))
+    if pool != "":
+        return pool == "builders"
     return CityData.is_builder_built(str(data.get("upgrade_to", data["building_id"])))
 
 # How many building sites the builders are raising now (upgrades included):
@@ -1023,6 +1030,8 @@ func restore_building_builds(data: Dictionary):
             "build_key": String(build_data.get("build_key", key)),
             "status": String(build_data.get("status", "active")),
             "allocated_labor": float(build_data.get("allocated_labor", 0.0)),
+            # The labour pool fixed at the start (see _is_builder_build).
+            "labor_pool": str(build_data.get("labor_pool", "")),
             # The building upgrade fields (for ordinary builds is_upgrade == false).
             "is_upgrade": bool(build_data.get("is_upgrade", false)),
             "upgrade_idx": int(build_data.get("upgrade_idx", -1)),

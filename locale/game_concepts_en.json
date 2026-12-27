@@ -381,11 +381,12 @@
         improvements — are raised by the builders: the workers of the [ref:buildings:builders_yard|Builder's 
         Yards]. Everything else the city builds is raised by the citizens as a whole: the 
         [ref:improvements:lumberjack_hut|woodcutter's camp] and every other improvement on the map, the 
-        claiming of new land, and the steps of staged projects.\n\nTwo buildings are the exception, because the first of them could never be built otherwise: every 
-        Builder's Yard and every [ref:buildings:carpenter_house|Carpenter's House] is raised by any citizen. 
-        The carpenter saws the [ref:products:planks|planks] the yard is built from, so the opening of the 
-        game runs: woodcutter's camp, carpenter's house, boards, yard — and only then, with a builder in the 
-        yard, mills, wells, workshops and every other building.\n\nOne staffed yard slot supplies five units of work a second. Better binders and tools in the yard, 
+        claiming of new land, and the steps of staged projects.\n\nTwo buildings are raised by any citizen instead of the builders. The first 
+        [ref:buildings:builders_yard|Builder's Yard] must be: without builders nobody could raise it. Every 
+        [ref:buildings:carpenter_house|Carpenter's House] is raised by citizens as well, because the 
+        carpenter saws the [ref:products:planks|planks] the yards are built from. The opening of the game 
+        therefore runs: woodcutter's camp, carpenter's house, boards, the first yard — and only then, with a 
+        builder in the yard, mills, wells, workshops, further yards and every other building.\n\nOne staffed yard slot supplies five units of work a second. Better binders and tools in the yard, 
         hoisting mechanisms and the diversity of the city's stone raise that output, and every additional 
         staffed yard adds its own slot. The population no longer speeds buildings up: a city of a hundred 
         raises its buildings exactly as fast as its yards are staffed and supplied. The building card shows 

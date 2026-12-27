@@ -67,6 +67,9 @@ func _run() -> void:
             "the citizens must raise the first yard and the carpenter's house", state)
     check(city.is_builder_built("hand_mill"),
             "the builders must raise every other building", state)
+    check(is_equal_approx(city.get_building_labor("builders_yard"),
+            city.get_total_labor() * city.get_construction_speed_multiplier()),
+            "the first yard must draw the citizens' labour", state)
 
     var binders: Array = gdata.product_groups.get("construction_binders", [])
     check(binders.has("cement_concrete"), "cement concrete must be a builder supply", state)
@@ -120,9 +123,10 @@ func _run() -> void:
             % [city.get_builder_labor(), city.get_builder_worker_count()], state)
     check(is_equal_approx(city.get_building_labor("hand_mill"), 5.0),
             "a building the builders raise must draw the builders' labour", state)
-    check(is_equal_approx(city.get_building_labor("builders_yard"),
-            city.get_total_labor() * city.get_construction_speed_multiplier()),
-            "the yard itself must draw the citizens' labour", state)
+    check(city.is_builder_built("builders_yard"),
+            "once a yard stands, later yards must be raised by the builders", state)
+    check(is_equal_approx(city.get_building_labor("builders_yard"), 5.0),
+            "a later yard must draw the builders' labour", state)
 
     city.city_built_buildings[0]["slots"] = ["construction_work", "construction_work"]
     city.do_tick()

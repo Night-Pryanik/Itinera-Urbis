@@ -880,11 +880,12 @@ var builder_worker_count: int = 0
 const CITY_CONSTRUCTION_WORK_YIELD_KEY := "construction_work"
 const CONSTRUCTION_WORK_SPEED_PER_UNIT := 0.01
 const BUILDER_LABOR_PER_UNIT := 1.25
-# The two buildings every citizen raises: the first Builder's Yard has no builders
-# yet, and the carpenter's house makes the planks the yard is built from — without
-# the exception the opening of the game would soft-lock. Every other building is
-# raised by the builders of the staffed yards only.
-const POPULATION_BUILT_BUILDINGS := ["builders_yard", "carpenter_house"]
+# The building every citizen raises: the carpenter's house makes the planks the
+# first Builder's Yard is built from, before any builders exist. The first yard
+# itself is the other citizen-raised build (see is_builder_built): without the
+# exception the opening of the game would soft-lock. Every later yard and every
+# other building is raised by the builders of the staffed yards only.
+const POPULATION_BUILT_BUILDINGS := ["carpenter_house"]
 # No number of Builders' Yards can raise the construction speed by more than +100%:
 # the yards at most double it (the diversity bonus stacks on top separately), however
 # many yards the city keeps.
@@ -4494,13 +4495,19 @@ func get_builder_worker_count() -> int:
 func get_builder_labor_rate() -> float:
     return builder_labor * (1.0 + get_construction_diversity_bonus())
 
-# Whether the builders raise the building: every building but the two the
-# citizens raise themselves (see POPULATION_BUILT_BUILDINGS).
+# Whether the builders raise the building: every building but the ones the
+# citizens raise themselves — the carpenter's house always, and the Builder's
+# Yard while no yard stands yet (see POPULATION_BUILT_BUILDINGS).
 func is_builder_built(building_id: String) -> bool:
+    if building_id == "builders_yard":
+        for b in city_built_buildings:
+            if str(b.get("id", "")) == "builders_yard":
+                return true
+        return false
     return not POPULATION_BUILT_BUILDINGS.has(building_id)
 
 # The labour rate that raises the building: the builders' pool for the buildings
-# they raise, the citizens' labour for the two exceptions.
+# they raise, the citizens' labour for the exceptions.
 func get_building_labor(building_id: String) -> float:
     if is_builder_built(building_id):
         return get_builder_labor_rate()
