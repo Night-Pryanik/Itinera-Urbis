@@ -1,5 +1,11 @@
 # Itinera Urbis: Hearth to Horizon
 
+## Download
+
+- [Download the latest development build for Windows](https://github.com/Night-Pryanik/Itinera-Urbis/releases/download/dev/ItineraUrbis-windows-dev.zip)
+- [Download the latest development build for Android](https://github.com/Night-Pryanik/Itinera-Urbis/releases/download/dev/ItineraUrbis-android-dev.apk)
+- [View all releases](https://github.com/Night-Pryanik/Itinera-Urbis/releases)
+
 > An economic simulator of a single city's development through historical eras.
 
 *Itinera Urbis: Hearth to Horizon* is a game about how a small settlement gradually turns into a complex city, developing production, technology and infrastructure on a procedurally generated hexagonal map.
