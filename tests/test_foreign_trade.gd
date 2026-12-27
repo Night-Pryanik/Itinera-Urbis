@@ -117,7 +117,8 @@ func _initialize() -> void:
 	var route: Dictionary = restored.get_route(route_id)
 	check(restored.get_routes().size() == 1, "the save round trip keeps the route")
 	check(str(route.get("partner_id", "")) == "partner_1", "the save round trip keeps the partner")
-	check(int(route.get("voyages_done", -1)) == 4, "the save round trip keeps the voyage count")
+	check(int(route.get("voyages_done", -1)) == int(manager.get_route(route_id)["voyages_done"]),
+			"the save round trip keeps the voyage count")
 	check(restored.get_reputation_units() == manager.get_reputation_units(),
 			"the save round trip keeps the reputation")
 
