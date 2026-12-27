@@ -191,6 +191,16 @@ func _run() -> void:
     check(absf(city.builder_construction_share - 0.04) < 0.0001,
             "after the worker leaves his share must drop", state)
 
+    # The yards' share is capped at +100% of the construction speed, however
+    # large the counted share grows: the diversity bonus stacks on top of the cap.
+    var mult_before_cap: float = city.get_construction_speed_multiplier()
+    city.builder_construction_share = 2.5
+    check(is_equal_approx(city.get_builder_construction_share(), 1.0),
+            "the builders' share must be capped at +100%%", state)
+    check(is_equal_approx(city.get_construction_speed_multiplier(),
+            mult_before_cap - 0.04 + 1.0),
+            "the capped share must be the one the construction speed carries", state)
+
     # --- The hoisting mechanisms raise the productivity of the yard ---
     var hoist_tech := "hoisting_mechanisms"
     if not city.unlocked_technologies.has(hoist_tech):

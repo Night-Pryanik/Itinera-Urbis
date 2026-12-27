@@ -853,18 +853,27 @@ var celebration_active: bool = false
 # The seconds left of the running celebration.
 var celebration_timer: float = 0.0
 
-# The share of the poll tax added by staffed Tax Yards. One virtual unit of "coinage" of the
-# recipe "tax_collection" is +1% of the tax. It is recalculated from scratch in do_tick()
-# before the taxes are collected, so the collection and the tooltip of the treasury use the
-# same value. The bonus belongs to the staffed building, not to the technology that unlocked it.
+# The share of the poll tax added by staffed Tax Yards, before the cap. One virtual unit
+# of "coinage" of the recipe "tax_collection" is +1% of the tax. It is recalculated from
+# scratch in do_tick() before the taxes are collected, so the collection and the tooltip
+# of the treasury use the same value. The bonus belongs to the staffed building, not to
+# the technology that unlocked it.
 var tax_collector_share: float = 0.0
+# No number of Tax Yards can raise the poll tax by more than +100%: the cap is far
+# beyond any ordinary city, so it only cuts off stacking yards past all reason.
+const TAX_COLLECTOR_SHARE_CAP := 1.0
 
-# The speed added by staffed Builders' Yards. One virtual unit of "construction_work" of the
-# recipe "construction_work" is +1% of construction speed. It is recomputed from scratch in
-# do_tick(), so the build simulation and the tooltips read the same value of the current tick.
+# The speed added by staffed Builders' Yards, before the cap. One virtual unit of
+# "construction_work" of the recipe "construction_work" is +1% of construction speed.
+# It is recomputed from scratch in do_tick(), so the build simulation and the tooltips
+# read the same value of the current tick.
 var builder_construction_share: float = 0.0
 const CITY_CONSTRUCTION_WORK_YIELD_KEY := "construction_work"
 const CONSTRUCTION_WORK_SPEED_PER_UNIT := 0.01
+# No number of Builders' Yards can raise the construction speed by more than +100%:
+# the yards at most double it (the diversity bonus stacks on top separately), however
+# many yards the city keeps.
+const BUILDER_CONSTRUCTION_SHARE_CAP := 1.0
 
 # The share of the internal-market price added by staffed Markets, before the
 # population cap. One virtual unit of "internal_market_trade" of the recipe
@@ -1288,6 +1297,12 @@ func get_base_tax_per_citizen() -> int:
 func get_tax_income_technology_multiplier() -> float:
     return _get_tech_percent_modifier_multiplier("tax_income")
 
+# The share the staffed Tax Yards actually add to the poll tax, capped at
+# TAX_COLLECTOR_SHARE_CAP. The collection and the tooltip read the share through
+# here, so neither can promise more than the cap allows.
+func get_tax_collector_share() -> float:
+    return minf(tax_collector_share, TAX_COLLECTOR_SHARE_CAP)
+
 # The tax income for one tick: the base tax × the population, scaled by staffed Tax Yards
 # and researched tax modifiers. Rounded to whole coins because the treasury is an integer.
 # The single source of truth for the collection (collect_taxes) and for the row "Taxes" in the
@@ -1308,7 +1323,7 @@ func tax_forecast(rate: int) -> float:
 func _tax_rate(rate: int) -> float:
     if not are_taxes_enabled():
         return 0.0
-    return poll_tax_per_person(rate) * total_population * (1.0 + tax_collector_share) * get_tax_income_technology_multiplier()
+    return poll_tax_per_person(rate) * total_population * (1.0 + get_tax_collector_share()) * get_tax_income_technology_multiplier()
 
 func _gross_tax_income(commit := false) -> int:
     var rate := tax_percent()
@@ -4419,6 +4434,11 @@ func get_diversity_bonuses() -> Array:
         })
     return result
 
+# The share the staffed Builders' Yards actually add to the construction speed,
+# capped at BUILDER_CONSTRUCTION_SHARE_CAP, however many yards the city keeps.
+func get_builder_construction_share() -> float:
+    return minf(builder_construction_share, BUILDER_CONSTRUCTION_SHARE_CAP)
+
 # The multiplier of the speed of every build: the diversity of stone plus the work of the
 # staffed Builders' Yards. The builders are optional; a city without them builds at base speed.
 func get_construction_speed_multiplier() -> float:
@@ -4426,7 +4446,7 @@ func get_construction_speed_multiplier() -> float:
     for row in get_diversity_bonuses():
         if str(row.get("bonus_type", "")) == BONUS_CONSTRUCTION_SPEED:
             sum += float(row.get("value", 0.0))
-    return 1.0 + sum + builder_construction_share
+    return 1.0 + sum + get_builder_construction_share()
 
 # The happiness rate the reached diversity tiers add to the pool of the city. The
 # value of a happiness tier is a rate in units per second, and only the reached

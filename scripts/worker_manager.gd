@@ -1256,10 +1256,12 @@ func _fill_tax_income(result: Dictionary) -> void:
     ]
     if CityData.tax_percent() != CityData.neutral_tax_percent():
         label = tr("%s × %d people") % [str(CityData.poll_tax_per_person()), CityData.total_population]
-    # The share of the working Tax Yards. The whole phrase is one translatable format, so
-    # that every language keeps its own word order around the percent.
-    if CityData.tax_collector_share > 0.0:
-        var pct: float = snappedf(CityData.tax_collector_share * 100.0, 0.1)
+    # The share of the working Tax Yards, capped as the collection reads it. The whole
+    # phrase is one translatable format, so that every language keeps its own word
+    # order around the percent.
+    var tax_share: float = CityData.get_tax_collector_share()
+    if tax_share > 0.0:
+        var pct: float = snappedf(tax_share * 100.0, 0.1)
         var pct_text: String = str(int(pct)) if is_equal_approx(pct, floorf(pct)) else "%.1f" % pct
         label += tr(" + %s%% from the Tax Yard") % pct_text
     var technology_multiplier: float = CityData.get_tax_income_technology_multiplier()

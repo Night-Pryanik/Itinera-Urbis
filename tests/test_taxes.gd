@@ -264,6 +264,20 @@ func _run() -> void:
     check(absf(city.tax_collector_share - 0.05) < 0.0001,
             "after the worker leaves the share must drop to 5%%, got %f" % city.tax_collector_share, state)
 
+    # The share is capped at +100% of the poll tax, however large the counted
+    # share grows: the collection and the tooltip both read the capped value.
+    city.tax_collector_share = 2.5
+    check(is_equal_approx(city.get_tax_collector_share(), 1.0),
+            "the Tax Yard share must be capped at +100%%", state)
+    check(city.get_tax_income_per_tick() == base_tax * 20 * 2,
+            "the capped share must be the one the tax carries, got %d"
+                    % city.get_tax_income_per_tick(), state)
+    var capped_row: Dictionary = wm.get_planned_treasury_income_map() \
+            .get(city.TAX_INCOME_TYPE, {}).get(city.TREASURY_FLAT_TYPE_KEY, {})
+    check(str(capped_row.get("label", "")).contains("+ 100%"),
+            "the treasury row must name the capped share, got \"%s\""
+                    % str(capped_row.get("label", "")), state)
+
     # Back to a plain city for the UI checks.
     tm.remove_townsfolk(0)
     tm.assigned_buildings.clear()
