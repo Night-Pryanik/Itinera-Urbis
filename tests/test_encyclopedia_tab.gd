@@ -70,11 +70,11 @@ func _run() -> void:
     var body := panel.get_node_or_null("Body") as HBoxContainer
     var column := panel.get_node_or_null("Body/SectionsColumn") as VBoxContainer
     var entities_column := panel.get_node_or_null("Body/EntitiesColumn") as VBoxContainer
-    var detail_column := panel.get_node_or_null("Body/DetailColumn") as VBoxContainer
+    var detail_column := panel.get_node_or_null("Body/DetailScroll/DetailColumn") as VBoxContainer
     var list := panel.get_node_or_null(
             "Body/EntitiesColumn/ScrollContainer/EntityList") as VBoxContainer
-    var detail_icon := panel.get_node_or_null("Body/DetailColumn/Icon") as TextureRect
-    var detail_name := panel.get_node_or_null("Body/DetailColumn/NameLabel") as Label
+    var detail_icon := panel.get_node_or_null("Body/DetailScroll/DetailColumn/Icon") as TextureRect
+    var detail_name := panel.get_node_or_null("Body/DetailScroll/DetailColumn/NameLabel") as Label
     check(search != null and body != null and column != null and entities_column != null
             and detail_column != null and list != null and detail_icon != null
             and detail_name != null,
@@ -101,6 +101,14 @@ func _run() -> void:
             "the description column is the widest", state)
     check(detail_icon.custom_minimum_size == DETAIL_ICON_SIZE,
             "the picture of the entity has room for 256 by 256", state)
+    var detail_scroll := panel.get_node_or_null("Body/DetailScroll") as ScrollContainer
+    var description := panel.get_node_or_null(
+            "Body/DetailScroll/DetailColumn/Description")
+    check(detail_scroll != null and description != null
+            and detail_scroll.is_ancestor_of(detail_icon)
+            and detail_scroll.is_ancestor_of(detail_name)
+            and detail_scroll.is_ancestor_of(description),
+            "the icon, the name and the description share one scroll area", state)
 
     var expected := [tr("Resources"), tr("Products"), tr("Technologies"),
             tr("Buildings"), tr("Improvements"), tr("Professions"), tr("Game concepts")]
@@ -209,7 +217,7 @@ func _run() -> void:
             var blocks := text.split("\n\n")
             check(blocks.size() >= 2, "the text is divided into blocks by blank lines", state)
             var description_box = panel.get_node_or_null(
-                    "Body/DetailColumn/DescriptionScroll/Description")
+                    "Body/DetailScroll/DetailColumn/Description")
             check(_rich_labels(description_box).size() == blocks.size(),
                     "one description block per paragraph", state)
             check(_find_rich(description_box, blocks[1]) != null,
@@ -301,7 +309,7 @@ func _check_hand_mill_description(state: Dictionary, panel: Control, list: VBoxC
         return
     row.pressed.emit()
     var box := panel.get_node_or_null(
-            "Body/DetailColumn/DescriptionScroll/Description") as VBoxContainer
+            "Body/DetailScroll/DetailColumn/Description") as VBoxContainer
     check(box != null, "the building has a description", state)
     if box == null:
         return
@@ -364,7 +372,7 @@ func _check_hand_mill_description(state: Dictionary, panel: Control, list: VBoxC
             and str(labels[7].text).contains(str(data.get("flavor", ""))),
             "the historical note comes from the building data", state)
 
-    var name_label := panel.get_node_or_null("Body/DetailColumn/NameLabel") as Label
+    var name_label := panel.get_node_or_null("Body/DetailScroll/DetailColumn/NameLabel") as Label
 
     var upgrade_link := _find_rich(box, "[url=buildings:animal_mill]") as RichTextLabel
     check(upgrade_link != null, "the upgrade link survives the return", state)
@@ -414,7 +422,7 @@ func _check_farm_description(state: Dictionary, panel: Control, list: VBoxContai
         return
     row.pressed.emit()
     var box := panel.get_node_or_null(
-            "Body/DetailColumn/DescriptionScroll/Description") as VBoxContainer
+            "Body/DetailScroll/DetailColumn/Description") as VBoxContainer
     check(box != null, "the improvement has a description", state)
     if box == null:
         return
@@ -454,7 +462,7 @@ func _check_farm_description(state: Dictionary, panel: Control, list: VBoxContai
             and str(labels[5].text).contains(str(gdata.improvements["farm"].get("flavor", ""))),
             "the historical note comes from the improvement data", state)
 
-    var name_label := panel.get_node_or_null("Body/DetailColumn/NameLabel") as Label
+    var name_label := panel.get_node_or_null("Body/DetailScroll/DetailColumn/NameLabel") as Label
     var back := panel.get_node_or_null("BackButton") as Button
     labels[2].meta_clicked.emit("technologies:farming")
     check(title != null and str(title.text) == tr("Technologies"),
@@ -500,7 +508,7 @@ func _check_technology_description(state: Dictionary, panel: Control, list: VBox
         return
     row.pressed.emit()
     var box := panel.get_node_or_null(
-            "Body/DetailColumn/DescriptionScroll/Description") as VBoxContainer
+            "Body/DetailScroll/DetailColumn/Description") as VBoxContainer
     check(box != null, "the technology has a description", state)
     if box == null:
         return
@@ -542,10 +550,10 @@ func _check_product_description(state: Dictionary, panel: Control, gdata, tab) -
     var pottery_name := str(gdata.get_product_name("pottery"))
     tab.show_entry("products", "pottery")
     var box := panel.get_node_or_null(
-            "Body/DetailColumn/DescriptionScroll/Description") as VBoxContainer
+            "Body/DetailScroll/DetailColumn/Description") as VBoxContainer
     if box == null:
         return
-    var name_label := panel.get_node_or_null("Body/DetailColumn/NameLabel") as Label
+    var name_label := panel.get_node_or_null("Body/DetailScroll/DetailColumn/NameLabel") as Label
     check(name_label != null and str(name_label.text) == pottery_name,
             "the products section lists pottery", state)
     check(box.get_child_count() == 4,
@@ -574,7 +582,7 @@ func _check_resource_descriptions(state: Dictionary, panel: Control, list: VBoxC
         return
     cattle.pressed.emit()
     var box := panel.get_node_or_null(
-            "Body/DetailColumn/DescriptionScroll/Description") as VBoxContainer
+            "Body/DetailScroll/DetailColumn/Description") as VBoxContainer
     if box == null:
         return
     check(box.get_child_count() == 20,
@@ -750,7 +758,7 @@ func _check_alembic_links(state: Dictionary, panel: Control, list: VBoxContainer
         return
     row.pressed.emit()
     var box := panel.get_node_or_null(
-            "Body/DetailColumn/DescriptionScroll/Description") as VBoxContainer
+            "Body/DetailScroll/DetailColumn/Description") as VBoxContainer
     check(box != null, "the alembic has a description", state)
     if box == null:
         return
@@ -768,7 +776,7 @@ func _check_butcher(state: Dictionary, panel: Control, list: VBoxContainer, gdat
         return
     row.pressed.emit()
     var box := panel.get_node_or_null(
-            "Body/DetailColumn/DescriptionScroll/Description") as VBoxContainer
+            "Body/DetailScroll/DetailColumn/Description") as VBoxContainer
     if box == null:
         return
     var labels := _rich_labels(box)
@@ -804,7 +812,7 @@ func _check_butcher(state: Dictionary, panel: Control, list: VBoxContainer, gdat
     # A link into another section and the way back to the profession.
     labels[0].meta_clicked.emit("buildings:slaughterhouse")
     var title := panel.get_node_or_null("Body/EntitiesColumn/TitleLabel") as Label
-    var name_label := panel.get_node_or_null("Body/DetailColumn/NameLabel") as Label
+    var name_label := panel.get_node_or_null("Body/DetailScroll/DetailColumn/NameLabel") as Label
     check(title != null and str(title.text) == tr("Buildings"),
             "the butcher's workplace link opens the buildings section", state)
     check(name_label != null
@@ -822,7 +830,7 @@ func _check_butcher(state: Dictionary, panel: Control, list: VBoxContainer, gdat
 
 func _check_miller_description(state: Dictionary, panel: Control, gdata) -> void:
     var box := panel.get_node_or_null(
-            "Body/DetailColumn/DescriptionScroll/Description") as VBoxContainer
+            "Body/DetailScroll/DetailColumn/Description") as VBoxContainer
     check(box != null, "the description column has a text block", state)
     if box == null:
         return
@@ -872,7 +880,7 @@ func _check_miller_description(state: Dictionary, panel: Control, gdata) -> void
         return
     link_label.meta_clicked.emit("buildings:animal_mill")
     var title := panel.get_node_or_null("Body/EntitiesColumn/TitleLabel") as Label
-    var name_label := panel.get_node_or_null("Body/DetailColumn/NameLabel") as Label
+    var name_label := panel.get_node_or_null("Body/DetailScroll/DetailColumn/NameLabel") as Label
     check(title != null and str(title.text) == tr("Buildings"),
             "the link opens the buildings section", state)
     check(name_label != null

@@ -44,6 +44,7 @@ var search_field: LineEdit = null
 var sections_list: VBoxContainer = null
 var title_label: Label = null
 var entity_list: VBoxContainer = null
+var detail_scroll: ScrollContainer = null
 var detail_icon: TextureRect = null
 var detail_name: Label = null
 var description_box: VBoxContainer = null
@@ -84,10 +85,11 @@ func setup(p: Control, ui_helpers: Node = null) -> void:
     sections_list = p.get_node_or_null("Body/SectionsColumn") as VBoxContainer
     title_label = p.get_node_or_null("Body/EntitiesColumn/TitleLabel") as Label
     entity_list = p.get_node_or_null("Body/EntitiesColumn/ScrollContainer/EntityList") as VBoxContainer
-    detail_icon = p.get_node_or_null("Body/DetailColumn/Icon") as TextureRect
-    detail_name = p.get_node_or_null("Body/DetailColumn/NameLabel") as Label
+    detail_scroll = p.get_node_or_null("Body/DetailScroll") as ScrollContainer
+    detail_icon = p.get_node_or_null("Body/DetailScroll/DetailColumn/Icon") as TextureRect
+    detail_name = p.get_node_or_null("Body/DetailScroll/DetailColumn/NameLabel") as Label
     description_box = p.get_node_or_null(
-            "Body/DetailColumn/DescriptionScroll/Description") as VBoxContainer
+            "Body/DetailScroll/DetailColumn/Description") as VBoxContainer
     if entity_list != null:
         _rows = load("res://scripts/scrolling_list.gd").new()
         _rows.name = "Rows"
@@ -366,8 +368,11 @@ func _on_entity_pressed(key: String) -> void:
 # --- The column of the description ---
 
 # An entity may have no icon of its own, so the book stands in for it: the detail column
-# keeps its size whatever row is picked.
+# keeps its size whatever row is picked. The whole column — the icon, the name and the
+# description — scrolls as one, so a newly picked entity starts from its picture.
 func _show_detail(entry: Dictionary) -> void:
+    if detail_scroll != null and is_instance_valid(detail_scroll):
+        detail_scroll.scroll_vertical = 0
     if detail_icon != null and is_instance_valid(detail_icon):
         var texture := IconRegistry.get_texture(str(entry.get("icon", "")))
         if texture == null:

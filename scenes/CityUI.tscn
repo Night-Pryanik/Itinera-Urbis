@@ -876,13 +876,18 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="DetailColumn" type="VBoxContainer" parent="ContentPanel/EncyclopediaPanel/Body" unique_id=1900000813]
+[node name="DetailScroll" type="ScrollContainer" parent="ContentPanel/EncyclopediaPanel/Body" unique_id=1900000816]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="DetailColumn" type="VBoxContainer" parent="ContentPanel/EncyclopediaPanel/Body/DetailScroll" unique_id=1900000813]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 12
 
-[node name="Icon" type="TextureRect" parent="ContentPanel/EncyclopediaPanel/Body/DetailColumn" unique_id=1900000814]
+[node name="Icon" type="TextureRect" parent="ContentPanel/EncyclopediaPanel/Body/DetailScroll/DetailColumn" unique_id=1900000814]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -890,18 +895,13 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 3
 
-[node name="NameLabel" type="Label" parent="ContentPanel/EncyclopediaPanel/Body/DetailColumn" unique_id=1900000815]
+[node name="NameLabel" type="Label" parent="ContentPanel/EncyclopediaPanel/Body/DetailScroll/DetailColumn" unique_id=1900000815]
 layout_mode = 2
 size_flags_horizontal = 3
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="DescriptionScroll" type="ScrollContainer" parent="ContentPanel/EncyclopediaPanel/Body/DetailColumn" unique_id=1900000816]
-layout_mode = 2
-size_flags_vertical = 3
-horizontal_scroll_mode = 0
-
-[node name="Description" type="VBoxContainer" parent="ContentPanel/EncyclopediaPanel/Body/DetailColumn/DescriptionScroll" unique_id=1900000817]
+[node name="Description" type="VBoxContainer" parent="ContentPanel/EncyclopediaPanel/Body/DetailScroll/DetailColumn" unique_id=1900000817]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
