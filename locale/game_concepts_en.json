@@ -373,6 +373,31 @@
         by day, by water and food, clean air and careful hands. If education is the occupation of the few, 
         amusement the need of all, order a paid service and happiness the reward the city earns by all of it, 
         then health is the ground they all stand on — the life that happiness merely measures."
+    },
+    {
+      "id": "construction",
+      "name": "Construction",
+      "description": "Buildings are not raised by every pair of hands in the city. The buildings of the city — and their 
+        improvements — are raised by the builders: the workers of the [ref:buildings:builders_yard|Builder's 
+        Yards]. Everything else the city builds is raised by the citizens as a whole: the 
+        [ref:improvements:lumberjack_hut|woodcutter's camp] and every other improvement on the map, the 
+        claiming of new land, and the steps of staged projects.\n\nTwo buildings are the exception, because the first of them could never be built otherwise: every 
+        Builder's Yard and every [ref:buildings:carpenter_house|Carpenter's House] is raised by any citizen. 
+        The carpenter saws the [ref:products:planks|planks] the yard is built from, so the opening of the 
+        game runs: woodcutter's camp, carpenter's house, boards, yard — and only then, with a builder in the 
+        yard, mills, wells, workshops and every other building.\n\nOne staffed yard slot supplies five units of work a second. Better binders and tools in the yard, 
+        hoisting mechanisms and the diversity of the city's stone raise that output, and every additional 
+        staffed yard adds its own slot. The population no longer speeds buildings up: a city of a hundred 
+        raises its buildings exactly as fast as its yards are staffed and supplied. The building card shows 
+        the work a building costs and how long the current builders will need for it.\n\nA building cannot be started without builders: an empty yard, or a yard whose slot stands empty, 
+        contributes nothing, and without a crew the build is refused outright. Each staffed builder raises 
+        one site at a time, so the number of simultaneous buildings is the number of builder crews. Builds 
+        raised by the citizens are limited by the number of citizens instead. If the last builder leaves the 
+        yard mid-build, the site stands idle; it resumes when a yard is staffed again, with its progress 
+        kept.\n\nA staffed yard works — and spends its binders and tools — even while no building is rising; between 
+        projects, an empty slot spares the supplies. The same work also keeps the built city in repair: the 
+        upkeep of every building falls by the builders' share, at most one percent for each built building 
+        and never more than half."
     }
   ]
 }
