@@ -258,6 +258,8 @@ func _ready():
         await _yield_loading_frame()
         town_manager.load_towns(SaveManager.saved_data.get("towns", []))
         foreign_partner_manager.deserialize(SaveManager.saved_data.get("foreign_partners", []))
+        foreign_trade_manager.initialize(foreign_partner_manager)
+        foreign_trade_manager.deserialize(SaveManager.saved_data.get("foreign_trade", {}))
         towns = town_manager.towns
         town_hexes = []
         for h in town_manager.town_hexes:
