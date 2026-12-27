@@ -258,8 +258,6 @@ func _ready():
         await _yield_loading_frame()
         town_manager.load_towns(SaveManager.saved_data.get("towns", []))
         foreign_partner_manager.deserialize(SaveManager.saved_data.get("foreign_partners", []))
-        foreign_trade_manager.initialize(foreign_partner_manager)
-        foreign_trade_manager.deserialize(SaveManager.saved_data.get("foreign_trade", {}))
         towns = town_manager.towns
         town_hexes = []
         for h in town_manager.town_hexes:
@@ -668,8 +666,6 @@ func _process(delta):
     # paused, _process is not called at all and the cargo simply waits.
     if delivery_manager != null:
         delivery_manager.advance(delta)
-    # The voyages of the foreign routes advance with the arrivals (see foreign_trade_manager.gd).
-    foreign_trade_manager.advance(delta)
 
     _simulation_tick(delta)
 
