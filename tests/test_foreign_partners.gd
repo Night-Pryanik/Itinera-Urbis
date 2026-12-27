@@ -13,13 +13,17 @@
 #   7. Fewer unique resources than partners: the extra partners are created, and empty.
 extends SceneTree
 
-const PartnerManager := preload("res://scripts/foreign_partner_manager.gd")
+# The script is loaded at run time: a preloaded script is compiled before the autoloads exist,
+# and it uses GameData.
+var partner_script = null
 
 var _failed := false
 
 
 func _init() -> void:
-	var balance: Dictionary = GameData.game_balance
+	# The autoload is looked up at run time: this file is compiled before the autoloads exist.
+	partner_script = load("res://scripts/foreign_partner_manager.gd")
+	var balance: Dictionary = get_root().get_node("GameData").game_balance
 	var count_min := int(balance.get("foreign_partner_count_min", 4))
 	var minutes_min := float(balance.get("foreign_voyage_minutes_min", 5.0))
 	var minutes_max := float(balance.get("foreign_voyage_minutes_max", 10.0))
@@ -28,7 +32,7 @@ func _init() -> void:
 	var towns := _towns()
 
 	# 1. Clamping: a request below the minimum gives the minimum.
-	var manager := PartnerManager.new()
+	var manager = partner_script.new()
 	manager.generate(tiles, towns, 1, 4242, 0)
 	check(manager.get_partners().size() == count_min,
 			"a count below the minimum is clamped to %d" % count_min)
@@ -77,13 +81,13 @@ func _init() -> void:
 	manager.generate(tiles, towns, 4, 4242, 0)
 	check(JSON.stringify(manager.serialize()) == first, "the same seed gives the same partners")
 
-	var restored := PartnerManager.new()
+	var restored = partner_script.new()
 	restored.deserialize(JSON.parse_string(JSON.stringify(manager.serialize())))
 	check(JSON.stringify(restored.serialize()) == first, "the save round trip keeps the partners")
 
 	# 7. Fewer unique resources than partners: the extra partners are empty, nothing fails.
 	var sparse := _grid_map_with_one_free()
-	var few := PartnerManager.new()
+	var few = partner_script.new()
 	few.generate(sparse, towns, 4, 99, 0)
 	check(few.get_partners().size() == 4, "the partners are created even without unique resources")
 	var empty_count := 0
