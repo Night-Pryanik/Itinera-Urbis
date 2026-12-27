@@ -669,36 +669,59 @@ func _test_internal_market_goods_bonus(state: Dictionary) -> void:
 func _test_market_building_price_bonus(state: Dictionary) -> void:
     _reset_specs()
     var previous_buildings: Array = _cdata.city_built_buildings.duplicate(true)
+    var previous_share: float = _cdata.internal_market_trade_share
+    var previous_population: int = _cdata.total_population
     _cdata.city_built_buildings = []
     var pid := _priced_product()
     check(not pid.is_empty(), "the data must have a priced product for the market building", state)
     if pid.is_empty():
         _cdata.city_built_buildings = previous_buildings
+        _cdata.internal_market_trade_share = previous_share
+        _cdata.total_population = previous_population
         return
 
     var base_price := float(_gdata.products[pid].get("price", 0.0))
     var market_mult := float(_gdata.game_balance.get("internal_market_price_multiplier", 1.0))
     var town_price: float = _gdata.get_price(pid)
-    _cdata.city_built_buildings.append({"id": "market", "slots": []})
+    # The share one staffed market slot yields, taken from the recipe itself:
+    # one virtual unit is +1% of the internal-market price.
+    var recipe: Dictionary = _gdata.get_craft("internal_market_trade")
+    var trader_share := float(recipe.get("display_result", {}).get(
+            "internal_market_trade", 0.0)) * 0.01
+    check(trader_share > 0.0, "the market recipe must yield a trader share", state)
+    _cdata.internal_market_trade_share = trader_share
+    _cdata.total_population = 1000
     var market_price: int = _cdata.get_internal_market_price(pid)
-    var expected_price := int(round(base_price * market_mult * 1.1))
+    var expected_price := int(round(base_price * market_mult * (1.0 + trader_share)))
     check(market_price == expected_price,
-        "the market building must add 10% to the internal-market price", state)
+        "the traders' share must add to the internal-market price", state)
     check(_cdata.get_internal_market_income(pid, {"common": 2}) == market_price * 2,
-        "the market building's higher price must reach internal-market income", state)
+        "the traders' higher price must reach internal-market income", state)
     check(is_equal_approx(_gdata.get_price(pid), town_price),
-        "the market building must not change town-market prices", state)
+        "the traders must not change town-market prices", state)
 
+    # The population cap: the share cannot exceed +1% per resident, so the same
+    # trader in a city of five adds 5%, not 10%.
+    _cdata.total_population = 5
+    check(is_equal_approx(_cdata.get_internal_market_trade_share(), 0.05),
+        "the traders' share must be capped at +1% per resident", state)
+    check(_cdata.get_internal_market_price(pid)
+            == int(round(base_price * market_mult * 1.05)),
+        "the capped share must be the one the price carries", state)
+
+    _cdata.total_population = 1000
     var domestic := str(_branch_with_type("internal_market_price", true).get("id", ""))
     _cdata.chosen_specialization_ids.append(domestic)
     var expected_with_specialization := int(round(base_price * market_mult
-            * (1.0 + _value_of(domestic, "internal_market_price") + 0.1)))
+            * (1.0 + _value_of(domestic, "internal_market_price") + trader_share)))
     check(_cdata.get_internal_market_price(pid) == expected_with_specialization,
-        "the market building and domestic-market specialization must add their price bonuses",
+        "the traders' share and domestic-market specialization must add their price bonuses",
         state)
 
     _reset_specs()
     _cdata.city_built_buildings = previous_buildings
+    _cdata.internal_market_trade_share = previous_share
+    _cdata.total_population = previous_population
 
 # Every bonus of the data that names its goods, as the pair [the branch, the bonus].
 func _goods_scoped_bonuses() -> Array:

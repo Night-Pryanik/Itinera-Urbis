@@ -693,14 +693,16 @@
     {
       "id": "market",
       "name": "Market",
-      "description": "Raises the price of goods sold on the internal market by 10%.",
+      "description": "[ref:professions:trader|Traders] in the market raise the price of goods sold on the internal market by 10% each, but by no more than 1% for each resident of the city.",
       "flavor": "A market is a place where goods change hands regularly rather than by chance encounter. Such meeting places exist in every farming society, from the highlands of the Americas to the river towns of Asia and Africa. The town's market turns trade into a lasting institution.",
       "work_cost": 70,
       "maintenance_cost": 1.0,
       "additional_cost": [ { "planks": 200 }, { "@processed_construction_materials": 100 } ],
       "icon": "market.png",
+      "profession": "trader",
       "production_slots": 1.0,
-      "unlock_tech": "currency"
+      "unlock_tech": "currency",
+      "default_recipes": [ "internal_market_trade" ]
     },
     {
       "id": "mint",

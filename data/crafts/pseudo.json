@@ -35,6 +35,21 @@
       "description": "The tax collectors tally the citizens and carry the dues into the treasury."
     },
     {
+      // The traders sell no good of their own, so the recipe spends no material.
+      // The virtual yield is the share of the internal-market price the traders
+      // add: one unit is +1% of the price, and the share of all the traders is
+      // capped at +1% per resident of the city (see CityData.do_tick).
+      "id": "internal_market_trade",
+      "name": "Internal Market Trade",
+      "produced_in": [ "market" ],
+      "resources": {  },
+      "result": {  },
+      "display_result": { "internal_market_trade": 10 },
+      "time": 5.0,
+      "unlock_tech": "currency",
+      "description": "The traders keep the market and raise the price the domestic market pays for the city's goods."
+    },
+    {
       // The builders are a non-producing profession: the yard has no output in the warehouse.
       // Its virtual yield is the speed of the city's builds, one unit being +1% (see CityData.do_tick).
       // The binder and the tool consumed by the profession raise the multiplier of this yield.
