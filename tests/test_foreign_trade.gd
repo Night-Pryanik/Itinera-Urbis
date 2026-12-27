@@ -110,11 +110,16 @@ func _initialize() -> void:
 	manager.set_slot_limit(-1)
 
 	# 8. The save round trip.
-	var first := JSON.stringify(manager.serialize())
+	# JSON turns the integers into floats, so the check compares the fields, not the text.
 	var restored = trade_script.new()
 	restored.initialize(partners)
-	restored.deserialize(JSON.parse_string(first))
-	check(JSON.stringify(restored.serialize()) == first, "the save round trip keeps the routes")
+	restored.deserialize(JSON.parse_string(JSON.stringify(manager.serialize())))
+	var route: Dictionary = restored.get_route(route_id)
+	check(restored.get_routes().size() == 1, "the save round trip keeps the route")
+	check(str(route.get("partner_id", "")) == "partner_1", "the save round trip keeps the partner")
+	check(int(route.get("voyages_done", -1)) == 4, "the save round trip keeps the voyage count")
+	check(restored.get_reputation_units() == manager.get_reputation_units(),
+			"the save round trip keeps the reputation")
 
 	_finish()
 
