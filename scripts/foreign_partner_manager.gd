@@ -29,11 +29,21 @@ var partners: Array = []
 
 # Creates the partners of a new game. count is clamped to the bounds in game_balance.json.
 # tile_data is the map (tile_data[row][col]); towns are the town records with their rings.
+
+# The autoloads are looked up at run time: a headless test compiles this script before the
+# autoloads exist, and a bare GameData or CityData identifier would fail to compile there.
+func _game_data():
+	return (Engine.get_main_loop() as SceneTree).root.get_node("GameData")
+
+
+func _city_data():
+	return (Engine.get_main_loop() as SceneTree).root.get_node("CityData")
+
 func generate(tile_data: Array, towns: Array, count: int, world_seed: int,
         current_era: int) -> void:
     partners = []
-    var count_min := int(GameData.game_balance.get("foreign_partner_count_min", 4))
-    var count_max := int(GameData.game_balance.get("foreign_partner_count_max", 12))
+    var count_min := int(_game_data().game_balance.get("foreign_partner_count_min", 4))
+    var count_max := int(_game_data().game_balance.get("foreign_partner_count_max", 12))
     var total := clampi(count, count_min, count_max)
 
     var rng := RandomNumberGenerator.new()
@@ -53,8 +63,8 @@ func generate(tile_data: Array, towns: Array, count: int, world_seed: int,
     for i in range(unique_ids.size()):
         shares[i % total].append(unique_ids[i])
 
-    var minutes_min := float(GameData.game_balance.get("foreign_voyage_minutes_min", 5.0))
-    var minutes_max := float(GameData.game_balance.get("foreign_voyage_minutes_max", 10.0))
+    var minutes_min := float(_game_data().game_balance.get("foreign_voyage_minutes_min", 5.0))
+    var minutes_max := float(_game_data().game_balance.get("foreign_voyage_minutes_max", 10.0))
     for i in range(total):
         var partner_id := "partner_%d" % (i + 1)
         var share: Array = shares[i]
@@ -129,7 +139,7 @@ static func _available_names(towns: Array, rng: RandomNumberGenerator) -> Array:
         if town is Dictionary:
             taken[str(town.get("name", ""))] = true
     var pool: Array = []
-    for city_name in GameData.city_names:
+    for city_name in _game_data().city_names:
         var candidate := str(city_name)
         if candidate != "" and not taken.has(candidate):
             pool.append(candidate)

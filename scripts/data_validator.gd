@@ -813,6 +813,8 @@ const GAME_BALANCE_BLOCKS := {
         "foreign_base_capacity": LEAF,
         "foreign_base_loss_chance": LEAF,
         "foreign_reputation_units_per_level": LEAF,
+        "foreign_reputation_price_step": LEAF,
+        "foreign_reputation_price_cap": LEAF,
     },
     "towns": {
         "town_storage_limit": LEAF,

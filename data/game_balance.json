@@ -344,7 +344,12 @@
 
       // foreign_reputation_units_per_level — the units of goods sold to partners for one level
       //                          of reputation.
-      "foreign_reputation_units_per_level": 1000
+      "foreign_reputation_units_per_level": 1000,
+
+      // foreign_reputation_price_step — the price change per level of reputation (2% a level),
+      //                          and foreign_reputation_price_cap — its ceiling.
+      "foreign_reputation_price_step": 0.02,
+      "foreign_reputation_price_cap": 0.5
     },
 
     // --- TOWNS: the treasury, the warehouse and the daily trade of a town ---
