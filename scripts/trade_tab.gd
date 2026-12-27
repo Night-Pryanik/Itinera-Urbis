@@ -710,6 +710,12 @@ func _price_tooltip_text(row: Dictionary) -> String:
     else:
         lines.append(tr("Price = base price of the goods ×%.2f (market) ×%.2f (specialization) × quality multiplier")
                 % [market_mult, global_spec_mult])
+    var trader_share: float = CityData.get_internal_market_trade_share()
+    if trader_share > 0.0:
+        var pct: float = snappedf(trader_share * 100.0, 0.1)
+        var pct_text: String = str(int(pct)) if is_equal_approx(pct, floorf(pct)) else "%.1f" % pct
+        lines.append(tr("Traders on the market add +%s%% to the price (at most %d%% — 1%% per resident).")
+                % [pct_text, maxi(0, CityData.total_population)])
     lines.append("")
     for pid in row.get("members", []):
         var member := str(pid)

@@ -853,18 +853,41 @@ var celebration_active: bool = false
 # The seconds left of the running celebration.
 var celebration_timer: float = 0.0
 
-# The share of the poll tax added by staffed Tax Yards. One virtual unit of "coinage" of the
-# recipe "tax_collection" is +1% of the tax. It is recalculated from scratch in do_tick()
-# before the taxes are collected, so the collection and the tooltip of the treasury use the
-# same value. The bonus belongs to the staffed building, not to the technology that unlocked it.
+# The share of the poll tax added by staffed Tax Yards, before the cap. One virtual unit
+# of "coinage" of the recipe "tax_collection" is +1% of the tax. It is recalculated from
+# scratch in do_tick() before the taxes are collected, so the collection and the tooltip
+# of the treasury use the same value. The bonus belongs to the staffed building, not to
+# the technology that unlocked it.
 var tax_collector_share: float = 0.0
+# No number of Tax Yards can raise the poll tax by more than +100%: the cap is far
+# beyond any ordinary city, so it only cuts off stacking yards past all reason.
+const TAX_COLLECTOR_SHARE_CAP := 1.0
 
-# The speed added by staffed Builders' Yards. One virtual unit of "construction_work" of the
-# recipe "construction_work" is +1% of construction speed. It is recomputed from scratch in
-# do_tick(), so the build simulation and the tooltips read the same value of the current tick.
+# The speed added by staffed Builders' Yards, before the cap. One virtual unit of
+# "construction_work" of the recipe "construction_work" is +1% of construction speed.
+# It is recomputed from scratch in do_tick(), so the build simulation and the tooltips
+# read the same value of the current tick.
 var builder_construction_share: float = 0.0
 const CITY_CONSTRUCTION_WORK_YIELD_KEY := "construction_work"
 const CONSTRUCTION_WORK_SPEED_PER_UNIT := 0.01
+# No number of Builders' Yards can raise the construction speed by more than +100%:
+# the yards at most double it (the diversity bonus stacks on top separately), however
+# many yards the city keeps.
+const BUILDER_CONSTRUCTION_SHARE_CAP := 1.0
+
+# The share of the internal-market price added by staffed Markets, before the
+# population cap. One virtual unit of "internal_market_trade" of the recipe
+# "internal_market_trade" is +1% of the price. It is recomputed from scratch in
+# do_tick(), so the income of the treasury and the price on the tab "Trade"
+# use the same value. The bonus belongs to the staffed building, not to the
+# building merely standing.
+var internal_market_trade_share: float = 0.0
+const CITY_INTERNAL_MARKET_TRADE_YIELD_KEY := "internal_market_trade"
+const INTERNAL_MARKET_TRADE_PER_UNIT := 0.01
+# The traders sell to the residents themselves, so their whole share cannot
+# exceed +1% per resident: a larger city needs more traders to reach the same
+# bonus, and no city gains more than its population in percent.
+const INTERNAL_MARKET_TRADE_CAP_PER_RESIDENT := 0.01
 
 # --- THE LABOUR ---
 # The labour = the rate of the work of the city. 1 citizen = 1 labour/sec.
@@ -1108,6 +1131,7 @@ func setup():
     celebration_active = false
     celebration_timer = 0.0
     tax_collector_share = 0.0
+    internal_market_trade_share = 0.0
     current_era_index = 0
     produced_in_era.clear()
     _era_virtual_fractions.clear()
@@ -1273,6 +1297,12 @@ func get_base_tax_per_citizen() -> int:
 func get_tax_income_technology_multiplier() -> float:
     return _get_tech_percent_modifier_multiplier("tax_income")
 
+# The share the staffed Tax Yards actually add to the poll tax, capped at
+# TAX_COLLECTOR_SHARE_CAP. The collection and the tooltip read the share through
+# here, so neither can promise more than the cap allows.
+func get_tax_collector_share() -> float:
+    return minf(tax_collector_share, TAX_COLLECTOR_SHARE_CAP)
+
 # The tax income for one tick: the base tax × the population, scaled by staffed Tax Yards
 # and researched tax modifiers. Rounded to whole coins because the treasury is an integer.
 # The single source of truth for the collection (collect_taxes) and for the row "Taxes" in the
@@ -1293,7 +1323,7 @@ func tax_forecast(rate: int) -> float:
 func _tax_rate(rate: int) -> float:
     if not are_taxes_enabled():
         return 0.0
-    return poll_tax_per_person(rate) * total_population * (1.0 + tax_collector_share) * get_tax_income_technology_multiplier()
+    return poll_tax_per_person(rate) * total_population * (1.0 + get_tax_collector_share()) * get_tax_income_technology_multiplier()
 
 func _gross_tax_income(commit := false) -> int:
     var rate := tax_percent()
@@ -1585,13 +1615,20 @@ func _format_treasury_rate(value: float) -> String:
 func get_internal_market_price_spec_multiplier(pid: String) -> float:
     return maxf(0.1, 1.0 + get_specialization_product_share(SPEC_INTERNAL_MARKET_PRICE, pid))
 
-const MARKET_INTERNAL_PRICE_BONUS: float = 0.10
+# The share the traders of the staffed markets add to the internal-market price,
+# capped by the population: the buyers are the residents themselves, so the
+# traders together cannot add more than +1% per resident, however many markets
+# the city keeps. The cap is read from the current population, not stored with
+# the share, so the price follows the city as it grows and shrinks.
+func get_internal_market_trade_share() -> float:
+    return minf(internal_market_trade_share,
+            float(total_population) * INTERNAL_MARKET_TRADE_CAP_PER_RESIDENT)
 
 # Returns the price at which the internal market buys a unit of the goods pid from the city
 # (in the coins of the treasury). It is a share of the base price of the goods (price from
 # data/products/*.json), set by internal_market_price_multiplier in data/game_balance.json,
-# the market building, city specializations and researched technology modifiers. It rounds to whole
-# coins and returns 0 for goods without a price.
+# the traders of the staffed markets, city specializations and researched technology
+# modifiers. It rounds to whole coins and returns 0 for goods without a price.
 #
 # quality_id is the quality KEY of the unit being WRITTEN OFF (""/"common" — the ordinary one):
 # a plain good is multiplied by the multiplier of its level (data/qualities.json,
@@ -1609,15 +1646,10 @@ func get_internal_market_price(pid: String, quality_id: String = "") -> int:
     if base_price <= 0.0:
         return 0
     var mult = float(GameData.game_balance.get("internal_market_price_multiplier", 1.0))
-    # The specialization and building shares add together before pricing, so the market's +10%
-    # does not compound with the domestic-market specialization.
-    var market_building_bonus := 0.0
-    for building in city_built_buildings:
-        if building is Dictionary and str(building.get("id", "")) == "market":
-            market_building_bonus = MARKET_INTERNAL_PRICE_BONUS
-            break
+    # The specialization and trader shares add together before pricing, so the
+    # traders' bonus does not compound with the domestic-market specialization.
     # These modifiers act here, so the trade tab, treasury income and market plan use the same price.
-    var spec_mult := get_internal_market_price_spec_multiplier(pid) + market_building_bonus
+    var spec_mult := get_internal_market_price_spec_multiplier(pid) + get_internal_market_trade_share()
     var tech_mult := _get_tech_percent_modifier_multiplier("internal_market_trade_income")
     var market_base := int(round(base_price * mult * spec_mult * tech_mult))
     if not GameData.parse_generated_id(pid).is_empty():
@@ -2790,6 +2822,7 @@ func do_tick(outdoor_workers: Dictionary = {}):
     var worker_health := 0.0
     tax_collector_share = 0.0
     builder_construction_share = 0.0
+    internal_market_trade_share = 0.0
 
     # The goods a taken branch speeds the making of, and by how much. The map is built once per tick
     # because the loop of the buildings reads it for every slot; it is empty for a city whose branches
@@ -3072,6 +3105,16 @@ func do_tick(outdoor_workers: Dictionary = {}):
             if recipe_yield.has(CITY_CONSTRUCTION_WORK_YIELD_KEY):
                 var work_units := float(recipe_yield[CITY_CONSTRUCTION_WORK_YIELD_KEY])
                 builder_construction_share += work_units * CONSTRUCTION_WORK_SPEED_PER_UNIT * output_multiplier
+
+            # THE TRADE OF THE MARKET: a staffed market raises the price the internal
+            # market pays. One unit of "internal_market_trade" is +1% of the price,
+            # not a good in storage. The share is counted per slot: a second market
+            # adds its own. The population cap is applied when the price is read
+            # (get_internal_market_trade_share), so a city that lost residents
+            # cannot keep a bonus its population no longer supports.
+            if recipe_yield.has(CITY_INTERNAL_MARKET_TRADE_YIELD_KEY):
+                var trade_units := float(recipe_yield[CITY_INTERNAL_MARKET_TRADE_YIELD_KEY])
+                internal_market_trade_share += trade_units * INTERNAL_MARKET_TRADE_PER_UNIT * output_multiplier
 
             # THE STRIKE OF THE MINT: the seigniorage of the struck coins.
             # The Mint spends metal on coins and pays the difference between the face value of
@@ -4391,6 +4434,11 @@ func get_diversity_bonuses() -> Array:
         })
     return result
 
+# The share the staffed Builders' Yards actually add to the construction speed,
+# capped at BUILDER_CONSTRUCTION_SHARE_CAP, however many yards the city keeps.
+func get_builder_construction_share() -> float:
+    return minf(builder_construction_share, BUILDER_CONSTRUCTION_SHARE_CAP)
+
 # The multiplier of the speed of every build: the diversity of stone plus the work of the
 # staffed Builders' Yards. The builders are optional; a city without them builds at base speed.
 func get_construction_speed_multiplier() -> float:
@@ -4398,7 +4446,7 @@ func get_construction_speed_multiplier() -> float:
     for row in get_diversity_bonuses():
         if str(row.get("bonus_type", "")) == BONUS_CONSTRUCTION_SPEED:
             sum += float(row.get("value", 0.0))
-    return 1.0 + sum + builder_construction_share
+    return 1.0 + sum + get_builder_construction_share()
 
 # The happiness rate the reached diversity tiers add to the pool of the city. The
 # value of a happiness tier is a rate in units per second, and only the reached

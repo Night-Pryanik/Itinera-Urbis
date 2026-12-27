@@ -25,6 +25,19 @@
       "virtual": true
     },
     {
+      // Internal Market Trade — a virtual yield of the Market. It is not a good:
+      // one unit of a trader's share means +1% to the price the internal market
+      // pays for the city's goods, and the traders together cannot add more
+      // than +1% per resident of the city (see CityData.get_internal_market_price).
+      "id": "internal_market_trade",
+      "name": "Internal Market Trade",
+      "description": "The trade the traders work on the city's market, a virtual yield of the market.",
+      "type": "product",
+      "category": "other",
+      "unlock_tech": "currency",
+      "virtual": true
+    },
+    {
       // Seigniorage — a virtual yield of the Mint. It is not a good and it never
       // enters the warehouse: the Mint melts metal into coins, and the difference
       // between the face value of the struck coins and the metal spent on them is

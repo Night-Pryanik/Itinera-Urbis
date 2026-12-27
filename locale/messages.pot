@@ -3627,6 +3627,9 @@ msgstr ""
 msgid "Trade with towns"
 msgstr ""
 
+msgid "Traders on the market add +%s%% to the price (at most %d%% — 1%% per resident)."
+msgstr ""
+
 msgid "Treasury: %s"
 msgstr ""
 
@@ -4257,10 +4260,6 @@ msgid "Provides 5 health per second. A [ref:professions:healer|healer] adds 3 mo
 msgstr ""
 
 msgctxt "buildings.description"
-msgid "Raises the price of goods sold on the internal market by 10%."
-msgstr ""
-
-msgctxt "buildings.description"
 msgid "Saws and turns timber on foot-driven lathes for construction and crafts."
 msgstr ""
 
@@ -4338,6 +4337,10 @@ msgstr ""
 
 msgctxt "buildings.description"
 msgid "Works stone into hewn blocks and stone goods for construction."
+msgstr ""
+
+msgctxt "buildings.description"
+msgid "[ref:professions:trader|Traders] in the market raise the price of goods sold on the internal market by 10% each, but by no more than 1% for each resident of the city."
 msgstr ""
 
 msgctxt "buildings.flavor"
@@ -6571,6 +6574,10 @@ msgid "The tax collectors tally the citizens and carry the dues into the treasur
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "The traders keep the market and raise the price the domestic market pays for the city's goods."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Thickens the [ref:products:sperm_oil] pressed from [ref:products:spermaceti] into a clean grease for fine machinery."
 msgstr ""
 
@@ -7324,6 +7331,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Ink"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Internal Market Trade"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -9319,6 +9330,10 @@ msgid "The watchmaker's art is the making of a machine small enough to carry: a 
 msgstr ""
 
 msgctxt "professions.description"
+msgid "Trading is the work of standing between the maker and the buyer: the trader takes the goods of the city to the people of the city, keeps the place where they meet, and sees that every bargain is struck at a fair price. The craft needs an eye for what a thing is worth, a memory for who wants it, and a stall where both sides know to look.\n\nMarkets are as old as settled life and took shape independently in many parts of the world: the daily squares of the farming towns, the great periodic fairs of the caravan roads, the marketplaces of the river cities and the highland towns. Everywhere the pattern is the same — a known place, a known hour, and people who come because the coming is regular. The trader is the keeper of that regularity: without him the goods still exist, but they change hands by chance instead of by institution.\n\nIn the city the trader works the [ref:buildings:market|market], which opens with [ref:technologies:currency|currency]. A staffed market raises the price the domestic market pays for the goods of the city, in proportion to the traders at work — but the crowd of buyers they serve is the city itself, so no number of traders can raise the price by more than the city has residents. A market village needs few traders to reach that limit; a great city needs many."
+msgstr ""
+
+msgctxt "professions.description"
 msgid "Weaving turns thread into cloth. The warp threads are fixed on a frame, and the weft is passed across them, crossing over and under according to the pattern, and the weaver beats each thread into place before the next is thrown. The craft is bound to the fibres that surround it: [ref:products:flax|flax] and [ref:products:hemp|hemp] in the temperate lands, [ref:products:cotton|cotton] in the warm river valleys of Asia, [ref:products:wool|wool] on the steppes, [ref:products:ramie|ramie] and [ref:products:silk|silk] in the east.\n\nThe oldest fragments of woven cloth come from the neolithic settlements of the Near East, of Central Asia and of the American continents, and the loom was invented independently in several of them. The craft supported households and whole economies: in the Andes cloth served as currency and tribute, and the textile workshops of the Islamic world, of India and of China supplied a trade that ran across continents. The treadle loom, which leaves both hands free to pass the shuttle, changed the scale of production; the mechanical looms of the industrial period changed it again, and hand weaving survived wherever a pattern or a local fibre gave it its value.\n\nIn the town the loom stands in the [ref:buildings:weaver_house] and in the [ref:buildings:weaver_workshop], where several treadle looms weave different batches at the same time. The fibre decides the goods: the [ref:resources:flax_field|flax], the [ref:resources:cotton_field|cotton] and the other textile crops give the [ref:products:fabric|fabric], which becomes [ref:products:fabric_clothes|cloth clothes]; the wool of the pastures gives the [ref:products:wool_clothes|wool clothes], and the [ref:products:silk|silk] and the [ref:products:sea_silk|sea silk] the [ref:products:silk_clothes|silk clothes] and the [ref:products:sea_silk_clothes|sea silk clothes]. The craft is unlocked by [ref:technologies:weaving|weaving] and the treadle looms by the [ref:technologies:treadle_loom|treadle loom]."
 msgstr ""
 
@@ -9576,6 +9591,10 @@ msgstr ""
 
 msgctxt "professions.flavor"
 msgid "Weaving predates recorded history; fragments of woven cloth survive from neolithic sites in the Near East, Asia and the Americas, and the loom was developed independently in many regions. Weavers interlaced warp and weft threads on frames ranging from simple backstrap looms to large treadle machines, producing plain cloth, patterned textiles and carpets. The craft supported entire households and economies — cloth served as currency and tribute in places such as the Andes. Mechanisation later transformed output in some regions, yet hand weaving endures wherever patterned, local fabric is valued."
+msgstr ""
+
+msgctxt "professions.flavor"
+msgid "Wherever people settled in numbers, someone soon stood between the maker and the buyer: in the marketplaces of West Africa and the Andes, on the caravan roads of Central Asia, in the river towns of Asia and the ports of every coast. The trader needs no workshop, only a place where goods change hands regularly and a crowd that knows where to find him."
 msgstr ""
 
 msgctxt "professions.flavor"
@@ -9848,6 +9867,10 @@ msgstr ""
 
 msgctxt "professions.name"
 msgid "Teacher"
+msgstr ""
+
+msgctxt "professions.name"
+msgid "Trader"
 msgstr ""
 
 msgctxt "professions.name"
@@ -12691,6 +12714,10 @@ msgid "The tough grain of the northern bread."
 msgstr ""
 
 msgctxt "resources.description"
+msgid "The trade the traders work on the city's market, a virtual yield of the market."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "The tulip belongs to the genus Tulipa of the lily family: a bulbous perennial that carries one or two broad leaves and a single tall stem crowned by a large cup-shaped flower of six tepals. The wild species grow in the dry stepes and the mountain foothills of Central Asia, in the Tian Shan and the Pamir, and the garden tulip descends from those mountain stocks.\n\nThe bulb travelled west along the trade routes of Central Asia and reached the gardens of Istanbul in the sixteenth century, where the court gardeners bred striped and flamed flowers from the broken colours of the virus. The fashion passed into western Europe, and in the 1630s the rarity of the broken tulip became a commodity in its own right in the Dutch Republic: a single bulb was weighed against a house, and the mania that followed left the country with its first public lotteries and with the first description of the tulip's own disease. When the prices came down, the growers kept the plain garden tulips and turned to the mass production of bulbs, which is what the trade looks like now.\n\nThe tulip is grown for its flower above all: the cut blooms reach the market as [ref:products:tulips], and the very bulbs that fill a vase in early spring are lifted in summer, dried and planted again in autumn. The bulbs of several species are eaten as a vegetable in Anatolia, where they are always cooked before use, and the open flower has flavoured syrups and scented the air of the garden. In the fields the bulbs are set in the deep beds of a [ref:improvements:plantation|plantation] and renewed year by year from their own offsets."
 msgstr ""
 
@@ -13984,6 +14011,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Ink"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Internal Market Trade"
 msgstr ""
 
 msgctxt "resources.name"
