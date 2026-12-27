@@ -15,12 +15,16 @@ extends SceneTree
 
 # The script is loaded at run time: a preloaded script is compiled before the autoloads exist,
 # and it uses GameData.
+const WATCHDOG = preload("res://tests/watchdog.gd")
+
 var partner_script = null
 
 var _failed := false
 
 
-func _init() -> void:
+# The autoloads are registered only when _initialize runs: _init is too early for GameData.
+func _initialize() -> void:
+	WATCHDOG.arm(self)
 	# The autoload is looked up at run time: this file is compiled before the autoloads exist.
 	partner_script = load("res://scripts/foreign_partner_manager.gd")
 	var balance: Dictionary = get_root().get_node("GameData").game_balance
