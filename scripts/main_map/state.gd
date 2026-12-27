@@ -349,6 +349,8 @@ const MAP_TOOLTIP_LEAVE_GRACE: float = 0.35
 # The foreign partners (see foreign_partner_manager.gd): created with the towns of a new game,
 # restored from the save otherwise.
 var foreign_partner_manager := ForeignPartnerManager.new()
+# The routes to the partners and their voyages (see foreign_trade_manager.gd).
+var foreign_trade_manager := ForeignTradeManager.new()
 @onready var worker_manager = $WorkerManager
 @onready var townsfolk_manager = $TownsfolkManager
 @onready var settings_menu = preload("res://scenes/settings_menu.tscn").instantiate()
