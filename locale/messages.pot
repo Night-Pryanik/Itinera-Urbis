@@ -2316,6 +2316,9 @@ msgstr ""
 msgid "Nothing to upgrade: %s"
 msgstr ""
 
+msgid "Number of foreign partners"
+msgstr ""
+
 msgid "Number of rivers"
 msgstr ""
 
@@ -3640,6 +3643,9 @@ msgid "Trade with towns"
 msgstr ""
 
 msgid "Traders on the market add +%s%% to the price (at most %d%% — 1%% per resident)."
+msgstr ""
+
+msgid "Trading markets beyond the map. Their number is fixed when the world is created."
 msgstr ""
 
 msgid "Treasury: %s"

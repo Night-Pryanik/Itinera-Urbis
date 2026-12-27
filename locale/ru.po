@@ -2313,6 +2313,9 @@ msgstr "Улучшать нечего"
 msgid "Nothing to upgrade: %s"
 msgstr "Улучшать нечего: %s"
 
+msgid "Number of foreign partners"
+msgstr "Число внешних партнёров"
+
 msgid "Number of rivers"
 msgstr "Количество рек"
 
@@ -3638,6 +3641,9 @@ msgstr "Торговля с городками"
 
 msgid "Traders on the market add +%s%% to the price (at most %d%% — 1%% per resident)."
 msgstr "Торговцы на рынке добавляют +%s%% к цене (не более %d%% — 1%% на жителя)."
+
+msgid "Trading markets beyond the map. Their number is fixed when the world is created."
+msgstr "Торговые рынки за пределами карты. Их число задаётся при создании мира."
 
 msgid "Treasury: %s"
 msgstr "Казна: %s"

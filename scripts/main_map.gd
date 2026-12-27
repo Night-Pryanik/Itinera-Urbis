@@ -257,6 +257,7 @@ func _ready():
         _update_loading_progress(0.72, tr("Restoring towns..."))
         await _yield_loading_frame()
         town_manager.load_towns(SaveManager.saved_data.get("towns", []))
+        foreign_partner_manager.deserialize(SaveManager.saved_data.get("foreign_partners", []))
         towns = town_manager.towns
         town_hexes = []
         for h in town_manager.town_hexes:

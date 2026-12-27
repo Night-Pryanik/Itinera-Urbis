@@ -346,6 +346,9 @@ const MAP_TOOLTIP_LEAVE_GRACE: float = 0.35
 @onready var expansion_manager = $ExpansionManager
 @onready var river_manager = $RiverManager
 @onready var town_manager = $TownManager
+# The foreign partners (see foreign_partner_manager.gd): created with the towns of a new game,
+# restored from the save otherwise.
+var foreign_partner_manager := ForeignPartnerManager.new()
 @onready var worker_manager = $WorkerManager
 @onready var townsfolk_manager = $TownsfolkManager
 @onready var settings_menu = preload("res://scenes/settings_menu.tscn").instantiate()

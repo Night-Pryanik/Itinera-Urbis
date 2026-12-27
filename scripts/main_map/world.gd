@@ -270,6 +270,11 @@ func _initialize_map():
             era2_region_bounds.start_col, era2_region_bounds.end_col,
             true)
 
+    # The foreign partners come after the towns: their unique resources are the resources
+    # that no town ring holds (see foreign_partner_manager.gd).
+    foreign_partner_manager.generate(tile_data, town_manager.towns, CityData.world_partner_count,
+            CityData.world_seed, CityData.current_era_index)
+
     # The mirrors town_hexes / town_influence_hexes are built ONLY AFTER generate_towns:
     # town_manager calls compute_all_town_influences at the end of generate_towns, and only
     # after that do both master copies contain the data. Built earlier, the mirror would

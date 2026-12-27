@@ -14,6 +14,9 @@ the technology `long_distance_trade` (Foreign Trade, Antiquity).
   Its buy pool is built from the inputs of the chains it does not produce itself.
 - Each partner has a distance, also generated from the seed. The distance sets the voyage time.
 
+Implementation: `scripts/foreign_partner_manager.gd`, created with the towns of a new game and saved with the game.
+The numbers are in `data/game_balance.json`, block `foreign_trade`.
+
 ## Unique resources
 
 A resource is **unique** when it lies outside every influence ring of every town on the map.
@@ -78,6 +81,10 @@ mechanic can later become objects (construction, upkeep, loss) without changing 
 - On arrival: a notification with the goods sold and bought and the revenue earned.
 
 ## Open questions
+
+- A partner gets no unique resource when there are fewer of them than partners. Such a partner is created, but empty.
+  Whether that is acceptable is to be decided once the real numbers of a map are known.
+- Partner names come from the city names pool, so they can repeat the names of other settlements on other maps.
 
 - Values of the technologies: voyage time, capacity, loss chance, price effects.
 - Balance of the 2× price against the existing trade bonuses (for example the Foreign Trade specialisation, +10% sale price).

@@ -318,6 +318,35 @@
       "sea_trade_flow_rate": 60.0
     },
 
+    // Foreign trade (see docs/foreign_trade_design.md). The partners are not stored here:
+    // they are generated at the start of a new game from the world seed.
+    "foreign_trade": {
+      // foreign_partner_count_* — the number of partners of a new game; the player picks it
+      //                          in the world settings (the default and the bounds).
+      "foreign_partner_count_default": 6,
+      "foreign_partner_count_min": 4,
+      "foreign_partner_count_max": 12,
+
+      // foreign_buy_price_multiplier — the price a partner pays for a unit against the local
+      //                          price of the same good.
+      "foreign_buy_price_multiplier": 2.0,
+
+      // foreign_voyage_minutes_* — the round trip of a voyage. The distance of a partner
+      //                          places it in this range: the nearest is at the minimum.
+      "foreign_voyage_minutes_min": 5.0,
+      "foreign_voyage_minutes_max": 10.0,
+
+      // foreign_base_capacity — the cargo of the first vessel, in units per voyage.
+      "foreign_base_capacity": 100,
+
+      // foreign_base_loss_chance — the chance that a voyage is lost; only its cargo is lost.
+      "foreign_base_loss_chance": 0.2,
+
+      // foreign_reputation_units_per_level — the units of goods sold to partners for one level
+      //                          of reputation.
+      "foreign_reputation_units_per_level": 1000
+    },
+
     // --- TOWNS: the treasury, the warehouse and the daily trade of a town ---
     //
     // A town is a small settlement on the map, not the player's city. It lives on

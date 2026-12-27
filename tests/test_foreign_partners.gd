@@ -1,0 +1,145 @@
+# Headless test of the foreign partners (see scripts/foreign_partner_manager.gd):
+#   godot --headless --path . --script res://tests/test_foreign_partners.gd
+#
+# The map is a small synthetic grid, so the test does not generate the world. Checks:
+#
+#   1. The count is clamped to the bounds of game_balance.json (foreign_trade block).
+#   2. A resource inside a town ring is not unique: no partner sells it.
+#   3. The unique resources (outside every ring) are dealt among the partners: each one is
+#      the share of exactly one partner, and each partner gets one when there are enough.
+#   4. A partner sells its share: the share is in its sell pool.
+#   5. The voyage time of every partner lies in the range of the balance file.
+#   6. The same seed gives the same partners; the save round trip keeps them.
+#   7. Fewer unique resources than partners: the extra partners are created, and empty.
+extends SceneTree
+
+const PartnerManager := preload("res://scripts/foreign_partner_manager.gd")
+
+var _failed := false
+
+
+func _init() -> void:
+	var balance: Dictionary = GameData.game_balance
+	var count_min := int(balance.get("foreign_partner_count_min", 4))
+	var minutes_min := float(balance.get("foreign_voyage_minutes_min", 5.0))
+	var minutes_max := float(balance.get("foreign_voyage_minutes_max", 10.0))
+
+	var tiles := _grid_map()
+	var towns := _towns()
+
+	# 1. Clamping: a request below the minimum gives the minimum.
+	var manager := PartnerManager.new()
+	manager.generate(tiles, towns, 1, 4242, 0)
+	check(manager.get_partners().size() == count_min,
+			"a count below the minimum is clamped to %d" % count_min)
+
+	# 3. Four unique resources and four partners: one each.
+	manager.generate(tiles, towns, 4, 4242, 0)
+	var partners: Array = manager.get_partners()
+	check(partners.size() == 4, "four partners are created")
+
+	var ids := {}
+	for partner in partners:
+		ids[str(partner["id"])] = true
+	check(ids.size() == 4, "partner ids are unique")
+
+	var dealt := {}
+	for partner in partners:
+		var share: Array = partner["base_ids"]
+		check(share.size() == 1, "each partner gets one unique resource (%s)" % str(partner["id"]))
+		for pid in share:
+			dealt[str(pid)] = dealt.get(str(pid), 0) + 1
+	check(dealt.keys().size() == 4, "the four unique resources are all dealt")
+	for pid in dealt:
+		check(int(dealt[pid]) == 1, "unique resource %s is dealt once" % pid)
+
+	# 2. The resource of the ring is never sold by a partner.
+	for partner in partners:
+		check(not (partner["base_ids"] as Array).has("ring_ore"),
+				"a ringed resource is not a share of %s" % str(partner["id"]))
+		check(not (partner["sell_pool"] as Array).has("ring_ore"),
+				"a ringed resource is not in the sell pool of %s" % str(partner["id"]))
+
+	# 4. The share is in the sell pool of the partner.
+	for partner in partners:
+		for pid in partner["base_ids"]:
+			check((partner["sell_pool"] as Array).has(pid),
+					"the share %s is in the sell pool of %s" % [pid, str(partner["id"])])
+
+	# 5. Voyage times in range.
+	for partner in partners:
+		var minutes := float(partner["voyage_minutes"])
+		check(minutes >= minutes_min - 0.001 and minutes <= minutes_max + 0.001,
+				"voyage time of %s is in the balance range" % str(partner["id"]))
+
+	# 6. Determinism and the save round trip.
+	var first := JSON.stringify(manager.serialize())
+	manager.generate(tiles, towns, 4, 4242, 0)
+	check(JSON.stringify(manager.serialize()) == first, "the same seed gives the same partners")
+
+	var restored := PartnerManager.new()
+	restored.deserialize(JSON.parse_string(JSON.stringify(manager.serialize())))
+	check(JSON.stringify(restored.serialize()) == first, "the save round trip keeps the partners")
+
+	# 7. Fewer unique resources than partners: the extra partners are empty, nothing fails.
+	var sparse := _grid_map_with_one_free()
+	var few := PartnerManager.new()
+	few.generate(sparse, towns, 4, 99, 0)
+	check(few.get_partners().size() == 4, "the partners are created even without unique resources")
+	var empty_count := 0
+	for partner in few.get_partners():
+		if (partner["base_ids"] as Array).is_empty():
+			empty_count += 1
+	check(empty_count == 3, "three partners stay empty with one unique resource")
+
+	_finish()
+
+
+# A 5x5 map: the ring of the town covers the centre and its neighbours, and one resource lies
+# inside the ring. Four resources lie outside it, in the corners.
+func _grid_map() -> Array:
+	var tiles: Array = []
+	for row in range(5):
+		var line: Array = []
+		for col in range(5):
+			line.append({"resource": ""})
+		tiles.append(line)
+	tiles[2][2]["resource"] = "ring_ore"
+	tiles[0][0]["resource"] = "free_ore_a"
+	tiles[4][4]["resource"] = "free_ore_b"
+	tiles[0][4]["resource"] = "free_ore_c"
+	tiles[4][0]["resource"] = "free_ore_d"
+	return tiles
+
+
+func _grid_map_with_one_free() -> Array:
+	var tiles := _grid_map()
+	tiles[4][4]["resource"] = ""
+	tiles[0][4]["resource"] = ""
+	tiles[4][0]["resource"] = ""
+	return tiles
+
+
+func _towns() -> Array:
+	return [{
+		"name": "Testtown",
+		"influence_hexes": [
+			{"row": 2, "col": 2}, {"row": 1, "col": 2}, {"row": 3, "col": 2},
+			{"row": 2, "col": 1}, {"row": 2, "col": 3},
+		],
+	}]
+
+
+func check(cond: bool, msg: String) -> void:
+	if not cond:
+		print("ASSERT FAILED: ", msg)
+		_failed = true
+
+
+func _finish() -> void:
+	if _failed:
+		print("FOREIGN PARTNERS TEST FAILED")
+		quit(1)
+	else:
+		print("FOREIGN PARTNERS TEST OK")
+		quit(0)

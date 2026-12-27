@@ -138,6 +138,9 @@ var world_map_size: int = 60
 # The number of towns the world is generated with, chosen by the player in the world settings
 # of a new game. Read by town_manager.generate_towns; a loaded game restores its own towns.
 var world_town_count: int = 16
+# The number of foreign partners of a new game, chosen in the world settings (see
+# foreign_partner_manager.gd). A loaded game restores its own partners.
+var world_partner_count: int = 6
 # The multiplier of the number of specimens each resource spawns, chosen by the player in
 # the world settings of a new game ("Resource density"). Read by map_generator when it
 # resolves spawn_count; the resources are baked into the map at generation time, so the

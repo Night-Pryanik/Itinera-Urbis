@@ -1,0 +1,146 @@
+# foreign_partner_manager.gd
+# The foreign partners: trading markets beyond the map (see docs/foreign_trade_design.md).
+#
+# A partner has no hex, no ring and no road. It is generated once, at the start of a new
+# game, from the world seed. The resources of the map that no town ring holds are the
+# UNIQUE resources; they are dealt among the partners, so each partner sells its own share
+# of them. The trade pools of a partner are computed by the same closure as the pools of a
+# town (TownEconomy.build_pools): its sell pool holds its share and the goods made from it,
+# its buy pool holds the inputs its production lacks.
+#
+# A partner record:
+#   id              — "partner_<n>", stable within one world;
+#   name            — a name from the city names pool, never the name of a town;
+#   voyage_minutes  — the round trip of a voyage (the distance of the partner);
+#   base_ids        — the unique resources the partner sells at its source;
+#   sell_pool, buy_pool, quality — the trade pools, as in a town record.
+#
+# The records are saved with the game (serialize / deserialize). They are not stored in the
+# data files: the numbers come from game_balance.json (the block "foreign_trade").
+class_name ForeignPartnerManager
+extends RefCounted
+
+# Mixed into the world seed, so the partners do not repeat the rolls of the towns and the
+# relief that share the same seed.
+const SEED_SALT := 48271
+
+var partners: Array = []
+
+
+# Creates the partners of a new game. count is clamped to the bounds in game_balance.json.
+# tile_data is the map (tile_data[row][col]); towns are the town records with their rings.
+func generate(tile_data: Array, towns: Array, count: int, world_seed: int,
+        current_era: int) -> void:
+    partners = []
+    var count_min := int(GameData.game_balance.get("foreign_partner_count_min", 4))
+    var count_max := int(GameData.game_balance.get("foreign_partner_count_max", 12))
+    var total := clampi(count, count_min, count_max)
+
+    var rng := RandomNumberGenerator.new()
+    rng.seed = world_seed + SEED_SALT
+
+    var outside := _tiles_outside_rings(tile_data, towns)
+    var unique_ids: Array = TownEconomy.collect_base_resources(outside)
+    var qualities: Dictionary = TownEconomy.collect_base_qualities(outside)
+    _shuffle(unique_ids, rng)
+
+    var names := _available_names(towns, rng)
+    var shares: Array = []
+    for i in range(total):
+        shares.append([])
+    # Round-robin over the shuffled list: each partner gets one unique resource before any
+    # gets a second one, so the shares differ by at most one.
+    for i in range(unique_ids.size()):
+        shares[i % total].append(unique_ids[i])
+
+    var minutes_min := float(GameData.game_balance.get("foreign_voyage_minutes_min", 5.0))
+    var minutes_max := float(GameData.game_balance.get("foreign_voyage_minutes_max", 10.0))
+    for i in range(total):
+        var partner_id := "partner_%d" % (i + 1)
+        var share: Array = shares[i]
+        var share_qualities := {}
+        for pid in share:
+            if qualities.has(pid):
+                share_qualities[pid] = qualities[pid]
+        var pools := TownEconomy.build_pools(partner_id, share, share_qualities, current_era)
+        # The distance is a fraction of the range: the nearest partner is at the minimum.
+        var distance := rng.randf()
+        partners.append({
+            "id": partner_id,
+            "name": names[i] if i < names.size() else "",
+            "voyage_minutes": lerpf(minutes_min, minutes_max, distance),
+            "base_ids": share,
+            "sell_pool": pools["sell_pool"],
+            "buy_pool": pools["buy_pool"],
+            "quality": pools["quality"],
+        })
+
+
+func get_partners() -> Array:
+    return partners
+
+
+func get_partner(partner_id: String) -> Dictionary:
+    for partner in partners:
+        if str(partner.get("id", "")) == partner_id:
+            return partner
+    return {}
+
+
+func serialize() -> Array:
+    return partners.duplicate(true)
+
+
+func deserialize(data: Variant) -> void:
+    partners = []
+    if data is Array:
+        partners = (data as Array).duplicate(true)
+
+
+# The tiles that no town ring holds. A hex of a ring belongs to the town, so its resource is
+# not a unique one.
+static func _tiles_outside_rings(tile_data: Array, towns: Array) -> Array:
+    var ringed: Dictionary = {}
+    for town in towns:
+        if not (town is Dictionary):
+            continue
+        for hex in town.get("influence_hexes", []):
+            ringed["%d,%d" % [int(hex.get("row", -1)), int(hex.get("col", -1))]] = true
+    var result: Array = []
+    for row in range(tile_data.size()):
+        var line = tile_data[row]
+        if line == null:
+            continue
+        for col in range(line.size()):
+            var tile = line[col]
+            if tile == null:
+                continue
+            if ringed.has("%d,%d" % [row, col]):
+                continue
+            result.append(tile)
+    return result
+
+
+# The names are drawn from the city names pool, without the names of the towns. A name taken
+# by another partner is not drawn again.
+static func _available_names(towns: Array, rng: RandomNumberGenerator) -> Array:
+    var taken: Dictionary = {}
+    for town in towns:
+        if town is Dictionary:
+            taken[str(town.get("name", ""))] = true
+    var pool: Array = []
+    for city_name in GameData.city_names:
+        var candidate := str(city_name)
+        if candidate != "" and not taken.has(candidate):
+            pool.append(candidate)
+    _shuffle(pool, rng)
+    return pool
+
+
+# A Fisher-Yates shuffle on the given generator. The global random state is not touched.
+static func _shuffle(items: Array, rng: RandomNumberGenerator) -> void:
+    for i in range(items.size() - 1, 0, -1):
+        var j := rng.randi_range(0, i)
+        var swap = items[i]
+        items[i] = items[j]
+        items[j] = swap
