@@ -939,25 +939,40 @@ func _process(delta):
                     var work_cost = bdata.get("work_cost", 0)
                     if work_cost > 0:
                         work_cost = int(ceil(float(work_cost) * MapHelpers.get_construction_cost_mult()))
-                    var labor = CityData.get_total_labor() * CityData.get_construction_speed_multiplier()
+                    var builders_built := CityData.is_builder_built(str(bdata.get("id", "")))
+                    var labor = CityData.get_building_labor(str(bdata.get("id", "")))
                     if work_cost > 0:
                         var build_time = work_cost / max(1.0, labor)
                         hint = tr("Construction: %d work, %.0f sec.\n") % [work_cost, build_time]
-                        hint += tr("Available work: %.0f/sec (%d citizens)") % [labor, CityData.total_population]
+                        if builders_built:
+                            hint += tr("Available work: %.0f/sec (%d builders)") % [labor, CityData.get_builder_worker_count()]
+                        else:
+                            hint += tr("Available work: %.0f/sec (%d citizens)") % [labor, CityData.total_population]
                     else:
                         hint = tr("Build instantly (free)")
-                    # The information about the limit of simultaneous builds (buildings + improvements).
-                    # The limit equals the total number of citizens.
+                    # The information about the limit of simultaneous builds: one site per
+                    # builder for the buildings the builders raise, the number of citizens
+                    # (buildings + improvements) for the rest.
                     var construction_count = CityData.building_construction.size()
                     var main_map_node = get_tree().root.find_child("MainMap", true, false)
                     var bm = main_map_node.get_node("BuildManager") if main_map_node and main_map_node.has_node("BuildManager") else null
-                    if bm:
-                        construction_count = bm.get_total_active_builds()
                     var construction_limit = CityData.total_population
-                    if construction_count >= construction_limit:
-                        hint += tr("\nConcurrent construction limit reached (%d/%d, limit = number of citizens)") % [construction_count, construction_limit]
+                    if builders_built:
+                        construction_limit = CityData.get_builder_worker_count()
+                        if bm:
+                            construction_count = bm.get_builder_pool_active_count()
+                    elif bm:
+                        construction_count = bm.get_total_active_builds()
+                    if construction_limit > 0 and construction_count >= construction_limit:
+                        if builders_built:
+                            hint += tr("\nConcurrent construction limit reached (%d/%d, limit = number of builders)") % [construction_count, construction_limit]
+                        else:
+                            hint += tr("\nConcurrent construction limit reached (%d/%d, limit = number of citizens)") % [construction_count, construction_limit]
                     elif construction_count > 0:
-                        hint += tr("\nConstructions: %d/%d (limit = number of citizens)") % [construction_count, construction_limit]
+                        if builders_built:
+                            hint += tr("\nConstructions: %d/%d (limit = number of builders)") % [construction_count, construction_limit]
+                        else:
+                            hint += tr("\nConstructions: %d/%d (limit = number of citizens)") % [construction_count, construction_limit]
             if hint != "":
                 ui_helpers.build_tooltip_label.text = hint
                 ui_helpers.show_build_tooltip(mouse_pos)

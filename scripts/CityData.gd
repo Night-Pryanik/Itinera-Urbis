@@ -868,8 +868,23 @@ const TAX_COLLECTOR_SHARE_CAP := 1.0
 # It is recomputed from scratch in do_tick(), so the build simulation and the tooltips
 # read the same value of the current tick.
 var builder_construction_share: float = 0.0
+# The labour (work per second) the staffed yards supply to the building sites:
+# one unit of "construction_work" is BUILDER_LABOR_PER_UNIT labour, so a staffed
+# slot (4 units at the base multiplier) raises 5 work/sec. Recomputed from
+# scratch in do_tick(), like the share above.
+var builder_labor: float = 0.0
+# How many builder slots run the construction work recipe on the current tick:
+# one building site the builders can raise at a time for each crew. Recomputed
+# in do_tick() too.
+var builder_worker_count: int = 0
 const CITY_CONSTRUCTION_WORK_YIELD_KEY := "construction_work"
 const CONSTRUCTION_WORK_SPEED_PER_UNIT := 0.01
+const BUILDER_LABOR_PER_UNIT := 1.25
+# The two buildings every citizen raises: the first Builder's Yard has no builders
+# yet, and the carpenter's house makes the planks the yard is built from — without
+# the exception the opening of the game would soft-lock. Every other building is
+# raised by the builders of the staffed yards only.
+const POPULATION_BUILT_BUILDINGS := ["builders_yard", "carpenter_house"]
 # No number of Builders' Yards can raise the construction speed by more than +100%:
 # the yards at most double it (the diversity bonus stacks on top separately), however
 # many yards the city keeps.
@@ -1137,6 +1152,8 @@ func setup():
     celebration_timer = 0.0
     tax_collector_share = 0.0
     internal_market_trade_share = 0.0
+    builder_labor = 0.0
+    builder_worker_count = 0
     current_era_index = 0
     produced_in_era.clear()
     _era_virtual_fractions.clear()
@@ -2832,6 +2849,8 @@ func do_tick(outdoor_workers: Dictionary = {}):
     var worker_health := 0.0
     tax_collector_share = 0.0
     builder_construction_share = 0.0
+    builder_labor = 0.0
+    builder_worker_count = 0
     internal_market_trade_share = 0.0
 
     # The goods a taken branch speeds the making of, and by how much. The map is built once per tick
@@ -3108,13 +3127,16 @@ func do_tick(outdoor_workers: Dictionary = {}):
                 var coinage_units := float(recipe_yield[CITY_COINAGE_YIELD_KEY])
                 tax_collector_share += coinage_units * 0.01 * output_multiplier
 
-            # THE WORK OF THE BUILDERS: a staffed yard speeds up every build, while an idle one
-            # adds nothing. The supplies of the profession (binders, tools) are already folded into
-            # output_multiplier, so a well-supplied yard contributes more than an empty one. The
-            # share is counted per slot: a second yard adds its own.
+            # THE WORK OF THE BUILDERS: a staffed yard raises the city's buildings, while an idle
+            # one adds nothing. The supplies of the profession (binders, tools) are already folded
+            # into output_multiplier, so a well-supplied yard contributes more than an empty one.
+            # The labour and the share are counted per slot: a second yard adds its own. The share
+            # still speeds the builds the citizens raise themselves and discounts the upkeep.
             if recipe_yield.has(CITY_CONSTRUCTION_WORK_YIELD_KEY):
                 var work_units := float(recipe_yield[CITY_CONSTRUCTION_WORK_YIELD_KEY])
                 builder_construction_share += work_units * CONSTRUCTION_WORK_SPEED_PER_UNIT * output_multiplier
+                builder_labor += work_units * BUILDER_LABOR_PER_UNIT * output_multiplier
+                builder_worker_count += 1
 
             # THE TRADE OF THE MARKET: a staffed market raises the price the internal
             # market pays. One unit of "internal_market_trade" is +1% of the price,
@@ -4457,14 +4479,47 @@ func get_builder_maintenance_discount() -> float:
     return minf(get_builder_construction_share(),
             minf(by_buildings, BUILDER_MAINTENANCE_DISCOUNT_CAP))
 
-# The multiplier of the speed of every build: the diversity of stone plus the work of the
-# staffed Builders' Yards. The builders are optional; a city without them builds at base speed.
-func get_construction_speed_multiplier() -> float:
+# The labour per second the staffed yards supply to the building sites on the
+# current tick (see builder_labor).
+func get_builder_labor() -> float:
+    return builder_labor
+
+# How many builder crews are staffed on the current tick: the limit of the
+# simultaneous building sites the builders raise.
+func get_builder_worker_count() -> int:
+    return builder_worker_count
+
+# The rate at which the builders raise buildings: their own labour pool, raised
+# by the diversity bonus like every worker.
+func get_builder_labor_rate() -> float:
+    return builder_labor * (1.0 + get_construction_diversity_bonus())
+
+# Whether the builders raise the building: every building but the two the
+# citizens raise themselves (see POPULATION_BUILT_BUILDINGS).
+func is_builder_built(building_id: String) -> bool:
+    return not POPULATION_BUILT_BUILDINGS.has(building_id)
+
+# The labour rate that raises the building: the builders' pool for the buildings
+# they raise, the citizens' labour for the two exceptions.
+func get_building_labor(building_id: String) -> float:
+    if is_builder_built(building_id):
+        return get_builder_labor_rate()
+    return get_total_labor() * get_construction_speed_multiplier()
+
+# The construction-speed bonus of the reached diversity tiers, without the
+# builders' share.
+func get_construction_diversity_bonus() -> float:
     var sum := 0.0
     for row in get_diversity_bonuses():
         if str(row.get("bonus_type", "")) == BONUS_CONSTRUCTION_SPEED:
             sum += float(row.get("value", 0.0))
-    return 1.0 + sum + get_builder_construction_share()
+    return sum
+
+# The multiplier of the speed of every build the citizens raise: the diversity
+# of stone plus the work of the staffed Builders' Yards. The builders are
+# optional; a city without them builds at base speed.
+func get_construction_speed_multiplier() -> float:
+    return 1.0 + get_construction_diversity_bonus() + get_builder_construction_share()
 
 # The happiness rate the reached diversity tiers add to the pool of the city. The
 # value of a happiness tier is a rate in units per second, and only the reached
@@ -4959,11 +5014,17 @@ func start_building_upgrade(idx: int, upgrade_to: String = "") -> Dictionary:
             emit_signal("city_updated")
             return {"ok": true, "reason": ""}
 
-    # The common limit of the simultaneous builds (buildings + improvements + upgrades) is equal to
-    # the number of the citizens. We check it BEFORE the write-off of the materials.
+    # The limit of the simultaneous builds: one site per builder for the buildings
+    # the builders raise, the number of citizens otherwise. Checked BEFORE the
+    # write-off of the materials.
     var work_cost = upgrade_data.get("work_cost", 0)
     if work_cost > 0 and not ignore_build_requirements:
-        if bm.get_total_active_builds() >= total_population:
+        if is_builder_built(upgrade_to):
+            if get_builder_worker_count() <= 0:
+                return {"ok": false, "reason": tr("No builders: staff a Builder's Yard before building")}
+            if bm.get_builder_pool_active_count() >= get_builder_worker_count():
+                return {"ok": false, "reason": tr("You can build or upgrade no more than %d buildings at once (limit = number of builders)") % get_builder_worker_count()}
+        elif bm.get_total_active_builds() >= total_population:
             return {"ok": false, "reason": tr("You can build or upgrade no more than %d buildings at once (limit = number of citizens)") % total_population}
 
     # We atomically write off the additional_cost of the improved version (with the debug
@@ -5163,18 +5224,30 @@ func request_build(building_id: String) -> bool:
         print("There are not enough resources for the construction ", bdata.get("name", building_id), ": ", cost_check.get("missing", []))
         return false
     var work_cost = bdata.get("work_cost", 0)
-    # The common limit of the simultaneous builds (the buildings + the improvements) is equal to the total number of the citizens.
-    # With "Ignore building requirements" enabled the limit does not apply —
-    # the buildings are built instantly and do not enter the queue of the builds.
+    # The limit of the simultaneous builds: one site per staffed builder for the
+    # buildings the builders raise, the number of citizens for the rest. With
+    # "Ignore building requirements" enabled the limit does not apply — the
+    # buildings are built instantly and do not enter the queue of the builds.
     if work_cost > 0 and not ignore_build_requirements:
         var main_map_node = get_tree().root.find_child("MainMap", true, false)
         var bm = main_map_node.get_node("BuildManager") if main_map_node and main_map_node.has_node("BuildManager") else null
-        var total_active = building_construction.size()
-        if bm:
-            total_active = bm.get_total_active_builds()
-        if total_active >= total_population:
-            print("At most %d buildings or improvements can be built at the same time (the limit = the number of the citizens)" % total_population)
-            return false
+        if is_builder_built(building_id):
+            if get_builder_worker_count() <= 0:
+                print("No builders: a staffed Builder's Yard is needed to build")
+                return false
+            var builder_active = building_construction.size()
+            if bm:
+                builder_active = bm.get_builder_pool_active_count()
+            if builder_active >= get_builder_worker_count():
+                print("At most %d buildings can be built at the same time (the limit = the number of builders)" % get_builder_worker_count())
+                return false
+        else:
+            var total_active = building_construction.size()
+            if bm:
+                total_active = bm.get_total_active_builds()
+            if total_active >= total_population:
+                print("At most %d buildings or improvements can be built at the same time (the limit = the number of the citizens)" % total_population)
+                return false
     # The construction of the buildings now requires the labour, and not the food. With
     # "Ignore building requirements" enabled even the buildings with work_cost > 0
     # are built instantly (the flag CityData.ignore_build_requirements).
