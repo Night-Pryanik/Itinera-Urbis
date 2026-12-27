@@ -874,6 +874,11 @@ const CONSTRUCTION_WORK_SPEED_PER_UNIT := 0.01
 # the yards at most double it (the diversity bonus stacks on top separately), however
 # many yards the city keeps.
 const BUILDER_CONSTRUCTION_SHARE_CAP := 1.0
+# The same work also keeps the built buildings in repair: the upkeep discount is at
+# most +1% for each built building, and never more than this absolute cap, so a
+# large city cannot staff its way to free maintenance.
+const BUILDER_MAINTENANCE_DISCOUNT_PER_BUILDING := 0.01
+const BUILDER_MAINTENANCE_DISCOUNT_CAP := 0.5
 
 # The share of the internal-market price added by staffed Markets, before the
 # population cap. One virtual unit of "internal_market_trade" of the recipe
@@ -2701,7 +2706,10 @@ func building_upkeep(building_id: String) -> float:
     var base := GameData.get_building_maintenance_cost(building_id)
     if building_id == "school":
         base *= float(education_policy().upkeep)
-    return base * currency_upkeep_multiplier(building_id)
+    # The staffed Builders' Yards keep the city's buildings in repair and
+    # reduce what every one of them costs to maintain.
+    return base * currency_upkeep_multiplier(building_id) \
+            * (1.0 - get_builder_maintenance_discount())
 
 # Each curriculum funds its own enrolments. Passive capacity never draws tuition or stipends.
 func education_budget(id := "", option := "") -> Dictionary:
@@ -2716,10 +2724,12 @@ func education_budget(id := "", option := "") -> Dictionary:
     for building in city_built_buildings:
         if building.get("id") == "school":
             schools += 1
-    # A school is a built building, so the active currency mode applies here too.
-    # Keep the supplied policy for draft forecasts, just as the original calculation did.
+    # A school is a built building, so the active currency mode and the builders'
+    # upkeep discount apply here too. Keep the supplied policy for draft forecasts,
+    # just as the original calculation did.
     var upkeep := schools * GameData.get_building_maintenance_cost("school") \
-            * float(policy.upkeep) * currency_upkeep_multiplier("school")
+            * float(policy.upkeep) * currency_upkeep_multiplier("school") \
+            * (1.0 - get_builder_maintenance_discount())
     var teaching := students * float(policy.cost)
     return {"reach": policy.reach, "unit_cost": policy.cost, "upkeep_factor": policy.upkeep, "students": students, "upkeep": upkeep, "teaching": teaching,
             "total": upkeep + teaching, "happiness": students * float(policy.happiness), "bonuses": bonuses}
@@ -4438,6 +4448,14 @@ func get_diversity_bonuses() -> Array:
 # capped at BUILDER_CONSTRUCTION_SHARE_CAP, however many yards the city keeps.
 func get_builder_construction_share() -> float:
     return minf(builder_construction_share, BUILDER_CONSTRUCTION_SHARE_CAP)
+
+# The discount the staffed Builders' Yards give to the upkeep of the city's
+# buildings: their construction share, at most +1% for each built building and
+# never more than BUILDER_MAINTENANCE_DISCOUNT_CAP in total.
+func get_builder_maintenance_discount() -> float:
+    var by_buildings := float(city_built_buildings.size()) * BUILDER_MAINTENANCE_DISCOUNT_PER_BUILDING
+    return minf(get_builder_construction_share(),
+            minf(by_buildings, BUILDER_MAINTENANCE_DISCOUNT_CAP))
 
 # The multiplier of the speed of every build: the diversity of stone plus the work of the
 # staffed Builders' Yards. The builders are optional; a city without them builds at base speed.

@@ -4305,8 +4305,8 @@ msgid "The simplest millstone, grinding grain into flour by hand."
 msgstr "Простейший жёрнов для ручного помола зерна в муку."
 
 msgctxt "buildings.description"
-msgid "The yard where builders keep their tools and binders and direct the work on the city's buildings."
-msgstr "Двор, где строители хранят инструменты и связующие материалы и руководят работами на городских стройках."
+msgid "The yard where builders keep their tools and binders and direct the work on the city's buildings. A staffed yard also reduces the upkeep of the city's buildings — by at most 1% for each built building, and never more than 50%."
+msgstr "Двор, где строители хранят инструменты и связующие материалы и руководят работами на городских стройках. Работающий двор также снижает стоимость содержания городских зданий — не более чем на 1% за каждое построенное здание и никогда больше чем на 50%."
 
 msgctxt "buildings.description"
 msgid "The yard where the dues of the citizens are tallied, weighed and carried into the treasury."
@@ -6564,8 +6564,8 @@ msgid "The [ref:professions:lawkeeper|lawkeeper] settles disputes and enforces r
 msgstr "[ref:professions:lawkeeper] разрешает споры и следит за исполнением решений суда, поддерживая правопорядок."
 
 msgctxt "crafts.description"
-msgid "The builders keep the city's sites supplied and organised, speeding up every build."
-msgstr "Строители снабжают городские стройки и наводят на них порядок, ускоряя каждое строительство."
+msgid "The builders keep the city's sites supplied and organised, speeding up every build and keeping the city's buildings in repair."
+msgstr "Строители снабжают городские стройки и наводят на них порядок, ускоряя каждое строительство и поддерживая городские здания в исправности."
 
 msgctxt "crafts.description"
 msgid "The tax collectors tally the citizens and carry the dues into the treasury."
