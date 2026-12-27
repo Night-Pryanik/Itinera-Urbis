@@ -42,8 +42,14 @@ msgstr "\n\n[Изучается]"
 msgid "\n\n[Unavailable: requires advancing to the next era]"
 msgstr "\n\n[Недоступно: требуется переход в следующую эпоху]"
 
+msgid "\nConcurrent construction limit reached (%d/%d, limit = number of builders)"
+msgstr "\nЛимит одновременных строек достигнут (%d/%d, лимит = число строителей)"
+
 msgid "\nConcurrent construction limit reached (%d/%d, limit = number of citizens)"
 msgstr "\nЛимит одновременных строек достигнут (%d/%d, лимит = число жителей)"
+
+msgid "\nConstructions: %d/%d (limit = number of builders)"
+msgstr "\nСтроек: %d/%d (лимит = число строителей)"
 
 msgid "\nConstructions: %d/%d (limit = number of citizens)"
 msgstr "\nСтроек: %d/%d (лимит = число жителей)"
@@ -662,6 +668,9 @@ msgstr "Доступные модификации"
 
 msgid "Available recipes:"
 msgstr "Доступные рецепты:"
+
+msgid "Available work: %.0f/sec (%d builders)"
+msgstr "Доступный труд: %.0f/сек (%d строителей)"
 
 msgid "Available work: %.0f/sec (%d citizens)"
 msgstr "Доступный труд: %.0f/сек (%d жителей)"
@@ -2165,6 +2174,9 @@ msgstr "Без добавки"
 
 msgid "No administrative actions available."
 msgstr "Административные действия пока недоступны."
+
+msgid "No builders: staff a Builder's Yard before building"
+msgstr "Нет строителей: сначала укомплектуйте строительный двор"
 
 msgid "No building selected"
 msgstr "Не выбрано здание"
@@ -3819,6 +3831,9 @@ msgstr "X"
 msgid "Yes"
 msgstr "Да"
 
+msgid "You can build or upgrade no more than %d buildings at once (limit = number of builders)"
+msgstr "Можно строить не более %d зданий или улучшений одновременно (лимит = число строителей)"
+
 msgid "You can build or upgrade no more than %d buildings at once (limit = number of citizens)"
 msgstr "Можно строить не более %d зданий или улучшений одновременно (лимит = число жителей)"
 
@@ -3857,6 +3872,9 @@ msgstr "[9] Продать городкам товар"
 
 msgid "[color=#c9c9c9]Advance requirement:[/color]"
 msgstr "[color=#c9c9c9]Условие перехода:[/color]"
+
+msgid "a builder is needed to build"
+msgstr "нужен строитель для строительства"
 
 msgid "above"
 msgstr "сверх"
@@ -4261,8 +4279,8 @@ msgid "Saws and turns timber on foot-driven lathes for construction and crafts."
 msgstr "Распиливает и вытачивает древесину на ножных токарных станках для строительства и ремёсел."
 
 msgctxt "buildings.description"
-msgid "Saws timber into planks for construction and crafts."
-msgstr "Распиливает древесину на доски для строительства и ремёсел."
+msgid "Saws timber into planks for construction and crafts; any citizen can raise it."
+msgstr "Пилит древесину на доски для строительства и ремёсел; его может возвести любой житель."
 
 msgctxt "buildings.description"
 msgid "Several dye vats run different batches and stages of dyeing side by side."
@@ -4305,8 +4323,8 @@ msgid "The simplest millstone, grinding grain into flour by hand."
 msgstr "Простейший жёрнов для ручного помола зерна в муку."
 
 msgctxt "buildings.description"
-msgid "The yard where builders keep their tools and binders and direct the work on the city's buildings. A staffed yard also reduces the upkeep of the city's buildings — by at most 1% for each built building, and never more than 50%."
-msgstr "Двор, где строители хранят инструменты и связующие материалы и руководят работами на городских стройках. Работающий двор также снижает стоимость содержания городских зданий — не более чем на 1% за каждое построенное здание и никогда больше чем на 50%."
+msgid "The yard where builders keep their tools and binders. The builders raise every building of the city but the first yard and the [ref:buildings:carpenter_house|carpenter's house], and a staffed yard also reduces the upkeep of the city's buildings — by at most 1% for each built building, and never more than 50%."
+msgstr "Строительный двор, где строители хранят инструменты и вяжущие материалы. Строители возводят каждое здание города, кроме первого двора и [ref:buildings:carpenter_house|дома плотника], а укомплектованный двор также снижает содержание городских зданий — не более чем на 1% за каждое построенное здание и никогда больше чем на 50%."
 
 msgctxt "buildings.description"
 msgid "The yard where the dues of the citizens are tallied, weighed and carried into the treasury."
@@ -6564,8 +6582,8 @@ msgid "The [ref:professions:lawkeeper|lawkeeper] settles disputes and enforces r
 msgstr "[ref:professions:lawkeeper] разрешает споры и следит за исполнением решений суда, поддерживая правопорядок."
 
 msgctxt "crafts.description"
-msgid "The builders keep the city's sites supplied and organised, speeding up every build and keeping the city's buildings in repair."
-msgstr "Строители снабжают городские стройки и наводят на них порядок, ускоряя каждое строительство и поддерживая городские здания в исправности."
+msgid "The builders' craft: a staffed yard raises the city's buildings — the faster, the better the yard is supplied — and keeps the city's buildings in repair."
+msgstr "Работа строителей: укомплектованный двор возводит здания города — тем быстрее, чем лучше двор снабжён, — и поддерживает городские здания в исправности."
 
 msgctxt "crafts.description"
 msgid "The tax collectors tally the citizens and carry the dues into the treasury."
@@ -9208,8 +9226,8 @@ msgid "The bookbinder takes written sheets and makes a book of them: the leaves 
 msgstr "Переплётчик берёт исписанные листы и делает из них книгу: листы складывают и собирают в тетради, тетради сшивают на шнуры или ремни иглой и нитью, проклеивают корешок, а весь блок прессуют и вставляют в доски из дерева или картона, обклеенные кожей, тканью или бумагой. Переплётчик ещё и украшает: тиснёт, штампует и золотит переплёт, а рисунок шитья на корешке выбирают столь же по прочности, сколько по красоте.\n\nПереплёт появлялся всюду, где занимались письмом, и в нескольких формах. Коптские и раннехристианские переплётчики Средиземноморья сшивали сложенные тетради в кожаные доски; мастера Восточной Азии складывали листья длинной полосы у одного края и сшивали там, и эта форма остаётся обычной книгой в Китае, Корее и Японии; в Европе сшитый кодекс утвердился и удержал стандарт. Пресс, шитьевая рама и инструменты для тиснения кожи появились позже и сделали ремесло отдельной профессией, а мастерские следовали за школами, скрипториями и книжным рынком.\n\nВ городе работа идёт в [ref:buildings:bookbinder_workshop|мастерской переплётчика], где [ref:products:paper|бумага] и [ref:products:parchment|пергамент] писцов и [ref:products:leather|кожа] кожевника сшиваются в [ref:products:book|книгу], сцепитые [ref:products:glue|клеем] и нитью. Готовые тома занимают полки [ref:buildings:library|библиотеки] и [ref:buildings:scriptorium|скриптория]. Ремесло открывается технологией [ref:technologies:bookbinding|переплётного дела]."
 
 msgctxt "professions.description"
-msgid "The builder does not make a good: he makes the walls. His work is to read the plan, to mark out the ground, to dig the footings, to raise the courses one by one, and to see that the mortar is mixed as it should be and that the work is square. The materials come to him — stone, brick, timber, lime — but the setting of them, the sequence of the work and the keeping of the site are his. A builder's yard exists because a building site needs somewhere to gather the crew, the tools and the binder before any of it can be carried to the wall.\n\nOrganised building crews are as old as the first cities. The masons of the Nile valley cut stone for the pyramids; the builders of the Andes raised walls of shaped earth and dressed stone without the wheel; the cities of Asia and the river towns of Africa each developed their own measures, their own bricks and their own ways of scaffolding. Mortar and the arch carried the technique further, and the guilds of medieval Europe organised it into an apprentice trade. Prefabrication and industrial steel have taken much of the site work out of the hand, but the plan, the sequence and the judgement of the crew remain what the builder is paid for.\n\nIn the city the builder is kept at the [ref:buildings:builders_yard|builder's yard], the yard that supplies and organises every site. He works from [ref:products:planks|planks], [ref:products:bricks|bricks], [ref:products:processed_building_stone|processed building stone], [ref:products:mortar|lime mortar] and [ref:products:pozzolanic_concrete|pozzolanic concrete], and [ref:technologies:masonry|Masonry] opens the yard to him. The builder produces no good for the warehouse: his output is the speed at which every other building of the city rises."
-msgstr "Строитель не делает товара: он делает стены. Его дело — прочесть план, разметить землю, выкопать основание, поднимать ряд за рядом и добиться, чтобы раствор был замешан как следует, а работа шла ровно. Материалы приходят к нему — камень, кирпич, дерево, известь, — но их укладка, порядок работ и содержание площадки остаются его делом. Двор строителя существует потому, что стройке нужно место, где собираются бригада, инструменты и раствор, прежде чем всё это пойдёт к стене.\n\nОрганизованные артели стройщиков древне, как первые города. Каменщики долины Нила тесали камень для пирамид; зодчие Анд возводили стены из формованной земли и тесаного камня без колеса; города Азии и речные города Африки выработали свои меры, свой кирпич и свои способы лесов. Раствор и арка понесли технику дальше, а средневековые цеха Европы превратили её в ученическое ремесло. Сборные конструкции и промышленная сталь забрали у руки значительную часть работы, но план, порядок и суждение бригады остаются тем, за что строителя платят.\n\nВ городе строителя держат на [ref:buildings:builders_yard|дворе стройки], который снабжает и организует все площадки города. Он работает с [ref:products:planks|досками], [ref:products:bricks|кирпичом], [ref:products:processed_building_stone|обработанным камнем], [ref:products:mortar|известковым раствором] и [ref:products:pozzolanic_concrete|пуццолановым бетоном], а [ref:technologies:masonry|каменной кладкой] открывается ему двор. Строитель не производит товара для склада: его результат — скорость, с которой поднимается каждое другое здание города."
+msgid "The builder does not make a good: he makes the walls. His work is to read the plan, to mark out the ground, to dig the footings, to raise the courses one by one, and to see that the mortar is mixed as it should be and that the work is square. The materials come to him — stone, brick, timber, lime — but the setting of them, the sequence of the work and the keeping of the site are his. A builder's yard exists because a building site needs somewhere to gather the crew, the tools and the binder before any of it can be carried to the wall.\n\nOrganised building crews are as old as the first cities. The masons of the Nile valley cut stone for the pyramids; the builders of the Andes raised walls of shaped earth and dressed stone without the wheel; the cities of Asia and the river towns of Africa each developed their own measures, their own bricks and their own ways of scaffolding. Mortar and the arch carried the technique further, and the guilds of medieval Europe organised it into an apprentice trade. Prefabrication and industrial steel have taken much of the site work out of the hand, but the plan, the sequence and the judgement of the crew remain what the builder is paid for.\n\nIn the city the builder is kept at the [ref:buildings:builders_yard|builder's yard], the yard that supplies and organises every site. He works from [ref:products:planks|planks], [ref:products:bricks|bricks], [ref:products:processed_building_stone|processed building stone], [ref:products:mortar|lime mortar] and [ref:products:pozzolanic_concrete|pozzolanic concrete]. The builder produces no good for the warehouse: his work is the labour that raises every building of the city but the first yard and the [ref:buildings:carpenter_house|carpenter's house], and a well-supplied yard raises them sooner and keeps their upkeep down."
+msgstr "Строитель не делает товара: он делает стены. Его дело — прочесть план, разметить землю, выкопать основание, поднимать ряд за рядом и добиться, чтобы раствор был замешан как следует, а работа шла ровно. Материалы приходят к нему — камень, кирпич, дерево, известь, — но их укладка, порядок работ и содержание площадки остаются его делом. Двор строителя существует потому, что стройке нужно место, где собираются бригада, инструменты и раствор, прежде чем всё это пойдёт к стене.\n\nОрганизованные артели стройщиков древне, как первые города. Каменщики долины Нила тесали камень для пирамид; зодчие Анд возводили стены из формованной земли и тесаного камня без колеса; города Азии и речные города Африки выработали свои меры, свой кирпич и свои способы лесов. Раствор и арка понесли технику дальше, а средневековые цеха Европы превратили её в ученическое ремесло. Сборные конструкции и промышленная сталь забрали у руки значительную часть работы, но план, порядок и суждение бригады остаются тем, за что строителя платят.\n\nВ городе строителя держат на [ref:buildings:builders_yard|дворе стройки], который снабжает и организует все площадки города. Он работает с [ref:products:planks|досками], [ref:products:bricks|кирпичом], [ref:products:processed_building_stone|обработанным камнем], [ref:products:mortar|известковым раствором] и [ref:products:pozzolanic_concrete|пуццолановым бетоном]. Строитель не производит товара для склада: его труд — это работа, которой возводится каждое здание города, кроме первого двора и [ref:buildings:carpenter_house|дома плотника], а хорошо снабжённый двор возводит их быстрее и снижает их содержание."
 
 msgctxt "professions.description"
 msgid "The butcher kills the animal and divides the carcass. It is the oldest trade in a town that keeps animals, and it began at the moment when the first beasts were kept for their meat, their milk and their dung; a flint knife and a stone blade did the work before any metal was known, and the way the animal is opened has been governed since antiquity by rule and by custom.\n\nThe customs differ, and they are not decorations. In the Islamic world the animal is turned with the head towards the direction of prayer and the blood is drained and never eaten; the Jewish law fixes the animals that may be eaten and the parts that may not; in East Asia the pig is the common animal and its fat and its skin are prized; in the Andes the llama and in Central Asia the camel are the beasts of the table, and the horse, which is eaten in several regions of the world, is eaten in none of the others. What is common to all of them is that nothing is wasted. The fat goes to the tallow for candles and for soap, the hide to the tanner, the guts to the strings of the instruments and the skins of the drums, the bones to the button-maker and to the glue, the blood to the blood sausage and to the soup, and the head and the feet to the broth.\n\nIn the city the butcher works in the [ref:buildings:slaughterhouse|slaughterhouse], where the cattle, the sheep, the goats and the pigs of the [ref:improvements:pasture|pastures] and of the [ref:improvements:farm|farms] are taken. The carcass leaves the hall as [ref:products:beef|beef], [ref:products:pork|pork], [ref:products:mutton|mutton] and the other kinds of meat, among them the [ref:products:camel_meat|camel meat] and the [ref:products:llama_meat|llama meat]; the hide becomes [ref:products:hide|hides] for the [ref:professions:tanner|tanner], the fat becomes [ref:products:tallow|tallow] for the [ref:professions:soap_maker|soapmaker] and the [ref:professions:chandler|chandler], the guts become [ref:products:guts|guts], and the stomach of the young calf gives the [ref:products:rennet|rennet] with which the [ref:professions:cheesemaker|cheesemaker] sets the curd."
@@ -15924,8 +15942,8 @@ msgid "Allows you to build the [ref:improvements:clay_pit] and the [ref:building
 msgstr "Позволяет строить [ref:improvements:clay_pit|глиняный карьер] и [ref:buildings:potter_house|дом гончара]."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:improvements:quarry], the [ref:buildings:mason_workshop], the [ref:buildings:builders_yard] and the [ref:buildings:tlachtli]."
-msgstr "Позволяет строить [ref:improvements:quarry|каменоломню], [ref:buildings:mason_workshop|мастерскую каменотёса], [ref:buildings:builders_yard|двор строителей] и [ref:buildings:tlachtli|тлачтли]."
+msgid "Allows you to build the [ref:improvements:quarry], the [ref:buildings:mason_workshop] and the [ref:buildings:tlachtli]."
+msgstr "Позволяет строить [ref:improvements:quarry|каменоломню], [ref:buildings:mason_workshop|мастерскую каменотёса] и [ref:buildings:tlachtli|тлачтли]."
 
 msgctxt "technologies.description"
 msgid "Allows you to build the [ref:improvements:soda_quarry] for [ref:products:soda] extraction."

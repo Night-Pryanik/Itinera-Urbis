@@ -47,6 +47,16 @@ func _reset_mill(cdata: Node) -> void:
         "id": "hand_mill", "slots": ["grind_grain_hand"], "quality_priority": "best"
     }]
 
+# The builders raise every building but the yard itself, so a real (not instant)
+# upgrade can only start once a yard is built and staffed; run one tick so the
+# builders' labour and crew count are counted.
+func _staff_yard(main_map: Node, cdata: Node) -> void:
+    cdata.city_built_buildings.append({"id": "builders_yard", "slots": ["construction_work"]})
+    cdata.idle_population = maxi(cdata.idle_population, 1)
+    var tm = main_map.get_node("TownsfolkManager")
+    tm.assign_townsfolk(cdata.city_built_buildings.size() - 1)
+    cdata.do_tick()
+
 func _test_data(cdata: Node, state: Dictionary) -> void:
     var expected := ["animal_mill", "water_mill", "windmill"]
     check(cdata.get_building_upgrade_targets("hand_mill") == expected,
@@ -124,6 +134,7 @@ func _test_ui(main_map: Node, cdata: Node, state: Dictionary) -> void:
     cdata.unlocked_technologies.append("draft_animals")
     cdata.unlocked_technologies.append("water_wheel")
     cdata.unlocked_technologies.append("windmill")
+    _staff_yard(main_map, cdata)
     main_map.open_city()
     await process_frame
     var city_ui = main_map.city_ui
@@ -218,6 +229,7 @@ func _test_ui(main_map: Node, cdata: Node, state: Dictionary) -> void:
     # A slow upgrade stays with the old building during the work and follows the
     # improved one when the work finishes.
     _reset_mill(cdata)
+    _staff_yard(main_map, cdata)
     cdata.unlocked_technologies = ["draft_animals", "water_wheel", "windmill"]
     var gdata = get_root().get_node("GameData")
     var windmill_data: Dictionary = gdata.get_building_data("windmill")

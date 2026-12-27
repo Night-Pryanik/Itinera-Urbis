@@ -45,7 +45,13 @@ msgstr ""
 msgid "\n\n[Unavailable: requires advancing to the next era]"
 msgstr ""
 
+msgid "\nConcurrent construction limit reached (%d/%d, limit = number of builders)"
+msgstr ""
+
 msgid "\nConcurrent construction limit reached (%d/%d, limit = number of citizens)"
+msgstr ""
+
+msgid "\nConstructions: %d/%d (limit = number of builders)"
 msgstr ""
 
 msgid "\nConstructions: %d/%d (limit = number of citizens)"
@@ -664,6 +670,9 @@ msgid "Available mods"
 msgstr ""
 
 msgid "Available recipes:"
+msgstr ""
+
+msgid "Available work: %.0f/sec (%d builders)"
 msgstr ""
 
 msgid "Available work: %.0f/sec (%d citizens)"
@@ -2167,6 +2176,9 @@ msgid "No addition"
 msgstr ""
 
 msgid "No administrative actions available."
+msgstr ""
+
+msgid "No builders: staff a Builder's Yard before building"
 msgstr ""
 
 msgid "No building selected"
@@ -3822,6 +3834,9 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
+msgid "You can build or upgrade no more than %d buildings at once (limit = number of builders)"
+msgstr ""
+
 msgid "You can build or upgrade no more than %d buildings at once (limit = number of citizens)"
 msgstr ""
 
@@ -3859,6 +3874,9 @@ msgid "[9] Sell a product to towns"
 msgstr ""
 
 msgid "[color=#c9c9c9]Advance requirement:[/color]"
+msgstr ""
+
+msgid "a builder is needed to build"
 msgstr ""
 
 msgid "above"
@@ -4264,7 +4282,7 @@ msgid "Saws and turns timber on foot-driven lathes for construction and crafts."
 msgstr ""
 
 msgctxt "buildings.description"
-msgid "Saws timber into planks for construction and crafts."
+msgid "Saws timber into planks for construction and crafts; any citizen can raise it."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -4308,7 +4326,7 @@ msgid "The simplest millstone, grinding grain into flour by hand."
 msgstr ""
 
 msgctxt "buildings.description"
-msgid "The yard where builders keep their tools and binders and direct the work on the city's buildings. A staffed yard also reduces the upkeep of the city's buildings — by at most 1% for each built building, and never more than 50%."
+msgid "The yard where builders keep their tools and binders. The builders raise every building of the city but the first yard and the [ref:buildings:carpenter_house|carpenter's house], and a staffed yard also reduces the upkeep of the city's buildings — by at most 1% for each built building, and never more than 50%."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -6566,7 +6584,7 @@ msgid "The [ref:professions:lawkeeper|lawkeeper] settles disputes and enforces r
 msgstr ""
 
 msgctxt "crafts.description"
-msgid "The builders keep the city's sites supplied and organised, speeding up every build and keeping the city's buildings in repair."
+msgid "The builders' craft: a staffed yard raises the city's buildings — the faster, the better the yard is supplied — and keeps the city's buildings in repair."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -9210,7 +9228,7 @@ msgid "The bookbinder takes written sheets and makes a book of them: the leaves 
 msgstr ""
 
 msgctxt "professions.description"
-msgid "The builder does not make a good: he makes the walls. His work is to read the plan, to mark out the ground, to dig the footings, to raise the courses one by one, and to see that the mortar is mixed as it should be and that the work is square. The materials come to him — stone, brick, timber, lime — but the setting of them, the sequence of the work and the keeping of the site are his. A builder's yard exists because a building site needs somewhere to gather the crew, the tools and the binder before any of it can be carried to the wall.\n\nOrganised building crews are as old as the first cities. The masons of the Nile valley cut stone for the pyramids; the builders of the Andes raised walls of shaped earth and dressed stone without the wheel; the cities of Asia and the river towns of Africa each developed their own measures, their own bricks and their own ways of scaffolding. Mortar and the arch carried the technique further, and the guilds of medieval Europe organised it into an apprentice trade. Prefabrication and industrial steel have taken much of the site work out of the hand, but the plan, the sequence and the judgement of the crew remain what the builder is paid for.\n\nIn the city the builder is kept at the [ref:buildings:builders_yard|builder's yard], the yard that supplies and organises every site. He works from [ref:products:planks|planks], [ref:products:bricks|bricks], [ref:products:processed_building_stone|processed building stone], [ref:products:mortar|lime mortar] and [ref:products:pozzolanic_concrete|pozzolanic concrete], and [ref:technologies:masonry|Masonry] opens the yard to him. The builder produces no good for the warehouse: his output is the speed at which every other building of the city rises."
+msgid "The builder does not make a good: he makes the walls. His work is to read the plan, to mark out the ground, to dig the footings, to raise the courses one by one, and to see that the mortar is mixed as it should be and that the work is square. The materials come to him — stone, brick, timber, lime — but the setting of them, the sequence of the work and the keeping of the site are his. A builder's yard exists because a building site needs somewhere to gather the crew, the tools and the binder before any of it can be carried to the wall.\n\nOrganised building crews are as old as the first cities. The masons of the Nile valley cut stone for the pyramids; the builders of the Andes raised walls of shaped earth and dressed stone without the wheel; the cities of Asia and the river towns of Africa each developed their own measures, their own bricks and their own ways of scaffolding. Mortar and the arch carried the technique further, and the guilds of medieval Europe organised it into an apprentice trade. Prefabrication and industrial steel have taken much of the site work out of the hand, but the plan, the sequence and the judgement of the crew remain what the builder is paid for.\n\nIn the city the builder is kept at the [ref:buildings:builders_yard|builder's yard], the yard that supplies and organises every site. He works from [ref:products:planks|planks], [ref:products:bricks|bricks], [ref:products:processed_building_stone|processed building stone], [ref:products:mortar|lime mortar] and [ref:products:pozzolanic_concrete|pozzolanic concrete]. The builder produces no good for the warehouse: his work is the labour that raises every building of the city but the first yard and the [ref:buildings:carpenter_house|carpenter's house], and a well-supplied yard raises them sooner and keeps their upkeep down."
 msgstr ""
 
 msgctxt "professions.description"
@@ -15926,7 +15944,7 @@ msgid "Allows you to build the [ref:improvements:clay_pit] and the [ref:building
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:improvements:quarry], the [ref:buildings:mason_workshop], the [ref:buildings:builders_yard] and the [ref:buildings:tlachtli]."
+msgid "Allows you to build the [ref:improvements:quarry], the [ref:buildings:mason_workshop] and the [ref:buildings:tlachtli]."
 msgstr ""
 
 msgctxt "technologies.description"

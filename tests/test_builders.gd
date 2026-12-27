@@ -1,6 +1,7 @@
-# Headless test of the builder profession: a staffed Builder's Yard speeds up every build,
-# an unstaffed one does not, and the supplies of the builder (binders and tools) raise that
-# speed through the virtual yield "construction_work".
+# Headless test of the builder profession: the builders of the staffed Builder's Yards
+# raise the city's buildings while the citizens raise the yard and the carpenter's house;
+# an unstaffed yard supplies nothing, and the supplies of the builder (binders and tools)
+# raise the builders' labour through the virtual yield "construction_work".
 #   godot --headless --path . --script res://tests/test_builders.gd
 extends SceneTree
 
@@ -45,18 +46,30 @@ func _run() -> void:
     check(not yard.is_empty(), "the building \"builders_yard\" must exist", state)
     check(str(yard.get("profession", "")) == "builder",
             "the Builder's Yard must employ the builder", state)
-    check(str(yard.get("unlock_tech", "")) == "masonry",
-            "the Builder's Yard must be unlocked by masonry", state)
+    check(str(yard.get("unlock_tech", "")) == "",
+            "the Builder's Yard must be available from the start, without masonry", state)
+    var yard_bundles: Array = gdata.parse_additional_cost(yard.get("additional_cost", []))
+    check(yard_bundles.size() == 1 and (yard_bundles[0] as Dictionary).has("planks"),
+            "the first yard must cost planks only, before any mason exists", state)
     check((yard.get("default_recipes", []) as Array).has("construction_work"),
             "the Builder's Yard must start with the construction work recipe", state)
     var recipe: Dictionary = gdata.get_craft("construction_work")
     check(not recipe.is_empty(), "the recipe \"construction_work\" must exist", state)
     check(int(recipe.get("display_result", {}).get("construction_work", 0)) == 4,
             "the construction work must give 4 units of the virtual yield", state)
+    check(str(recipe.get("unlock_tech", "")) == "",
+            "the construction work must be available from the start", state)
     check(gdata.is_virtual_product("construction_work"),
             "construction work must be a virtual product", state)
     check(not yard.get("additional_yield", {}).has("construction_work"),
             "the building must not grant passive construction work", state)
+    check(not city.is_builder_built("builders_yard") and not city.is_builder_built("carpenter_house"),
+            "the citizens must raise the first yard and the carpenter's house", state)
+    check(city.is_builder_built("hand_mill"),
+            "the builders must raise every other building", state)
+    check(is_equal_approx(city.get_building_labor("builders_yard"),
+            city.get_total_labor() * city.get_construction_speed_multiplier()),
+            "the first yard must draw the citizens' labour", state)
 
     var binders: Array = gdata.product_groups.get("construction_binders", [])
     check(binders.has("cement_concrete"), "cement concrete must be a builder supply", state)
@@ -97,12 +110,23 @@ func _run() -> void:
     city.do_tick()
     check(absf(city.builder_construction_share) < 0.0001,
             "an unstaffed Builder's Yard must add no speed", state)
+    check(is_zero_approx(city.get_builder_labor()) and city.get_builder_worker_count() == 0,
+            "an unstaffed Builder's Yard must supply no labour and no crew", state)
     check(tm.assign_townsfolk(0), "a townsfolk must be assignable to the Builder's Yard", state)
     city.do_tick()
     check(absf(city.builder_construction_share - 0.04) < 0.0001,
             "one staffed yard must add 4%%, got %f" % city.builder_construction_share, state)
     check(is_equal_approx(city.get_construction_speed_multiplier(), 1.04),
             "the builder bonus must reach the construction speed", state)
+    check(is_equal_approx(city.get_builder_labor(), 5.0) and city.get_builder_worker_count() == 1,
+            "one staffed yard must supply 5 labour/sec with one crew, got %f/%d"
+            % [city.get_builder_labor(), city.get_builder_worker_count()], state)
+    check(is_equal_approx(city.get_building_labor("hand_mill"), 5.0),
+            "a building the builders raise must draw the builders' labour", state)
+    check(city.is_builder_built("builders_yard"),
+            "once a yard stands, later yards must be raised by the builders", state)
+    check(is_equal_approx(city.get_building_labor("builders_yard"), 5.0),
+            "a later yard must draw the builders' labour", state)
 
     city.city_built_buildings[0]["slots"] = ["construction_work", "construction_work"]
     city.do_tick()
@@ -235,6 +259,8 @@ func _run() -> void:
     city.do_tick()
     check(absf(city.builder_construction_share - 0.044) < 0.0001,
             "the hoist must raise the base share to 4.4%%, got %f" % city.builder_construction_share, state)
+    check(is_equal_approx(city.get_builder_labor(), 5.5),
+            "the hoist must raise the builders' labour to 5.5/sec, got %f" % city.get_builder_labor(), state)
 
     city.city_storage.clear()
     city.city_quality_detail.clear()

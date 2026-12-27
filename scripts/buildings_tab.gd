@@ -978,7 +978,7 @@ func _show_building_details(bdata: Dictionary):
     if work_cost > 0:
         # The cost taking the technology modifiers into account (target = "construction_cost").
         var actual_work_cost = int(ceil(float(work_cost) * MapHelpers.get_construction_cost_mult()))
-        var labor = CityData.get_total_labor() * CityData.get_construction_speed_multiplier()
+        var labor = CityData.get_building_labor(str(bdata.get("id", "")))
         var build_time = actual_work_cost / max(1.0, labor)
         content.add_child(_make_bullet_row("•", tr("Work: %d (%.0f sec)") % [actual_work_cost, build_time]))
         has_costs = true
@@ -1172,9 +1172,12 @@ func _on_build_pressed():
         refresh_built()
         return
 
-    if _has_active_building_construction() and not CityData.ignore_build_requirements:
+    if _has_active_building_construction(selected_building_id) and not CityData.ignore_build_requirements:
         if ui_helpers:
-            ui_helpers.set_message(tr("You can build or upgrade no more than %d buildings at once (limit = number of citizens)") % CityData.total_population)
+            if CityData.is_builder_built(selected_building_id):
+                ui_helpers.set_message(tr("You can build or upgrade no more than %d buildings at once (limit = number of builders)") % CityData.get_builder_worker_count())
+            else:
+                ui_helpers.set_message(tr("You can build or upgrade no more than %d buildings at once (limit = number of citizens)") % CityData.total_population)
         return
 
     var bdata = null
@@ -1194,9 +1197,13 @@ func _on_build_pressed():
             ui_helpers.set_message(additional_req_check["reason"])
         return
     
-    # We check whether there is enough population for the construction
-    if work_cost > 0 and not CityData.ignore_build_requirements and CityData.get_total_labor() <= 0:
-        missing_parts.append(tr("at least 1 citizen is needed to build"))
+    # We check whether the labour pool that raises this building is staffed.
+    if work_cost > 0 and not CityData.ignore_build_requirements:
+        if CityData.is_builder_built(selected_building_id):
+            if CityData.get_builder_labor() <= 0.0:
+                missing_parts.append(tr("a builder is needed to build"))
+        elif CityData.get_total_labor() <= 0:
+            missing_parts.append(tr("at least 1 citizen is needed to build"))
 
     # The check of the additional materials (additional_cost) is not performed with
     # "Ignore building requirements" enabled.
@@ -1227,14 +1234,22 @@ func _on_build_pressed():
             ui_helpers.set_message(tr("Built instantly: %s") % bdata.get("name", selected_building_id))
         elif work_cost > 0:
             var actual_work_cost = int(ceil(float(work_cost) * MapHelpers.get_construction_cost_mult()))
-            var labor = CityData.get_total_labor()
+            var labor = CityData.get_building_labor(selected_building_id)
             var build_time = actual_work_cost / max(1.0, labor)
             ui_helpers.set_message(tr("Construction of %s started (%.0f work, %.0f sec)") % [bdata.get("name", selected_building_id), actual_work_cost, build_time])
 
 # Clears the list of recipes
-func _has_active_building_construction() -> bool:
-    # The general limit of simultaneous builds (buildings + improvements) equals the number of citizens
+func _has_active_building_construction(building_id: String) -> bool:
+    # The limit of the simultaneous builds: one site per staffed builder for the
+    # buildings the builders raise, the number of citizens for the rest. Without
+    # builders the missing-parts check in _on_build_pressed names the missing crew.
     var bm = _get_build_manager()
+    if CityData.is_builder_built(building_id):
+        if CityData.get_builder_worker_count() <= 0:
+            return false
+        if bm:
+            return bm.get_builder_pool_active_count() >= CityData.get_builder_worker_count()
+        return CityData.building_construction.size() >= CityData.get_builder_worker_count()
     if bm:
         return bm.get_total_active_builds() >= CityData.total_population
     return CityData.building_construction.size() >= CityData.total_population
