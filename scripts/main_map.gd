@@ -666,6 +666,8 @@ func _process(delta):
     # paused, _process is not called at all and the cargo simply waits.
     if delivery_manager != null:
         delivery_manager.advance(delta)
+    # The voyages of the foreign routes advance with the arrivals (see foreign_trade_manager.gd).
+    foreign_trade_manager.advance(delta)
 
     _simulation_tick(delta)
 
