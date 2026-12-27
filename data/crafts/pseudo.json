@@ -51,7 +51,9 @@
     },
     {
       // The builders are a non-producing profession: the yard has no output in the warehouse.
-      // Its virtual yield is the speed of the city's builds, one unit being +1% (see CityData.do_tick).
+      // Its virtual yield is the speed of the city's builds, one unit being +1% (see CityData.do_tick),
+      // and the same share discounts the upkeep of the built buildings, capped by their number
+      // (see CityData.get_builder_maintenance_discount).
       // The binder and the tool consumed by the profession raise the multiplier of this yield.
       "id": "construction_work",
       "name": "Construction Work",
@@ -61,7 +63,7 @@
       "display_result": { "construction_work": 4 },
       "time": 5.0,
       "unlock_tech": "masonry",
-      "description": "The builders keep the city's sites supplied and organised, speeding up every build."
+      "description": "The builders keep the city's sites supplied and organised, speeding up every build and keeping the city's buildings in repair."
     },
     {
       // A recipe without ingredients would mint coins out of nothing, so it waits for the

@@ -201,6 +201,31 @@ func _run() -> void:
             mult_before_cap - 0.04 + 1.0),
             "the capped share must be the one the construction speed carries", state)
 
+    # The same share discounts the upkeep of the built buildings, at most 1%
+    # for each built building and never more than 50% in total.
+    city.city_built_buildings = [city.city_built_buildings[0]]
+    city.builder_construction_share = 0.10
+    check(is_equal_approx(city.get_builder_maintenance_discount(), 0.01),
+            "one built building must cap the upkeep discount at 1%%, got %f"
+                    % city.get_builder_maintenance_discount(), state)
+    for i in range(99):
+        city.city_built_buildings.append(
+            {"id": "builders_yard", "slots": ["construction_work"]})
+    check(is_equal_approx(city.get_builder_maintenance_discount(), 0.10),
+            "with 100 built buildings the share itself must bound the discount, got %f"
+                    % city.get_builder_maintenance_discount(), state)
+    city.builder_construction_share = 2.5
+    check(is_equal_approx(city.get_builder_maintenance_discount(), 0.50),
+            "the upkeep discount must never exceed 50%%, got %f"
+                    % city.get_builder_maintenance_discount(), state)
+    var yard_sources: Dictionary = city.get_maintenance_sources()
+    var yard_gross := float(gdata.get_building_data("builders_yard").get("maintenance_cost", 0.0)) \
+            * city.currency_upkeep_multiplier("builders_yard") \
+            * float(city.city_built_buildings.size())
+    check(is_equal_approx(float(yard_sources.get(gdata.building_source_id("builders_yard"), 0.0)),
+            yard_gross * 0.5),
+            "the maintenance sources must carry the discounted upkeep", state)
+
     # --- The hoisting mechanisms raise the productivity of the yard ---
     var hoist_tech := "hoisting_mechanisms"
     if not city.unlocked_technologies.has(hoist_tech):

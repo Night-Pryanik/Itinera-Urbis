@@ -266,7 +266,7 @@
     {
       "id": "builders_yard",
       "name": "Builder's Yard",
-      "description": "The yard where builders keep their tools and binders and direct the work on the city's buildings.",
+      "description": "The yard where builders keep their tools and binders and direct the work on the city's buildings. A staffed yard also reduces the upkeep of the city's buildings — by at most 1% for each built building, and never more than 50%.",
       "flavor": "A building site needs a place where the crew gathers, the tools are kept and the binder is mixed before it is carried to the wall. Such yards appear wherever towns build in stone or brick, from the Nile valley to the cities of Asia and the Andes. A builder here does not make a good for the warehouse: the work is the faster raising of every building in the city.",
       "work_cost": 35,
       "maintenance_cost": 24.0,

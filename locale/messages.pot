@@ -4308,7 +4308,7 @@ msgid "The simplest millstone, grinding grain into flour by hand."
 msgstr ""
 
 msgctxt "buildings.description"
-msgid "The yard where builders keep their tools and binders and direct the work on the city's buildings."
+msgid "The yard where builders keep their tools and binders and direct the work on the city's buildings. A staffed yard also reduces the upkeep of the city's buildings — by at most 1% for each built building, and never more than 50%."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -6566,7 +6566,7 @@ msgid "The [ref:professions:lawkeeper|lawkeeper] settles disputes and enforces r
 msgstr ""
 
 msgctxt "crafts.description"
-msgid "The builders keep the city's sites supplied and organised, speeding up every build."
+msgid "The builders keep the city's sites supplied and organised, speeding up every build and keeping the city's buildings in repair."
 msgstr ""
 
 msgctxt "crafts.description"
