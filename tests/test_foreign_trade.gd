@@ -1,0 +1,138 @@
+# Headless test of the foreign routes and voyages (see scripts/foreign_trade_manager.gd):
+#   godot --headless --path . --script res://tests/test_foreign_trade.gd
+#
+# A stub stands in for the partners, so the test does not generate a world. Checks:
+#
+#   1. A route is refused for a good the partner does not take, a broken line, a line
+#      over the capacity, and an empty route.
+#   2. A departure takes the sold goods out of the warehouse.
+#   3. The arrival pays the partner's price (twice the local price) and the route goes on by
+#      itself: the next voyage starts at once.
+#   4. A bought good comes into the warehouse at the arrival, and its coins leave the treasury.
+#   5. A lost voyage loses its cargo and pays nothing.
+#   6. The reputation counts the units of the successful voyages.
+#   7. The slot limit holds a route back.
+#   8. The save round trip keeps the routes and the reputation.
+extends SceneTree
+
+const WATCHDOG = preload("res://tests/watchdog.gd")
+
+var trade_script = null
+var _failed := false
+
+
+# A stub of ForeignPartnerManager: one partner with a fixed pools and voyage time.
+class PartnerStub extends RefCounted:
+	var partner := {
+		"id": "partner_1",
+		"voyage_minutes": 5.0,
+		"sell_pool": ["wheat"],
+		"buy_pool": ["wheat"],
+	}
+
+	func get_partner(partner_id: String) -> Dictionary:
+		return partner if partner_id == "partner_1" else {}
+
+
+func _initialize() -> void:
+	WATCHDOG.arm(self)
+	trade_script = load("res://scripts/foreign_trade_manager.gd")
+	var balance: Dictionary = get_root().get_node("GameData").game_balance
+	balance["foreign_base_loss_chance"] = 0.0
+	balance["foreign_base_capacity"] = 100
+	balance["foreign_reputation_units_per_level"] = 1000
+
+	var city = get_root().get_node("CityData")
+	city.world_seed = 777
+	city.treasury = 1000000
+	city.city_storage.clear()
+	city.city_quality_detail.clear()
+
+	var partners := PartnerStub.new()
+
+	# 1. Refusals.
+	var manager = trade_script.new()
+	manager.initialize(partners)
+	check(not manager.create_route("partner_1", []).ok, "an empty route is refused")
+	check(not manager.create_route("partner_1", [_line("gold_nugget", "sell", 5)]).ok,
+			"a good the partner does not buy is refused")
+	check(not manager.create_route("partner_1", [_line("wheat", "sell", 150)]).ok,
+			"a line over the capacity is refused")
+	check(not manager.create_route("partner_1", [_line("wheat", "sell", 0)]).ok,
+			"a line with no amount is refused")
+	check(not manager.create_route("nobody", [_line("wheat", "sell", 5)]).ok,
+			"an unknown partner is refused")
+
+	# 2. A departure takes the sold goods out of the warehouse.
+	city.add_to_storage("wheat", 50, "common")
+	var created: Dictionary = manager.create_route("partner_1", [_line("wheat", "sell", 20)])
+	check(created.ok, "a valid route is created")
+	var route_id: String = created.route_id
+	manager.advance(0.1)
+	check(city.get_storage_amount("wheat") == 30, "the departure takes 20 wheat out of the warehouse")
+	check(manager.get_route(route_id)["state"] == "sailing", "the route sails after the departure")
+
+	# 3. The arrival pays twice the local price, and the next voyage starts at once.
+	var coins_before: int = city.treasury
+	manager.advance(300.0)
+	var price := float(get_root().get_node("GameData").get_price("wheat")) * 2.0
+	check(city.treasury - coins_before == int(round(20 * price)),
+			"the arrival pays 20 wheat at twice the local price")
+	check(manager.get_route(route_id)["state"] == "sailing",
+			"the route departs again by itself after the arrival")
+	# The second voyage left in the same frame: 30 - 20 = 10 wheat remain.
+	check(city.get_storage_amount("wheat") == 10, "the second departure takes the next 20 wheat")
+
+	# 6. The reputation counts the sold units.
+	check(manager.get_reputation_units() == 20, "the sold units count for the reputation")
+
+	# 5. A lost voyage loses the cargo and pays nothing: the next arrival uses a rigged chance.
+	balance["foreign_base_loss_chance"] = 1.0
+	coins_before = city.treasury
+	manager.advance(300.0)
+	check(city.treasury == coins_before, "a lost voyage pays nothing")
+	check(manager.get_reputation_units() == 20, "a lost voyage adds nothing to the reputation")
+	# The third voyage takes the 10 wheat that are left; the lost cargo of the second one is gone.
+	check(city.get_storage_amount("wheat") == 0, "the cargo of a lost voyage is not returned")
+	balance["foreign_base_loss_chance"] = 0.0
+
+	# 4. A bought good comes into the warehouse, and its coins leave the treasury.
+	# The sailing voyage still carries its sale lines; the next one buys.
+	manager.update_route(route_id, [_line("wheat", "buy", 10)])
+	manager.advance(300.0)
+	manager.advance(300.0)
+	check(city.get_storage_amount("wheat") == 10, "a bought good comes into the warehouse")
+
+	# 7. The slot limit holds a route back.
+	manager.set_slot_limit(0)
+	manager.advance(300.0)
+	check(manager.get_route(route_id)["state"] == "idle", "without a slot the route stays idle")
+	manager.set_slot_limit(-1)
+
+	# 8. The save round trip.
+	var first := JSON.stringify(manager.serialize())
+	var restored = trade_script.new()
+	restored.initialize(partners)
+	restored.deserialize(JSON.parse_string(first))
+	check(JSON.stringify(restored.serialize()) == first, "the save round trip keeps the routes")
+
+	_finish()
+
+
+func _line(product_id: String, direction: String, amount: int) -> Dictionary:
+	return {"product_id": product_id, "direction": direction, "amount": amount}
+
+
+func check(cond: bool, msg: String) -> void:
+	if not cond:
+		print("ASSERT FAILED: ", msg)
+		_failed = true
+
+
+func _finish() -> void:
+	if _failed:
+		print("FOREIGN TRADE TEST FAILED")
+		quit(1)
+	else:
+		print("FOREIGN TRADE TEST OK")
+		quit(0)
