@@ -49,9 +49,10 @@ var _pinch_ended_msec: int = -PINCH_RELEASE_GRACE_MSEC
 # --- The long tap of the map ---
 # A finger has no hover: the emulated mouse of a single touch gives the map a click, but
 # nothing feeds the "wait on a hex" timer of the ordinary tooltip. A held finger therefore
-# starts its own timer from the raw touch and opens the same tooltip. It stays after the
-# finger is lifted — there is no cursor to keep a hover tooltip alive — and scrolling the
-# map keeps it on screen; a short tap, a pinch or a new hold dismisses or replaces it.
+# starts its own timer from the raw touch, selects the hex and opens the same tooltip. The
+# tooltip stays after the finger is lifted — there is no cursor to keep a hover tooltip
+# alive — and is anchored to the hex, so it follows the map when it is scrolled or zoomed;
+# a short tap, a pinch or a new hold dismisses or replaces it.
 const LONG_TAP_MOVE_TOLERANCE: float = 12.0
 const LONG_TAP_RELEASE_GRACE_MSEC: int = 250
 var _long_tap_index: int = -1
@@ -60,7 +61,7 @@ var _long_tap_elapsed: float = 0.0
 var _long_tap_shown: bool = false
 var _long_tap_ended_msec: int = -LONG_TAP_RELEASE_GRACE_MSEC
 var _touch_tooltip: bool = false
-var _touch_tooltip_pos: Vector2 = Vector2.ZERO
+var _touch_tooltip_hex = null
 var _touch_tooltip_before_gesture: bool = false
 var _touch_scrolled: bool = false
 
@@ -355,9 +356,14 @@ func handle_process(delta: float):
             _tooltip_visible_time += delta
             # A touch tooltip belongs to the finger, not to the emulated mouse. The mouse
             # stays at the point of the touch, but the next gesture can move it long before
-            # the player has read the tooltip; the anchor is kept from the moment of the hold.
-            var pointer_pos: Vector2 = _touch_tooltip_pos if _touch_tooltip \
-                    else main_map.get_viewport().get_mouse_position()
+            # the player has read the tooltip; the anchor is the hex itself, so the tooltip
+            # follows the map when it is scrolled or zoomed.
+            var pointer_pos: Vector2
+            if _touch_tooltip and _touch_tooltip_hex != null:
+                pointer_pos = main_map.local_to_screen(HexUtils.hex_center(
+                        _touch_tooltip_hex.row, _touch_tooltip_hex.col, main_map.HEX_RADIUS))
+            else:
+                pointer_pos = main_map.get_viewport().get_mouse_position()
             var tip_pos = pointer_pos + Vector2(15, 15)
             var vbox = hex_tooltip.get_node("TooltipVBox")
             var total_height = 0.0
@@ -613,8 +619,9 @@ func _process_long_tap(delta: float) -> void:
         return
     _long_tap_shown = true
     _touch_tooltip = true
-    _touch_tooltip_pos = _long_tap_pos
+    _touch_tooltip_hex = hex
     _hovered_hex = hex
+    main_map.select_hex(hex.row, hex.col)
     _hover_start_time = tooltip_delay
     _tooltip_visible = false
     _tooltip_visible_time = 0.0
@@ -842,6 +849,7 @@ func _is_mouse_over_messages(pos: Vector2) -> bool:
 
 func _hide_tooltip():
     _touch_tooltip = false
+    _touch_tooltip_hex = null
     _cancel_long_tap()
     hex_tooltip.visible = false
     _tooltip_visible = false

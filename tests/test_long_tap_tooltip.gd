@@ -47,14 +47,26 @@ func _run() -> void:
     check(main_map.tooltip_text_label.text != "", "the tooltip holds the text of the hex", state)
     check(ih._touch_tooltip, "the tooltip belongs to the touch, not to the mouse", state)
     check(main_map.hex_tooltip.position.distance_to(pos + Vector2(15, 15)) < 40.0,
-        "the tooltip is anchored at the finger", state)
+        "the tooltip is anchored at the hex", state)
+    check(main_map.control_panel.has_selection(), "a long tap selects the hex", state)
+    var selected = main_map.control_panel.get_selected_hex()
+    check(selected != null and selected.row == hex.row and selected.col == hex.col,
+        "the selected hex is the one under the finger", state)
 
     # There is no hover after the lift, so the tooltip must stay until a new gesture.
     _touch(ih, 0, pos, false)
     check(main_map.hex_tooltip.visible, "the tooltip stays after the finger is lifted", state)
     _mouse(ih, pos, false)
-    check(not main_map.control_panel.has_selection(),
-        "the emulated release of a long tap does not select the hex", state)
+    check(main_map.control_panel.has_selection(),
+        "the emulated release of a long tap does not change the selection", state)
+
+    # The tooltip is anchored to the hex: scrolling the map moves it together with the hex.
+    var tip_before: Vector2 = main_map.hex_tooltip.position
+    var shift := Vector2(50, 20)
+    ih._set_scroll_offset(main_map.scroll_offset + shift)
+    ih.handle_process(0.016)
+    check(main_map.hex_tooltip.position.distance_to(tip_before + shift) < 1.0,
+        "scrolling the map moves the tooltip with the hex", state)
 
     # Scrolling the map with a new finger keeps the tooltip on screen.
     _touch(ih, 0, pos + Vector2(60, 0), true)
