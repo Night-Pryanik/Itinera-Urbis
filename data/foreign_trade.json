@@ -1,0 +1,23 @@
+{
+  // Numbers of foreign trade (see docs/foreign_trade_design.md). The partners themselves
+  // are not stored here: they are generated at the start of a new game from the world seed.
+  "foreign_trade_balance": {
+    // The number of foreign partners in a new game; the player picks it in the new-game settings.
+    "partners": { "default": 6, "min": 4, "max": 12 },
+
+    // The buy price of a partner against the local price: a partner buys at this multiple.
+    "buy_price_multiplier": 2.0,
+
+    // The round trip of a voyage, in minutes; the distance of a partner places it in this range.
+    "voyage_minutes": { "min": 5, "max": 10 },
+
+    // The cargo of the first vessel (the galley), in units per voyage.
+    "base_capacity": 100,
+
+    // The chance that a voyage is lost. Only the cargo is lost, the route goes on.
+    "base_loss_chance": 0.2,
+
+    // The units of goods sold to partners for one level of reputation.
+    "reputation_units_per_level": 1000
+  }
+}

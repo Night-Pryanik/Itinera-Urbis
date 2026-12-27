@@ -6584,6 +6584,10 @@ msgid "The [ref:professions:lawkeeper|lawkeeper] settles disputes and enforces r
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "The [ref:professions:trader|traders] of the [ref:buildings:market|market] take the goods of the city to partners beyond the map and bring back the goods those partners sell."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "The builders' craft: a staffed yard raises the city's buildings — the faster, the better the yard is supplied — and keeps the city's buildings in repair."
 msgstr ""
 
@@ -7193,6 +7197,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Flour (with draft animals)"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Foreign Market Trade"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -12732,6 +12740,10 @@ msgid "The tough grain of the northern bread."
 msgstr ""
 
 msgctxt "resources.description"
+msgid "The trade the [ref:professions:trader|traders] of the [ref:buildings:market|market] work with the partners beyond the map, a virtual yield of the market."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "The trade the traders work on the city's market, a virtual yield of the market."
 msgstr ""
 
@@ -13785,6 +13797,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Foraged Food"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Foreign Market Trade"
 msgstr ""
 
 msgctxt "resources.name"
@@ -17265,6 +17281,10 @@ msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Allows sea trade with coastal towns through harbors without a road"
+msgstr ""
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Allows traders in the market to run voyages to foreign partners beyond the map."
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"

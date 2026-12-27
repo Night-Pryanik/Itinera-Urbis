@@ -6582,6 +6582,10 @@ msgid "The [ref:professions:lawkeeper|lawkeeper] settles disputes and enforces r
 msgstr "[ref:professions:lawkeeper] разрешает споры и следит за исполнением решений суда, поддерживая правопорядок."
 
 msgctxt "crafts.description"
+msgid "The [ref:professions:trader|traders] of the [ref:buildings:market|market] take the goods of the city to partners beyond the map and bring back the goods those partners sell."
+msgstr "[ref:professions:trader|Торговцы] [ref:buildings:market|рынка] везут товары города к партнёрам за пределами карты и привозят товары, которые продают эти партнёры."
+
+msgctxt "crafts.description"
 msgid "The builders' craft: a staffed yard raises the city's buildings — the faster, the better the yard is supplied — and keeps the city's buildings in repair."
 msgstr "Работа строителей: укомплектованный двор возводит здания города — тем быстрее, чем лучше двор снабжён, — и поддерживает городские здания в исправности."
 
@@ -7192,6 +7196,10 @@ msgstr "Мука (с помощью ветряной мельницы)"
 msgctxt "crafts.name"
 msgid "Flour (with draft animals)"
 msgstr "Мука (с помощью тягловых животных)"
+
+msgctxt "crafts.name"
+msgid "Foreign Market Trade"
+msgstr "Торговля на внешнем рынке"
 
 msgctxt "crafts.name"
 msgid "Fragrant Spirit"
@@ -12730,6 +12738,10 @@ msgid "The tough grain of the northern bread."
 msgstr "Крепкое зерно северного хлеба."
 
 msgctxt "resources.description"
+msgid "The trade the [ref:professions:trader|traders] of the [ref:buildings:market|market] work with the partners beyond the map, a virtual yield of the market."
+msgstr "Торговля, которую ведут с партнёрами за пределами карты [ref:professions:trader|торговцы] [ref:buildings:market|рынка], — виртуальный выход рынка."
+
+msgctxt "resources.description"
 msgid "The trade the traders work on the city's market, a virtual yield of the market."
 msgstr "Торговля, которую торговцы ведут на рынке города, — виртуальный выход рынка."
 
@@ -13784,6 +13796,10 @@ msgstr "Корм"
 msgctxt "resources.name"
 msgid "Foraged Food"
 msgstr "Дикоросы"
+
+msgctxt "resources.name"
+msgid "Foreign Market Trade"
+msgstr "Торговля на внешнем рынке"
 
 msgctxt "resources.name"
 msgid "Fragrant Spirit"
@@ -17264,6 +17280,10 @@ msgstr "Даёт возможность разведчикам исследов�
 msgctxt "technologies.unlock_effects.name"
 msgid "Allows sea trade with coastal towns through harbors without a road"
 msgstr "Позволяет торговать по морю с прибрежными городками через пристани без дороги"
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Allows traders in the market to run voyages to foreign partners beyond the map."
+msgstr "Позволяет торговцам рынка совершать рейсы к внешним партнёрам за пределами карты."
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Allows you to build improvements on explored resource hexes outside the Region."

@@ -38,6 +38,15 @@
       "virtual": true
     },
     {
+      "id": "foreign_market_trade",
+      "name": "Foreign Market Trade",
+      "description": "The trade the [ref:professions:trader|traders] of the [ref:buildings:market|market] work with the partners beyond the map, a virtual yield of the market.",
+      "type": "product",
+      "category": "other",
+      "unlock_tech": "long_distance_trade",
+      "virtual": true
+    },
+    {
       // Seigniorage — a virtual yield of the Mint. It is not a good and it never
       // enters the warehouse: the Mint melts metal into coins, and the difference
       // between the face value of the struck coins and the metal spent on them is

@@ -50,6 +50,17 @@
       "description": "The traders keep the market and raise the price the domestic market pays for the city's goods."
     },
     {
+      "id": "foreign_market_trade",
+      "name": "Foreign Market Trade",
+      "produced_in": [ "market" ],
+      "resources": {  },
+      "result": {  },
+      "display_result": { "foreign_market_trade": 10 },
+      "time": 5.0,
+      "unlock_tech": "long_distance_trade",
+      "description": "The [ref:professions:trader|traders] of the [ref:buildings:market|market] take the goods of the city to partners beyond the map and bring back the goods those partners sell."
+    },
+    {
       // The builders are a non-producing profession: the yard has no output in the warehouse.
       // Its virtual yield is the labour that raises the city's buildings — one unit is
       // BUILDER_LABOR_PER_UNIT work/sec (see CityData.do_tick) — and the same work also
