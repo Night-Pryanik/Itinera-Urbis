@@ -274,7 +274,6 @@ func _initialize_map():
     # that no town ring holds (see foreign_partner_manager.gd).
     foreign_partner_manager.generate(tile_data, town_manager.towns, CityData.world_partner_count,
             CityData.world_seed, CityData.current_era_index)
-    foreign_trade_manager.initialize(foreign_partner_manager)
 
     # The mirrors town_hexes / town_influence_hexes are built ONLY AFTER generate_towns:
     # town_manager calls compute_all_town_influences at the end of generate_towns, and only
