@@ -11,6 +11,7 @@
 set -euo pipefail
 
 RELEASE_TAG="dev"
+RELEASE_API="repos/${GITHUB_REPOSITORY}/releases/tags/${RELEASE_TAG}"
 STATS_BRANCH="dev-stats"
 STATS_FILE="stats.json"
 STATS_API="repos/${GITHUB_REPOSITORY}/contents/${STATS_FILE}"
@@ -26,12 +27,15 @@ NAME="${ASSET_NAMES[$PLATFORM]:?unknown platform: $PLATFORM}"
 KNOWN_NAMES=$(printf '%s\n' "${ASSET_NAMES[@]}" | jq -R . | jq -s -c .)
 
 # `downloads` is the total of every asset ever published. `asset_id` and
-# `asset_count` record the asset that is currently in the release and how much
-# of its download_count is already included in `downloads`. Keeping that pair
-# makes the accounting idempotent: if a run is cancelled after this file is
-# written but before the asset is replaced, the next run sees a different
-# asset id and adds the new asset's count from scratch instead of counting the
-# old asset's downloads twice.
+# `asset_count` tie that total to one concrete asset: the asset whose
+# download_count was already folded into `downloads` up to `asset_count`.
+# The state is written in two steps around the replacement, so an interrupted
+# run resumes without losing or double-counting downloads: first the outgoing
+# asset's count is recorded while the asset is still in the release, then,
+# after the upload, the state is pointed at the new asset with a zero base.
+# A run that dies after the upload but before the second write leaves an asset
+# id in the state that no longer exists; the next run then starts from the
+# already accumulated total plus the new asset's full count.
 DEFAULT_STATS='{"windows":{"downloads":0,"asset_id":0,"asset_count":0,"build":0,"updated_at":""},"android":{"downloads":0,"asset_id":0,"asset_count":0,"build":0,"updated_at":""}}'
 
 # Sets STATS (contents of stats.json) and ASSETS (the release's assets array).
@@ -69,7 +73,7 @@ ensure_stats_branch() {
 }
 
 ensure_release() {
-  if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+  if ! gh api "$RELEASE_API" >/dev/null 2>&1; then
     gh release create "$RELEASE_TAG" \
       --target "$GITHUB_SHA" \
       --title "Dev build" \
@@ -78,8 +82,11 @@ ensure_release() {
   fi
 }
 
+# Assets come from the REST API: gh's --json output has a string `id` and a
+# camelCase `downloadCount`, while the state keys off the numeric asset id and
+# `download_count` as documented for the API.
 refresh_assets() {
-  ASSETS=$(gh release view "$RELEASE_TAG" --json assets --jq '.assets')
+  ASSETS=$(gh api "$RELEASE_API" | jq -c '.assets')
 }
 
 # Deletes assets outside the two fixed names, so leftovers from the old
@@ -108,14 +115,33 @@ total_downloads() {
   ' <<<"$STATS"
 }
 
+# Live asset of a platform as "<id> <download_count>", "0 0" when absent.
+live_asset() {
+  jq -rn --arg name "${ASSET_NAMES[$1]}" --argjson assets "$ASSETS" '
+    ([$assets[] | select(.name == $name)][0] // {}) | "\(.id // 0) \(.download_count // 0)"
+  '
+}
+
 ensure_stats_branch
 ensure_release
 
 STATS=$(load_stats)
 refresh_assets
+read -r CURRENT_ID CURRENT_COUNT < <(live_asset "$PLATFORM")
 
 # Downloads of the outgoing asset, counted before the replacement resets them.
 TOTAL=$(total_downloads "$PLATFORM")
+
+# First write: fold the outgoing asset's count into the total while the asset
+# is still in the release. An interruption after this point resumes from the
+# recorded count instead of losing the asset's downloads.
+STATS=$(jq --arg p "$PLATFORM" --argjson total "$TOTAL" \
+  --argjson id "$CURRENT_ID" --argjson count "$CURRENT_COUNT" '
+  .[$p].downloads = $total
+  | .[$p].asset_id = $id
+  | .[$p].asset_count = $count
+' <<<"$STATS")
+save_stats "$STATS"
 
 # The asset name is the uploaded file's basename, so stage a copy under the
 # fixed name next to the built file.
@@ -128,10 +154,10 @@ NEW_ID=$(jq -r --arg n "$NAME" '([.[] | select(.name == $n)][0] // {}) | .id // 
 prune_assets
 NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 
-STATS=$(jq --arg p "$PLATFORM" --argjson total "$TOTAL" --argjson id "$NEW_ID" \
+# Second write: the state moves to the new asset, whose count starts from zero.
+STATS=$(jq --arg p "$PLATFORM" --argjson id "$NEW_ID" \
   --argjson build "$GITHUB_RUN_NUMBER" --arg now "$NOW" '
-  .[$p].downloads = $total
-  | .[$p].asset_id = $id
+  .[$p].asset_id = $id
   | .[$p].asset_count = 0
   | .[$p].build = $build
   | .[$p].updated_at = $now
