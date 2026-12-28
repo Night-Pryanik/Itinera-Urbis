@@ -53,6 +53,8 @@ func _initialize() -> void:
 	# 1. Refusals.
 	var manager = trade_script.new()
 	manager.initialize(partners)
+	var reports: Array = []
+	manager.voyage_settled.connect(func(report: Dictionary): reports.append(report))
 	check(not manager.create_route("partner_1", [_line("wheat", "sell", 5)]).ok,
 			"no route without a trader's slot")
 	manager.set_slot_limit(1)
@@ -86,7 +88,9 @@ func _initialize() -> void:
 	# The second voyage left in the same frame: 30 - 20 = 10 wheat remain.
 	check(city.get_storage_amount("wheat") == 10, "the second departure takes the next 20 wheat")
 
-	# 6. The reputation counts the sold units.
+	# 6. The reputation counts the sold units, and a sale is reported with its revenue.
+	check(not reports.is_empty() and not bool(reports[0]["lost"]) and int(reports[0]["revenue"]) > 0,
+			"a sale is reported with its revenue")
 	check(manager.get_reputation_units() == 20, "the sold units count for the reputation")
 
 	# 5. A lost voyage loses the cargo and pays nothing: the next arrival uses a rigged chance.
@@ -95,6 +99,7 @@ func _initialize() -> void:
 	manager.advance(300.0)
 	check(city.treasury == coins_before, "a lost voyage pays nothing")
 	check(manager.get_reputation_units() == 20, "a lost voyage adds nothing to the reputation")
+	check(not reports.is_empty() and bool(reports[-1]["lost"]), "a lost voyage reports the loss")
 	# The third voyage takes the 10 wheat that are left; the lost cargo of the second one is gone.
 	check(city.get_storage_amount("wheat") == 0, "the cargo of a lost voyage is not returned")
 	balance["foreign_base_loss_chance"] = 0.0

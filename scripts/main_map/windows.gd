@@ -546,3 +546,53 @@ func _on_expansion_mode_changed(_active: bool):
     # Toggling the mode drops current_chunk without emitting chunk_hovered.
     highlight_layer.queue_redraw()
     map_renderer.queue_redraw()
+
+
+# --- The foreign routes (see foreign_trade_manager.gd and docs/foreign_trade_design.md) ----------
+# The "Trade deals" column reads the routes, lists the partners and sets a route up through these
+# functions: the column does not know the managers. The HUD reports a settled voyage.
+
+func get_foreign_routes() -> Array:
+    if foreign_trade_manager == null:
+        return []
+    return foreign_trade_manager.get_route_views()
+
+
+# The partners to set a route up with: the id, the name and the goods each side trades.
+func get_foreign_partner_options() -> Array:
+    var result: Array = []
+    if foreign_partner_manager == null:
+        return result
+    for partner in foreign_partner_manager.get_partners():
+        result.append({
+            "id": str(partner.get("id", "")),
+            "name": str(partner.get("name", "")),
+            "sell_pool": partner.get("sell_pool", []),
+            "buy_pool": partner.get("buy_pool", []),
+        })
+    return result
+
+
+# Sets up a route with one good (a route of one line; more lines are a later step of the design).
+# Returns {ok, message, route_id} from the manager.
+func create_foreign_route(partner_id: String, product_id: String, direction: String,
+        amount: int) -> Dictionary:
+    if foreign_trade_manager == null:
+        return {"ok": false, "message": "", "route_id": ""}
+    var line := {"product_id": product_id, "direction": direction, "amount": amount}
+    return foreign_trade_manager.create_route(partner_id, [line])
+
+
+func remove_foreign_route(route_id: String) -> void:
+    if foreign_trade_manager != null:
+        foreign_trade_manager.remove_route(route_id)
+
+
+func _on_foreign_voyage_settled(report: Dictionary) -> void:
+    var partner_name := str(report.get("partner_name", ""))
+    if bool(report.get("lost", false)):
+        hud.show_message(tr("The vessel to %s was lost at sea: its cargo is gone.") % partner_name,
+                GameData.HUD_MESSAGE_IMPORTANT)
+        return
+    var text := tr("The vessel from %s is back: sold for %d coins, bought for %d coins.")
+    hud.show_message(text % [partner_name, int(report.get("revenue", 0)), int(report.get("cost", 0))])

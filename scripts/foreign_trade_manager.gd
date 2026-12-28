@@ -21,6 +21,11 @@
 class_name ForeignTradeManager
 extends RefCounted
 
+# Emitted when a voyage arrives and has something to report: a loss, a sale or a purchase.
+# The report: {route_id, partner_name, lost, sold {product: units}, bought {product: units},
+# revenue (coins in), cost (coins out)}.
+signal voyage_settled(report: Dictionary)
+
 const DIRECTION_SELL := "sell"
 const DIRECTION_BUY := "buy"
 const STATE_IDLE := "idle"
@@ -208,9 +213,20 @@ func _arrive(route: Dictionary) -> void:
 	route["voyages_done"] = voyage_number + 1
 	var cargo: Dictionary = route["cargo"]
 	route["cargo"] = {}
-	if _roll_loss(str(route["id"]), voyage_number):
-		return
 	var partner: Dictionary = _partners.get_partner(str(route["partner_id"]))
+	var report := {
+		"route_id": str(route["id"]),
+		"partner_name": str(partner.get("name", "")),
+		"lost": false,
+		"sold": {},
+		"bought": {},
+		"revenue": 0,
+		"cost": 0,
+	}
+	if _roll_loss(str(route["id"]), voyage_number):
+		report["lost"] = true
+		voyage_settled.emit(report)
+		return
 	var units := 0
 	var lines: Array = route.get("sailing_lines", [])
 	# The sale comes first, so the coins it brings can pay for the purchases of the same voyage.
@@ -221,7 +237,10 @@ func _arrive(route: Dictionary) -> void:
 		var sold := int(cargo.get(product_id, 0))
 		if sold <= 0 or not _partner_buys(partner, product_id):
 			continue
-		_city_data().add_treasury(int(round(sold * _partner_buy_price(product_id))))
+		var revenue := int(round(sold * _partner_buy_price(product_id)))
+		_city_data().add_treasury(revenue)
+		report["sold"][product_id] = sold
+		report["revenue"] = int(report["revenue"]) + revenue
 		units += sold
 	for line in lines:
 		if str(line["direction"]) != DIRECTION_BUY:
@@ -234,8 +253,52 @@ func _arrive(route: Dictionary) -> void:
 		if not _city_data().spend_treasury(cost):
 			continue
 		_city_data().add_to_storage(product_id, amount, "common")
+		report["bought"][product_id] = amount
+		report["cost"] = int(report["cost"]) + cost
 		units += amount
 	_reputation_units += units
+	if not report["sold"].is_empty() or not report["bought"].is_empty():
+		voyage_settled.emit(report)
+
+
+# The routes as the interface shows them: one dictionary per route, in the shape of a deal row.
+# progress is the share of the voyage at sea (0 when the route is in port), remaining the seconds
+# left of it. summary is the goods of the route as a line of text.
+func get_route_views() -> Array:
+	var views: Array = []
+	for route in _routes:
+		var partner: Dictionary = {}
+		if _partners != null:
+			partner = _partners.get_partner(str(route["partner_id"]))
+		var sailing := str(route["state"]) == STATE_SAILING
+		var duration := float(route["duration"])
+		var progress := 0.0
+		var remaining := 0.0
+		if sailing and duration > 0.0:
+			progress = clampf(float(route["elapsed"]) / duration, 0.0, 1.0)
+			remaining = maxf(0.0, duration - float(route["elapsed"]))
+		views.append({
+			"kind": "route",
+			"id": str(route["id"]),
+			"name": str(partner.get("name", "")),
+			"type": "route",
+			"price": 0,
+			"state": str(route["state"]),
+			"progress": progress,
+			"remaining": remaining,
+			"retiring": bool(route.get("retiring", false)),
+			"summary": _lines_summary(route["lines"]),
+		})
+	return views
+
+
+func _lines_summary(lines: Array) -> String:
+	var parts: Array = []
+	for line in lines:
+		var verb := tr("Sell") if str(line["direction"]) == DIRECTION_SELL else tr("Buy")
+		var good := str(_game_data().get_product_name(str(line["product_id"])))
+		parts.append("%s %d %s" % [verb, int(line["amount"]), good])
+	return ", ".join(PackedStringArray(parts))
 
 
 func _has_slot(index: int) -> bool:

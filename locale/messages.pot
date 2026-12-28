@@ -519,6 +519,9 @@ msgstr ""
 msgid "A road to this hex is already under construction"
 msgstr ""
 
+msgid "A route to a partner beyond the map. It needs a trader on the foreign trade recipe in the market."
+msgstr ""
+
 msgid "A specialization of the city"
 msgstr ""
 
@@ -649,6 +652,9 @@ msgid "At most one building of this type per city"
 msgstr ""
 
 msgid "At most one building per %d residents"
+msgstr ""
+
+msgid "At sea, %s left"
 msgstr ""
 
 msgid "Audio"
@@ -793,6 +799,12 @@ msgid "Built instantly: %s"
 msgstr ""
 
 msgid "Built: %s"
+msgstr ""
+
+msgid "Buy"
+msgstr ""
+
+msgid "Buy from the partner"
 msgstr ""
 
 msgid "Buyers of the resource:"
@@ -2151,6 +2163,9 @@ msgstr ""
 msgid "New era! City borders expanded. Influence ring: %d×%d"
 msgstr ""
 
+msgid "New foreign route"
+msgstr ""
+
 msgid "New game"
 msgstr ""
 
@@ -2622,6 +2637,9 @@ msgstr ""
 msgid "Reading save..."
 msgstr ""
 
+msgid "Ready to sail"
+msgstr ""
+
 msgid "Really exit the game?\nUnsaved progress will be lost."
 msgstr ""
 
@@ -2629,6 +2647,9 @@ msgid "Really return to the main menu?\nUnsaved progress will be lost."
 msgstr ""
 
 msgid "Rebuild this improvement into its improved version"
+msgstr ""
+
+msgid "Recall"
 msgstr ""
 
 msgid "Recall the scouts. No hex will be surveyed, paid coins will be refunded"
@@ -2668,6 +2689,9 @@ msgid "Regenerate"
 msgstr ""
 
 msgid "Remove \"%s\" from the queue. It has not started yet and nothing has been spent"
+msgstr ""
+
+msgid "Remove the route. Its goods go back into the warehouse."
 msgstr ""
 
 msgid "Remove the worker from the improvement"
@@ -2985,6 +3009,12 @@ msgstr ""
 msgid "Selective breeding has improved the quality of %s!"
 msgstr ""
 
+msgid "Sell"
+msgstr ""
+
+msgid "Sell to the partner"
+msgstr ""
+
 msgid "Sell to towns"
 msgstr ""
 
@@ -3103,6 +3133,9 @@ msgid "Start operation (%s)"
 msgstr ""
 
 msgid "Start the game paused"
+msgstr ""
+
+msgid "Start the route"
 msgstr ""
 
 msgid "Starting the game"
@@ -3492,6 +3525,15 @@ msgstr ""
 msgid "The towns know what the city is good at."
 msgstr ""
 
+msgid "The trader has left: the route closes after the voyage"
+msgstr ""
+
+msgid "The vessel from %s is back: sold for %d coins, bought for %d coins."
+msgstr ""
+
+msgid "The vessel to %s was lost at sea: its cargo is gone."
+msgstr ""
+
 msgid "The widest coastal strip, in hexes."
 msgstr ""
 
@@ -3586,6 +3628,9 @@ msgid "This is the city itself"
 msgstr ""
 
 msgid "This mod is required by \"%s\"."
+msgstr ""
+
+msgid "This partner trades no goods in this direction."
 msgstr ""
 
 msgid "This spring is already connected to the city"

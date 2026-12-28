@@ -516,6 +516,9 @@ msgstr "К гексу уже проложена дорога"
 msgid "A road to this hex is already under construction"
 msgstr "Дорога до этого гекса уже строится"
 
+msgid "A route to a partner beyond the map. It needs a trader on the foreign trade recipe in the market."
+msgstr "Маршрут к партнёру за пределами карты. Нужен торговец на рецепте внешней торговли на рынке."
+
 msgid "A specialization of the city"
 msgstr "Специализация города"
 
@@ -647,6 +650,9 @@ msgstr "Не более одного здания этого типа в гор�
 
 msgid "At most one building per %d residents"
 msgstr "Не более одного здания на %d жителей"
+
+msgid "At sea, %s left"
+msgstr "В море, осталось %s"
 
 msgid "Audio"
 msgstr "Аудио"
@@ -791,6 +797,12 @@ msgstr "Построено мгновенно: %s"
 
 msgid "Built: %s"
 msgstr "Построено: %s"
+
+msgid "Buy"
+msgstr "Купить"
+
+msgid "Buy from the partner"
+msgstr "Купить у партнёра"
 
 msgid "Buyers of the resource:"
 msgstr "Покупают ресурс:"
@@ -2148,6 +2160,9 @@ msgstr "Новая эпоха"
 msgid "New era! City borders expanded. Influence ring: %d×%d"
 msgstr "Новая эпоха! Границы города расширены. Кольцо влияния: %d×%d"
 
+msgid "New foreign route"
+msgstr "Новый внешний маршрут"
+
 msgid "New game"
 msgstr "Новая игра"
 
@@ -2619,6 +2634,9 @@ msgstr "Достигнуто"
 msgid "Reading save..."
 msgstr "Чтение сохранения..."
 
+msgid "Ready to sail"
+msgstr "Готов к отплытию"
+
 msgid "Really exit the game?\nUnsaved progress will be lost."
 msgstr "Действительно выйти из игры?\nНесохранённый прогресс будет потерян."
 
@@ -2627,6 +2645,9 @@ msgstr "Действительно выйти в главное меню?\nНе�
 
 msgid "Rebuild this improvement into its improved version"
 msgstr "Перестроить это улучшение в его улучшенную версию"
+
+msgid "Recall"
+msgstr "Отозвать"
 
 msgid "Recall the scouts. No hex will be surveyed, paid coins will be refunded"
 msgstr "Отозвать разведчиков. Обследован не будет ни один гекс, оплаченные монеты вернутся"
@@ -2666,6 +2687,9 @@ msgstr "Перегенерировать"
 
 msgid "Remove \"%s\" from the queue. It has not started yet and nothing has been spent"
 msgstr "Убрать «%s» из очереди. Действие ещё не началось, затрат не было"
+
+msgid "Remove the route. Its goods go back into the warehouse."
+msgstr "Удалить маршрут. Товары вернутся на склад."
 
 msgid "Remove the worker from the improvement"
 msgstr "Снять рабочего с улучшения"
@@ -2982,6 +3006,12 @@ msgstr "Выберите технологию для изучения"
 msgid "Selective breeding has improved the quality of %s!"
 msgstr "Качество %s улучшилось благодаря селекции!"
 
+msgid "Sell"
+msgstr "Продать"
+
+msgid "Sell to the partner"
+msgstr "Продать партнёру"
+
 msgid "Sell to towns"
 msgstr "Продать городкам"
 
@@ -3101,6 +3131,9 @@ msgstr "Запустить работу (%s)"
 
 msgid "Start the game paused"
 msgstr "Начинать игру на паузе"
+
+msgid "Start the route"
+msgstr "Запустить маршрут"
 
 msgid "Starting the game"
 msgstr "Начало игры"
@@ -3489,6 +3522,15 @@ msgstr "Городок платит на %s больше за %s"
 msgid "The towns know what the city is good at."
 msgstr "Городки знают, чем славен город."
 
+msgid "The trader has left: the route closes after the voyage"
+msgstr "Торговец ушёл: маршрут закроется после рейса"
+
+msgid "The vessel from %s is back: sold for %d coins, bought for %d coins."
+msgstr "Судно из %s вернулось: продано на %d монет, куплено на %d монет."
+
+msgid "The vessel to %s was lost at sea: its cargo is gone."
+msgstr "Судно к %s пропало в море: груз потерян."
+
 msgid "The widest coastal strip, in hexes."
 msgstr "Самая широкая полоса берега, в гексах."
 
@@ -3584,6 +3626,9 @@ msgstr "Это сам город"
 
 msgid "This mod is required by \"%s\"."
 msgstr "Эта модификация требуется для «%s»."
+
+msgid "This partner trades no goods in this direction."
+msgstr "Этот партнёр не торгует товарами в этом направлении."
 
 msgid "This spring is already connected to the city"
 msgstr "Этот источник уже соединён с городом"

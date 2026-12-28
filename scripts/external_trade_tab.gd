@@ -75,6 +75,8 @@ const DEAL_TYPE_SELL := "sell"
 # rows apart (see _deal_key).
 const KIND_CONTRACT := "contract"
 const KIND_DELIVERY := "delivery"
+# A foreign route (see foreign_trade_manager.gd): the row of a voyage to a partner beyond the map.
+const KIND_ROUTE := "route"
 
 # The icons of the column. The icons are taken from the common registry IconRegistry (autoload):
 # the index of the file names and the cache of the textures there are common for the whole
@@ -191,6 +193,17 @@ var _delivery_amount_labels: Dictionary = {}
 # The delivery the unfolded confirmation would cancel (a copy of its row). It is empty while no
 # confirmation is unfolded.
 var _delivery_confirm_deal: Dictionary = {}
+
+# The form that sets a foreign route up. It lives outside the list, so a rebuild of the rows does
+# not reset what the player has typed into it.
+var _route_button: Button = null
+var _route_form: PanelContainer = null
+var _route_partner_option: OptionButton = null
+var _route_direction_option: OptionButton = null
+var _route_product_option: OptionButton = null
+var _route_amount_edit: LineEdit = null
+var _route_error_label: Label = null
+var _route_partners: Array = []
 
 func setup(panel: Control, helpers: Node) -> void:
     external_panel = panel
@@ -401,6 +414,8 @@ func _collect_deals() -> Array:
         deals.append_array(main_map.get_town_contracts())
     if main_map.has_method("get_town_deliveries"):
         deals.append_array(main_map.get_town_deliveries())
+    if main_map.has_method("get_foreign_routes"):
+        deals.append_array(main_map.get_foreign_routes())
     return deals
 
 # The signature of the deals list: everything a row shows plus the sorting in force. Any change
@@ -417,6 +432,10 @@ func _collect_deals() -> Array:
 func _deals_signature_of(deals: Array) -> String:
     var parts: Array = [deals_sort_key, "1" if deals_descending else "0"]
     for deal in deals:
+        if _deal_kind(deal) == KIND_ROUTE:
+            parts.append("route|%s|%s|%d|%s" % [str(deal.get("id", "")), str(deal.get("state", "")),
+                    int(float(deal.get("progress", 0.0)) * 20.0), str(deal.get("retiring", false))])
+            continue
         var is_delivery := _deal_kind(deal) == KIND_DELIVERY
         parts.append("%s|%s|%s|%s|%s|%d|%d|%d|%.2f" % [
             _deal_kind(deal), str(deal.get("product_id", "")), str(deal.get("town_id", "")),
@@ -427,6 +446,7 @@ func _deals_signature_of(deals: Array) -> String:
     return ";".join(PackedStringArray(parts))
 
 func _refresh_deals() -> void:
+    _ensure_route_form()
     var deals: Array = _sorted_deals(_collect_deals())
     # The numbers of the delivery rows are brought up to date BEFORE the signature is compared:
     # they are not a part of it (see _deals_signature_of), so a delivery that is simply shipping
@@ -483,6 +503,8 @@ func _build_deal_panel(deal: Dictionary) -> PanelContainer:
 func _build_deal_row(deal: Dictionary) -> HBoxContainer:
     if _deal_kind(deal) == KIND_DELIVERY:
         return _build_delivery_row(deal)
+    if _deal_kind(deal) == KIND_ROUTE:
+        return _build_route_row(deal)
     var row := HBoxContainer.new()
     row.add_theme_constant_override("separation", 6)
     row.custom_minimum_size = Vector2(0, ROW_HEIGHT)
@@ -1097,6 +1119,150 @@ func _report_deal_result(result) -> void:
 # two decimals otherwise (the delay is length × transit_time_per_hex, so fractions
 # are the norm). Both formats reuse the msgids the rest of the interface already
 # shows times with.
+# The row of a foreign route: the partner, the goods, the state of the voyage with its progress
+# bar, and the action that removes the route. The goods not yet loaded and the cargo on board go
+# back into the warehouse: nothing is lost by the removal itself.
+func _build_route_row(deal: Dictionary) -> HBoxContainer:
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 6)
+    row.custom_minimum_size = Vector2(0, ROW_HEIGHT)
+    var name_label := Label.new()
+    name_label.text = str(deal.get("name", ""))
+    name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    name_label.tooltip_text = str(deal.get("summary", ""))
+    row.add_child(name_label)
+    var state := str(deal.get("state", ""))
+    var status := Label.new()
+    if bool(deal.get("retiring", false)):
+        status.text = tr("The trader has left: the route closes after the voyage")
+    elif state == "sailing":
+        status.text = tr("At sea, %s left") % _format_delay(float(deal.get("remaining", 0.0)))
+    else:
+        status.text = tr("Ready to sail")
+    row.add_child(status)
+    if state == "sailing":
+        var bar := ProgressBar.new()
+        bar.min_value = 0.0
+        bar.max_value = 100.0
+        bar.value = float(deal.get("progress", 0.0)) * 100.0
+        bar.show_percentage = false
+        bar.custom_minimum_size = Vector2(90, 12)
+        bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+        row.add_child(bar)
+    var recall := Button.new()
+    recall.text = tr("Recall")
+    recall.tooltip_text = tr("Remove the route. Its goods go back into the warehouse.")
+    recall.pressed.connect(_on_route_recall_pressed.bind(str(deal.get("id", ""))))
+    row.add_child(recall)
+    return row
+
+
+func _on_route_recall_pressed(route_id: String) -> void:
+    if main_map == null or not main_map.has_method("remove_foreign_route"):
+        return
+    main_map.remove_foreign_route(route_id)
+    _deals_signature = ""
+    _refresh_deals()
+
+
+# The button that opens the form, and the form itself: both sit at the top of the section, above
+# the sorting. They are built once; the form is filled from the partners when it opens.
+func _ensure_route_form() -> void:
+    if _route_button != null or deals_section == null:
+        return
+    _route_button = Button.new()
+    _route_button.text = tr("New foreign route")
+    _route_button.tooltip_text = tr("A route to a partner beyond the map. It needs a trader on the foreign trade recipe in the market.")
+    _route_button.pressed.connect(_on_route_button_pressed)
+    deals_section.add_child(_route_button)
+    deals_section.move_child(_route_button, 0)
+
+    _route_form = PanelContainer.new()
+    _route_form.visible = false
+    var box := VBoxContainer.new()
+    _route_form.add_child(box)
+    var controls := HBoxContainer.new()
+    box.add_child(controls)
+    _route_partner_option = OptionButton.new()
+    _route_partner_option.item_selected.connect(func(_index: int): _rebuild_route_products())
+    controls.add_child(_route_partner_option)
+    _route_direction_option = OptionButton.new()
+    _route_direction_option.add_item(tr("Sell to the partner"), 0)
+    _route_direction_option.add_item(tr("Buy from the partner"), 1)
+    _route_direction_option.item_selected.connect(func(_index: int): _rebuild_route_products())
+    controls.add_child(_route_direction_option)
+    _route_product_option = OptionButton.new()
+    controls.add_child(_route_product_option)
+    _route_amount_edit = LineEdit.new()
+    _route_amount_edit.text = "10"
+    _route_amount_edit.max_length = 3
+    _route_amount_edit.custom_minimum_size = Vector2(60, 0)
+    controls.add_child(_route_amount_edit)
+    var start := Button.new()
+    start.text = tr("Start the route")
+    start.pressed.connect(_on_route_start_pressed)
+    controls.add_child(start)
+    _route_error_label = Label.new()
+    _route_error_label.add_theme_color_override("font_color", Color(0.85, 0.3, 0.25))
+    box.add_child(_route_error_label)
+    deals_section.add_child(_route_form)
+    deals_section.move_child(_route_form, 1)
+
+
+func _on_route_button_pressed() -> void:
+    _route_form.visible = not _route_form.visible
+    _route_error_label.text = ""
+    if _route_form.visible:
+        _reload_route_partners()
+
+
+func _reload_route_partners() -> void:
+    _route_partners = []
+    if main_map != null and main_map.has_method("get_foreign_partner_options"):
+        _route_partners = main_map.get_foreign_partner_options()
+    _route_partner_option.clear()
+    for index in range(_route_partners.size()):
+        _route_partner_option.add_item(str(_route_partners[index]["name"]), index)
+    _rebuild_route_products()
+
+
+# The goods of the form: a partner buys what the city sells and sells what the city buys.
+func _rebuild_route_products() -> void:
+    _route_product_option.clear()
+    var selected := _route_partner_option.selected
+    if selected < 0 or selected >= _route_partners.size():
+        return
+    var partner: Dictionary = _route_partners[selected]
+    var buying := _route_direction_option.selected == 0
+    var pool: Array = partner["buy_pool"] if buying else partner["sell_pool"]
+    for product_id in pool:
+        var index := _route_product_option.item_count
+        _route_product_option.add_item(GameData.get_product_name(str(product_id)))
+        _route_product_option.set_item_metadata(index, str(product_id))
+
+
+func _on_route_start_pressed() -> void:
+    if main_map == null or not main_map.has_method("create_foreign_route"):
+        return
+    var selected := _route_partner_option.selected
+    var product_index := _route_product_option.selected
+    if selected < 0 or product_index < 0:
+        _route_error_label.text = tr("This partner trades no goods in this direction.")
+        return
+    var direction := "sell" if _route_direction_option.selected == 0 else "buy"
+    var product_id := str(_route_product_option.get_item_metadata(product_index))
+    var amount := int(_route_amount_edit.text.strip_edges()) if _route_amount_edit.text.is_valid_int() else 0
+    var result: Dictionary = main_map.create_foreign_route(
+            str(_route_partners[selected]["id"]), product_id, direction, amount)
+    if bool(result.get("ok", false)):
+        _route_form.visible = false
+        _route_error_label.text = ""
+        _deals_signature = ""
+        _refresh_deals()
+    else:
+        _route_error_label.text = str(result.get("message", ""))
+
+
 func _format_delay(seconds: float) -> String:
     if seconds <= 0.0:
         return tr("%d sec") % 0

@@ -25,6 +25,7 @@ func _make_specialization_popup() -> Control:
     return popup
 
 func _ready():
+    foreign_trade_manager.voyage_settled.connect(_on_foreign_voyage_settled)
     if Engine.is_editor_hint():
         _initialize_map()
         map_renderer.initialize(tile_data, self)
