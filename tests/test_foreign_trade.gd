@@ -15,6 +15,7 @@
 #   8. The save round trip keeps the routes and the reputation.
 #   9. The partner's prices follow the quality of the good and the modifiers of the city.
 #  10. A new route waits while the leaving route of the trader is at sea.
+#  11. Voyage effects: the loss chance and the duration under a supplied profession.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -241,6 +242,24 @@ func _initialize() -> void:
     var kept: Dictionary = slot_manager.get_route(second.route_id)
     check(not kept.is_empty() and not bool(kept.get("retiring", false)),
             "the new route keeps its slot")
+
+    # 11. Voyage effects (see CityData.get_voyage_effects): the effective chance and
+    # duration under a supplied profession, and their clamps.
+    balance["foreign_base_loss_chance"] = 0.2
+    check(is_equal_approx(manager._effective_loss_chance({}), 0.2),
+            "without effects the loss chance is the base chance")
+    check(is_equal_approx(manager._effective_loss_chance({"voyage_loss_reduction": 0.1}), 0.1),
+            "the loss reduction lowers the chance by its absolute value")
+    check(is_equal_approx(manager._effective_loss_chance({"voyage_loss_reduction": 5.0}), 0.0),
+            "the loss chance never drops below zero")
+    check(is_equal_approx(manager._effective_duration(partners.partner, {}), 300.0),
+            "without effects the duration is the partner's round trip")
+    check(is_equal_approx(manager._effective_duration(partners.partner,
+            {"voyage_time_reduction": 0.25}), 225.0),
+            "the time reduction shortens the voyage by its fraction")
+    check(manager._effective_duration(partners.partner, {"voyage_time_reduction": 2.0}) >= 1.0,
+            "the duration never drops below one second")
+    balance["foreign_base_loss_chance"] = 0.0
 
     _finish()
 

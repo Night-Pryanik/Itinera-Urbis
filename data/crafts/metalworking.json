@@ -41,6 +41,18 @@
       "description": "Makes a batch of weapons to defend the city."
     },
     {
+      // Broad thin plates for covering hulls below the waterline: rolled flat on
+      // the mill drum so a yard can sheathe planking all at one thickness.
+      "id": "copper_sheet",
+      "name": "Copper Sheet",
+      "produced_in": [ "forge", "smithing_workshop", "smithing_manufactory" ],
+      "resources": { "copper": 20, "@smelting_fuel": 10 },
+      "result": { "copper_sheet": 10 },
+      "time": 8.0,
+      "unlock_tech": "copper_sheathing",
+      "description": "Rolls and hammers copper into thin sheets for sheathing hulls."
+    },
+    {
       "id": "gold",
       "name": "Gold",
       "produced_in": [ "smelter", "reverberatory_furnace" ],

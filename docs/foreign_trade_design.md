@@ -61,6 +61,12 @@ because no town produces it.
   Technologies increase it.
 - A voyage can be lost with a base chance of about 20%. Technologies reduce the chance.
   Only the cargo is lost: the route continues on its own, and the next voyage starts at once.
+- Occupational consumption can carry voyage effects beside the production bonus:
+  `voyage_loss_reduction` (an absolute cut of the loss chance) and
+  `voyage_time_reduction` (a fraction cut of the duration). While a boatyard's
+  boatbuilder is supplied with copper sheets, voyages are safer and faster; the
+  sheets give the yard no production bonus. Both effects are fixed at the departure
+  for the voyage that sails.
 - No voyage gives a bonus beyond the normal sale and purchase revenue.
 
 ## Vessels
@@ -120,7 +126,8 @@ What is in the game now, and where it lives.
   game: their unique goods, names and voyage times. The count is chosen in the new-game menu
   (`CityData.world_partner_count`, scripts/main_menu.gd).
 - **Routes and voyages.** scripts/foreign_trade_manager.gd keeps the routes, settles the voyages on
-  arrival, rolls the loss of a voyage from the world seed, and keeps the reputation. It emits
+  arrival, rolls the loss of a voyage from the world seed (with the chance fixed at the
+  departure, after `CityData.get_voyage_effects`), and keeps the reputation. It emits
   `voyage_settled` with the report of an arrival. It is held by the map state (scripts/main_map/state.gd),
   advanced every frame (scripts/main_map.gd) and saved with the game (scripts/SaveManager.gd).
 - **Slots.** `CityData.foreign_trade_slots` counts the staffed markets that run the recipe, one slot
