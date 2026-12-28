@@ -71,6 +71,8 @@ func _initialize() -> void:
     check(not manager.create_route("partner_1", [_line("wheat", "sell", 5)]).ok,
             "no route without a trader's slot")
     manager.set_slot_limit(1)
+    check(not manager.create_route("partner_1", [_line("wheat", "sell", 5)]).ok,
+            "a sale route is refused when the city has no wheat in storage")
     check(not manager.create_route("partner_1", []).ok, "an empty route is refused")
     check(not manager.create_route("partner_1", [_line("gold_nugget", "sell", 5)]).ok,
             "a good the partner does not buy is refused")
@@ -80,6 +82,20 @@ func _initialize() -> void:
             "a line with no amount is refused")
     check(not manager.create_route("nobody", [_line("wheat", "sell", 5)]).ok,
             "an unknown partner is refused")
+
+    var waiting_manager = trade_script.new()
+    waiting_manager.initialize(partners)
+    waiting_manager.set_slot_limit(1)
+    city.add_to_storage("wheat", 5, "common")
+    var waiting_route: Dictionary = waiting_manager.create_route(
+            "partner_1", [_line("wheat", "sell", 5)])
+    city.remove_from_storage("wheat", 5)
+    waiting_manager.advance(0.1)
+    var waiting_view: Dictionary = waiting_manager.get_route(str(waiting_route.get("route_id", "")))
+    check(bool(waiting_route.get("ok", false))
+            and str(waiting_view.get("state", "")) == "idle"
+            and (waiting_view.get("cargo", {}) as Dictionary).is_empty(),
+            "a sale route waits instead of sailing after its stock runs out")
 
     # 2. A departure takes the sold goods out of the warehouse.
     city.add_to_storage("wheat", 50, "common")

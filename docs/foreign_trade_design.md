@@ -115,20 +115,28 @@ What is in the game now, and where it lives.
 - **Slots.** `CityData.foreign_trade_slots` counts the staffed markets that run the recipe, one slot
   each. A route over the limit is retired: the voyage at sea completes, then the route is removed.
   A route that is leaving keeps its position until it has arrived, so the next route of the trader
-  waits for it (create_route refuses it); a new route never sits behind a leaving one.
+  waits for it (create_route refuses it); a new route never sits behind a leaving one. After a load
+  the count is rebuilt from the saved assignments (`CityData.recalculate_foreign_trade_slots`)
+  before the first city tick, so the route manager's limit and the "Available trade routes" label
+  are right as soon as the map opens.
 - **Interface.** The routes are rows of the "Trade deals" section (scripts/external_trade_tab.gd),
-  with the progress of the voyage. "New foreign route" sets a route up with one good; "Recall" removes
-  a route and returns its goods to the warehouse. The bridge to the map is in
-  scripts/main_map/windows.gd.
+  with the progress of the voyage and the "Available trade routes" count. "New foreign route" opens
+  the shared trade window in foreign-partner mode, where goods are staged into a route plan and the
+  departure confirmation creates the route; every entry of the partner dropdown carries the
+  round-trip voyage time of that partner before the route exists, and the button is disabled with
+  a reason tooltip while
+  no free route slot exists. "Recall" removes a route and returns its goods to the warehouse. The
+  bridge to the map is in scripts/main_map/windows.gd.
 - **Tests.** tests/test_foreign_partners.gd (generation, the pools of the era, the names),
   tests/test_foreign_trade.gd (refusals, prices, loss, reputation, slots, reports, save round trip),
-  tests/test_foreign_routes_ui.gd (the rows of the voyages in the live column, the language),
+  tests/test_foreign_routes_ui.gd (the rows of the voyages in the live column, the route capacity,
+  the shared route-plan window, the language),
   tests/test_foreign_routes_restore.gd (the whole player path: a staffed market, a route on its
-  way, the save, the continue; the route and the trader survive the restore).
+  way, the save, the continue; the route slot and the available-route count are right before the
+  first tick, and the route survives the tick).
 
 ## Known gaps
 
-- A route has one good in the interface; the manager already takes several lines.
 - The interface of the form is only partly checked: the rows and the language are tested
   (test_foreign_routes_ui), the form's controls are checked by hand in the game.
 - The vessel types of the eras are recorded in the data, not yet objects (see "Vessels").

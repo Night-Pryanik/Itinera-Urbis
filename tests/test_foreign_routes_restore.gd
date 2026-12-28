@@ -8,9 +8,10 @@
 #      the trader is a resident assigned to it, and the save keeps the assignment.
 #   2. The route is created with the slot and sails.
 #   3. After the restore the route is there with the same id, the partners are the same, and the
-#      reputation is the same.
-#   4. Once the city tick has counted the slot again, the route is NOT retired: it stays, and it
-#      is not marked as leaving.
+#      reputation is the same. The route slot and the "Available trade routes" count are restored
+#      before the first city tick, even when the autoload starts with no counted slot.
+#   4. The city tick recounts the slot from the staffed market, and the route is NOT retired:
+#      it stays, and it is not marked as leaving.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -61,18 +62,17 @@ func _build_and_sail(save_manager: Node) -> bool:
     if _map == null:
         return _fail("the game scene must be loaded")
 
-    # 1-2. The city counts the slot of the staffed market; a route is created with it and sails.
+    # 1-2. The city tick counts the staffed market slot; a route is created with it and sails.
     city.unlocked_technologies.append("long_distance_trade")
     city.city_built_buildings.append({"id": "market", "slots": ["foreign_market_trade"]})
-    # The city counts a slot only at a building that has a resident (CityData.do_tick): the
-    # trader is the resident of the market, assigned like any other.
     var townsfolk = _map.get_node_or_null("TownsfolkManager")
     city.idle_population = maxi(city.idle_population, 1)
     check(townsfolk != null and townsfolk.assign_townsfolk(city.city_built_buildings.size() - 1),
             "a resident is assigned as the trader of the market")
-    if not await _wait_for_slots(city, 1):
-        return _fail("the staffed market must count one route slot (got %d)"
-                % city.get_foreign_trade_slots())
+    _tick_city(_map, city)
+    check(city.get_foreign_trade_slots() == 1,
+            "the staffed market counts one route slot on the city tick (got %d)"
+                    % city.get_foreign_trade_slots())
     var partners: Array = _map.get_foreign_partner_options()
     if partners.is_empty():
         return _fail("the world must have partners")
@@ -82,6 +82,7 @@ func _build_and_sail(save_manager: Node) -> bool:
     var created: Dictionary = _map.create_foreign_route(str(partner["id"]), product, "sell", 10)
     check(bool(created.get("ok", false)), "the route is created with the slot: %s" % str(created))
     _route_id = str(created.get("route_id", ""))
+    _map.foreign_trade_manager.advance(0.1)
     if not await _wait_for_route_state(_map, _route_id, "sailing"):
         return _fail("the route must sail after the departure")
 
@@ -95,6 +96,9 @@ func _build_and_sail(save_manager: Node) -> bool:
 # Back to the menu and Continue: the restore, then the checks 3-4.
 func _restore_and_check() -> void:
     var city = get_root().get_node("CityData")
+    # The autoload survives the scene change, while a freshly launched game starts with no
+    # counted slot: zero the cache so the restore has to seed it before the first tick.
+    city.foreign_trade_slots = 0
     change_scene_to_file("res://scenes/main_menu.tscn")
     await process_frame
     await process_frame
@@ -111,6 +115,12 @@ func _restore_and_check() -> void:
         _fail("the restored game scene must be loaded")
         return
 
+    check(city.get_foreign_trade_slots() == 1,
+            "the staffed route slot is restored before the first city tick")
+    var route_capacity_label: Label = _map.city_ui.external_trade_tab.route_capacity_label
+    check(route_capacity_label.visible and route_capacity_label.text == "Available trade routes: 0 / 1",
+            "the available-route count is correct as soon as the restored map opens")
+
     # 3. The route, the reputation and the partners are back.
     var restored: Dictionary = _route_view(_map, _route_id)
     check(not restored.is_empty(), "the route is restored with its id right after the load")
@@ -120,12 +130,12 @@ func _restore_and_check() -> void:
             "the reputation is restored")
     check(_partner_ids(_map) == _partner_ids_before, "the partners are restored in the same order")
 
-    # 4. The city counts its trader again, and the route survives that count.
-    if not await _wait_for_slots(city, 1):
-        _fail("the restored market must count its route slot again")
-        return
-    for _i in range(120):
-        await process_frame
+    # 4. The city tick recounts the slot from the staffed market, and the route survives it.
+    city.foreign_trade_slots = 0
+    _tick_city(_map, city)
+    check(city.get_foreign_trade_slots() == 1,
+            "the restored market counts its route slot again on the city tick (got %d)"
+                    % city.get_foreign_trade_slots())
     var after: Dictionary = _route_view(_map, _route_id)
     check(not after.is_empty(), "the route survives the city tick after the restore")
     check(after.is_empty() or not bool(after.get("retiring", false)),
@@ -151,12 +161,10 @@ func _partner_ids(map: Node) -> Array:
     return ids
 
 
-func _wait_for_slots(city: Node, wanted: int) -> bool:
-    for _i in range(FRAME_LIMIT):
-        if city.get_foreign_trade_slots() >= wanted:
-            return true
-        await process_frame
-    return false
+# Runs one simulation tick deterministically: in headless the frame delta is too small to
+# accumulate SIMULATION_TICK on its own.
+func _tick_city(map_node: Node, city: Node) -> void:
+    map_node._simulation_tick(city.SIMULATION_TICK)
 
 
 func _wait_for_route_state(map: Node, route_id: String, state: String) -> bool:

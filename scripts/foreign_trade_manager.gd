@@ -118,6 +118,9 @@ func create_route(partner_id: String, lines: Array) -> Dictionary:
     var check := _check_lines(partner, lines)
     if not check.is_empty():
         return {"ok": false, "message": check, "route_id": ""}
+    check = _check_departure_stock(lines)
+    if not check.is_empty():
+        return {"ok": false, "message": check, "route_id": ""}
     _route_counter += 1
     var route_id := "route_%d" % _route_counter
     _routes.append({
@@ -197,15 +200,27 @@ func _depart(route: Dictionary) -> void:
     var partner: Dictionary = _partners.get_partner(str(route["partner_id"]))
     if partner.is_empty():
         return
+    var city_data = _city_data()
+    var has_sale_line := false
+    var available_cargo := 0
+    for line in route["lines"]:
+        if str(line["direction"]) != DIRECTION_SELL:
+            continue
+        has_sale_line = true
+        var product_id := str(line["product_id"])
+        available_cargo += mini(int(line["amount"]), city_data.get_storage_amount(product_id))
+    # A configured sale route waits for stock rather than sailing with no cargo to sell.
+    if has_sale_line and available_cargo <= 0:
+        return
     var cargo: Dictionary = {}
     for line in route["lines"]:
         if str(line["direction"]) != DIRECTION_SELL:
             continue
         var product_id := str(line["product_id"])
-        var amount := mini(int(line["amount"]), _city_data().get_storage_amount(product_id))
+        var amount := mini(int(line["amount"]), city_data.get_storage_amount(product_id))
         if amount <= 0:
             continue
-        _city_data().remove_from_storage(product_id, amount)
+        city_data.remove_from_storage(product_id, amount)
         cargo[product_id] = amount
     route["cargo"] = cargo
     # The voyage settles by the lines it sailed with, even if the route is changed at sea.
@@ -412,6 +427,19 @@ func _check_lines(partner: Dictionary, lines: Array) -> String:
         total += int(line["amount"])
     if total > capacity:
         return tr("The lines are larger than the cargo of the vessel (%d units).") % capacity
+    return ""
+
+
+func _check_departure_stock(lines: Array) -> String:
+    for line in lines:
+        if str(line.get("direction", "")) != DIRECTION_SELL:
+            continue
+        var product_id := str(line.get("product_id", ""))
+        var requested := int(line.get("amount", 0))
+        var available: int = _city_data().get_storage_amount(product_id)
+        if available < requested:
+            return tr("The city has only %d of %d units of %s in storage.") \
+                    % [available, requested, _game_data().get_product_name(product_id)]
     return ""
 
 

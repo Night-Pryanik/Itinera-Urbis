@@ -72,7 +72,7 @@ var resources_tab: Node
 var buildings_tab: Node
 var tech_tree: Control
 var trade_tab: Node
-# The right column of the tab "Trade" — the foreign trade with the towns
+# The right column of the tab "Trade" — trade with map towns and remote partners
 # (see external_trade_tab.gd).
 var external_trade_tab: Node
 # The tab "Effects" — what acts on the city right now (see effects_tab.gd).

@@ -4503,6 +4503,31 @@ func get_builder_labor() -> float:
 func get_foreign_trade_slots() -> int:
     return foreign_trade_slots
 
+
+# Rebuilds the staffed foreign-trade slot count from the current buildings and assignments
+# without advancing production or consumption. It mirrors the counting in do_tick, so the
+# restored game has the same route capacity before the first city tick.
+func recalculate_foreign_trade_slots(townsfolk_manager: Node) -> void:
+    foreign_trade_slots = 0
+    if townsfolk_manager == null:
+        return
+    for building_index in range(city_built_buildings.size()):
+        if not townsfolk_manager.has_townsfolk(building_index):
+            continue
+        var building: Dictionary = city_built_buildings[building_index]
+        var building_id := str(building.get("id", ""))
+        var slots: Array = building.get("slots", [])
+        for slot_index in range(slots.size()):
+            var recipe_id := str(slots[slot_index])
+            if recipe_id.is_empty() or recipe_id == "empty":
+                continue
+            var recipe := get_craft_by_id(recipe_id)
+            if recipe.is_empty() or not currency_recipe_allowed(recipe_id, building_id):
+                continue
+            var recipe_yield: Dictionary = recipe.get("display_result", {})
+            if recipe_yield.has(CITY_FOREIGN_TRADE_YIELD_KEY):
+                foreign_trade_slots += 1
+
 # How many builder crews are staffed on the current tick: the limit of the
 # simultaneous building sites the builders raise.
 func get_builder_worker_count() -> int:

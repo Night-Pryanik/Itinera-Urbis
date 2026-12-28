@@ -42,9 +42,9 @@
 # shown by a marker in the row, but a town the player has already found must be visible before
 # it is connected as well — that is exactly what the list is for.
 #
-# The layout of the column lives in the scene CityUI.tscn
-# (ContentPanel/TradePanel/Split/ExternalPlate/ExternalPanel): the buttons, the sort bars and the lists are
-# there, and the script only fills the lists and the tooltips.
+# The section buttons, sort bars and lists live in the scene CityUI.tscn
+# (ContentPanel/TradePanel/Split/ExternalPlate/ExternalPanel). The route action is added here
+# because it opens the shared trade window; the script also fills the lists and the tooltips.
 extends Node
 
 # The shared helpers: the highlight of the active button of a toggle group is common for the
@@ -53,6 +53,7 @@ const UiHelpers = preload("res://scripts/ui_helpers.gd")
 const UI_THEME = preload("res://scripts/ui_theme.gd")
 
 signal town_focus_requested(row: int, col: int)
+signal foreign_route_requested()
 
 const SECTION_DEALS := "deals"
 const SECTION_PARTNERS := "partners"
@@ -135,6 +136,7 @@ static func income_color() -> Color:
 
 # The scene nodes of the column (filled in setup).
 var external_panel: Control = null
+var route_capacity_label: Label = null
 var deals_section: Control = null
 var partners_section: Control = null
 var deals_list: Node = null
@@ -194,16 +196,8 @@ var _delivery_amount_labels: Dictionary = {}
 # confirmation is unfolded.
 var _delivery_confirm_deal: Dictionary = {}
 
-# The form that sets a foreign route up. It lives outside the list, so a rebuild of the rows does
-# not reset what the player has typed into it.
+# Opens the shared town-trade window in foreign-partner mode.
 var _route_button: Button = null
-var _route_form: PanelContainer = null
-var _route_partner_option: OptionButton = null
-var _route_direction_option: OptionButton = null
-var _route_product_option: OptionButton = null
-var _route_amount_edit: LineEdit = null
-var _route_error_label: Label = null
-var _route_partners: Array = []
 # The live parts of the route rows, keyed by the route id: the status label and the bar of the
 # voyage. A route row is rebuilt only when its structure changes (see _deals_signature_of); its
 # remaining time and progress are rewritten in place (see _sync_route_rows).
@@ -216,6 +210,13 @@ func setup(panel: Control, helpers: Node) -> void:
         return
     deals_section = panel.get_node_or_null("DealsSection")
     partners_section = panel.get_node_or_null("PartnersSection")
+    route_capacity_label = Label.new()
+    route_capacity_label.name = "RouteCapacityLabel"
+    route_capacity_label.visible = false
+    route_capacity_label.add_theme_color_override("font_color", caption_color())
+    route_capacity_label.tooltip_text = tr("Free trade route slots out of the staffed market capacity")
+    panel.add_child(route_capacity_label)
+    panel.move_child(route_capacity_label, 1)
     deals_list = panel.get_node_or_null("DealsSection/DealsScroll/DealsList")
     partners_list = panel.get_node_or_null("PartnersSection/PartnersScroll/PartnersList")
     section_buttons = [
@@ -245,6 +246,7 @@ func set_map(map_node: Node) -> void:
     # The list of the towns is rebuilt from the new map: the signature of the old one must not
     # pass as "nothing has changed".
     _partners_signature = ""
+    _update_route_capacity_label()
 
 # A full rebuild of the column: the sections, the sort buttons and both lists. It is called on
 # opening the tab, on the structural changes of the city and on a change of the language (the
@@ -255,6 +257,7 @@ func refresh() -> void:
     _update_sort_buttons()
     _refresh_deals()
     _refresh_partners()
+    _update_route_capacity_label()
 
 # The light update of the resource display era (see city_ui._refresh_light). Both sections
 # compare the composition of their list against the signature first, so an unchanged list costs
@@ -262,6 +265,44 @@ func refresh() -> void:
 func update_values() -> void:
     _refresh_deals()
     _refresh_partners()
+    _update_route_capacity_label()
+
+
+func _update_route_capacity_label() -> void:
+    _ensure_route_button()
+    var capacity := 0
+    var routes: Array = []
+    if main_map != null and is_instance_valid(main_map):
+        if main_map.has_method("get_foreign_route_capacity"):
+            capacity = int(main_map.get_foreign_route_capacity())
+        if main_map.has_method("get_foreign_routes"):
+            routes = main_map.get_foreign_routes()
+    var available := maxi(0, capacity - routes.size())
+    if route_capacity_label != null and is_instance_valid(route_capacity_label):
+        var unlocked := CityData.is_tech_unlocked("long_distance_trade")
+        route_capacity_label.visible = unlocked
+        if unlocked:
+            route_capacity_label.text = tr("Available trade routes: %d / %d") % [available, capacity]
+    _update_route_button(available, capacity, routes)
+
+
+# The action is available only while a free route slot exists; a disabled button carries the
+# reason in its tooltip.
+func _update_route_button(available: int, capacity: int, routes: Array) -> void:
+    if _route_button == null or not is_instance_valid(_route_button):
+        return
+    _route_button.disabled = available <= 0
+    if available > 0:
+        _route_button.tooltip_text = tr("A route to a partner beyond the map. It needs a trader on the foreign trade recipe in the market.")
+        return
+    for route in routes:
+        if bool(route.get("retiring", false)):
+            _route_button.tooltip_text = tr("The trader's last route is still at sea: the next one starts after it.")
+            return
+    if capacity <= 0:
+        _route_button.tooltip_text = tr("No trader runs a foreign route: put a trader on the foreign trade recipe.")
+        return
+    _route_button.tooltip_text = tr("No free trade route slots: recall a route or put another trader on the foreign trade recipe.")
 
 # --- THE SECTIONS ---
 
@@ -454,7 +495,7 @@ func _deals_signature_of(deals: Array) -> String:
     return ";".join(PackedStringArray(parts))
 
 func _refresh_deals() -> void:
-    _ensure_route_form()
+    _ensure_route_button()
     var deals: Array = _sorted_deals(_collect_deals())
     # The numbers of the delivery rows are brought up to date BEFORE the signature is compared:
     # they are not a part of it (see _deals_signature_of), so a delivery that is simply shipping
@@ -1168,7 +1209,8 @@ func _route_status_text(deal: Dictionary) -> String:
     if bool(deal.get("retiring", false)):
         return tr("The trader has left: the route closes after the voyage")
     if str(deal.get("state", "")) == "sailing":
-        return tr("At sea, %s left") % _format_delay(float(deal.get("remaining", 0.0)))
+        var remaining := maxi(0, ceili(float(deal.get("remaining", 0.0))))
+        return tr("At sea, %s left") % (tr("%d sec") % remaining)
     return tr("Ready to sail")
 
 
@@ -1195,11 +1237,11 @@ func _on_route_recall_pressed(route_id: String) -> void:
     main_map.remove_foreign_route(route_id)
     _deals_signature = ""
     _refresh_deals()
+    _update_route_capacity_label()
 
 
-# The button that opens the form, and the form itself: both sit at the top of the section, above
-# the sorting. They are built once; the form is filled from the partners when it opens.
-func _ensure_route_form() -> void:
+# The action sits above the deal list and opens the common trade window for remote partners.
+func _ensure_route_button() -> void:
     if _route_button != null or deals_section == null:
         return
     _route_button = Button.new()
@@ -1209,120 +1251,20 @@ func _ensure_route_form() -> void:
     deals_section.add_child(_route_button)
     deals_section.move_child(_route_button, 0)
 
-    _route_form = PanelContainer.new()
-    _route_form.visible = false
-    var box := VBoxContainer.new()
-    _route_form.add_child(box)
-    var controls := HBoxContainer.new()
-    box.add_child(controls)
-    _route_partner_option = OptionButton.new()
-    _route_partner_option.item_selected.connect(func(_index: int): _rebuild_route_products())
-    controls.add_child(_route_partner_option)
-    _route_direction_option = OptionButton.new()
-    _route_direction_option.add_item(tr("Sell to the partner"), 0)
-    _route_direction_option.add_item(tr("Buy from the partner"), 1)
-    _route_direction_option.item_selected.connect(func(_index: int): _rebuild_route_products())
-    controls.add_child(_route_direction_option)
-    _route_product_option = OptionButton.new()
-    controls.add_child(_route_product_option)
-    _route_amount_edit = LineEdit.new()
-    _route_amount_edit.text = "10"
-    _route_amount_edit.max_length = 3
-    _route_amount_edit.custom_minimum_size = Vector2(60, 0)
-    controls.add_child(_route_amount_edit)
-    var start := Button.new()
-    start.text = tr("Start the route")
-    start.pressed.connect(_on_route_start_pressed)
-    controls.add_child(start)
-    _route_error_label = Label.new()
-    _route_error_label.add_theme_color_override("font_color", Color(0.85, 0.3, 0.25))
-    box.add_child(_route_error_label)
-    deals_section.add_child(_route_form)
-    deals_section.move_child(_route_form, 1)
 
-
-# A change of the language: the form is built again with the new wordings, and the whole column
-# is rebuilt with the rows. The form stays open if it was open.
 func _on_locale_changed(_locale: String) -> void:
-    var was_open := _route_form != null and is_instance_valid(_route_form) and _route_form.visible
-    _free_route_form()
     _deals_signature = ""
     _partners_signature = ""
+    if route_capacity_label != null and is_instance_valid(route_capacity_label):
+        route_capacity_label.tooltip_text = tr("Free trade route slots out of the staffed market capacity")
+    if _route_button != null and is_instance_valid(_route_button):
+        _route_button.text = tr("New foreign route")
+        _route_button.tooltip_text = tr("A route to a partner beyond the map. It needs a trader on the foreign trade recipe in the market.")
     refresh()
-    if was_open and _route_form != null:
-        _route_form.visible = true
-        _reload_route_partners()
-
-
-# Removes the form from the section; the next _ensure_route_form builds it again.
-func _free_route_form() -> void:
-    for node in [_route_button, _route_form]:
-        if node != null and is_instance_valid(node):
-            var parent: Node = node.get_parent()
-            if parent != null:
-                parent.remove_child(node)
-            node.queue_free()
-    _route_button = null
-    _route_form = null
-    _route_partner_option = null
-    _route_direction_option = null
-    _route_product_option = null
-    _route_amount_edit = null
-    _route_error_label = null
 
 
 func _on_route_button_pressed() -> void:
-    _route_form.visible = not _route_form.visible
-    _route_error_label.text = ""
-    if _route_form.visible:
-        _reload_route_partners()
-
-
-func _reload_route_partners() -> void:
-    _route_partners = []
-    if main_map != null and main_map.has_method("get_foreign_partner_options"):
-        _route_partners = main_map.get_foreign_partner_options()
-    _route_partner_option.clear()
-    for index in range(_route_partners.size()):
-        _route_partner_option.add_item(str(_route_partners[index]["name"]), index)
-    _rebuild_route_products()
-
-
-# The goods of the form: a partner buys what the city sells and sells what the city buys.
-func _rebuild_route_products() -> void:
-    _route_product_option.clear()
-    var selected := _route_partner_option.selected
-    if selected < 0 or selected >= _route_partners.size():
-        return
-    var partner: Dictionary = _route_partners[selected]
-    var buying := _route_direction_option.selected == 0
-    var pool: Array = partner["buy_pool"] if buying else partner["sell_pool"]
-    for product_id in pool:
-        var index := _route_product_option.item_count
-        _route_product_option.add_item(GameData.get_product_name(str(product_id)))
-        _route_product_option.set_item_metadata(index, str(product_id))
-
-
-func _on_route_start_pressed() -> void:
-    if main_map == null or not main_map.has_method("create_foreign_route"):
-        return
-    var selected := _route_partner_option.selected
-    var product_index := _route_product_option.selected
-    if selected < 0 or product_index < 0:
-        _route_error_label.text = tr("This partner trades no goods in this direction.")
-        return
-    var direction := "sell" if _route_direction_option.selected == 0 else "buy"
-    var product_id := str(_route_product_option.get_item_metadata(product_index))
-    var amount := int(_route_amount_edit.text.strip_edges()) if _route_amount_edit.text.is_valid_int() else 0
-    var result: Dictionary = main_map.create_foreign_route(
-            str(_route_partners[selected]["id"]), product_id, direction, amount)
-    if bool(result.get("ok", false)):
-        _route_form.visible = false
-        _route_error_label.text = ""
-        _deals_signature = ""
-        _refresh_deals()
-    else:
-        _route_error_label.text = str(result.get("message", ""))
+    foreign_route_requested.emit()
 
 
 func _format_delay(seconds: float) -> String:

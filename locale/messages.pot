@@ -231,6 +231,12 @@ msgstr ""
 msgid "%d FPS"
 msgstr ""
 
+msgid "%d min"
+msgstr ""
+
+msgid "%d min %d sec"
+msgstr ""
+
 msgid "%d of %d on the way"
 msgstr ""
 
@@ -346,6 +352,9 @@ msgid "%s — requires technology: %s"
 msgstr ""
 
 msgid "%s — the outpost fee needs %d coins from the treasury"
+msgstr ""
+
+msgid "%s — voyage %s"
 msgstr ""
 
 msgid "%s%s/sec"
@@ -567,6 +576,9 @@ msgstr ""
 msgid "Adaptive"
 msgstr ""
 
+msgid "Add to route plan"
+msgstr ""
+
 msgid "Add to storage"
 msgstr ""
 
@@ -691,6 +703,9 @@ msgid "Available mods"
 msgstr ""
 
 msgid "Available recipes:"
+msgstr ""
+
+msgid "Available trade routes: %d / %d"
 msgstr ""
 
 msgid "Available work: %.0f/sec (%d builders)"
@@ -819,6 +834,9 @@ msgstr ""
 msgid "Buy"
 msgstr ""
 
+msgid "Buy from partner: %s × %d"
+msgstr ""
+
 msgid "Buy from the partner"
 msgstr ""
 
@@ -925,6 +943,9 @@ msgid "Cannot build the aqueduct"
 msgstr ""
 
 msgid "Cannot claim: another town's territory"
+msgstr ""
+
+msgid "Cargo capacity: %d / %d units"
 msgstr ""
 
 msgid "Carving rivers..."
@@ -1126,6 +1147,12 @@ msgid "Completed: %s"
 msgstr ""
 
 msgid "Confirm"
+msgstr ""
+
+msgid "Confirm departure"
+msgstr ""
+
+msgid "Confirm the route plan and send the vessel"
 msgstr ""
 
 msgid "Conflicts with: %s"
@@ -1375,6 +1402,9 @@ msgid "Demolish %s"
 msgstr ""
 
 msgid "Demolishing %s will flood this cell, and the improvement %s will be flooded and destroyed. Do you really want to demolish %s?"
+msgstr ""
+
+msgid "Departure confirmed"
 msgstr ""
 
 msgid "Depth per category (cap: −%d%%):"
@@ -1675,6 +1705,9 @@ msgid "Fraud and widespread corruption: −30% treasury income, −15% goods, �
 msgstr ""
 
 msgid "Free citizens: %d"
+msgstr ""
+
+msgid "Free trade route slots out of the staffed market capacity"
 msgstr ""
 
 msgid "Fresh water"
@@ -2232,6 +2265,9 @@ msgstr ""
 msgid "No free citizens!"
 msgstr ""
 
+msgid "No free trade route slots: recall a route or put another trader on the foreign trade recipe."
+msgstr ""
+
 msgid "No free workers"
 msgstr ""
 
@@ -2715,6 +2751,9 @@ msgstr ""
 msgid "Remove the worker from the improvement"
 msgstr ""
 
+msgid "Remove this good from the route plan"
+msgstr ""
+
 msgid "Reputation"
 msgstr ""
 
@@ -2916,6 +2955,9 @@ msgstr ""
 msgid "Roads cannot be built over water"
 msgstr ""
 
+msgid "Route plan"
+msgstr ""
+
 msgid "Route to the city: %d sections, average %.1f units/sec"
 msgstr ""
 
@@ -3024,10 +3066,16 @@ msgstr ""
 msgid "Select a technology to research"
 msgstr ""
 
+msgid "Select goods to add them to the route plan."
+msgstr ""
+
 msgid "Selective breeding has improved the quality of %s!"
 msgstr ""
 
 msgid "Sell"
+msgstr ""
+
+msgid "Sell to partner: %s × %d"
 msgstr ""
 
 msgid "Sell to the partner"
@@ -3151,9 +3199,6 @@ msgid "Start operation (%s)"
 msgstr ""
 
 msgid "Start the game paused"
-msgstr ""
-
-msgid "Start the route"
 msgstr ""
 
 msgid "Starting the game"
@@ -3309,6 +3354,9 @@ msgstr ""
 msgid "Territory of the city %s"
 msgstr ""
 
+msgid "That good is already in the plan in the other direction."
+msgstr ""
+
 msgid "The %d units already shipped stay with the city and are not refunded."
 msgstr ""
 
@@ -3376,6 +3424,9 @@ msgid "The city does not have %d units of %s for a standing contract."
 msgstr ""
 
 msgid "The city does not have %d units of %s."
+msgstr ""
+
+msgid "The city has only %d of %d units of %s in storage."
 msgstr ""
 
 msgid "The city is not on the map yet."
@@ -3498,7 +3549,13 @@ msgstr ""
 msgid "The number of islands follows the area of the sea: the area times this share, plus a random spread. A small sea often gets none, a large one may get many."
 msgstr ""
 
+msgid "The partner buys nothing"
+msgstr ""
+
 msgid "The partner does not trade this good in this direction."
+msgstr ""
+
+msgid "The partner sells nothing"
 msgstr ""
 
 msgid "The pictures of the game. A set from the tilesets folder replaces only the types of icons it declares; every other type keeps the original pictures. The choice is remembered, and the interface is redrawn at once."
@@ -3655,9 +3712,6 @@ msgid "This is the city itself"
 msgstr ""
 
 msgid "This mod is required by \"%s\"."
-msgstr ""
-
-msgid "This partner trades no goods in this direction."
 msgstr ""
 
 msgid "This spring is already connected to the city"

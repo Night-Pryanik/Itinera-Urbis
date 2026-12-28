@@ -228,6 +228,12 @@ msgstr "%d / сек"
 msgid "%d FPS"
 msgstr "%d FPS"
 
+msgid "%d min"
+msgstr "%d мин"
+
+msgid "%d min %d sec"
+msgstr "%d мин %d сек"
+
 msgid "%d of %d on the way"
 msgstr "%d из %d в пути"
 
@@ -344,6 +350,9 @@ msgstr "%s — нужна технология: %s"
 
 msgid "%s — the outpost fee needs %d coins from the treasury"
 msgstr "%s — плата за факторию требует %d монет из казны"
+
+msgid "%s — voyage %s"
+msgstr "%s — рейс %s"
 
 msgid "%s%s/sec"
 msgstr "%s%s/сек"
@@ -564,6 +573,9 @@ msgstr "Факт за окно: %s ед./сек — столько реальн�
 msgid "Adaptive"
 msgstr "Адаптивная"
 
+msgid "Add to route plan"
+msgstr "Добавить в план маршрута"
+
 msgid "Add to storage"
 msgstr "Добавить на склад"
 
@@ -689,6 +701,9 @@ msgstr "Доступные модификации"
 
 msgid "Available recipes:"
 msgstr "Доступные рецепты:"
+
+msgid "Available trade routes: %d / %d"
+msgstr "Доступные торговые маршруты: %d / %d"
 
 msgid "Available work: %.0f/sec (%d builders)"
 msgstr "Доступный труд: %.0f/сек (%d строителей)"
@@ -816,6 +831,9 @@ msgstr "Построено: %s"
 msgid "Buy"
 msgstr "Купить"
 
+msgid "Buy from partner: %s × %d"
+msgstr "Купить у партнёра: %s × %d"
+
 msgid "Buy from the partner"
 msgstr "Купить у партнёра"
 
@@ -923,6 +941,9 @@ msgstr "Нельзя построить акведук"
 
 msgid "Cannot claim: another town's territory"
 msgstr "Освоить нельзя: территория чужого городка"
+
+msgid "Cargo capacity: %d / %d units"
+msgstr "Вместимость: %d / %d ед. груза"
 
 msgid "Carving rivers..."
 msgstr "Проведение рек..."
@@ -1124,6 +1145,12 @@ msgstr "Завершено: %s"
 
 msgid "Confirm"
 msgstr "Подтверждение"
+
+msgid "Confirm departure"
+msgstr "Подтвердить отплытие"
+
+msgid "Confirm the route plan and send the vessel"
+msgstr "Подтвердить план маршрута и отправить судно"
 
 msgid "Conflicts with: %s"
 msgstr "Конфликтует с: %s"
@@ -1373,6 +1400,9 @@ msgstr "Снос %s"
 
 msgid "Demolishing %s will flood this cell, and the improvement %s will be flooded and destroyed. Do you really want to demolish %s?"
 msgstr "Снос %s вызовет паводок на этой клетке, и улучшение %s будет затоплено и разрушено. Вы действительно хотите снести %s?"
+
+msgid "Departure confirmed"
+msgstr "Отплытие подтверждено"
 
 msgid "Depth per category (cap: −%d%%):"
 msgstr "Глубина по категориям (предел: −%d%%):"
@@ -1673,6 +1703,9 @@ msgstr "Махинации, кумовство и повсеместная ко�
 
 msgid "Free citizens: %d"
 msgstr "Свободные граждане: %d"
+
+msgid "Free trade route slots out of the staffed market capacity"
+msgstr "Свободные слоты маршрутов из числа доступных в укомплектованных рынках"
 
 msgid "Fresh water"
 msgstr "Пресная вода"
@@ -2229,6 +2262,9 @@ msgstr "На город пока не действуют эффекты"
 msgid "No free citizens!"
 msgstr "Нет свободных жителей!"
 
+msgid "No free trade route slots: recall a route or put another trader on the foreign trade recipe."
+msgstr "Нет свободных слотов маршрутов: отзовите маршрут или поставьте ещё одного торговца на рецепт внешней торговли."
+
 msgid "No free workers"
 msgstr "Нет свободных рабочих"
 
@@ -2712,6 +2748,9 @@ msgstr "Удалить маршрут. Товары вернутся на скл
 msgid "Remove the worker from the improvement"
 msgstr "Снять рабочего с улучшения"
 
+msgid "Remove this good from the route plan"
+msgstr "Убрать этот товар из плана маршрута"
+
 msgid "Reputation"
 msgstr "Репутация"
 
@@ -2913,6 +2952,9 @@ msgstr "Дорога: %s"
 msgid "Roads cannot be built over water"
 msgstr "По воде дорога не строится"
 
+msgid "Route plan"
+msgstr "План маршрута"
+
 msgid "Route to the city: %d sections, average %.1f units/sec"
 msgstr "Маршрут до города: %d участков, средняя %.1f ед./сек"
 
@@ -3021,11 +3063,17 @@ msgstr "Выберите ресурс:"
 msgid "Select a technology to research"
 msgstr "Выберите технологию для изучения"
 
+msgid "Select goods to add them to the route plan."
+msgstr "Выберите товары для добавления в план маршрута."
+
 msgid "Selective breeding has improved the quality of %s!"
 msgstr "Качество %s улучшилось благодаря селекции!"
 
 msgid "Sell"
 msgstr "Продать"
+
+msgid "Sell to partner: %s × %d"
+msgstr "Продать партнёру: %s × %d"
 
 msgid "Sell to the partner"
 msgstr "Продать партнёру"
@@ -3149,9 +3197,6 @@ msgstr "Запустить работу (%s)"
 
 msgid "Start the game paused"
 msgstr "Начинать игру на паузе"
-
-msgid "Start the route"
-msgstr "Запустить маршрут"
 
 msgid "Starting the game"
 msgstr "Начало игры"
@@ -3306,6 +3351,9 @@ msgstr "Территория расширена! (затрачено %d труд
 msgid "Territory of the city %s"
 msgstr "Территория города %s"
 
+msgid "That good is already in the plan in the other direction."
+msgstr "Этот товар уже добавлен в план в другом направлении."
+
 msgid "The %d units already shipped stay with the city and are not refunded."
 msgstr "%d ед. уже в пути и остаются у города: их не вернут."
 
@@ -3374,6 +3422,9 @@ msgstr "В городе нет %d ед. %s для постоянного кон�
 
 msgid "The city does not have %d units of %s."
 msgstr "В городе нет %d ед. %s."
+
+msgid "The city has only %d of %d units of %s in storage."
+msgstr "На складе города есть только %d из %d ед. товара «%s»."
 
 msgid "The city is not on the map yet."
 msgstr "Города ещё нет на карте."
@@ -3495,8 +3546,14 @@ msgstr "Цепочка вложенности: %s. При загрузке да�
 msgid "The number of islands follows the area of the sea: the area times this share, plus a random spread. A small sea often gets none, a large one may get many."
 msgstr "Число островов следует за площадью моря: площадь, умноженная на эту долю, плюс случайный разброс. В маленьком море островов часто нет, в большом их может быть много."
 
+msgid "The partner buys nothing"
+msgstr "Партнёр ничего не покупает"
+
 msgid "The partner does not trade this good in this direction."
 msgstr "Партнёр не торгует этим товаром в этом направлении."
+
+msgid "The partner sells nothing"
+msgstr "Партнёр ничего не продаёт"
 
 msgid "The pictures of the game. A set from the tilesets folder replaces only the types of icons it declares; every other type keeps the original pictures. The choice is remembered, and the interface is redrawn at once."
 msgstr "Рисунки игры. Набор из папки tilesets заменяет только те типы иконок, которые он объявляет; остальные типы сохраняют исходные рисунки. Выбор запоминается, и интерфейс перерисовывается сразу."
@@ -3653,9 +3710,6 @@ msgstr "Это сам город"
 
 msgid "This mod is required by \"%s\"."
 msgstr "Эта модификация требуется для «%s»."
-
-msgid "This partner trades no goods in this direction."
-msgstr "Этот партнёр не торгует товарами в этом направлении."
 
 msgid "This spring is already connected to the city"
 msgstr "Этот источник уже соединён с городом"

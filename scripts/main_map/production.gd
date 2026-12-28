@@ -293,9 +293,8 @@ func _simulation_tick(delta: float) -> void:
         if overlay_flag_changed:
             improvement_state_layer.queue_redraw()
         CityData.do_tick(outdoor_workers)
-        # The route slots are counted by the city tick (CityData.foreign_trade_slots). They are
-        # applied here, after the count: before the first tick after a load the limit stays 0 and
-        # no route is retired (see foreign_trade_manager.gd).
+        # Refresh the route manager's limit after the city tick recounts staffed market slots.
+        # The restore path seeds the same count from saved assignments before the UI is exposed.
         foreign_trade_manager.set_slot_limit(CityData.get_foreign_trade_slots())
         # The consumption of the city of the pseudo-profession "all" (all the citizens of the city,
         # including the employed ones): it writes off the resources per head by total_population
