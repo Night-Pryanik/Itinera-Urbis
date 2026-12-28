@@ -5,8 +5,9 @@
 #   1. The item is the FIRST of the menu and is gated by the same fact as "Load game":
 #      no saves — no button.
 #   2. The tooltip describes the save the click will take — the place chosen last,
-#      otherwise the newest — and follows the storage: once the last save is deleted the
-#      button goes dead.
+#      otherwise the newest — follows the storage: once the last save is deleted the
+#      button goes dead, and follows a language change: the tooltip is assembled in
+#      code and is rebuilt in the new language.
 #
 # The click itself is not simulated: it changes the scene, which would start a whole map
 # generation inside the test process. What the click does — load_game() without an id —
@@ -72,6 +73,20 @@ func _run() -> void:
     check(tooltip.contains("Saved: "), "the tooltip names the moment (got: %s)" % tooltip, state)
     check(tooltip.split("\n").size() == 5,
         "the tooltip is one fact per line (got: %d)" % tooltip.split("\n").size(), state)
+
+    # The tooltip is assembled in code, so Godot does not retranslate it: the menu has
+    # to rebuild it on a language change, for the same save in the new language.
+    # The pin of the source language touches TranslationServer directly, behind the
+    # manager, so the manager is first brought to the source language it is pinned to.
+    var localization = get_root().get_node("LocalizationManager")
+    var previous_locale := str(localization.get_stored_locale())
+    localization.set_locale("en")
+    localization.set_locale("ru")
+    check(continue_button.tooltip_text.contains("Город: Paris"),
+        "the tooltip speaks the new language (got: %s)" % continue_button.tooltip_text, state)
+    check(continue_button.tooltip_text.contains("Население: 128"),
+        "every fact of the tooltip is retranslated (got: %s)" % continue_button.tooltip_text, state)
+    localization.set_locale(previous_locale)
 
     # The place chosen last wins over the newest: the button keeps its promise.
     save_manager._store_last_slot(SLOT_OLD)

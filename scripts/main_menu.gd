@@ -207,6 +207,10 @@ func _ready():
     # and on a cold start the menu is the first scene — GameData is not loaded yet.
     _check_game_data()
     _refresh_save_buttons()
+    # The tooltip of "Continue game" is assembled in code, so Godot does not retranslate
+    # it on a language change: the menu rebuilds it itself, after the manager has re-read
+    # the data (see _on_locale_changed).
+    LocalizationManager.locale_changed.connect(_on_locale_changed)
 
     continue_button.pressed.connect(_on_continue_game)
     new_game_button.pressed.connect(_on_new_game)
@@ -265,6 +269,10 @@ func _refresh_save_buttons():
     continue_button.disabled = resume.is_empty()
     continue_button.tooltip_text = UiHelpers.save_tooltip(resume)
     load_game_button.disabled = not SaveManager.has_save()
+
+# The data has already been re-read in the new language by LocalizationManager.
+func _on_locale_changed(_locale: String) -> void:
+    _refresh_save_buttons()
 
 # Checks the integrity of the game data before the start of a game.
 #
