@@ -684,9 +684,6 @@ msgstr "Не более одного здания этого типа в гор�
 msgid "At most one building per %d residents"
 msgstr "Не более одного здания на %d жителей"
 
-msgid "At sea, %s left"
-msgstr "В море, осталось %s"
-
 msgid "Audio"
 msgstr "Аудио"
 
@@ -1881,6 +1878,9 @@ msgstr "Историческая справка:"
 msgid "Historical essay:"
 msgstr "Исторический очерк:"
 
+msgid "Homeward, %s left"
+msgstr "Домой, осталось %s"
+
 msgid "How far the sea may reach from the map edge, in hexes, so that it does not eat the map."
 msgstr "Насколько далеко море может зайти от края карты, в гексах, — чтобы оно не съело карту."
 
@@ -2724,6 +2724,9 @@ msgstr "Отозвать разведчиков. Обследован не бу�
 msgid "Recall the scouts?\n\nNone of the %d tiles will be surveyed."
 msgstr "Отозвать разведчиков?\n\nОбследовано не будет ни одной клетки из %d."
 
+msgid "Recalled: returning home, %s left"
+msgstr "Отозван: возвращается домой, осталось %s"
+
 msgid "Recipe is produced in a nonexistent building"
 msgstr "Рецепт производится в несуществующем здании"
 
@@ -3501,6 +3504,9 @@ msgstr "У товара нет цены."
 msgid "The goods the vessel carries along the route"
 msgstr "Груз, который транспорт везёт по маршруту"
 
+msgid "The goods whose names contain the typed text stay in the lists"
+msgstr "В списках остаются товары, в названии которых есть введённый текст"
+
 msgid "The identifier \"%s\" may consist of latin letters, digits and underscores only."
 msgstr "Идентификатор «%s» может состоять только из латинских букв, цифр и подчёркиваний."
 
@@ -3582,6 +3588,12 @@ msgstr "Радиус вокруг города, который всегда ос
 msgid "The road is built in sections, in parallel with the improvement"
 msgstr "Дорога строится по участкам, одновременно с улучшением"
 
+msgid "The route is already cancelled and the vessel is returning home."
+msgstr "Маршрут уже отменён, судно возвращается домой."
+
+msgid "The route is already closing after this voyage."
+msgstr "Маршрут закроется после этого рейса."
+
 msgid "The side of the square map, in hexes."
 msgstr "Сторона квадратной карты в гексах."
 
@@ -3626,6 +3638,12 @@ msgstr "Последний маршрут торговца ещё в море: �
 
 msgid "The vessel from %s is back: sold for %d coins, bought for %d coins."
 msgstr "Судно из %s вернулось: продано на %d монет, куплено на %d монет."
+
+msgid "The vessel from %s was lost at sea on the way home: the bought goods are gone. Sold for %d coins, bought for %d coins."
+msgstr "Судно из %s пропало в море на обратном пути: закупленные товары потеряны. Продано на %d монет, куплено на %d монет."
+
+msgid "The vessel is already returning home: the route is cancelled when it arrives."
+msgstr "Судно уже возвращается домой: маршрут будет отменён по прибытии."
 
 msgid "The vessel to %s was lost at sea: its cargo is gone."
 msgstr "Судно к %s пропало в море: груз потерян."
@@ -3735,6 +3753,9 @@ msgstr "Границы клеток"
 msgid "Time to maturity:"
 msgstr "Время до взросления:"
 
+msgid "To partner, %s left"
+msgstr "К партнёру, осталось %s"
+
 msgid "Toggle using this product as food"
 msgstr "Вкл/выкл использование этого продукта как еды"
 
@@ -3800,6 +3821,9 @@ msgstr "Тундра"
 
 msgid "Turn a one-time deal into a standing contract"
 msgstr "Превращает разовую сделку в долговременный контракт"
+
+msgid "Turn the vessel around: it returns home in the time it has already sailed, and the route is cancelled."
+msgstr "Развернуть судно: оно вернётся домой за то же время, что уже прошло, а маршрут будет отменён."
 
 msgid "Unavailable goods"
 msgstr "Недоступные товары"
@@ -10845,7 +10869,7 @@ msgstr "Медная руда — материнская порода, по ко
 
 msgctxt "resources.description"
 msgid "Copper sheet is [ref:products:copper|copper] rolled or hammered thin into broad plates that can be bent over a curved hull and nailed plank by plank. In seawater the surface slowly gives up copper compounds that settle as a faint film: shipworm that bites the hull dies on the film, and weed and barnacles find nothing clean to hold. The bottom stays smoother for far longer than tarred wood, so a sheathed hull keeps its speed on long crossings instead of dragging a living reef.\n\nFleets that crossed warm seas learned the lesson the hard way: worm-eaten planking and fouled bottoms cost more sailings than storms. The first coppered hulls also taught a second lesson, when iron fasteners wasted where they met copper in seawater; the remedy was fasteners of copper alloy rather than iron. Tar, pitch and sacrificial wooden skins had all been tried before, and all of them the worm bored through or the sea stripped away.\n\nIn the town the [ref:buildings:forge|Forge] and the [ref:buildings:smithing_workshop|Smithing Workshop] hammer [ref:products:copper|copper] into sheet, and the [ref:buildings:smithing_manufactory|Smithing Manufactory] rolls it between powered rollers under [ref:technologies:copper_sheathing|Copper Sheathing], the [ref:professions:blacksmith|blacksmith] holding the craft. At the [ref:buildings:boatyard|boatyard] the [ref:professions:boatbuilder|boatbuilder] fits the sheets over the planking; while the sheets are supplied, distant voyages lose fewer cargoes and sail faster."
-msgstr "Медный лист — это [ref:products:copper|медь], прокатанная или раскованная в широкие пластины, которые можно изогнуть по обводам корпуса и прибить доска за доской. В морской воде поверхность медленно отдаёт медные соединения, оседающие тонкой плёнкой: корабельный червь, вгрызающийся в корпус, гибнет от этой плёнки, а водорослям и балянусам не за что зацепиться на чистой поверхности. Днище остаётся гладким куда дольше смолёного дерева, и обшитый медью корпус сохраняет скорость на долгих переходах, а не тащит за собой живой риф.\\n\\nФлоты, ходившие по тёплым морям, усвоили это на горьком опыте: изъеденная червём обшивка и заросшие днища стоили больше плаваний, чем штормы. Первые медные днища преподали и второй урок: железный крепёж разрушался там, где в морской воде встречался с медью; средством стали болты из медного сплава, а не железные. Смола, вар и жертвованные деревянные рубашки пробовали до этого, но сквозь всё это червь прогрызался, а море сдирало прочь.\\n\\nВ городе [ref:buildings:forge|кузница] и [ref:buildings:smithing_workshop|кузнечная мастерская] куют [ref:products:copper|медь] в лист, а [ref:buildings:smithing_manufactory|кузнечная мануфактура] прокатывает его между силовыми вальцами по [ref:technologies:copper_sheathing|Медной обшивке], и дело держит [ref:professions:blacksmith|кузнец]. На [ref:buildings:boatyard|верфи] [ref:professions:boatbuilder|корабельщик] подгоняет листы поверх обшивки; пока листы поступают, дальние рейсы теряют меньше грузов и ходят быстрее."
+msgstr "Медный лист — это [ref:products:copper|медь], прокатанная или раскованная в широкие пластины, которые можно изогнуть по обводам корпуса и прибить доска за доской. В морской воде поверхность медленно отдаёт медные соединения, оседающие тонкой плёнкой: корабельный червь, вгрызающийся в корпус, гибнет от этой плёнки, а водорослям и балянусам не за что зацепиться на чистой поверхности. Днище остаётся гладким куда дольше смолёного дерева, и обшитый медью корпус сохраняет скорость на долгих переходах, а не тащит за собой живой риф.\\\n\\\nФлоты, ходившие по тёплым морям, усвоили это на горьком опыте: изъеденная червём обшивка и заросшие днища стоили больше плаваний, чем штормы. Первые медные днища преподали и второй урок: железный крепёж разрушался там, где в морской воде встречался с медью; средством стали болты из медного сплава, а не железные. Смола, вар и жертвованные деревянные рубашки пробовали до этого, но сквозь всё это червь прогрызался, а море сдирало прочь.\\\n\\\nВ городе [ref:buildings:forge|кузница] и [ref:buildings:smithing_workshop|кузнечная мастерская] куют [ref:products:copper|медь] в лист, а [ref:buildings:smithing_manufactory|кузнечная мануфактура] прокатывает его между силовыми вальцами по [ref:technologies:copper_sheathing|Медной обшивке], и дело держит [ref:professions:blacksmith|кузнец]. На [ref:buildings:boatyard|верфи] [ref:professions:boatbuilder|корабельщик] подгоняет листы поверх обшивки; пока листы поступают, дальние рейсы теряют меньше грузов и ходят быстрее."
 
 msgctxt "resources.description"
 msgid "Copper tools are the first metal the town put to work. Copper is a soft, reddish brown metal with a warm shine that dulls quickly to a dull red beneath a skin of green oxide, and it is the only common metal that can be hammered into shape while cold. Its ore comes in two kinds: native copper, a pure metal that surfaces in nuggets among the gravel of the dry hills, and the green banded stone of malachite, which gives the metal its name. Copper melts far more easily than iron and can be poured into a mould, but it is soft enough to blunt at once, and a copper axe cuts firewood and then bends.\n\nThe first metal of humanity was found in Anatolia, Cyprus and the Balkans, where the mines of the Aegean were worked for the red metal itself. Copper beads, awls and daggers of the fifth and fourth millennia before Christ come out of the graves of the ancient Near East, and the same ground gave Egypt its axes, chisels and adzes, cut from the metal that came out of the Sinai and the Wadi Hammamat. The craft spread along the roads of the Mediterranean and across the Sahara, and later the Spaniards carried it to the Americas, where the copper of the Andes was cold-hammered into the same tools by peoples who never saw a furnace.\n\nIn the town the metal is dug from the [ref:improvements:mine|mine] as [ref:products:copper_ore|Copper Ore] and as the native nuggets that need no smelting at all, and the [ref:buildings:smelter|Smelter] frees it from the stone. The [ref:buildings:forge|Forge] and the [ref:buildings:smithing_workshop|Smithing Workshop] then hammer and pour the [ref:products:copper|Copper] into [ref:products:copper_tools|Copper Tools]: axes, hoes, chisels, needles and the blunt working edges the town can afford. The [ref:professions:blacksmith|blacksmith] holds the trade, and the tools pass to the [ref:professions:farmer|farmer] and the [ref:professions:miner|miner], whose work is heavier than copper can bear for long."

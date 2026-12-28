@@ -7,8 +7,15 @@
 # and puts it into the warehouse. The lines share the capacity of the vessel.
 #
 # A voyage is a batch: nothing is settled while the vessel is at sea, and the whole result comes
-# at the arrival. A lost voyage (a chance per voyage) loses its cargo and nothing else: the route
-# goes on by itself, and the next voyage starts at once when a slot is free.
+# at the arrival. A round trip has two halves of equal length: the vessel sails to the partner
+# (the first half) and comes home (the second half). A voyage is lost with a chance per voyage:
+# the deal at the partner still counts, but the goods bought there never reach the city. The
+# route goes on by itself, and the next voyage starts at once when a slot is free.
+#
+# A recall of a route in port removes it at once. A voyage in its first half turns back before
+# the partner: it returns home in the time it has already sailed, no trade happens, and the
+# route is removed when it docks. A voyage in its second half is not turned around: it is
+# already on its way home, so the recall only closes the route after this voyage arrives.
 #
 # The number of routes that run at the same time is the slot limit: one slot per staffed
 # market on the foreign market recipe (CityData.get_foreign_trade_slots). With no slot no route
@@ -32,6 +39,8 @@ const DIRECTION_SELL := "sell"
 const DIRECTION_BUY := "buy"
 const STATE_IDLE := "idle"
 const STATE_SAILING := "sailing"
+const PHASE_OUTBOUND := "outbound"
+const PHASE_HOMEWARD := "homeward"
 
 var _partners = null
 var _routes: Array = []
@@ -152,14 +161,32 @@ func update_route(route_id: String, lines: Array) -> Dictionary:
     return {"ok": true, "message": ""}
 
 
-# Removes a route. The cargo on board goes back into the warehouse: nothing is lost by the
-# player's own decision.
+# Recalls a route. A route in port is removed at once: its goods are not loaded yet. A voyage in
+# its first half turns back before the partner: the vessel returns in the time it has already
+# sailed, no trade happens, and the route is removed when it docks. A voyage in its second half
+# is already on its way home, so the recall only closes the route after this voyage arrives.
 func remove_route(route_id: String) -> void:
     for i in range(_routes.size()):
-        if str(_routes[i].get("id", "")) == route_id:
-            _return_cargo(_routes[i])
+        var route: Dictionary = _routes[i]
+        if str(route.get("id", "")) != route_id:
+            continue
+        if str(route.get("state", "")) != STATE_SAILING:
+            _return_cargo(route)
             _routes.remove_at(i)
             return
+        if bool(route.get("recalled", false)):
+            return
+        var elapsed := float(route.get("elapsed", 0.0))
+        var duration := float(route.get("duration", 0.0))
+        if elapsed < duration * 0.5:
+            route["recalled"] = true
+            route["turned_back"] = true
+            route["retiring"] = true
+            route["duration"] = maxf(elapsed * 2.0, elapsed)
+        elif not bool(route.get("retiring", false)):
+            route["recalled"] = true
+            route["retiring"] = true
+        return
 
 
 # Advances the voyages by delta game seconds. Called on every frame, like the deliveries.
@@ -255,10 +282,22 @@ func _arrive(route: Dictionary) -> void:
     var voyage_chance := float(route.get("loss_chance", -1.0))
     if voyage_chance < 0.0:
         voyage_chance = _effective_loss_chance(_voyage_effects())
-    if _roll_loss(str(route["id"]), voyage_number, voyage_chance):
-        report["lost"] = true
-        voyage_settled.emit(report)
+    var lost := _roll_loss(str(route["id"]), voyage_number, voyage_chance)
+    # A vessel recalled in the first half never reached the partner: no trade happens, and the
+    # cargo loaded from the city comes back unless the vessel is lost on the way home.
+    if bool(route.get("turned_back", false)):
+        route["turned_back"] = false
+        route["recalled"] = false
+        if lost:
+            report["lost"] = true
+            voyage_settled.emit(report)
+            return
+        for product_id in cargo:
+            _city_data().add_to_storage(str(product_id), int(cargo[product_id]), "common")
         return
+    route["recalled"] = false
+    # The deal is made at the partner before the return leg: the sale and the purchase count even
+    # when the vessel is lost on the way home, but the bought goods never reach the city then.
     var units := 0
     var sold_units: Dictionary = {}
     var bought_units: Dictionary = {}
@@ -288,24 +327,27 @@ func _arrive(route: Dictionary) -> void:
         var cost := int(round(amount * _partner_sell_price(partner, product_id)))
         if not _city_data().spend_treasury(cost):
             continue
-        _city_data().add_to_storage(product_id, amount, "common")
         bought_units[product_id] = amount
         cost_total += cost
         units += amount
+        if not lost:
+            _city_data().add_to_storage(product_id, amount, "common")
     _reputation_units += units
     report["sold"] = sold_units
     report["bought"] = bought_units
     report["revenue"] = revenue_total
     report["cost"] = cost_total
-    if not sold_units.is_empty() or not bought_units.is_empty():
+    report["lost"] = lost
+    if lost or not sold_units.is_empty() or not bought_units.is_empty():
         voyage_settled.emit(report)
 
 
 # The routes as the interface shows them: one dictionary per route, in the shape of a deal row.
 # progress is the share of the voyage at sea (0 when the route is in port), remaining the seconds
-# left of it. summary is the cargo of the route as a line of text: the lines of the voyage at sea
-# (the sale goods with the amounts actually loaded, the purchase lines it will settle by), or the
-# planned lines of a route in port.
+# left of it, phase the half of the voyage ("outbound" before the partner, "homeward" after the
+# turn or after a recall). summary is the cargo of the route as a line of text: the lines of the
+# voyage at sea (the sale goods with the amounts actually loaded, the purchase lines it will
+# settle by), or the planned lines of a route in port.
 func get_route_views() -> Array:
     var views: Array = []
     for route in _routes:
@@ -319,6 +361,9 @@ func get_route_views() -> Array:
         if sailing and duration > 0.0:
             progress = clampf(float(route["elapsed"]) / duration, 0.0, 1.0)
             remaining = maxf(0.0, duration - float(route["elapsed"]))
+        var phase := ""
+        if sailing:
+            phase = _phase_of(route)
         views.append({
             "kind": "route",
             "id": str(route["id"]),
@@ -328,10 +373,22 @@ func get_route_views() -> Array:
             "state": str(route["state"]),
             "progress": progress,
             "remaining": remaining,
+            "phase": phase,
             "retiring": bool(route.get("retiring", false)),
+            "recalled": bool(route.get("recalled", false)),
             "summary": _lines_summary(_route_cargo_lines(route)),
         })
     return views
+
+
+# The half of the voyage the vessel is in: "outbound" before it reaches the partner, "homeward"
+# after the turn. A recalled voyage is always homeward.
+func _phase_of(route: Dictionary) -> String:
+    if bool(route.get("turned_back", false)):
+        return PHASE_HOMEWARD
+    if float(route.get("elapsed", 0.0)) < float(route.get("duration", 0.0)) * 0.5:
+        return PHASE_OUTBOUND
+    return PHASE_HOMEWARD
 
 
 # The lines the route carries now. A voyage at sea keeps the lines it sailed with, and its sale

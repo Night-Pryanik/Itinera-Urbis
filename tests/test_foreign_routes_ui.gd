@@ -11,9 +11,11 @@
 #   3. The list signature does not depend on voyage progress or time remaining.
 #   4. A structural change rebuilds the row: a voyage that is ready has no bar.
 #   5. The row shows the cargo of the route, and the routes stay out of the "Trade deals" list.
-#   6. The new-route action opens the shared trade window in foreign-partner mode.
-#   7. The shared window uses route-specific confirmation and follows localization.
-#   8. A confirmed departure and the close button return to the city interface on the Distant
+#   6. The recall action follows the half of the voyage: turn back in the first half, close on
+#      arrival in the second half, disabled once the route is already recalled or closing.
+#   7. The new-route action opens the shared trade window in foreign-partner mode.
+#   8. The shared window uses route-specific confirmation and follows localization.
+#   9. A confirmed departure and the close button return to the city interface on the Distant
 #      trade partners section; a window opened outside the city closes back to the map.
 extends SceneTree
 
@@ -61,7 +63,9 @@ func _route(route_id: String, state: String, progress: float, remaining: float) 
         "state": state,
         "progress": progress,
         "remaining": remaining,
+        "phase": "outbound" if state == "sailing" else "",
         "retiring": false,
+        "recalled": false,
         "summary": "wheat ×10",
     }
 
@@ -172,9 +176,21 @@ func _run() -> void:
             "the bar follows the progress: %s" % str(bar_before.value))
     check(status_before.text == tab._route_status_text(_route("r1", "sailing", 0.5, 30.0)),
             "the status follows the time left: %s" % status_before.text)
-    check(tab._route_status_text(_route("r1", "sailing", 0.5, 338.95)) == "At sea, 339 sec left",
+    check(tab._route_status_text(_route("r1", "sailing", 0.5, 338.95)) == "To partner, 339 sec left",
             "the remaining time is shown in whole seconds: %s"
                     % tab._route_status_text(_route("r1", "sailing", 0.5, 338.95)))
+    var homeward_status := _route("r1", "sailing", 0.7, 90.0)
+    homeward_status["phase"] = "homeward"
+    check(tab._route_status_text(homeward_status) == "Homeward, 90 sec left",
+            "the homeward half is named in the status: %s"
+                    % tab._route_status_text(homeward_status))
+    var recalled_status := _route("r1", "sailing", 0.5, 60.0)
+    recalled_status["phase"] = "homeward"
+    recalled_status["recalled"] = true
+    recalled_status["retiring"] = true
+    check(tab._route_status_text(recalled_status) == "Recalled: returning home, 60 sec left",
+            "a recalled voyage shows that it is returning home: %s"
+                    % tab._route_status_text(recalled_status))
 
     # ---- 3. The signature ignores the progress and the time left ----
     var sig_a: String = tab._routes_signature_of([_route("r1", "sailing", 0.1, 60.0)])
@@ -184,6 +200,14 @@ func _run() -> void:
     changed_cargo["summary"] = "wheat ×5"
     check(tab._routes_signature_of([changed_cargo]) != sig_a,
             "the cargo of a route is in the signature of the routes list")
+    var changed_phase := _route("r1", "sailing", 0.1, 60.0)
+    changed_phase["phase"] = "homeward"
+    check(tab._routes_signature_of([changed_phase]) != sig_a,
+            "the phase of a voyage is in the signature of the routes list")
+    var changed_recall := _route("r1", "sailing", 0.1, 60.0)
+    changed_recall["recalled"] = true
+    check(tab._routes_signature_of([changed_recall]) != sig_a,
+            "the recall of a route is in the signature of the routes list")
 
     # ---- 4. A change of the structure rebuilds the row ----
     var sig_ready: String = tab._routes_signature_of([_route("r1", "ready", 0.0, 0.0)])
@@ -202,6 +226,53 @@ func _run() -> void:
     var distant_list: Node = tab.distant_list
     check(distant_list.get_child_count() == 1 and distant_list.get_child(0) is Label,
             "with no routes the distant trade partners section shows the empty state")
+
+    # ---- 4b. The recall action follows the half of the voyage ----
+    stub.routes = [_route("r1", "sailing", 0.2, 240.0)]
+    tab.update_values()
+    await process_frame
+    var recall_button: Button = tab._route_rows["r1"].get("recall", null)
+    check(recall_button != null and not recall_button.disabled
+            and recall_button.tooltip_text
+                    == "Turn the vessel around: it returns home in the time it has already sailed, and the route is cancelled.",
+            "the recall in the first half turns the vessel around: %s"
+                    % (recall_button.tooltip_text if recall_button != null else "<none>"))
+    var homeward_route := _route("r1", "sailing", 0.7, 90.0)
+    homeward_route["phase"] = "homeward"
+    stub.routes = [homeward_route]
+    tab.update_values()
+    await process_frame
+    recall_button = tab._route_rows["r1"].get("recall", null)
+    check(recall_button != null and not recall_button.disabled
+            and recall_button.tooltip_text
+                    == "The vessel is already returning home: the route is cancelled when it arrives.",
+            "the recall in the second half only closes the route on arrival: %s"
+                    % (recall_button.tooltip_text if recall_button != null else "<none>"))
+    var recalled_route := _route("r1", "sailing", 0.5, 60.0)
+    recalled_route["phase"] = "homeward"
+    recalled_route["recalled"] = true
+    recalled_route["retiring"] = true
+    stub.routes = [recalled_route]
+    tab.update_values()
+    await process_frame
+    recall_button = tab._route_rows["r1"].get("recall", null)
+    check(recall_button != null and recall_button.disabled
+            and recall_button.tooltip_text
+                    == "The route is already cancelled and the vessel is returning home.",
+            "an already recalled route cannot be recalled again")
+    var closing_route := _route("r1", "sailing", 0.7, 90.0)
+    closing_route["phase"] = "homeward"
+    closing_route["retiring"] = true
+    stub.routes = [closing_route]
+    tab.update_values()
+    await process_frame
+    recall_button = tab._route_rows["r1"].get("recall", null)
+    check(recall_button != null and recall_button.disabled
+            and recall_button.tooltip_text == "The route is already closing after this voyage.",
+            "a route closing after its voyage cannot be recalled in the second half")
+    stub.routes = []
+    tab.update_values()
+    await process_frame
 
     # ---- 5. The route action opens the shared trade window ----
     tab._ensure_route_button()

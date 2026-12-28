@@ -56,11 +56,20 @@ because no town produces it.
 ## Voyages
 
 - A voyage is a batch: the goods are settled when the vessel returns, not as a flow each tick.
-- A round trip lasts 5–10 minutes, depending on the distance. Technologies shorten it.
+- A round trip lasts 5–10 minutes, depending on the distance. Technologies shorten it. The trip
+  has two halves of equal length: the vessel sails to the partner (the first half) and comes
+  home (the second half); the deal is made at the partner before the return leg.
+- A route can be recalled. A route in port is removed at once. A voyage in its first half turns
+  back before the partner: it returns home in the time it has already sailed, no trade happens,
+  and the route is removed when it docks. A voyage in its second half is already on its way
+  home, so the recall only closes the route after this voyage arrives, and the voyage is
+  settled as usual.
 - The base capacity of the first vessel (galley) is about 100 units per voyage.
   Technologies increase it.
-- A voyage can be lost with a base chance of about 20%. Technologies reduce the chance.
-  Only the cargo is lost: the route continues on its own, and the next voyage starts at once.
+- A voyage can be lost with a base chance of about 20%. Technologies reduce the chance. The loss
+  happens on the return leg, after the deal at the partner: the sale is paid and the purchase is
+  spent, but the bought goods never reach the city. The route continues on its own, and the next
+  voyage starts at once.
 - Occupational consumption can carry voyage effects beside the production bonus:
   `voyage_loss_reduction` (an absolute cut of the loss chance) and
   `voyage_time_reduction` (a fraction cut of the duration). While a boatyard's
@@ -98,6 +107,10 @@ mechanic can later become objects (construction, upkeep, loss) without changing 
   bar, the cargo the vessel carries along the route (the sale and purchase lines of the voyage at
   sea, or the planned lines of a route in port) and the "Recall" action.
 - While a voyage runs: a timer and a progress bar in the row of the route.
+- The recall action of a row follows the half of the voyage: in the first half it turns the
+  vessel around, in the second half it only closes the route on arrival; a route already recalled
+  or closing after its voyage cannot be recalled again. The status of the row names the half
+  ("To partner" / "Homeward") and a recalled voyage ("Recalled: returning home").
 - On arrival: a notification with the goods sold and bought and the revenue earned.
 - Confirming the departure closes the partner window and returns the player to the city interface on
   the Trade tab, "Distant trade partners" section, where the new route is listed. Closing the window
@@ -130,6 +143,11 @@ What is in the game now, and where it lives.
   departure, after `CityData.get_voyage_effects`), and keeps the reputation. It emits
   `voyage_settled` with the report of an arrival. It is held by the map state (scripts/main_map/state.gd),
   advanced every frame (scripts/main_map.gd) and saved with the game (scripts/SaveManager.gd).
+  The halves of a voyage are `PHASE_OUTBOUND` / `PHASE_HOMEWARD` of the route view; a recall in
+  the first half sets `recalled` / `turned_back`, shortens `duration` to twice the elapsed time
+  and skips the trade on arrival; a recall in the second half only sets `recalled` / `retiring`.
+  A lost voyage still settles the sale and the purchase, but the bought goods are not put into
+  the warehouse.
 - **Slots.** `CityData.foreign_trade_slots` counts the staffed markets that run the recipe, one slot
   each. A route over the limit is retired: the voyage at sea completes, then the route is removed.
   A route that is leaving keeps its position until it has arrived, so the next route of the trader
@@ -151,10 +169,13 @@ What is in the game now, and where it lives.
   section the window was opened from, and closing the window (or confirming the departure) brings
   the city back through `open_city_trade` on the Trade tab, "Distant trade partners" section.
 - **Tests.** tests/test_foreign_partners.gd (generation, the pools of the era, the names),
-  tests/test_foreign_trade.gd (refusals, prices, loss, reputation, slots, reports, save round trip),
+  tests/test_foreign_trade.gd (refusals, prices, loss, reputation, slots, reports, save round trip,
+  recalls in port, in the first half and in the second half, the loss of a recalled vessel and the
+  purchase lost on the way home),
   tests/test_foreign_routes_ui.gd (the rows of the voyages in the live section, the cargo line,
   the route capacity, the shared route-plan window, the language, the return to the city interface
-  after the departure and after closing the window),
+  after the departure and after closing the window, the recall action and the status of the
+  voyage halves),
   tests/test_foreign_routes_restore.gd (the whole player path: a staffed market, a route on its
   way, the save, the continue; the route slot and the available-route count are right before the
   first tick, and the route survives the tick).

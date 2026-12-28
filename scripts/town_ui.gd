@@ -307,6 +307,13 @@ var _buy_sort_descending: bool = false
 var _sell_sort_key: String = SORT_NONE
 var _sell_sort_descending: bool = false
 
+# The search field above the columns filters both lists by any part of a good's name
+# (case-insensitive). The field itself is never rebuilt, so the caret stays where the
+# player types; only the rows are rebuilt.
+var _search_field: LineEdit = null
+var _search_text := ""
+var _cached_search_text := ""
+
 # The trade settings panel and its controls (null while it is closed).
 var _trade_panel: Control = null
 var _amount_edit: LineEdit = null
@@ -344,6 +351,7 @@ func _ready():
     sell_price_sort_button.pressed.connect(_on_sell_sort_pressed.bind(SORT_PRICE))
     _setup_sort_buttons()
     _setup_foreign_partner_option()
+    _setup_search_field()
     _build_foreign_route_plan_panel()
     _build_pool_separator()
     _wire_scroll_gutter(buy_scroll)
@@ -437,18 +445,24 @@ func _center_window() -> void:
         _foreign_partner_option.position = Vector2(16.0, 44.0)
         _foreign_partner_option.size = Vector2(maxf(window_panel.size.x - 32.0, 0.0), 28.0)
         _foreign_partner_option.visible = _foreign_mode
+    var search_y := 68.0
     if _foreign_mode:
         title_label.offset_bottom = 40.0
         status_label.offset_top = 76.0
         status_label.offset_bottom = 98.0
-        columns_hbox.offset_top = 104.0
+        search_y = 102.0
+        columns_hbox.offset_top = 134.0
         columns_hbox.offset_bottom = -164.0
     else:
         title_label.offset_bottom = 56.0
         status_label.offset_top = 44.0
         status_label.offset_bottom = 66.0
-        columns_hbox.offset_top = 68.0
+        search_y = 68.0
+        columns_hbox.offset_top = 100.0
         columns_hbox.offset_bottom = -16.0
+    if _search_field != null and is_instance_valid(_search_field):
+        _search_field.position = Vector2(16.0, search_y)
+        _search_field.size = Vector2(maxf(window_panel.size.x - 32.0, 0.0), 28.0)
     if _route_plan_panel != null and is_instance_valid(_route_plan_panel):
         _route_plan_panel.visible = _foreign_mode
     var panel_size: Vector2 = window_panel.size
@@ -466,6 +480,28 @@ func _setup_foreign_partner_option() -> void:
     _foreign_partner_option.visible = false
     _foreign_partner_option.item_selected.connect(_on_foreign_partner_selected)
     window_panel.add_child(_foreign_partner_option)
+
+
+func _setup_search_field() -> void:
+    _search_field = LineEdit.new()
+    _search_field.name = "SearchField"
+    _search_field.placeholder_text = tr("Search by name")
+    _search_field.clear_button_enabled = true
+    _search_field.tooltip_text = tr("The goods whose names contain the typed text stay in the lists")
+    _search_field.text_changed.connect(_on_search_text_changed)
+    window_panel.add_child(_search_field)
+
+func _on_search_text_changed(text: String) -> void:
+    _search_text = text
+    _refresh()
+
+func _reset_search() -> void:
+    _search_text = ""
+    if _search_field != null and is_instance_valid(_search_field):
+        _search_field.text = ""
+
+func _search_needle() -> String:
+    return _search_text.strip_edges().to_lower()
 
 
 func _build_foreign_route_plan_panel() -> void:
@@ -666,6 +702,7 @@ func open_town(town: Dictionary, trade_available: bool = true):
     # A new town starts with no resource selected: the panel of the previous town must
     # not stay open over the rows of another town.
     _clear_selection()
+    _reset_search()
     var rebuilt_lists := _refresh()
     _center_window()
     show()
@@ -687,6 +724,7 @@ func open_foreign_trade(partners: Array) -> void:
     for index in range(_foreign_partners.size()):
         _foreign_partner_option.add_item(_foreign_partner_item_text(_foreign_partners[index]), index)
     _foreign_partner_option.show()
+    _reset_search()
     _activate_foreign_partner(0)
     _center_window()
     show()
@@ -761,6 +799,9 @@ func _on_foreign_locale_changed(_locale: String) -> void:
         _route_plan_title_label.text = tr("Route plan")
     if _route_plan_empty_label != null and is_instance_valid(_route_plan_empty_label):
         _route_plan_empty_label.text = tr("Select goods to add them to the route plan.")
+    if _search_field != null and is_instance_valid(_search_field):
+        _search_field.placeholder_text = tr("Search by name")
+        _search_field.tooltip_text = tr("The goods whose names contain the typed text stay in the lists")
     if _departure_button != null and is_instance_valid(_departure_button):
         _departure_button.text = tr("Confirm departure")
         _departure_button.tooltip_text = tr("Confirm the route plan and send the vessel")
@@ -819,7 +860,8 @@ func _refresh() -> bool:
             or _buy_sort_key != _cached_buy_sort_key \
             or _buy_sort_descending != _cached_buy_sort_descending \
             or _sell_sort_key != _cached_sell_sort_key \
-            or _sell_sort_descending != _cached_sell_sort_descending
+            or _sell_sort_descending != _cached_sell_sort_descending \
+            or _search_text != _cached_search_text
     _rebuild_sell_stock_cache()
     if rebuild_lists:
         _row_nodes.clear()
@@ -840,6 +882,7 @@ func _refresh() -> bool:
         _cached_buy_sort_descending = _buy_sort_descending
         _cached_sell_sort_key = _sell_sort_key
         _cached_sell_sort_descending = _sell_sort_descending
+        _cached_search_text = _search_text
         _resource_lists_cache_valid = true
     # The lists were rebuilt from scratch, so the open trade panel (if any) and the
     # highlight of its row have to be put back on top of the fresh rows. The contract of
@@ -849,7 +892,9 @@ func _refresh() -> bool:
     # A selection that can no longer be traded from — the goods left the warehouse of the
     # city while the column was being rebuilt — is dropped together with its panel: there is
     # nothing to trade, so there is nothing to show (see _row_tradable).
-    if not _selected_key.is_empty() and not _row_tradable(_selected_side, _selected_id):
+    if not _selected_key.is_empty() \
+            and (not _row_tradable(_selected_side, _selected_id) \
+                    or not _row_nodes.has(_selected_key)):
         _clear_selection()
     if not _selected_key.is_empty():
         var keep_amount := _current_amount()
@@ -1225,6 +1270,7 @@ func _fill_resource_list(container: VBoxContainer, pool, empty_text: String,
     # are both "Fruits"), and they are two different demands.
     var grouped: Dictionary = {}
     var shown_names: Dictionary = {}
+    var needle := _search_needle()
     for resource_id in pool:
         if resource_id == null:
             continue
@@ -1232,6 +1278,8 @@ func _fill_resource_list(container: VBoxContainer, pool, empty_text: String,
         if id.is_empty() or id == "<null>":
             continue
         var display_name := _get_resource_display_name(id)
+        if not needle.is_empty() and display_name.to_lower().find(needle) < 0:
+            continue
         var dedupe_key := id if _is_group_id(id) else display_name
         if shown_names.has(dedupe_key):
             continue
@@ -1240,6 +1288,7 @@ func _fill_resource_list(container: VBoxContainer, pool, empty_text: String,
         if not grouped.has(category):
             grouped[category] = []
         grouped[category].append({"id": id, "name": display_name})
+    var shown_any := false
     for category_id in _ordered_categories(grouped):
         var items: Array = grouped[category_id]
         if items.is_empty():
@@ -1247,8 +1296,14 @@ func _fill_resource_list(container: VBoxContainer, pool, empty_text: String,
         _sort_resource_items(items, side)
         container.add_child(UiHelpers.build_category_header(_get_category_name(category_id)))
         for item in items:
+            shown_any = true
             container.add_child(_build_resource_row(
                     item["id"], item["name"], side, with_stock))
+    if not shown_any:
+        var empty_label := Label.new()
+        empty_label.text = tr("Nothing found") if not needle.is_empty() else empty_text
+        empty_label.modulate = UI_THEME.color("text_muted")
+        container.add_child(empty_label)
 
 # Builds one row of a trade column: the icon, the name, the price of one unit and —
 # for the sale column — the quality stars and the units on the stock of the town.
