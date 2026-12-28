@@ -259,6 +259,7 @@ func _ready():
         await _yield_loading_frame()
         town_manager.load_towns(SaveManager.saved_data.get("towns", []))
         foreign_partner_manager.deserialize(SaveManager.saved_data.get("foreign_partners", []))
+        foreign_partner_manager.refresh_pools(int(SaveManager.saved_data.get("current_era_index", 0)))
         foreign_trade_manager.initialize(foreign_partner_manager)
         foreign_trade_manager.deserialize(SaveManager.saved_data.get("foreign_trade", {}))
         towns = town_manager.towns
@@ -670,8 +671,6 @@ func _process(delta):
     if delivery_manager != null:
         delivery_manager.advance(delta)
     # The voyages of the foreign routes advance with the arrivals (see foreign_trade_manager.gd).
-    # The slots are the staffed markets on the foreign trade recipe (CityData.get_foreign_trade_slots).
-    foreign_trade_manager.set_slot_limit(CityData.get_foreign_trade_slots())
     foreign_trade_manager.advance(delta)
 
     _simulation_tick(delta)

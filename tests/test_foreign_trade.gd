@@ -25,147 +25,151 @@ var _failed := false
 # Receives the voyage reports of the manager: a plain object, so the test does not depend on how
 # a lambda captures an array.
 class ReportSink extends RefCounted:
-	var reports: Array = []
+    var reports: Array = []
 
-	func receive(report: Dictionary) -> void:
-		reports.append(report)
+    func receive(report: Dictionary) -> void:
+        reports.append(report)
 
 
 class PartnerStub extends RefCounted:
-	var partner := {
-		"id": "partner_1",
-		"voyage_minutes": 5.0,
-		"sell_pool": ["wheat"],
-		"buy_pool": ["wheat"],
-	}
+    var partner := {
+        "id": "partner_1",
+        "voyage_minutes": 5.0,
+        "sell_pool": ["wheat"],
+        "buy_pool": ["wheat"],
+    }
 
-	func get_partner(partner_id: String) -> Dictionary:
-		return partner if partner_id == "partner_1" else {}
+    func get_partner(partner_id: String) -> Dictionary:
+        return partner if partner_id == "partner_1" else {}
 
 
 func _initialize() -> void:
-	WATCHDOG.arm(self)
-	trade_script = load("res://scripts/foreign_trade_manager.gd")
-	# The prices come from the data: it is loaded first, because loading replaces the balance.
-	get_root().get_node("GameData").load_all_data()
-	var balance: Dictionary = get_root().get_node("GameData").game_balance
-	balance["foreign_base_loss_chance"] = 0.0
-	balance["foreign_base_capacity"] = 100
-	balance["foreign_reputation_units_per_level"] = 1000
+    WATCHDOG.arm(self)
+    trade_script = load("res://scripts/foreign_trade_manager.gd")
+    # The prices come from the data: it is loaded first, because loading replaces the balance.
+    get_root().get_node("GameData").load_all_data()
+    var balance: Dictionary = get_root().get_node("GameData").game_balance
+    balance["foreign_base_loss_chance"] = 0.0
+    balance["foreign_base_capacity"] = 100
+    balance["foreign_reputation_units_per_level"] = 1000
 
-	var city = get_root().get_node("CityData")
-	city.world_seed = 777
-	city.treasury = 1000000
-	city.city_storage.clear()
-	city.city_quality_detail.clear()
+    var city = get_root().get_node("CityData")
+    city.world_seed = 777
+    city.treasury = 1000000
+    city.city_storage.clear()
+    city.city_quality_detail.clear()
 
-	var partners := PartnerStub.new()
+    var partners := PartnerStub.new()
 
-	# 1. Refusals.
-	var manager = trade_script.new()
-	manager.initialize(partners)
-	var sink := ReportSink.new()
-	manager.voyage_settled.connect(sink.receive)
-	check(not manager.create_route("partner_1", [_line("wheat", "sell", 5)]).ok,
-			"no route without a trader's slot")
-	manager.set_slot_limit(1)
-	check(not manager.create_route("partner_1", []).ok, "an empty route is refused")
-	check(not manager.create_route("partner_1", [_line("gold_nugget", "sell", 5)]).ok,
-			"a good the partner does not buy is refused")
-	check(not manager.create_route("partner_1", [_line("wheat", "sell", 150)]).ok,
-			"a line over the capacity is refused")
-	check(not manager.create_route("partner_1", [_line("wheat", "sell", 0)]).ok,
-			"a line with no amount is refused")
-	check(not manager.create_route("nobody", [_line("wheat", "sell", 5)]).ok,
-			"an unknown partner is refused")
+    # 1. Refusals.
+    var manager = trade_script.new()
+    manager.initialize(partners)
+    var sink := ReportSink.new()
+    manager.voyage_settled.connect(sink.receive)
+    check(not manager.create_route("partner_1", [_line("wheat", "sell", 5)]).ok,
+            "no route without a trader's slot")
+    manager.set_slot_limit(1)
+    check(not manager.create_route("partner_1", []).ok, "an empty route is refused")
+    check(not manager.create_route("partner_1", [_line("gold_nugget", "sell", 5)]).ok,
+            "a good the partner does not buy is refused")
+    check(not manager.create_route("partner_1", [_line("wheat", "sell", 150)]).ok,
+            "a line over the capacity is refused")
+    check(not manager.create_route("partner_1", [_line("wheat", "sell", 0)]).ok,
+            "a line with no amount is refused")
+    check(not manager.create_route("nobody", [_line("wheat", "sell", 5)]).ok,
+            "an unknown partner is refused")
 
-	# 2. A departure takes the sold goods out of the warehouse.
-	city.add_to_storage("wheat", 50, "common")
-	var created: Dictionary = manager.create_route("partner_1", [_line("wheat", "sell", 20)])
-	check(created.ok, "a valid route is created")
-	var route_id: String = created.route_id
-	manager.advance(0.1)
-	check(city.get_storage_amount("wheat") == 30, "the departure takes 20 wheat out of the warehouse")
-	check(manager.get_route(route_id)["state"] == "sailing", "the route sails after the departure")
+    # 2. A departure takes the sold goods out of the warehouse.
+    city.add_to_storage("wheat", 50, "common")
+    var created: Dictionary = manager.create_route("partner_1", [_line("wheat", "sell", 20)])
+    check(created.ok, "a valid route is created")
+    var route_id: String = created.route_id
+    manager.advance(0.1)
+    check(city.get_storage_amount("wheat") == 30,
+            "the departure takes 20 wheat out of the warehouse")
+    check(manager.get_route(route_id)["state"] == "sailing", "the route sails after the departure")
 
-	# 3. The arrival pays twice the local price, and the next voyage starts at once.
-	var coins_before: int = city.treasury
-	manager.advance(300.0)
-	var price := float(get_root().get_node("GameData").get_price("wheat")) * 2.0
-	check(price > 0.0, "the test has a price for wheat (the data is loaded)")
-	check(city.treasury - coins_before == int(round(20 * price)),
-			"the arrival pays 20 wheat at twice the local price")
-	check(manager.get_route(route_id)["state"] == "sailing",
-			"the route departs again by itself after the arrival")
-	# The second voyage left in the same frame: 30 - 20 = 10 wheat remain.
-	check(city.get_storage_amount("wheat") == 10, "the second departure takes the next 20 wheat")
+    # 3. The arrival pays twice the local price, and the next voyage starts at once.
+    var coins_before: int = city.treasury
+    manager.advance(300.0)
+    var price := float(get_root().get_node("GameData").get_price("wheat")) * 2.0
+    check(price > 0.0, "the test has a price for wheat (the data is loaded)")
+    check(city.treasury - coins_before == int(round(20 * price)),
+            "the arrival pays 20 wheat at twice the local price")
+    check(manager.get_route(route_id)["state"] == "sailing",
+            "the route departs again by itself after the arrival")
+    # The second voyage left in the same frame: 30 - 20 = 10 wheat remain.
+    check(city.get_storage_amount("wheat") == 10, "the second departure takes the next 20 wheat")
 
-	# 6. The reputation counts the sold units, and a sale is reported with its revenue.
-	check(not sink.reports.is_empty() and not bool(sink.reports[0]["lost"]) and int(sink.reports[0]["revenue"]) > 0,
-			"a sale is reported with its revenue: " + str(sink.reports))
-	check(manager.get_reputation_units() == 20, "the sold units count for the reputation")
+    # 6. The reputation counts the sold units, and a sale is reported with its revenue.
+    var sale: Dictionary = sink.reports[0] if not sink.reports.is_empty() else {}
+    var sold := not sale.is_empty() and not bool(sale.get("lost", true))
+    check(sold and int(sale.get("revenue", 0)) > 0,
+            "a sale is reported with its revenue: " + str(sink.reports))
+    check(manager.get_reputation_units() == 20, "the sold units count for the reputation")
 
-	# 5. A lost voyage loses the cargo and pays nothing: the next arrival uses a rigged chance.
-	balance["foreign_base_loss_chance"] = 1.0
-	coins_before = city.treasury
-	manager.advance(300.0)
-	check(city.treasury == coins_before, "a lost voyage pays nothing")
-	check(manager.get_reputation_units() == 20, "a lost voyage adds nothing to the reputation")
-	check(not sink.reports.is_empty() and bool(sink.reports[-1]["lost"]), "a lost voyage reports the loss")
-	# The third voyage takes the 10 wheat that are left; the lost cargo of the second one is gone.
-	check(city.get_storage_amount("wheat") == 0, "the cargo of a lost voyage is not returned")
-	balance["foreign_base_loss_chance"] = 0.0
+    # 5. A lost voyage loses the cargo and pays nothing: the next arrival uses a rigged chance.
+    balance["foreign_base_loss_chance"] = 1.0
+    coins_before = city.treasury
+    manager.advance(300.0)
+    check(city.treasury == coins_before, "a lost voyage pays nothing")
+    check(manager.get_reputation_units() == 20, "a lost voyage adds nothing to the reputation")
+    check(not sink.reports.is_empty() and bool(sink.reports[-1]["lost"]),
+            "a lost voyage reports the loss")
+    # The third voyage takes the 10 wheat that are left; the lost cargo of the second one is gone.
+    check(city.get_storage_amount("wheat") == 0, "the cargo of a lost voyage is not returned")
+    balance["foreign_base_loss_chance"] = 0.0
 
-	# 4. A bought good comes into the warehouse, and its coins leave the treasury.
-	# The sailing voyage still carries its sale lines; the next one buys.
-	manager.update_route(route_id, [_line("wheat", "buy", 10)])
-	manager.advance(300.0)
-	manager.advance(300.0)
-	check(city.get_storage_amount("wheat") == 10, "a bought good comes into the warehouse")
+    # 4. A bought good comes into the warehouse, and its coins leave the treasury.
+    # The sailing voyage still carries its sale lines; the next one buys.
+    manager.update_route(route_id, [_line("wheat", "buy", 10)])
+    manager.advance(300.0)
+    manager.advance(300.0)
+    check(city.get_storage_amount("wheat") == 10, "a bought good comes into the warehouse")
 
-	# 7. Without its trader a route is retired: its voyage at sea completes, then it is removed.
-	manager.set_slot_limit(0)
-	check(manager.get_routes().size() == 1, "the route waits for its voyage to arrive")
-	manager.advance(300.0)
-	check(manager.get_routes().is_empty(), "a retired route is removed after its voyage")
-	check(not manager.create_route("partner_1", [_line("wheat", "sell", 5)]).ok,
-			"no route is created without a slot")
-	manager.set_slot_limit(1)
+    # 7. Without its trader a route is retired: its voyage at sea completes, then it is removed.
+    manager.set_slot_limit(0)
+    check(manager.get_routes().size() == 1, "the route waits for its voyage to arrive")
+    manager.advance(300.0)
+    check(manager.get_routes().is_empty(), "a retired route is removed after its voyage")
+    check(not manager.create_route("partner_1", [_line("wheat", "sell", 5)]).ok,
+            "no route is created without a slot")
+    manager.set_slot_limit(1)
 
-	# 8. The save round trip.
-	# The trader is back: a route is created again for the round trip (step 7 removed the old one).
-	manager.set_slot_limit(1)
-	route_id = manager.create_route("partner_1", [_line("wheat", "sell", 5)]).route_id
-	manager.advance(0.1)
-	# JSON turns the integers into floats, so the check compares the fields, not the text.
-	var restored = trade_script.new()
-	restored.initialize(partners)
-	restored.deserialize(JSON.parse_string(JSON.stringify(manager.serialize())))
-	var route: Dictionary = restored.get_route(route_id)
-	check(restored.get_routes().size() == 1, "the save round trip keeps the route")
-	check(str(route.get("partner_id", "")) == "partner_1", "the save round trip keeps the partner")
-	check(int(route.get("voyages_done", -1)) == int(manager.get_route(route_id)["voyages_done"]),
-			"the save round trip keeps the voyage count")
-	check(restored.get_reputation_units() == manager.get_reputation_units(),
-			"the save round trip keeps the reputation")
+    # 8. The save round trip.
+    # The trader is back: a route is created again for the round trip (step 7 removed the old one).
+    manager.set_slot_limit(1)
+    route_id = manager.create_route("partner_1", [_line("wheat", "sell", 5)]).route_id
+    manager.advance(0.1)
+    # JSON turns the integers into floats, so the check compares the fields, not the text.
+    var restored = trade_script.new()
+    restored.initialize(partners)
+    restored.deserialize(JSON.parse_string(JSON.stringify(manager.serialize())))
+    var route: Dictionary = restored.get_route(route_id)
+    check(restored.get_routes().size() == 1, "the save round trip keeps the route")
+    check(str(route.get("partner_id", "")) == "partner_1", "the save round trip keeps the partner")
+    check(int(route.get("voyages_done", -1)) == int(manager.get_route(route_id)["voyages_done"]),
+            "the save round trip keeps the voyage count")
+    check(restored.get_reputation_units() == manager.get_reputation_units(),
+            "the save round trip keeps the reputation")
 
-	_finish()
+    _finish()
 
 
 func _line(product_id: String, direction: String, amount: int) -> Dictionary:
-	return {"product_id": product_id, "direction": direction, "amount": amount}
+    return {"product_id": product_id, "direction": direction, "amount": amount}
 
 
 func check(cond: bool, msg: String) -> void:
-	if not cond:
-		print("ASSERT FAILED: ", msg)
-		_failed = true
+    if not cond:
+        print("ASSERT FAILED: ", msg)
+        _failed = true
 
 
 func _finish() -> void:
-	if _failed:
-		print("FOREIGN TRADE TEST FAILED")
-		quit(1)
-	else:
-		print("FOREIGN TRADE TEST OK")
-		quit(0)
+    if _failed:
+        print("FOREIGN TRADE TEST FAILED")
+        quit(1)
+    else:
+        print("FOREIGN TRADE TEST OK")
+        quit(0)

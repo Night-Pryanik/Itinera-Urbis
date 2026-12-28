@@ -70,10 +70,22 @@ func generate(tile_data: Array, towns: Array, count: int, world_seed: int,
             "name": names[i] if i < names.size() else "",
             "voyage_minutes": lerpf(minutes_min, minutes_max, distance),
             "base_ids": share,
+            "base_qualities": share_qualities,
             "sell_pool": pools["sell_pool"],
             "buy_pool": pools["buy_pool"],
             "quality": pools["quality"],
         })
+
+
+# Recomputes the pools of every partner for the era of the player: the goods of the era gate them
+# as they gate the towns (TownEconomy.build_pools). Called when the era changes and after a load.
+func refresh_pools(current_era: int) -> void:
+    for partner in partners:
+        var pools := TownEconomy.build_pools(str(partner["id"]), partner.get("base_ids", []),
+                partner.get("base_qualities", {}), current_era)
+        partner["sell_pool"] = pools["sell_pool"]
+        partner["buy_pool"] = pools["buy_pool"]
+        partner["quality"] = pools["quality"]
 
 
 func get_partners() -> Array:
