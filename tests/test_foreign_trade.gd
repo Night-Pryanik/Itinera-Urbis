@@ -3,8 +3,8 @@
 #
 # A stub stands in for the partners, so the test does not generate a world. Checks:
 #
-#   1. A route is refused for a good the partner does not take, a broken line, a line
-#      over the capacity, and an empty route.
+#   1. A route is refused for a good the partner does not take, a broken line, a sale or purchase
+#      line over the capacity, and an empty route; a full hold in each direction is accepted.
 #   2. A departure takes the sold goods out of the warehouse.
 #   3. The arrival pays the partner's price (twice the local price) and the route goes on by
 #      itself: the next voyage starts at once.
@@ -46,8 +46,8 @@ class PartnerStub extends RefCounted:
     var partner := {
         "id": "partner_1",
         "voyage_minutes": 5.0,
-        "sell_pool": ["wheat"],
-        "buy_pool": ["wheat"],
+        "sell_pool": ["wheat", "bread"],
+        "buy_pool": ["wheat", "bread"],
     }
 
     func get_partner(partner_id: String) -> Dictionary:
@@ -86,7 +86,18 @@ func _initialize() -> void:
     check(not manager.create_route("partner_1", [_line("gold_nugget", "sell", 5)]).ok,
             "a good the partner does not buy is refused")
     check(not manager.create_route("partner_1", [_line("wheat", "sell", 150)]).ok,
-            "a line over the capacity is refused")
+            "a sale line over the capacity is refused")
+    check(not manager.create_route("partner_1", [_line("bread", "buy", 101)]).ok,
+            "a purchase line over the capacity is refused")
+    city.add_to_storage("wheat", 100, "common")
+    var full_hold: Dictionary = manager.create_route("partner_1", [
+            _line("wheat", "sell", 100), _line("bread", "buy", 100)])
+    check(full_hold.ok, "a full hold of sales and a full hold of purchases fit one voyage")
+    manager.remove_route(str(full_hold.route_id))
+    city.remove_from_storage("wheat", 100)
+    check(not manager.create_route("partner_1", [
+            _line("wheat", "sell", 100), _line("bread", "buy", 101)]).ok,
+            "a purchase line over the capacity is refused alongside a full sale hold")
     check(not manager.create_route("partner_1", [_line("wheat", "sell", 0)]).ok,
             "a line with no amount is refused")
     check(not manager.create_route("nobody", [_line("wheat", "sell", 5)]).ok,

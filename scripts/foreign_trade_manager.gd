@@ -4,7 +4,8 @@
 # A route is a standing deal with one partner: a list of lines, each a good with an amount and
 # a direction. A line "sell" takes the good out of the city warehouse at the departure and sells
 # it to the partner at the arrival; a line "buy" buys the good from the partner at the arrival
-# and puts it into the warehouse. The lines share the capacity of the vessel.
+# and puts it into the warehouse. The sale lines and the purchase lines each have the full
+# capacity of the vessel: the hold is emptied at the partner before the bought goods are loaded.
 #
 # A voyage is a batch: nothing is settled while the vessel is at sea, and the whole result comes
 # at the arrival. A round trip has two halves of equal length: the vessel sails to the partner
@@ -535,16 +536,22 @@ func _check_lines(partner: Dictionary, lines: Array) -> String:
     if lines.is_empty():
         return tr("A route needs at least one line.")
     var capacity := _balance_int("foreign_base_capacity", 100)
-    var total := 0
+    var total_sell := 0
+    var total_buy := 0
     var seen: Dictionary = {}
     for line in lines:
         var reason := _check_line(partner, line, seen)
         if not reason.is_empty():
             return reason
         seen[str(line["product_id"])] = true
-        total += int(line["amount"])
-    if total > capacity:
-        return tr("The lines are larger than the cargo of the vessel (%d units).") % capacity
+        if str(line["direction"]) == DIRECTION_SELL:
+            total_sell += int(line["amount"])
+        else:
+            total_buy += int(line["amount"])
+    if total_sell > capacity:
+        return tr("The sale lines are larger than the cargo of the vessel (%d units).") % capacity
+    if total_buy > capacity:
+        return tr("The purchase lines are larger than the cargo of the vessel (%d units).") % capacity
     return ""
 
 

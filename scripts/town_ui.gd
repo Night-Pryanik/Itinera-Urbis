@@ -610,17 +610,21 @@ func _foreign_route_capacity() -> int:
     return maxi(0, int(GameData.game_balance.get("foreign_base_capacity", 100)))
 
 
-func _foreign_route_plan_used_capacity() -> int:
+func _foreign_route_plan_used_capacity(direction: String) -> int:
     var used := 0
     for line in _foreign_route_plan:
+        if str(line.get("direction", "")) != direction:
+            continue
         used += int(line.get("amount", 0))
     return used
 
 
 func _foreign_route_plan_issue() -> String:
     var capacity := _foreign_route_capacity()
-    if _foreign_route_plan_used_capacity() > capacity:
-        return tr("The lines are larger than the cargo of the vessel (%d units).") % capacity
+    if _foreign_route_plan_used_capacity("sell") > capacity:
+        return tr("The sale lines are larger than the cargo of the vessel (%d units).") % capacity
+    if _foreign_route_plan_used_capacity("buy") > capacity:
+        return tr("The purchase lines are larger than the cargo of the vessel (%d units).") % capacity
     for line in _foreign_route_plan:
         if str(line.get("direction", "")) != "sell":
             continue
@@ -635,11 +639,14 @@ func _foreign_route_plan_issue() -> String:
 
 func _update_foreign_route_plan_summary() -> void:
     if _route_capacity_label != null and is_instance_valid(_route_capacity_label):
-        _route_capacity_label.text = tr("Cargo capacity: %d / %d units") \
-                % [_foreign_route_plan_used_capacity(), _foreign_route_capacity()]
+        var capacity := _foreign_route_capacity()
+        var sell_used := _foreign_route_plan_used_capacity("sell")
+        var buy_used := _foreign_route_plan_used_capacity("buy")
+        _route_capacity_label.text = tr("Cargo capacity: sell %d / %d, buy %d / %d units") \
+                % [sell_used, capacity, buy_used, capacity]
         _route_capacity_label.add_theme_color_override("font_color",
-                UI_THEME.color("warning") if _foreign_route_plan_used_capacity()
-                        > _foreign_route_capacity() else UI_THEME.color("text_muted"))
+                UI_THEME.color("warning") if sell_used > capacity or buy_used > capacity \
+                        else UI_THEME.color("text_muted"))
     if _departure_button == null or not is_instance_valid(_departure_button):
         return
     var issue := _foreign_route_plan_issue()

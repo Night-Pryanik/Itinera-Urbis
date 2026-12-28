@@ -447,10 +447,36 @@ func _run() -> void:
                     "staged goods show the departure-ready status and confirmation button")
             check(town_ui._route_plan_panel.visible,
                     "the separate route-plan panel is visible")
-            check(town_ui._route_capacity_label.text == "Cargo capacity: %d / %d units" \
-                            % [town_ui._foreign_route_plan_used_capacity(),
+            check(town_ui._route_capacity_label.text
+                            == "Cargo capacity: sell %d / %d, buy %d / %d units" \
+                            % [town_ui._foreign_route_plan_used_capacity("sell"),
+                                    town_ui._foreign_route_capacity(),
+                                    town_ui._foreign_route_plan_used_capacity("buy"),
                                     town_ui._foreign_route_capacity()],
-                    "the plan panel shows loaded units against vessel capacity")
+                    "the plan panel shows loaded units against vessel capacity per direction")
+        var saved_plan: Array = (town_ui._foreign_route_plan as Array).duplicate(true)
+        var cap: int = int(town_ui._foreign_route_capacity())
+        var sell_id: String = str(partner_buys[0])
+        var buy_id: String = str(partner_sells[0])
+        city_data.add_to_storage(sell_id, cap, "common")
+        town_ui._foreign_route_plan = [
+            {"product_id": sell_id, "direction": "sell", "amount": cap},
+            {"product_id": buy_id, "direction": "buy", "amount": cap},
+        ]
+        town_ui._update_foreign_route_plan_panel()
+        check(town_ui._foreign_route_plan_issue() == "",
+                "a full hold in each direction is allowed by the route plan")
+        town_ui._foreign_route_plan[1]["amount"] = cap + 1
+        check(town_ui._foreign_route_plan_issue()
+                == "The purchase lines are larger than the cargo of the vessel (%d units)." % cap,
+                "the route plan rejects purchase lines over the capacity")
+        town_ui._foreign_route_plan[1]["amount"] = cap
+        town_ui._foreign_route_plan[0]["amount"] = cap + 1
+        check(town_ui._foreign_route_plan_issue()
+                == "The sale lines are larger than the cargo of the vessel (%d units)." % cap,
+                "the route plan rejects sale lines over the capacity")
+        town_ui._foreign_route_plan = saved_plan
+        town_ui._update_foreign_route_plan_panel()
         # A trader's slot lets the departure go through: the confirmation closes the window and
         # returns the player to the city interface on the Distant trade partners section.
         city_data.unlocked_technologies.append("long_distance_trade")

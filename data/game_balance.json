@@ -336,7 +336,7 @@
       "foreign_voyage_minutes_min": 5.0,
       "foreign_voyage_minutes_max": 10.0,
 
-      // foreign_base_capacity — the cargo of the first vessel, in units per voyage.
+      // foreign_base_capacity — the cargo of the first vessel, in units per direction per voyage.
       "foreign_base_capacity": 100,
 
       // foreign_base_loss_chance — the chance that a voyage is lost; only its cargo is lost.

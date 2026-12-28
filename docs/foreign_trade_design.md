@@ -50,7 +50,9 @@ because no town produces it.
 - A route is a standing deal with one partner, set up once by the player and repeated automatically.
 - A route is a list of goods. Each good has a direction: sell to the partner, or buy from it.
   Buying a single good is a route with one line.
-- Cargo capacity is shared between the two directions of a voyage.
+- Cargo capacity applies separately to each direction of a voyage: the vessel loads up to its
+  capacity with goods to sell, unloads them at the partner, and loads up to the same capacity
+  with goods bought there.
 - Routes appear in the "Deals" section of the Trade tab, next to the contracts with the towns.
 
 ## Voyages
@@ -64,7 +66,7 @@ because no town produces it.
   and the route is removed when it docks. A voyage in its second half is already on its way
   home, so the recall only closes the route after this voyage arrives, and the voyage is
   settled as usual.
-- The base capacity of the first vessel (galley) is about 100 units per voyage.
+- The base capacity of the first vessel (galley) is about 100 units per direction per voyage.
   Technologies increase it.
 - A voyage can be lost with a base chance of about 20%. Technologies reduce the chance. The loss
   happens on the return leg, after the deal at the partner: the sale is paid and the purchase is
