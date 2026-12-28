@@ -945,7 +945,7 @@ msgstr ""
 msgid "Cannot claim: another town's territory"
 msgstr ""
 
-msgid "Cargo capacity: %d / %d units"
+msgid "Cargo capacity: sell %d / %d, buy %d / %d units"
 msgstr ""
 
 msgid "Carving rivers..."
@@ -3531,9 +3531,6 @@ msgstr ""
 msgid "The legendary resident cannot work in the improved building"
 msgstr ""
 
-msgid "The lines are larger than the cargo of the vessel (%d units)."
-msgstr ""
-
 msgid "The loader does not read this key, so everything under it is ignored. Check the spelling of the collection name."
 msgstr ""
 
@@ -3585,6 +3582,9 @@ msgstr ""
 msgid "The prestige good is granted by no rung of the fame"
 msgstr ""
 
+msgid "The purchase lines are larger than the cargo of the vessel (%d units)."
+msgstr ""
+
 msgid "The radius around the city that is always land, in hexes."
 msgstr ""
 
@@ -3595,6 +3595,9 @@ msgid "The route is already cancelled and the vessel is returning home."
 msgstr ""
 
 msgid "The route is already closing after this voyage."
+msgstr ""
+
+msgid "The sale lines are larger than the cargo of the vessel (%d units)."
 msgstr ""
 
 msgid "The side of the square map, in hexes."
