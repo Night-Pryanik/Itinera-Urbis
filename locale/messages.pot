@@ -3498,6 +3498,9 @@ msgstr ""
 msgid "The goods the vessel carries along the route"
 msgstr ""
 
+msgid "The goods whose names contain the typed text stay in the lists"
+msgstr ""
+
 msgid "The identifier \"%s\" may consist of latin letters, digits and underscores only."
 msgstr ""
 
