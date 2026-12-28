@@ -8,6 +8,7 @@
       "name": "Copper Sheathing",
       "era": "modern",
       "science_cost": 12.0,
+      "icon": "copper_sheathing.png",
       "prerequisites": [ [ "rolling_mill" ] ],
       "description": "Unlocks [ref:products:copper_sheet|copper sheets] rolled from [ref:products:copper|copper] in the [ref:buildings:smithing_manufactory|smithing manufactory]. While [ref:professions:boatbuilder|boatbuilders] at the [ref:buildings:boatyard|boatyard] are supplied with sheets, foreign voyages lose fewer cargoes and sail faster: the loss chance falls and the voyage time falls with it.",
       "flavor": "A wooden bottom in warm seawater is a banquet: the shipworm bores it to lace, and weed and barnacles roughen what the worm leaves. Copper plates nailed over the planking poison the worm on its first bite and leave the hull too clean for fouling to hold, so a coppered vessel keeps the speed her lines promised. The first coppered bottoms also rotted their own iron fastenings where copper met iron in the sea — a galvanic lesson the yards answered with bolts of copper alloy."
