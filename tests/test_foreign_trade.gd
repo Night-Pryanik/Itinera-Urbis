@@ -169,8 +169,8 @@ func _initialize() -> void:
     partners.partner["quality"] = {"wheat": best_quality}
     var rep_factor: float = manager.get_reputation_bonus()
     var qualified := float(gdata.get_price_for_quality("wheat", best_quality))
-    var buy := manager.get_partner_buy_price("partner_1", "wheat")
-    var sell := manager.get_partner_sell_price("partner_1", "wheat")
+    var buy: float = manager.get_partner_buy_price("partner_1", "wheat")
+    var sell: float = manager.get_partner_sell_price("partner_1", "wheat")
     var expected_buy := qualified * 2.0 * (1.0 + rep_factor)
     expected_buy *= city.get_trade_sell_price_multiplier("wheat")
     check(absf(buy - expected_buy) < 0.0001,
