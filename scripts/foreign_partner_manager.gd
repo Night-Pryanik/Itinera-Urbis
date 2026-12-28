@@ -73,7 +73,7 @@ func generate(tile_data: Array, towns: Array, count: int, world_seed: int,
             "base_qualities": share_qualities,
             "sell_pool": pools["sell_pool"],
             "buy_pool": pools["buy_pool"],
-            "quality": pools["quality"],
+            "quality": pools["pool_quality"],
         })
 
 
@@ -85,7 +85,7 @@ func refresh_pools(current_era: int) -> void:
                 partner.get("base_qualities", {}), current_era)
         partner["sell_pool"] = pools["sell_pool"]
         partner["buy_pool"] = pools["buy_pool"]
-        partner["quality"] = pools["quality"]
+        partner["quality"] = pools["pool_quality"]
 
 
 func get_partners() -> Array:

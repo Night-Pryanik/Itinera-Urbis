@@ -1166,8 +1166,16 @@ static func build_pools(town_id: String, base_ids: Array,
     for id in made:
         if sell.has(id) and sell_allowed.has(id):
             sell_quality[id] = str(qualities.get(id, DEFAULT_QUALITY))
+    # The level of EVERY good of either pool: the raw goods of the base qualities, the crafted
+    # goods of the closure. A caller that prices both sides of the pools reads this one ("quality"
+    # keeps the sale side of the towns as it was).
+    var pool_quality: Dictionary = {}
+    for id in sell_ids + buy_ids:
+        var key := str(id)
+        pool_quality[key] = str(qualities.get(key, DEFAULT_QUALITY))
     return {
         "sell_pool": sell_ids, "buy_pool": buy_ids, "quality": sell_quality,
+        "pool_quality": pool_quality,
     }
 
 # --- Recalculation by the influence rings ---

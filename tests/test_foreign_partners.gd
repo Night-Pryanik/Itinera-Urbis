@@ -13,6 +13,7 @@
 #   7. Fewer unique resources than partners: the extra partners are created, and empty.
 #   8. A game loaded in another era gets the pools of its era (refresh_pools).
 #   9. No partner takes the name of the player's city.
+#  10. Every good of a partner's pools has a quality level (the raw goods too).
 extends SceneTree
 
 # The script is loaded at run time: a preloaded script is compiled before the autoloads exist,
@@ -100,6 +101,16 @@ func _initialize() -> void:
     manager.refresh_pools(3)
     check(manager.get_partners().size() == 4,
             "refreshing the pools at a later era keeps the partners")
+
+    # 6b2. Every good of a partner's pools has a quality level, the raw goods too: a good with no
+    # level would be priced at the plain level whatever its quality is. Checked after the refresh.
+    for partner in manager.get_partners():
+        var levels: Dictionary = partner["quality"]
+        var missing := 0
+        for pid in (partner["sell_pool"] as Array) + (partner["buy_pool"] as Array):
+            if not levels.has(str(pid)):
+                missing += 1
+        check(missing == 0, "every good of the partner %s has a quality level" % str(partner["id"]))
 
     # 6c. A game saved in era 0 and loaded in era 2 gets the pools of era 2 (the era gate of the
     # trade), exactly as a partner generated in era 2 would have them.
