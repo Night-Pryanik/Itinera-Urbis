@@ -185,6 +185,12 @@
         "building_production_slots": { "builders_yard": 1, "mason_workshop": 1 }
       },
       {
+        // Coke burns hotter and more evenly than charcoal, so the blast furnace
+        // keeps a second charge in work beside the first.
+        "tech_id": "coking",
+        "building_production_slots": { "blast_furnace": 1 }
+      },
+      {
         // The seigniorage of the Mint is scaled by the building's output multiplier, so a
         // staffed assayer with the craft of assaying takes more coin out of every strike.
         // The bonus targets the mint worker's trade, which works only in the Mint.

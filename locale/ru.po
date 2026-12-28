@@ -4047,6 +4047,10 @@ msgid "A collection of written works, where scholars produce science."
 msgstr "Собрание письменных трудов, где учёные производят Науку."
 
 msgctxt "buildings.description"
+msgid "A furnace that keeps the fuel apart from the charge and smelts [ref:products:copper|copper], [ref:products:lead|lead], [ref:products:tin|tin] and their alloys with the reverberating flame."
+msgstr "Печь, которая отделяет топливо от шихты и плавит [ref:products:copper|медь], [ref:products:lead|свинец], [ref:products:tin|олово] и их сплавы отражённым пламенем."
+
+msgctxt "buildings.description"
 msgid "A garden of medicinal plants. A [ref:professions:gardener|gardener] tends the beds and gathers 10 [ref:products:healing_herbs|healing herbs] per work cycle."
 msgstr "Сад лекарственных растений. [ref:professions:gardener|Садовник] ухаживает за грядками и собирает 10 [ref:products:healing_herbs|лекарственных трав] за рабочий цикл."
 
@@ -4081,6 +4085,10 @@ msgstr "Место, где учёные обучают и учатся, прев
 msgctxt "buildings.description"
 msgid "A roofed hall where musicians give concerts for the city."
 msgstr "Крытый зал, где музыканты дают концерты для города."
+
+msgctxt "buildings.description"
+msgid "A shaft furnace that remelts [ref:products:cast_iron|cast iron] with coke and pours it into moulds for [ref:products:cast_iron_tools|tools], [ref:products:cast_iron_cookware|cookware] and [ref:products:cast_iron_cannon|cannon]."
+msgstr "Шахтная печь, которая переплавляет [ref:products:cast_iron|чугун] на коксе и разливает его в формы для [ref:products:cast_iron_tools|инструментов], [ref:products:cast_iron_cookware|посуды] и [ref:products:cast_iron_cannon|пушек]."
 
 msgctxt "buildings.description"
 msgid "A stage where performers act plays and entertain the citizens."
@@ -4395,6 +4403,10 @@ msgid "A confectioner's hearth turns whichever flour, ripe fruit or nuts are on 
 msgstr "Кондитерский очаг превращает имеющуюся муку, спелые фрукты или орехи в сладости с мёдом, сахаром или сиропом. В отдельном доме миски, сковороды и печь используются без перерывов; в пекарне те же сладости готовятся медленнее."
 
 msgctxt "buildings.flavor"
+msgid "A cupola is a short, broad shaft furnace: a bed of coke burns at the hearth, blast air enters through tuyeres around the bottom, and bars of pig iron are lowered onto the charge to melt and run out of the spout in a steady stream. One furnace can pour casting after casting without waiting for a batch of ore to be reduced from scratch."
+msgstr "Вагранка — это низкая широкая шахтная печь: на поду горит слой кокса, воздух дутья входит через фурмы по низу, а чушки чугуна укладывают на шихту, чтобы они плавились и ровной струёй вытекали из лётки. Одна печь может отливать одну отливку за другой, не дожидаясь, пока партия руды будет восстановлена с самого начала."
+
+msgctxt "buildings.flavor"
 msgid "A dye shop keeps separate vats for each step of a long process, so one batch can steep while another is fixed or rinsed. Several vats under one roof let different dyes and batches be worked at the same time."
 msgstr "Красильня держит отдельный чан для каждого этапа долгого процесса: одна партия вымачивается, пока другую закрепляют или полощут. Несколько чанов под одной крышей позволяют вести разные красители и партии одновременно."
 
@@ -4581,6 +4593,10 @@ msgstr "Виноград начинает бродить сам, стоит ра
 msgctxt "buildings.flavor"
 msgid "Grinding grain between stones needs no engine, only a heavy upper stone and a hand to turn it. Hand mills appear wherever people cultivate grain, from the river valleys of South Asia to the highlands of the Americas, and remained in use long after larger mills existed. The small mill lets a household do without the workshop down the road."
 msgstr "Молоть зерно между камнями можно без всякого двигателя — нужен лишь тяжёлый верхний жернов и рука, которая его поворачивает. Ручные жернова известны там, где возделывают зерно: от речных долин Южной Азии до нагорий Америки — и они оставались в ходу задолго после появления больших мельниц. Небольшая мельница позволяет домохозяйству не зависеть от мастерской за дорогой."
+
+msgctxt "buildings.flavor"
+msgid "In a reverberatory furnace the fuel burns in one chamber and the flame is drawn down from a low roof over the ore in another, so the heat reaches the charge without coal or ash touching the metal. The fire bridge, the shallow hearth and the arched roof took shape among metalworkers who wanted to smelt and refine [ref:products:copper|copper], [ref:products:lead|lead] and [ref:products:tin|tin] with plentiful mineral fuel instead of scarce charcoal. The same hearth also served to melt and mix alloys, so one furnace could turn ore into metal and metal into [ref:products:bronze|bronze], [ref:products:brass|brass] or [ref:products:pewter|pewter]."
+msgstr "В отражательной печи топливо горит в одной камере, а пламя с низкого свода направляется на руду в другой, так что жар достигает шихты, не касаясь металла углём или золой. Огневая перемычка, неглубокий под и сводчатый потолок сложились у металлургов, которые хотели плавить и очищать [ref:products:copper|медь], [ref:products:lead|свинец] и [ref:products:tin|олово] на обильном минеральном топливе вместо скудного древесного угля. На том же поду можно было плавить и смешивать сплавы, так что одна печь превращала руду в металл, а металл — в [ref:products:bronze|бронзу], [ref:products:brass|латунь] или [ref:products:pewter|оловянно-свинцовый сплав]."
 
 msgctxt "buildings.flavor"
 msgid "Large vats let several batches ferment at once, each with its own time and temperature. The vessels are simple, but the workshop needs a worker who can judge when a batch is ready. The same skill turns the drink into vinegar when it is left too long."
@@ -4807,6 +4823,10 @@ msgid "Courthouse"
 msgstr "Дом суда"
 
 msgctxt "buildings.name"
+msgid "Cupola Furnace"
+msgstr "Ваграночная печь"
+
+msgctxt "buildings.name"
 msgid "Dairy"
 msgstr "Сыроварня"
 
@@ -4945,6 +4965,10 @@ msgstr "Гончарная мастерская"
 msgctxt "buildings.name"
 msgid "Public Baths"
 msgstr "Термы"
+
+msgctxt "buildings.name"
+msgid "Reverberatory Furnace"
+msgstr "Отражательная печь"
 
 msgctxt "buildings.name"
 msgid "Ropemaker's House"
@@ -15842,8 +15866,8 @@ msgid "Allows you to build the [ref:buildings:chandler_house]: [ref:products:tal
 msgstr "Позволяет строить [ref:buildings:chandler_house|дом свечника]: [ref:products:tallow|сало] → [ref:products:tallow_candles|сальные свечи], [ref:products:wax|воск] → [ref:products:wax_candles|восковые свечи]."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:coke_oven] to bake [ref:products:coal] into metallurgical [ref:products:coke], substituting for charcoal across smelters, forges and glassworks and unlocking heavier coke smelting in the blast furnace."
-msgstr "Позволяет строить [ref:buildings:coke_oven|коксовую печь], чтобы прокаливать [ref:products:coal|уголь] в металлургический [ref:products:coke|кокс], заменяющий древесный уголь на плавильнях, в кузницах и стекольных производствах и открывающий более тяжёлую выплавку на коксе в доменной печи."
+msgid "Allows you to build the [ref:buildings:coke_oven] to bake [ref:products:coal] into metallurgical [ref:products:coke], substituting for charcoal across smelters, forges and glassworks, adding one production slot to the [ref:buildings:blast_furnace] and unlocking heavier coke smelting in it."
+msgstr "Позволяет строить [ref:buildings:coke_oven|коксовую печь], чтобы прокаливать [ref:products:coal|уголь] в металлургический [ref:products:coke|кокс], заменяющий древесный уголь на плавильнях, в кузницах и стекольных производствах, добавляет один производственный слот [ref:buildings:blast_furnace|доменной печи] и открывает более тяжёлую выплавку на коксе в ней."
 
 msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:confectioner_house] and make [ref:products:sweets] from [ref:products:flour], fruit or nuts, or [ref:products:chocolate] from [ref:products:cocoa], always with a sweetener."
@@ -16140,6 +16164,10 @@ msgstr "Открывает направление «Школа управлен�
 msgctxt "technologies.description"
 msgid "Unlocks the [ref:buildings:courthouse]."
 msgstr "Позволяет построить [ref:buildings:courthouse|дом суда]."
+
+msgctxt "technologies.description"
+msgid "Unlocks the [ref:buildings:cupola_furnace] and the [ref:buildings:reverberatory_furnace] (3 production slots each), upgrading [ref:buildings:blast_furnace|blast furnaces] and [ref:buildings:smelter|smelters] into them.\nThe cupola remelts [ref:products:cast_iron|cast iron] with coke for [ref:products:cast_iron_tools|cast-iron tools], [ref:products:cast_iron_cookware|cast-iron cookware] and [ref:products:cast_iron_cannon|cast-iron cannon]; the reverberatory furnace smelts [ref:products:copper|copper], [ref:products:gold|gold], [ref:products:silver|silver], [ref:products:lead|lead], [ref:products:tin|tin] and [ref:products:zinc|zinc] and melts [ref:products:bronze|bronze], [ref:products:brass|brass] and [ref:products:pewter|pewter]."
+msgstr "Открывает [ref:buildings:cupola_furnace|ваграночную печь] и [ref:buildings:reverberatory_furnace|отражательную печь] (по 3 производственных слота), позволяя улучшать до них [ref:buildings:blast_furnace|доменные печи] и [ref:buildings:smelter|плавильни].\nВагранка переплавляет [ref:products:cast_iron|чугун] на коксе для [ref:products:cast_iron_tools|чугунных инструментов], [ref:products:cast_iron_cookware|чугунной посуды] и [ref:products:cast_iron_cannon|чугунных пушек]; отражательная печь плавит [ref:products:copper|медь], [ref:products:gold|золото], [ref:products:silver|серебро], [ref:products:lead|свинец], [ref:products:tin|олово] и [ref:products:zinc|цинк] и сплавляет [ref:products:bronze|бронзу], [ref:products:brass|латунь] и [ref:products:pewter|оловянно-свинцовый сплав]."
 
 msgctxt "technologies.description"
 msgid "Unlocks the [ref:buildings:fermentation_workshop]."
@@ -16710,6 +16738,10 @@ msgid "Turning a millstone was only the first errand given to a river. Once cams
 msgstr "Вращать жернова оказалось лишь первым поручением, данным реке. Стоило насадить на вал колеса кулачки и рычаги, как ровное вращение превратилось в мерный ход: ханьские металлурги направили потоки качать меха плавильных печей день и ночь, рудобойные толчеи застучали у горных желобов, а тяжёлые молоты стали ковать раскалённую крицу на наковальне без устали."
 
 msgctxt "technologies.flavor"
+msgid "Two furnaces of the same age answered two different needs of the metal trade. In the cupola a bed of coke burns at the hearth while bars of [ref:products:cast_iron|cast iron] are lowered onto the charge and run out of the spout in a steady stream, freeing a foundry from the single tap of the blast furnace. In the reverberatory furnace the fuel burns in one chamber and the flame is turned down from a low roof over the ore in another, so coal and coke can smelt and refine [ref:products:copper|copper], [ref:products:lead|lead] and [ref:products:tin|tin] without touching the metal. Both rested on the same mastery of brickwork, draught and heat: fire kept where it was wanted and the charge protected from the fuel."
+msgstr "Две печи одного века отвечали двум разным нуждам металлургии. В вагранке на поду горит слой кокса, а чушки [ref:products:cast_iron|чугуна] укладывают на шихту, чтобы они плавились и ровной струёй вытекали из лётки, освобождая литейную от единственного выпуска доменной печи. В отражательной печи топливо горит в одной камере, а пламя с низкого свода направляется на руду в другой, так что уголь и кокс могут плавить и очищать [ref:products:copper|медь], [ref:products:lead|свинец] и [ref:products:tin|олово], не касаясь металла. Обе опирались на одно мастерство кладки, тяги и жара: огонь — там, где он нужен, а шихта — укрыта от топлива."
+
+msgctxt "technologies.flavor"
 msgid "Two neighbours lay claim to the same field. The law says who may inherit it, but someone must hear the witnesses, examine the seals and decide whose claim holds."
 msgstr "Двое соседей претендуют на одно поле. Закон гласит, кто вправе его унаследовать, но кому-то нужно выслушать свидетелей, сверить печати и решить, чьи притязания обоснованны."
 
@@ -17028,6 +17060,10 @@ msgstr "Механика"
 msgctxt "technologies.name"
 msgid "Medicine"
 msgstr "Медицина"
+
+msgctxt "technologies.name"
+msgid "Metallurgical Furnaces"
+msgstr "Металлургические печи"
 
 msgctxt "technologies.name"
 msgid "Metallurgy"

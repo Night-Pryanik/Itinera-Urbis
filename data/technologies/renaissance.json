@@ -117,6 +117,19 @@
       "prerequisites": [ [ "blast_furnace", "precision_instruments" ] ],
       "description": "Unlocks the [ref:buildings:smithing_manufactory] (3 production slots) and upgrades [ref:buildings:smithing_workshop|smithing workshops] into it: powered rollers, hammers and finishing benches turn metal in several parallel batches.",
       "flavor": "A rolling mill passes metal between two turning rollers, squeezing it into an even sheet, strip or rod. The idea was sketched in Renaissance engineering and put to work for softer metals such as [ref:products:lead|lead], [ref:products:tin|tin], [ref:products:copper|copper] and [ref:products:brass|brass]; water-driven hammers and bellows had already been serving metalworkers in China, the Islamic world and Europe for centuries. In the larger smithing works the rollers, hammers and finishing benches stood together under one roof, where one master could set several batches of metal in hand at once."
+    },
+    {
+      // A broader mastery of refractory masonry, draught and furnace heat opens
+      // both the cupola for iron casting and the reverberatory furnace for
+      // non-ferrous smelting and alloying.
+      "id": "metallurgical_furnaces",
+      "name": "Metallurgical Furnaces",
+      "era": "renaissance",
+      "science_cost": 8.0,
+      "icon": "metallurgical_furnaces_tech.png",
+      "prerequisites": [ [ "coking" ] ],
+      "description": "Unlocks the [ref:buildings:cupola_furnace] and the [ref:buildings:reverberatory_furnace] (3 production slots each), upgrading [ref:buildings:blast_furnace|blast furnaces] and [ref:buildings:smelter|smelters] into them.\nThe cupola remelts [ref:products:cast_iron|cast iron] with coke for [ref:products:cast_iron_tools|cast-iron tools], [ref:products:cast_iron_cookware|cast-iron cookware] and [ref:products:cast_iron_cannon|cast-iron cannon]; the reverberatory furnace smelts [ref:products:copper|copper], [ref:products:gold|gold], [ref:products:silver|silver], [ref:products:lead|lead], [ref:products:tin|tin] and [ref:products:zinc|zinc] and melts [ref:products:bronze|bronze], [ref:products:brass|brass] and [ref:products:pewter|pewter].",
+      "flavor": "Two furnaces of the same age answered two different needs of the metal trade. In the cupola a bed of coke burns at the hearth while bars of [ref:products:cast_iron|cast iron] are lowered onto the charge and run out of the spout in a steady stream, freeing a foundry from the single tap of the blast furnace. In the reverberatory furnace the fuel burns in one chamber and the flame is turned down from a low roof over the ore in another, so coal and coke can smelt and refine [ref:products:copper|copper], [ref:products:lead|lead] and [ref:products:tin|tin] without touching the metal. Both rested on the same mastery of brickwork, draught and heat: fire kept where it was wanted and the charge protected from the fuel."
     }
   ]
 }
