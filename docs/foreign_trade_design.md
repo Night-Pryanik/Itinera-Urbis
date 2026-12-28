@@ -118,14 +118,17 @@ What is in the game now, and where it lives.
   with the progress of the voyage. "New foreign route" sets a route up with one good; "Recall" removes
   a route and returns its goods to the warehouse. The bridge to the map is in
   scripts/main_map/windows.gd.
-- **Tests.** tests/test_foreign_partners.gd (generation), tests/test_foreign_trade.gd (refusals,
-  prices, loss, reputation, slots, reports, save round trip).
+- **Tests.** tests/test_foreign_partners.gd (generation, the pools of the era, the names),
+  tests/test_foreign_trade.gd (refusals, prices, loss, reputation, slots, reports, save round trip),
+  tests/test_foreign_routes_ui.gd (the rows of the voyages in the live column, the language),
+  tests/test_foreign_routes_restore.gd (the whole player path: a staffed market, a route on its
+  way, the save, the continue; the route and the trader survive the restore).
 
 ## Known gaps
 
 - A route has one good in the interface; the manager already takes several lines.
-- The slot count is not covered by a test on the city: the test sets the limit directly.
-- The interface is not checked by a test: its rows and the form are checked by hand in the game.
+- The interface of the form is only partly checked: the rows and the language are tested
+  (test_foreign_routes_ui), the form's controls are checked by hand in the game.
 - The vessel types of the eras are recorded in the data, not yet objects (see "Vessels").
 - The numbers (capacity, voyage time, loss chance, the 2% per reputation level and its cap of 50%)
   are the first proposal and are to be tuned with the real game.
