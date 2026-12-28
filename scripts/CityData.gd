@@ -4503,14 +4503,33 @@ func get_builder_labor() -> float:
 func get_foreign_trade_slots() -> int:
     return foreign_trade_slots
 
-# The voyage effects of the supplied professions (see WorkerManager.get_voyage_effects):
-# { "voyage_loss_reduction": float, "voyage_time_reduction": float }. Without a map
-# there is no WorkerManager and no working consumer, hence no effect.
+# The voyage effects of the city: { "voyage_loss_reduction": float,
+# "voyage_time_reduction": float }. Two sources add up, because they are
+# independent factors of a safe, fast crossing:
+#   * the supplied professions (WorkerManager.get_voyage_effects) — within the
+#     supply the strongest active reduction wins;
+#   * the unlocked technologies carrying the voyage targets in
+#     data/modifiers.json (Astronomy's star-wise course) — every such
+#     technology adds its percentage points.
+# Without a map there is no WorkerManager, so only the technology part can
+# be present. The sum is not clamped here: ForeignTradeManager clamps the
+# loss chance and the duration when it fixes a voyage.
 func get_voyage_effects() -> Dictionary:
+    var result := {"voyage_loss_reduction": 0.0, "voyage_time_reduction": 0.0}
     var wm = _get_worker_manager()
     if wm != null and wm.has_method("get_voyage_effects"):
-        return wm.get_voyage_effects()
-    return {"voyage_loss_reduction": 0.0, "voyage_time_reduction": 0.0}
+        var supplied: Dictionary = wm.get_voyage_effects()
+        result["voyage_loss_reduction"] = float(supplied.get("voyage_loss_reduction", 0.0))
+        result["voyage_time_reduction"] = float(supplied.get("voyage_time_reduction", 0.0))
+    for tm in GameData.modifiers.get("tech_modifiers", []):
+        var tech_id := str(tm.get("tech_id", ""))
+        if tech_id.is_empty() or not is_tech_unlocked(tech_id):
+            continue
+        for mod in tm.get("modifiers", []):
+            var target := str(mod.get("target", ""))
+            if target == "voyage_loss_reduction" or target == "voyage_time_reduction":
+                result[target] = float(result[target]) + float(mod.get("value", 0)) / 100.0
+    return result
 
 
 # Rebuilds the staffed foreign-trade slot count from the current buildings and assignments

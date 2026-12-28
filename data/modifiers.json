@@ -239,6 +239,20 @@
         "modifiers": [ { "target": "scholar_production", "type": "percent", "value": 15 } ]
       },
       {
+        // Stellar navigation: a crew that can name its position by the stars
+        // holds its course on a crossing without landmarks. The two targets
+        // are percentage points added on top of the consumption-supplied
+        // voyage effects (CityData.get_voyage_effects): knowledge and hull
+        // are separate factors of a safe crossing, so they stack.
+        "tech_id": "astronomy",
+        "icon": "astronomy.png",
+        "name": "Astronomy: -5% voyage loss chance, -5% voyage time",
+        "modifiers": [
+          { "target": "voyage_loss_reduction", "type": "percent", "value": 5 },
+          { "target": "voyage_time_reduction", "type": "percent", "value": 5 }
+        ]
+      },
+      {
         // The germ theory of disease (microbiology): with the agents of contagion named
         // and remedies found against them the illness runs a milder course — the
         // thresholds of the tier 2 and of the tier 3 move deeper, −8 and −15 instead of

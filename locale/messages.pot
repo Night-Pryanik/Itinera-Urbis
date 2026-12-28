@@ -8890,6 +8890,10 @@ msgid "Assaying: +50% to the mint worker's output"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
+msgid "Astronomy: -5% voyage loss chance, -5% voyage time"
+msgstr ""
+
+msgctxt "modifiers.tech_modifiers.name"
 msgid "Blacksmith and jeweler: +10% production"
 msgstr ""
 
@@ -16302,7 +16306,7 @@ msgid "The master of the [ref:buildings:mint] now tests the metal as well as str
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "The reading of the sky: the fixed points by which the traveller names the distant road and the husbandman counts the seasons."
+msgid "The reading of the sky: the fixed points by which the traveller names the distant road and the husbandman counts the seasons.\nForeign voyages ([ref:technologies:long_distance_trade|Foreign Trade]) lose fewer cargoes and sail faster under a star-wise course: -5% voyage loss chance, -5% voyage time."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -17619,6 +17623,10 @@ msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Assaying: +50% to the Mint's seigniorage"
+msgstr ""
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Astronomy: -5% voyage loss chance, -5% voyage time"
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
