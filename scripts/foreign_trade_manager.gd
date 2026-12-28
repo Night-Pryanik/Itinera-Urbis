@@ -26,6 +26,8 @@ extends RefCounted
 # revenue (coins in), cost (coins out)}.
 signal voyage_settled(report: Dictionary)
 
+# The bonus of the city's specialization on its purchases (CityData.SPEC_TRADE_BUY_PRICE).
+const SPEC_TRADE_BUY_PRICE := "trade_buy_price"
 const DIRECTION_SELL := "sell"
 const DIRECTION_BUY := "buy"
 const STATE_IDLE := "idle"
@@ -242,7 +244,7 @@ func _arrive(route: Dictionary) -> void:
         var sold := int(cargo.get(product_id, 0))
         if sold <= 0 or not _partner_buys(partner, product_id):
             continue
-        var revenue := int(round(sold * _partner_buy_price(product_id)))
+        var revenue := int(round(sold * _partner_buy_price(partner, product_id)))
         _city_data().add_treasury(revenue)
         sold_units[product_id] = sold
         revenue_total += revenue
@@ -254,7 +256,7 @@ func _arrive(route: Dictionary) -> void:
         var amount := int(line["amount"])
         if not _partner_sells(partner, product_id):
             continue
-        var cost := int(round(amount * _partner_sell_price(product_id)))
+        var cost := int(round(amount * _partner_sell_price(partner, product_id)))
         if not _city_data().spend_treasury(cost):
             continue
         _city_data().add_to_storage(product_id, amount, "common")
@@ -332,23 +334,49 @@ func _roll_loss(route_id: String, voyage_number: int) -> bool:
 
 # --- Prices ---------------------------------------------------------------------------------------
 
-# What the partner pays the city for a unit: twice the local price, raised by the reputation.
-func _partner_buy_price(product_id: String) -> float:
+# The price of one unit of the good at this partner, with the quality the partner holds it at
+# (the same rule the towns use: GameData.get_price_for_quality). An unknown quality is the
+# plain market price.
+func _partner_quality_price(partner: Dictionary, product_id: String) -> float:
+    var quality: Dictionary = partner.get("quality", {})
+    var quality_id := str(quality.get(product_id, ""))
+    if quality_id == "<null>":
+        quality_id = ""
+    return _game_data().get_price_for_quality(product_id, quality_id)
+
+
+# What the partner pays the city for a unit: twice the price of the partner's quality, raised by
+# the reputation, and scaled by the city's sale modifiers
+# (CityData.get_trade_sell_price_multiplier): the trade specialization, the fame of the good and
+# the Banking bonus to the external trade income.
+func _partner_buy_price(partner: Dictionary, product_id: String) -> float:
     var multiplier := float(_game_data().game_balance.get("foreign_buy_price_multiplier", 2.0))
-    return _game_data().get_price(product_id) * multiplier * (1.0 + get_reputation_bonus())
+    return (_partner_quality_price(partner, product_id) * multiplier
+            * (1.0 + get_reputation_bonus())
+            * _city_data().get_trade_sell_price_multiplier(product_id))
 
 
-# What the city pays the partner for a unit: the local price, lowered by the reputation.
-func _partner_sell_price(product_id: String) -> float:
-    return _game_data().get_price(product_id) * (1.0 - get_reputation_bonus())
+# What the city pays the partner for a unit: the price of the partner's quality, lowered by the
+# reputation, and scaled by the trade specialization that acts on the purchases of the city
+# (the same bonus as the towns' sale column).
+func _partner_sell_price(partner: Dictionary, product_id: String) -> float:
+    return (_partner_quality_price(partner, product_id) * (1.0 - get_reputation_bonus())
+            * _city_data().get_specialization_multiplier(SPEC_TRADE_BUY_PRICE))
 
 
-func get_partner_buy_price(product_id: String) -> float:
-    return _partner_buy_price(product_id)
+# The public prices of a partner, by its id (the prices a route is settled at).
+func get_partner_buy_price(partner_id: String, product_id: String) -> float:
+    return _partner_buy_price(_partner_by_id(partner_id), product_id)
 
 
-func get_partner_sell_price(product_id: String) -> float:
-    return _partner_sell_price(product_id)
+func get_partner_sell_price(partner_id: String, product_id: String) -> float:
+    return _partner_sell_price(_partner_by_id(partner_id), product_id)
+
+
+func _partner_by_id(partner_id: String) -> Dictionary:
+    if _partners == null:
+        return {}
+    return _partners.get_partner(partner_id)
 
 
 # --- Validation -----------------------------------------------------------------------------------

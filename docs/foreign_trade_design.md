@@ -30,6 +30,13 @@ because no town produces it.
 - A partner sells only unique raw resources and the products made from them.
 - Reputation changes the price in both directions: the buy price falls and the sell price rises
   as reputation grows.
+- The base of every price is the price of the quality the partner holds the good at
+  (`GameData.get_price_for_quality`, as in the towns), in both directions.
+- The city's modifiers of the trade are the same as in the towns:
+  - a partner pays the city with `CityData.get_trade_sell_price_multiplier`: the trade
+    specialization, the fame of the good and the Banking bonus to the external trade income;
+  - the city pays a partner with the trade specialization of its purchases
+    (`trade_buy_price`), as the towns' sale column does.
 
 ## Reputation
 
@@ -88,6 +95,7 @@ mechanic can later become objects (construction, upkeep, loss) without changing 
 
 - Values of the technologies: voyage time, capacity, loss chance, price effects.
 - Balance of the 2× price against the existing trade bonuses (for example the Foreign Trade specialisation, +10% sale price).
+- The product-scoped part of the `trade_buy_price` bonus is not applied to purchases from partners (nor to the towns' sale column yet).
 
 ## Implementation
 

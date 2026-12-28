@@ -13,6 +13,7 @@
 #   6. The reputation counts the units of the successful voyages.
 #   7. The slot limit holds a route back.
 #   8. The save round trip keeps the routes and the reputation.
+#   9. The partner's prices follow the quality of the good and the modifiers of the city.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -152,6 +153,35 @@ func _initialize() -> void:
             "the save round trip keeps the voyage count")
     check(restored.get_reputation_units() == manager.get_reputation_units(),
             "the save round trip keeps the reputation")
+
+    # 9. The prices follow the economy: the quality the partner holds the good at, and the
+    # modifiers of the city (the same ones the towns use). The expected numbers are built from the
+    # same public functions, so the test checks the wiring: each factor is in the price.
+    var gdata = get_root().get_node("GameData")
+    var best_quality := ""
+    var best_multiplier := 0.0
+    for level in gdata.qualities.get("quality_levels", []):
+        if float(level.get("price_multiplier", 1.0)) > best_multiplier:
+            best_multiplier = float(level.get("price_multiplier", 1.0))
+            best_quality = str(level.get("id", ""))
+    check(best_quality != "" and best_multiplier > 1.0,
+            "the data has a quality above the plain one")
+    partners.partner["quality"] = {"wheat": best_quality}
+    var rep_factor: float = manager.get_reputation_bonus()
+    var qualified := float(gdata.get_price_for_quality("wheat", best_quality))
+    var buy := manager.get_partner_buy_price("partner_1", "wheat")
+    var sell := manager.get_partner_sell_price("partner_1", "wheat")
+    var expected_buy := qualified * 2.0 * (1.0 + rep_factor)
+    expected_buy *= city.get_trade_sell_price_multiplier("wheat")
+    check(absf(buy - expected_buy) < 0.0001,
+            "the partner's buy price is the quality price, twice, with the sale modifiers")
+    var expected_sell := qualified * (1.0 - rep_factor)
+    expected_sell *= city.get_specialization_multiplier("trade_buy_price")
+    check(absf(sell - expected_sell) < 0.0001,
+            "the partner's sell price is the quality price, lowered by the reputation")
+    partners.partner["quality"] = {}
+    check(manager.get_partner_buy_price("partner_1", "wheat") < buy,
+            "a good of the plain quality is cheaper to the partner than a better one")
 
     _finish()
 
