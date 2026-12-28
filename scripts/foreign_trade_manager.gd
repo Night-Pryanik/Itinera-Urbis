@@ -295,7 +295,9 @@ func _arrive(route: Dictionary) -> void:
 
 # The routes as the interface shows them: one dictionary per route, in the shape of a deal row.
 # progress is the share of the voyage at sea (0 when the route is in port), remaining the seconds
-# left of it. summary is the goods of the route as a line of text.
+# left of it. summary is the cargo of the route as a line of text: the lines of the voyage at sea
+# (the sale goods with the amounts actually loaded, the purchase lines it will settle by), or the
+# planned lines of a route in port.
 func get_route_views() -> Array:
     var views: Array = []
     for route in _routes:
@@ -319,18 +321,41 @@ func get_route_views() -> Array:
             "progress": progress,
             "remaining": remaining,
             "retiring": bool(route.get("retiring", false)),
-            "summary": _lines_summary(route["lines"]),
+            "summary": _lines_summary(_route_cargo_lines(route)),
         })
     return views
+
+
+# The lines the route carries now. A voyage at sea keeps the lines it sailed with, and its sale
+# goods are counted by what was actually loaded: the city stock may have been short of the line.
+# A route in port carries nothing yet, so its planned lines are shown.
+func _route_cargo_lines(route: Dictionary) -> Array:
+    if str(route["state"]) != STATE_SAILING:
+        return route.get("lines", [])
+    var cargo: Dictionary = route.get("cargo", {})
+    var result: Array = []
+    for line in route.get("sailing_lines", []):
+        var product_id := str(line["product_id"])
+        if str(line["direction"]) == DIRECTION_SELL:
+            var loaded := int(cargo.get(product_id, 0))
+            if loaded <= 0:
+                continue
+            result.append({"product_id": product_id, "direction": DIRECTION_SELL, "amount": loaded})
+        else:
+            result.append(line)
+    return result
 
 
 func _lines_summary(lines: Array) -> String:
     var parts: Array = []
     for line in lines:
-        var verb := tr("Sell") if str(line["direction"]) == DIRECTION_SELL else tr("Buy")
         var good := str(_game_data().get_product_name(str(line["product_id"])))
-        parts.append("%s %d %s" % [verb, int(line["amount"]), good])
-    return ", ".join(PackedStringArray(parts))
+        var amount := int(line["amount"])
+        if str(line["direction"]) == DIRECTION_SELL:
+            parts.append(tr("Sell to partner: %s × %d") % [good, amount])
+        else:
+            parts.append(tr("Buy from partner: %s × %d") % [good, amount])
+    return "; ".join(PackedStringArray(parts))
 
 
 func _has_slot(index: int) -> bool:

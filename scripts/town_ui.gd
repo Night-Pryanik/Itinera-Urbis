@@ -461,7 +461,7 @@ func _setup_foreign_partner_option() -> void:
     _foreign_partner_option = OptionButton.new()
     _foreign_partner_option.name = "ForeignPartnerOption"
     _foreign_partner_option.fit_to_longest_item = false
-    _foreign_partner_option.tooltip_text = tr("Trade partners")
+    _foreign_partner_option.tooltip_text = tr("Distant trade partners")
     _foreign_partner_option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     _foreign_partner_option.visible = false
     _foreign_partner_option.item_selected.connect(_on_foreign_partner_selected)
@@ -974,6 +974,18 @@ func _rebuild_sell_stock_cache() -> void:
         if not _foreign_mode and not _sell_quality_by_name.has(display_name):
             _sell_quality_by_name[display_name] = TownManager.get_town_goods_quality(
                     _town, product_id)
+    if _foreign_mode:
+        # The partner holds one quality level of every good of both pools (the same level its
+        # prices are settled at), so every row of either column carries its stars.
+        var quality: Dictionary = _town.get("quality", {})
+        for pid in quality:
+            var product_id := str(pid)
+            var display_name := _get_resource_display_name(product_id)
+            if _sell_quality_by_name.has(display_name):
+                continue
+            var quality_id := _town_quality_of(product_id)
+            _sell_quality_by_name[display_name] = quality_id if not quality_id.is_empty() \
+                    else TownEconomy.DEFAULT_QUALITY
 
 # Whether the trade with the current town is available at all: there must be a road
 # from the city to it (town_manager.is_trade_available). The WINDOW opens either way —
@@ -1057,15 +1069,14 @@ func _town_quality_of(resource_id: String) -> String:
 # Paints the stars of a row in the colour of their level and writes the text.
 # The stars are the WHOLE story of the quality of a town row: there is no breakdown
 # and no percentages, because a town never holds mixed quality (see town_economy).
+# A foreign partner works the same way: it holds one level of every good of both pools,
+# so its rows carry its stars instead of the city-warehouse breakdown marker.
 # The colour comes from data/qualities.json, the same palette the city uses.
 #
 # The stars carry a small tooltip with the name of the level: a row of a town has no
 # room for the word next to the number, and a player who does not know the palette
 # by heart can read what the colour means without leaving the window.
 func _apply_row_quality(quality_label: Label, display_name: String) -> void:
-    if _foreign_mode:
-        quality_label.visible = false
-        return
     var quality_id := _quality_of(display_name)
     quality_label.text = GameData.get_quality_stars(quality_id)
     quality_label.add_theme_color_override("font_color",
@@ -1316,25 +1327,31 @@ func _build_resource_row(resource_id: String, display_name: String,
     # right after the price. A GROUP has no single quality — nothing is shown.
     # Quantity is written only when the warehouse actually holds the goods
     # (never "0 units"). The quality star opens the breakdown tooltip on hover.
+    # In the foreign window the column holds the goods the partner SELLS: the city warehouse
+    # says nothing about them, so the row carries the partner's quality stars and no quantity.
     var buy_quality_label: Label = null
     if side == SIDE_BUY and not _is_group_id(resource_id):
         buy_quality_label = Label.new()
         buy_quality_label.name = "BuyQualityLabel"
         buy_quality_label.mouse_filter = Control.MOUSE_FILTER_STOP
-        _apply_buy_row_quality(buy_quality_label, resource_id)
-        buy_quality_label.mouse_entered.connect(_on_buy_quality_hover.bind(resource_id))
-        buy_quality_label.mouse_exited.connect(_on_buy_quality_exit)
+        if _foreign_mode:
+            _apply_row_quality(buy_quality_label, display_name)
+        else:
+            _apply_buy_row_quality(buy_quality_label, resource_id)
+            buy_quality_label.mouse_entered.connect(_on_buy_quality_hover.bind(resource_id))
+            buy_quality_label.mouse_exited.connect(_on_buy_quality_exit)
         content.add_child(buy_quality_label)
-        _buy_quality_labels[row_key] = {"label": buy_quality_label, "id": resource_id}
+        if not _foreign_mode:
+            _buy_quality_labels[row_key] = {"label": buy_quality_label, "id": resource_id}
 
-        var buy_quantity_label = Label.new()
-        buy_quantity_label.name = "BuyQuantityLabel"
-        buy_quantity_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-        buy_quantity_label.modulate = UI_THEME.color("text_secondary")
-        buy_quantity_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        _apply_buy_row_quantity(buy_quantity_label, resource_id)
-        content.add_child(buy_quantity_label)
-        _buy_quantity_labels[row_key] = {"label": buy_quantity_label, "id": resource_id}
+            var buy_quantity_label = Label.new()
+            buy_quantity_label.name = "BuyQuantityLabel"
+            buy_quantity_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+            buy_quantity_label.modulate = UI_THEME.color("text_secondary")
+            buy_quantity_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+            _apply_buy_row_quantity(buy_quantity_label, resource_id)
+            content.add_child(buy_quantity_label)
+            _buy_quantity_labels[row_key] = {"label": buy_quantity_label, "id": resource_id}
 
     # No road — no trade: the row stays on the screen as information, but it is dimmed
     # and not wired at all, so it neither highlights nor opens the trade panel. The

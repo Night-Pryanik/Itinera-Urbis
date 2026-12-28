@@ -828,9 +828,6 @@ msgstr "Построено мгновенно: %s"
 msgid "Built: %s"
 msgstr "Построено: %s"
 
-msgid "Buy"
-msgstr "Купить"
-
 msgid "Buy from partner: %s × %d"
 msgstr "Купить у партнёра: %s × %d"
 
@@ -1451,6 +1448,9 @@ msgstr "Расстояние до города: %d гекс(а) → база ×%
 
 msgid "Distance to city: %d to %d hex(es)"
 msgstr "Расстояние до города: от %d до %d гекс(а)"
+
+msgid "Distant trade partners"
+msgstr "Дальние торговые партнёры"
 
 msgid "Diversity"
 msgstr "Разнообразие"
@@ -2076,6 +2076,9 @@ msgstr "Порядок загрузки"
 msgid "Loading game..."
 msgstr "Загрузка игры..."
 
+msgid "Local trade partners"
+msgstr "Местные торговые партнёры"
+
 msgid "Low"
 msgstr "Низкая"
 
@@ -2244,6 +2247,9 @@ msgstr "Нет строителей: сначала укомплектуйте �
 msgid "No building selected"
 msgstr "Не выбрано здание"
 
+msgid "No cargo"
+msgstr "Нет груза"
+
 msgid "No current research"
 msgstr "Нет текущего исследования"
 
@@ -2258,6 +2264,9 @@ msgstr "Бонусов за разнообразие пока нет"
 
 msgid "No effects act on the city"
 msgstr "На город пока не действуют эффекты"
+
+msgid "No foreign routes yet"
+msgstr "Внешних маршрутов пока нет"
 
 msgid "No free citizens!"
 msgstr "Нет свободных жителей!"
@@ -3069,9 +3078,6 @@ msgstr "Выберите товары для добавления в план м
 msgid "Selective breeding has improved the quality of %s!"
 msgstr "Качество %s улучшилось благодаря селекции!"
 
-msgid "Sell"
-msgstr "Продать"
-
 msgid "Sell to partner: %s × %d"
 msgstr "Продать партнёру: %s × %d"
 
@@ -3486,6 +3492,9 @@ msgstr "Товар в пути из городка. Отмена вернёт н
 msgid "The goods have no price."
 msgstr "У товара нет цены."
 
+msgid "The goods the vessel carries along the route"
+msgstr "Груз, который транспорт везёт по маршруту"
+
 msgid "The identifier \"%s\" may consist of latin letters, digits and underscores only."
 msgstr "Идентификатор «%s» может состоять только из латинских букв, цифр и подчёркиваний."
 
@@ -3752,9 +3761,6 @@ msgstr "Торговля"
 
 msgid "Trade deals"
 msgstr "Торговые сделки"
-
-msgid "Trade partners"
-msgstr "Торговые партнёры"
 
 msgid "Trade unavailable: there is no road from the city to this town"
 msgstr "Торговля недоступна: от города нет дороги до этого городка"

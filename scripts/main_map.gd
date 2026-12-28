@@ -412,7 +412,7 @@ func _ready():
     _update_happiness_hud()
 
     city_ui.closed.connect(_on_city_ui_close)
-    # The "Trade partners" column asked to show a town: the city window is closed and the map is
+    # The "Local trade partners" section asked to show a town: the city window is closed and the map is
     # centered on the town (see _on_town_focus_requested).
     city_ui.town_focus_requested.connect(_on_town_focus_requested)
     city_ui.external_trade_tab.foreign_route_requested.connect(_on_foreign_route_requested)

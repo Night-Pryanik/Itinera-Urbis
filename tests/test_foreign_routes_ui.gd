@@ -1,15 +1,18 @@
-# Test of the foreign routes in the "Trade deals" column (see scripts/external_trade_tab.gd):
+# Test of the foreign routes in the "Distant trade partners" section (see
+# scripts/external_trade_tab.gd):
 #   godot --headless --path . --script res://tests/test_foreign_routes_ui.gd
 #
 # The live scene MainMap / CityUI is built, and the column is fed by a stub map with synthetic
 # routes. Checks:
 #
-#   1. Route capacity appears after its technology is unlocked and counts free slots.
+#   1. Route capacity appears after its technology is unlocked and counts free slots; the
+#      section of the distant partners and its action live in their own section.
 #   2. A voyage on its way is updated IN PLACE: its row is not rebuilt as progress changes.
 #   3. The list signature does not depend on voyage progress or time remaining.
 #   4. A structural change rebuilds the row: a voyage that is ready has no bar.
-#   5. The new-route action opens the shared trade window in foreign-partner mode.
-#   6. The shared window uses route-specific confirmation and follows localization.
+#   5. The row shows the cargo of the route, and the routes stay out of the "Trade deals" list.
+#   6. The new-route action opens the shared trade window in foreign-partner mode.
+#   7. The shared window uses route-specific confirmation and follows localization.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -79,13 +82,25 @@ func _run() -> void:
     tab.set_map(stub)
 
     # ---- 1. Route capacity is shown only after the technology is unlocked ----
+    var distant_button: Button = tab._button_of(tab.section_buttons, tab.SECTION_DISTANT)
+    check(distant_button != null, "the column has the button of the distant trade partners")
+    check(not distant_button.visible,
+            "the distant trade partners are hidden before Foreign Trade is researched")
     check(not tab.route_capacity_label.visible,
-            "route capacity is hidden before Long-Distance Trade is researched")
+            "route capacity is hidden before Foreign Trade is researched")
+    check(tab.route_capacity_label.get_parent() == tab.distant_section,
+            "the route capacity belongs to the distant trade partners section")
+    check(tab._route_button == null or tab._route_button.get_parent() == tab.distant_section,
+            "the new-route button belongs to the distant trade partners section")
     city_data.unlocked_technologies.append("long_distance_trade")
     stub.routes = [_route("r1", "ready", 0.0, 0.0), _route("r2", "ready", 0.0, 0.0)]
     tab.update_values()
+    check(distant_button.visible,
+            "the distant trade partners appear after Foreign Trade is researched")
     check(tab.route_capacity_label.visible,
-            "route capacity appears after Long-Distance Trade is researched")
+            "route capacity appears after Foreign Trade is researched")
+    check(tab._route_button.get_parent() == tab.distant_section,
+            "the new-route button lives in the distant trade partners section")
     check(tab.route_capacity_label.text == "Available trade routes: 1 / 3",
             "route capacity shows free slots out of the total capacity: "
                     + tab.route_capacity_label.text)
@@ -133,7 +148,16 @@ func _run() -> void:
     check(tab._route_rows.has("r1"), "the sailing route has its row")
     var status_before = tab._route_rows["r1"]["status"]
     var bar_before = tab._route_rows["r1"]["bar"]
+    var cargo_before = tab._route_rows["r1"].get("cargo", null)
     check(bar_before != null, "a sailing route has a progress bar")
+    check(cargo_before != null and cargo_before.visible
+            and cargo_before.text == "wheat ×10",
+            "the route row shows the cargo the vessel carries: %s"
+                    % (cargo_before.text if cargo_before != null else "<no label>"))
+    check(cargo_before != null and cargo_before.get_parent().get_parent() == tab.distant_list,
+            "the route row lives in the list of the distant trade partners")
+    check(tab._collect_deals().is_empty(),
+            "the foreign routes are not mixed into the list of the trade deals")
 
     stub.routes = [_route("r1", "sailing", 0.5, 30.0)]
     tab.update_values()
@@ -151,22 +175,31 @@ func _run() -> void:
                     % tab._route_status_text(_route("r1", "sailing", 0.5, 338.95)))
 
     # ---- 3. The signature ignores the progress and the time left ----
-    var sig_a: String = tab._deals_signature_of([_route("r1", "sailing", 0.1, 60.0)])
-    var sig_b: String = tab._deals_signature_of([_route("r1", "sailing", 0.9, 5.0)])
-    check(sig_a == sig_b, "the progress of a voyage is not in the signature of the list")
+    var sig_a: String = tab._routes_signature_of([_route("r1", "sailing", 0.1, 60.0)])
+    var sig_b: String = tab._routes_signature_of([_route("r1", "sailing", 0.9, 5.0)])
+    check(sig_a == sig_b, "the progress of a voyage is not in the signature of the routes list")
+    var changed_cargo := _route("r1", "sailing", 0.1, 60.0)
+    changed_cargo["summary"] = "wheat ×5"
+    check(tab._routes_signature_of([changed_cargo]) != sig_a,
+            "the cargo of a route is in the signature of the routes list")
 
     # ---- 4. A change of the structure rebuilds the row ----
-    var sig_ready: String = tab._deals_signature_of([_route("r1", "ready", 0.0, 0.0)])
+    var sig_ready: String = tab._routes_signature_of([_route("r1", "ready", 0.0, 0.0)])
     check(sig_ready != sig_a, "a voyage that is ready is a change of the list")
     stub.routes = [_route("r1", "ready", 0.0, 0.0)]
     tab.update_values()
     await process_frame
     check(tab._route_rows.has("r1") and tab._route_rows["r1"]["bar"] == null,
             "a ready route has no progress bar after the rebuild")
+    check(tab._route_rows["r1"]["cargo"].text == "wheat ×10",
+            "a route in port still shows the cargo it will carry")
     stub.routes = []
     tab.update_values()
     await process_frame
     check(not tab._route_rows.has("r1"), "a route that is gone has no row")
+    var distant_list: Node = tab.distant_list
+    check(distant_list.get_child_count() == 1 and distant_list.get_child(0) is Label,
+            "with no routes the distant trade partners section shows the empty state")
 
     # ---- 5. The route action opens the shared trade window ----
     tab._ensure_route_button()
@@ -210,6 +243,67 @@ func _run() -> void:
                             == str(second_partner.get("id", "")),
                     "choosing another partner selects its entry with its voyage time")
             town_ui._on_foreign_partner_selected(0)
+        # Every row of both columns carries the stars of the partner's quality level: the same
+        # level its prices are settled at. The buy column used to show the city-warehouse
+        # breakdown marker instead, which was empty for goods the city did not hold.
+        var partner_quality: Dictionary = partner.get("quality", {})
+        check(not partner_quality.is_empty(),
+                "the partner options carry the quality level of every traded good")
+        var options: Array = main_map.get_foreign_partner_options()
+        check(not options.is_empty()
+                and options[0].get("quality", {}) == partner_quality,
+                "get_foreign_partner_options passes the partner quality through")
+        # The rows are keyed by display name too (two ids can share a name), so the check walks
+        # the rows the player actually sees.
+        var default_quality: String = load("res://scripts/town_economy.gd").DEFAULT_QUALITY
+        var buy_quality_checked := 0
+        for raw_key in town_ui._row_nodes:
+            var row_key := str(raw_key)
+            if not row_key.begins_with("buy:"):
+                continue
+            var product_id := row_key.trim_prefix("buy:")
+            if town_ui._is_group_id(product_id):
+                continue
+            var row: Control = town_ui._row_nodes[row_key]
+            var label: Label = row.find_child("BuyQualityLabel", true, false) \
+                    if row != null and is_instance_valid(row) else null
+            check(label != null, "the buy row of %s has a quality label" % product_id)
+            if label == null:
+                continue
+            var quality_id := str(partner_quality.get(product_id, default_quality))
+            check(label.visible and label.text == game_data.get_quality_stars(quality_id)
+                    and label.tooltip_text
+                            == "Quality: " + game_data.get_quality_name(quality_id),
+                    "the buy row of %s shows the partner's quality stars: %s / %s"
+                            % [product_id, label.text, label.tooltip_text])
+            var breakdown_hover := false
+            for connection in label.mouse_entered.get_connections():
+                if str(connection.get("callable", Callable()).get_method()) \
+                        == "_on_buy_quality_hover":
+                    breakdown_hover = true
+            check(not breakdown_hover,
+                    "the buy stars of %s carry no city-warehouse breakdown hover" % product_id)
+            buy_quality_checked += 1
+        check(buy_quality_checked > 0, "at least one partner good was checked in the buy column")
+        var quality_by_name: Dictionary = {}
+        for raw_id in partner_quality:
+            var product_id := str(raw_id)
+            var display_name := str(game_data.get_product_name(product_id))
+            if not quality_by_name.has(display_name):
+                quality_by_name[display_name] = str(partner_quality[raw_id])
+        var sell_quality_checked := 0
+        for display_name in town_ui._sell_quality_labels:
+            var label: Label = town_ui._sell_quality_labels[display_name]
+            if label == null or not is_instance_valid(label):
+                continue
+            var quality_id := str(quality_by_name.get(str(display_name), default_quality))
+            check(label.visible and label.text == game_data.get_quality_stars(quality_id)
+                    and label.tooltip_text
+                            == "Quality: " + game_data.get_quality_name(quality_id),
+                    "the sell row of %s shows the partner's quality stars: %s / %s"
+                            % [str(display_name), label.text, label.tooltip_text])
+            sell_quality_checked += 1
+        check(sell_quality_checked > 0, "at least one partner good was checked in the sell column")
         var candidates: Array = []
         var partner_sells: Array = partner.get("sell_pool", [])
         var partner_buys: Array = partner.get("buy_pool", [])

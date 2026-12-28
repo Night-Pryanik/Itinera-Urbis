@@ -817,43 +817,66 @@ func _check_external_trade(city_ui, main_map, state: Dictionary) -> void:
     # fills them on a refresh (the same path as on opening the tab).
     city_ui.refresh()
 
-    # ---- The pair of the section buttons ----
+    # ---- The section buttons ----
     var deals_button: Button = panel.get_node_or_null("SectionsBar/DealsButton")
     var partners_button: Button = panel.get_node_or_null("SectionsBar/PartnersButton")
-    check(deals_button != null and partners_button != null,
-        "the foreign trade must have two section buttons", state)
-    if deals_button == null or partners_button == null:
+    var distant_button: Button = panel.get_node_or_null("SectionsBar/DistantButton")
+    check(deals_button != null and partners_button != null and distant_button != null,
+        "the foreign trade must have three section buttons", state)
+    if deals_button == null or partners_button == null or distant_button == null:
         return
     # The tooltips are compared with the source string of the scene and with its translation: the
     # engine does not translate the text set in the scene itself (see the check of the title).
     check(deals_button.tooltip_text in ["Trade deals", tr("Trade deals")],
         "the button of the deals must carry a tooltip, got \"%s\"" % deals_button.tooltip_text, state)
-    check(partners_button.tooltip_text in ["Trade partners", tr("Trade partners")],
-        "the button of the partners must carry a tooltip, got \"%s\"" % partners_button.tooltip_text, state)
-    check(deals_button.icon != null and partners_button.icon != null,
-        "both section buttons must carry an icon", state)
-    check(deals_button.custom_minimum_size.x >= 28.0 and deals_button.custom_minimum_size.y >= 28.0,
+    check(partners_button.tooltip_text in ["Local trade partners", tr("Local trade partners")],
+        "the button of the local partners must carry a tooltip, got \"%s\"" % partners_button.tooltip_text, state)
+    check(distant_button.tooltip_text in ["Distant trade partners", tr("Distant trade partners")],
+        "the button of the distant partners must carry a tooltip, got \"%s\"" % distant_button.tooltip_text, state)
+    check(deals_button.icon != null and partners_button.icon != null and distant_button.icon != null,
+        "all section buttons must carry an icon", state)
+    check(deals_button.custom_minimum_size.x >= 28.0 and deals_button.custom_minimum_size.y >= 28.0
+            and distant_button.custom_minimum_size.x >= 28.0
+            and distant_button.custom_minimum_size.y >= 28.0,
         "the section buttons must be small square buttons", state)
 
     var deals_section = panel.get_node_or_null("DealsSection")
     var partners_section = panel.get_node_or_null("PartnersSection")
-    check(deals_section != null and partners_section != null,
-        "the foreign trade must have both sections", state)
-    if deals_section == null or partners_section == null:
+    var distant_section = panel.get_node_or_null("DistantSection")
+    check(deals_section != null and partners_section != null and distant_section != null,
+        "the foreign trade must have all three sections", state)
+    if deals_section == null or partners_section == null or distant_section == null:
         return
     # The sections are switched by the buttons and are never shown together.
-    check(deals_section.visible and not partners_section.visible,
+    check(deals_section.visible and not partners_section.visible and not distant_section.visible,
         "the section \"Trade deals\" must be open by default", state)
     partners_button.pressed.emit()
-    check(partners_section.visible and not deals_section.visible,
-        "the button must switch to the section \"Trade partners\"", state)
+    check(partners_section.visible and not deals_section.visible and not distant_section.visible,
+        "the button must switch to the section \"Local trade partners\"", state)
+    # The distant partners exist only after the technology of the foreign trade is researched.
+    var city_data = city_ui.get_node("/root/CityData")
+    var had_tech: bool = city_data.unlocked_technologies.has("long_distance_trade")
+    if not had_tech:
+        city_data.unlocked_technologies.append("long_distance_trade")
+    tab.update_values()
+    check(distant_button.visible,
+        "the section of the distant partners appears after Foreign Trade is researched", state)
+    distant_button.pressed.emit()
+    check(distant_section.visible and not deals_section.visible and not partners_section.visible,
+        "the button must switch to the section \"Distant trade partners\"", state)
     deals_button.pressed.emit()
-    check(deals_section.visible and not partners_section.visible,
+    check(deals_section.visible and not partners_section.visible and not distant_section.visible,
         "the button must switch back to the section \"Trade deals\"", state)
+    if not had_tech:
+        city_data.unlocked_technologies.erase("long_distance_trade")
+    tab.update_values()
+    check(not distant_button.visible,
+        "the section of the distant partners is hidden before Foreign Trade is researched", state)
 
     # The width of the rows must not "breathe" when the vertical scrollbar appears — the same
     # reason as at the column of the domestic trade (see the SHOW_ALWAYS check below).
-    for scroll_name in ["DealsSection/DealsScroll", "PartnersSection/PartnersScroll"]:
+    for scroll_name in ["DealsSection/DealsScroll", "PartnersSection/PartnersScroll",
+            "DistantSection/DistantScroll"]:
         var scroll = panel.get_node_or_null(scroll_name)
         check(scroll != null and scroll.vertical_scroll_mode == ScrollContainer.SCROLL_MODE_SHOW_ALWAYS,
             "the list \"%s\" must have a permanently reserved vertical scrollbar" % scroll_name, state)
@@ -865,7 +888,7 @@ func _check_external_trade(city_ui, main_map, state: Dictionary) -> void:
         "the section \"Trade deals\" must have three sort buttons", state)
     var partners_sort_bar = panel.get_node_or_null("PartnersSection/SortBar")
     check(partners_sort_bar != null and partners_sort_bar.get_child_count() == 2,
-        "the section \"Trade partners\" must have two sort buttons", state)
+        "the section \"Local trade partners\" must have two sort buttons", state)
     for bar in [deals_sort_bar, partners_sort_bar]:
         if bar == null:
             continue
@@ -1124,7 +1147,7 @@ func _check_external_trade(city_ui, main_map, state: Dictionary) -> void:
 
     # ---- The list of the towns discovered by the player ----
     var partners_list = panel.get_node_or_null("PartnersSection/PartnersScroll/PartnersList")
-    check(partners_list != null, "the section \"Trade partners\" has no list", state)
+    check(partners_list != null, "the section \"Local trade partners\" has no list", state)
     var towns: Array = main_map.town_manager.towns
     check(towns.size() >= 3, "the live map must have towns for the check", state)
     if partners_list == null or towns.size() < 3:

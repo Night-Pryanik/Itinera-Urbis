@@ -83,8 +83,15 @@ mechanic can later become objects (construction, upkeep, loss) without changing 
 
 ## Interface
 
-- Route setup: a standing deal in the "Deals" section of the Trade tab.
-- While a voyage runs: a timer and a progress bar in the deal row.
+- The foreign trade column of the Trade tab is split into three sections: "Trade deals" (the
+  contracts and deliveries with the towns), "Local trade partners" (the towns discovered on the
+  map) and "Distant trade partners" (the routes to the partners beyond the map).
+- The section "Distant trade partners" appears after the technology `long_distance_trade` is
+  researched. It holds the "New foreign route" action, the count of the available route slots and
+  the rows of the routes. Each row shows the partner, the state of the voyage with its progress
+  bar, the cargo the vessel carries along the route (the sale and purchase lines of the voyage at
+  sea, or the planned lines of a route in port) and the "Recall" action.
+- While a voyage runs: a timer and a progress bar in the row of the route.
 - On arrival: a notification with the goods sold and bought and the revenue earned.
 
 ## Open questions
@@ -119,18 +126,21 @@ What is in the game now, and where it lives.
   the count is rebuilt from the saved assignments (`CityData.recalculate_foreign_trade_slots`)
   before the first city tick, so the route manager's limit and the "Available trade routes" label
   are right as soon as the map opens.
-- **Interface.** The routes are rows of the "Trade deals" section (scripts/external_trade_tab.gd),
-  with the progress of the voyage and the "Available trade routes" count. "New foreign route" opens
-  the shared trade window in foreign-partner mode, where goods are staged into a route plan and the
-  departure confirmation creates the route; every entry of the partner dropdown carries the
-  round-trip voyage time of that partner before the route exists, and the button is disabled with
-  a reason tooltip while
-  no free route slot exists. "Recall" removes a route and returns its goods to the warehouse. The
+- **Interface.** The routes are rows of the "Distant trade partners" section
+  (scripts/external_trade_tab.gd), with the cargo of the voyage, the progress of the voyage and
+  the "Available trade routes" count; the section button is hidden until `long_distance_trade` is
+  researched. "New foreign route" opens the shared trade window in foreign-partner mode, where
+  goods are staged into a route plan and the departure confirmation creates the route; every entry
+  of the partner dropdown carries the round-trip voyage time of that partner before the route
+  exists, and the button is disabled with a reason tooltip while no free route slot exists. Every
+  row of both columns of that window carries the partner's quality stars (the level its prices
+  are settled at) with a tooltip naming the level; the city-warehouse breakdown marker stays in
+  the local town window. "Recall" removes a route and returns its goods to the warehouse. The
   bridge to the map is in scripts/main_map/windows.gd.
 - **Tests.** tests/test_foreign_partners.gd (generation, the pools of the era, the names),
   tests/test_foreign_trade.gd (refusals, prices, loss, reputation, slots, reports, save round trip),
-  tests/test_foreign_routes_ui.gd (the rows of the voyages in the live column, the route capacity,
-  the shared route-plan window, the language),
+  tests/test_foreign_routes_ui.gd (the rows of the voyages in the live section, the cargo line,
+  the route capacity, the shared route-plan window, the language),
   tests/test_foreign_routes_restore.gd (the whole player path: a staffed market, a route on its
   way, the save, the continue; the route slot and the available-route count are right before the
   first tick, and the route survives the tick).

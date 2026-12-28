@@ -103,7 +103,7 @@ func open_town_ui(row: int, col: int):
     _update_hud_buttons()
     control_panel.hide()
 
-# The rows of the "Trade partners" column of the city interface: every town the player has
+# The rows of the "Local trade partners" section of the city interface: every town the player has
 # discovered (its hex lies in the known territory or has been scouted, see
 # town_manager.is_town_discovered), with the distance from the city in hexes and the state of
 # the road link. A town without a road is NOT hidden: the road gates the trade itself
@@ -572,7 +572,7 @@ func _on_pause_new_game():
     # The item of the menu of the pause does not create a new game, but returns to the main menu.
     get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 
-# The jump from the "Trade partners" column of the city interface: the city window is closed, the
+# The jump from the "Local trade partners" section of the city interface: the city window is closed, the
 # map is centered on the town and the window of that town is opened right away — the player asked
 # to go to the town in order to trade with it, so landing next to it without the interface would
 # only make them look for the hex again. The closing goes through the ordinary path
@@ -595,8 +595,8 @@ func _on_expansion_mode_changed(_active: bool):
 
 
 # --- The foreign routes (see foreign_trade_manager.gd and docs/foreign_trade_design.md) ----------
-# The "Trade deals" column reads the routes, lists the partners and sets a route up through these
-# functions: the column does not know the managers. The HUD reports a settled voyage.
+# The "Distant trade partners" section reads the routes, lists the partners and sets a route up
+# through these functions: the column does not know the managers. The HUD reports a settled voyage.
 
 func get_foreign_routes() -> Array:
     if foreign_trade_manager == null:
@@ -618,6 +618,7 @@ func get_foreign_partner_options() -> Array:
             "id": str(partner.get("id", "")),
             "name": str(partner.get("name", "")),
             "voyage_minutes": float(partner.get("voyage_minutes", 0.0)),
+            "quality": partner.get("quality", {}),
             "sell_pool": partner.get("sell_pool", []),
             "buy_pool": partner.get("buy_pool", []),
         })

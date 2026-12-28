@@ -1,10 +1,12 @@
 # external_trade_tab.gd
-# The right column of the tab "Trade" — the foreign trade with the towns.
+# The right column of the tab "Trade" — the foreign trade.
 #
-# The column is split into two sections: "Trade deals" (the deals with the towns) and
-# "Trade partners" (the towns the city knows about). The sections are switched by a pair of
-# small square buttons with icons and tooltips — the same look as the tab bar of the city.
-# Every section has its own sorting, and the state of one section does not touch the other.
+# The column is split into three sections: "Trade deals" (the deals with the towns), "Local
+# trade partners" (the towns the city knows about) and "Distant trade partners" (the routes to
+# the partners beyond the map). The sections are switched by small square buttons with icons
+# and tooltips — the same look as the tab bar of the city. Every section has its own list; the
+# deals and the local partners have their own sorting, and the state of one section does not
+# touch the other.
 #
 # The section "Trade deals" lists both kinds of a deal with the towns (see
 # town_trade_manager, which main_map forwards through get_town_contracts and
@@ -35,12 +37,18 @@
 # and not by the pair (town, good): a contract and a purchase of the same good from the same
 # town can stand at the same time, so the pair is not unique across the list.
 #
-# The section "Trade partners" is filled with the towns the player has discovered: a town is
+# The section "Local trade partners" is filled with the towns the player has discovered: a town is
 # known when its hex lies in the known territory or has been scouted — the same condition under
 # which the town is drawn on the map (town_manager.is_town_discovered). A town without a road
 # stays in the list: the road gates the trade itself (town_manager.is_trade_available) and is
 # shown by a marker in the row, but a town the player has already found must be visible before
 # it is connected as well — that is exactly what the list is for.
+#
+# The section "Distant trade partners" holds the routes to the partners beyond the map (see
+# foreign_trade_manager.get_route_views): the "New foreign route" action, the count of the
+# available route slots and the rows of the routes, each with the cargo the vessel carries
+# along the route and the progress of the voyage. The section is available only after the
+# technology "Foreign Trade" is researched.
 #
 # The section buttons, sort bars and lists live in the scene CityUI.tscn
 # (ContentPanel/TradePanel/Split/ExternalPlate/ExternalPanel). The route action is added here
@@ -57,6 +65,7 @@ signal foreign_route_requested()
 
 const SECTION_DEALS := "deals"
 const SECTION_PARTNERS := "partners"
+const SECTION_DISTANT := "distant"
 
 # The sorting keys. They name the data, and not the buttons: the buttons only point at them, and
 # the comparators (_deal_sort_value / _partner_sort_value) switch on them.
@@ -76,14 +85,13 @@ const DEAL_TYPE_SELL := "sell"
 # rows apart (see _deal_key).
 const KIND_CONTRACT := "contract"
 const KIND_DELIVERY := "delivery"
-# A foreign route (see foreign_trade_manager.gd): the row of a voyage to a partner beyond the map.
-const KIND_ROUTE := "route"
 
 # The icons of the column. The icons are taken from the common registry IconRegistry (autoload):
 # the index of the file names and the cache of the textures there are common for the whole
 # project, so the column does not need its own walk of res://icons and its own cache.
 const ICON_SECTION_DEALS := "market.png"
 const ICON_SECTION_PARTNERS := "city.png"
+const ICON_SECTION_DISTANT := "long_distance_trade.png"
 const ICON_SORT_NAME := "sort_name.svg"
 const ICON_SORT_PRICE := "sort_price.svg"
 const ICON_SORT_TYPE := "sort_type.svg"
@@ -139,8 +147,10 @@ var external_panel: Control = null
 var route_capacity_label: Label = null
 var deals_section: Control = null
 var partners_section: Control = null
+var distant_section: Control = null
 var deals_list: Node = null
 var partners_list: Node = null
+var distant_list: Node = null
 # The groups of the buttons: [{ "button": Button, "id": section }] and
 # [{ "button": Button, "key": sort key }].
 var section_buttons: Array = []
@@ -168,6 +178,7 @@ var partners_descending: bool = false
 # (see trade_tab._signature_of).
 var _deals_signature: String = ""
 var _partners_signature: String = ""
+var _routes_signature: String = ""
 
 # The inline editor of the deals section. One editor is open at a time, keyed by the deal
 # it edits ("town_id|product_id" — the identity of a standing contract, see
@@ -198,9 +209,10 @@ var _delivery_confirm_deal: Dictionary = {}
 
 # Opens the shared town-trade window in foreign-partner mode.
 var _route_button: Button = null
-# The live parts of the route rows, keyed by the route id: the status label and the bar of the
-# voyage. A route row is rebuilt only when its structure changes (see _deals_signature_of); its
-# remaining time and progress are rewritten in place (see _sync_route_rows).
+# The live parts of the route rows, keyed by the route id: the status label, the bar of the
+# voyage and the cargo line. A route row is rebuilt only when its structure changes (see
+# _routes_signature_of); its remaining time and progress are rewritten in place (see
+# _sync_route_rows).
 var _route_rows: Dictionary = {}
 
 func setup(panel: Control, helpers: Node) -> void:
@@ -210,18 +222,23 @@ func setup(panel: Control, helpers: Node) -> void:
         return
     deals_section = panel.get_node_or_null("DealsSection")
     partners_section = panel.get_node_or_null("PartnersSection")
+    distant_section = panel.get_node_or_null("DistantSection")
     route_capacity_label = Label.new()
     route_capacity_label.name = "RouteCapacityLabel"
     route_capacity_label.visible = false
     route_capacity_label.add_theme_color_override("font_color", caption_color())
     route_capacity_label.tooltip_text = tr("Free trade route slots out of the staffed market capacity")
-    panel.add_child(route_capacity_label)
-    panel.move_child(route_capacity_label, 1)
+    var capacity_parent: Control = distant_section if distant_section != null else panel
+    capacity_parent.add_child(route_capacity_label)
+    if distant_section != null:
+        distant_section.move_child(route_capacity_label, 0)
     deals_list = panel.get_node_or_null("DealsSection/DealsScroll/DealsList")
     partners_list = panel.get_node_or_null("PartnersSection/PartnersScroll/PartnersList")
+    distant_list = panel.get_node_or_null("DistantSection/DistantScroll/DistantList")
     section_buttons = [
         {"button": panel.get_node_or_null("SectionsBar/DealsButton"), "id": SECTION_DEALS},
         {"button": panel.get_node_or_null("SectionsBar/PartnersButton"), "id": SECTION_PARTNERS},
+        {"button": panel.get_node_or_null("SectionsBar/DistantButton"), "id": SECTION_DISTANT},
     ]
     deals_sort_buttons = [
         {"button": panel.get_node_or_null("DealsSection/SortBar/NameSortButton"), "key": SORT_NAME},
@@ -243,12 +260,13 @@ func setup(panel: Control, helpers: Node) -> void:
 # so that the column does not close the interface of the city behind the back of its owner.
 func set_map(map_node: Node) -> void:
     main_map = map_node
-    # The list of the towns is rebuilt from the new map: the signature of the old one must not
-    # pass as "nothing has changed".
+    # The lists of the towns and of the routes are rebuilt from the new map: the signatures of
+    # the old one must not pass as "nothing has changed".
     _partners_signature = ""
+    _routes_signature = ""
     _update_route_capacity_label()
 
-# A full rebuild of the column: the sections, the sort buttons and both lists. It is called on
+# A full rebuild of the column: the sections, the sort buttons and all three lists. It is called on
 # opening the tab, on the structural changes of the city and on a change of the language (the
 # tooltips and the labels of the rows are assembled in the code, and the engine does not
 # translate them again).
@@ -257,14 +275,16 @@ func refresh() -> void:
     _update_sort_buttons()
     _refresh_deals()
     _refresh_partners()
+    _refresh_routes()
     _update_route_capacity_label()
 
-# The light update of the resource display era (see city_ui._refresh_light). Both sections
-# compare the composition of their list against the signature first, so an unchanged list costs
+# The light update of the resource display era (see city_ui._refresh_light). Every section
+# compares the composition of its list against the signature first, so an unchanged list costs
 # nothing and does not lose its scrolling and its tooltips.
 func update_values() -> void:
     _refresh_deals()
     _refresh_partners()
+    _refresh_routes()
     _update_route_capacity_label()
 
 
@@ -278,8 +298,15 @@ func _update_route_capacity_label() -> void:
         if main_map.has_method("get_foreign_routes"):
             routes = main_map.get_foreign_routes()
     var available := maxi(0, capacity - routes.size())
+    # The distant partners exist only after the technology of the foreign trade is researched:
+    # its section button stays hidden until then.
+    var unlocked := CityData.is_tech_unlocked("long_distance_trade")
+    var distant_button: Button = _button_of(section_buttons, SECTION_DISTANT)
+    if distant_button != null and is_instance_valid(distant_button):
+        distant_button.visible = unlocked
+    if not unlocked and active_section == SECTION_DISTANT:
+        _switch_section(SECTION_DEALS)
     if route_capacity_label != null and is_instance_valid(route_capacity_label):
-        var unlocked := CityData.is_tech_unlocked("long_distance_trade")
         route_capacity_label.visible = unlocked
         if unlocked:
             route_capacity_label.text = tr("Available trade routes: %d / %d") % [available, capacity]
@@ -315,6 +342,8 @@ func _switch_section(section_id: String) -> void:
         deals_section.visible = section_id == SECTION_DEALS
     if partners_section != null and is_instance_valid(partners_section):
         partners_section.visible = section_id == SECTION_PARTNERS
+    if distant_section != null and is_instance_valid(distant_section):
+        distant_section.visible = section_id == SECTION_DISTANT
     _update_section_buttons()
 
 func _on_section_pressed(section_id: String) -> void:
@@ -461,8 +490,6 @@ func _collect_deals() -> Array:
         deals.append_array(main_map.get_town_contracts())
     if main_map.has_method("get_town_deliveries"):
         deals.append_array(main_map.get_town_deliveries())
-    if main_map.has_method("get_foreign_routes"):
-        deals.append_array(main_map.get_foreign_routes())
     return deals
 
 # The signature of the deals list: everything a row shows plus the sorting in force. Any change
@@ -479,12 +506,6 @@ func _collect_deals() -> Array:
 func _deals_signature_of(deals: Array) -> String:
     var parts: Array = [deals_sort_key, "1" if deals_descending else "0"]
     for deal in deals:
-        if _deal_kind(deal) == KIND_ROUTE:
-            # The progress and the time left of a voyage change every tick: they are rewritten in
-            # place (see _sync_route_rows), so only the structure of the row is in the signature.
-            parts.append("route|%s|%s|%s" % [str(deal.get("id", "")), str(deal.get("state", "")),
-                    str(deal.get("retiring", false))])
-            continue
         var is_delivery := _deal_kind(deal) == KIND_DELIVERY
         parts.append("%s|%s|%s|%s|%s|%d|%d|%d|%.2f" % [
             _deal_kind(deal), str(deal.get("product_id", "")), str(deal.get("town_id", "")),
@@ -495,13 +516,11 @@ func _deals_signature_of(deals: Array) -> String:
     return ";".join(PackedStringArray(parts))
 
 func _refresh_deals() -> void:
-    _ensure_route_button()
     var deals: Array = _sorted_deals(_collect_deals())
     # The numbers of the delivery rows are brought up to date BEFORE the signature is compared:
     # they are not a part of it (see _deals_signature_of), so a delivery that is simply shipping
     # must not rebuild anything — but it must still be seen to ship.
     _sync_delivery_rows(deals)
-    _sync_route_rows(deals)
     var signature := _deals_signature_of(deals)
     if signature == _deals_signature:
         return
@@ -517,7 +536,6 @@ func _fill_deals(deals: Array) -> void:
     _deal_update_button = null
     _delivery_confirm_deal = {}
     _delivery_amount_labels = {}
-    _route_rows = {}
     var rows: Array = []
     var panel_shown := false
     for deal in deals:
@@ -554,8 +572,6 @@ func _build_deal_panel(deal: Dictionary) -> PanelContainer:
 func _build_deal_row(deal: Dictionary) -> HBoxContainer:
     if _deal_kind(deal) == KIND_DELIVERY:
         return _build_delivery_row(deal)
-    if _deal_kind(deal) == KIND_ROUTE:
-        return _build_route_row(deal)
     var row := HBoxContainer.new()
     row.add_theme_constant_override("separation", 6)
     row.custom_minimum_size = Vector2(0, ROW_HEIGHT)
@@ -1166,21 +1182,64 @@ func _report_deal_result(result) -> void:
     if ui_helpers != null and is_instance_valid(ui_helpers):
         ui_helpers.set_message(message)
 
-# The delivery time of a deal: whole seconds when the delay is a whole number and
-# two decimals otherwise (the delay is length × transit_time_per_hex, so fractions
-# are the norm). Both formats reuse the msgids the rest of the interface already
-# shows times with.
-# The row of a foreign route: the partner, the goods, the state of the voyage with its progress
-# bar, and the action that removes the route. The goods not yet loaded and the cargo on board go
-# back into the warehouse: nothing is lost by the removal itself.
-func _build_route_row(deal: Dictionary) -> HBoxContainer:
+# --- THE SECTION "DISTANT TRADE PARTNERS" ---
+
+# The routes to the partners beyond the map (see foreign_trade_manager.get_route_views).
+func _collect_routes() -> Array:
+    if main_map == null or not is_instance_valid(main_map) \
+            or not main_map.has_method("get_foreign_routes"):
+        return []
+    return main_map.get_foreign_routes()
+
+
+# The signature of the routes list: everything a route row shows except the progress and the time
+# left of the voyage, which change every tick and are rewritten in place (see _sync_route_rows).
+# The cargo is in the signature: it changes only when the route or its voyage changes, and that
+# is a change of the row.
+func _routes_signature_of(routes: Array) -> String:
+    var parts: Array = []
+    for route in routes:
+        parts.append("%s|%s|%s|%s" % [
+                str(route.get("id", "")), str(route.get("state", "")),
+                "1" if bool(route.get("retiring", false)) else "0",
+                str(route.get("summary", ""))])
+    return ";".join(PackedStringArray(parts))
+
+
+func _refresh_routes() -> void:
+    var routes := _collect_routes()
+    _sync_route_rows(routes)
+    var signature := _routes_signature_of(routes)
+    if signature == _routes_signature:
+        return
+    _routes_signature = signature
+    _fill_routes(routes)
+
+
+func _fill_routes(routes: Array) -> void:
+    _route_rows = {}
+    var rows: Array = []
+    for route in routes:
+        rows.append(_build_route_row(route))
+    _fill_list(distant_list, rows, tr("No foreign routes yet"))
+
+
+# The row of a foreign route: the partner, the state of the voyage with its progress bar, the
+# cargo the vessel carries along the route and the action that removes the route. The cargo is a
+# line of its own under the partner: the goods of the voyage at sea (see
+# foreign_trade_manager.get_route_views), or the planned lines of a route in port. The goods not
+# yet loaded and the cargo on board go back into the warehouse: nothing is lost by the removal
+# itself.
+func _build_route_row(deal: Dictionary) -> VBoxContainer:
+    var block := VBoxContainer.new()
+    block.add_theme_constant_override("separation", 2)
     var row := HBoxContainer.new()
     row.add_theme_constant_override("separation", 6)
     row.custom_minimum_size = Vector2(0, ROW_HEIGHT)
+    block.add_child(row)
     var name_label := Label.new()
     name_label.text = str(deal.get("name", ""))
     name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    name_label.tooltip_text = str(deal.get("summary", ""))
     row.add_child(name_label)
     var state := str(deal.get("state", ""))
     var status := Label.new()
@@ -1196,13 +1255,21 @@ func _build_route_row(deal: Dictionary) -> HBoxContainer:
         bar.custom_minimum_size = Vector2(90, 12)
         bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
         row.add_child(bar)
-    _route_rows[str(deal.get("id", ""))] = {"status": status, "bar": bar}
     var recall := Button.new()
     recall.text = tr("Recall")
     recall.tooltip_text = tr("Remove the route. Its goods go back into the warehouse.")
     recall.pressed.connect(_on_route_recall_pressed.bind(str(deal.get("id", ""))))
     row.add_child(recall)
-    return row
+    var cargo_label := Label.new()
+    cargo_label.name = "RouteCargoLabel"
+    cargo_label.text = _route_cargo_text(deal)
+    cargo_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    cargo_label.add_theme_color_override("font_color", caption_color())
+    cargo_label.mouse_filter = Control.MOUSE_FILTER_STOP
+    cargo_label.tooltip_text = tr("The goods the vessel carries along the route")
+    block.add_child(cargo_label)
+    _route_rows[str(deal.get("id", ""))] = {"status": status, "bar": bar, "cargo": cargo_label}
+    return block
 
 
 func _route_status_text(deal: Dictionary) -> String:
@@ -1214,12 +1281,18 @@ func _route_status_text(deal: Dictionary) -> String:
     return tr("Ready to sail")
 
 
+# The cargo line of a route row: the summary the foreign trade manager hands over with the view.
+func _route_cargo_text(deal: Dictionary) -> String:
+    var summary := str(deal.get("summary", ""))
+    if summary.is_empty():
+        return tr("No cargo")
+    return summary
+
+
 # The time left and the progress of the voyages are rewritten in place, so that a voyage on its
-# way does not rebuild the list every few seconds (see _deals_signature_of).
-func _sync_route_rows(deals: Array) -> void:
-    for deal in deals:
-        if _deal_kind(deal) != KIND_ROUTE:
-            continue
+# way does not rebuild the list every few seconds (see _routes_signature_of).
+func _sync_route_rows(routes: Array) -> void:
+    for deal in routes:
         var entry: Dictionary = _route_rows.get(str(deal.get("id", "")), {})
         if entry.is_empty():
             continue
@@ -1235,26 +1308,27 @@ func _on_route_recall_pressed(route_id: String) -> void:
     if main_map == null or not main_map.has_method("remove_foreign_route"):
         return
     main_map.remove_foreign_route(route_id)
-    _deals_signature = ""
-    _refresh_deals()
+    _routes_signature = ""
+    _refresh_routes()
     _update_route_capacity_label()
 
 
-# The action sits above the deal list and opens the common trade window for remote partners.
+# The action sits above the list of the distant partners and opens the common trade window for them.
 func _ensure_route_button() -> void:
-    if _route_button != null or deals_section == null:
+    if _route_button != null or distant_section == null:
         return
     _route_button = Button.new()
     _route_button.text = tr("New foreign route")
     _route_button.tooltip_text = tr("A route to a partner beyond the map. It needs a trader on the foreign trade recipe in the market.")
     _route_button.pressed.connect(_on_route_button_pressed)
-    deals_section.add_child(_route_button)
-    deals_section.move_child(_route_button, 0)
+    distant_section.add_child(_route_button)
+    distant_section.move_child(_route_button, 1)
 
 
 func _on_locale_changed(_locale: String) -> void:
     _deals_signature = ""
     _partners_signature = ""
+    _routes_signature = ""
     if route_capacity_label != null and is_instance_valid(route_capacity_label):
         route_capacity_label.tooltip_text = tr("Free trade route slots out of the staffed market capacity")
     if _route_button != null and is_instance_valid(_route_button):
@@ -1267,6 +1341,10 @@ func _on_route_button_pressed() -> void:
     foreign_route_requested.emit()
 
 
+# The delivery time of a deal: whole seconds when the delay is a whole number and
+# two decimals otherwise (the delay is length × transit_time_per_hex, so fractions
+# are the norm). Both formats reuse the msgids the rest of the interface already
+# shows times with.
 func _format_delay(seconds: float) -> String:
     if seconds <= 0.0:
         return tr("%d sec") % 0
@@ -1280,7 +1358,7 @@ func _deal_type_name(deal_type: String) -> String:
 func _deal_type_color(deal_type: String) -> Color:
     return income_color() if deal_type == DEAL_TYPE_SELL else expense_color()
 
-# --- THE SECTION "TRADE PARTNERS" ---
+# --- THE SECTION "LOCAL TRADE PARTNERS" ---
 
 # The towns discovered by the player, with the distance from the city and the state of the road
 # link — see main_map.get_trade_partners.
@@ -1415,6 +1493,7 @@ func _setup_icons() -> void:
     var icons := [
         {"button": _button_of(section_buttons, SECTION_DEALS), "icon": ICON_SECTION_DEALS, "size": 50},
         {"button": _button_of(section_buttons, SECTION_PARTNERS), "icon": ICON_SECTION_PARTNERS, "size": 50},
+        {"button": _button_of(section_buttons, SECTION_DISTANT), "icon": ICON_SECTION_DISTANT, "size": 50},
     ]
     for entry in deals_sort_buttons:
         icons.append({"button": entry["button"], "icon": _sort_icon(str(entry["key"])), "size": 22})

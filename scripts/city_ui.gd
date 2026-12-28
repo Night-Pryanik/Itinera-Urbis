@@ -125,7 +125,7 @@ const BUILDING_DETAIL_LEAVE_GRACE: float = 0.35
 signal build_requested(building_id: String)
 signal research_requested(tech_id: String)
 signal closed()
-# The "Trade partners" column asked to show a town on the map: the city interface is closed,
+# The "Local trade partners" section asked to show a town on the map: the city interface is closed,
 # the map is centered on the town and the town window is opened (main_map._on_town_focus_requested).
 signal town_focus_requested(row: int, col: int)
 
@@ -234,8 +234,8 @@ func _ready():
     )
     add_child(trade_tab)
 
-    # The right column of the same tab — the foreign trade: the sections "Trade deals" and
-    # "Trade partners" with their own sorting.
+    # The right column of the same tab — the foreign trade: the sections "Trade deals", "Local
+    # trade partners" and "Distant trade partners" with their own lists.
     external_trade_tab = load("res://scripts/external_trade_tab.gd").new()
     external_trade_tab.setup($ContentPanel/TradePanel/Split/ExternalPlate/ExternalPanel, ui_helpers)
     external_trade_tab.set_map(main_map)

@@ -831,9 +831,6 @@ msgstr ""
 msgid "Built: %s"
 msgstr ""
 
-msgid "Buy"
-msgstr ""
-
 msgid "Buy from partner: %s × %d"
 msgstr ""
 
@@ -1453,6 +1450,9 @@ msgid "Distance to city: %d hex(es) → base ×%.2f"
 msgstr ""
 
 msgid "Distance to city: %d to %d hex(es)"
+msgstr ""
+
+msgid "Distant trade partners"
 msgstr ""
 
 msgid "Diversity"
@@ -2079,6 +2079,9 @@ msgstr ""
 msgid "Loading game..."
 msgstr ""
 
+msgid "Local trade partners"
+msgstr ""
+
 msgid "Low"
 msgstr ""
 
@@ -2247,6 +2250,9 @@ msgstr ""
 msgid "No building selected"
 msgstr ""
 
+msgid "No cargo"
+msgstr ""
+
 msgid "No current research"
 msgstr ""
 
@@ -2260,6 +2266,9 @@ msgid "No diversity bonuses yet"
 msgstr ""
 
 msgid "No effects act on the city"
+msgstr ""
+
+msgid "No foreign routes yet"
 msgstr ""
 
 msgid "No free citizens!"
@@ -3072,9 +3081,6 @@ msgstr ""
 msgid "Selective breeding has improved the quality of %s!"
 msgstr ""
 
-msgid "Sell"
-msgstr ""
-
 msgid "Sell to partner: %s × %d"
 msgstr ""
 
@@ -3489,6 +3495,9 @@ msgstr ""
 msgid "The goods have no price."
 msgstr ""
 
+msgid "The goods the vessel carries along the route"
+msgstr ""
+
 msgid "The identifier \"%s\" may consist of latin letters, digits and underscores only."
 msgstr ""
 
@@ -3754,9 +3763,6 @@ msgid "Trade"
 msgstr ""
 
 msgid "Trade deals"
-msgstr ""
-
-msgid "Trade partners"
 msgstr ""
 
 msgid "Trade unavailable: there is no road from the city to this town"

@@ -106,6 +106,13 @@ func _initialize() -> void:
     check(city.get_storage_amount("wheat") == 30,
             "the departure takes 20 wheat out of the warehouse")
     check(manager.get_route(route_id)["state"] == "sailing", "the route sails after the departure")
+    # The view carries the cargo of the voyage: the sale goods actually loaded.
+    var gdata = get_root().get_node("GameData")
+    var wheat_name := str(gdata.get_product_name("wheat"))
+    var sailing_view: Dictionary = manager.get_route_views()[0]
+    check(str(sailing_view.get("summary", "")) == "Sell to partner: %s × 20" % wheat_name,
+            "the route view carries the cargo of the voyage: %s"
+                    % str(sailing_view.get("summary", "")))
 
     # 3. The arrival pays twice the local price, and the next voyage starts at once.
     var coins_before: int = city.treasury
@@ -137,11 +144,19 @@ func _initialize() -> void:
     # The third voyage takes the 10 wheat that are left; the lost cargo of the second one is gone.
     check(city.get_storage_amount("wheat") == 0, "the cargo of a lost voyage is not returned")
     balance["foreign_base_loss_chance"] = 0.0
+    var short_view: Dictionary = manager.get_route_views()[0]
+    check(str(short_view.get("summary", "")) == "Sell to partner: %s × 10" % wheat_name,
+            "the cargo shows the amount actually loaded, not the planned line: %s"
+                    % str(short_view.get("summary", "")))
 
     # 4. A bought good comes into the warehouse, and its coins leave the treasury.
     # The sailing voyage still carries its sale lines; the next one buys.
     manager.update_route(route_id, [_line("wheat", "buy", 10)])
     manager.advance(300.0)
+    var buy_view: Dictionary = manager.get_route_views()[0]
+    check(str(buy_view.get("summary", "")) == "Buy from partner: %s × 10" % wheat_name,
+            "the view of a purchase route carries its buy lines: %s"
+                    % str(buy_view.get("summary", "")))
     manager.advance(300.0)
     check(city.get_storage_amount("wheat") == 10, "a bought good comes into the warehouse")
 
@@ -174,7 +189,6 @@ func _initialize() -> void:
     # 9. The prices follow the economy: the quality the partner holds the good at, and the
     # modifiers of the city (the same ones the towns use). The expected numbers are built from the
     # same public functions, so the test checks the wiring: each factor is in the price.
-    var gdata = get_root().get_node("GameData")
     var best_quality := ""
     var best_multiplier := 0.0
     for level in gdata.qualities.get("quality_levels", []):
