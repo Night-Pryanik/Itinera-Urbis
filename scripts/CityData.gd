@@ -4503,23 +4503,25 @@ func get_builder_labor() -> float:
 func get_foreign_trade_slots() -> int:
     return foreign_trade_slots
 
-# The voyage effects of the city: { "voyage_loss_reduction": float,
-# "voyage_time_reduction": float }. Two sources add up, because they are
-# independent factors of a safe, fast crossing:
+# The voyage effects of the city: { "voyage_incident_reduction": float,
+# "voyage_time_reduction": float, "voyage_incident_rolls_reduction": float }.
+# Two sources add up, because they are independent factors of a crossing:
 #   * the supplied professions (WorkerManager.get_voyage_effects) — within the
 #     supply the strongest active reduction wins;
 #   * the unlocked technologies carrying the voyage targets in
 #     data/modifiers.json (Astronomy's star-wise course) — every such
-#     technology adds its percentage points.
+#     technology adds its percentage points for the incident chance and the
+#     time, while the storm-roll reduction is a plain count of rolls.
 # Without a map there is no WorkerManager, so only the technology part can
-# be present. The sum is not clamped here: ForeignTradeManager clamps the
-# loss chance and the duration when it fixes a voyage.
+# be present. The sums are not clamped here: ForeignTradeManager clamps the
+# incident chance, the roll count and the duration when it fixes a voyage.
 func get_voyage_effects() -> Dictionary:
-    var result := {"voyage_loss_reduction": 0.0, "voyage_time_reduction": 0.0}
+    var result := {"voyage_incident_reduction": 0.0, "voyage_time_reduction": 0.0,
+            "voyage_incident_rolls_reduction": 0.0}
     var wm = _get_worker_manager()
     if wm != null and wm.has_method("get_voyage_effects"):
         var supplied: Dictionary = wm.get_voyage_effects()
-        result["voyage_loss_reduction"] = float(supplied.get("voyage_loss_reduction", 0.0))
+        result["voyage_incident_reduction"] = float(supplied.get("voyage_incident_reduction", 0.0))
         result["voyage_time_reduction"] = float(supplied.get("voyage_time_reduction", 0.0))
     for tm in GameData.modifiers.get("tech_modifiers", []):
         var tech_id := str(tm.get("tech_id", ""))
@@ -4527,8 +4529,12 @@ func get_voyage_effects() -> Dictionary:
             continue
         for mod in tm.get("modifiers", []):
             var target := str(mod.get("target", ""))
-            if target == "voyage_loss_reduction" or target == "voyage_time_reduction":
+            if target == "voyage_incident_reduction" or target == "voyage_time_reduction":
                 result[target] = float(result[target]) + float(mod.get("value", 0)) / 100.0
+            elif target == "voyage_incident_rolls":
+                result["voyage_incident_rolls_reduction"] = \
+                        float(result["voyage_incident_rolls_reduction"]) \
+                        + float(mod.get("value", 0))
     return result
 
 

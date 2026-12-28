@@ -9,8 +9,8 @@
 #   3. The arrival pays the partner's price (twice the local price) and the route goes on by
 #      itself: the next voyage starts at once.
 #   4. A bought good comes into the warehouse at the arrival, and its coins leave the treasury.
-#   5. A lost voyage still sells its cargo and pays for its purchase at the partner, but the
-#      bought goods never reach the warehouse.
+#   5. A storm-delayed voyage still sells its cargo and pays for its purchase at the partner,
+#      and the bought goods reach the warehouse: storms cost time, never cargo.
 #   6. The reputation counts the units traded.
 #   7. The slot limit holds a route back.
 #   8. The save round trip keeps the routes and the reputation.
@@ -19,13 +19,15 @@
 #  11. A route in port is removed by a recall at once.
 #  12. A recall in the first half turns the vessel back before the partner: it returns in the
 #      time it has already sailed, no trade happens, the cargo comes home.
-#  13. A vessel turned back can be lost on the way home: its cargo is lost, no trade happens.
+#  13. A vessel turned back after storms on the way home still brings its cargo home, delayed.
 #  14. A recall in the second half does not turn the vessel: the deal is settled and the route
 #      is removed when it arrives.
-#  15. A voyage lost on the way home still pays for its purchase, but the bought goods are lost.
-#  16. Voyage effects: the loss chance and the duration under a supplied profession.
+#  15. A purchase voyage caught by storms at every roll still delivers its goods whole.
+#  16. Voyage effects: the incident chance and the duration under a supplied profession.
 #  17. Astronomy adds its voyage reductions on top of the supply effects.
-#  18. The Compass adds its loss reduction alone.
+#  18. The Compass adds its incident reduction alone.
+#  19. Storm rolls: each hit stops the vessel under repair (progress frozen), and the
+#      roll count follows the balance and the technology roll reduction.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -62,7 +64,7 @@ func _initialize() -> void:
     # The prices come from the data: it is loaded first, because loading replaces the balance.
     get_root().get_node("GameData").load_all_data()
     var balance: Dictionary = get_root().get_node("GameData").game_balance
-    balance["foreign_base_loss_chance"] = 0.0
+    balance["foreign_base_incident_chance"] = 0.0
     balance["foreign_base_capacity"] = 100
     balance["foreign_reputation_units_per_level"] = 1000
 
@@ -137,10 +139,10 @@ func _initialize() -> void:
                     % str(sailing_view.get("summary", "")))
 
     # 3. The arrival pays twice the local price, and the next voyage starts at once.
-    # The loss chance is fixed at the departure, so the rigged chance for the SECOND
+    # The incident chance is fixed at the departure, so the rigged chance for the SECOND
     # voyage (section 5) is set now: the first voyage sails under the 0.0 it was
-    # loaded with, the next one leaves under 1.0.
-    balance["foreign_base_loss_chance"] = 1.0
+    # loaded with, the next one leaves under 1.0 (every storm roll hits).
+    balance["foreign_base_incident_chance"] = 1.0
     var coins_before: int = city.treasury
     manager.advance(300.0)
     var price := float(get_root().get_node("GameData").get_price("wheat")) * 2.0
@@ -154,26 +156,32 @@ func _initialize() -> void:
 
     # 6. The reputation counts the sold units, and a sale is reported with its revenue.
     var sale: Dictionary = sink.reports[0] if not sink.reports.is_empty() else {}
-    var sold := not sale.is_empty() and not bool(sale.get("lost", true))
+    var sold := not sale.is_empty() and int(sale.get("incident_hits", -1)) == 0
     check(sold and int(sale.get("revenue", 0)) > 0,
             "a sale is reported with its revenue: " + str(sink.reports))
     check(manager.get_reputation_units() == 20, "the sold units count for the reputation")
 
-    # 5. A lost voyage is lost on the way home, after the deal at the partner: the sale is still
-    # paid, and the bought goods never reach the city. This arrival uses the chance rigged
-    # at its departure in section 3.
+    # 5. The second voyage leaves under the rigged chance 1.0 (section 3): every storm roll
+    # hits, so she stands under repair 4 times and arrives after 300 sailing seconds plus
+    # 4 stops of 45 seconds. The sale is still paid and the cargo arrives whole.
     coins_before = city.treasury
     manager.advance(300.0)
+    check(city.treasury == coins_before,
+            "a storm-delayed voyage has not arrived after the sailing time alone")
+    var stormy_view: Dictionary = manager.get_route_views()[0]
+    check(int(stormy_view.get("incident_hits", 0)) > 0,
+            "the storm-delayed voyage shows its storm stops so far")
+    balance["foreign_base_incident_chance"] = 0.0
+    manager.advance(180.0)
     check(city.treasury - coins_before == int(round(20 * price)),
-            "a lost voyage still sells its cargo at the partner")
+            "a storm-delayed voyage still sells its cargo at the partner")
     check(manager.get_reputation_units() == 40,
-            "a lost voyage counts the units traded at the partner")
-    check(not sink.reports.is_empty() and bool(sink.reports[-1]["lost"])
+            "a storm-delayed voyage counts the units traded at the partner")
+    check(not sink.reports.is_empty() and int(sink.reports[-1].get("incident_hits", 0)) == 4
             and int(sink.reports[-1].get("revenue", 0)) == int(round(20 * price)),
-            "a lost voyage reports the loss with the settled sale")
-    # The third voyage takes the 10 wheat that are left; the lost cargo of the second one is gone.
-    check(city.get_storage_amount("wheat") == 0, "the cargo of a lost voyage is not returned")
-    balance["foreign_base_loss_chance"] = 0.0
+            "a storm-delayed voyage reports its stops with the settled sale")
+    # The third voyage takes the 10 wheat that are left.
+    check(city.get_storage_amount("wheat") == 0, "the third departure takes the wheat that is left")
     var short_view: Dictionary = manager.get_route_views()[0]
     check(str(short_view.get("summary", "")) == "Sell to partner: %s × 10" % wheat_name,
             "the cargo shows the amount actually loaded, not the planned line: %s"
@@ -246,7 +254,7 @@ func _initialize() -> void:
 
     # 10. The trader's slot is busy until the route that is leaving has arrived: the next route
     # waits for it, and it is never created behind it and then cut off by the slot limit.
-    balance["foreign_base_loss_chance"] = 0.0
+    balance["foreign_base_incident_chance"] = 0.0
     city.add_to_storage("wheat", 40, "common")
     var slot_manager = trade_script.new()
     slot_manager.initialize(partners)
@@ -273,7 +281,7 @@ func _initialize() -> void:
             "the new route keeps its slot")
 
     # 11. A route in port is removed by a recall at once.
-    balance["foreign_base_loss_chance"] = 0.0
+    balance["foreign_base_incident_chance"] = 0.0
     var recall_manager = trade_script.new()
     recall_manager.initialize(partners)
     recall_manager.set_slot_limit(1)
@@ -324,28 +332,25 @@ func _initialize() -> void:
     check(city.treasury == treasury_before_recall and recall_sink.reports.is_empty(),
             "a voyage turned back before the partner makes no deal")
 
-    # 13. A recalled vessel can still be lost on the way home: the cargo from the city is lost
-    # and the route is removed, with no trade.
-    balance["foreign_base_loss_chance"] = 1.0
-    var lost_back: Dictionary = recall_manager.create_route(
+    # 13. A vessel turned back after storms on the way home still brings its cargo home,
+    # delayed by the repairs, and makes no deal.
+    balance["foreign_base_incident_chance"] = 1.0
+    var storm_back: Dictionary = recall_manager.create_route(
             "partner_1", [_line("wheat", "sell", 10)])
-    var lost_back_id := str(lost_back.route_id)
+    var storm_back_id := str(storm_back.route_id)
     recall_manager.advance(0.1)
-    recall_manager.advance(50.0)
-    recall_manager.remove_route(lost_back_id)
+    recall_manager.advance(10.0)
+    recall_manager.remove_route(storm_back_id)
     treasury_before_recall = city.treasury
-    recall_manager.advance(51.0)
+    recall_manager.advance(300.0)
     check(recall_manager.get_routes().is_empty(),
-            "a lost vessel turned back is removed after the arrival")
-    check(city.get_storage_amount("wheat") == 40,
-            "the cargo of a lost vessel turned back is gone")
-    check(city.treasury == treasury_before_recall, "a lost vessel turned back makes no deal")
-    var lost_back_report: Dictionary = recall_sink.reports[-1] if not recall_sink.reports.is_empty() else {}
-    check(not lost_back_report.is_empty() and bool(lost_back_report.get("lost", false))
-            and int(lost_back_report.get("revenue", 0)) == 0
-            and (lost_back_report.get("sold", {}) as Dictionary).is_empty(),
-            "a lost vessel turned back reports the loss with no trade")
-    balance["foreign_base_loss_chance"] = 0.0
+            "a storm-delayed vessel turned back is removed after the arrival")
+    check(city.get_storage_amount("wheat") == 50,
+            "the cargo of a storm-delayed vessel turned back comes home")
+    check(city.treasury == treasury_before_recall,
+            "a vessel turned back makes no deal")
+    check(recall_sink.reports.is_empty(), "a voyage turned back reports no trade")
+    balance["foreign_base_incident_chance"] = 0.0
 
     # 14. A recall in the second half does not turn the vessel around: the voyage comes home,
     # the deal is settled, and the route is removed.
@@ -373,46 +378,52 @@ func _initialize() -> void:
     check(city.treasury - treasury_before_recall == int(round(10 * price)),
             "the voyage recalled in the second half still sells its cargo at the partner")
     var home_report: Dictionary = recall_sink.reports[-1] if not recall_sink.reports.is_empty() else {}
-    check(not home_report.is_empty() and not bool(home_report.get("lost", true))
+    check(not home_report.is_empty() and int(home_report.get("incident_hits", -1)) == 0
             and int(home_report.get("revenue", 0)) == int(round(10 * price)),
             "the second-half recall still reports the settled voyage")
 
-    # 15. A voyage lost on the way home still pays for its purchase, but the bought goods never
-    # reach the city.
-    var loss_manager = trade_script.new()
-    loss_manager.initialize(partners)
-    loss_manager.set_slot_limit(1)
-    var loss_sink := ReportSink.new()
-    loss_manager.voyage_settled.connect(loss_sink.receive)
-    balance["foreign_base_loss_chance"] = 1.0
-    var buy_lost: Dictionary = loss_manager.create_route("partner_1", [_line("wheat", "buy", 10)])
-    var buy_lost_id := str(buy_lost.route_id)
-    loss_manager.advance(0.1)
-    loss_manager.advance(200.0)
-    loss_manager.remove_route(buy_lost_id)
-    var coins_before_lost: int = city.treasury
-    var storage_before_lost: int = city.get_storage_amount("wheat")
-    loss_manager.advance(100.0)
-    var expected_cost := int(round(10 * loss_manager.get_partner_sell_price("partner_1", "wheat")))
-    check(city.treasury == coins_before_lost - expected_cost,
-            "a lost voyage still pays for the purchase at the partner")
-    check(city.get_storage_amount("wheat") == storage_before_lost,
-            "the bought goods of a lost voyage never reach the warehouse")
-    var loss_report: Dictionary = loss_sink.reports[-1] if not loss_sink.reports.is_empty() else {}
-    check(not loss_report.is_empty() and bool(loss_report.get("lost", false))
-            and int(loss_report.get("cost", 0)) == expected_cost
-            and not (loss_report.get("bought", {}) as Dictionary).is_empty(),
-            "a lost voyage reports the purchase it paid for and lost")
+    # 15. A purchase voyage caught by a storm at every roll still delivers: the purchase is
+    # paid at the partner and the goods reach the warehouse after the repairs.
+    var storm_manager = trade_script.new()
+    storm_manager.initialize(partners)
+    storm_manager.set_slot_limit(1)
+    var storm_sink := ReportSink.new()
+    storm_manager.voyage_settled.connect(storm_sink.receive)
+    balance["foreign_base_incident_chance"] = 1.0
+    var buy_storm: Dictionary = storm_manager.create_route("partner_1", [_line("wheat", "buy", 10)])
+    storm_manager.advance(0.1)
+    var coins_before_storm: int = city.treasury
+    var storage_before_storm: int = city.get_storage_amount("wheat")
+    storm_manager.advance(480.0)
+    balance["foreign_base_incident_chance"] = 0.0
+    var expected_cost := int(round(10 * storm_manager.get_partner_sell_price("partner_1", "wheat")))
+    check(city.treasury == coins_before_storm - expected_cost,
+            "a storm-delayed voyage still pays for the purchase at the partner")
+    check(city.get_storage_amount("wheat") == storage_before_storm + 10,
+            "the bought goods of a storm-delayed voyage reach the warehouse")
+    var storm_report: Dictionary = storm_sink.reports[-1] if not storm_sink.reports.is_empty() else {}
+    check(not storm_report.is_empty() and int(storm_report.get("incident_hits", 0)) == 4
+            and int(storm_report.get("cost", 0)) == expected_cost
+            and not (storm_report.get("bought", {}) as Dictionary).is_empty(),
+            "a storm-delayed voyage reports its stops with the settled purchase")
 
-    # 16. Voyage effects (see CityData.get_voyage_effects): the effective chance and
-    # duration under a supplied profession, and their clamps.
-    balance["foreign_base_loss_chance"] = 0.2
-    check(is_equal_approx(manager._effective_loss_chance({}), 0.2),
-            "without effects the loss chance is the base chance")
-    check(is_equal_approx(manager._effective_loss_chance({"voyage_loss_reduction": 0.1}), 0.1),
-            "the loss reduction lowers the chance by its absolute value")
-    check(is_equal_approx(manager._effective_loss_chance({"voyage_loss_reduction": 5.0}), 0.0),
-            "the loss chance never drops below zero")
+    # 16. Voyage effects (see CityData.get_voyage_effects): the effective incident chance,
+    # the storm roll count and the duration under a supplied profession, and their clamps.
+    balance["foreign_base_incident_chance"] = 0.2
+    check(is_equal_approx(manager._effective_incident_chance({}), 0.2),
+            "without effects the incident chance is the base chance")
+    check(is_equal_approx(manager._effective_incident_chance({"voyage_incident_reduction": 0.1}), 0.1),
+            "the incident reduction lowers the chance by its absolute value")
+    check(is_equal_approx(manager._effective_incident_chance({"voyage_incident_reduction": 5.0}), 0.0),
+            "the incident chance never drops below zero")
+    check(manager._effective_incident_rolls({})
+            == maxi(1, int(balance.get("foreign_incident_rolls", 4))),
+            "without effects the voyage carries the balance number of storm rolls")
+    check(manager._effective_incident_rolls({"voyage_incident_rolls_reduction": 2.0})
+            == maxi(1, int(balance.get("foreign_incident_rolls", 4)) - 2,
+            "the roll reduction cuts the storm rolls by its count")
+    check(manager._effective_incident_rolls({"voyage_incident_rolls_reduction": 99.0}) == 1,
+            "the storm rolls never drop below one")
     check(is_equal_approx(manager._effective_duration(partners.partner, {}), 300.0),
             "without effects the duration is the partner's round trip")
     check(is_equal_approx(manager._effective_duration(partners.partner,
@@ -423,27 +434,27 @@ func _initialize() -> void:
 
     # 17. Astronomy (a technology, data/modifiers.json) adds its voyage reductions
     # on top of the consumption supply. The expectations come from its record.
-    balance["foreign_base_loss_chance"] = 0.2
-    var astro_loss := 0.0
+    balance["foreign_base_incident_chance"] = 0.2
+    var astro_storm := 0.0
     var astro_time := 0.0
     for tm in gdata.modifiers.get("tech_modifiers", []):
         if str(tm.get("tech_id", "")) != "astronomy":
             continue
         for mod in tm.get("modifiers", []):
-            if str(mod.get("target", "")) == "voyage_loss_reduction":
-                astro_loss += float(mod.get("value", 0)) / 100.0
+            if str(mod.get("target", "")) == "voyage_incident_reduction":
+                astro_storm += float(mod.get("value", 0)) / 100.0
             elif str(mod.get("target", "")) == "voyage_time_reduction":
                 astro_time += float(mod.get("value", 0)) / 100.0
-    check(astro_loss > 0.0 and astro_time > 0.0,
+    check(astro_storm > 0.0 and astro_time > 0.0,
             "astronomy must carry both voyage reductions in data/modifiers.json")
-    if astro_loss > 0.0 and astro_time > 0.0:
+    if astro_storm > 0.0 and astro_time > 0.0:
         var dry: Dictionary = city.get_voyage_effects()
-        check(is_equal_approx(float(dry.get("voyage_loss_reduction", 0.0)), 0.0)
+        check(is_equal_approx(float(dry.get("voyage_incident_reduction", 0.0)), 0.0)
                 and is_equal_approx(float(dry.get("voyage_time_reduction", 0.0)), 0.0),
                 "without astronomy there is no technology voyage effect (got: %s)" % str(dry))
         city.unlocked_technologies.append("astronomy")
         var tech_effects: Dictionary = city.get_voyage_effects()
-        check(is_equal_approx(float(tech_effects.get("voyage_loss_reduction", 0.0)), astro_loss)
+        check(is_equal_approx(float(tech_effects.get("voyage_incident_reduction", 0.0)), astro_storm)
                 and is_equal_approx(float(tech_effects.get("voyage_time_reduction", 0.0)), astro_time),
                 "astronomy adds its voyage reductions (got: %s)" % str(tech_effects))
         var astro_manager = trade_script.new()
@@ -458,28 +469,28 @@ func _initialize() -> void:
             var astro_route: Dictionary = astro_manager.get_route(str(astro_created.get("route_id", "")))
             check(is_equal_approx(float(astro_route.get("duration", 0.0)), 300.0 * (1.0 - astro_time)),
                     "the departure duration carries the astronomy time reduction")
-            check(is_equal_approx(float(astro_route.get("loss_chance", -1.0)),
-                    clampf(0.2 - astro_loss, 0.0, 1.0)),
-                    "the departure loss chance carries the astronomy reduction")
+            check(is_equal_approx(float(astro_route.get("incident_chance", -1.0)),
+                    clampf(0.2 - astro_storm, 0.0, 1.0)),
+                    "the departure incident chance carries the astronomy reduction")
         city.unlocked_technologies.erase("astronomy")
 
     # 18. The Compass (medieval, researched after Foreign Trade) cuts only the
-    # loss chance. The expectation comes from its modifiers record, as in 17.
-    var compass_loss := 0.0
+    # incident chance. The expectation comes from its modifiers record, as in 17.
+    var compass_storm := 0.0
     for tm in gdata.modifiers.get("tech_modifiers", []):
         if str(tm.get("tech_id", "")) != "compass":
             continue
         for mod in tm.get("modifiers", []):
-            if str(mod.get("target", "")) == "voyage_loss_reduction":
-                compass_loss += float(mod.get("value", 0)) / 100.0
-    check(compass_loss > 0.0,
-            "the compass must carry a voyage loss reduction in data/modifiers.json")
-    if compass_loss > 0.0:
+            if str(mod.get("target", "")) == "voyage_incident_reduction":
+                compass_storm += float(mod.get("value", 0)) / 100.0
+    check(compass_storm > 0.0,
+            "the compass must carry a voyage incident reduction in data/modifiers.json")
+    if compass_storm > 0.0:
         city.unlocked_technologies.append("compass")
         var compass_effects: Dictionary = city.get_voyage_effects()
-        check(is_equal_approx(float(compass_effects.get("voyage_loss_reduction", 0.0)), compass_loss)
+        check(is_equal_approx(float(compass_effects.get("voyage_incident_reduction", 0.0)), compass_storm)
                 and is_equal_approx(float(compass_effects.get("voyage_time_reduction", 0.0)), 0.0),
-                "the compass adds only the loss reduction (got: %s)" % str(compass_effects))
+                "the compass adds only the incident reduction (got: %s)" % str(compass_effects))
         var compass_manager = trade_script.new()
         compass_manager.initialize(partners)
         compass_manager.set_slot_limit(1)
@@ -492,11 +503,51 @@ func _initialize() -> void:
             var compass_route: Dictionary = compass_manager.get_route(str(compass_created.get("route_id", "")))
             check(is_equal_approx(float(compass_route.get("duration", 0.0)), 300.0),
                     "the departure duration is unchanged under the compass")
-            check(is_equal_approx(float(compass_route.get("loss_chance", -1.0)),
-                    clampf(0.2 - compass_loss, 0.0, 1.0)),
-                    "the departure loss chance carries the compass reduction")
+            check(is_equal_approx(float(compass_route.get("incident_chance", -1.0)),
+                    clampf(0.2 - compass_storm, 0.0, 1.0)),
+                    "the departure incident chance carries the compass reduction")
         city.unlocked_technologies.erase("compass")
-    balance["foreign_base_loss_chance"] = 0.0
+
+    # 19. Storm rolls over one voyage: with every roll hitting, the vessel sails the
+    # duration in segments and stands under repair at each boundary — the progress
+    # (elapsed) is frozen while the repair runs out, and the cargo arrives whole.
+    var rolls_manager = trade_script.new()
+    rolls_manager.initialize(partners)
+    rolls_manager.set_slot_limit(1)
+    var rolls_sink := ReportSink.new()
+    rolls_manager.voyage_settled.connect(rolls_sink.receive)
+    balance["foreign_base_incident_chance"] = 1.0
+    var rolls_created: Dictionary = rolls_manager.create_route(
+            "partner_1", [_line("wheat", "sell", 5)])
+    check(bool(rolls_created.get("ok", false)), "a route is created for the storm rolls")
+    if bool(rolls_created.get("ok", false)):
+        rolls_manager.advance(0.1)
+        var rolls_id := str(rolls_created.get("route_id", ""))
+        var rolls_route: Dictionary = rolls_manager.get_route(rolls_id)
+        var rolls_count: int = (rolls_route.get("incident_rolls", []) as Array).size()
+        var stop: float = float(rolls_route.get("stop_duration", 0.0))
+        check(rolls_count == maxi(1, int(balance.get("foreign_incident_rolls", 4)))
+                and stop > 0.0,
+                "the departure carries the balance number of storm rolls and a repair stop")
+        rolls_manager.advance(75.0)
+        var at_boundary: Dictionary = rolls_manager.get_route(rolls_id)
+        check(int(at_boundary.get("incident_hits", 0)) == 1
+                and float(at_boundary.get("repair_remaining", 0.0)) > 0.0
+                and is_equal_approx(float(at_boundary.get("elapsed", 0.0)), 75.0),
+                "the first storm stops the vessel at its boundary")
+        rolls_manager.advance(stop * 0.5)
+        var mid_repair: Dictionary = rolls_manager.get_route(rolls_id)
+        check(is_equal_approx(float(mid_repair.get("elapsed", 0.0)), 75.0),
+                "the sailing progress stands still under repair")
+        rolls_manager.advance(stop * 0.5 + 300.0)
+        var late_route: Dictionary = rolls_manager.get_route(rolls_id)
+        check(int(late_route.get("incident_hits", 0)) == rolls_count,
+                "every roll of the voyage was spent")
+        rolls_manager.advance(stop + 30.0)
+        check(not rolls_sink.reports.is_empty()
+                and int(rolls_sink.reports[-1].get("incident_hits", 0)) == rolls_count,
+                "the settled voyage reports all its storm stops")
+    balance["foreign_base_incident_chance"] = 0.0
 
     _finish()
 

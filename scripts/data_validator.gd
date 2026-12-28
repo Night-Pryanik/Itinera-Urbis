@@ -368,7 +368,7 @@ const RESOURCE_FIELDS := {
     # The legacy consumption "from the resource" (see GameData.get_consumption_consumers): the
     # product is the owner, so the rule has no "resource" field of its own.
     "consumption": {"profession": LEAF, "amount": LEAF, "interval": LEAF, "production_bonus": LEAF,
-            "voyage_loss_reduction": LEAF, "voyage_time_reduction": LEAF},
+            "voyage_incident_reduction": LEAF, "voyage_time_reduction": LEAF},
 }
 
 const BUILDING_FIELDS := {
@@ -636,7 +636,7 @@ const CONSUMPTION_FIELDS := {
     "amount": LEAF,
     "interval": LEAF,
     "production_bonus": LEAF,
-    "voyage_loss_reduction": LEAF,
+    "voyage_incident_reduction": LEAF,
     "voyage_time_reduction": LEAF,
     "consume_all": LEAF,
     "members": {"id_map": CONSUMPTION_MEMBER_FIELDS},
@@ -814,7 +814,9 @@ const GAME_BALANCE_BLOCKS := {
         "foreign_voyage_minutes_min": LEAF,
         "foreign_voyage_minutes_max": LEAF,
         "foreign_base_capacity": LEAF,
-        "foreign_base_loss_chance": LEAF,
+        "foreign_base_incident_chance": LEAF,
+        "foreign_incident_rolls": LEAF,
+        "foreign_repair_stop_fraction": LEAF,
         "foreign_reputation_units_per_level": LEAF,
         "foreign_reputation_price_step": LEAF,
         "foreign_reputation_price_cap": LEAF,

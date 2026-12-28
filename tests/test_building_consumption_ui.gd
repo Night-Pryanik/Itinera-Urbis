@@ -20,7 +20,7 @@
 #      writes off exactly amount per interval; with an empty storage there is no expense,
 #      and the production multiplier falls to the base (1.0); an idle building
 #      (no townsfolk or all slots empty) spends no resource.
-#   6. Voyage effects: a consumption entry may carry voyage_loss_reduction /
+#   6. Voyage effects: a consumption entry may carry voyage_incident_reduction /
 #      voyage_time_reduction with production_bonus 0 (copper sheets): supplied, the
 #      yard multiplier does not move, but foreign voyages sail faster and safer.
 #
@@ -974,11 +974,11 @@ func _test_voyage_supply(state: Dictionary) -> void:
         return
     var amount := int(entry.get("amount", 0))
     var interval := float(entry.get("interval", 0.0))
-    var loss_red := float(entry.get("voyage_loss_reduction", 0.0))
+    var incident_red := float(entry.get("voyage_incident_reduction", 0.0))
     var time_red := float(entry.get("voyage_time_reduction", 0.0))
     check(is_equal_approx(float(entry.get("production_bonus", 0.0)), 0.0),
             "copper_sheet must give the boatbuilder no production bonus", state)
-    check(loss_red > 0.0 and time_red > 0.0 and amount > 0 and interval > 0.0,
+    check(incident_red > 0.0 and time_red > 0.0 and amount > 0 and interval > 0.0,
             "copper_sheet must carry positive voyage effects with a positive norm", state)
     if amount <= 0 or interval <= 0.0:
         return
@@ -994,14 +994,14 @@ func _test_voyage_supply(state: Dictionary) -> void:
 
     _clear_storage("copper_sheet")
     var dry_effects: Dictionary = _wm.get_voyage_effects()
-    check(is_equal_approx(float(dry_effects.get("voyage_loss_reduction", 0.0)), 0.0)
+    check(is_equal_approx(float(dry_effects.get("voyage_incident_reduction", 0.0)), 0.0)
             and is_equal_approx(float(dry_effects.get("voyage_time_reduction", 0.0)), 0.0),
             "without copper sheets there is no voyage effect (got: %s)" % str(dry_effects), state)
     var mult_dry: float = _wm.get_building_production_bonus(0)
 
     _fill_storage("copper_sheet", amount * 10)
     var effects: Dictionary = _wm.get_voyage_effects()
-    check(is_equal_approx(float(effects.get("voyage_loss_reduction", 0.0)), loss_red)
+    check(is_equal_approx(float(effects.get("voyage_incident_reduction", 0.0)), incident_red)
             and is_equal_approx(float(effects.get("voyage_time_reduction", 0.0)), time_red),
             "supplied copper sheets give the registry voyage effects (got: %s)" % str(effects),
             state)
@@ -1013,7 +1013,7 @@ func _test_voyage_supply(state: Dictionary) -> void:
     check(not row.is_empty(), "the boatyard rows must include copper_sheet", state)
     if not row.is_empty():
         var label := str(row.get("rate_label", ""))
-        check(label.contains("-%d%% voyage loss chance" % int(round(loss_red * 100.0)))
+        check(label.contains("-%d%% voyage storm chance" % int(round(incident_red * 100.0)))
                 and label.contains("-%d%% voyage time" % int(round(time_red * 100.0))),
                 "the copper_sheet row must name both voyage effects (got: %s)" % label, state)
 
@@ -1040,12 +1040,12 @@ func _test_voyage_supply(state: Dictionary) -> void:
     manager.advance(0.1)
     var route: Dictionary = manager.get_route(str(created.get("route_id", "")))
     var base_minutes := float(partners.partner.get("voyage_minutes", 5.0))
-    var base_chance := float(_gdata.game_balance.get("foreign_base_loss_chance", 0.2))
+    var base_chance := float(_gdata.game_balance.get("foreign_base_incident_chance", 0.2))
     check(str(route.get("state", "")) == "sailing", "the route sails", state)
     check(is_equal_approx(float(route.get("duration", 0.0)), base_minutes * 60.0 * (1.0 - time_red)),
             "the departure duration carries the time reduction (got: %s)" % str(route.get("duration", "")), state)
-    check(is_equal_approx(float(route.get("loss_chance", -1.0)), clampf(base_chance - loss_red, 0.0, 1.0)),
-            "the departure loss chance carries the reduction (got: %s)" % str(route.get("loss_chance", "")), state)
+    check(is_equal_approx(float(route.get("incident_chance", -1.0)), clampf(base_chance - incident_red, 0.0, 1.0)),
+            "the departure incident chance carries the reduction (got: %s)" % str(route.get("incident_chance", "")), state)
 
 
 # Runs the building consumption for the length of the interval in SIMULATION_TICK steps —

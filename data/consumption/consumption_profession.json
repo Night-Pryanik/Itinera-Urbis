@@ -37,11 +37,12 @@
   //                       separate supply chains and both are paid for.
   //                       It does not apply to the pseudo-profession "all" (0.0):
   //                       city consumption gives no bonus at all.
-  //   voyage_loss_reduction — an absolute reduction of the foreign-voyage loss
-  //                       chance while the resource is supplied (0.10 lowers a
-  //                       0.20 base chance to 0.10). It is a voyage effect, not a
-  //                       production multiplier, so an entry may carry it with
-  //                       production_bonus 0 (copper sheets on hulls).
+  //   voyage_incident_reduction — an absolute reduction of the per-roll storm
+  //                       chance of a foreign voyage while the resource is supplied
+  //                       (0.05 lowers a 0.20 base chance to 0.15; fewer rolls of the
+  //                       voyage then end with the vessel stopped under repair). It is
+  //                       a voyage effect, not a production multiplier, so an entry may
+  //                       carry it with production_bonus 0 (copper sheets on hulls).
   //   voyage_time_reduction — the fraction by which the foreign-voyage duration
   //                       is shortened while supplied (0.25 = a quarter faster).
   //                       For both voyage effects the strongest active reduction
@@ -414,13 +415,13 @@
     {
       // Copper sheets are nailed over hull planking below the waterline. The
       // supply does not speed the yard up — it changes the ships the yard turns
-      // out: voyages lose fewer cargoes and finish sooner (see the header).
+      // out: voyages are caught by storms less often and finish sooner (see the header).
       "resource": "copper_sheet",
       "profession": [ "boatbuilder" ],
       "amount": 30,
       "interval": 20,
       "production_bonus": 0.0,
-      "voyage_loss_reduction": 0.05,
+      "voyage_incident_reduction": 0.05,
       "voyage_time_reduction": 0.10
     },
     {

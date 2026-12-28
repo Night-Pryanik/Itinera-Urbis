@@ -2181,7 +2181,7 @@ func _build_consumption_entry(res_key: String, rule: Dictionary) -> Dictionary:
         "amount": amount,
         "interval": float(rule.get("interval", 0)),
         "production_bonus": float(rule.get("production_bonus", 0.0)),
-        "voyage_loss_reduction": float(rule.get("voyage_loss_reduction", 0.0)),
+        "voyage_incident_reduction": float(rule.get("voyage_incident_reduction", 0.0)),
         "voyage_time_reduction": float(rule.get("voyage_time_reduction", 0.0)),
         # Only group records use it; on a single product it has no effect.
         "consume_all": bool(rule.get("consume_all", default_all)),
@@ -2244,7 +2244,7 @@ func _build_consumption_entry(res_key: String, rule: Dictionary) -> Dictionary:
 #   { "profession_id": String, "profession_name": String, — who consumes it
 #     "amount": int, "interval": float,                — the norm per one consumer
 #     "production_bonus": float,
-#     "voyage_loss_reduction": float, "voyage_time_reduction": float,
+#     "voyage_incident_reduction": float, "voyage_time_reduction": float,
 #     "via_group": String }                             — "@<group_id>" when the
 #                                                         resource is consumed as a
 #                                                         member of a group, else ""
@@ -2284,7 +2284,7 @@ func get_consumption_consumers(res_key: String) -> Array:
                 continue
             var interval := float(rule.get("interval", 0))
             var bonus := float(rule.get("production_bonus", 0.0))
-            var loss_reduction := float(rule.get("voyage_loss_reduction", 0.0))
+            var incident_reduction := float(rule.get("voyage_incident_reduction", 0.0))
             var time_reduction := float(rule.get("voyage_time_reduction", 0.0))
             var via := str(via_group.get(query, ""))
             var bounds: Dictionary = {}
@@ -2319,7 +2319,7 @@ func get_consumption_consumers(res_key: String) -> Array:
                     "amount": amount,
                     "interval": interval,
                     "production_bonus": bonus,
-                    "voyage_loss_reduction": loss_reduction,
+                    "voyage_incident_reduction": incident_reduction,
                     "voyage_time_reduction": time_reduction,
                     "via_group": via,
                     "buildings": prof_buildings
@@ -2341,7 +2341,7 @@ func get_consumption_consumers(res_key: String) -> Array:
             var amount2 := int(cons.get("amount", 0))
             var interval2 := float(cons.get("interval", 0))
             var bonus2 := float(cons.get("production_bonus", 0.0))
-            var loss_reduction2 := float(cons.get("voyage_loss_reduction", 0.0))
+            var incident_reduction2 := float(cons.get("voyage_incident_reduction", 0.0))
             var time_reduction2 := float(cons.get("voyage_time_reduction", 0.0))
             if amount2 > 0:
                 for prof_id in cons.get("profession", []):
@@ -2355,7 +2355,7 @@ func get_consumption_consumers(res_key: String) -> Array:
                         "amount": amount2,
                         "interval": interval2,
                         "production_bonus": bonus2,
-                        "voyage_loss_reduction": loss_reduction2,
+                        "voyage_incident_reduction": incident_reduction2,
                         "voyage_time_reduction": time_reduction2,
                         "via_group": "",
                         "buildings": []
@@ -2483,7 +2483,7 @@ func get_resource_consumer_building_professions(display_key: String) -> Dictiona
 # Duplicates are filtered by display_key (registry records take priority). Each record:
 #   { "product_id": String, "product_name": String,
 #     "amount": int, "interval": float, "production_bonus": float,
-#     "voyage_loss_reduction": float, "voyage_time_reduction": float,
+#     "voyage_incident_reduction": float, "voyage_time_reduction": float,
 #     "is_group": bool, "group_members": Array[String], "consume_all": bool,
 #     "buildings": Array, "display_key": String, "icon": String }
 func get_profession_consumption(prof_id: String, building_id: String = "") -> Array:
@@ -2525,7 +2525,7 @@ func get_profession_consumption(prof_id: String, building_id: String = "") -> Ar
             "amount": int(cons.get("amount", 0)),
             "interval": float(cons.get("interval", 0)),
             "production_bonus": float(cons.get("production_bonus", 0.0)),
-            "voyage_loss_reduction": float(cons.get("voyage_loss_reduction", 0.0)),
+            "voyage_incident_reduction": float(cons.get("voyage_incident_reduction", 0.0)),
             "voyage_time_reduction": float(cons.get("voyage_time_reduction", 0.0)),
             "is_group": false,
             "group_members": [],
@@ -2572,7 +2572,7 @@ func get_profession_building_scoped_consumption(prof_id: String) -> Array:
 # needs" in the summary tooltips.
 # It returns a dictionary: display_key -> { "name": String, "is_group": bool,
 #   "group_members": Array, "amount": int, "interval": float,
-#   "production_bonus": float, "voyage_loss_reduction": float,
+#   "production_bonus": float, "voyage_incident_reduction": float,
 #   "voyage_time_reduction": float }.
 # The key of a single product is its id; of a group resource it is "@<group_id>".
 # If different resources are required with a different frequency, the first encountered one is taken.
@@ -2589,7 +2589,7 @@ func get_profession_consumption_summary(prof_id: String, building_id: String = "
             "amount": int(entry.get("amount", 0)),
             "interval": float(entry.get("interval", 0)),
             "production_bonus": float(entry.get("production_bonus", 0.0)),
-            "voyage_loss_reduction": float(entry.get("voyage_loss_reduction", 0.0)),
+            "voyage_incident_reduction": float(entry.get("voyage_incident_reduction", 0.0)),
             "voyage_time_reduction": float(entry.get("voyage_time_reduction", 0.0))
         }
     return result
