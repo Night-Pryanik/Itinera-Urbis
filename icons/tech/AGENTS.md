@@ -117,6 +117,8 @@ Automated composition using a predefined placement area for the central illustra
 
 The script performs the final 1254 → 256 px downscale with ImageMagick `MagicKernelSharp2021` (`-define filter:support=2`). Do not save the badge with Pillow's default resize, and do not apply unsharp masking to the composed icon: that would alter the immutable template's rim and outlines (`frame_pixels_changed` must remain 0). If the central illustration needs extra crispness, sharpen only the isolated transparent object before composition.
 
+If ImageMagick 7 with the `MagicKernelSharp2021` filter is unavailable in the environment, there is no acceptable substitute: do not downscale with Pillow, Lanczos or LanczosSharp (ImageMagick 6), libvips, OpenCV or any other resampler. Stop at the composed 1254 px master and leave it as the deliverable in high resolution; the final 1254 → 256 px downscale is deferred until it can be run with the prescribed filter. A 256 px badge produced by another filter must not be shipped as a finished technology icon.
+
 8. Quality Control
 
 Before adding an icon to the game, verify the following:
