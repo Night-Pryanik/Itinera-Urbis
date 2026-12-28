@@ -253,6 +253,11 @@ func _advance_route(route: Dictionary, delta: float) -> void:
                 and float(route.get("repair_remaining", 0.0)) <= 0.0:
             _arrive(route)
             return
+    # The last repair may have run out exactly as the delta did: the vessel is at the partner
+    # all the same, so the voyage settles now instead of one tick later.
+    if float(route["elapsed"]) >= duration and int(route.get("roll_index", 0)) >= rolls.size() \
+            and float(route.get("repair_remaining", 0.0)) <= 0.0:
+        _arrive(route)
 
 
 # Removes the retired routes that are idle again: their voyage has arrived.

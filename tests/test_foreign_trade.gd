@@ -541,7 +541,7 @@ func _initialize() -> void:
         var mid_repair: Dictionary = rolls_manager.get_route(rolls_id)
         check(is_equal_approx(float(mid_repair.get("elapsed", 0.0)), 75.0),
                 "the sailing progress stands still under repair")
-        rolls_manager.advance(stop * 0.5 + 300.0)
+        rolls_manager.advance(stop * 0.5 + 345.0)
         var late_route: Dictionary = rolls_manager.get_route(rolls_id)
         check(int(late_route.get("incident_hits", 0)) == rolls_count,
                 "every roll of the voyage was spent")
