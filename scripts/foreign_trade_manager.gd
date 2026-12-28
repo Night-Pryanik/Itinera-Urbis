@@ -103,10 +103,10 @@ func set_slot_limit(limit: int) -> void:
 func create_route(partner_id: String, lines: Array) -> Dictionary:
 	var partner: Dictionary = _partners.get_partner(partner_id) if _partners != null else {}
 	if partner.is_empty():
-		return {"ok": false, "message": "Unknown partner.", "route_id": ""}
+		return {"ok": false, "message": tr("Unknown partner."), "route_id": ""}
 	if _active_count() >= _slot_limit:
 		return {"ok": false, "route_id": "", "message":
-				"No trader runs a foreign route: put a trader on the foreign trade recipe."}
+				tr("No trader runs a foreign route: put a trader on the foreign trade recipe.")}
 	var check := _check_lines(partner, lines)
 	if not check.is_empty():
 		return {"ok": false, "message": check, "route_id": ""}
@@ -131,7 +131,7 @@ func create_route(partner_id: String, lines: Array) -> Dictionary:
 func update_route(route_id: String, lines: Array) -> Dictionary:
 	var route := get_route(route_id)
 	if route.is_empty():
-		return {"ok": false, "message": "Unknown route."}
+		return {"ok": false, "message": tr("Unknown route.")}
 	var partner: Dictionary = _partners.get_partner(str(route["partner_id"]))
 	var check := _check_lines(partner, lines)
 	if not check.is_empty():
@@ -363,9 +363,9 @@ func _partner_sells(partner: Dictionary, product_id: String) -> bool:
 # Returns the reason of the refusal, or an empty string when the lines are valid.
 func _check_lines(partner: Dictionary, lines: Array) -> String:
 	if partner.is_empty():
-		return "Unknown partner."
+		return tr("Unknown partner.")
 	if lines.is_empty():
-		return "A route needs at least one line."
+		return tr("A route needs at least one line.")
 	var capacity := _balance_int("foreign_base_capacity", 100)
 	var total := 0
 	var seen: Dictionary = {}
@@ -376,7 +376,7 @@ func _check_lines(partner: Dictionary, lines: Array) -> String:
 		seen[str(line["product_id"])] = true
 		total += int(line["amount"])
 	if total > capacity:
-		return "The lines are larger than the cargo of the vessel (%d units)." % capacity
+		return tr("The lines are larger than the cargo of the vessel (%d units).") % capacity
 	return ""
 
 
@@ -384,20 +384,20 @@ func _check_lines(partner: Dictionary, lines: Array) -> String:
 # in the route.
 func _check_line(partner: Dictionary, line: Variant, seen: Dictionary) -> String:
 	if not (line is Dictionary):
-		return "A broken line."
+		return tr("A broken line.")
 	var product_id := str(line.get("product_id", ""))
 	var direction := str(line.get("direction", ""))
 	var amount := int(line.get("amount", 0))
 	if product_id.is_empty() or amount <= 0:
-		return "A line needs a good and a positive amount."
+		return tr("A line needs a good and a positive amount.")
 	if seen.has(product_id):
-		return "A good can be in the route only once."
+		return tr("A good can be in the route only once.")
 	if direction != DIRECTION_SELL and direction != DIRECTION_BUY:
-		return "A line has an unknown direction."
+		return tr("A line has an unknown direction.")
 	var offered := _partner_buys(partner, product_id) if direction == DIRECTION_SELL \
 			else _partner_sells(partner, product_id)
 	if not offered:
-		return "The partner does not trade this good in this direction."
+		return tr("The partner does not trade this good in this direction.")
 	return ""
 
 

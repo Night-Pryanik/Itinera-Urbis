@@ -88,3 +88,36 @@ mechanic can later become objects (construction, upkeep, loss) without changing 
 
 - Values of the technologies: voyage time, capacity, loss chance, price effects.
 - Balance of the 2× price against the existing trade bonuses (for example the Foreign Trade specialisation, +10% sale price).
+
+## Implementation
+
+What is in the game now, and where it lives.
+
+- **Data.** The recipe `foreign_market_trade` (data/crafts/pseudo.json) runs in the market and is
+  unlocked by the technology `long_distance_trade`. The balance numbers are in
+  data/game_balance.json, block `foreign_trade`; the data validator checks every field of it
+  (scripts/data_validator.gd).
+- **Partners.** scripts/foreign_partner_manager.gd generates the partners with the towns of a new
+  game: their unique goods, names and voyage times. The count is chosen in the new-game menu
+  (`CityData.world_partner_count`, scripts/main_menu.gd).
+- **Routes and voyages.** scripts/foreign_trade_manager.gd keeps the routes, settles the voyages on
+  arrival, rolls the loss of a voyage from the world seed, and keeps the reputation. It emits
+  `voyage_settled` with the report of an arrival. It is held by the map state (scripts/main_map/state.gd),
+  advanced every frame (scripts/main_map.gd) and saved with the game (scripts/SaveManager.gd).
+- **Slots.** `CityData.foreign_trade_slots` counts the staffed markets that run the recipe, one slot
+  each. A route over the limit is retired: the voyage at sea completes, then the route is removed.
+- **Interface.** The routes are rows of the "Trade deals" section (scripts/external_trade_tab.gd),
+  with the progress of the voyage. "New foreign route" sets a route up with one good; "Recall" removes
+  a route and returns its goods to the warehouse. The bridge to the map is in
+  scripts/main_map/windows.gd.
+- **Tests.** tests/test_foreign_partners.gd (generation), tests/test_foreign_trade.gd (refusals,
+  prices, loss, reputation, slots, reports, save round trip).
+
+## Known gaps
+
+- A route has one good in the interface; the manager already takes several lines.
+- The slot count is not covered by a test on the city: the test sets the limit directly.
+- The interface is not checked by a test: its rows and the form are checked by hand in the game.
+- The vessel types of the eras are recorded in the data, not yet objects (see "Vessels").
+- The numbers (capacity, voyage time, loss chance, the 2% per reputation level and its cap of 50%)
+  are the first proposal and are to be tuned with the real game.

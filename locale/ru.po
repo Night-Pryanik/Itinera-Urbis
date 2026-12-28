@@ -483,14 +483,26 @@ msgstr "300 пикс/с"
 msgid ": %d / %d (%s/sec)"
 msgstr ": %d / %d (%s/сек)"
 
+msgid "A broken line."
+msgstr "Испорченная строка."
+
 msgid "A crowded city needs more care per citizen: above %d residents the crowding raises the health drain."
 msgstr "Тесный город требует больше заботы на жителя: сверх %d жителей теснота повышает расход здоровья."
 
 msgid "A diet category lists only unbranded products of category \"food\": a branded good resolves to its base when the bonus is counted, and a non-food product never counts."
 msgstr "Категория диеты перечисляет только небрендовые товары категории «food»: брендовый товар при подсчёте бонуса сводится к своему базовому товару, а непищевой товар не учитывается никогда."
 
+msgid "A good can be in the route only once."
+msgstr "Товар может быть в маршруте только один раз."
+
 msgid "A lawkeeper may decide guilt, pass sentence and carry it out immediately. There is no right of appeal."
 msgstr "Законник вправе единолично установить вину, вынести приговор и немедленно привести его в исполнение. Обжаловать решение нельзя."
+
+msgid "A line has an unknown direction."
+msgstr "У строки неизвестное направление."
+
+msgid "A line needs a good and a positive amount."
+msgstr "Строке нужны товар и положительное количество."
 
 msgid "A mod lower in the list overrides the mods above it."
 msgstr "Модификация ниже в списке перекрывает данные модификаций выше."
@@ -515,6 +527,9 @@ msgstr "К гексу уже проложена дорога"
 
 msgid "A road to this hex is already under construction"
 msgstr "Дорога до этого гекса уже строится"
+
+msgid "A route needs at least one line."
+msgstr "В маршруте нужна хотя бы одна строка."
 
 msgid "A route to a partner beyond the map. It needs a trader on the foreign trade recipe in the market."
 msgstr "Маршрут к партнёру за пределами карты. Нужен торговец на рецепте внешней торговли на рынке."
@@ -2280,6 +2295,9 @@ msgstr "Разведанных городков пока нет"
 msgid "No trade deals yet"
 msgstr "Торговых сделок пока нет"
 
+msgid "No trader runs a foreign route: put a trader on the foreign trade recipe."
+msgstr "Ни один торговец не ведёт внешний маршрут: поставьте торговца на рецепт внешней торговли."
+
 msgid "No water access within the chain's reach (irrigation/canals: 3/4 hops from a river/lake)"
 msgstr "Нет доступа к воде в зоне досягаемости цепочки (irrigation/canals: 3/4 хопа от реки/озера)"
 
@@ -3438,6 +3456,9 @@ msgstr "Наименьшая длина притока, в гексах."
 msgid "The legendary resident cannot work in the improved building"
 msgstr "Легендарный деятель не может работать в улучшенном здании"
 
+msgid "The lines are larger than the cargo of the vessel (%d units)."
+msgstr "Строки больше груза судна (%d ед.)."
+
 msgid "The loader does not read this key, so everything under it is ignored. Check the spelling of the collection name."
 msgstr "Загрузчик не читает этот ключ, поэтому всё, что под ним, игнорируется. Проверьте написание имени коллекции."
 
@@ -3473,6 +3494,9 @@ msgstr "Цепочка вложенности: %s. При загрузке да�
 
 msgid "The number of islands follows the area of the sea: the area times this share, plus a random spread. A small sea often gets none, a large one may get many."
 msgstr "Число островов следует за площадью моря: площадь, умноженная на эту долю, плюс случайный разброс. В маленьком море островов часто нет, в большом их может быть много."
+
+msgid "The partner does not trade this good in this direction."
+msgstr "Партнёр не торгует этим товаром в этом направлении."
 
 msgid "The pictures of the game. A set from the tilesets folder replaces only the types of icons it declares; every other type keeps the original pictures. The choice is remembered, and the interface is redrawn at once."
 msgstr "Рисунки игры. Набор из папки tilesets заменяет только те типы иконок, которые он объявляет; остальные типы сохраняют исходные рисунки. Выбор запоминается, и интерфейс перерисовывается сразу."
@@ -3728,6 +3752,12 @@ msgstr "Неизвестное условие строительства: %s"
 
 msgid "Unknown field \"%s\" in %s."
 msgstr "Неизвестное поле \"%s\" в %s."
+
+msgid "Unknown partner."
+msgstr "Неизвестный партнёр."
+
+msgid "Unknown route."
+msgstr "Неизвестный маршрут."
 
 msgid "Unknown trade direction — the order was not placed."
 msgstr "Неизвестное направление сделки — заказ не размещён."

@@ -486,13 +486,25 @@ msgstr ""
 msgid ": %d / %d (%s/sec)"
 msgstr ""
 
+msgid "A broken line."
+msgstr ""
+
 msgid "A crowded city needs more care per citizen: above %d residents the crowding raises the health drain."
 msgstr ""
 
 msgid "A diet category lists only unbranded products of category \"food\": a branded good resolves to its base when the bonus is counted, and a non-food product never counts."
 msgstr ""
 
+msgid "A good can be in the route only once."
+msgstr ""
+
 msgid "A lawkeeper may decide guilt, pass sentence and carry it out immediately. There is no right of appeal."
+msgstr ""
+
+msgid "A line has an unknown direction."
+msgstr ""
+
+msgid "A line needs a good and a positive amount."
 msgstr ""
 
 msgid "A mod lower in the list overrides the mods above it."
@@ -517,6 +529,9 @@ msgid "A road to the hex already exists"
 msgstr ""
 
 msgid "A road to this hex is already under construction"
+msgstr ""
+
+msgid "A route needs at least one line."
 msgstr ""
 
 msgid "A route to a partner beyond the map. It needs a trader on the foreign trade recipe in the market."
@@ -2283,6 +2298,9 @@ msgstr ""
 msgid "No trade deals yet"
 msgstr ""
 
+msgid "No trader runs a foreign route: put a trader on the foreign trade recipe."
+msgstr ""
+
 msgid "No water access within the chain's reach (irrigation/canals: 3/4 hops from a river/lake)"
 msgstr ""
 
@@ -3441,6 +3459,9 @@ msgstr ""
 msgid "The legendary resident cannot work in the improved building"
 msgstr ""
 
+msgid "The lines are larger than the cargo of the vessel (%d units)."
+msgstr ""
+
 msgid "The loader does not read this key, so everything under it is ignored. Check the spelling of the collection name."
 msgstr ""
 
@@ -3475,6 +3496,9 @@ msgid "The nesting chain is %s. Groups are expanded into their members when the 
 msgstr ""
 
 msgid "The number of islands follows the area of the sea: the area times this share, plus a random spread. A small sea often gets none, a large one may get many."
+msgstr ""
+
+msgid "The partner does not trade this good in this direction."
 msgstr ""
 
 msgid "The pictures of the game. A set from the tilesets folder replaces only the types of icons it declares; every other type keeps the original pictures. The choice is remembered, and the interface is redrawn at once."
@@ -3730,6 +3754,12 @@ msgid "Unknown construction requirement: %s"
 msgstr ""
 
 msgid "Unknown field \"%s\" in %s."
+msgstr ""
+
+msgid "Unknown partner."
+msgstr ""
+
+msgid "Unknown route."
 msgstr ""
 
 msgid "Unknown trade direction — the order was not placed."
