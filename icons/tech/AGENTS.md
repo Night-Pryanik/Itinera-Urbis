@@ -113,7 +113,9 @@ Stage 2. Composition
 
 The central illustration is placed on top of the original template.
 
-Automated composition using a predefined placement area for the central illustration is recommended.
+Automated composition using a predefined placement area for the central illustration is recommended (`tools/tech_icon_compose.py`).
+
+The script performs the final 1254 → 256 px downscale with ImageMagick `MagicKernelSharp2021` (`-define filter:support=2`). Do not save the badge with Pillow's default resize, and do not apply unsharp masking to the composed icon: that would alter the immutable template's rim and outlines (`frame_pixels_changed` must remain 0). If the central illustration needs extra crispness, sharpen only the isolated transparent object before composition.
 
 8. Quality Control
 

@@ -345,6 +345,14 @@ Buildings, improvements, resources, products, technologies, professions, and spe
 - **Never reuse an existing icon for a new entity** on the grounds that it looks similar. Two entities sharing one icon is worse than an entity with no icon.
 - **Ideally every entity has its own dedicated icon.** A shared or duplicated icon is never an acceptable substitute for a missing one.
 
+#### Icon downscaling and sharpness (mandatory)
+
+Do not save a Pillow-resized PNG straight into `icons/`. Generate one large source on a flat keyed background (magenta preferred), then cut the background and fit the optical box with `tools/icons_pipeline.py` (`normalize_one`), and resample to the game size with ImageMagick `MagicKernelSharp2021` (`-define filter:support=2 -strip`) — the filter used by `tools/downscale_icons_256px.py` and `tools/tech_icon_compose.py`. Directly saved Pillow PNGs (recognisable by `srgb`/`gamma`/`chromaticity`/`dpi` chunks) are the softer batch in `icons/buildings/` and should not be repeated.
+
+- Unsharp masking at the large source resolution is lost in a 10× reduction. If extra crispness is needed, apply a mild `UnsharpMask(radius=0.8, percent=120, threshold=2)` to the **RGB channels only at the final size**, leaving the original alpha untouched. Sharpening cannot restore detail that was never in a soft source — regenerate from a high-resolution source when possible.
+- If the illustration itself has bold dark outlines, it survives downscaling much better than soft painterly shading. Check the result against the crisp icons of the same folder: at 200×200, buildings should land near gradient ≈ 12–16, Laplacian ≈ 36–48, p95 edge contrast ≈ 80–100 (`pottery.png`, `confectioner_house.png`); markedly lower values read as blurry next to the rest of the set. Inspect a 40 px preview as well.
+- For technology icons, never sharpen the composed badge: `icons/tech/template.png` and its frame are immutable (`frame_pixels_changed` must remain 0). Any sharpening belongs to the isolated central illustration before composition.
+
 ---
 
 ## Itinera Urbis: Historical, Geographical, and Cultural Context
