@@ -46,6 +46,8 @@ class PartnerStub extends RefCounted:
 func _initialize() -> void:
 	WATCHDOG.arm(self)
 	trade_script = load("res://scripts/foreign_trade_manager.gd")
+	# The prices come from the data: it is loaded first, because loading replaces the balance.
+	get_root().get_node("GameData").load_all_data()
 	var balance: Dictionary = get_root().get_node("GameData").game_balance
 	balance["foreign_base_loss_chance"] = 0.0
 	balance["foreign_base_capacity"] = 100
@@ -90,6 +92,7 @@ func _initialize() -> void:
 	var coins_before: int = city.treasury
 	manager.advance(300.0)
 	var price := float(get_root().get_node("GameData").get_price("wheat")) * 2.0
+	check(price > 0.0, "the test has a price for wheat (the data is loaded)")
 	check(city.treasury - coins_before == int(round(20 * price)),
 			"the arrival pays 20 wheat at twice the local price")
 	check(manager.get_route(route_id)["state"] == "sailing",
