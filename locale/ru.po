@@ -8888,6 +8888,10 @@ msgid "Assaying: +50% to the mint worker's output"
 msgstr "Пробирное дело: +50% к продукции монетчика"
 
 msgctxt "modifiers.tech_modifiers.name"
+msgid "Astronomy: -5% voyage loss chance, -5% voyage time"
+msgstr "Астрономия: -5% к шансу гибели рейса, -5% ко времени рейса"
+
+msgctxt "modifiers.tech_modifiers.name"
 msgid "Blacksmith and jeweler: +10% production"
 msgstr "Кузнец и ювелир: +10% к производству"
 
@@ -16300,8 +16304,8 @@ msgid "The master of the [ref:buildings:mint] now tests the metal as well as str
 msgstr "Мастер [ref:buildings:mint|монетного двора] теперь не только чеканит, но и испытывает металл: +50% к сеньоражу монет.\nРасходует точные инструменты."
 
 msgctxt "technologies.description"
-msgid "The reading of the sky: the fixed points by which the traveller names the distant road and the husbandman counts the seasons."
-msgstr "Чтение неба: неподвижные точки, по которым путник находит дальнюю дорогу, а земледелец считает времена года."
+msgid "The reading of the sky: the fixed points by which the traveller names the distant road and the husbandman counts the seasons.\nForeign voyages ([ref:technologies:long_distance_trade|Foreign Trade]) lose fewer cargoes and sail faster under a star-wise course: -5% voyage loss chance, -5% voyage time."
+msgstr "Чтение неба: неподвижные точки, по которым путешественник называет дальнюю дорогу, а земледелец считает времена года.\nДальние рейсы ([ref:technologies:long_distance_trade|Заграничная торговля]) теряют меньше грузов и ходят быстрее по звёздному курсу: -5% к шансу гибели рейса, -5% ко времени рейса."
 
 msgctxt "technologies.description"
 msgid "The science of epidemics shows that contagion thickens in the crowd; by order of the city its people keep their distance, and the excess health drain of crowding is cut by 30%: a large city keeps the health dynamics of a smaller one."
@@ -17618,6 +17622,10 @@ msgstr "Позволяет строить улучшения на разведа
 msgctxt "technologies.unlock_effects.name"
 msgid "Assaying: +50% to the Mint's seigniorage"
 msgstr "Пробирное дело: +50% к сеньоражу монетного двора"
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Astronomy: -5% voyage loss chance, -5% voyage time"
+msgstr "Астрономия: -5% к шансу гибели рейса, -5% ко времени рейса"
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Automatically collects a poll tax from every citizen."

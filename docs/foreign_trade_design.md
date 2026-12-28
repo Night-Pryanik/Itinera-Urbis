@@ -75,7 +75,9 @@ because no town produces it.
   `voyage_time_reduction` (a fraction cut of the duration). While a boatyard's
   boatbuilder is supplied with copper sheets, voyages are safer and faster; the
   sheets give the yard no production bonus. Both effects are fixed at the departure
-  for the voyage that sails.
+  for the voyage that sails. Technology knowledge adds on top of the supply
+  effects: Astronomy's star-wise course (the voyage targets in
+  `data/modifiers.json`) cuts both further while researched.
 - No voyage gives a bonus beyond the normal sale and purchase revenue.
 
 ## Vessels

@@ -407,6 +407,48 @@ func _initialize() -> void:
             "the time reduction shortens the voyage by its fraction")
     check(manager._effective_duration(partners.partner, {"voyage_time_reduction": 2.0}) >= 1.0,
             "the duration never drops below one second")
+
+    # 17. Astronomy (a technology, data/modifiers.json) adds its voyage reductions
+    # on top of the consumption supply. The expectations come from its record.
+    balance["foreign_base_loss_chance"] = 0.2
+    var astro_loss := 0.0
+    var astro_time := 0.0
+    for tm in gdata.modifiers.get("tech_modifiers", []):
+        if str(tm.get("tech_id", "")) != "astronomy":
+            continue
+        for mod in tm.get("modifiers", []):
+            if str(mod.get("target", "")) == "voyage_loss_reduction":
+                astro_loss += float(mod.get("value", 0)) / 100.0
+            elif str(mod.get("target", "")) == "voyage_time_reduction":
+                astro_time += float(mod.get("value", 0)) / 100.0
+    check(astro_loss > 0.0 and astro_time > 0.0,
+            "astronomy must carry both voyage reductions in data/modifiers.json")
+    if astro_loss > 0.0 and astro_time > 0.0:
+        var dry: Dictionary = city.get_voyage_effects()
+        check(is_equal_approx(float(dry.get("voyage_loss_reduction", 0.0)), 0.0)
+                and is_equal_approx(float(dry.get("voyage_time_reduction", 0.0)), 0.0),
+                "without astronomy there is no technology voyage effect (got: %s)" % str(dry))
+        city.unlocked_technologies.append("astronomy")
+        var tech_effects: Dictionary = city.get_voyage_effects()
+        check(is_equal_approx(float(tech_effects.get("voyage_loss_reduction", 0.0)), astro_loss)
+                and is_equal_approx(float(tech_effects.get("voyage_time_reduction", 0.0)), astro_time),
+                "astronomy adds its voyage reductions (got: %s)" % str(tech_effects))
+        var astro_manager = trade_script.new()
+        astro_manager.initialize(partners)
+        astro_manager.set_slot_limit(1)
+        city.add_to_storage("wheat", 20, "common")
+        var astro_created: Dictionary = astro_manager.create_route(
+                "partner_1", [_line("wheat", "sell", 5)])
+        check(bool(astro_created.get("ok", false)), "a route is created under astronomy")
+        if bool(astro_created.get("ok", false)):
+            astro_manager.advance(0.1)
+            var astro_route: Dictionary = astro_manager.get_route(str(astro_created.get("route_id", "")))
+            check(is_equal_approx(float(astro_route.get("duration", 0.0)), 300.0 * (1.0 - astro_time)),
+                    "the departure duration carries the astronomy time reduction")
+            check(is_equal_approx(float(astro_route.get("loss_chance", -1.0)),
+                    clampf(0.2 - astro_loss, 0.0, 1.0)),
+                    "the departure loss chance carries the astronomy reduction")
+        city.unlocked_technologies.erase("astronomy")
     balance["foreign_base_loss_chance"] = 0.0
 
     _finish()
