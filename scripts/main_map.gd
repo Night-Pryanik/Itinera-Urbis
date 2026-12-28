@@ -25,6 +25,7 @@ func _make_specialization_popup() -> Control:
     return popup
 
 func _ready():
+    foreign_trade_manager.voyage_settled.connect(_on_foreign_voyage_settled)
     if Engine.is_editor_hint():
         _initialize_map()
         map_renderer.initialize(tile_data, self)
@@ -257,6 +258,13 @@ func _ready():
         _update_loading_progress(0.72, tr("Restoring towns..."))
         await _yield_loading_frame()
         town_manager.load_towns(SaveManager.saved_data.get("towns", []))
+        foreign_partner_manager.deserialize(SaveManager.saved_data.get("foreign_partners", []))
+        foreign_partner_manager.refresh_pools(int(SaveManager.saved_data.get("current_era_index", 0)))
+        foreign_trade_manager.initialize(foreign_partner_manager)
+        foreign_trade_manager.deserialize(SaveManager.saved_data.get("foreign_trade", {}))
+        # Seed the same staffed-slot count used by do_tick before the restored map exposes its UI.
+        CityData.recalculate_foreign_trade_slots(townsfolk_manager)
+        foreign_trade_manager.set_slot_limit(CityData.get_foreign_trade_slots())
         towns = town_manager.towns
         town_hexes = []
         for h in town_manager.town_hexes:
@@ -404,14 +412,16 @@ func _ready():
     _update_happiness_hud()
 
     city_ui.closed.connect(_on_city_ui_close)
-    # The "Trade partners" column asked to show a town: the city window is closed and the map is
+    # The "Local trade partners" section asked to show a town: the city window is closed and the map is
     # centered on the town (see _on_town_focus_requested).
     city_ui.town_focus_requested.connect(_on_town_focus_requested)
+    city_ui.external_trade_tab.foreign_route_requested.connect(_on_foreign_route_requested)
     town_ui.closed.connect(_on_town_ui_close)
     # The window reads the route to the city from the map to compare the entered
     # amount with the throughput of the route (see town_ui._route_capacity).
     town_ui.set_map(self)
     town_ui.trade_order_submitted.connect(_on_town_trade_order)
+    town_ui.foreign_route_submitted.connect(_on_foreign_route_submitted)
     # The window asked to close the standing contract it is editing (see
     # town_ui._on_close_contract_pressed): the mechanics live in town_trade_manager, the
     # answer is reported by the HUD.
@@ -608,20 +618,10 @@ func _process(delta):
     if world_generating:
         return
 
-    # We block the buttons of the HUD while the game is paused or the town window is
-    # open: the player must see the treasury, but must not accidentally leave the town
-    # interface by pressing a HUD button.
-    var is_paused: bool = get_tree().paused
-    var hud_blocked: bool = is_paused or town_ui.visible
-    if research_button:
-        research_button.disabled = hud_blocked
-    if city_button:
-        city_button.disabled = hud_blocked
-    if expansion_button:
-        expansion_button.disabled = hud_blocked
-    if journal_button:
-        journal_button.disabled = hud_blocked
+    # The buttons of the HUD are blocked while the town window or the pause menu covers the map.
+    _update_hud_buttons()
 
+    var is_paused: bool = get_tree().paused
     # The science accumulates every frame, and is not bound to the tick of the simulation.
     # Without this the progress bar of the research jumped by jerks.
     if not is_paused:
@@ -665,6 +665,8 @@ func _process(delta):
     # paused, _process is not called at all and the cargo simply waits.
     if delivery_manager != null:
         delivery_manager.advance(delta)
+    # The voyages of the foreign routes advance with the arrivals (see foreign_trade_manager.gd).
+    foreign_trade_manager.advance(delta)
 
     _simulation_tick(delta)
 

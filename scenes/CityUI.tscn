@@ -528,7 +528,12 @@ tooltip_text = "Trade deals"
 [node name="PartnersButton" type="Button" parent="ContentPanel/TradePanel/Split/ExternalPlate/ExternalPanel/SectionsBar" unique_id=1900000212]
 custom_minimum_size = Vector2(54, 54)
 layout_mode = 2
-tooltip_text = "Trade partners"
+tooltip_text = "Local trade partners"
+
+[node name="DistantButton" type="Button" parent="ContentPanel/TradePanel/Split/ExternalPlate/ExternalPanel/SectionsBar"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+tooltip_text = "Distant trade partners"
 
 [node name="DealsSection" type="VBoxContainer" parent="ContentPanel/TradePanel/Split/ExternalPlate/ExternalPanel" unique_id=1900000213]
 layout_mode = 2
@@ -587,6 +592,23 @@ horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
 [node name="PartnersList" type="VBoxContainer" parent="ContentPanel/TradePanel/Split/ExternalPlate/ExternalPanel/PartnersSection/PartnersScroll" unique_id=1900000225]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="DistantSection" type="VBoxContainer" parent="ContentPanel/TradePanel/Split/ExternalPlate/ExternalPanel"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="DistantScroll" type="ScrollContainer" parent="ContentPanel/TradePanel/Split/ExternalPlate/ExternalPanel/DistantSection"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="DistantList" type="VBoxContainer" parent="ContentPanel/TradePanel/Split/ExternalPlate/ExternalPanel/DistantSection/DistantScroll"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 6

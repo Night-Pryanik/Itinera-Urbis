@@ -72,7 +72,7 @@ var resources_tab: Node
 var buildings_tab: Node
 var tech_tree: Control
 var trade_tab: Node
-# The right column of the tab "Trade" — the foreign trade with the towns
+# The right column of the tab "Trade" — trade with map towns and remote partners
 # (see external_trade_tab.gd).
 var external_trade_tab: Node
 # The tab "Effects" — what acts on the city right now (see effects_tab.gd).
@@ -125,7 +125,7 @@ const BUILDING_DETAIL_LEAVE_GRACE: float = 0.35
 signal build_requested(building_id: String)
 signal research_requested(tech_id: String)
 signal closed()
-# The "Trade partners" column asked to show a town on the map: the city interface is closed,
+# The "Local trade partners" section asked to show a town on the map: the city interface is closed,
 # the map is centered on the town and the town window is opened (main_map._on_town_focus_requested).
 signal town_focus_requested(row: int, col: int)
 
@@ -234,8 +234,8 @@ func _ready():
     )
     add_child(trade_tab)
 
-    # The right column of the same tab — the foreign trade: the sections "Trade deals" and
-    # "Trade partners" with their own sorting.
+    # The right column of the same tab — the foreign trade: the sections "Trade deals", "Local
+    # trade partners" and "Distant trade partners" with their own lists.
     external_trade_tab = load("res://scripts/external_trade_tab.gd").new()
     external_trade_tab.setup($ContentPanel/TradePanel/Split/ExternalPlate/ExternalPanel, ui_helpers)
     external_trade_tab.set_map(main_map)
@@ -519,6 +519,13 @@ func show_management_policies():
 
 func show_technologies_tab():
     _open_tab("technologies")
+
+# Opens the Trade tab on a section of the external trade column (an empty section keeps the
+# current one). The foreign trade window returns the player here when it closes.
+func show_trade_tab(section_id: String = ""):
+    _open_tab("trade")
+    if section_id != "":
+        external_trade_tab.show_section(section_id)
 
 # Opens the technology tab on a given technology: the tree brings it into view and selects
 # it. The technology is focused after the tab switch, when the tree is already refreshed.

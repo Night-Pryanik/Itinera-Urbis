@@ -1,0 +1,525 @@
+# foreign_trade_manager.gd
+# The routes to the foreign partners and their voyages (see docs/foreign_trade_design.md).
+#
+# A route is a standing deal with one partner: a list of lines, each a good with an amount and
+# a direction. A line "sell" takes the good out of the city warehouse at the departure and sells
+# it to the partner at the arrival; a line "buy" buys the good from the partner at the arrival
+# and puts it into the warehouse. The lines share the capacity of the vessel.
+#
+# A voyage is a batch: nothing is settled while the vessel is at sea, and the whole result comes
+# at the arrival. A lost voyage (a chance per voyage) loses its cargo and nothing else: the route
+# goes on by itself, and the next voyage starts at once when a slot is free.
+#
+# The number of routes that run at the same time is the slot limit: one slot per staffed
+# market on the foreign market recipe (CityData.get_foreign_trade_slots). With no slot no route
+# can be created. A route over the limit is retired: the voyage at sea completes, then the route
+# is removed (see the design document).
+#
+# Routes and the reputation are saved with the game (serialize / deserialize). The loss roll
+# does not keep a random state: it is seeded from the world seed, the route and the number of
+# its voyages, so a reload rolls the same result.
+class_name ForeignTradeManager
+extends RefCounted
+
+# Emitted when a voyage arrives and has something to report: a loss, a sale or a purchase.
+# The report: {route_id, partner_name, lost, sold {product: units}, bought {product: units},
+# revenue (coins in), cost (coins out)}.
+signal voyage_settled(report: Dictionary)
+
+# The bonus of the city's specialization on its purchases (CityData.SPEC_TRADE_BUY_PRICE).
+const SPEC_TRADE_BUY_PRICE := "trade_buy_price"
+const DIRECTION_SELL := "sell"
+const DIRECTION_BUY := "buy"
+const STATE_IDLE := "idle"
+const STATE_SAILING := "sailing"
+
+var _partners = null
+var _routes: Array = []
+var _route_counter := 0
+var _reputation_units := 0
+var _slot_limit := 0
+
+
+# partners is the ForeignPartnerManager of the world.
+
+# The autoloads are looked up at run time: a headless test compiles this script before the
+# autoloads exist, and a bare GameData or CityData identifier would fail to compile there.
+func _game_data():
+    return (Engine.get_main_loop() as SceneTree).root.get_node("GameData")
+
+
+func _city_data():
+    return (Engine.get_main_loop() as SceneTree).root.get_node("CityData")
+
+func initialize(partners) -> void:
+    _partners = partners
+
+
+func get_routes() -> Array:
+    return _routes
+
+
+func get_route(route_id: String) -> Dictionary:
+    for route in _routes:
+        if str(route.get("id", "")) == route_id:
+            return route
+    return {}
+
+
+func get_reputation_units() -> int:
+    return _reputation_units
+
+
+# The level of reputation: one level for every foreign_reputation_units_per_level units.
+func get_reputation_level() -> int:
+    var per_level := maxi(1, _balance_int("foreign_reputation_units_per_level", 1000))
+    return floori(float(_reputation_units) / float(per_level))
+
+
+# The share by which the reputation moves the prices: positive means the partner pays more
+# for what the city sells, and asks less for what the city buys.
+func get_reputation_bonus() -> float:
+    var step := float(_game_data().game_balance.get("foreign_reputation_price_step", 0.02))
+    var cap := float(_game_data().game_balance.get("foreign_reputation_price_cap", 0.5))
+    return minf(float(get_reputation_level()) * step, cap)
+
+
+# Sets the number of slots. Routes over the limit are retired from the end of the list: an idle
+# route is removed at once, a route at sea is removed when its voyage arrives.
+func set_slot_limit(limit: int) -> void:
+    _slot_limit = maxi(0, limit)
+    var index := _routes.size() - 1
+    while index >= _slot_limit and index >= 0:
+        var route: Dictionary = _routes[index]
+        if str(route["state"]) == STATE_SAILING:
+            route["retiring"] = true
+        else:
+            _return_cargo(route)
+            _routes.remove_at(index)
+        index -= 1
+    # A route kept at index >= the limit cannot depart; the list is pruned after the arrivals.
+
+
+# Creates a route. lines is an Array of {product_id, direction, amount}. Returns
+# {ok, message, route_id}; a refused route is not created.
+func create_route(partner_id: String, lines: Array) -> Dictionary:
+    var partner: Dictionary = _partners.get_partner(partner_id) if _partners != null else {}
+    if partner.is_empty():
+        return {"ok": false, "message": tr("Unknown partner."), "route_id": ""}
+    # The route takes the next position of the list, and the position is the slot (see
+    # set_slot_limit). A route that is leaving still holds its position until it has arrived, so a
+    # new route waits for it: the list is never longer than the slots.
+    if _routes.size() >= _slot_limit:
+        if _has_leaving_route():
+            return {"ok": false, "route_id": "", "message":
+                    tr("The trader's last route is still at sea: the next one starts after it.")}
+        return {"ok": false, "route_id": "", "message":
+                tr("No trader runs a foreign route: put a trader on the foreign trade recipe.")}
+    var check := _check_lines(partner, lines)
+    if not check.is_empty():
+        return {"ok": false, "message": check, "route_id": ""}
+    check = _check_departure_stock(lines)
+    if not check.is_empty():
+        return {"ok": false, "message": check, "route_id": ""}
+    _route_counter += 1
+    var route_id := "route_%d" % _route_counter
+    _routes.append({
+        "id": route_id,
+        "partner_id": partner_id,
+        "lines": _copy_lines(lines),
+        "state": STATE_IDLE,
+        "elapsed": 0.0,
+        "duration": 0.0,
+        "cargo": {},
+        "sailing_lines": [],
+        "voyages_done": 0,
+    })
+    return {"ok": true, "message": "", "route_id": route_id}
+
+
+# Replaces the lines of a route. A voyage on the sea keeps the lines it sailed with; the new
+# lines are used from the next departure.
+func update_route(route_id: String, lines: Array) -> Dictionary:
+    var route := get_route(route_id)
+    if route.is_empty():
+        return {"ok": false, "message": tr("Unknown route.")}
+    var partner: Dictionary = _partners.get_partner(str(route["partner_id"]))
+    var check := _check_lines(partner, lines)
+    if not check.is_empty():
+        return {"ok": false, "message": check}
+    route["lines"] = _copy_lines(lines)
+    return {"ok": true, "message": ""}
+
+
+# Removes a route. The cargo on board goes back into the warehouse: nothing is lost by the
+# player's own decision.
+func remove_route(route_id: String) -> void:
+    for i in range(_routes.size()):
+        if str(_routes[i].get("id", "")) == route_id:
+            _return_cargo(_routes[i])
+            _routes.remove_at(i)
+            return
+
+
+# Advances the voyages by delta game seconds. Called on every frame, like the deliveries.
+func advance(delta: float) -> void:
+    if delta <= 0.0:
+        return
+    for index in range(_routes.size()):
+        var route: Dictionary = _routes[index]
+        if str(route["state"]) == STATE_SAILING:
+            route["elapsed"] = float(route["elapsed"]) + delta
+            if float(route["elapsed"]) >= float(route["duration"]):
+                _arrive(route)
+        var idle := str(route["state"]) == STATE_IDLE
+        if idle and not route.get("retiring", false) and _has_slot(index):
+            _depart(route)
+    _prune_retired()
+
+
+# Removes the retired routes that are idle again: their voyage has arrived.
+func _prune_retired() -> void:
+    for index in range(_routes.size() - 1, -1, -1):
+        var route: Dictionary = _routes[index]
+        if route.get("retiring", false) and str(route["state"]) == STATE_IDLE:
+            _return_cargo(route)
+            _routes.remove_at(index)
+
+
+# True when a route is on its way out: it still holds a position and blocks the next one.
+func _has_leaving_route() -> bool:
+    for route in _routes:
+        if route.get("retiring", false):
+            return true
+    return false
+
+
+# --- The voyage ----------------------------------------------------------------------------------
+
+func _depart(route: Dictionary) -> void:
+    var partner: Dictionary = _partners.get_partner(str(route["partner_id"]))
+    if partner.is_empty():
+        return
+    var city_data = _city_data()
+    var has_sale_line := false
+    var available_cargo := 0
+    for line in route["lines"]:
+        if str(line["direction"]) != DIRECTION_SELL:
+            continue
+        has_sale_line = true
+        var product_id := str(line["product_id"])
+        available_cargo += mini(int(line["amount"]), city_data.get_storage_amount(product_id))
+    # A configured sale route waits for stock rather than sailing with no cargo to sell.
+    if has_sale_line and available_cargo <= 0:
+        return
+    var cargo: Dictionary = {}
+    for line in route["lines"]:
+        if str(line["direction"]) != DIRECTION_SELL:
+            continue
+        var product_id := str(line["product_id"])
+        var amount := mini(int(line["amount"]), city_data.get_storage_amount(product_id))
+        if amount <= 0:
+            continue
+        city_data.remove_from_storage(product_id, amount)
+        cargo[product_id] = amount
+    route["cargo"] = cargo
+    # The voyage settles by the lines it sailed with, even if the route is changed at sea.
+    route["sailing_lines"] = _copy_lines(route["lines"])
+    route["state"] = STATE_SAILING
+    route["elapsed"] = 0.0
+    route["duration"] = float(partner.get("voyage_minutes", 5.0)) * 60.0
+
+
+func _arrive(route: Dictionary) -> void:
+    route["state"] = STATE_IDLE
+    route["elapsed"] = 0.0
+    var voyage_number := int(route["voyages_done"])
+    route["voyages_done"] = voyage_number + 1
+    var cargo: Dictionary = route["cargo"]
+    route["cargo"] = {}
+    var partner: Dictionary = _partners.get_partner(str(route["partner_id"]))
+    var report := {
+        "route_id": str(route["id"]),
+        "partner_name": str(partner.get("name", "")),
+        "lost": false,
+        "sold": {},
+        "bought": {},
+        "revenue": 0,
+        "cost": 0,
+    }
+    if _roll_loss(str(route["id"]), voyage_number):
+        report["lost"] = true
+        voyage_settled.emit(report)
+        return
+    var units := 0
+    var sold_units: Dictionary = {}
+    var bought_units: Dictionary = {}
+    var revenue_total := 0
+    var cost_total := 0
+    var lines: Array = route.get("sailing_lines", [])
+    # The sale comes first, so the coins it brings can pay for the purchases of the same voyage.
+    for line in lines:
+        if str(line["direction"]) != DIRECTION_SELL:
+            continue
+        var product_id := str(line["product_id"])
+        var sold := int(cargo.get(product_id, 0))
+        if sold <= 0 or not _partner_buys(partner, product_id):
+            continue
+        var revenue := int(round(sold * _partner_buy_price(partner, product_id)))
+        _city_data().add_treasury(revenue)
+        sold_units[product_id] = sold
+        revenue_total += revenue
+        units += sold
+    for line in lines:
+        if str(line["direction"]) != DIRECTION_BUY:
+            continue
+        var product_id := str(line["product_id"])
+        var amount := int(line["amount"])
+        if not _partner_sells(partner, product_id):
+            continue
+        var cost := int(round(amount * _partner_sell_price(partner, product_id)))
+        if not _city_data().spend_treasury(cost):
+            continue
+        _city_data().add_to_storage(product_id, amount, "common")
+        bought_units[product_id] = amount
+        cost_total += cost
+        units += amount
+    _reputation_units += units
+    report["sold"] = sold_units
+    report["bought"] = bought_units
+    report["revenue"] = revenue_total
+    report["cost"] = cost_total
+    if not sold_units.is_empty() or not bought_units.is_empty():
+        voyage_settled.emit(report)
+
+
+# The routes as the interface shows them: one dictionary per route, in the shape of a deal row.
+# progress is the share of the voyage at sea (0 when the route is in port), remaining the seconds
+# left of it. summary is the cargo of the route as a line of text: the lines of the voyage at sea
+# (the sale goods with the amounts actually loaded, the purchase lines it will settle by), or the
+# planned lines of a route in port.
+func get_route_views() -> Array:
+    var views: Array = []
+    for route in _routes:
+        var partner: Dictionary = {}
+        if _partners != null:
+            partner = _partners.get_partner(str(route["partner_id"]))
+        var sailing := str(route["state"]) == STATE_SAILING
+        var duration := float(route["duration"])
+        var progress := 0.0
+        var remaining := 0.0
+        if sailing and duration > 0.0:
+            progress = clampf(float(route["elapsed"]) / duration, 0.0, 1.0)
+            remaining = maxf(0.0, duration - float(route["elapsed"]))
+        views.append({
+            "kind": "route",
+            "id": str(route["id"]),
+            "name": str(partner.get("name", "")),
+            "type": "route",
+            "price": 0,
+            "state": str(route["state"]),
+            "progress": progress,
+            "remaining": remaining,
+            "retiring": bool(route.get("retiring", false)),
+            "summary": _lines_summary(_route_cargo_lines(route)),
+        })
+    return views
+
+
+# The lines the route carries now. A voyage at sea keeps the lines it sailed with, and its sale
+# goods are counted by what was actually loaded: the city stock may have been short of the line.
+# A route in port carries nothing yet, so its planned lines are shown.
+func _route_cargo_lines(route: Dictionary) -> Array:
+    if str(route["state"]) != STATE_SAILING:
+        return route.get("lines", [])
+    var cargo: Dictionary = route.get("cargo", {})
+    var result: Array = []
+    for line in route.get("sailing_lines", []):
+        var product_id := str(line["product_id"])
+        if str(line["direction"]) == DIRECTION_SELL:
+            var loaded := int(cargo.get(product_id, 0))
+            if loaded <= 0:
+                continue
+            result.append({"product_id": product_id, "direction": DIRECTION_SELL, "amount": loaded})
+        else:
+            result.append(line)
+    return result
+
+
+func _lines_summary(lines: Array) -> String:
+    var parts: Array = []
+    for line in lines:
+        var good := str(_game_data().get_product_name(str(line["product_id"])))
+        var amount := int(line["amount"])
+        if str(line["direction"]) == DIRECTION_SELL:
+            parts.append(tr("Sell to partner: %s × %d") % [good, amount])
+        else:
+            parts.append(tr("Buy from partner: %s × %d") % [good, amount])
+    return "; ".join(PackedStringArray(parts))
+
+
+func _has_slot(index: int) -> bool:
+    return index < _slot_limit
+
+
+func _return_cargo(route: Dictionary) -> void:
+    var cargo: Dictionary = route.get("cargo", {})
+    for product_id in cargo:
+        _city_data().add_to_storage(str(product_id), int(cargo[product_id]), "common")
+    route["cargo"] = {}
+
+
+# The loss roll of one voyage. It is a pure function of the world seed, the route and the
+# number of the voyage, so it is the same after a reload.
+func _roll_loss(route_id: String, voyage_number: int) -> bool:
+    var chance := float(_game_data().game_balance.get("foreign_base_loss_chance", 0.2))
+    var rng := RandomNumberGenerator.new()
+    rng.seed = ("%d|%s|%d" % [_city_data().world_seed, route_id, voyage_number]).hash()
+    return rng.randf() < chance
+
+
+# --- Prices ---------------------------------------------------------------------------------------
+
+# The price of one unit of the good at this partner, with the quality the partner holds it at
+# (the same rule the towns use: GameData.get_price_for_quality). An unknown quality is the
+# plain market price.
+func _partner_quality_price(partner: Dictionary, product_id: String) -> float:
+    var quality: Dictionary = partner.get("quality", {})
+    var quality_id := str(quality.get(product_id, ""))
+    if quality_id == "<null>":
+        quality_id = ""
+    return _game_data().get_price_for_quality(product_id, quality_id)
+
+
+# What the partner pays the city for a unit: twice the price of the partner's quality, raised by
+# the reputation, and scaled by the city's sale modifiers
+# (CityData.get_trade_sell_price_multiplier): the trade specialization, the fame of the good and
+# the Banking bonus to the external trade income.
+func _partner_buy_price(partner: Dictionary, product_id: String) -> float:
+    var multiplier := float(_game_data().game_balance.get("foreign_buy_price_multiplier", 2.0))
+    return (_partner_quality_price(partner, product_id) * multiplier
+            * (1.0 + get_reputation_bonus())
+            * _city_data().get_trade_sell_price_multiplier(product_id))
+
+
+# What the city pays the partner for a unit: the price of the partner's quality, lowered by the
+# reputation, and scaled by the trade specialization that acts on the purchases of the city
+# (the same bonus as the towns' sale column).
+func _partner_sell_price(partner: Dictionary, product_id: String) -> float:
+    return (_partner_quality_price(partner, product_id) * (1.0 - get_reputation_bonus())
+            * _city_data().get_specialization_multiplier(SPEC_TRADE_BUY_PRICE))
+
+
+# The public prices of a partner, by its id (the prices a route is settled at).
+func get_partner_buy_price(partner_id: String, product_id: String) -> float:
+    return _partner_buy_price(_partner_by_id(partner_id), product_id)
+
+
+func get_partner_sell_price(partner_id: String, product_id: String) -> float:
+    return _partner_sell_price(_partner_by_id(partner_id), product_id)
+
+
+func _partner_by_id(partner_id: String) -> Dictionary:
+    if _partners == null:
+        return {}
+    return _partners.get_partner(partner_id)
+
+
+# --- Validation -----------------------------------------------------------------------------------
+
+func _partner_buys(partner: Dictionary, product_id: String) -> bool:
+    return (partner.get("buy_pool", []) as Array).has(product_id)
+
+
+func _partner_sells(partner: Dictionary, product_id: String) -> bool:
+    return (partner.get("sell_pool", []) as Array).has(product_id)
+
+
+# Returns the reason of the refusal, or an empty string when the lines are valid.
+func _check_lines(partner: Dictionary, lines: Array) -> String:
+    if partner.is_empty():
+        return tr("Unknown partner.")
+    if lines.is_empty():
+        return tr("A route needs at least one line.")
+    var capacity := _balance_int("foreign_base_capacity", 100)
+    var total := 0
+    var seen: Dictionary = {}
+    for line in lines:
+        var reason := _check_line(partner, line, seen)
+        if not reason.is_empty():
+            return reason
+        seen[str(line["product_id"])] = true
+        total += int(line["amount"])
+    if total > capacity:
+        return tr("The lines are larger than the cargo of the vessel (%d units).") % capacity
+    return ""
+
+
+func _check_departure_stock(lines: Array) -> String:
+    for line in lines:
+        if str(line.get("direction", "")) != DIRECTION_SELL:
+            continue
+        var product_id := str(line.get("product_id", ""))
+        var requested := int(line.get("amount", 0))
+        var available: int = _city_data().get_storage_amount(product_id)
+        if available < requested:
+            return tr("The city has only %d of %d units of %s in storage.") \
+                    % [available, requested, _game_data().get_product_name(product_id)]
+    return ""
+
+
+# The reason of the refusal of one line, or an empty string. seen holds the goods already
+# in the route.
+func _check_line(partner: Dictionary, line: Variant, seen: Dictionary) -> String:
+    if not (line is Dictionary):
+        return tr("A broken line.")
+    var product_id := str(line.get("product_id", ""))
+    var direction := str(line.get("direction", ""))
+    var amount := int(line.get("amount", 0))
+    if product_id.is_empty() or amount <= 0:
+        return tr("A line needs a good and a positive amount.")
+    if seen.has(product_id):
+        return tr("A good can be in the route only once.")
+    if direction != DIRECTION_SELL and direction != DIRECTION_BUY:
+        return tr("A line has an unknown direction.")
+    var offered := _partner_buys(partner, product_id) if direction == DIRECTION_SELL \
+            else _partner_sells(partner, product_id)
+    if not offered:
+        return tr("The partner does not trade this good in this direction.")
+    return ""
+
+
+func _copy_lines(lines: Array) -> Array:
+    var result: Array = []
+    for line in lines:
+        result.append({
+            "product_id": str(line["product_id"]),
+            "direction": str(line["direction"]),
+            "amount": int(line["amount"]),
+        })
+    return result
+
+
+func _balance_int(key: String, fallback: int) -> int:
+    return int(_game_data().game_balance.get(key, fallback))
+
+
+# --- Save -----------------------------------------------------------------------------------------
+
+func serialize() -> Dictionary:
+    return {
+        "routes": _routes.duplicate(true),
+        "route_counter": _route_counter,
+        "reputation_units": _reputation_units,
+    }
+
+
+func deserialize(data: Variant) -> void:
+    _routes = []
+    _route_counter = 0
+    _reputation_units = 0
+    if not (data is Dictionary):
+        return
+    _routes = (data.get("routes", []) as Array).duplicate(true)
+    _route_counter = int(data.get("route_counter", 0))
+    _reputation_units = int(data.get("reputation_units", 0))

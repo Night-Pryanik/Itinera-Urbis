@@ -228,6 +228,12 @@ msgstr "%d / сек"
 msgid "%d FPS"
 msgstr "%d FPS"
 
+msgid "%d min"
+msgstr "%d мин"
+
+msgid "%d min %d sec"
+msgstr "%d мин %d сек"
+
 msgid "%d of %d on the way"
 msgstr "%d из %d в пути"
 
@@ -344,6 +350,9 @@ msgstr "%s — нужна технология: %s"
 
 msgid "%s — the outpost fee needs %d coins from the treasury"
 msgstr "%s — плата за факторию требует %d монет из казны"
+
+msgid "%s — voyage %s"
+msgstr "%s — рейс %s"
 
 msgid "%s%s/sec"
 msgstr "%s%s/сек"
@@ -483,14 +492,26 @@ msgstr "300 пикс/с"
 msgid ": %d / %d (%s/sec)"
 msgstr ": %d / %d (%s/сек)"
 
+msgid "A broken line."
+msgstr "Испорченная строка."
+
 msgid "A crowded city needs more care per citizen: above %d residents the crowding raises the health drain."
 msgstr "Тесный город требует больше заботы на жителя: сверх %d жителей теснота повышает расход здоровья."
 
 msgid "A diet category lists only unbranded products of category \"food\": a branded good resolves to its base when the bonus is counted, and a non-food product never counts."
 msgstr "Категория диеты перечисляет только небрендовые товары категории «food»: брендовый товар при подсчёте бонуса сводится к своему базовому товару, а непищевой товар не учитывается никогда."
 
+msgid "A good can be in the route only once."
+msgstr "Товар может быть в маршруте только один раз."
+
 msgid "A lawkeeper may decide guilt, pass sentence and carry it out immediately. There is no right of appeal."
 msgstr "Законник вправе единолично установить вину, вынести приговор и немедленно привести его в исполнение. Обжаловать решение нельзя."
+
+msgid "A line has an unknown direction."
+msgstr "У строки неизвестное направление."
+
+msgid "A line needs a good and a positive amount."
+msgstr "Строке нужны товар и положительное количество."
 
 msgid "A mod lower in the list overrides the mods above it."
 msgstr "Модификация ниже в списке перекрывает данные модификаций выше."
@@ -515,6 +536,12 @@ msgstr "К гексу уже проложена дорога"
 
 msgid "A road to this hex is already under construction"
 msgstr "Дорога до этого гекса уже строится"
+
+msgid "A route needs at least one line."
+msgstr "В маршруте нужна хотя бы одна строка."
+
+msgid "A route to a partner beyond the map. It needs a trader on the foreign trade recipe in the market."
+msgstr "Маршрут к партнёру за пределами карты. Нужен торговец на рецепте внешней торговли на рынке."
 
 msgid "A specialization of the city"
 msgstr "Специализация города"
@@ -545,6 +572,9 @@ msgstr "Факт за окно: %s ед./сек — столько реальн�
 
 msgid "Adaptive"
 msgstr "Адаптивная"
+
+msgid "Add to route plan"
+msgstr "Добавить в план маршрута"
 
 msgid "Add to storage"
 msgstr "Добавить на склад"
@@ -648,6 +678,9 @@ msgstr "Не более одного здания этого типа в гор�
 msgid "At most one building per %d residents"
 msgstr "Не более одного здания на %d жителей"
 
+msgid "At sea, %s left"
+msgstr "В море, осталось %s"
+
 msgid "Audio"
 msgstr "Аудио"
 
@@ -668,6 +701,9 @@ msgstr "Доступные модификации"
 
 msgid "Available recipes:"
 msgstr "Доступные рецепты:"
+
+msgid "Available trade routes: %d / %d"
+msgstr "Доступные торговые маршруты: %d / %d"
 
 msgid "Available work: %.0f/sec (%d builders)"
 msgstr "Доступный труд: %.0f/сек (%d строителей)"
@@ -792,6 +828,12 @@ msgstr "Построено мгновенно: %s"
 msgid "Built: %s"
 msgstr "Построено: %s"
 
+msgid "Buy from partner: %s × %d"
+msgstr "Купить у партнёра: %s × %d"
+
+msgid "Buy from the partner"
+msgstr "Купить у партнёра"
+
 msgid "Buyers of the resource:"
 msgstr "Покупают ресурс:"
 
@@ -896,6 +938,9 @@ msgstr "Нельзя построить акведук"
 
 msgid "Cannot claim: another town's territory"
 msgstr "Освоить нельзя: территория чужого городка"
+
+msgid "Cargo capacity: %d / %d units"
+msgstr "Вместимость: %d / %d ед. груза"
 
 msgid "Carving rivers..."
 msgstr "Проведение рек..."
@@ -1097,6 +1142,12 @@ msgstr "Завершено: %s"
 
 msgid "Confirm"
 msgstr "Подтверждение"
+
+msgid "Confirm departure"
+msgstr "Подтвердить отплытие"
+
+msgid "Confirm the route plan and send the vessel"
+msgstr "Подтвердить план маршрута и отправить судно"
 
 msgid "Conflicts with: %s"
 msgstr "Конфликтует с: %s"
@@ -1347,6 +1398,9 @@ msgstr "Снос %s"
 msgid "Demolishing %s will flood this cell, and the improvement %s will be flooded and destroyed. Do you really want to demolish %s?"
 msgstr "Снос %s вызовет паводок на этой клетке, и улучшение %s будет затоплено и разрушено. Вы действительно хотите снести %s?"
 
+msgid "Departure confirmed"
+msgstr "Отплытие подтверждено"
+
 msgid "Depth per category (cap: −%d%%):"
 msgstr "Глубина по категориям (предел: −%d%%):"
 
@@ -1394,6 +1448,9 @@ msgstr "Расстояние до города: %d гекс(а) → база ×%
 
 msgid "Distance to city: %d to %d hex(es)"
 msgstr "Расстояние до города: от %d до %d гекс(а)"
+
+msgid "Distant trade partners"
+msgstr "Дальние торговые партнёры"
 
 msgid "Diversity"
 msgstr "Разнообразие"
@@ -1646,6 +1703,9 @@ msgstr "Махинации, кумовство и повсеместная ко�
 
 msgid "Free citizens: %d"
 msgstr "Свободные граждане: %d"
+
+msgid "Free trade route slots out of the staffed market capacity"
+msgstr "Свободные слоты маршрутов из числа доступных в укомплектованных рынках"
 
 msgid "Fresh water"
 msgstr "Пресная вода"
@@ -2016,6 +2076,9 @@ msgstr "Порядок загрузки"
 msgid "Loading game..."
 msgstr "Загрузка игры..."
 
+msgid "Local trade partners"
+msgstr "Местные торговые партнёры"
+
 msgid "Low"
 msgstr "Низкая"
 
@@ -2148,6 +2211,9 @@ msgstr "Новая эпоха"
 msgid "New era! City borders expanded. Influence ring: %d×%d"
 msgstr "Новая эпоха! Границы города расширены. Кольцо влияния: %d×%d"
 
+msgid "New foreign route"
+msgstr "Новый внешний маршрут"
+
 msgid "New game"
 msgstr "Новая игра"
 
@@ -2181,6 +2247,9 @@ msgstr "Нет строителей: сначала укомплектуйте �
 msgid "No building selected"
 msgstr "Не выбрано здание"
 
+msgid "No cargo"
+msgstr "Нет груза"
+
 msgid "No current research"
 msgstr "Нет текущего исследования"
 
@@ -2196,8 +2265,14 @@ msgstr "Бонусов за разнообразие пока нет"
 msgid "No effects act on the city"
 msgstr "На город пока не действуют эффекты"
 
+msgid "No foreign routes yet"
+msgstr "Внешних маршрутов пока нет"
+
 msgid "No free citizens!"
 msgstr "Нет свободных жителей!"
+
+msgid "No free trade route slots: recall a route or put another trader on the foreign trade recipe."
+msgstr "Нет свободных слотов маршрутов: отзовите маршрут или поставьте ещё одного торговца на рецепт внешней торговли."
 
 msgid "No free workers"
 msgstr "Нет свободных рабочих"
@@ -2265,6 +2340,9 @@ msgstr "Разведанных городков пока нет"
 msgid "No trade deals yet"
 msgstr "Торговых сделок пока нет"
 
+msgid "No trader runs a foreign route: put a trader on the foreign trade recipe."
+msgstr "Ни один торговец не ведёт внешний маршрут: поставьте торговца на рецепт внешней торговли."
+
 msgid "No water access within the chain's reach (irrigation/canals: 3/4 hops from a river/lake)"
 msgstr "Нет доступа к воде в зоне досягаемости цепочки (irrigation/canals: 3/4 хопа от реки/озера)"
 
@@ -2312,6 +2390,9 @@ msgstr "Улучшать нечего"
 
 msgid "Nothing to upgrade: %s"
 msgstr "Улучшать нечего: %s"
+
+msgid "Number of foreign partners"
+msgstr "Число внешних партнёров"
 
 msgid "Number of rivers"
 msgstr "Количество рек"
@@ -2616,6 +2697,9 @@ msgstr "Достигнуто"
 msgid "Reading save..."
 msgstr "Чтение сохранения..."
 
+msgid "Ready to sail"
+msgstr "Готов к отплытию"
+
 msgid "Really exit the game?\nUnsaved progress will be lost."
 msgstr "Действительно выйти из игры?\nНесохранённый прогресс будет потерян."
 
@@ -2624,6 +2708,9 @@ msgstr "Действительно выйти в главное меню?\nНе�
 
 msgid "Rebuild this improvement into its improved version"
 msgstr "Перестроить это улучшение в его улучшенную версию"
+
+msgid "Recall"
+msgstr "Отозвать"
 
 msgid "Recall the scouts. No hex will be surveyed, paid coins will be refunded"
 msgstr "Отозвать разведчиков. Обследован не будет ни один гекс, оплаченные монеты вернутся"
@@ -2664,8 +2751,14 @@ msgstr "Перегенерировать"
 msgid "Remove \"%s\" from the queue. It has not started yet and nothing has been spent"
 msgstr "Убрать «%s» из очереди. Действие ещё не началось, затрат не было"
 
+msgid "Remove the route. Its goods go back into the warehouse."
+msgstr "Удалить маршрут. Товары вернутся на склад."
+
 msgid "Remove the worker from the improvement"
 msgstr "Снять рабочего с улучшения"
+
+msgid "Remove this good from the route plan"
+msgstr "Убрать этот товар из плана маршрута"
 
 msgid "Reputation"
 msgstr "Репутация"
@@ -2868,6 +2961,9 @@ msgstr "Дорога: %s"
 msgid "Roads cannot be built over water"
 msgstr "По воде дорога не строится"
 
+msgid "Route plan"
+msgstr "План маршрута"
+
 msgid "Route to the city: %d sections, average %.1f units/sec"
 msgstr "Маршрут до города: %d участков, средняя %.1f ед./сек"
 
@@ -2976,8 +3072,17 @@ msgstr "Выберите ресурс:"
 msgid "Select a technology to research"
 msgstr "Выберите технологию для изучения"
 
+msgid "Select goods to add them to the route plan."
+msgstr "Выберите товары для добавления в план маршрута."
+
 msgid "Selective breeding has improved the quality of %s!"
 msgstr "Качество %s улучшилось благодаря селекции!"
+
+msgid "Sell to partner: %s × %d"
+msgstr "Продать партнёру: %s × %d"
+
+msgid "Sell to the partner"
+msgstr "Продать партнёру"
 
 msgid "Sell to towns"
 msgstr "Продать городкам"
@@ -3252,6 +3357,9 @@ msgstr "Территория расширена! (затрачено %d труд
 msgid "Territory of the city %s"
 msgstr "Территория города %s"
 
+msgid "That good is already in the plan in the other direction."
+msgstr "Этот товар уже добавлен в план в другом направлении."
+
 msgid "The %d units already shipped stay with the city and are not refunded."
 msgstr "%d ед. уже в пути и остаются у города: их не вернут."
 
@@ -3321,6 +3429,9 @@ msgstr "В городе нет %d ед. %s для постоянного кон�
 msgid "The city does not have %d units of %s."
 msgstr "В городе нет %d ед. %s."
 
+msgid "The city has only %d of %d units of %s in storage."
+msgstr "На складе города есть только %d из %d ед. товара «%s»."
+
 msgid "The city is not on the map yet."
 msgstr "Города ещё нет на карте."
 
@@ -3381,6 +3492,9 @@ msgstr "Товар в пути из городка. Отмена вернёт н
 msgid "The goods have no price."
 msgstr "У товара нет цены."
 
+msgid "The goods the vessel carries along the route"
+msgstr "Груз, который транспорт везёт по маршруту"
+
 msgid "The identifier \"%s\" may consist of latin letters, digits and underscores only."
 msgstr "Идентификатор «%s» может состоять только из латинских букв, цифр и подчёркиваний."
 
@@ -3401,6 +3515,9 @@ msgstr "Наименьшая длина притока, в гексах."
 
 msgid "The legendary resident cannot work in the improved building"
 msgstr "Легендарный деятель не может работать в улучшенном здании"
+
+msgid "The lines are larger than the cargo of the vessel (%d units)."
+msgstr "Строки больше груза судна (%d ед.)."
 
 msgid "The loader does not read this key, so everything under it is ignored. Check the spelling of the collection name."
 msgstr "Загрузчик не читает этот ключ, поэтому всё, что под ним, игнорируется. Проверьте написание имени коллекции."
@@ -3437,6 +3554,15 @@ msgstr "Цепочка вложенности: %s. При загрузке да�
 
 msgid "The number of islands follows the area of the sea: the area times this share, plus a random spread. A small sea often gets none, a large one may get many."
 msgstr "Число островов следует за площадью моря: площадь, умноженная на эту долю, плюс случайный разброс. В маленьком море островов часто нет, в большом их может быть много."
+
+msgid "The partner buys nothing"
+msgstr "Партнёр ничего не покупает"
+
+msgid "The partner does not trade this good in this direction."
+msgstr "Партнёр не торгует этим товаром в этом направлении."
+
+msgid "The partner sells nothing"
+msgstr "Партнёр ничего не продаёт"
 
 msgid "The pictures of the game. A set from the tilesets folder replaces only the types of icons it declares; every other type keeps the original pictures. The choice is remembered, and the interface is redrawn at once."
 msgstr "Рисунки игры. Набор из папки tilesets заменяет только те типы иконок, которые он объявляет; остальные типы сохраняют исходные рисунки. Выбор запоминается, и интерфейс перерисовывается сразу."
@@ -3485,6 +3611,18 @@ msgstr "Городок платит на %s больше за %s"
 
 msgid "The towns know what the city is good at."
 msgstr "Городки знают, чем славен город."
+
+msgid "The trader has left: the route closes after the voyage"
+msgstr "Торговец ушёл: маршрут закроется после рейса"
+
+msgid "The trader's last route is still at sea: the next one starts after it."
+msgstr "Последний маршрут торговца ещё в море: следующий начнётся после его возвращения."
+
+msgid "The vessel from %s is back: sold for %d coins, bought for %d coins."
+msgstr "Судно из %s вернулось: продано на %d монет, куплено на %d монет."
+
+msgid "The vessel to %s was lost at sea: its cargo is gone."
+msgstr "Судно к %s пропало в море: груз потерян."
 
 msgid "The widest coastal strip, in hexes."
 msgstr "Самая широкая полоса берега, в гексах."
@@ -3624,9 +3762,6 @@ msgstr "Торговля"
 msgid "Trade deals"
 msgstr "Торговые сделки"
 
-msgid "Trade partners"
-msgstr "Торговые партнёры"
-
 msgid "Trade unavailable: there is no road from the city to this town"
 msgstr "Торговля недоступна: от города нет дороги до этого городка"
 
@@ -3638,6 +3773,9 @@ msgstr "Торговля с городками"
 
 msgid "Traders on the market add +%s%% to the price (at most %d%% — 1%% per resident)."
 msgstr "Торговцы на рынке добавляют +%s%% к цене (не более %d%% — 1%% на жителя)."
+
+msgid "Trading markets beyond the map. Their number is fixed when the world is created."
+msgstr "Торговые рынки за пределами карты. Их число задаётся при создании мира."
 
 msgid "Treasury: %s"
 msgstr "Казна: %s"
@@ -3677,6 +3815,12 @@ msgstr "Неизвестное условие строительства: %s"
 
 msgid "Unknown field \"%s\" in %s."
 msgstr "Неизвестное поле \"%s\" в %s."
+
+msgid "Unknown partner."
+msgstr "Неизвестный партнёр."
+
+msgid "Unknown route."
+msgstr "Неизвестный маршрут."
 
 msgid "Unknown trade direction — the order was not placed."
 msgstr "Неизвестное направление сделки — заказ не размещён."
@@ -6646,6 +6790,10 @@ msgid "The [ref:professions:lawkeeper|lawkeeper] settles disputes and enforces r
 msgstr "[ref:professions:lawkeeper] разрешает споры и следит за исполнением решений суда, поддерживая правопорядок."
 
 msgctxt "crafts.description"
+msgid "The [ref:professions:trader|traders] of the [ref:buildings:market|market] take the goods of the city to partners beyond the map and bring back the goods those partners sell."
+msgstr "[ref:professions:trader|Торговцы] [ref:buildings:market|рынка] везут товары города к партнёрам за пределами карты и привозят товары, которые продают эти партнёры."
+
+msgctxt "crafts.description"
 msgid "The builders' craft: a staffed yard raises the city's buildings — the faster, the better the yard is supplied — and keeps the city's buildings in repair."
 msgstr "Работа строителей: укомплектованный двор возводит здания города — тем быстрее, чем лучше двор снабжён, — и поддерживает городские здания в исправности."
 
@@ -7256,6 +7404,10 @@ msgstr "Мука (с помощью ветряной мельницы)"
 msgctxt "crafts.name"
 msgid "Flour (with draft animals)"
 msgstr "Мука (с помощью тягловых животных)"
+
+msgctxt "crafts.name"
+msgid "Foreign Market Trade"
+msgstr "Торговля на внешнем рынке"
 
 msgctxt "crafts.name"
 msgid "Fragrant Spirit"
@@ -12802,6 +12954,10 @@ msgid "The tough grain of the northern bread."
 msgstr "Крепкое зерно северного хлеба."
 
 msgctxt "resources.description"
+msgid "The trade the [ref:professions:trader|traders] of the [ref:buildings:market|market] work with the partners beyond the map, a virtual yield of the market."
+msgstr "Торговля, которую ведут с партнёрами за пределами карты [ref:professions:trader|торговцы] [ref:buildings:market|рынка], — виртуальный выход рынка."
+
+msgctxt "resources.description"
 msgid "The trade the traders work on the city's market, a virtual yield of the market."
 msgstr "Торговля, которую торговцы ведут на рынке города, — виртуальный выход рынка."
 
@@ -13856,6 +14012,10 @@ msgstr "Корм"
 msgctxt "resources.name"
 msgid "Foraged Food"
 msgstr "Дикоросы"
+
+msgctxt "resources.name"
+msgid "Foreign Market Trade"
+msgstr "Торговля на внешнем рынке"
 
 msgctxt "resources.name"
 msgid "Fragrant Spirit"
@@ -17388,6 +17548,10 @@ msgstr "Даёт возможность разведчикам исследов�
 msgctxt "technologies.unlock_effects.name"
 msgid "Allows sea trade with coastal towns through harbors without a road"
 msgstr "Позволяет торговать по морю с прибрежными городками через пристани без дороги"
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Allows traders in the market to run voyages to foreign partners beyond the map."
+msgstr "Позволяет торговцам рынка совершать рейсы к внешним партнёрам за пределами карты."
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Allows you to build improvements on explored resource hexes outside the Region."

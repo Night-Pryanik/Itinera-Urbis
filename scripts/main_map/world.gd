@@ -270,6 +270,12 @@ func _initialize_map():
             era2_region_bounds.start_col, era2_region_bounds.end_col,
             true)
 
+    # The foreign partners come after the towns: their unique resources are the resources
+    # that no town ring holds (see foreign_partner_manager.gd).
+    foreign_partner_manager.generate(tile_data, town_manager.towns, CityData.world_partner_count,
+            CityData.world_seed, CityData.current_era_index)
+    foreign_trade_manager.initialize(foreign_partner_manager)
+
     # The mirrors town_hexes / town_influence_hexes are built ONLY AFTER generate_towns:
     # town_manager calls compute_all_town_influences at the end of generate_towns, and only
     # after that do both master copies contain the data. Built earlier, the mirror would
@@ -881,6 +887,7 @@ func advance_to_next_era():
     # transition re-reads them: the purchase column sheds the goods of the new era and the
     # sale column opens exactly one era ahead (town_economy.build_pools).
     town_manager.refresh_trade_pools(tile_data)
+    foreign_partner_manager.refresh_pools(current_era)
     # The requirement of the era that has just been entered is a goal of its own, and it is
     # measured by what that era alone produces and earns: the count of the previous era is done.
     CityData.reset_era_counters()

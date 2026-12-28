@@ -14,6 +14,11 @@ const REWARD_MARK := "• "
 # apply_pause_state) and follows the same AcceptDialog pattern as the challenge news.
 var _celebration_dialog: AcceptDialog = null
 
+# The section of the external trade column the foreign trade window was opened from. Closing the
+# window brings the city interface back on that section; an empty string means the window was
+# not opened from the city, so closing it returns to the map.
+var _town_ui_return_section: String = ""
+
 func open_city():
     city_ui.refresh()
     city_ui.show()
@@ -42,6 +47,17 @@ func open_city_management_policies():
     city_ui.refresh()
     city_ui.show_management_policies()
     city_ui.show()
+    hud.hide()
+    _hide_status_bar_tooltips()
+    top_right_panel.hide()
+    control_panel.hide()
+
+# Opens the city interface on the Trade tab, on a section of the external trade column (an empty
+# section keeps the current one). The foreign trade window returns the player here when it closes.
+func open_city_trade(section_id: String = ""):
+    city_ui.refresh()
+    city_ui.show()
+    city_ui.show_trade_tab(section_id)
     hud.hide()
     _hide_status_bar_tooltips()
     top_right_panel.hide()
@@ -96,13 +112,16 @@ func open_town_ui(row: int, col: int):
     var town = find_town_at(row, col)
     if town == null:
         return
+    # The window is opened from the map: closing it returns to the map, not to the city.
+    _town_ui_return_section = ""
     town_ui.open_town(town, town_manager.is_trade_available(town, tile_data, map_rows, map_cols))
     # The HUD stays visible so the player can see the treasury while trading, but its
-    # buttons are disabled (see _process). The control panel of the hex is not needed
+    # buttons are disabled (see _update_hud_buttons). The control panel of the hex is not needed
     # while the interface of the town is open.
+    _update_hud_buttons()
     control_panel.hide()
 
-# The rows of the "Trade partners" column of the city interface: every town the player has
+# The rows of the "Local trade partners" section of the city interface: every town the player has
 # discovered (its hex lies in the known territory or has been scouted, see
 # town_manager.is_town_discovered), with the distance from the city in hexes and the state of
 # the road link. A town without a road is NOT hidden: the road gates the trade itself
@@ -185,10 +204,77 @@ func close_town_contract(contract_id: String) -> Dictionary:
 
 func _on_town_ui_close():
     town_ui.hide()
-    # The HUD buttons are re-enabled automatically (see _process): the flag
-    # `town_ui.visible` becomes false, so `hud_blocked` clears on the next frame.
+    # The HUD buttons are blocked only while the town window or the pause menu covers the map.
+    # The state is recomputed here rather than in _process: during the active pause _process
+    # does not run, and closing the window has to unblock the buttons at once.
+    _update_hud_buttons()
+    if not _town_ui_return_section.is_empty():
+        # The player came to the window from the city interface: the city returns on the
+        # section the window was opened from.
+        var section := _town_ui_return_section
+        _town_ui_return_section = ""
+        open_city_trade(section)
+        return
     # We return the control panel of the hex on the exit from the interface of the town.
     control_panel.show()
+
+
+func _on_foreign_route_requested() -> void:
+    var partners := get_foreign_partner_options()
+    if partners.is_empty():
+        return
+    if city_ui.visible:
+        # The window is opened from the external trade column: closing it brings the city back.
+        _town_ui_return_section = str(city_ui.external_trade_tab.active_section)
+        city_ui.close_city()
+    else:
+        _town_ui_return_section = ""
+    town_ui.open_foreign_trade(partners)
+    _update_hud_buttons()
+    control_panel.hide()
+
+
+# The HUD buttons are blocked while the town window or the pause menu covers the map. The state
+# follows the windows, not the tree pause: the active pause keeps the interface alive and
+# main_map._process does not run while the tree is paused.
+func _update_hud_buttons() -> void:
+    var hud_blocked: bool = town_ui.visible or pause_menu.visible
+    if research_button:
+        research_button.disabled = hud_blocked
+    if city_button:
+        city_button.disabled = hud_blocked
+    if expansion_button:
+        expansion_button.disabled = hud_blocked
+    if journal_button:
+        journal_button.disabled = hud_blocked
+
+
+func _on_foreign_route_submitted(partner_id: String, lines: Array) -> void:
+    var result := create_foreign_route_with_lines(partner_id, lines)
+    if not result.get("ok", false):
+        town_ui.on_foreign_route_result(result)
+        return
+    # A confirmed departure closes the window and returns the player to the "Distant trade
+    # partners" section, where the new route now appears in the list.
+    var section := str(city_ui.external_trade_tab.SECTION_DISTANT)
+    if town_ui.visible:
+        _town_ui_return_section = section
+        town_ui.close_town()
+    else:
+        _town_ui_return_section = ""
+        open_city_trade(section)
+
+
+func get_foreign_partner_buy_price(partner_id: String, product_id: String) -> float:
+    if foreign_trade_manager == null:
+        return 0.0
+    return foreign_trade_manager.get_partner_buy_price(partner_id, product_id)
+
+
+func get_foreign_partner_sell_price(partner_id: String, product_id: String) -> float:
+    if foreign_trade_manager == null:
+        return 0.0
+    return foreign_trade_manager.get_partner_sell_price(partner_id, product_id)
 
 # The town window assembled a buy/sell order and handed it over (town_ui.
 # trade_order_submitted). The order is a dictionary with town_id, town_name, row,
@@ -244,6 +330,8 @@ func _on_research_completed(tech_id: String):
     # registry supplies the text and the technologies icon. When the city window is open,
     # its own message line is used instead of a HUD button hidden behind the window.
     var tech_name := CityData.get_tech_name(tech_id)
+    if tech_id == "long_distance_trade":
+        city_ui.external_trade_tab.update_values()
     if city_ui.visible:
         city_ui.set_message(str(GameData.message_text("research_completed", [tech_name])))
     else:
@@ -414,11 +502,9 @@ func _on_pause_save():
 
 func _on_pause_menu_visibility_changed():
     var menu_visible = pause_menu.visible
-    city_button.disabled = menu_visible
-    expansion_button.disabled = menu_visible
     # The HUD buttons are disabled by _process while the tree is paused, but _process does
-    # not run at all then — the menu has to close them by hand, like the two above.
-    journal_button.disabled = menu_visible
+    # not run at all then — the menu has to close them by hand.
+    _update_hud_buttons()
     menu_button.visible = not menu_visible
     pause_button.visible = not menu_visible
     # The settings menu is shown by the pause menu over it: the button of the active
@@ -463,9 +549,7 @@ func _on_journal_closed():
 
 func open_pause_menu():
     pause_menu.show()
-    city_button.disabled = true
-    expansion_button.disabled = true
-    journal_button.disabled = true
+    _update_hud_buttons()
     # We pause the game while the menu of the pause is open
     apply_pause_state()
 
@@ -526,7 +610,7 @@ func _on_pause_new_game():
     # The item of the menu of the pause does not create a new game, but returns to the main menu.
     get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 
-# The jump from the "Trade partners" column of the city interface: the city window is closed, the
+# The jump from the "Local trade partners" section of the city interface: the city window is closed, the
 # map is centered on the town and the window of that town is opened right away — the player asked
 # to go to the town in order to trade with it, so landing next to it without the interface would
 # only make them look for the hex again. The closing goes through the ordinary path
@@ -546,3 +630,62 @@ func _on_expansion_mode_changed(_active: bool):
     # Toggling the mode drops current_chunk without emitting chunk_hovered.
     highlight_layer.queue_redraw()
     map_renderer.queue_redraw()
+
+
+# --- The foreign routes (see foreign_trade_manager.gd and docs/foreign_trade_design.md) ----------
+# The "Distant trade partners" section reads the routes, lists the partners and sets a route up
+# through these functions: the column does not know the managers. The HUD reports a settled voyage.
+
+func get_foreign_routes() -> Array:
+    if foreign_trade_manager == null:
+        return []
+    return foreign_trade_manager.get_route_views()
+
+
+func get_foreign_route_capacity() -> int:
+    return CityData.get_foreign_trade_slots()
+
+
+# The partners to set a route up with: the id, the name and the goods each side trades.
+func get_foreign_partner_options() -> Array:
+    var result: Array = []
+    if foreign_partner_manager == null:
+        return result
+    for partner in foreign_partner_manager.get_partners():
+        result.append({
+            "id": str(partner.get("id", "")),
+            "name": str(partner.get("name", "")),
+            "voyage_minutes": float(partner.get("voyage_minutes", 0.0)),
+            "quality": partner.get("quality", {}),
+            "sell_pool": partner.get("sell_pool", []),
+            "buy_pool": partner.get("buy_pool", []),
+        })
+    return result
+
+
+# Keeps the single-good entry point used by scripted callers.
+func create_foreign_route(partner_id: String, product_id: String, direction: String,
+        amount: int) -> Dictionary:
+    var line := {"product_id": product_id, "direction": direction, "amount": amount}
+    return create_foreign_route_with_lines(partner_id, [line])
+
+
+func create_foreign_route_with_lines(partner_id: String, lines: Array) -> Dictionary:
+    if foreign_trade_manager == null:
+        return {"ok": false, "message": "", "route_id": ""}
+    return foreign_trade_manager.create_route(partner_id, lines)
+
+
+func remove_foreign_route(route_id: String) -> void:
+    if foreign_trade_manager != null:
+        foreign_trade_manager.remove_route(route_id)
+
+
+func _on_foreign_voyage_settled(report: Dictionary) -> void:
+    var partner_name := str(report.get("partner_name", ""))
+    if bool(report.get("lost", false)):
+        hud.show_message(tr("The vessel to %s was lost at sea: its cargo is gone.") % partner_name,
+                GameData.HUD_MESSAGE_IMPORTANT)
+        return
+    var text := tr("The vessel from %s is back: sold for %d coins, bought for %d coins.")
+    hud.show_message(text % [partner_name, int(report.get("revenue", 0)), int(report.get("cost", 0))])

@@ -156,6 +156,7 @@ var custom_size_edit: LineEdit = null
 var town_count_edit: LineEdit = null
 var town_count_minus: Button = null
 var town_count_plus: Button = null
+var partner_count_edit: LineEdit = null
 # The count of towns can follow the map size instead of being chosen. While it does, the
 # field is read-only and the step buttons are off. The link button is the toggle.
 var proportional_check: Button = null
@@ -942,6 +943,22 @@ func _build_world_settings(column: VBoxContainer):
     towns_control.add_child(stepper)
     _add_setting_row(column, tr("Number of towns"), towns_control)
 
+    # The foreign partners: a number that can be typed or stepped. It does not depend on the
+    # map size, and the bounds come from data/game_balance.json (block foreign_trade).
+    partner_count_edit = LineEdit.new()
+    partner_count_edit.custom_minimum_size = Vector2(_number_field_width(),
+            SETTING_CONTROL_HEIGHT)
+    number_fields.append(partner_count_edit)
+    partner_count_edit.max_length = 2
+    partner_count_edit.text = str(_partner_default())
+    partner_count_edit.alignment = HORIZONTAL_ALIGNMENT_CENTER
+    partner_count_edit.text_changed.connect(_on_partner_count_text_changed)
+    partner_count_edit.focus_exited.connect(_normalize_partner_count)
+    var partner_stepper := _make_stepper(partner_count_edit,
+            _on_partner_count_step.bind(-1), _on_partner_count_step.bind(1))
+    _add_setting_row(column, tr("Number of foreign partners"), partner_stepper,
+            tr("Trading markets beyond the map. Their number is fixed when the world is created."))
+
     # The climate of the city's latitude. The preview draws the belts of the chosen climate, so
     # the choice refreshes it.
     climate_option = OptionButton.new()
@@ -1521,6 +1538,33 @@ func _normalize_town_count():
 
 # The buttons step the number and stop at the bounds, so a click never produces a value the
 # field would have to clamp on the next focus change.
+func _partner_default() -> int:
+    return int(GameData.game_balance.get("foreign_partner_count_default", 6))
+
+func _partner_bounds() -> Vector2i:
+    return Vector2i(int(GameData.game_balance.get("foreign_partner_count_min", 4)),
+            int(GameData.game_balance.get("foreign_partner_count_max", 12)))
+
+func _selected_partner_count() -> int:
+    if partner_count_edit == null:
+        return _partner_default()
+    var raw := partner_count_edit.text.strip_edges()
+    if raw.is_empty():
+        return _partner_default()
+    var bounds := _partner_bounds()
+    return clampi(int(raw), bounds.x, bounds.y)
+
+func _on_partner_count_text_changed(text: String):
+    _keep_digits(partner_count_edit, text)
+
+func _normalize_partner_count():
+    partner_count_edit.text = str(_selected_partner_count())
+
+# The buttons step the number and stop at the bounds, as the town count does.
+func _on_partner_count_step(step: int):
+    var bounds := _partner_bounds()
+    partner_count_edit.text = str(clampi(_selected_partner_count() + step, bounds.x, bounds.y))
+
 func _on_town_count_step(step: int):
     var value := clampi(_selected_town_count() + step, MIN_TOWN_COUNT,
             _max_town_count(_selected_map_size()))
@@ -1659,6 +1703,7 @@ func _start_new_game(city_name: String):
     CityData.city_name = city_name.strip_edges()
     CityData.world_map_size = _selected_map_size()
     CityData.world_town_count = _selected_town_count()
+    CityData.world_partner_count = _selected_partner_count()
     CityData.world_sea = _resolved_sea_config(_preview_seed)
     CityData.world_rivers = _selected_river_config()
     CityData.world_resource_density = _selected_resource_density()

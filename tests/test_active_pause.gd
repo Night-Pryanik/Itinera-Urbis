@@ -64,6 +64,7 @@ func _run() -> void:
     _test_cancel(state, main_map, ap, row, col)
     _test_resume(state, main_map, ap, row, col)
     _test_pause_menu_coexistence(state, main_map, ap)
+    _test_hud_buttons_after_town_close(state, main_map, ap)
     _test_border(state, main_map, ap)
     _test_input_blocking(state, main_map, ap, row, col)
 
@@ -196,6 +197,45 @@ func _test_pause_menu_coexistence(state: Dictionary, main_map, ap) -> void:
 
     ap.set_active(false)
     check(not paused, "the resume must unpause the tree", state)
+
+# -------------------------------------------------------
+# 7b. Closing the partner trade window during the active pause unblocks the HUD
+# -------------------------------------------------------
+func _test_hud_buttons_after_town_close(state: Dictionary, main_map, ap) -> void:
+    main_map.open_city()
+    main_map._on_foreign_route_requested()
+    var town_ui = main_map.town_ui
+    check(town_ui.visible and town_ui._foreign_mode,
+            "the new-route action opens the partner trade window", state)
+    check(_hud_blocked(main_map),
+            "the HUD buttons are blocked while the partner trade window is open", state)
+
+    ap.set_active(true)
+    check(paused, "the tree must be paused by the active pause", state)
+    town_ui.close_town()
+    check(not town_ui.visible, "the partner trade window must close", state)
+    # The window was opened from the city interface: closing it brings the city back, and the
+    # HUD buttons stay unblocked for the next return to the map.
+    check(not _hud_blocked(main_map),
+            "closing the trade window during the active pause unblocks the HUD buttons", state)
+
+    # Opening the window again while the pause is still on blocks the buttons at once.
+    main_map._on_foreign_route_requested()
+    check(town_ui.visible and _hud_blocked(main_map),
+            "opening the partner trade window during the active pause blocks the HUD buttons",
+            state)
+    town_ui.close_town()
+    check(not _hud_blocked(main_map),
+            "closing the trade window again unblocks the HUD buttons while still paused", state)
+
+    # Back to the map for the checks that follow.
+    main_map.city_ui.close_city()
+    ap.set_active(false)
+    check(not paused, "the resume must unpause the tree after the trade window check", state)
+
+func _hud_blocked(main_map) -> bool:
+    return main_map.city_button.disabled and main_map.expansion_button.disabled \
+            and main_map.journal_button.disabled and main_map.research_button.disabled
 
 # -------------------------------------------------------
 # 8. The frame of the window

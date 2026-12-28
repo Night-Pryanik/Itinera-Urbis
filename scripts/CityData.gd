@@ -138,6 +138,9 @@ var world_map_size: int = 60
 # The number of towns the world is generated with, chosen by the player in the world settings
 # of a new game. Read by town_manager.generate_towns; a loaded game restores its own towns.
 var world_town_count: int = 16
+# The number of foreign partners of a new game, chosen in the world settings (see
+# foreign_partner_manager.gd). A loaded game restores its own partners.
+var world_partner_count: int = 6
 # The multiplier of the number of specimens each resource spawns, chosen by the player in
 # the world settings of a new game ("Resource density"). Read by map_generator when it
 # resolves spawn_count; the resources are baked into the map at generation time, so the
@@ -904,6 +907,10 @@ const BUILDER_MAINTENANCE_DISCOUNT_CAP := 0.5
 # building merely standing.
 var internal_market_trade_share: float = 0.0
 const CITY_INTERNAL_MARKET_TRADE_YIELD_KEY := "internal_market_trade"
+# The recipe "Foreign Trade" (foreign_market_trade): one staffed market slot is one route slot
+# of the foreign trade (see foreign_trade_manager.gd and docs/foreign_trade_design.md).
+const CITY_FOREIGN_TRADE_YIELD_KEY := "foreign_market_trade"
+var foreign_trade_slots: int = 0
 const INTERNAL_MARKET_TRADE_PER_UNIT := 0.01
 # The traders sell to the residents themselves, so their whole share cannot
 # exceed +1% per resident: a larger city needs more traders to reach the same
@@ -1153,6 +1160,7 @@ func setup():
     celebration_timer = 0.0
     tax_collector_share = 0.0
     internal_market_trade_share = 0.0
+    foreign_trade_slots = 0
     builder_labor = 0.0
     builder_worker_count = 0
     current_era_index = 0
@@ -2853,6 +2861,7 @@ func do_tick(outdoor_workers: Dictionary = {}):
     builder_labor = 0.0
     builder_worker_count = 0
     internal_market_trade_share = 0.0
+    foreign_trade_slots = 0
 
     # The goods a taken branch speeds the making of, and by how much. The map is built once per tick
     # because the loop of the buildings reads it for every slot; it is empty for a city whose branches
@@ -3148,6 +3157,11 @@ func do_tick(outdoor_workers: Dictionary = {}):
             if recipe_yield.has(CITY_INTERNAL_MARKET_TRADE_YIELD_KEY):
                 var trade_units := float(recipe_yield[CITY_INTERNAL_MARKET_TRADE_YIELD_KEY])
                 internal_market_trade_share += trade_units * INTERNAL_MARKET_TRADE_PER_UNIT * output_multiplier
+
+            # THE FOREIGN TRADE: a staffed market slot runs one route to a foreign partner.
+            # The trader is the slot: when the recipe is left, the route is removed.
+            if recipe_yield.has(CITY_FOREIGN_TRADE_YIELD_KEY):
+                foreign_trade_slots += 1
 
             # THE STRIKE OF THE MINT: the seigniorage of the struck coins.
             # The Mint spends metal on coins and pays the difference between the face value of
@@ -4484,6 +4498,35 @@ func get_builder_maintenance_discount() -> float:
 # current tick (see builder_labor).
 func get_builder_labor() -> float:
     return builder_labor
+
+# The number of route slots of the foreign trade: one per staffed market on the recipe.
+func get_foreign_trade_slots() -> int:
+    return foreign_trade_slots
+
+
+# Rebuilds the staffed foreign-trade slot count from the current buildings and assignments
+# without advancing production or consumption. It mirrors the counting in do_tick, so the
+# restored game has the same route capacity before the first city tick.
+func recalculate_foreign_trade_slots(townsfolk_manager: Node) -> void:
+    foreign_trade_slots = 0
+    if townsfolk_manager == null:
+        return
+    for building_index in range(city_built_buildings.size()):
+        if not townsfolk_manager.has_townsfolk(building_index):
+            continue
+        var building: Dictionary = city_built_buildings[building_index]
+        var building_id := str(building.get("id", ""))
+        var slots: Array = building.get("slots", [])
+        for slot_index in range(slots.size()):
+            var recipe_id := str(slots[slot_index])
+            if recipe_id.is_empty() or recipe_id == "empty":
+                continue
+            var recipe := get_craft_by_id(recipe_id)
+            if recipe.is_empty() or not currency_recipe_allowed(recipe_id, building_id):
+                continue
+            var recipe_yield: Dictionary = recipe.get("display_result", {})
+            if recipe_yield.has(CITY_FOREIGN_TRADE_YIELD_KEY):
+                foreign_trade_slots += 1
 
 # How many builder crews are staffed on the current tick: the limit of the
 # simultaneous building sites the builders raise.

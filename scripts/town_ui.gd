@@ -75,6 +75,8 @@
 # "close the contract" button appears next to confirm/cancel. The window reads the
 # contract of the selected row from the map (main_map.get_town_contract); a row without
 # one is an ordinary fresh order.
+# The same window also has a foreign-partner mode. Goods are staged into a route plan, then a
+# separate departure confirmation submits the complete plan instead of a town trade order.
 extends Control
 
 # The shared UI helpers: the category header of a resource list (a line, the name, a
@@ -103,6 +105,7 @@ signal trade_order_submitted(order: Dictionary)
 signal contract_close_requested(contract_id: String)
 
 signal delivery_cancel_requested(town_id: String, product_id: String)
+signal foreign_route_submitted(partner_id: String, lines: Array)
 
 # The two sides of the trade. The value is part of the order and of the row key, so
 # it must stay stable.
@@ -176,6 +179,8 @@ const META_GUTTER_WIRED := "town_gutter_wired"
 @onready var title_label = $WindowPanel/TitleLabel
 @onready var status_label = $WindowPanel/StatusLabel
 @onready var treasury_label = $WindowPanel/TreasuryLabel
+@onready var buy_header_label = $WindowPanel/ColumnsHBox/BuyColumn/BuyHeader/BuyHeaderLabel
+@onready var sell_header_label = $WindowPanel/ColumnsHBox/SellColumn/SellHeader/SellHeaderLabel
 @onready var close_button = $WindowPanel/CloseButton
 @onready var columns_hbox = $WindowPanel/ColumnsHBox
 @onready var buy_scroll = $WindowPanel/ColumnsHBox/BuyColumn/BuyScroll
@@ -189,6 +194,19 @@ const META_GUTTER_WIRED := "town_gutter_wired"
 
 # The current town (an entry from town_manager.towns). null — the window is closed.
 var _town = null
+var _foreign_mode := false
+var _foreign_partners: Array = []
+var _foreign_partner: Dictionary = {}
+var _foreign_partner_option: OptionButton = null
+var _foreign_status_message := ""
+var _foreign_route_plans: Dictionary = {}
+var _foreign_route_plan: Array = []
+var _route_plan_panel: PanelContainer = null
+var _route_plan_title_label: Label = null
+var _route_capacity_label: Label = null
+var _route_plan_list: VBoxContainer = null
+var _route_plan_empty_label: Label = null
+var _departure_button: Button = null
 # Whether trade with this town is available (town_manager.is_trade_available — there is
 # a road from the city to it). The window opens either way: without a road the player
 # still sees what the town has for sale and what it wants to buy, and the status row
@@ -293,6 +311,7 @@ var _sell_sort_descending: bool = false
 var _trade_panel: Control = null
 var _amount_edit: LineEdit = null
 var _permanent_check: CheckBox = null
+var _permanent_row: HBoxContainer = null
 var _warning_badge: Control = null
 var _confirm_button: Button = null
 var _total_label: RichTextLabel = null
@@ -324,6 +343,8 @@ func _ready():
     sell_name_sort_button.pressed.connect(_on_sell_sort_pressed.bind(SORT_NAME))
     sell_price_sort_button.pressed.connect(_on_sell_sort_pressed.bind(SORT_PRICE))
     _setup_sort_buttons()
+    _setup_foreign_partner_option()
+    _build_foreign_route_plan_panel()
     _build_pool_separator()
     _wire_scroll_gutter(buy_scroll)
     _wire_scroll_gutter(sell_scroll)
@@ -342,14 +363,19 @@ func _ready():
     # per-node overrides, and an override wins over the project theme: a new palette has to
     # be pushed through the window by hand.
     ThemeManager.theme_applied.connect(_on_theme_applied)
+    if not LocalizationManager.locale_changed.is_connected(_on_foreign_locale_changed):
+        LocalizationManager.locale_changed.connect(_on_foreign_locale_changed)
 
 # Repaints the window from the palette that is current now. The rows are rebuilt rather than
 # touched in place, which is also what a change of the town does.
 func _on_theme_applied() -> void:
     if _pool_separator != null and is_instance_valid(_pool_separator):
         _pool_separator.color = UiHelpers.category_header_line_color()
+    if _route_plan_panel != null and is_instance_valid(_route_plan_panel):
+        _route_plan_panel.add_theme_stylebox_override("panel", UI_THEME.panel())
     _resource_lists_cache_valid = false
     _refresh()
+    _update_foreign_route_plan_panel()
 
 # The vertical rule between the two pools. It is built here and not declared in the scene:
 # its width is a hairline of the screen and follows the stretch of the canvas, which only the
@@ -407,12 +433,217 @@ func _center_window() -> void:
             minf(WINDOW_SIZE.y, maxf(max_panel_size.y, 0.0)))
     title_label.size.x = maxf(window_panel.size.x - 296.0, 0.0)
     status_label.size.x = maxf(window_panel.size.x - 48.0, 0.0)
+    if _foreign_partner_option != null and is_instance_valid(_foreign_partner_option):
+        _foreign_partner_option.position = Vector2(16.0, 44.0)
+        _foreign_partner_option.size = Vector2(maxf(window_panel.size.x - 32.0, 0.0), 28.0)
+        _foreign_partner_option.visible = _foreign_mode
+    if _foreign_mode:
+        title_label.offset_bottom = 40.0
+        status_label.offset_top = 76.0
+        status_label.offset_bottom = 98.0
+        columns_hbox.offset_top = 104.0
+        columns_hbox.offset_bottom = -164.0
+    else:
+        title_label.offset_bottom = 56.0
+        status_label.offset_top = 44.0
+        status_label.offset_bottom = 66.0
+        columns_hbox.offset_top = 68.0
+        columns_hbox.offset_bottom = -16.0
+    if _route_plan_panel != null and is_instance_valid(_route_plan_panel):
+        _route_plan_panel.visible = _foreign_mode
     var panel_size: Vector2 = window_panel.size
     var centered: Vector2 = ((viewport_size - panel_size) * 0.5).floor()
     window_panel.position = Vector2(maxf(centered.x, 0.0), maxf(centered.y, 0.0))
 
 # The reference to the map: the window reads the route to the city from it to compare
 # the entered amount with the throughput of the route.
+func _setup_foreign_partner_option() -> void:
+    _foreign_partner_option = OptionButton.new()
+    _foreign_partner_option.name = "ForeignPartnerOption"
+    _foreign_partner_option.fit_to_longest_item = false
+    _foreign_partner_option.tooltip_text = tr("Distant trade partners")
+    _foreign_partner_option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    _foreign_partner_option.visible = false
+    _foreign_partner_option.item_selected.connect(_on_foreign_partner_selected)
+    window_panel.add_child(_foreign_partner_option)
+
+
+func _build_foreign_route_plan_panel() -> void:
+    _route_plan_panel = PanelContainer.new()
+    _route_plan_panel.name = "ForeignRoutePlanPanel"
+    _route_plan_panel.visible = false
+    _route_plan_panel.anchor_left = 0.0
+    _route_plan_panel.anchor_top = 1.0
+    _route_plan_panel.anchor_right = 1.0
+    _route_plan_panel.anchor_bottom = 1.0
+    _route_plan_panel.offset_left = 16.0
+    _route_plan_panel.offset_top = -152.0
+    _route_plan_panel.offset_right = -16.0
+    _route_plan_panel.offset_bottom = -12.0
+    _route_plan_panel.add_theme_stylebox_override("panel", UI_THEME.panel())
+    window_panel.add_child(_route_plan_panel)
+
+    var content := VBoxContainer.new()
+    content.add_theme_constant_override("separation", 4)
+    _route_plan_panel.add_child(content)
+
+    var title_row := HBoxContainer.new()
+    title_row.add_theme_constant_override("separation", 8)
+    content.add_child(title_row)
+
+    _route_plan_title_label = Label.new()
+    _route_plan_title_label.text = tr("Route plan")
+    _route_plan_title_label.add_theme_font_size_override("font_size", 18)
+    _route_plan_title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    title_row.add_child(_route_plan_title_label)
+
+    _route_capacity_label = Label.new()
+    _route_capacity_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+    _route_capacity_label.add_theme_color_override("font_color", UI_THEME.color("text_muted"))
+    title_row.add_child(_route_capacity_label)
+
+    var plan_scroll := ScrollContainer.new()
+    plan_scroll.name = "RoutePlanScroll"
+    plan_scroll.custom_minimum_size = Vector2(0, 48)
+    plan_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    plan_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+    plan_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+    content.add_child(plan_scroll)
+
+    _route_plan_list = VBoxContainer.new()
+    _route_plan_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    plan_scroll.add_child(_route_plan_list)
+
+    var footer := HBoxContainer.new()
+    footer.add_theme_constant_override("separation", 8)
+    content.add_child(footer)
+
+    _route_plan_empty_label = Label.new()
+    _route_plan_empty_label.text = tr("Select goods to add them to the route plan.")
+    _route_plan_empty_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    _route_plan_empty_label.add_theme_color_override("font_color", UI_THEME.color("text_muted"))
+    footer.add_child(_route_plan_empty_label)
+
+    _departure_button = Button.new()
+    _departure_button.name = "ConfirmDepartureButton"
+    _departure_button.text = tr("Confirm departure")
+    _departure_button.tooltip_text = tr("Confirm the route plan and send the vessel")
+    _departure_button.pressed.connect(_on_foreign_departure_pressed)
+    _style_panel_button(_departure_button)
+    footer.add_child(_departure_button)
+    _update_foreign_route_plan_panel()
+
+
+func _update_foreign_route_plan_panel() -> void:
+    if _route_plan_list == null or not is_instance_valid(_route_plan_list):
+        return
+    for child in _route_plan_list.get_children():
+        child.queue_free()
+    var has_lines := not _foreign_route_plan.is_empty()
+    if _route_plan_empty_label != null and is_instance_valid(_route_plan_empty_label):
+        _route_plan_empty_label.visible = not has_lines
+    if _departure_button != null and is_instance_valid(_departure_button):
+        _departure_button.visible = has_lines
+    for line in _foreign_route_plan:
+        var product_id := str(line.get("product_id", ""))
+        var direction := str(line.get("direction", ""))
+        var amount := int(line.get("amount", 0))
+        var row := HBoxContainer.new()
+        row.add_theme_constant_override("separation", 6)
+        var description := Label.new()
+        if direction == "sell":
+            description.text = tr("Sell to partner: %s × %d") \
+                    % [GameData.get_product_name(product_id), amount]
+        else:
+            description.text = tr("Buy from partner: %s × %d") \
+                    % [GameData.get_product_name(product_id), amount]
+        description.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        row.add_child(description)
+        var remove_button := Button.new()
+        remove_button.text = "×"
+        remove_button.custom_minimum_size = Vector2(28, 28)
+        remove_button.tooltip_text = tr("Remove this good from the route plan")
+        _style_panel_button(remove_button)
+        remove_button.pressed.connect(_remove_foreign_route_plan_line.bind(product_id))
+        row.add_child(remove_button)
+        _route_plan_list.add_child(row)
+    _update_foreign_route_plan_summary()
+
+
+func _foreign_route_capacity() -> int:
+    return maxi(0, int(GameData.game_balance.get("foreign_base_capacity", 100)))
+
+
+func _foreign_route_plan_used_capacity() -> int:
+    var used := 0
+    for line in _foreign_route_plan:
+        used += int(line.get("amount", 0))
+    return used
+
+
+func _foreign_route_plan_issue() -> String:
+    var capacity := _foreign_route_capacity()
+    if _foreign_route_plan_used_capacity() > capacity:
+        return tr("The lines are larger than the cargo of the vessel (%d units).") % capacity
+    for line in _foreign_route_plan:
+        if str(line.get("direction", "")) != "sell":
+            continue
+        var product_id := str(line.get("product_id", ""))
+        var amount := int(line.get("amount", 0))
+        var available := CityData.get_storage_amount(product_id)
+        if available < amount:
+            return tr("The city has only %d of %d units of %s in storage.") \
+                    % [available, amount, GameData.get_product_name(product_id)]
+    return ""
+
+
+func _update_foreign_route_plan_summary() -> void:
+    if _route_capacity_label != null and is_instance_valid(_route_capacity_label):
+        _route_capacity_label.text = tr("Cargo capacity: %d / %d units") \
+                % [_foreign_route_plan_used_capacity(), _foreign_route_capacity()]
+        _route_capacity_label.add_theme_color_override("font_color",
+                UI_THEME.color("warning") if _foreign_route_plan_used_capacity()
+                        > _foreign_route_capacity() else UI_THEME.color("text_muted"))
+    if _departure_button == null or not is_instance_valid(_departure_button):
+        return
+    var issue := _foreign_route_plan_issue()
+    _departure_button.disabled = not issue.is_empty()
+    _departure_button.tooltip_text = issue if not issue.is_empty() \
+            else tr("Confirm the route plan and send the vessel")
+
+
+func _remove_foreign_route_plan_line(product_id: String) -> void:
+    for index in range(_foreign_route_plan.size() - 1, -1, -1):
+        if str(_foreign_route_plan[index].get("product_id", "")) == product_id:
+            _foreign_route_plan.remove_at(index)
+    _save_foreign_route_plan()
+    _set_foreign_status_for_plan()
+    _update_foreign_route_plan_panel()
+
+
+func _save_foreign_route_plan() -> void:
+    var partner_id := str(_foreign_partner.get("id", ""))
+    if not partner_id.is_empty():
+        _foreign_route_plans[partner_id] = _foreign_route_plan.duplicate(true)
+
+
+func _set_foreign_status_for_plan() -> void:
+    if _foreign_route_plan.is_empty():
+        _foreign_status_message = ""
+    else:
+        var issue := _foreign_route_plan_issue()
+        _foreign_status_message = issue if not issue.is_empty() else tr("Ready to sail")
+    status_label.text = _foreign_status_message
+    status_label.visible = not _foreign_status_message.is_empty()
+
+
+func _on_foreign_departure_pressed() -> void:
+    if not _foreign_mode or _foreign_route_plan.is_empty():
+        return
+    foreign_route_submitted.emit(str(_foreign_partner.get("id", "")),
+            _foreign_route_plan.duplicate(true))
+
+
 func set_map(map_node) -> void:
     _map = map_node
 
@@ -421,6 +652,14 @@ func set_map(map_node) -> void:
 # trade_available — whether trade with it is available (true by default: the window
 # always opens, see the _trade_available field).
 func open_town(town: Dictionary, trade_available: bool = true):
+    _foreign_mode = false
+    _foreign_partner = {}
+    _foreign_partners = []
+    _foreign_route_plan.clear()
+    _foreign_route_plans.clear()
+    _update_foreign_route_plan_panel()
+    _foreign_status_message = ""
+    _foreign_partner_option.hide()
     _town = town
     _trade_available = trade_available
     has_town = true
@@ -433,10 +672,109 @@ func open_town(town: Dictionary, trade_available: bool = true):
     if not rebuilt_lists:
         refresh_storage()
 
+
+func open_foreign_trade(partners: Array) -> void:
+    if partners.is_empty():
+        return
+    _foreign_mode = true
+    _foreign_partners = partners.duplicate(true)
+    _foreign_route_plans.clear()
+    _foreign_route_plan.clear()
+    _foreign_status_message = ""
+    _trade_available = true
+    has_town = true
+    _foreign_partner_option.clear()
+    for index in range(_foreign_partners.size()):
+        _foreign_partner_option.add_item(_foreign_partner_item_text(_foreign_partners[index]), index)
+    _foreign_partner_option.show()
+    _activate_foreign_partner(0)
+    _center_window()
+    show()
+
+
+func _activate_foreign_partner(index: int) -> void:
+    if index < 0 or index >= _foreign_partners.size():
+        return
+    _foreign_partner = _foreign_partners[index].duplicate(true)
+    _foreign_partner_option.select(index)
+    _town = _foreign_partner.duplicate(true)
+    _town["buy_pool"] = _foreign_partner.get("sell_pool", []).duplicate()
+    _town["sell_pool"] = _foreign_partner.get("buy_pool", []).duplicate()
+    _town["treasury"] = CityData.treasury
+    _foreign_route_plan = _foreign_route_plans.get(
+            str(_foreign_partner.get("id", "")), []).duplicate(true)
+    _set_foreign_status_for_plan()
+    _resource_lists_cache_valid = false
+    _clear_selection()
+    var rebuilt_lists := _refresh()
+    _update_foreign_route_plan_panel()
+    _center_window()
+    if not rebuilt_lists:
+        refresh_storage()
+
+
+func _on_foreign_partner_selected(index: int) -> void:
+    _foreign_status_message = ""
+    _activate_foreign_partner(index)
+
+
+# The dropdown entry of a partner: the name and the round trip of the voyage, so the player
+# sees the time the route will take before creating it.
+func _foreign_partner_item_text(partner: Dictionary) -> String:
+    var minutes := float(partner.get("voyage_minutes", 0.0))
+    return tr("%s — voyage %s") % [str(partner.get("name", "")),
+            _format_voyage_time(minutes)]
+
+
+func _format_voyage_time(minutes: float) -> String:
+    var total := maxi(0, int(round(minutes * 60.0)))
+    var mins := int(total / 60.0)
+    var secs := total % 60
+    if secs == 0:
+        return tr("%d min") % mins
+    return tr("%d min %d sec") % [mins, secs]
+
+
+func on_foreign_route_result(result: Dictionary) -> void:
+    if bool(result.get("ok", false)):
+        _foreign_route_plan.clear()
+        _save_foreign_route_plan()
+        _foreign_status_message = tr("Departure confirmed")
+        _clear_selection()
+    else:
+        _foreign_status_message = str(result.get("message", ""))
+    status_label.text = _foreign_status_message
+    status_label.visible = not _foreign_status_message.is_empty()
+    _update_foreign_route_plan_panel()
+
+
+func _on_foreign_locale_changed(_locale: String) -> void:
+    if not _foreign_mode or _map == null or not is_instance_valid(_map) \
+            or not _map.has_method("get_foreign_partner_options"):
+        return
+    if _route_plan_title_label != null and is_instance_valid(_route_plan_title_label):
+        _route_plan_title_label.text = tr("Route plan")
+    if _route_plan_empty_label != null and is_instance_valid(_route_plan_empty_label):
+        _route_plan_empty_label.text = tr("Select goods to add them to the route plan.")
+    if _departure_button != null and is_instance_valid(_departure_button):
+        _departure_button.text = tr("Confirm departure")
+        _departure_button.tooltip_text = tr("Confirm the route plan and send the vessel")
+    var selected_id := str(_foreign_partner.get("id", ""))
+    _foreign_partners = _map.get_foreign_partner_options()
+    _foreign_partner_option.clear()
+    var selected_index := 0
+    for index in range(_foreign_partners.size()):
+        var partner: Dictionary = _foreign_partners[index]
+        _foreign_partner_option.add_item(_foreign_partner_item_text(partner), index)
+        if str(partner.get("id", "")) == selected_id:
+            selected_index = index
+    if not _foreign_partners.is_empty():
+        _activate_foreign_partner(selected_index)
+
 # Updates trade availability and route-capacity warnings while the window is open
 # (for example, when a road, road upgrade, harbor, or Compass finishes).
 func refresh_trade_route(trade_available: bool) -> void:
-    if _town == null:
+    if _foreign_mode or _town == null:
         return
     if _trade_available != trade_available:
         _trade_available = trade_available
@@ -450,11 +788,14 @@ func _refresh() -> bool:
     if _town == null:
         return false
     _hide_group_tooltip()
-    title_label.text = str(_town.get("name", tr("Town")))
+    title_label.text = tr("Foreign trade") if _foreign_mode else str(_town.get("name", tr("Town")))
+    buy_header_label.text = tr("Buy from the partner") if _foreign_mode else tr("Buying")
+    sell_header_label.text = tr("Sell to the partner") if _foreign_mode else tr("Selling")
     _update_treasury_label()
     if status_label:
-        # The trade status — an empty row when trade is available.
-        if _trade_available:
+        if _foreign_mode:
+            status_label.text = _foreign_status_message
+        elif _trade_available:
             status_label.text = ""
         elif CityData.is_tech_unlocked("compass"):
             status_label.text = tr("Trade unavailable: there is no road or sea harbor route from the city to this town")
@@ -479,10 +820,12 @@ func _refresh() -> bool:
         _row_nodes.clear()
         _buy_rows.clear()
         _price_labels.clear()
-        _fill_resource_list(buy_list, buy_pool, tr("The town buys nothing"),
-                SIDE_BUY, false)
-        _fill_resource_list(sell_list, sell_pool,
-                tr("No resources in the influence ring"), SIDE_SELL, true)
+        var buy_empty_text := tr("The partner sells nothing") if _foreign_mode \
+                else tr("The town buys nothing")
+        var sell_empty_text := tr("The partner buys nothing") if _foreign_mode \
+                else tr("No resources in the influence ring")
+        _fill_resource_list(buy_list, buy_pool, buy_empty_text, SIDE_BUY, false)
+        _fill_resource_list(sell_list, sell_pool, sell_empty_text, SIDE_SELL, true)
         _cached_town_id = town_id
         _cached_buy_pool = buy_pool.duplicate()
         _cached_sell_pool = sell_pool.duplicate()
@@ -531,6 +874,8 @@ func _on_buy_city_updated() -> void:
     if CityData.resource_display_due(_buy_display_epoch):
         _buy_display_epoch = CityData.resource_display_epoch
         refresh_buy_stock_labels()
+        if _foreign_mode:
+            refresh_storage()
 
 # Refreshes ONLY the quantity and quality markers of the purchase rows — the stock
 # of the city warehouse for each buy row. It is called with the resource display
@@ -593,12 +938,14 @@ func refresh_storage():
     # The total of an open order is the amount times the price of a unit, so it has to
     # follow the price as well — otherwise the sum would go stale under the player.
     if _trade_panel != null and is_instance_valid(_trade_panel):
-        # The tick moved the warehouse: a town that sold goods of its own (or backed a
-        # standing contract) may have dropped below the number sitting in the field. The
-        # amount is clamped here as well, so an order assembled after the tick cannot ask
-        # for more than the town has, no matter how long the panel has been open.
+        # A sale amount follows the stock available from the current trading side, so a
+        # plan cannot keep more units than the warehouse can supply.
         _commit_amount_clamp()
         _update_total_label(_current_amount())
+    if _foreign_mode:
+        if not _foreign_route_plan.is_empty():
+            _set_foreign_status_for_plan()
+        _update_foreign_route_plan_summary()
 
 # The units of a good that the town has on the stock. The rows are keyed by the
 # display name (two different ids are sometimes called the same, see
@@ -618,15 +965,27 @@ func _rebuild_sell_stock_cache() -> void:
     _sell_quality_by_name.clear()
     if _town == null:
         return
-    var storage: Dictionary = _town.get("storage", {})
+    var storage: Dictionary = CityData.city_storage if _foreign_mode else _town.get("storage", {})
     for pid in storage:
         var product_id := str(pid)
         var display_name := _get_resource_display_name(product_id)
         _sell_stock_by_name[display_name] = int(
                 _sell_stock_by_name.get(display_name, 0)) + int(storage[pid])
-        if not _sell_quality_by_name.has(display_name):
+        if not _foreign_mode and not _sell_quality_by_name.has(display_name):
             _sell_quality_by_name[display_name] = TownManager.get_town_goods_quality(
                     _town, product_id)
+    if _foreign_mode:
+        # The partner holds one quality level of every good of both pools (the same level its
+        # prices are settled at), so every row of either column carries its stars.
+        var quality: Dictionary = _town.get("quality", {})
+        for pid in quality:
+            var product_id := str(pid)
+            var display_name := _get_resource_display_name(product_id)
+            if _sell_quality_by_name.has(display_name):
+                continue
+            var quality_id := _town_quality_of(product_id)
+            _sell_quality_by_name[display_name] = quality_id if not quality_id.is_empty() \
+                    else TownEconomy.DEFAULT_QUALITY
 
 # Whether the trade with the current town is available at all: there must be a road
 # from the city to it (town_manager.is_trade_available). The WINDOW opens either way —
@@ -655,6 +1014,16 @@ func _can_trade() -> bool:
 # of the city raises the price of the purchase column, one that makes a purchase cheaper lowers
 # the price of the sale column. The row shows the number the deal will be settled at.
 func _unit_price(resource_id: String, side: String) -> int:
+    if _foreign_mode:
+        if _map == null or not is_instance_valid(_map):
+            return 0
+        if side == SIDE_SELL and _map.has_method("get_foreign_partner_buy_price"):
+            return int(round(_map.get_foreign_partner_buy_price(
+                    str(_foreign_partner.get("id", "")), resource_id)))
+        if side == SIDE_BUY and _map.has_method("get_foreign_partner_sell_price"):
+            return int(round(_map.get_foreign_partner_sell_price(
+                    str(_foreign_partner.get("id", "")), resource_id)))
+        return 0
     var price: float
     if _is_group_id(resource_id):
         price = float(TownEconomy.get_group_price(resource_id))
@@ -700,6 +1069,8 @@ func _town_quality_of(resource_id: String) -> String:
 # Paints the stars of a row in the colour of their level and writes the text.
 # The stars are the WHOLE story of the quality of a town row: there is no breakdown
 # and no percentages, because a town never holds mixed quality (see town_economy).
+# A foreign partner works the same way: it holds one level of every good of both pools,
+# so its rows carry its stars instead of the city-warehouse breakdown marker.
 # The colour comes from data/qualities.json, the same palette the city uses.
 #
 # The stars carry a small tooltip with the name of the level: a row of a town has no
@@ -775,7 +1146,8 @@ func _on_buy_quality_exit() -> void:
 func _update_treasury_label() -> void:
     if treasury_label == null or _town == null:
         return
-    treasury_label.text = tr("Treasury: %s") % UiHelpers.money(str(int(_town.get("treasury", 0))))
+    var treasury := CityData.treasury if _foreign_mode else int(_town.get("treasury", 0))
+    treasury_label.text = tr("Treasury: %s") % UiHelpers.money(str(treasury))
 
 # Connected to TownManager.town_treasury_changed. Only the treasury label is
 # updated: rebuilding the resource lists on every deal would reset their scrolling.
@@ -955,25 +1327,31 @@ func _build_resource_row(resource_id: String, display_name: String,
     # right after the price. A GROUP has no single quality — nothing is shown.
     # Quantity is written only when the warehouse actually holds the goods
     # (never "0 units"). The quality star opens the breakdown tooltip on hover.
+    # In the foreign window the column holds the goods the partner SELLS: the city warehouse
+    # says nothing about them, so the row carries the partner's quality stars and no quantity.
     var buy_quality_label: Label = null
     if side == SIDE_BUY and not _is_group_id(resource_id):
         buy_quality_label = Label.new()
         buy_quality_label.name = "BuyQualityLabel"
         buy_quality_label.mouse_filter = Control.MOUSE_FILTER_STOP
-        _apply_buy_row_quality(buy_quality_label, resource_id)
-        buy_quality_label.mouse_entered.connect(_on_buy_quality_hover.bind(resource_id))
-        buy_quality_label.mouse_exited.connect(_on_buy_quality_exit)
+        if _foreign_mode:
+            _apply_row_quality(buy_quality_label, display_name)
+        else:
+            _apply_buy_row_quality(buy_quality_label, resource_id)
+            buy_quality_label.mouse_entered.connect(_on_buy_quality_hover.bind(resource_id))
+            buy_quality_label.mouse_exited.connect(_on_buy_quality_exit)
         content.add_child(buy_quality_label)
-        _buy_quality_labels[row_key] = {"label": buy_quality_label, "id": resource_id}
+        if not _foreign_mode:
+            _buy_quality_labels[row_key] = {"label": buy_quality_label, "id": resource_id}
 
-        var buy_quantity_label = Label.new()
-        buy_quantity_label.name = "BuyQuantityLabel"
-        buy_quantity_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-        buy_quantity_label.modulate = UI_THEME.color("text_secondary")
-        buy_quantity_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        _apply_buy_row_quantity(buy_quantity_label, resource_id)
-        content.add_child(buy_quantity_label)
-        _buy_quantity_labels[row_key] = {"label": buy_quantity_label, "id": resource_id}
+            var buy_quantity_label = Label.new()
+            buy_quantity_label.name = "BuyQuantityLabel"
+            buy_quantity_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+            buy_quantity_label.modulate = UI_THEME.color("text_secondary")
+            buy_quantity_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+            _apply_buy_row_quantity(buy_quantity_label, resource_id)
+            content.add_child(buy_quantity_label)
+            _buy_quantity_labels[row_key] = {"label": buy_quantity_label, "id": resource_id}
 
     # No road — no trade: the row stays on the screen as information, but it is dimmed
     # and not wired at all, so it neither highlights nor opens the trade panel. The
@@ -998,12 +1376,11 @@ func _build_resource_row(resource_id: String, display_name: String,
         _buy_rows[row_key] = {"row": row, "id": resource_id}
     return row
 
-# Whether the row can be traded from right now. The trade must exist at all (see _can_trade),
-# and the goods must be there to trade: the sale column is capped by the town's own stock, while
-# the purchase column needs the goods in the warehouse of the city — the town buys what the city
-# can deliver, and a row of a good the warehouse does not hold is an entry of the pool, not an
-# offer.
+# A local purchase needs city stock, while a foreign sale needs city stock; the opposing sides
+# can be offered without checking the player's warehouse. Local trade also needs a road.
 func _row_tradable(side: String, resource_id: String) -> bool:
+    if _foreign_mode:
+        return side != SIDE_SELL or CityData.get_storage_amount(resource_id) > 0
     if not _can_trade():
         return false
     return _has_city_stock(resource_id) if side == SIDE_BUY else true
@@ -1034,13 +1411,8 @@ func _set_row_active(row: Control, active: bool) -> void:
 func _is_row_active(row: Control) -> bool:
     return bool(row.get_meta(META_ROW_ACTIVE, true))
 
-# Re-reads the tradability of the purchase rows against the warehouse of the city. The window is
-# refreshed on every town tick (see refresh_storage), while the city keeps producing: a row of a
-# good that has just appeared in the warehouse must become tradable without the player closing
-# and reopening the window, and a row whose goods have run out must stop pretending otherwise.
-#
-# The selection follows: a trade panel left open over a good the city can no longer deliver has
-# nothing to trade, so it is put away with the row.
+# Re-reads stock-gated rows as the city warehouse changes: local purchases and foreign sales.
+# Newly available goods become selectable, and a selected sale row is closed when its stock runs out.
 func _refresh_row_gates() -> void:
     for key in _buy_rows:
         var entry: Dictionary = _buy_rows[key]
@@ -1053,6 +1425,18 @@ func _refresh_row_gates() -> void:
         _set_row_active(row, active)
         if not active and str(key) == _selected_key:
             _clear_selection()
+    if _foreign_mode:
+        for key in _row_nodes:
+            var row: Control = _row_nodes[key]
+            if not str(key).begins_with("sell:") or not is_instance_valid(row):
+                continue
+            var product_id := str(key).trim_prefix("sell:")
+            var active := _row_tradable(SIDE_SELL, product_id)
+            if active == _is_row_active(row):
+                continue
+            _set_row_active(row, active)
+            if not active and str(key) == _selected_key:
+                _clear_selection()
 
 # The name of a row. A single good is a plain label. A GROUP is a reference: the name
 # carries the standard dashed underline of a group, and hovering it shows the standard
@@ -1255,6 +1639,7 @@ func _free_trade_panel() -> void:
     _trade_panel = null
     _amount_edit = null
     _permanent_check = null
+    _permanent_row = null
     _warning_badge = null
     _confirm_button = null
     _total_label = null
@@ -1413,9 +1798,9 @@ func _build_trade_panel() -> PanelContainer:
     # AND over the caption, so the box is left textless (it carries the tooltip) and
     # the caption becomes a Label of its own. The caption stays clickable — a click on
     # the word toggles the box as well — but it deliberately carries no tooltip.
-    var permanent_row := HBoxContainer.new()
-    permanent_row.add_theme_constant_override("separation", 4)
-    permanent_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _permanent_row = HBoxContainer.new()
+    _permanent_row.add_theme_constant_override("separation", 4)
+    _permanent_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
     _permanent_check = CheckBox.new()
     _permanent_check.name = "PermanentCheck"
     _permanent_check.text = ""
@@ -1423,7 +1808,7 @@ func _build_trade_panel() -> PanelContainer:
     _style_check_box(_permanent_check)
     _permanent_check.button_pressed = _panel_permanent
     _permanent_check.toggled.connect(_on_permanent_toggled)
-    permanent_row.add_child(_permanent_check)
+    _permanent_row.add_child(_permanent_check)
 
     var permanent_label := Label.new()
     permanent_label.name = "PermanentLabel"
@@ -1432,9 +1817,10 @@ func _build_trade_panel() -> PanelContainer:
     permanent_label.mouse_filter = Control.MOUSE_FILTER_STOP
     permanent_label.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
     permanent_label.gui_input.connect(_on_permanent_label_input)
-    permanent_row.add_child(permanent_label)
+    _permanent_row.add_child(permanent_label)
+    _permanent_row.visible = not _foreign_mode
 
-    vbox.add_child(permanent_row)
+    vbox.add_child(_permanent_row)
 
     # Confirm / dismiss / deal cancellation: square icon-only buttons, right-aligned. The free space left of
     # them is taken by the total of the order — the label expands, which is what pushes
@@ -1600,6 +1986,9 @@ func _on_permanent_toggled(pressed: bool) -> void:
 func _update_cancel_deal_button() -> void:
     if _cancel_deal_button == null or not is_instance_valid(_cancel_deal_button):
         return
+    if _foreign_mode:
+        _cancel_deal_button.visible = false
+        return
     var permanent := _permanent_check != null and is_instance_valid(_permanent_check) \
             and _permanent_check.button_pressed
     var has_deal := not _selected_contract.is_empty() if permanent \
@@ -1614,6 +2003,9 @@ func _update_cancel_deal_button() -> void:
 # hint must not promise an update.
 func _update_confirm_tooltip() -> void:
     if _confirm_button == null or not is_instance_valid(_confirm_button):
+        return
+    if _foreign_mode:
+        _confirm_button.tooltip_text = tr("Add to route plan")
         return
     var permanent := _permanent_check != null and is_instance_valid(_permanent_check) \
             and _permanent_check.button_pressed
@@ -1655,24 +2047,23 @@ func _add_amount(delta: int) -> void:
         return
     _set_amount(maxi(1, _clamp_to_stock(current + delta)))
 
-# The largest amount the open panel may order: what the town actually holds, or 0 when the
-# amount is unbounded (the city selling to the town — the panel does not track the storage
-# of the city).
-#
-# Buying from a town (the sale column) is limited by its stock: the manager refuses more
-# than that (see town_trade_manager._buy_once), so the field must not offer the surplus in
-# the first place. The ceiling is the stock of the SPECIFIC id behind the row and not the
-# summed number the row shows, because that sum can cover several ids that share a display
-# name while the manager checks one id only.
+# A sale is capped by the seller's stock: town storage for a local deal and city storage for a
+# foreign route. Purchases are not capped here because their seller's stock is outside this view.
+# The ceiling is for the specific product id behind the row, matching the storage check at dispatch.
 func _max_order_amount() -> int:
+    if _foreign_mode:
+        if _selected_side == SIDE_SELL and not _selected_id.is_empty():
+            return CityData.get_storage_amount(_selected_id)
+        return 0
     if _town == null or _selected_side != SIDE_SELL or _selected_id.is_empty():
         return 0
     return maxi(int(_town.get("storage", {}).get(_selected_id, 0)), 1)
 
-# Brings an amount down to the stock of the town when the amount is bounded. It is the one
-# place the ceiling is applied, so the "+" button, the amount typed by hand and the order
-# itself cannot disagree about how much the town has.
+# Brings a sale amount down to the stock available from its seller. A foreign city sale has a
+# hard zero ceiling too; zero must not be mistaken for an unbounded order.
 func _clamp_to_stock(amount: int) -> int:
+    if _foreign_mode and _selected_side == SIDE_SELL:
+        return mini(maxi(amount, 0), CityData.get_storage_amount(_selected_id))
     var limit := _max_order_amount()
     if limit <= 0:
         return amount
@@ -1774,10 +2165,20 @@ func _update_total_label(amount: int) -> void:
     if _total_label == null or not is_instance_valid(_total_label):
         return
     var total := amount * _selected_unit_price()
+    if _foreign_mode and _map != null and is_instance_valid(_map):
+        if _selected_side == SIDE_SELL and _map.has_method("get_foreign_partner_buy_price"):
+            total = int(round(amount * _map.get_foreign_partner_buy_price(
+                    str(_foreign_partner.get("id", "")), _selected_id)))
+        elif _selected_side == SIDE_BUY and _map.has_method("get_foreign_partner_sell_price"):
+            total = int(round(amount * _map.get_foreign_partner_sell_price(
+                    str(_foreign_partner.get("id", "")), _selected_id)))
     var permanent := _permanent_check != null and is_instance_valid(_permanent_check) \
             and _permanent_check.button_pressed
     var total_text := UiHelpers.money_rate(str(total)) if permanent else UiHelpers.money(str(total))
-    if _selected_side == SIDE_SELL:
+    var is_expense := _selected_side == SIDE_SELL
+    if _foreign_mode:
+        is_expense = _selected_side == SIDE_BUY
+    if is_expense:
         _total_label.text = tr("Cost: %s") % total_text
         _total_label.add_theme_color_override("default_color", color_expense())
     else:
@@ -1789,6 +2190,9 @@ func _update_total_label(amount: int) -> void:
 # delivery_manager.gd), but the player must know the road is the bottleneck.
 func _update_warning_badge(amount: int) -> void:
     if _warning_badge == null or not is_instance_valid(_warning_badge):
+        return
+    if _foreign_mode:
+        _warning_badge.visible = false
         return
     var capacity := _route_capacity()
     var over := _exceeds_capacity(amount, capacity)
@@ -1829,6 +2233,9 @@ func _format_speed(value: float) -> String:
 func _update_deal_status_label() -> void:
     if _deal_status_label == null or not is_instance_valid(_deal_status_label):
         return
+    if _foreign_mode:
+        _deal_status_label.visible = false
+        return
     var permanent := _permanent_check != null and is_instance_valid(_permanent_check) \
             and _permanent_check.button_pressed
     var deal: Dictionary = _selected_contract if permanent else _selected_delivery
@@ -1856,7 +2263,8 @@ func _update_deal_status_label() -> void:
 #
 # An order that BECOMES a standing contract turns the panel into an edit of it by itself:
 # the manager announces the change (contracts_changed) and the window re-reads the contract
-# of the selected good (see on_contracts_changed).
+# of the selected good (see on_contracts_changed). In foreign mode this action stages one
+# route line; only the separate departure confirmation submits the complete plan.
 func _on_confirm_pressed() -> void:
     var amount := _clamp_to_stock(_current_amount())
     if amount <= 0:
@@ -1864,6 +2272,32 @@ func _on_confirm_pressed() -> void:
     # The field is brought in line with the order as well: the stock may have moved between
     # the typing and the click, and the number on the screen must be the number that is sent.
     _set_amount(amount)
+    if _foreign_mode:
+        var direction := "sell" if _selected_side == SIDE_SELL else "buy"
+        for line in _foreign_route_plan:
+            if str(line.get("product_id", "")) != _selected_id:
+                continue
+            if str(line.get("direction", "")) != direction:
+                _foreign_status_message = tr("That good is already in the plan in the other direction.")
+                status_label.text = _foreign_status_message
+                status_label.visible = true
+                return
+            line["amount"] = amount
+            _save_foreign_route_plan()
+            _set_foreign_status_for_plan()
+            _clear_selection()
+            _update_foreign_route_plan_panel()
+            return
+        _foreign_route_plan.append({
+            "product_id": _selected_id,
+            "direction": direction,
+            "amount": amount,
+        })
+        _save_foreign_route_plan()
+        _set_foreign_status_for_plan()
+        _clear_selection()
+        _update_foreign_route_plan_panel()
+        return
     _last_order = {
         "town_id": str(_town.get("id", "")),
         "town_name": str(_town.get("name", "")),
@@ -2098,6 +2532,11 @@ func close_town():
     _hide_group_tooltip()
     _clear_selection()
     _town = null
+    _foreign_mode = false
+    _foreign_partner = {}
+    _foreign_partners = []
+    _foreign_status_message = ""
+    _foreign_partner_option.hide()
     has_town = false
     hide()
     emit_signal("closed")

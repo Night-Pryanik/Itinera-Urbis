@@ -379,6 +379,10 @@ func _collect_data(main_map: Node) -> Dictionary:
         "building_construction": CityData.building_construction,
         "rivers": main_map.river_manager.serialize_rivers(),
         "towns": main_map.town_manager.serialize_towns(),
+        # The foreign partners (see foreign_partner_manager.gd): their pools and voyage times.
+        "foreign_partners": main_map.foreign_partner_manager.serialize(),
+        # The routes to the partners and the reputation (see foreign_trade_manager.gd).
+        "foreign_trade": main_map.foreign_trade_manager.serialize(),
         # The cargo on the road and in the shipping queues (see delivery_manager.gd).
         # The flow and the delay are not saved: they belong to the road and are
         # recomputed from the restored network, so a save never freezes a stale route.

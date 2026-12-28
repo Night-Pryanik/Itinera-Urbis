@@ -1,0 +1,451 @@
+# Test of the foreign routes in the "Distant trade partners" section (see
+# scripts/external_trade_tab.gd):
+#   godot --headless --path . --script res://tests/test_foreign_routes_ui.gd
+#
+# The live scene MainMap / CityUI is built, and the column is fed by a stub map with synthetic
+# routes. Checks:
+#
+#   1. Route capacity appears after its technology is unlocked and counts free slots; the
+#      section of the distant partners and its action live in their own section.
+#   2. A voyage on its way is updated IN PLACE: its row is not rebuilt as progress changes.
+#   3. The list signature does not depend on voyage progress or time remaining.
+#   4. A structural change rebuilds the row: a voyage that is ready has no bar.
+#   5. The row shows the cargo of the route, and the routes stay out of the "Trade deals" list.
+#   6. The new-route action opens the shared trade window in foreign-partner mode.
+#   7. The shared window uses route-specific confirmation and follows localization.
+#   8. A confirmed departure and the close button return to the city interface on the Distant
+#      trade partners section; a window opened outside the city closes back to the map.
+extends SceneTree
+
+const WATCHDOG = preload("res://tests/watchdog.gd")
+
+# A stub of the map: the column reads its routes through get_foreign_routes and nothing else
+# that matters here.
+class RouteMap extends Node:
+    var routes: Array = []
+    var capacity := 3
+    func get_town_contracts() -> Array:
+        return []
+    func get_town_deliveries() -> Array:
+        return []
+    func get_foreign_routes() -> Array:
+        return routes
+    func get_foreign_route_capacity() -> int:
+        return capacity
+    func get_foreign_partner_options() -> Array:
+        return []
+    func remove_foreign_route(_route_id: String) -> void:
+        pass
+
+var _failed := false
+
+
+func _initialize() -> void:
+    WATCHDOG.arm(self)
+    _run()
+
+
+func check(cond: bool, msg: String) -> void:
+    if not cond:
+        print("ASSERT FAILED: ", msg)
+        _failed = true
+
+
+func _route(route_id: String, state: String, progress: float, remaining: float) -> Dictionary:
+    return {
+        "kind": "route",
+        "id": route_id,
+        "name": "Testpartner",
+        "type": "route",
+        "price": 0,
+        "state": state,
+        "progress": progress,
+        "remaining": remaining,
+        "retiring": false,
+        "summary": "wheat ×10",
+    }
+
+
+func _run() -> void:
+    var main_map = load("res://scenes/MainMap.tscn").instantiate()
+    get_root().add_child(main_map)
+    var game_data = get_root().get_node("GameData")
+    var city_data = get_root().get_node("CityData")
+    await process_frame
+    await process_frame
+    var city_ui = main_map.get_node_or_null("CityUI")
+    check(city_ui != null, "CityUI is built inside MainMap")
+    if city_ui == null:
+        _finish()
+        return
+    var tab = city_ui.external_trade_tab
+    var stub := RouteMap.new()
+    get_root().add_child(stub)
+    tab.set_map(stub)
+
+    # ---- 1. Route capacity is shown only after the technology is unlocked ----
+    var distant_button: Button = tab._button_of(tab.section_buttons, tab.SECTION_DISTANT)
+    check(distant_button != null, "the column has the button of the distant trade partners")
+    check(not distant_button.visible,
+            "the distant trade partners are hidden before Foreign Trade is researched")
+    check(not tab.route_capacity_label.visible,
+            "route capacity is hidden before Foreign Trade is researched")
+    check(tab.route_capacity_label.get_parent() == tab.distant_section,
+            "the route capacity belongs to the distant trade partners section")
+    check(tab._route_button == null or tab._route_button.get_parent() == tab.distant_section,
+            "the new-route button belongs to the distant trade partners section")
+    city_data.unlocked_technologies.append("long_distance_trade")
+    stub.routes = [_route("r1", "ready", 0.0, 0.0), _route("r2", "ready", 0.0, 0.0)]
+    tab.update_values()
+    check(distant_button.visible,
+            "the distant trade partners appear after Foreign Trade is researched")
+    check(tab.route_capacity_label.visible,
+            "route capacity appears after Foreign Trade is researched")
+    check(tab._route_button.get_parent() == tab.distant_section,
+            "the new-route button lives in the distant trade partners section")
+    check(tab.route_capacity_label.text == "Available trade routes: 1 / 3",
+            "route capacity shows free slots out of the total capacity: "
+                    + tab.route_capacity_label.text)
+    check(not tab._route_button.disabled,
+            "the new-route button is active while a free slot exists")
+    check(tab._route_button.tooltip_text
+            == "A route to a partner beyond the map. It needs a trader on the foreign trade recipe in the market.",
+            "the active new-route button keeps its explanation: " + tab._route_button.tooltip_text)
+    stub.capacity = 0
+    stub.routes = []
+    tab.update_values()
+    check(tab._route_button.disabled
+            and tab._route_button.tooltip_text
+                    == "No trader runs a foreign route: put a trader on the foreign trade recipe.",
+            "the new-route button is disabled without a staffed market: "
+                    + tab._route_button.tooltip_text)
+    stub.capacity = 3
+    stub.routes = [_route("r1", "ready", 0.0, 0.0), _route("r2", "ready", 0.0, 0.0),
+            _route("r3", "ready", 0.0, 0.0)]
+    tab.update_values()
+    check(tab._route_button.disabled
+            and tab._route_button.tooltip_text
+                    == "No free trade route slots: recall a route or put another trader on the foreign trade recipe.",
+            "the new-route button is disabled when every slot is busy: "
+                    + tab._route_button.tooltip_text)
+    stub.capacity = 1
+    var leaving := _route("r1", "sailing", 0.2, 50.0)
+    leaving["retiring"] = true
+    stub.routes = [leaving]
+    tab.update_values()
+    check(tab._route_button.disabled
+            and tab._route_button.tooltip_text
+                    == "The trader's last route is still at sea: the next one starts after it.",
+            "the new-route button explains that a leaving route still holds the slot: "
+                    + tab._route_button.tooltip_text)
+    stub.capacity = 3
+    city_data.unlocked_technologies.erase("long_distance_trade")
+    stub.routes = []
+    tab.update_values()
+
+    # ---- 2. The voyage is updated in place ----
+    stub.routes = [_route("r1", "sailing", 0.1, 60.0)]
+    tab.refresh()
+    await process_frame
+    check(tab._route_rows.has("r1"), "the sailing route has its row")
+    var status_before = tab._route_rows["r1"]["status"]
+    var bar_before = tab._route_rows["r1"]["bar"]
+    var cargo_before = tab._route_rows["r1"].get("cargo", null)
+    check(bar_before != null, "a sailing route has a progress bar")
+    check(cargo_before != null and cargo_before.visible
+            and cargo_before.text == "wheat ×10",
+            "the route row shows the cargo the vessel carries: %s"
+                    % (cargo_before.text if cargo_before != null else "<no label>"))
+    check(cargo_before != null and cargo_before.get_parent().get_parent() == tab.distant_list,
+            "the route row lives in the list of the distant trade partners")
+    check(tab._collect_deals().is_empty(),
+            "the foreign routes are not mixed into the list of the trade deals")
+
+    stub.routes = [_route("r1", "sailing", 0.5, 30.0)]
+    tab.update_values()
+    await process_frame
+    check(is_same(tab._route_rows["r1"]["status"], status_before),
+            "the status label of the voyage is the same node after the progress changed")
+    check(is_same(tab._route_rows["r1"]["bar"], bar_before),
+            "the progress bar of the voyage is the same node after the progress changed")
+    check(absf(float(bar_before.value) - 50.0) < 0.01,
+            "the bar follows the progress: %s" % str(bar_before.value))
+    check(status_before.text == tab._route_status_text(_route("r1", "sailing", 0.5, 30.0)),
+            "the status follows the time left: %s" % status_before.text)
+    check(tab._route_status_text(_route("r1", "sailing", 0.5, 338.95)) == "At sea, 339 sec left",
+            "the remaining time is shown in whole seconds: %s"
+                    % tab._route_status_text(_route("r1", "sailing", 0.5, 338.95)))
+
+    # ---- 3. The signature ignores the progress and the time left ----
+    var sig_a: String = tab._routes_signature_of([_route("r1", "sailing", 0.1, 60.0)])
+    var sig_b: String = tab._routes_signature_of([_route("r1", "sailing", 0.9, 5.0)])
+    check(sig_a == sig_b, "the progress of a voyage is not in the signature of the routes list")
+    var changed_cargo := _route("r1", "sailing", 0.1, 60.0)
+    changed_cargo["summary"] = "wheat ×5"
+    check(tab._routes_signature_of([changed_cargo]) != sig_a,
+            "the cargo of a route is in the signature of the routes list")
+
+    # ---- 4. A change of the structure rebuilds the row ----
+    var sig_ready: String = tab._routes_signature_of([_route("r1", "ready", 0.0, 0.0)])
+    check(sig_ready != sig_a, "a voyage that is ready is a change of the list")
+    stub.routes = [_route("r1", "ready", 0.0, 0.0)]
+    tab.update_values()
+    await process_frame
+    check(tab._route_rows.has("r1") and tab._route_rows["r1"]["bar"] == null,
+            "a ready route has no progress bar after the rebuild")
+    check(tab._route_rows["r1"]["cargo"].text == "wheat ×10",
+            "a route in port still shows the cargo it will carry")
+    stub.routes = []
+    tab.update_values()
+    await process_frame
+    check(not tab._route_rows.has("r1"), "a route that is gone has no row")
+    var distant_list: Node = tab.distant_list
+    check(distant_list.get_child_count() == 1 and distant_list.get_child(0) is Label,
+            "with no routes the distant trade partners section shows the empty state")
+
+    # ---- 5. The route action opens the shared trade window ----
+    tab._ensure_route_button()
+    var route_request_state := {"requested": false}
+    tab.foreign_route_requested.connect(func(): route_request_state["requested"] = true)
+    tab._route_button.emit_signal("pressed")
+    await process_frame
+    check(bool(route_request_state["requested"]),
+            "the new-route button requests the shared trade window")
+    var town_ui = main_map.town_ui
+    check(town_ui.visible and town_ui._foreign_mode,
+            "the route action opens TownUI in foreign-partner mode")
+    check(town_ui._foreign_partner_option.item_count == main_map.get_foreign_partner_options().size(),
+            "the shared trade window lets the player choose a remote partner")
+    check(town_ui._foreign_partner_option.item_count > 0,
+            "the shared trade window has remote partners available")
+    var columns_rect: Rect2 = town_ui.columns_hbox.get_global_rect()
+    var plan_panel_rect: Rect2 = town_ui._route_plan_panel.get_global_rect()
+    check(columns_rect.end.y <= plan_panel_rect.position.y,
+            "the route-plan panel does not overlap the partner goods columns")
+    if town_ui._foreign_partner_option.item_count > 0:
+        var partner: Dictionary = town_ui._foreign_partner
+        check(town_ui._foreign_partner_option.get_item_text(0)
+                == "%s — voyage %s" % [str(partner.get("name", "")),
+                        town_ui._format_voyage_time(float(partner.get("voyage_minutes", 0.0)))],
+                "the partner dropdown shows the voyage time before the route is created: "
+                        + town_ui._foreign_partner_option.get_item_text(0))
+        check(town_ui._format_voyage_time(7.3) == "7 min 18 sec"
+                and town_ui._format_voyage_time(5.0) == "5 min",
+                "the voyage time is shown in minutes and whole seconds")
+        if town_ui._foreign_partner_option.item_count > 1:
+            var second_partner: Dictionary = town_ui._foreign_partners[1]
+            check(town_ui._foreign_partner_option.get_item_text(1)
+                    == "%s — voyage %s" % [str(second_partner.get("name", "")),
+                            town_ui._format_voyage_time(
+                                    float(second_partner.get("voyage_minutes", 0.0)))],
+                    "every partner entry carries its own voyage time")
+            town_ui._on_foreign_partner_selected(1)
+            check(town_ui._foreign_partner_option.selected == 1
+                    and str(town_ui._foreign_partner.get("id", ""))
+                            == str(second_partner.get("id", "")),
+                    "choosing another partner selects its entry with its voyage time")
+            town_ui._on_foreign_partner_selected(0)
+        # Every row of both columns carries the stars of the partner's quality level: the same
+        # level its prices are settled at. The buy column used to show the city-warehouse
+        # breakdown marker instead, which was empty for goods the city did not hold.
+        var partner_quality: Dictionary = partner.get("quality", {})
+        check(not partner_quality.is_empty(),
+                "the partner options carry the quality level of every traded good")
+        var options: Array = main_map.get_foreign_partner_options()
+        check(not options.is_empty()
+                and options[0].get("quality", {}) == partner_quality,
+                "get_foreign_partner_options passes the partner quality through")
+        # The rows are keyed by display name too (two ids can share a name), so the check walks
+        # the rows the player actually sees.
+        var default_quality: String = load("res://scripts/town_economy.gd").DEFAULT_QUALITY
+        var buy_quality_checked := 0
+        for raw_key in town_ui._row_nodes:
+            var row_key := str(raw_key)
+            if not row_key.begins_with("buy:"):
+                continue
+            var product_id := row_key.trim_prefix("buy:")
+            if town_ui._is_group_id(product_id):
+                continue
+            var row: Control = town_ui._row_nodes[row_key]
+            var label: Label = row.find_child("BuyQualityLabel", true, false) \
+                    if row != null and is_instance_valid(row) else null
+            check(label != null, "the buy row of %s has a quality label" % product_id)
+            if label == null:
+                continue
+            var quality_id := str(partner_quality.get(product_id, default_quality))
+            check(label.visible and label.text == game_data.get_quality_stars(quality_id)
+                    and label.tooltip_text
+                            == "Quality: " + game_data.get_quality_name(quality_id),
+                    "the buy row of %s shows the partner's quality stars: %s / %s"
+                            % [product_id, label.text, label.tooltip_text])
+            var breakdown_hover := false
+            for connection in label.mouse_entered.get_connections():
+                if str(connection.get("callable", Callable()).get_method()) \
+                        == "_on_buy_quality_hover":
+                    breakdown_hover = true
+            check(not breakdown_hover,
+                    "the buy stars of %s carry no city-warehouse breakdown hover" % product_id)
+            buy_quality_checked += 1
+        check(buy_quality_checked > 0, "at least one partner good was checked in the buy column")
+        var quality_by_name: Dictionary = {}
+        for raw_id in partner_quality:
+            var product_id := str(raw_id)
+            var display_name := str(game_data.get_product_name(product_id))
+            if not quality_by_name.has(display_name):
+                quality_by_name[display_name] = str(partner_quality[raw_id])
+        var sell_quality_checked := 0
+        for display_name in town_ui._sell_quality_labels:
+            var label: Label = town_ui._sell_quality_labels[display_name]
+            if label == null or not is_instance_valid(label):
+                continue
+            var quality_id := str(quality_by_name.get(str(display_name), default_quality))
+            check(label.visible and label.text == game_data.get_quality_stars(quality_id)
+                    and label.tooltip_text
+                            == "Quality: " + game_data.get_quality_name(quality_id),
+                    "the sell row of %s shows the partner's quality stars: %s / %s"
+                            % [str(display_name), label.text, label.tooltip_text])
+            sell_quality_checked += 1
+        check(sell_quality_checked > 0, "at least one partner good was checked in the sell column")
+        var candidates: Array = []
+        var partner_sells: Array = partner.get("sell_pool", [])
+        var partner_buys: Array = partner.get("buy_pool", [])
+        if not partner_buys.is_empty():
+            var unavailable_id := str(partner_buys[0])
+            var prior_stock: int = city_data.get_storage_amount(unavailable_id)
+            if prior_stock > 0:
+                city_data.remove_from_storage(unavailable_id, prior_stock)
+            town_ui.refresh_storage()
+            var unavailable_row: Control = town_ui._row_nodes.get("sell:" + unavailable_id)
+            check(unavailable_row != null and not town_ui._is_row_active(unavailable_row),
+                    "a good the partner buys is unavailable when the city has no stock")
+            town_ui._toggle_selection(town_ui.SIDE_SELL, unavailable_id,
+                    game_data.get_product_name(unavailable_id))
+            check(town_ui._trade_panel == null,
+                    "an unavailable sale good cannot open the amount panel")
+            city_data.add_to_storage(unavailable_id, 20, "common")
+            town_ui.refresh_storage()
+            check(town_ui._is_row_active(unavailable_row),
+                    "a sale good becomes selectable when it enters the city warehouse")
+        if not partner_sells.is_empty():
+            candidates.append({"product_id": str(partner_sells[0]), "direction": "buy",
+                    "side": town_ui.SIDE_BUY})
+        if not partner_buys.is_empty():
+            candidates.append({"product_id": str(partner_buys[0]), "direction": "sell",
+                    "side": town_ui.SIDE_SELL})
+        for index in range(1, partner_sells.size()):
+            candidates.append({"product_id": str(partner_sells[index]), "direction": "buy",
+                    "side": town_ui.SIDE_BUY})
+        for index in range(1, partner_buys.size()):
+            candidates.append({"product_id": str(partner_buys[index]), "direction": "sell",
+                    "side": town_ui.SIDE_SELL})
+        var expected_lines: Array = []
+        var expected_product_ids := {}
+        var submission := {}
+        town_ui.foreign_route_submitted.connect(func(id: String, lines: Array):
+            submission["partner_id"] = id
+            submission["lines"] = lines.duplicate(true))
+        for candidate in candidates:
+            if expected_lines.size() >= 2:
+                break
+            var product_id := str(candidate["product_id"])
+            if expected_product_ids.has(product_id):
+                continue
+            town_ui._toggle_selection(str(candidate["side"]), product_id,
+                    game_data.get_product_name(product_id))
+            var expected_money_label := "Cost:" if str(candidate["direction"]) == "buy" \
+                    else "Income:"
+            check(str(town_ui._total_label.text).begins_with(expected_money_label),
+                    "the total is shown from the city's perspective: "
+                            + str(town_ui._total_label.text))
+            if expected_lines.is_empty():
+                check(town_ui._trade_panel != null and is_instance_valid(town_ui._trade_panel),
+                        "selecting a partner's good opens the shared amount panel")
+                check(town_ui._permanent_row != null and not town_ui._permanent_row.visible,
+                        "foreign routes omit the standing-contract option")
+                check(town_ui._confirm_button.tooltip_text == "Add to route plan",
+                        "item confirmation adds it to the route plan")
+            town_ui._confirm_button.emit_signal("pressed")
+            expected_product_ids[product_id] = true
+            expected_lines.append({"product_id": product_id,
+                    "direction": str(candidate["direction"]), "amount": 10})
+            check(submission.is_empty(),
+                    "adding a good to the plan does not send the vessel")
+            check(town_ui._foreign_route_plan.size() == expected_lines.size()
+                    and str(town_ui.status_label.text) == "Ready to sail"
+                    and town_ui._departure_button.visible,
+                    "staged goods show the departure-ready status and confirmation button")
+            check(town_ui._route_plan_panel.visible,
+                    "the separate route-plan panel is visible")
+            check(town_ui._route_capacity_label.text == "Cargo capacity: %d / %d units" \
+                            % [town_ui._foreign_route_plan_used_capacity(),
+                                    town_ui._foreign_route_capacity()],
+                    "the plan panel shows loaded units against vessel capacity")
+        # A trader's slot lets the departure go through: the confirmation closes the window and
+        # returns the player to the city interface on the Distant trade partners section.
+        city_data.unlocked_technologies.append("long_distance_trade")
+        main_map.foreign_trade_manager.set_slot_limit(1)
+        town_ui._departure_button.emit_signal("pressed")
+        var submitted_lines: Array = submission.get("lines", [])
+        var lines_match := submitted_lines.size() == expected_lines.size()
+        for index in range(mini(submitted_lines.size(), expected_lines.size())):
+            lines_match = lines_match \
+                    and str(submitted_lines[index].get("product_id", "")) \
+                            == str(expected_lines[index]["product_id"]) \
+                    and str(submitted_lines[index].get("direction", "")) \
+                            == str(expected_lines[index]["direction"])
+        check(str(submission.get("partner_id", "")) == str(partner.get("id", ""))
+                and lines_match,
+                "departure confirmation submits the partner and all planned lines")
+        check(not town_ui.visible,
+                "confirming the departure closes the partner trade window")
+        check(city_ui.visible and city_ui.active_tab == "trade",
+                "confirming the departure opens the city interface on the Trade tab")
+        check(tab.active_section == tab.SECTION_DISTANT and tab.distant_section.visible,
+                "the city opens on the Distant trade partners section")
+
+    # ---- 6. The route button follows a language change ----
+    var localization = get_root().get_node("LocalizationManager")
+    localization.set_locale("en")
+    var switched: bool = localization.set_locale("ru")
+    check(switched, "the language can be switched to ru")
+    await process_frame
+    var button_text := str(tab._route_button.text) if tab._route_button != null else "none"
+    check(button_text == "Новый внешний маршрут",
+            "the route button is in the new language: %s" % button_text)
+    localization.set_locale("en")
+    await process_frame
+    check(tab._route_button != null and tab._route_button.text == "New foreign route",
+            "the route button is back in English")
+
+    # ---- 7. Closing the partner trade window returns to the city interface ----
+    main_map.open_city_trade(tab.SECTION_DISTANT)
+    check(city_ui.visible and city_ui.active_tab == "trade"
+            and tab.active_section == tab.SECTION_DISTANT,
+            "the city opens on the Distant trade partners section")
+    main_map._on_foreign_route_requested()
+    check(not city_ui.visible and town_ui.visible and town_ui._foreign_mode,
+            "the new-route action leaves the city for the partner trade window")
+    town_ui.close_button.emit_signal("pressed")
+    check(not town_ui.visible, "the close button closes the partner trade window")
+    check(city_ui.visible and city_ui.active_tab == "trade",
+            "closing the partner window returns to the Trade tab of the city")
+    check(tab.active_section == tab.SECTION_DISTANT and tab.distant_section.visible,
+            "the city returns on the Distant trade partners section")
+
+    # A window opened outside the city closes back to the map.
+    city_ui.close_city()
+    town_ui.open_foreign_trade(main_map.get_foreign_partner_options())
+    town_ui.close_town()
+    check(not town_ui.visible and not city_ui.visible,
+            "closing a partner window opened outside the city returns to the map")
+
+    _finish()
+
+
+func _finish() -> void:
+    if _failed:
+        print("FOREIGN ROUTES UI TEST FAILED")
+        quit(1)
+    else:
+        print("FOREIGN ROUTES UI TEST OK")
+        quit(0)
