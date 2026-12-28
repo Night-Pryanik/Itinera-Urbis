@@ -669,6 +669,8 @@ func _process(delta):
     if delivery_manager != null:
         delivery_manager.advance(delta)
     # The voyages of the foreign routes advance with the arrivals (see foreign_trade_manager.gd).
+    # The slots are the staffed markets on the foreign trade recipe (CityData.get_foreign_trade_slots).
+    foreign_trade_manager.set_slot_limit(CityData.get_foreign_trade_slots())
     foreign_trade_manager.advance(delta)
 
     _simulation_tick(delta)

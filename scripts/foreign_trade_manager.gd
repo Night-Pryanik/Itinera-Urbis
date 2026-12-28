@@ -10,9 +10,10 @@
 # at the arrival. A lost voyage (a chance per voyage) loses its cargo and nothing else: the route
 # goes on by itself, and the next voyage starts at once when a slot is free.
 #
-# The number of routes that run at the same time is the slot limit: a route gets a slot from
-# a trader on the foreign market recipe (see the design document). Until the traders are
-# wired in, the limit is -1 and every route runs.
+# The number of routes that run at the same time is the slot limit: one slot per staffed
+# market on the foreign market recipe (CityData.get_foreign_trade_slots). With no slot no route
+# can be created. A route over the limit is retired: the voyage at sea completes, then the route
+# is removed (see the design document).
 #
 # Routes and the reputation are saved with the game (serialize / deserialize). The loss roll
 # does not keep a random state: it is seeded from the world seed, the route and the number of
@@ -29,7 +30,7 @@ var _partners = null
 var _routes: Array = []
 var _route_counter := 0
 var _reputation_units := 0
-var _slot_limit := -1
+var _slot_limit := 0
 
 
 # partners is the ForeignPartnerManager of the world.
@@ -76,8 +77,20 @@ func get_reputation_bonus() -> float:
 	return minf(float(get_reputation_level()) * step, cap)
 
 
+# Sets the number of slots. Routes over the limit are retired from the end of the list: an idle
+# route is removed at once, a route at sea is removed when its voyage arrives.
 func set_slot_limit(limit: int) -> void:
-	_slot_limit = limit
+	_slot_limit = maxi(0, limit)
+	var index := _routes.size() - 1
+	while index >= _slot_limit and index >= 0:
+		var route: Dictionary = _routes[index]
+		if str(route["state"]) == STATE_SAILING:
+			route["retiring"] = true
+		else:
+			_return_cargo(route)
+			_routes.remove_at(index)
+		index -= 1
+	# A route kept at index >= the limit cannot depart; the list is pruned after the arrivals.
 
 
 # Creates a route. lines is an Array of {product_id, direction, amount}. Returns
@@ -86,6 +99,9 @@ func create_route(partner_id: String, lines: Array) -> Dictionary:
 	var partner: Dictionary = _partners.get_partner(partner_id) if _partners != null else {}
 	if partner.is_empty():
 		return {"ok": false, "message": "Unknown partner.", "route_id": ""}
+	if _active_count() >= _slot_limit:
+		return {"ok": false, "route_id": "", "message":
+				"No trader runs a foreign route: put a trader on the foreign trade recipe."}
 	var check := _check_lines(partner, lines)
 	if not check.is_empty():
 		return {"ok": false, "message": check, "route_id": ""}
@@ -139,8 +155,26 @@ func advance(delta: float) -> void:
 			route["elapsed"] = float(route["elapsed"]) + delta
 			if float(route["elapsed"]) >= float(route["duration"]):
 				_arrive(route)
-		if str(route["state"]) == STATE_IDLE and _has_slot(index):
+		if str(route["state"]) == STATE_IDLE and not route.get("retiring", false) and _has_slot(index):
 			_depart(route)
+	_prune_retired()
+
+
+# Removes the retired routes that are idle again: their voyage has arrived.
+func _prune_retired() -> void:
+	for index in range(_routes.size() - 1, -1, -1):
+		var route: Dictionary = _routes[index]
+		if route.get("retiring", false) and str(route["state"]) == STATE_IDLE:
+			_return_cargo(route)
+			_routes.remove_at(index)
+
+
+func _active_count() -> int:
+	var count := 0
+	for route in _routes:
+		if not route.get("retiring", false):
+			count += 1
+	return count
 
 
 # --- The voyage ----------------------------------------------------------------------------------
@@ -205,7 +239,7 @@ func _arrive(route: Dictionary) -> void:
 
 
 func _has_slot(index: int) -> bool:
-	return _slot_limit < 0 or index < _slot_limit
+	return index < _slot_limit
 
 
 func _return_cargo(route: Dictionary) -> void:

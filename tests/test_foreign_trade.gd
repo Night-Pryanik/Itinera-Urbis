@@ -53,6 +53,9 @@ func _initialize() -> void:
 	# 1. Refusals.
 	var manager = trade_script.new()
 	manager.initialize(partners)
+	check(not manager.create_route("partner_1", [_line("wheat", "sell", 5)]).ok,
+			"no route without a trader's slot")
+	manager.set_slot_limit(1)
 	check(not manager.create_route("partner_1", []).ok, "an empty route is refused")
 	check(not manager.create_route("partner_1", [_line("gold_nugget", "sell", 5)]).ok,
 			"a good the partner does not buy is refused")
@@ -103,11 +106,14 @@ func _initialize() -> void:
 	manager.advance(300.0)
 	check(city.get_storage_amount("wheat") == 10, "a bought good comes into the warehouse")
 
-	# 7. The slot limit holds a route back.
+	# 7. Without its trader a route is retired: its voyage at sea completes, then it is removed.
 	manager.set_slot_limit(0)
+	check(manager.get_routes().size() == 1, "the route waits for its voyage to arrive")
 	manager.advance(300.0)
-	check(manager.get_route(route_id)["state"] == "idle", "without a slot the route stays idle")
-	manager.set_slot_limit(-1)
+	check(manager.get_routes().is_empty(), "a retired route is removed after its voyage")
+	check(not manager.create_route("partner_1", [_line("wheat", "sell", 5)]).ok,
+			"no route is created without a slot")
+	manager.set_slot_limit(1)
 
 	# 8. The save round trip.
 	# JSON turns the integers into floats, so the check compares the fields, not the text.
