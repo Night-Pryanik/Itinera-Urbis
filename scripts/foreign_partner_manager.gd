@@ -140,6 +140,11 @@ static func _available_names(towns: Array, rng: RandomNumberGenerator) -> Array:
     for town in towns:
         if town is Dictionary:
             taken[str(town.get("name", ""))] = true
+    # The city of the player is a town too, although it is not on the map's town list.
+    var city_data = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("CityData")
+    var own_name := str(city_data.city_name).strip_edges() if city_data != null else ""
+    if own_name != "":
+        taken[own_name] = true
     var pool: Array = []
     for city_name in GameData.city_names:
         var candidate := str(city_name)

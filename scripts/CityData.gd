@@ -4499,12 +4499,12 @@ func get_builder_maintenance_discount() -> float:
 func get_builder_labor() -> float:
     return builder_labor
 
-# How many builder crews are staffed on the current tick: the limit of the
-# simultaneous building sites the builders raise.
 # The number of route slots of the foreign trade: one per staffed market on the recipe.
 func get_foreign_trade_slots() -> int:
     return foreign_trade_slots
 
+# How many builder crews are staffed on the current tick: the limit of the
+# simultaneous building sites the builders raise.
 func get_builder_worker_count() -> int:
     return builder_worker_count
 

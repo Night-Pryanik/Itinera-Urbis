@@ -11,6 +11,8 @@
 #   5. The voyage time of every partner lies in the range of the balance file.
 #   6. The same seed gives the same partners; the save round trip keeps them.
 #   7. Fewer unique resources than partners: the extra partners are created, and empty.
+#   8. A game loaded in another era gets the pools of its era (refresh_pools).
+#   9. No partner takes the name of the player's city.
 extends SceneTree
 
 # The script is loaded at run time: a preloaded script is compiled before the autoloads exist,
@@ -99,6 +101,34 @@ func _initialize() -> void:
     check(manager.get_partners().size() == 4,
             "refreshing the pools at a later era keeps the partners")
 
+    # 6c. A game saved in era 0 and loaded in era 2 gets the pools of era 2 (the era gate of the
+    # trade), exactly as a partner generated in era 2 would have them.
+    var fresh_late = partner_script.new()
+    fresh_late.generate(tiles, towns, 4, 4242, 2)
+    var saved_early = partner_script.new()
+    saved_early.generate(tiles, towns, 4, 4242, 0)
+    var loaded_late = partner_script.new()
+    loaded_late.deserialize(JSON.parse_string(JSON.stringify(saved_early.serialize())))
+    loaded_late.refresh_pools(2)
+    check(JSON.stringify(_pools_of(loaded_late)) == JSON.stringify(_pools_of(fresh_late)),
+            "a loaded game gets the pools of its current era")
+
+    # 6d. The city of the player is never the name of a partner, even if it is a name of the list.
+    var city_data = get_root().get_node("CityData")
+    var gd = get_root().get_node("GameData")
+    var saved_city_name: String = city_data.city_name
+    if not gd.city_names.is_empty():
+        var own_name := str(gd.city_names[0])
+        city_data.city_name = own_name
+        var named = partner_script.new()
+        named.generate(tiles, towns, 12, 4242, 0)
+        var clashes := 0
+        for partner in named.get_partners():
+            if str(partner["name"]) == own_name:
+                clashes += 1
+        check(clashes == 0, "no partner takes the name of the player's city")
+    city_data.city_name = saved_city_name
+
     # 7. Fewer unique resources than partners: the extra partners are empty, nothing fails.
     var sparse := _grid_map_with_one_free()
     var few = partner_script.new()
@@ -146,6 +176,13 @@ func _towns() -> Array:
             {"row": 2, "col": 1}, {"row": 2, "col": 3},
         ],
     }]
+
+
+func _pools_of(manager) -> Array:
+    var result: Array = []
+    for partner in manager.get_partners():
+        result.append([partner["sell_pool"], partner["buy_pool"], partner["quality"]])
+    return result
 
 
 func check(cond: bool, msg: String) -> void:

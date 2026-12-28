@@ -342,8 +342,8 @@
       // foreign_base_loss_chance — the chance that a voyage is lost; only its cargo is lost.
       "foreign_base_loss_chance": 0.2,
 
-      // foreign_reputation_units_per_level — the units of goods sold to partners for one level
-      //                          of reputation.
+      // foreign_reputation_units_per_level — the units of goods traded with partners (sold to
+      //                          them and bought from them alike) for one level of reputation.
       "foreign_reputation_units_per_level": 1000,
 
       // foreign_reputation_price_step — the price change per level of reputation (2% a level),

@@ -204,6 +204,10 @@ var _route_product_option: OptionButton = null
 var _route_amount_edit: LineEdit = null
 var _route_error_label: Label = null
 var _route_partners: Array = []
+# The live parts of the route rows, keyed by the route id: the status label and the bar of the
+# voyage. A route row is rebuilt only when its structure changes (see _deals_signature_of); its
+# remaining time and progress are rewritten in place (see _sync_route_rows).
+var _route_rows: Dictionary = {}
 
 func setup(panel: Control, helpers: Node) -> void:
     external_panel = panel
@@ -229,6 +233,8 @@ func setup(panel: Control, helpers: Node) -> void:
     ]
     _setup_icons()
     _connect_buttons()
+    if not LocalizationManager.locale_changed.is_connected(_on_locale_changed):
+        LocalizationManager.locale_changed.connect(_on_locale_changed)
     _switch_section(active_section)
 
 # The reference to MainMap. The column reads the towns discovered by the player and the distance
@@ -433,8 +439,10 @@ func _deals_signature_of(deals: Array) -> String:
     var parts: Array = [deals_sort_key, "1" if deals_descending else "0"]
     for deal in deals:
         if _deal_kind(deal) == KIND_ROUTE:
-            parts.append("route|%s|%s|%d|%s" % [str(deal.get("id", "")), str(deal.get("state", "")),
-                    int(float(deal.get("progress", 0.0)) * 20.0), str(deal.get("retiring", false))])
+            # The progress and the time left of a voyage change every tick: they are rewritten in
+            # place (see _sync_route_rows), so only the structure of the row is in the signature.
+            parts.append("route|%s|%s|%s" % [str(deal.get("id", "")), str(deal.get("state", "")),
+                    str(deal.get("retiring", false))])
             continue
         var is_delivery := _deal_kind(deal) == KIND_DELIVERY
         parts.append("%s|%s|%s|%s|%s|%d|%d|%d|%.2f" % [
@@ -452,6 +460,7 @@ func _refresh_deals() -> void:
     # they are not a part of it (see _deals_signature_of), so a delivery that is simply shipping
     # must not rebuild anything — but it must still be seen to ship.
     _sync_delivery_rows(deals)
+    _sync_route_rows(deals)
     var signature := _deals_signature_of(deals)
     if signature == _deals_signature:
         return
@@ -467,6 +476,7 @@ func _fill_deals(deals: Array) -> void:
     _deal_update_button = null
     _delivery_confirm_deal = {}
     _delivery_amount_labels = {}
+    _route_rows = {}
     var rows: Array = []
     var panel_shown := false
     for deal in deals:
@@ -1133,15 +1143,11 @@ func _build_route_row(deal: Dictionary) -> HBoxContainer:
     row.add_child(name_label)
     var state := str(deal.get("state", ""))
     var status := Label.new()
-    if bool(deal.get("retiring", false)):
-        status.text = tr("The trader has left: the route closes after the voyage")
-    elif state == "sailing":
-        status.text = tr("At sea, %s left") % _format_delay(float(deal.get("remaining", 0.0)))
-    else:
-        status.text = tr("Ready to sail")
+    status.text = _route_status_text(deal)
     row.add_child(status)
+    var bar: ProgressBar = null
     if state == "sailing":
-        var bar := ProgressBar.new()
+        bar = ProgressBar.new()
         bar.min_value = 0.0
         bar.max_value = 100.0
         bar.value = float(deal.get("progress", 0.0)) * 100.0
@@ -1149,12 +1155,38 @@ func _build_route_row(deal: Dictionary) -> HBoxContainer:
         bar.custom_minimum_size = Vector2(90, 12)
         bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
         row.add_child(bar)
+    _route_rows[str(deal.get("id", ""))] = {"status": status, "bar": bar}
     var recall := Button.new()
     recall.text = tr("Recall")
     recall.tooltip_text = tr("Remove the route. Its goods go back into the warehouse.")
     recall.pressed.connect(_on_route_recall_pressed.bind(str(deal.get("id", ""))))
     row.add_child(recall)
     return row
+
+
+func _route_status_text(deal: Dictionary) -> String:
+    if bool(deal.get("retiring", false)):
+        return tr("The trader has left: the route closes after the voyage")
+    if str(deal.get("state", "")) == "sailing":
+        return tr("At sea, %s left") % _format_delay(float(deal.get("remaining", 0.0)))
+    return tr("Ready to sail")
+
+
+# The time left and the progress of the voyages are rewritten in place, so that a voyage on its
+# way does not rebuild the list every few seconds (see _deals_signature_of).
+func _sync_route_rows(deals: Array) -> void:
+    for deal in deals:
+        if _deal_kind(deal) != KIND_ROUTE:
+            continue
+        var entry: Dictionary = _route_rows.get(str(deal.get("id", "")), {})
+        if entry.is_empty():
+            continue
+        var status = entry.get("status", null)
+        if status != null and is_instance_valid(status):
+            (status as Label).text = _route_status_text(deal)
+        var bar = entry.get("bar", null)
+        if bar != null and is_instance_valid(bar):
+            (bar as ProgressBar).value = float(deal.get("progress", 0.0)) * 100.0
 
 
 func _on_route_recall_pressed(route_id: String) -> void:
@@ -1207,6 +1239,36 @@ func _ensure_route_form() -> void:
     box.add_child(_route_error_label)
     deals_section.add_child(_route_form)
     deals_section.move_child(_route_form, 1)
+
+
+# A change of the language: the form is built again with the new wordings, and the whole column
+# is rebuilt with the rows. The form stays open if it was open.
+func _on_locale_changed(_locale: String) -> void:
+    var was_open := _route_form != null and is_instance_valid(_route_form) and _route_form.visible
+    _free_route_form()
+    _deals_signature = ""
+    _partners_signature = ""
+    refresh()
+    if was_open and _route_form != null:
+        _route_form.visible = true
+        _reload_route_partners()
+
+
+# Removes the form from the section; the next _ensure_route_form builds it again.
+func _free_route_form() -> void:
+    for node in [_route_button, _route_form]:
+        if node != null and is_instance_valid(node):
+            var parent: Node = node.get_parent()
+            if parent != null:
+                parent.remove_child(node)
+            node.queue_free()
+    _route_button = null
+    _route_form = null
+    _route_partner_option = null
+    _route_direction_option = null
+    _route_product_option = null
+    _route_amount_edit = null
+    _route_error_label = null
 
 
 func _on_route_button_pressed() -> void:
