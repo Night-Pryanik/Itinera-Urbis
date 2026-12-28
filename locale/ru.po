@@ -3498,6 +3498,9 @@ msgstr "У товара нет цены."
 msgid "The goods the vessel carries along the route"
 msgstr "Груз, который транспорт везёт по маршруту"
 
+msgid "The goods whose names contain the typed text stay in the lists"
+msgstr "В списках остаются товары, в названии которых есть введённый текст"
+
 msgid "The identifier \"%s\" may consist of latin letters, digits and underscores only."
 msgstr "Идентификатор «%s» может состоять только из латинских букв, цифр и подчёркиваний."
 
