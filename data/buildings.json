@@ -507,7 +507,21 @@
       "profession": "glassmaker",
       "production_slots": 2.0,
       "unlock_tech": "crown_glass",
+      "upgrades_into": "glass_manufactory",
       "default_recipes": [ "crown_glass" ]
+    },
+    {
+      "id": "glass_manufactory",
+      "name": "Glass Manufactory",
+      "description": "Casts molten glass flat, then grinds and polishes it into broad panes of [ref:products:plate_glass|plate glass].",
+      "flavor": "A crown is round and its panes are cut from a disc; a plate is cast flat. A gather of molten glass is poured onto a table and pressed under a roller into an even sheet, then annealed slowly so that it cools without cracking. The sheet that leaves the table is dull and slightly wavy, and it turns bright only at the polishing bench, where water-driven wheels and a grit of [ref:products:emery|emery] grind both faces to a true plane. In the [ref:buildings:glass_manufactory|glass manufactory] the furnace, the casting table, the annealing oven and the polishing wheels stand under one roof, and the glass goes from pot to pane without leaving the works.",
+      "work_cost": 70,
+      "maintenance_cost": 21.0,
+      "additional_cost": [ { "planks": 200 }, { "@processed_construction_materials": 150 } ],
+      "profession": "glassmaker",
+      "production_slots": 3.0,
+      "unlock_tech": "plate_glass",
+      "default_recipes": [ "plate_glass" ]
     },
     {
       "id": "optical_workshop",

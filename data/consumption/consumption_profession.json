@@ -589,6 +589,16 @@
       "production_bonus": 0.10
     },
     {
+      // Plate glass gives the builder broad, polished glazing for larger openings.
+      // Its bonus is part of construction and matches the other clear glazing materials.
+      "resource": "plate_glass",
+      "profession": [ "builder" ],
+      "buildings": [ "builders_yard" ],
+      "amount": 10,
+      "interval": 20,
+      "production_bonus": 0.10
+    },
+    {
       // Fine clear glass glazes the walls the builder raises: manganese-fined panes
       // glaze windows without the green tint of common crown glass.
       "resource": "fine_clear_glass",

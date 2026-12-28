@@ -130,6 +130,19 @@
       "prerequisites": [ [ "coking" ] ],
       "description": "Unlocks the [ref:buildings:cupola_furnace] and the [ref:buildings:reverberatory_furnace] (3 production slots each), upgrading [ref:buildings:blast_furnace|blast furnaces] and [ref:buildings:smelter|smelters] into them.\nThe cupola remelts [ref:products:cast_iron|cast iron] with coke for [ref:products:cast_iron_tools|cast-iron tools], [ref:products:cast_iron_cookware|cast-iron cookware] and [ref:products:cast_iron_cannon|cast-iron cannon]; the reverberatory furnace smelts [ref:products:copper|copper], [ref:products:gold|gold], [ref:products:silver|silver], [ref:products:lead|lead], [ref:products:tin|tin] and [ref:products:zinc|zinc] and melts [ref:products:bronze|bronze], [ref:products:brass|brass] and [ref:products:pewter|pewter].",
       "flavor": "Two furnaces of the same age answered two different needs of the metal trade. In the cupola a bed of coke burns at the hearth while bars of [ref:products:cast_iron|cast iron] are lowered onto the charge and run out of the spout in a steady stream, freeing a foundry from the single tap of the blast furnace. In the reverberatory furnace the fuel burns in one chamber and the flame is turned down from a low roof over the ore in another, so coal and coke can smelt and refine [ref:products:copper|copper], [ref:products:lead|lead] and [ref:products:tin|tin] without touching the metal. Both rested on the same mastery of brickwork, draught and heat: fire kept where it was wanted and the charge protected from the fuel."
+    },
+    {
+      // Flat plate glass joins the glasshouse, which knew its melt and its furnace, with
+      // the water-driven grinding wheels of a mill, so the casting, annealing and
+      // polishing of broad panes work together in a larger glass manufactory.
+      "id": "plate_glass",
+      "name": "Plate Glass",
+      "era": "renaissance",
+      "science_cost": 8.0,
+      "icon": "plate_glass_tech.png",
+      "prerequisites": [ [ "chemistry", "rolling_mill" ] ],
+      "description": "Unlocks the [ref:buildings:glass_manufactory] (3 production slots) and upgrades [ref:buildings:glass_workshop|glass workshops] into it. Unlocks [ref:products:plate_glass|plate glass]: broad panes cast flat, ground and polished for windows and mirrors.",
+      "flavor": "Blown glass gives a round crown or an opened cylinder, but neither yields the broad, truly plane surface a large window or a mirror asks for. Pouring the melt onto a table and pressing it into a ribbon, then grinding both faces with [ref:products:emery|emery] on water-driven wheels, turns glass into a plate. The craft joined the glasshouse, which knew its melt and its furnace, with the mill that could turn a grinding stone and hold a sheet true. In the larger glass manufactory the furnace, the annealing oven, the casting table and the polishing wheels stood under one roof, and a master could set several batches in hand at once."
     }
   ]
 }

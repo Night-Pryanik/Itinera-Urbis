@@ -382,7 +382,7 @@
     {
       "id": "glassware",
       "name": "Glassware",
-      "produced_in": [ "glassmaker_house", "glass_workshop" ],
+      "produced_in": [ "glassmaker_house", "glass_workshop", "glass_manufactory" ],
       "resources": { "quartz_sand": 20, "soda": 10 },
       "result": { "glassware": 10 },
       "time": 5.0,
@@ -392,7 +392,7 @@
     {
       "id": "branded_glass",
       "name": "Branded Glass",
-      "produced_in": [ "glassmaker_house", "glass_workshop" ],
+      "produced_in": [ "glassmaker_house", "glass_workshop", "glass_manufactory" ],
       "resources": { "fine_clear_glass": 20 },
       "result": { "branded_glass": 10 },
       "time": 8.0,
@@ -402,7 +402,7 @@
     {
       "id": "branded_glassware",
       "name": "Branded Glassware",
-      "produced_in": [ "glassmaker_house", "glass_workshop" ],
+      "produced_in": [ "glassmaker_house", "glass_workshop", "glass_manufactory" ],
       "resources": { "branded_glass": 20 },
       "result": { "branded_glassware": 10 },
       "time": 6.0,
@@ -412,7 +412,7 @@
     {
       "id": "glass_bottle",
       "name": "Glass Bottle",
-      "produced_in": [ "glassmaker_house", "glass_workshop" ],
+      "produced_in": [ "glassmaker_house", "glass_workshop", "glass_manufactory" ],
       "resources": { "quartz_sand": 20, "soda": 10 },
       "result": { "glass_bottle": 10 },
       "time": 5.0,
@@ -424,7 +424,7 @@
       // so natural soda remains the faster and cheaper flux whenever it can be mined or bought.
       "id": "glassware_from_potash",
       "name": "Glassware (forest glass)",
-      "produced_in": [ "glassmaker_house", "glass_workshop" ],
+      "produced_in": [ "glassmaker_house", "glass_workshop", "glass_manufactory" ],
       "resources": { "quartz_sand": 20, "potash": 10, "lime": 10, "@smelting_fuel": 10 },
       "result": { "glassware": 10 },
       "time": 9.0,
@@ -434,7 +434,7 @@
     {
       "id": "glass_bottle_from_potash",
       "name": "Glass Bottle (forest glass)",
-      "produced_in": [ "glassmaker_house", "glass_workshop" ],
+      "produced_in": [ "glassmaker_house", "glass_workshop", "glass_manufactory" ],
       "resources": { "quartz_sand": 20, "potash": 10, "lime": 10, "@smelting_fuel": 10 },
       "result": { "glass_bottle": 10 },
       "time": 9.0,
@@ -446,7 +446,7 @@
       // flux calculation beyond antiquity glassblowing.
       "id": "crystal_glassware",
       "name": "Crystal Glassware",
-      "produced_in": [ "glassmaker_house", "glass_workshop" ],
+      "produced_in": [ "glassmaker_house", "glass_workshop", "glass_manufactory" ],
       "resources": { "quartz_sand": 20, "lead": 10, "potash": 10 },
       "result": { "crystal_glassware": 10 },
       "time": 8.0,
@@ -459,7 +459,7 @@
       // supply for the optical workshop rather than a good for the table.
       "id": "flint_glass",
       "name": "Flint Glass",
-      "produced_in": [ "glassmaker_house", "glass_workshop" ],
+      "produced_in": [ "glassmaker_house", "glass_workshop", "glass_manufactory" ],
       "resources": { "quartz_sand": 20, "lead": 10, "potash": 10 },
       "result": { "flint_glass": 10 },
       "time": 8.0,
@@ -472,7 +472,7 @@
       // instead of common glassware, and the builder glazes with it.
       "id": "fine_clear_glass",
       "name": "Fine Clear Glass",
-      "produced_in": [ "glassmaker_house", "glass_workshop" ],
+      "produced_in": [ "glassmaker_house", "glass_workshop", "glass_manufactory" ],
       "resources": [
         { "quartz_sand": 20 },
         [ { "soda": 10 }, { "potash": 10 } ],
@@ -490,7 +490,7 @@
       // to cobalt smalt's blue.
       "id": "violet_glass",
       "name": "Violet Glass",
-      "produced_in": [ "glassmaker_house", "glass_workshop" ],
+      "produced_in": [ "glassmaker_house", "glass_workshop", "glass_manufactory" ],
       "resources": [
         { "quartz_sand": 20 },
         [ { "soda": 10 }, { "potash": 10 } ],
@@ -507,7 +507,7 @@
       // a source for the jeweler's ornamental glass rather than a glaze colourant.
       "id": "copper_ruby_glass",
       "name": "Copper Ruby Glass",
-      "produced_in": [ "glassmaker_house", "glass_workshop" ],
+      "produced_in": [ "glassmaker_house", "glass_workshop", "glass_manufactory" ],
       "resources": [
         { "quartz_sand": 20 },
         [ { "soda": 10 }, { "potash": 10 } ],
@@ -524,7 +524,7 @@
       // ornamental glass that needs the chemistry-unlocked melt.
       "id": "gold_ruby_glass",
       "name": "Gold Ruby Glass",
-      "produced_in": [ "glassmaker_house", "glass_workshop" ],
+      "produced_in": [ "glassmaker_house", "glass_workshop", "glass_manufactory" ],
       "resources": [
         { "quartz_sand": 20 },
         { "potash": 10 },
@@ -542,7 +542,7 @@
       // an alternative flux for the existing clear glass.
       "id": "opal_glass",
       "name": "Opal Glass",
-      "produced_in": [ "glassmaker_house", "glass_workshop" ],
+      "produced_in": [ "glassmaker_house", "glass_workshop", "glass_manufactory" ],
       "resources": [
         { "quartz_sand": 20 },
         { "fluorite": 10 },
@@ -572,7 +572,7 @@
       // so clarity, durability and hygroscopicity of the glass are not simulated.
       "id": "glass_mirror",
       "name": "Glass Mirror",
-      "produced_in": [ "glassmaker_house", "glass_workshop" ],
+      "produced_in": [ "glassmaker_house", "glass_workshop", "glass_manufactory" ],
       "resources": [
         { "quartz_sand": 20 },
         [ { "soda": 10 }, { "potash": 10 } ],
@@ -608,7 +608,7 @@
       // recipes, and the workshop only adds the extra production slots.
       "id": "crown_glass",
       "name": "Crown Glass",
-      "produced_in": [ "glassmaker_house", "glass_workshop" ],
+      "produced_in": [ "glassmaker_house", "glass_workshop", "glass_manufactory" ],
       "resources": [
         { "quartz_sand": 20 },
         [ { "soda": 10 }, { "potash": 10 } ],
@@ -618,6 +618,24 @@
       "time": 8.0,
       "unlock_tech": "crown_glass",
       "description": "Melts quartz sand with soda or potash, spins the gob into a flat crown and cuts it into window panes."
+    },
+    {
+      // Plate glass is cast flat and then polished by the manufactory's water-driven
+      // wheels. Emery supplies the abrasive charge, while the alkali and smelting fuel
+      // support the long melt and annealing cycle.
+      "id": "plate_glass",
+      "name": "Plate Glass",
+      "produced_in": [ "glass_manufactory" ],
+      "resources": [
+        { "quartz_sand": 20 },
+        [ { "soda": 10 }, { "potash": 10 } ],
+        { "emery": 10 },
+        { "@smelting_fuel": 10 }
+      ],
+      "result": { "plate_glass": 10 },
+      "time": 12.0,
+      "unlock_tech": "plate_glass",
+      "description": "Melts quartz sand with soda or potash, casts the melt flat and polishes both faces into plate glass."
     },
     {
       // The optician grinds the glassmaker's finished glass, not raw batch: the craft is

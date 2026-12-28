@@ -4179,6 +4179,10 @@ msgid "Carves bow staves and strings bows."
 msgstr "Пилит заготовки и натягивает тетивы луков."
 
 msgctxt "buildings.description"
+msgid "Casts molten glass flat, then grinds and polishes it into broad panes of [ref:products:plate_glass|plate glass]."
+msgstr "Отливает расплав стекла плоским, затем шлифует и полирует его в широкие листы [ref:products:plate_glass|листового стекла]."
+
+msgctxt "buildings.description"
 msgid "Cures and cuts tobacco leaf."
 msgstr "Выделка и нарезка табачного листа."
 
@@ -4401,6 +4405,10 @@ msgstr "Монета — кусок металла с известным вес�
 msgctxt "buildings.flavor"
 msgid "A confectioner's hearth turns whichever flour, ripe fruit or nuts are on hand into sweets with honey, sugar or syrup. A dedicated house keeps its bowls, pans and oven in steady use; the bakery makes the same sweets at a slower pace."
 msgstr "Кондитерский очаг превращает имеющуюся муку, спелые фрукты или орехи в сладости с мёдом, сахаром или сиропом. В отдельном доме миски, сковороды и печь используются без перерывов; в пекарне те же сладости готовятся медленнее."
+
+msgctxt "buildings.flavor"
+msgid "A crown is round and its panes are cut from a disc; a plate is cast flat. A gather of molten glass is poured onto a table and pressed under a roller into an even sheet, then annealed slowly so that it cools without cracking. The sheet that leaves the table is dull and slightly wavy, and it turns bright only at the polishing bench, where water-driven wheels and a grit of [ref:products:emery|emery] grind both faces to a true plane. In the [ref:buildings:glass_manufactory|glass manufactory] the furnace, the casting table, the annealing oven and the polishing wheels stand under one roof, and the glass goes from pot to pane without leaving the works."
+msgstr "Корону делают круглой, а её стекла вырезают из диска; плиту отливают плоской. Пригоршню расплавленного стекла выливают на стол и раскатывают валиком в ровный лист, затем медленно отжигают, чтобы оно не трескалось при охлаждении. С листа, вышедшего со стола, стекло матовое и слегка волнистое, а блеск оно получает на шлифовальном станке: водоприводные колеса с зерном [ref:products:emery|наждака] ровняют обе поверхности до истинной плоскости. В [ref:buildings:glass_manufactory|стекольной мануфактуре] печь, литейный стол, отжиговая печь и шлифовальные круги стоят под одной крышей, и стекло проходит от горшка до листа, не покидая мастерские."
 
 msgctxt "buildings.flavor"
 msgid "A cupola is a short, broad shaft furnace: a bed of coke burns at the hearth, blast air enters through tuyeres around the bottom, and bars of pig iron are lowered onto the charge to melt and run out of the spout in a steady stream. One furnace can pour casting after casting without waiting for a batch of ore to be reduced from scratch."
@@ -4857,6 +4865,10 @@ msgstr "Кузница"
 msgctxt "buildings.name"
 msgid "Furniture Maker's House"
 msgstr "Дом мебельщика"
+
+msgctxt "buildings.name"
+msgid "Glass Manufactory"
+msgstr "Стекольная мануфактура"
 
 msgctxt "buildings.name"
 msgid "Glass Workshop"
@@ -6306,6 +6318,10 @@ msgid "Melts quartz sand with soda or potash into glass and deposits a film of s
 msgstr "Плавит кварцевый песок с содой или поташом в стекло и наносит на него плёнку серебра."
 
 msgctxt "crafts.description"
+msgid "Melts quartz sand with soda or potash, casts the melt flat and polishes both faces into plate glass."
+msgstr "Плавит кварцевый песок с содой или поташом, отливаёт расплав плоским и шлифует обе стороны в листовое стекло."
+
+msgctxt "crafts.description"
 msgid "Melts quartz sand with soda or potash, spins the gob into a flat crown and cuts it into window panes."
 msgstr "Плавит кварцевый песок с содой или поташом, выдувает каплю в плоскую корону и разрезает её на оконные стёкла."
 
@@ -7636,6 +7652,10 @@ msgstr "Голубятина"
 msgctxt "crafts.name"
 msgid "Planks"
 msgstr "Доски"
+
+msgctxt "crafts.name"
+msgid "Plate Glass"
+msgstr "Листовое стекло"
 
 msgctxt "crafts.name"
 msgid "Platinum Jewelry (copper binder)"
@@ -9214,8 +9234,8 @@ msgid "Fishing is the oldest form of food gathering that leaves the fields behin
 msgstr "Рыболовство — древнейший вид собирательства, оставляющий поля позади, а орудия рыбака — одни из самых простых в деле: костяной крючок, плетёная сеть, гарпун, леска. У каждого обжитого побережья и каждого озера есть свой вариант. Аутригерные каноэ Тихого океана и долблёные лодки африканских озёр вывозили команды за прибой; доу Индийского океана и джонка китайского побережья работали на дальних грунтах; каяк арктического охотника уводил его под лёд за тюленями. В глубине континента рыбак реки и озера ставил ловушки, сита и плетни на мелководье, где рыба собирается на нерест.\n\nУлов всегда был скоропортящимся, и история промысла — это во многом история того, как его сохраняли. Рыбу сушили на солнце, солили и укладывали в бочки, коптили над тлеющим деревом и давили в соус, ставший самостоятельным товаром. Сохранение сделало торговлю возможной вглубь страны и через моря, так что прибрежный народ мог прокормить город. Сети тянули руками тысячелетиями, прежде чем паровой дрифтер и моторный траулер взяли большие грунты, и современный флот по-прежнему живёт тем же ритмом постановки, выборки и сохранения улова, что и малая лодка в гавани.\n\nВ городе рыбак выходит из [ref:improvements:fishing_boats|рыболовных лодок], стоящих в [ref:improvements:harbor|гавани] и открываемых технологией [ref:technologies:fishing|рыболовства]. Лодки привозят [ref:products:fish|рыбу] для кухонь и более редкие уловы: [ref:products:raw_murex|мурекса] для красителя, [ref:products:raw_cuttlefish|каракатицу] и [ref:products:oyster|устриц] с отмелей, [ref:products:pearl|жемчуг] и [ref:products:coral|коралл] с рифов, [ref:products:sponge|губку] с полки и [ref:products:sea_silk|морской шёлк], который раковина отдаёт ткацким станкам."
 
 msgctxt "professions.description"
-msgid "Glass is a melt of silica given fluidity by an alkali and hardened by heat, and the glassmaker's craft is the management of that melt: the batch of sand and soda or potash is fired until it bubbles and clears, and the working glass is then taken from the furnace and shaped while it is still soft. The forms are endless — a vessel wound around a core, a casting, a blob gathered on a blowpipe and inflated into a globe — but the sequence at the pot is constant: gather, blow, transfer to a pontil, and turn the piece on a wheel or in a mould.\n\nGlass is among the oldest crafts of humanity. The first vessels and beads of Egypt and Mesopotamia date from the age of the pyramids, formed of sand and natron in open crucibles, and glassmaking took root independently in China, where the technique developed its own furnaces and its own lead-rich recipes. The blowpipe spread the craft across the Mediterranean and along the Silk Road, and the workshops travelled with the artisans themselves. Later centuries refined the recipe rather than replacing it: potash glass, then the clear lead glass of the European and English furnaces, the Venetian mirrors, and finally the glass that could be cut, ground and polished for the instrument makers.\n\nIn the city the glassmaker works the [ref:buildings:glassmaker_house|glassmaker's house], and the larger [ref:buildings:glass_workshop|glass workshop] that succeeds it. There [ref:products:quartz_sand|quartz sand] and [ref:products:soda|soda] become [ref:products:glassware|glassware] and [ref:products:glass_bottle|glass bottles]; [ref:technologies:glassmaking|Glassmaking] and [ref:technologies:glassblowing|Glassblowing] open the pot, and with them come the coloured and the fine glasses — [ref:products:fine_clear_glass|fine clear glass] for the lens grinder, [ref:products:crystal_glassware|crystal glassware] for the table, [ref:products:crown_glass|crown glass] for the window, [ref:products:enamel|enamel] and [ref:products:glass_mirror|glass mirrors] for the walls."
-msgstr "Стекло — расплав кремнезёма, которому подвижность придаёт щёлочь, а твёрдость — жар, и ремесло стеклодела состоит в управлении этим расплавом: завал из песка и соды или поташа топится, пока он не перестанет бурлить и не прояснеет, а горячее стекло снимают с горшка и формуют, пока оно мягко. Формы бесконечны — сосуд, намотанный на оправку, отливка, ком, снятый на дудку и раздутый в шар, — но порядок у горчка неизменен: набрать, раздуть, пересадить на понтию и вращать в форме или на круге.\n\nСтекло — одно из древнейших ремёсел человечества. Первые сосуды и бусы Египта и Мессопотамии относятся к эпохе пирамид: песок и натрон плавили в открытых тиглях, а ремесло самостоятельно возникло в Китае, где сложились свои печи и свои рецепты, богатые свинцом. Дудка распространила стекло по Средиземноморью и Шёлковому пути, и мастерские путешествовали вместе с мастерами. Поздние века не отменили рецепт, а уточнили его: поташное стекло, затем прозрачное свинцовое стекло европейских и английских печей, венецианские зеркала и, наконец, стекло, которое можно резать, шлифовать и полировать для мастеров приборов.\n\nВ городе стеклодей работает в [ref:buildings:glassmaker_house|доме стеклодела] и в следующей за ним, более крупной [ref:buildings:glass_workshop|стекольной мастерской]. Там [ref:products:quartz_sand|кварцевый песок] и [ref:products:soda|сода] дают [ref:products:glassware|стеклянную посуду] и [ref:products:glass_bottle|стеклянные бутылки]; [ref:technologies:glassmaking|стекловарение] и [ref:technologies:glassblowing|выдувание стекла] открывают горчок, а с ними приходят и цветные стёкла, и тонкие: [ref:products:fine_clear_glass|чистое прозрачное стекло] для шлифовщика линз, [ref:products:crystal_glassware|хрустальную посуду] для стола, [ref:products:crown_glass|оконное стекло] для окон, [ref:products:enamel|эмаль] и [ref:products:glass_mirror|стеклянные зеркала] для стен."
+msgid "Glass is a melt of silica given fluidity by an alkali and hardened by heat, and the glassmaker's craft is the management of that melt: the batch of sand and soda or potash is fired until it bubbles and clears, and the working glass is then taken from the furnace and shaped while it is still soft. The forms are endless — a vessel wound around a core, a casting, a blob gathered on a blowpipe and inflated into a globe — but the sequence at the pot is constant: gather, blow, transfer to a pontil, and turn the piece on a wheel or in a mould.\n\nGlass is among the oldest crafts of humanity. The first vessels and beads of Egypt and Mesopotamia date from the age of the pyramids, formed of sand and natron in open crucibles, and glassmaking took root independently in China, where the technique developed its own furnaces and its own lead-rich recipes. The blowpipe spread the craft across the Mediterranean and along the Silk Road, and the workshops travelled with the artisans themselves. Later centuries refined the recipe rather than replacing it: potash glass, then the clear lead glass of the European and English furnaces, the Venetian mirrors, and finally the glass that could be cut, ground and polished for the instrument makers.\n\nIn the city the glassmaker works the [ref:buildings:glassmaker_house|glassmaker's house], then the [ref:buildings:glass_workshop|glass workshop] and the [ref:buildings:glass_manufactory|glass manufactory]. There [ref:products:quartz_sand|quartz sand] and [ref:products:soda|soda] become [ref:products:glassware|glassware] and [ref:products:glass_bottle|glass bottles]; [ref:technologies:glassmaking|Glassmaking] and [ref:technologies:glassblowing|Glassblowing] open the pot, and with them come the coloured and the fine glasses - [ref:products:fine_clear_glass|fine clear glass] for the lens grinder, [ref:products:crystal_glassware|crystal glassware] for the table, [ref:products:crown_glass|crown glass] and [ref:products:plate_glass|plate glass] for the window, [ref:products:enamel|enamel] and [ref:products:glass_mirror|glass mirrors] for the walls. [ref:technologies:plate_glass|Plate Glass] adds broad, cast and polished glazing to the manufactory."
+msgstr "Стекло — расплав кремнезёма, которому щёлочь придаёт текучесть, а нагрев затвердевает: партия песка и соды или поташа плавится до прозрачности, после чего мягкое стекло снимают из печи и придают ему форму. Формы бесконечны — сосуд, намотанный вокруг сердечника, отливка, комок на трубке, надуваемый в шар, — но последовательность у горшка неизменна: забор, выдувание, перенос на понтиль и вращение изделия на колесе или в форме.\n\nСтеклоделие относится к древнейшим ремёслам человечества. Первые сосуды и бусы Египта и Месопотамии датируются эпохой пирамид: из песка и натрона стекло плавили в открытых тиглях, а в Китае оно появилось независимо с собственными печами и свинцовыми рецептами. Стеклодувная трубка распространила ремесло по Средиземноморью и Шёлковому пути, и мастерские сами переезжали вместе с мастерами. Позднее усовершенствовали рецепт: поташное стекло, прозрачное свинцовое стекло европейских и английских печей, венецианские зеркала и наконец стекло, которое резали, шлифовали и полировали для изготовления инструментов.\n\nВ городе стекольщик работает в [ref:buildings:glassmaker_house|доме стекольщика], затем в [ref:buildings:glass_workshop|стекольной мастерской] и [ref:buildings:glass_manufactory|стекольной мануфактуре]. Там [ref:products:quartz_sand|кварцевый песок] и [ref:products:soda|сода] превращаются в [ref:products:glassware|стеклянную посуду] и [ref:products:glass_bottle|стеклянные бутылки]; [ref:technologies:glassmaking|Стеклоделие] и [ref:technologies:glassblowing|Стеклодувное дело] открывают горн, а вместе с ними появляются цветное и прозрачное стекло — [ref:products:fine_clear_glass|чистое тонкое стекло] для шлифовщика линз, [ref:products:crystal_glassware|хрустальная посуда] для стола, [ref:products:crown_glass|коронное стекло] и [ref:products:plate_glass|листовое стекло] для окна, [ref:products:enamel|эмаль] и [ref:products:glass_mirror|стеклянные зеркала] для стен. [ref:technologies:plate_glass|Листовое стекло] даёт мануфактуре широкие отлитые и отполированные листы."
 
 msgctxt "professions.description"
 msgid "Hears cases at the [ref:buildings:courthouse|courthouse], keeps the peace and enforces rulings. Uses [ref:products:writing_set|writing sets] to record decisions."
@@ -10444,6 +10464,10 @@ msgstr "Латунные инструменты — из яркого сплав
 msgctxt "resources.description"
 msgid "Bright candles moulded from [ref:products:spermaceti]."
 msgstr "Яркие свечи, отлитые из [ref:products:spermaceti|спермацета]."
+
+msgctxt "resources.description"
+msgid "Broad, flat glass cast onto a table and polished on both faces."
+msgstr "Широкое плоское стекло, отлитое на столе и отполированное с обеих сторон."
 
 msgctxt "resources.description"
 msgid "Bronze is not a metal of the ground but a metal made in the crucible: copper with tin in it, in the older proportions about nine parts of copper to one of tin, though antimony or arsenic could take the tin's place. The alloy is harder than either of its metals and far tougher than the copper alone, and it melts more easily, and it takes a polish that keeps the edge of the tool. Its colour is warmer and browner than the grey of iron, and the cast surface holds the finest detail of a mould.\n\nBronze named the third age of the world, and the metal earned the name: the axes, the spearheads and the ornaments of the third millennium before the common era are bronze far more often than copper, and the alloy spread with the trade of the metal that made it. It was carried across the seas of the Aegean and the Indus and the rivers of the Chinese south, and it was worked wherever there were furnaces hot enough to melt it. As the craft grew the alloy changed: the tin bronze of the first great ages gave way in part to the arsenical and antimony bronzes, and later to a metal that mixed all three at once.\n\nIn the town the alloy is melted in the [ref:buildings:smelter] by the [ref:professions:smelter|smelter worker], who joins [ref:products:copper] with [ref:products:tin], or with [ref:products:antimony] or [ref:products:arsenic] in its place. The [ref:buildings:forge] and the [ref:buildings:smithing_workshop] beat it into the [ref:products:bronze_tools] and the [ref:products:bronze_weapons], the [ref:buildings:jeweler_house] casts it into [ref:products:bronze_jewelry] and polishes the [ref:products:bronze_mirror], and the [ref:buildings:instrument_workshop] engraves the [ref:products:bronze_precision_instruments] that the musicians and the scholars use."
@@ -14590,6 +14614,10 @@ msgid "Planks"
 msgstr "Доски"
 
 msgctxt "resources.name"
+msgid "Plate Glass"
+msgstr "Листовое стекло"
+
+msgctxt "resources.name"
 msgid "Platinum"
 msgstr "Платина"
 
@@ -16174,6 +16202,10 @@ msgid "Unlocks the [ref:buildings:fermentation_workshop]."
 msgstr "Открывает [ref:buildings:fermentation_workshop|мастерскую ферментации]."
 
 msgctxt "technologies.description"
+msgid "Unlocks the [ref:buildings:glass_manufactory] (3 production slots) and upgrades [ref:buildings:glass_workshop|glass workshops] into it. Unlocks [ref:products:plate_glass|plate glass]: broad panes cast flat, ground and polished for windows and mirrors."
+msgstr "Открывает [ref:buildings:glass_manufactory|стекольную мануфактуру] (3 производственных слота) и переводит [ref:buildings:glass_workshop|стекольные мастерские] в неё. Открывает [ref:products:plate_glass|листовое стекло]: широкие листы, отлитые плоскими, шлифованные и отполированные для окон и зеркал."
+
+msgctxt "technologies.description"
 msgid "Unlocks the [ref:buildings:leatherworker_workshop], [ref:products:morocco_leather] and [ref:products:morocco_leather_clothes]."
 msgstr "Открывает [ref:buildings:leatherworker_workshop|мастерскую кожевника], [ref:products:morocco_leather|марокканскую кожу] и [ref:products:morocco_leather_clothes|одежду из марокканской кожи]."
 
@@ -16420,6 +16452,10 @@ msgstr "Между молотом кузнеца и теоремой учёно�
 msgctxt "technologies.flavor"
 msgid "Black stone that burns hotter and longer than firewood cropped out along hillsides and river cuts from northern China to Britain and the Meuse valley. Once miners drove deeper galleries with iron picks and windlasses, mineral coal fed city hearths, glasshouses, brew-kettles, stills, dye-vats and pottery kilns — though its biting, sulfurous smoke still spoiled bare iron in the furnace."
 msgstr "Чёрный камень, горящий жарче и дольше дров, выходил на поверхность по склонам холмов и речным обрывам от Северного Китая до Британии и долины Мааса. Когда горняки с железными кайлами и воротами пошли вглубь пласта, каменный уголь стал питать городские очаги, стеклодувные и гончарные печи, пивоваренные котлы, перегонные кубы и красильные чаны — хотя его едкий сернистый дым всё ещё портил голое железо в горне."
+
+msgctxt "technologies.flavor"
+msgid "Blown glass gives a round crown or an opened cylinder, but neither yields the broad, truly plane surface a large window or a mirror asks for. Pouring the melt onto a table and pressing it into a ribbon, then grinding both faces with [ref:products:emery|emery] on water-driven wheels, turns glass into a plate. The craft joined the glasshouse, which knew its melt and its furnace, with the mill that could turn a grinding stone and hold a sheet true. In the larger glass manufactory the furnace, the annealing oven, the casting table and the polishing wheels stood under one roof, and a master could set several batches in hand at once."
+msgstr "Выдувное стекло даёт круглую корону или раскрытый цилиндр, но ни то ни другое не обеспечивает широкую и по-настоящему ровную поверхность, нужную большому окну или зеркалу. Расплав валивают на стол и раскатывают в ленту, а затем шлифуют обе стороны на [ref:products:emery|наждаке] водоприводными кругами — так стекло становится листовым. Ремесло соединило стекольню с её плавильной печью и мельницу, чьи колёса могли приводить шлифовальный камень и удерживать лист ровным. В большой стекольной мануфактуре печь, отжиговый тоннель, литейный стол и шлифовальные круги стояли под одной крышей, и мастер мог вести одновременно несколько партий."
 
 msgctxt "technologies.flavor"
 msgid "By mixing fat with lye, people got soap, the first step toward hygiene and medicine."
@@ -17152,6 +17188,10 @@ msgstr "Аптечное дело"
 msgctxt "technologies.name"
 msgid "Plantations"
 msgstr "Плантации"
+
+msgctxt "technologies.name"
+msgid "Plate Glass"
+msgstr "Листовое стекло"
 
 msgctxt "technologies.name"
 msgid "Plow"
