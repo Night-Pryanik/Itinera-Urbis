@@ -152,6 +152,17 @@
       "category": "construction_material",
       "unlock_tech": "crown_glass",
       "icon": "crown_glass.png"
+    },
+    {
+      // Plate glass is cast, annealed and polished flat, making it a clearer and broader
+      // construction glazing material than crown glass. It remains a building input for
+      // the builder rather than a citizen consumption good.
+      "id": "plate_glass", "price": 42,
+      "name": "Plate Glass",
+      "description": "Broad, flat glass cast onto a table and polished on both faces.",
+      "type": "product",
+      "category": "construction_material",
+      "unlock_tech": "plate_glass"
     }
   ]
 }
