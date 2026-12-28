@@ -187,7 +187,11 @@ func _run() -> void:
     await process_frame
     await process_frame
     var tree = main_map.city_ui.tech_tree
-    check(tree._era_requirement_labels.size() == 3,
+    var eras_with_requirements := 0
+    for era in gdata.eras:
+        if not (era.get("advance_requirements", []) as Array).is_empty():
+            eras_with_requirements += 1
+    check(tree._era_requirement_labels.size() == eras_with_requirements,
             "the tree must show a heading for every era that has a requirement", state)
     # The heading of the era being entered carries the live counter; the headings of later eras
     # show their goals at zero, because nothing of those goals is counted yet.

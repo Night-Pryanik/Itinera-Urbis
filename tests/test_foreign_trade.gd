@@ -124,6 +124,10 @@ func _initialize() -> void:
                     % str(sailing_view.get("summary", "")))
 
     # 3. The arrival pays twice the local price, and the next voyage starts at once.
+    # The loss chance is fixed at the departure, so the rigged chance for the SECOND
+    # voyage (section 5) is set now: the first voyage sails under the 0.0 it was
+    # loaded with, the next one leaves under 1.0.
+    balance["foreign_base_loss_chance"] = 1.0
     var coins_before: int = city.treasury
     manager.advance(300.0)
     var price := float(get_root().get_node("GameData").get_price("wheat")) * 2.0
@@ -143,8 +147,8 @@ func _initialize() -> void:
     check(manager.get_reputation_units() == 20, "the sold units count for the reputation")
 
     # 5. A lost voyage is lost on the way home, after the deal at the partner: the sale is still
-    # paid, and the bought goods never reach the city. The next arrival uses a rigged chance.
-    balance["foreign_base_loss_chance"] = 1.0
+    # paid, and the bought goods never reach the city. This arrival uses the chance rigged
+    # at its departure in section 3.
     coins_before = city.treasury
     manager.advance(300.0)
     check(city.treasury - coins_before == int(round(20 * price)),
