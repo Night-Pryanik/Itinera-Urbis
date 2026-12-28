@@ -4054,6 +4054,10 @@ msgid "A garden of medicinal plants. A [ref:professions:gardener|gardener] tends
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "A large metalworking works where water-driven hammers, rollers and finishing benches work under one roof."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "A large textile works where weaving, knitting, fulling and finishing run side by side."
 msgstr ""
 
@@ -4431,6 +4435,10 @@ msgstr ""
 
 msgctxt "buildings.flavor"
 msgid "A manufactory is not a bigger loom but a house of many textile trades: weavers, knitters, fullers and finishers working under one roof, each craft keeping its own pace while the cloth moves from one bench to the next. Large workshops of this kind arose wherever cloth was a trade — in the great silk works of East Asia, the weaving quarters of South Asia and the Islamic world, and the cloth towns of the Mediterranean and northern Europe. Gathering the trades together let a master set several batches in hand at once and turn out many kinds of cloth in the same season."
+msgstr ""
+
+msgctxt "buildings.flavor"
+msgid "A manufactory is not a larger forge but a house of metal trades: smiths, rollers, wire-drawers, grinders and finishers working under one roof, each bench keeping its own pace while the metal passes from one process to the next. Water-driven hammers and bellows are older than this age, and metalworkers in many regions knew how to draw wire and work large pieces of metal; the rolling mill added a new way to shape metal by passing it between turning rollers. Gathering the trades under one roof let a master set several batches in hand at once and turn out tools, weapons and fittings in the same season."
 msgstr ""
 
 msgctxt "buildings.flavor"
@@ -4975,6 +4983,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Smelter"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Smithing Manufactory"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -16156,6 +16168,10 @@ msgid "Unlocks the [ref:buildings:sewers|sewers] and the [ref:buildings:public_b
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Unlocks the [ref:buildings:smithing_manufactory] (3 production slots) and upgrades [ref:buildings:smithing_workshop|smithing workshops] into it: powered rollers, hammers and finishing benches turn metal in several parallel batches."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Unlocks the [ref:buildings:textile_manufactory] (3 production slots) and upgrades [ref:buildings:weaver_workshop|weaver's workshops] into it: the knitting frame sets the work of the knitter beside weaving, fulling and finishing."
 msgstr ""
 
@@ -16297,6 +16313,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "A road stops at the shore; a hull does not. The pilot reads the swell, the stars and the flight of shorebirds, and the island that no highway can reach takes its place in the same ledger as the inland farm. The monsoon sailors of the Indian Ocean, the island navigators of the Pacific and the coastwise skippers of the northern seas kept no single school: each taught the harbour master the same lesson — the sea is a road that needs no paving."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "A rolling mill passes metal between two turning rollers, squeezing it into an even sheet, strip or rod. The idea was sketched in Renaissance engineering and put to work for softer metals such as [ref:products:lead|lead], [ref:products:tin|tin], [ref:products:copper|copper] and [ref:products:brass|brass]; water-driven hammers and bellows had already been serving metalworkers in China, the Islamic world and Europe for centuries. In the larger smithing works the rollers, hammers and finishing benches stood together under one roof, where one master could set several batches of metal in hand at once."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -17141,6 +17161,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Road Paving"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Rolling Mill"
 msgstr ""
 
 msgctxt "technologies.name"

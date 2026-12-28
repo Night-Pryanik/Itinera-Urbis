@@ -103,6 +103,18 @@
       "prerequisites": [ [ "treadle_loom", "cogwheel" ] ],
       "description": "Unlocks the [ref:buildings:textile_manufactory] (3 production slots) and upgrades [ref:buildings:weaver_workshop|weaver's workshops] into it: the knitting frame sets the work of the knitter beside weaving, fulling and finishing.",
       "flavor": "Knitting draws a single thread into cloth loop by loop, and the hand knitter's craft is older than any machine, practiced wherever yarn was made. The knitting frame sets a row of hooked needles in a wooden bed and turns a bar to draw each new loop through the one before it, so that a flat or seamless piece grows row by row. The frame appeared in the late sixteenth century and took its place beside the loom, the fulling bath and the finishing bench in the larger textile works, where one master could set several textile crafts in hand at once."
+    },
+    {
+      // The rolling mill draws metal between powered rollers and opens the larger
+      // smithing manufactory, where hammering, rolling, drawing and finishing
+      // work in several parallel batches under one roof.
+      "id": "rolling_mill",
+      "name": "Rolling Mill",
+      "era": "renaissance",
+      "science_cost": 8.0,
+      "prerequisites": [ [ "blast_furnace", "precision_instruments" ] ],
+      "description": "Unlocks the [ref:buildings:smithing_manufactory] (3 production slots) and upgrades [ref:buildings:smithing_workshop|smithing workshops] into it: powered rollers, hammers and finishing benches turn metal in several parallel batches.",
+      "flavor": "A rolling mill passes metal between two turning rollers, squeezing it into an even sheet, strip or rod. The idea was sketched in Renaissance engineering and put to work for softer metals such as [ref:products:lead|lead], [ref:products:tin|tin], [ref:products:copper|copper] and [ref:products:brass|brass]; water-driven hammers and bellows had already been serving metalworkers in China, the Islamic world and Europe for centuries. In the larger smithing works the rollers, hammers and finishing benches stood together under one roof, where one master could set several batches of metal in hand at once."
     }
   ]
 }
