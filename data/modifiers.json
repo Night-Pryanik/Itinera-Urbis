@@ -253,6 +253,18 @@
         ]
       },
       {
+        // The compass held to a bearing: through fog and night the needle keeps
+        // the course, so a crossing under foreign sails loses fewer cargoes to
+        // the dark and the storm. Percentage points added on top of the other
+        // voyage reductions (CityData.get_voyage_effects).
+        "tech_id": "compass",
+        "icon": "compass.png",
+        "name": "Compass: -5% voyage loss chance",
+        "modifiers": [
+          { "target": "voyage_loss_reduction", "type": "percent", "value": 5 }
+        ]
+      },
+      {
         // The germ theory of disease (microbiology): with the agents of contagion named
         // and remedies found against them the illness runs a milder course — the
         // thresholds of the tier 2 and of the tier 3 move deeper, −8 and −15 instead of
