@@ -683,9 +683,19 @@ func remove_foreign_route(route_id: String) -> void:
 
 func _on_foreign_voyage_settled(report: Dictionary) -> void:
     var partner_name := str(report.get("partner_name", ""))
+    var revenue := int(report.get("revenue", 0))
+    var cost := int(report.get("cost", 0))
     if bool(report.get("lost", false)):
-        hud.show_message(tr("The vessel to %s was lost at sea: its cargo is gone.") % partner_name,
-                GameData.HUD_MESSAGE_IMPORTANT)
+        # A voyage lost on the way home has already traded at the partner: the sale is paid, the
+        # purchase is spent, and only the bought goods are gone. A vessel lost after a recall in
+        # the first half never traded, so there is nothing to account for.
+        if revenue > 0 or cost > 0:
+            var lost_text := tr("The vessel from %s was lost at sea on the way home: the bought goods are gone. Sold for %d coins, bought for %d coins.")
+            hud.show_message(lost_text % [partner_name, revenue, cost],
+                    GameData.HUD_MESSAGE_IMPORTANT)
+        else:
+            hud.show_message(tr("The vessel to %s was lost at sea: its cargo is gone.") % partner_name,
+                    GameData.HUD_MESSAGE_IMPORTANT)
         return
     var text := tr("The vessel from %s is back: sold for %d coins, bought for %d coins.")
-    hud.show_message(text % [partner_name, int(report.get("revenue", 0)), int(report.get("cost", 0))])
+    hud.show_message(text % [partner_name, revenue, cost])

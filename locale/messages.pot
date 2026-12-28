@@ -681,9 +681,6 @@ msgstr ""
 msgid "At most one building per %d residents"
 msgstr ""
 
-msgid "At sea, %s left"
-msgstr ""
-
 msgid "Audio"
 msgstr ""
 
@@ -1878,6 +1875,9 @@ msgstr ""
 msgid "Historical essay:"
 msgstr ""
 
+msgid "Homeward, %s left"
+msgstr ""
+
 msgid "How far the sea may reach from the map edge, in hexes, so that it does not eat the map."
 msgstr ""
 
@@ -2719,6 +2719,9 @@ msgid "Recall the scouts. No hex will be surveyed, paid coins will be refunded"
 msgstr ""
 
 msgid "Recall the scouts?\n\nNone of the %d tiles will be surveyed."
+msgstr ""
+
+msgid "Recalled: returning home, %s left"
 msgstr ""
 
 msgid "Recipe is produced in a nonexistent building"
@@ -3579,6 +3582,12 @@ msgstr ""
 msgid "The road is built in sections, in parallel with the improvement"
 msgstr ""
 
+msgid "The route is already cancelled and the vessel is returning home."
+msgstr ""
+
+msgid "The route is already closing after this voyage."
+msgstr ""
+
 msgid "The side of the square map, in hexes."
 msgstr ""
 
@@ -3622,6 +3631,12 @@ msgid "The trader's last route is still at sea: the next one starts after it."
 msgstr ""
 
 msgid "The vessel from %s is back: sold for %d coins, bought for %d coins."
+msgstr ""
+
+msgid "The vessel from %s was lost at sea on the way home: the bought goods are gone. Sold for %d coins, bought for %d coins."
+msgstr ""
+
+msgid "The vessel is already returning home: the route is cancelled when it arrives."
 msgstr ""
 
 msgid "The vessel to %s was lost at sea: its cargo is gone."
@@ -3732,6 +3747,9 @@ msgstr ""
 msgid "Time to maturity:"
 msgstr ""
 
+msgid "To partner, %s left"
+msgstr ""
+
 msgid "Toggle using this product as food"
 msgstr ""
 
@@ -3796,6 +3814,9 @@ msgid "Tundra"
 msgstr ""
 
 msgid "Turn a one-time deal into a standing contract"
+msgstr ""
+
+msgid "Turn the vessel around: it returns home in the time it has already sailed, and the route is cancelled."
 msgstr ""
 
 msgid "Unavailable goods"

@@ -9,12 +9,20 @@
 #   3. The arrival pays the partner's price (twice the local price) and the route goes on by
 #      itself: the next voyage starts at once.
 #   4. A bought good comes into the warehouse at the arrival, and its coins leave the treasury.
-#   5. A lost voyage loses its cargo and pays nothing.
-#   6. The reputation counts the units of the successful voyages.
+#   5. A lost voyage still sells its cargo and pays for its purchase at the partner, but the
+#      bought goods never reach the warehouse.
+#   6. The reputation counts the units traded.
 #   7. The slot limit holds a route back.
 #   8. The save round trip keeps the routes and the reputation.
 #   9. The partner's prices follow the quality of the good and the modifiers of the city.
 #  10. A new route waits while the leaving route of the trader is at sea.
+#  11. A route in port is removed by a recall at once.
+#  12. A recall in the first half turns the vessel back before the partner: it returns in the
+#      time it has already sailed, no trade happens, the cargo comes home.
+#  13. A vessel turned back can be lost on the way home: its cargo is lost, no trade happens.
+#  14. A recall in the second half does not turn the vessel: the deal is settled and the route
+#      is removed when it arrives.
+#  15. A voyage lost on the way home still pays for its purchase, but the bought goods are lost.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -133,14 +141,18 @@ func _initialize() -> void:
             "a sale is reported with its revenue: " + str(sink.reports))
     check(manager.get_reputation_units() == 20, "the sold units count for the reputation")
 
-    # 5. A lost voyage loses the cargo and pays nothing: the next arrival uses a rigged chance.
+    # 5. A lost voyage is lost on the way home, after the deal at the partner: the sale is still
+    # paid, and the bought goods never reach the city. The next arrival uses a rigged chance.
     balance["foreign_base_loss_chance"] = 1.0
     coins_before = city.treasury
     manager.advance(300.0)
-    check(city.treasury == coins_before, "a lost voyage pays nothing")
-    check(manager.get_reputation_units() == 20, "a lost voyage adds nothing to the reputation")
-    check(not sink.reports.is_empty() and bool(sink.reports[-1]["lost"]),
-            "a lost voyage reports the loss")
+    check(city.treasury - coins_before == int(round(20 * price)),
+            "a lost voyage still sells its cargo at the partner")
+    check(manager.get_reputation_units() == 40,
+            "a lost voyage counts the units traded at the partner")
+    check(not sink.reports.is_empty() and bool(sink.reports[-1]["lost"])
+            and int(sink.reports[-1].get("revenue", 0)) == int(round(20 * price)),
+            "a lost voyage reports the loss with the settled sale")
     # The third voyage takes the 10 wheat that are left; the lost cargo of the second one is gone.
     check(city.get_storage_amount("wheat") == 0, "the cargo of a lost voyage is not returned")
     balance["foreign_base_loss_chance"] = 0.0
@@ -241,6 +253,139 @@ func _initialize() -> void:
     var kept: Dictionary = slot_manager.get_route(second.route_id)
     check(not kept.is_empty() and not bool(kept.get("retiring", false)),
             "the new route keeps its slot")
+
+    # 11. A route in port is removed by a recall at once.
+    balance["foreign_base_loss_chance"] = 0.0
+    var recall_manager = trade_script.new()
+    recall_manager.initialize(partners)
+    recall_manager.set_slot_limit(1)
+    city.city_storage.clear()
+    city.city_quality_detail.clear()
+    city.treasury = 1000000
+    city.add_to_storage("wheat", 10, "common")
+    var idle_created: Dictionary = recall_manager.create_route("partner_1", [_line("wheat", "sell", 10)])
+    city.remove_from_storage("wheat", 10)
+    check(idle_created.ok, "a route waits in port while its stock is short")
+    recall_manager.remove_route(str(idle_created.route_id))
+    check(recall_manager.get_routes().is_empty(), "a route in port is removed by a recall at once")
+
+    # 12. A voyage recalled in its first half turns back before the partner: it returns in the
+    # time it has already sailed, no trade happens, the cargo comes home, and the route is gone.
+    city.add_to_storage("wheat", 50, "common")
+    var recall_sink := ReportSink.new()
+    recall_manager.voyage_settled.connect(recall_sink.receive)
+    var first_recall: Dictionary = recall_manager.create_route(
+            "partner_1", [_line("wheat", "sell", 10)])
+    var first_recall_id := str(first_recall.route_id)
+    recall_manager.advance(0.1)
+    recall_manager.advance(60.0)
+    var outbound_view: Dictionary = recall_manager.get_route_views()[0]
+    check(str(outbound_view.get("phase", "")) == "outbound",
+            "a voyage before the partner is in the outbound half")
+    var treasury_before_recall: int = city.treasury
+    recall_manager.remove_route(first_recall_id)
+    var turning_view: Dictionary = recall_manager.get_route_views()[0]
+    check(str(turning_view.get("state", "")) == "sailing"
+            and bool(turning_view.get("recalled", false))
+            and bool(turning_view.get("retiring", false))
+            and str(turning_view.get("phase", "")) == "homeward",
+            "a recall in the first half turns the voyage back and closes the route on arrival")
+    check(absf(float(turning_view.get("remaining", 0.0)) - 60.0) < 0.01,
+            "the way home takes as long as the vessel has already sailed: %s"
+                    % str(turning_view.get("remaining", 0.0)))
+    check(city.get_storage_amount("wheat") == 40,
+            "the cargo of a vessel turned back stays on board until it docks")
+    recall_manager.advance(59.0)
+    check(not recall_manager.get_routes().is_empty(),
+            "the vessel turned back is still on its way home")
+    recall_manager.advance(2.0)
+    check(recall_manager.get_routes().is_empty(),
+            "the route of a vessel turned back is removed when it docks")
+    check(city.get_storage_amount("wheat") == 50,
+            "the cargo of a vessel turned back comes back into the warehouse")
+    check(city.treasury == treasury_before_recall and recall_sink.reports.is_empty(),
+            "a voyage turned back before the partner makes no deal")
+
+    # 13. A recalled vessel can still be lost on the way home: the cargo from the city is lost
+    # and the route is removed, with no trade.
+    balance["foreign_base_loss_chance"] = 1.0
+    var lost_back: Dictionary = recall_manager.create_route(
+            "partner_1", [_line("wheat", "sell", 10)])
+    var lost_back_id := str(lost_back.route_id)
+    recall_manager.advance(0.1)
+    recall_manager.advance(50.0)
+    recall_manager.remove_route(lost_back_id)
+    treasury_before_recall = city.treasury
+    recall_manager.advance(51.0)
+    check(recall_manager.get_routes().is_empty(),
+            "a lost vessel turned back is removed after the arrival")
+    check(city.get_storage_amount("wheat") == 40,
+            "the cargo of a lost vessel turned back is gone")
+    check(city.treasury == treasury_before_recall, "a lost vessel turned back makes no deal")
+    var lost_back_report: Dictionary = recall_sink.reports[-1] if not recall_sink.reports.is_empty() else {}
+    check(not lost_back_report.is_empty() and bool(lost_back_report.get("lost", false))
+            and int(lost_back_report.get("revenue", 0)) == 0
+            and (lost_back_report.get("sold", {}) as Dictionary).is_empty(),
+            "a lost vessel turned back reports the loss with no trade")
+    balance["foreign_base_loss_chance"] = 0.0
+
+    # 14. A recall in the second half does not turn the vessel around: the voyage comes home,
+    # the deal is settled, and the route is removed.
+    city.add_to_storage("wheat", 50, "common")
+    var home_recall: Dictionary = recall_manager.create_route(
+            "partner_1", [_line("wheat", "sell", 10)])
+    var home_recall_id := str(home_recall.route_id)
+    recall_manager.advance(0.1)
+    recall_manager.advance(200.0)
+    var homeward_view: Dictionary = recall_manager.get_route_views()[0]
+    check(str(homeward_view.get("phase", "")) == "homeward",
+            "a voyage after the partner is in the homeward half")
+    recall_manager.remove_route(home_recall_id)
+    var pending_view: Dictionary = recall_manager.get_route_views()[0]
+    check(str(pending_view.get("state", "")) == "sailing"
+            and bool(pending_view.get("recalled", false))
+            and bool(pending_view.get("retiring", false))
+            and absf(float(pending_view.get("remaining", 0.0)) - 100.0) < 0.01,
+            "a recall in the second half only closes the route on arrival: remaining %s"
+                    % str(pending_view.get("remaining", 0.0)))
+    treasury_before_recall = city.treasury
+    recall_manager.advance(100.0)
+    check(recall_manager.get_routes().is_empty(),
+            "the route recalled in the second half is removed when the vessel arrives")
+    check(city.treasury - treasury_before_recall == int(round(10 * price)),
+            "the voyage recalled in the second half still sells its cargo at the partner")
+    var home_report: Dictionary = recall_sink.reports[-1] if not recall_sink.reports.is_empty() else {}
+    check(not home_report.is_empty() and not bool(home_report.get("lost", true))
+            and int(home_report.get("revenue", 0)) == int(round(10 * price)),
+            "the second-half recall still reports the settled voyage")
+
+    # 15. A voyage lost on the way home still pays for its purchase, but the bought goods never
+    # reach the city.
+    var loss_manager = trade_script.new()
+    loss_manager.initialize(partners)
+    loss_manager.set_slot_limit(1)
+    var loss_sink := ReportSink.new()
+    loss_manager.voyage_settled.connect(loss_sink.receive)
+    balance["foreign_base_loss_chance"] = 1.0
+    var buy_lost: Dictionary = loss_manager.create_route("partner_1", [_line("wheat", "buy", 10)])
+    var buy_lost_id := str(buy_lost.route_id)
+    loss_manager.advance(0.1)
+    loss_manager.advance(200.0)
+    loss_manager.remove_route(buy_lost_id)
+    var coins_before_lost: int = city.treasury
+    var storage_before_lost: int = city.get_storage_amount("wheat")
+    loss_manager.advance(100.0)
+    var expected_cost := int(round(10 * loss_manager.get_partner_sell_price("partner_1", "wheat")))
+    check(city.treasury == coins_before_lost - expected_cost,
+            "a lost voyage still pays for the purchase at the partner")
+    check(city.get_storage_amount("wheat") == storage_before_lost,
+            "the bought goods of a lost voyage never reach the warehouse")
+    var loss_report: Dictionary = loss_sink.reports[-1] if not loss_sink.reports.is_empty() else {}
+    check(not loss_report.is_empty() and bool(loss_report.get("lost", false))
+            and int(loss_report.get("cost", 0)) == expected_cost
+            and not (loss_report.get("bought", {}) as Dictionary).is_empty(),
+            "a lost voyage reports the purchase it paid for and lost")
+    balance["foreign_base_loss_chance"] = 0.0
 
     _finish()
 
