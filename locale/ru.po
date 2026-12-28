@@ -1560,6 +1560,9 @@ msgstr "Все вехи достигнуты."
 msgid "Every non-branded product with category \"food\" must be listed in exactly one of the category_groups of the food_variety bonus."
 msgstr "Каждый небрендовый товар категории «food» должен быть перечислен ровно в одной из category_groups бонуса food_variety."
 
+msgid "Every vessel from game_balance.foreign_trade.foreign_vessels must carry more units and have a smaller time_factor than the one before it, and its tech must name an existing technology."
+msgstr "Каждое судно из game_balance.foreign_trade.foreign_vessels должно перевозить больше единиц груза и иметь меньший time_factor, чем предыдущее, а его tech должна ссылаться на существующую технологию."
+
 msgid "Every zone maps each family the generator places — plain, hill, mountain, swamp, the keys of terrain_config — to a terrain that carries the same \"family\" field. Otherwise the hexes of that family keep the raw family name on the map instead of a terrain: no icon, no yields, no vegetation."
 msgstr "Каждая зона сопоставляет каждое семейство, которое размещает генератор (равнина, холмы, горы, болота — ключи terrain_config), местности с тем же значением поля \"family\". Иначе гексы этого семейства остаются на карте с именем семейства вместо местности: без значка, без добычи и без растительности."
 
@@ -1691,6 +1694,12 @@ msgstr "Прогноз: новый учитель без письменных н
 
 msgid "Foreign trade"
 msgstr "Внешняя торговля"
+
+msgid "Foreign trade vessel \"%s\" breaks the progression of capacity and voyage time."
+msgstr "Судно дальней торговли «%s» нарушает прогрессию вместимости и времени рейса."
+
+msgid "Foreign trade vessel: broken progression"
+msgstr "Судно дальней торговли: нарушена прогрессия"
 
 msgid "Found %d problems. Some recipes, resources and technologies may work incorrectly — check the files in the res://data folder."
 msgstr "Найдено проблем: %d. Часть рецептов, ресурсов и технологий может работать некорректно — проверьте файлы в папке res://data."
@@ -3933,8 +3942,17 @@ msgstr "Вертикальная синхронизация"
 msgid "Very high"
 msgstr "Очень высокая"
 
+msgid "Vessel: %s"
+msgstr "Судно: %s"
+
+msgid "Vessel: %s — %d units per voyage"
+msgstr "Судно: %s — %d ед. груза за рейс"
+
 msgid "Video"
 msgstr "Видео"
+
+msgid "Voyage time: %d%% of the partner's round trip. Research new technologies to sail larger, faster vessels."
+msgstr "Время рейса: %d%% от туда-обратно к партнёру. Изучайте новые технологии, чтобы плавать на более крупных и быстрых судах."
 
 msgid "Wetland"
 msgstr "Болото"
@@ -8433,6 +8451,18 @@ msgstr "Аромат города"
 msgctxt "fame_groups.challenge.name"
 msgid "Wool Clothes the Towns Ask for by Name"
 msgstr "Шерстяная одежда, которую спрашивают по имени"
+
+msgctxt "game_balance.foreign_trade.foreign_vessels.name"
+msgid "Cog"
+msgstr "Когг"
+
+msgctxt "game_balance.foreign_trade.foreign_vessels.name"
+msgid "Galleon"
+msgstr "Галеон"
+
+msgctxt "game_balance.foreign_trade.foreign_vessels.name"
+msgid "Galley"
+msgstr "Галера"
 
 msgctxt "groups.name"
 msgid "Aromatic Plants"
@@ -16287,6 +16317,14 @@ msgid "Reduces the effect of distance from the city on the work cost of building
 msgstr "Снижает вклад расстояния от города в стоимость труда при строительстве улучшений на 30%.\nОткрывает тележную дорогу (уровень дороги 2): до 30 ед./сек на участок вместо 10."
 
 msgctxt "technologies.description"
+msgid "Replaces the cog with the galleon in distant trade: 320 units per voyage and -15% voyage time."
+msgstr "Заменяет когг на галеон в дальней торговле: 320 ед. груза за рейс и -15% ко времени рейса."
+
+msgctxt "technologies.description"
+msgid "Replaces the galley with the cog in distant trade: 180 units per voyage and -10% voyage time."
+msgstr "Заменяет галеру на когг в дальней торговле: 180 ед. груза за рейс и -10% ко времени рейса."
+
+msgctxt "technologies.description"
 msgid "Reveals [ref:resources:whales] and [ref:resources:sperm_whales] and unlocks [ref:improvements:whaling_boats]."
 msgstr "Открывает [ref:resources:whales|китов] и [ref:resources:sperm_whales|кашалотов] и позволяет строить [ref:improvements:whaling_boats|китобойные суда]."
 
@@ -16499,6 +16537,10 @@ msgid "[ref:improvements:fishing_boats|Fishing boats]: +25% production.\nScoutin
 msgstr "[ref:improvements:fishing_boats|Рыбацкие лодки]: +25% к производству.\nРазведка: до 7 тайлов на область, до 2 одновременных экспедиций, -30% к доплате за дальность разведки и +25% к максимальной дистанции прокрутки карты от города.\nПозволяет морскую торговлю с прибрежными городами через [ref:improvements:harbor|гавани] без дороги.\nДальние рейсы ([ref:technologies:long_distance_trade|Заграничная торговля]) теряют меньше грузов по компасному курсу: -5% к шансу гибели рейса."
 
 msgctxt "technologies.flavor"
+msgid "A bigger hold is of little use if the hull cannot stand the crossing or be worked by a small crew far from shore. Shipwrights stepped two or three masts with square courses and a lateen mizzen, braced the frames with transverse bulkheads, and raised a high stern over a deep waist so that the deck shipped less water. The ocean-going carracks and galleons that followed drew on the sewn-plank and bulkhead traditions of the Indian Ocean as much as on the framed hulls of the northern yards: a merchantman could now carry a city's trade across an ocean in one passage and bring it home dry."
+msgstr "Большой трюм бесполезен, если корпус не выдержит перехода или им не управлять небольшим экипажем вдали от берега. Корабельные мастера ставили две-три мачты с прямыми парусами и латинской бизанью, укрепляли набор поперечными переборками и поднимали высокий кормовой замок над глубоким трюмом, чтобы палуба меньше заливалась водой. Океанские каракки и галеоны, пришедшие вслед, впитали и традицию сшитых досок с переборками Индийского океана, и рамочный набор северных верфей: купеческое судно теперь могло везти торговлю города через океан за один переход и привести её домой сухой."
+
+msgctxt "technologies.flavor"
 msgid "A bill let a merchant settle an account in a city he had never visited: the coin stayed at home and a scrap of paper crossed the road. Such letters of credit circulated in Song China and in the markets of the Islamic world long before European fairs entered them in their ledgers. An outpost beyond the Region was costly chiefly because it lay far away, and the distance could now be paid on paper instead of in coin."
 msgstr "Вексель позволял купцу закрыть счёт в городе, где он никогда не бывал: монеты оставались дома, а дорогу проходила бумага. Такие платёжные письма ходили в Китае эпохи Сун и на рынках исламского мира задолго до того, как европейские ярмарки занесли их в свои книги. Фактория за пределами Региона была дорога главным образом из-за дальности, и теперь её можно было оплатить бумагой вместо монет."
 
@@ -16537,6 +16579,10 @@ msgstr "Поле, засеваемое одним и тем же зерном и
 msgctxt "technologies.flavor"
 msgid "A firm bed of rubble carries the weight; fitted stones hold the surface together. When the rains come, loaded carts can still reach the city."
 msgstr "Прочное основание из щебня выдерживает тяжесть возов, а плотно подогнанные камни держат покрытие. Даже в дождь гружёные телеги добираются до города."
+
+msgctxt "technologies.flavor"
+msgid "A galley is long and light, built to be rowed along a coast; a merchant hull is deep and broad, framed to carry a full hold across open water without a bank of oars. The cog took a clinker-built hull of overlapping planks, a square of [ref:products:canvas|canvas] on its mast and a rudder on the sternpost, its high sides keeping a deck-load dry in a following sea. Deep merchant hulls answered the same need as the sewn-plank ships of the Indian Ocean, and the ropewalk let the yards rig them with cordage thick enough for a crossing. Bulk cargo over open water became a trade in its own right rather than a coastal errand."
+msgstr "Галера длинна и легка, её гребут вдоль берега; купеческий корпус глубок и широк, он сложен, чтобы везти полный трюм через открытое море без ряда вёсел. Когг имеет клинкерный набор из перекрывающихся досок, прямое полотно [ref:products:canvas|парусины] на мачте и руль на ахтерштевне, а высокие борта берегут палубный груз от попутной зыби. Глубокие купеческие корпуса отвечали той же потребности, что и сшитые доски Индийского океана, а верфь с канатной дорогой позволяла оснащать их снастями достаточно толстыми для перехода. Перевозка массовых грузов через открытое море стала самостоятельным ремеслом, а не прибрежным поручением."
 
 msgctxt "technologies.flavor"
 msgid "A governor might leave his post before the next harvest. The people who kept the land registers, checked the accounts and drafted his orders often stayed to serve his successor. In Han China the Imperial Academy prepared students for careers in government."
@@ -17375,6 +17421,10 @@ msgid "Navigation"
 msgstr "Навигация"
 
 msgctxt "technologies.name"
+msgid "Ocean Galleons"
+msgstr "Океанские галеоны"
+
+msgctxt "technologies.name"
 msgid "Oil Making"
 msgstr "Маслоделие"
 
@@ -17497,6 +17547,10 @@ msgstr "Винтовой пресс"
 msgctxt "technologies.name"
 msgid "Scriptoriums"
 msgstr "Скриптории"
+
+msgctxt "technologies.name"
+msgid "Seagoing Hulls"
+msgstr "Мореходные корпуса"
 
 msgctxt "technologies.name"
 msgid "Sericulture"
@@ -17637,6 +17691,14 @@ msgstr "Астрономия: -5% к шансу гибели рейса, -5% к�
 msgctxt "technologies.unlock_effects.name"
 msgid "Automatically collects a poll tax from every citizen."
 msgstr "С каждого жителя автоматически взимается подушный налог."
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Cog: 180 units per voyage, -10% voyage time"
+msgstr "Когг: 180 ед. груза за рейс, -10% ко времени рейса"
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Galleon: 320 units per voyage, -15% voyage time"
+msgstr "Галеон: 320 ед. груза за рейс, -15% ко времени рейса"
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Lets you set lawkeeper powers."

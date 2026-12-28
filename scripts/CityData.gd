@@ -4503,6 +4503,26 @@ func get_builder_labor() -> float:
 func get_foreign_trade_slots() -> int:
     return foreign_trade_slots
 
+# The vessel of the distant trade: the highest tier of foreign_vessels whose technology
+# is unlocked. The first tier is the baseline of the mechanic and applies before any
+# tier is unlocked. Names in the records are localized at load by data_loader.
+func get_foreign_vessel() -> Dictionary:
+    var vessels = GameData.game_balance.get("foreign_vessels", [])
+    if not (vessels is Array) or vessels.is_empty():
+        return {}
+    var current: Dictionary = {}
+    for vessel in vessels:
+        if not (vessel is Dictionary):
+            continue
+        var tech_id := str(vessel.get("tech", ""))
+        if not tech_id.is_empty() and not is_tech_unlocked(tech_id):
+            continue
+        if current.is_empty() or float(vessel.get("capacity", 0.0)) >= float(current.get("capacity", 0.0)):
+            current = vessel
+    if current.is_empty() and vessels[0] is Dictionary:
+        return vessels[0]
+    return current
+
 # The voyage effects of the city: { "voyage_loss_reduction": float,
 # "voyage_time_reduction": float }. Two sources add up, because they are
 # independent factors of a safe, fast crossing:

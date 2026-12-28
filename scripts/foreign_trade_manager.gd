@@ -256,6 +256,7 @@ func _depart(route: Dictionary) -> void:
     route["sailing_lines"] = _copy_lines(route["lines"])
     route["state"] = STATE_SAILING
     route["elapsed"] = 0.0
+    route["vessel_id"] = str(_vessel().get("id", ""))
     # The supply effects are fixed at departure, like the duration: the yard may
     # run out of sheets while the vessel is at sea, but the hull already sailed.
     var effects := _voyage_effects()
@@ -365,10 +366,12 @@ func get_route_views() -> Array:
         var phase := ""
         if sailing:
             phase = _phase_of(route)
+        var vessel_id := str(route.get("vessel_id", ""))
         views.append({
             "kind": "route",
             "id": str(route["id"]),
             "name": str(partner.get("name", "")),
+            "vessel": _vessel_name(vessel_id),
             "type": "route",
             "price": 0,
             "state": str(route["state"]),
@@ -435,6 +438,29 @@ func _return_cargo(route: Dictionary) -> void:
     route["cargo"] = {}
 
 
+# The vessel that sails the routes now (CityData.get_foreign_vessel). The balance table
+# holds the progression of hulls; an empty result means a test without loaded data.
+func _vessel() -> Dictionary:
+    var city_data = _city_data()
+    if city_data != null and city_data.has_method("get_foreign_vessel"):
+        var vessel = city_data.get_foreign_vessel()
+        if vessel is Dictionary:
+            return vessel
+    return {}
+
+
+# The localized name of a vessel by id; an empty id names the vessel of the city now.
+func _vessel_name(vessel_id: String) -> String:
+    if vessel_id.is_empty():
+        return str(_vessel().get("name", ""))
+    var vessels = _game_data().game_balance.get("foreign_vessels", [])
+    if vessels is Array:
+        for vessel in vessels:
+            if vessel is Dictionary and str(vessel.get("id", "")) == vessel_id:
+                return str(vessel.get("name", ""))
+    return ""
+
+
 # The voyage effects of the city's supplied professions (CityData.get_voyage_effects):
 # { "voyage_loss_reduction": float, "voyage_time_reduction": float }. Empty when the
 # city has no such supply (or no WorkerManager to report it).
@@ -455,12 +481,14 @@ func _effective_loss_chance(effects: Dictionary) -> float:
     return clampf(base - reduction, 0.0, 1.0)
 
 
-# The duration of a voyage to the partner under the given effects: the partner's round
-# trip less the fractional time reduction (never below one second).
+# The duration of a voyage to the partner under the given effects and the current vessel:
+# the partner's round trip less the fractional time reduction, scaled by the vessel's
+# time_factor (never below one second).
 func _effective_duration(partner: Dictionary, effects: Dictionary) -> float:
     var base := float(partner.get("voyage_minutes", 5.0)) * 60.0
     var reduction := clampf(float(effects.get("voyage_time_reduction", 0.0)), 0.0, 1.0)
-    return maxf(base * (1.0 - reduction), 1.0)
+    var time_factor := clampf(float(_vessel().get("time_factor", 1.0)), 0.01, 1.0)
+    return maxf(base * (1.0 - reduction) * time_factor, 1.0)
 
 
 # The loss roll of one voyage. It is a pure function of the world seed, the route and the
@@ -535,7 +563,7 @@ func _check_lines(partner: Dictionary, lines: Array) -> String:
         return tr("Unknown partner.")
     if lines.is_empty():
         return tr("A route needs at least one line.")
-    var capacity := _balance_int("foreign_base_capacity", 100)
+    var capacity := maxi(1, int(_vessel().get("capacity", 100)))
     var total_sell := 0
     var total_buy := 0
     var seen: Dictionary = {}
