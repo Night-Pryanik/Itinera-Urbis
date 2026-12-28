@@ -116,6 +116,10 @@ func _initialize() -> void:
 	manager.set_slot_limit(1)
 
 	# 8. The save round trip.
+	# The trader is back: a route is created again for the round trip (step 7 removed the old one).
+	manager.set_slot_limit(1)
+	route_id = manager.create_route("partner_1", [_line("wheat", "sell", 5)]).route_id
+	manager.advance(0.1)
 	# JSON turns the integers into floats, so the check compares the fields, not the text.
 	var restored = trade_script.new()
 	restored.initialize(partners)
