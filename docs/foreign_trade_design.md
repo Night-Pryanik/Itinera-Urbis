@@ -66,8 +66,8 @@ because no town produces it.
   and the route is removed when it docks. A voyage in its second half is already on its way
   home, so the recall only closes the route after this voyage arrives, and the voyage is
   settled as usual.
-- The base capacity of the first vessel (galley) is about 100 units per direction per voyage.
-  Technologies increase it.
+- The cargo capacity of each direction of a voyage comes from the current vessel (see "Vessels");
+  the first vessel (galley) carries 100 units per direction per voyage.
 - A voyage can be lost with a base chance of about 20%. Technologies reduce the chance. The loss
   happens on the return leg, after the deal at the partner: the sale is paid and the purchase is
   spent, but the bought goods never reach the city. The route continues on its own, and the next
@@ -85,14 +85,26 @@ because no town produces it.
 
 ## Vessels
 
-Vessels are typed by era. One or two types per era, each faster and larger than the previous one:
+The transport ships of the distant trade form a progression: each tier carries more units per
+voyage (in each direction) and crosses faster. The current vessel is the highest tier of
+`foreign_vessels` in `data/game_balance.json` whose technology is unlocked (`CityData.get_foreign_vessel`);
+the first tier is the baseline before any tier technology is researched. The speed is a
+`time_factor` that scales the partner's round trip, multiplying on top of the voyage time
+reductions from Astronomy and supplied professions. A departure fixes the vessel and the
+duration of that voyage, so researching a new technology at sea affects the next departure.
 
-- Antiquity: galley.
-- Medieval: cog or dhow.
-- Renaissance: caravel, then galleon.
+| Vessel | Technology | Capacity | Voyage time |
+| --- | --- | --- | --- |
+| Galley | Shipbuilding (Antiquity) | 100 | 100% (baseline) |
+| Cog | Seagoing Hulls (Medieval, needs Compass + Rope Twisting) | 180 | 90% |
+| Galleon | Ocean Galleons (Renaissance, needs Seagoing Hulls) | 320 | 85% |
 
-Vessels are not yet objects in the game. The types are recorded in the data now, so that the
-mechanic can later become objects (construction, upkeep, loss) without changing the data.
+Steamship and container ship are deliberately deferred until the technology tree approaches
+steam power and industrial shipping.
+
+Vessels are types derived from technologies, not objects in the game: there is no construction,
+upkeep or separate ship loss. The data layout keeps the door open for those without changing
+the save format.
 
 ## Trader and route slots
 
@@ -137,8 +149,9 @@ mechanic can later become objects (construction, upkeep, loss) without changing 
 What is in the game now, and where it lives.
 
 - **Data.** The recipe `foreign_market_trade` (data/crafts/pseudo.json) runs in the market and is
-  unlocked by the technology `long_distance_trade`. The balance numbers are in
-  data/game_balance.json, block `foreign_trade`; the data validator checks every field of it
+  unlocked by the technology `long_distance_trade`. The balance numbers and the vessel progression
+  are in data/game_balance.json, block `foreign_trade`; the data validator checks every field of it
+  and that each vessel carries more and crosses faster than the one before it
   (scripts/data_validator.gd).
 - **Partners.** scripts/foreign_partner_manager.gd generates the partners with the towns of a new
   game: their unique goods, names and voyage times. The count is chosen in the new-game menu
@@ -183,12 +196,13 @@ What is in the game now, and where it lives.
   voyage halves),
   tests/test_foreign_routes_restore.gd (the whole player path: a staffed market, a route on its
   way, the save, the continue; the route slot and the available-route count are right before the
-  first tick, and the route survives the tick).
+  first tick, and the route survives the tick), and tests/test_foreign_vessels.gd (the vessel
+  progression, cargo capacity, voyage time, stacking with technology effects, the vessel fixed
+  at departure, and the save round trip).
 
 ## Known gaps
 
 - The interface of the form is only partly checked: the rows and the language are tested
   (test_foreign_routes_ui), the form's controls are checked by hand in the game.
-- The vessel types of the eras are recorded in the data, not yet objects (see "Vessels").
 - The numbers (capacity, voyage time, loss chance, the 2% per reputation level and its cap of 50%)
   are the first proposal and are to be tuned with the real game.

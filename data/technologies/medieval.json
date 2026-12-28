@@ -368,6 +368,19 @@
       "icon": "powder_metallurgy.png",
       "description": "Unlocks refining clean [ref:products:platinum|platinum] from [ref:products:platinum_grains|platinum grains] with [ref:products:aqua_regia|aqua regia] and [ref:products:sal_ammoniac|sal ammoniac] in the [ref:buildings:alchemist_house|alchemist's house] and the [ref:buildings:chemical_workshop|chemical workshop]. Also unlocks forged [ref:products:platinum_jewelry|platinum jewelry], [ref:products:platinum_vessels|platinum vessels], a fine-charge cementation recipe for [ref:products:brass|brass] and platinum [ref:products:coinage|coinage] at the [ref:buildings:mint|mint].",
       "flavor": "A powder is not a heap of small ingots. Milled fine, dissolved and precipitated as a pure salt, then burnt down to sponge, metal can be pressed into a coherent cake and consolidated white-hot without ever being melted as a bulk liquid. Stronger acids distilled in glass vessels and hotter, steadier furnaces together made this route practical: they supplied both the pure salt and the clean refractory hearth on which sponge platinum compacts into malleable bar."
+    },
+    {
+      "id": "merchant_hulls",
+      "name": "Seagoing Hulls",
+      "era": "medieval",
+      "science_cost": 6.0,
+      "prerequisites": [ [ "compass", "rope_twisting" ] ],
+      "icon": "merchant_hulls.png",
+      "description": "Replaces the galley with the cog in distant trade: 180 units per voyage and -10% voyage time.",
+      "flavor": "A galley is long and light, built to be rowed along a coast; a merchant hull is deep and broad, framed to carry a full hold across open water without a bank of oars. The cog took a clinker-built hull of overlapping planks, a square of [ref:products:canvas|canvas] on its mast and a rudder on the sternpost, its high sides keeping a deck-load dry in a following sea. Deep merchant hulls answered the same need as the sewn-plank ships of the Indian Ocean, and the ropewalk let the yards rig them with cordage thick enough for a crossing. Bulk cargo over open water became a trade in its own right rather than a coastal errand.",
+      "unlock_effects": [
+        { "icon": "shipbuilding.png", "name": "Cog: 180 units per voyage, -10% voyage time" }
+      ]
     }
   ]
 }

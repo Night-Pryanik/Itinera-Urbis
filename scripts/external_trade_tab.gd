@@ -145,6 +145,7 @@ static func income_color() -> Color:
 # The scene nodes of the column (filled in setup).
 var external_panel: Control = null
 var route_capacity_label: Label = null
+var vessel_label: Label = null
 var deals_section: Control = null
 var partners_section: Control = null
 var distant_section: Control = null
@@ -223,15 +224,21 @@ func setup(panel: Control, helpers: Node) -> void:
     deals_section = panel.get_node_or_null("DealsSection")
     partners_section = panel.get_node_or_null("PartnersSection")
     distant_section = panel.get_node_or_null("DistantSection")
+    vessel_label = Label.new()
+    vessel_label.name = "VesselLabel"
+    vessel_label.visible = false
+    vessel_label.add_theme_color_override("font_color", caption_color())
     route_capacity_label = Label.new()
     route_capacity_label.name = "RouteCapacityLabel"
     route_capacity_label.visible = false
     route_capacity_label.add_theme_color_override("font_color", caption_color())
     route_capacity_label.tooltip_text = tr("Free trade route slots out of the staffed market capacity")
     var capacity_parent: Control = distant_section if distant_section != null else panel
+    capacity_parent.add_child(vessel_label)
     capacity_parent.add_child(route_capacity_label)
     if distant_section != null:
-        distant_section.move_child(route_capacity_label, 0)
+        distant_section.move_child(vessel_label, 0)
+        distant_section.move_child(route_capacity_label, 1)
     deals_list = panel.get_node_or_null("DealsSection/DealsScroll/DealsList")
     partners_list = panel.get_node_or_null("PartnersSection/PartnersScroll/PartnersList")
     distant_list = panel.get_node_or_null("DistantSection/DistantScroll/DistantList")
@@ -310,6 +317,14 @@ func _update_route_capacity_label() -> void:
         route_capacity_label.visible = unlocked
         if unlocked:
             route_capacity_label.text = tr("Available trade routes: %d / %d") % [available, capacity]
+    if vessel_label != null and is_instance_valid(vessel_label):
+        vessel_label.visible = unlocked
+        if unlocked:
+            var vessel := CityData.get_foreign_vessel()
+            vessel_label.text = tr("Vessel: %s — %d units per voyage") \
+                    % [str(vessel.get("name", "")), maxi(0, int(vessel.get("capacity", 100)))]
+            vessel_label.tooltip_text = tr("Voyage time: %d%% of the partner's round trip. Research new technologies to sail larger, faster vessels.") \
+                    % int(round(clampf(float(vessel.get("time_factor", 1.0)), 0.01, 1.0) * 100.0))
     _update_route_button(available, capacity, routes)
 
 
@@ -1206,12 +1221,13 @@ func _collect_routes() -> Array:
 func _routes_signature_of(routes: Array) -> String:
     var parts: Array = []
     for route in routes:
-        parts.append("%s|%s|%s|%s|%s|%s" % [
+        parts.append("%s|%s|%s|%s|%s|%s|%s" % [
                 str(route.get("id", "")), str(route.get("state", "")),
                 "1" if bool(route.get("retiring", false)) else "0",
                 "1" if bool(route.get("recalled", false)) else "0",
                 str(route.get("phase", "")),
-                str(route.get("summary", ""))])
+                str(route.get("summary", "")),
+                str(route.get("vessel", ""))])
     return ";".join(PackedStringArray(parts))
 
 
@@ -1249,6 +1265,9 @@ func _build_route_row(deal: Dictionary) -> VBoxContainer:
     var name_label := Label.new()
     name_label.text = str(deal.get("name", ""))
     name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    var vessel_name := str(deal.get("vessel", ""))
+    if not vessel_name.is_empty():
+        name_label.tooltip_text = tr("Vessel: %s") % vessel_name
     row.add_child(name_label)
     var state := str(deal.get("state", ""))
     var status := Label.new()
@@ -1351,7 +1370,7 @@ func _ensure_route_button() -> void:
     _route_button.tooltip_text = tr("A route to a partner beyond the map. It needs a trader on the foreign trade recipe in the market.")
     _route_button.pressed.connect(_on_route_button_pressed)
     distant_section.add_child(_route_button)
-    distant_section.move_child(_route_button, 1)
+    distant_section.move_child(_route_button, 2)
 
 
 func _on_locale_changed(_locale: String) -> void:

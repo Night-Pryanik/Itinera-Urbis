@@ -607,7 +607,7 @@ func _update_foreign_route_plan_panel() -> void:
 
 
 func _foreign_route_capacity() -> int:
-    return maxi(0, int(GameData.game_balance.get("foreign_base_capacity", 100)))
+    return maxi(0, int(CityData.get_foreign_vessel().get("capacity", 100)))
 
 
 func _foreign_route_plan_used_capacity(direction: String) -> int:

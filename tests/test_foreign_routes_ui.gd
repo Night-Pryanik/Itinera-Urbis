@@ -94,6 +94,8 @@ func _run() -> void:
             "the distant trade partners are hidden before Foreign Trade is researched")
     check(not tab.route_capacity_label.visible,
             "route capacity is hidden before Foreign Trade is researched")
+    check(not tab.vessel_label.visible,
+            "the vessel is hidden before Foreign Trade is researched")
     check(tab.route_capacity_label.get_parent() == tab.distant_section,
             "the route capacity belongs to the distant trade partners section")
     check(tab._route_button == null or tab._route_button.get_parent() == tab.distant_section,
@@ -110,6 +112,22 @@ func _run() -> void:
     check(tab.route_capacity_label.text == "Available trade routes: 1 / 3",
             "route capacity shows free slots out of the total capacity: "
                     + tab.route_capacity_label.text)
+    check(tab.vessel_label.visible
+            and tab.vessel_label.text == "Vessel: Galley — 100 units per voyage",
+            "the section names the current vessel and its cargo: " + tab.vessel_label.text)
+    city_data.unlocked_technologies.append("merchant_hulls")
+    tab.update_values()
+    check(tab.vessel_label.text == "Vessel: Cog — 180 units per voyage"
+            and tab.vessel_label.tooltip_text.begins_with("Voyage time: 90%"),
+            "Seagoing Hulls switches the section to the cog: " + tab.vessel_label.text)
+    city_data.unlocked_technologies.append("ocean_galleons")
+    tab.update_values()
+    check(tab.vessel_label.text == "Vessel: Galleon — 320 units per voyage"
+            and tab.vessel_label.tooltip_text.begins_with("Voyage time: 85%"),
+            "Ocean Galleons switches the section to the galleon: " + tab.vessel_label.text)
+    city_data.unlocked_technologies.erase("merchant_hulls")
+    city_data.unlocked_technologies.erase("ocean_galleons")
+    tab.update_values()
     check(not tab._route_button.disabled,
             "the new-route button is active while a free slot exists")
     check(tab._route_button.tooltip_text
@@ -454,6 +472,18 @@ func _run() -> void:
                                     town_ui._foreign_route_plan_used_capacity("buy"),
                                     town_ui._foreign_route_capacity()],
                     "the plan panel shows loaded units against vessel capacity per direction")
+            check(town_ui._foreign_route_capacity() == 100,
+                    "the plan uses the galley's capacity by default")
+            city_data.unlocked_technologies.append("merchant_hulls")
+            town_ui._update_foreign_route_plan_summary()
+            check(town_ui._foreign_route_capacity() == 180
+                    and town_ui._route_capacity_label.text
+                            == "Cargo capacity: sell %d / %d, buy %d / %d units" \
+                            % [town_ui._foreign_route_plan_used_capacity("sell"), 180,
+                                    town_ui._foreign_route_plan_used_capacity("buy"), 180],
+                    "the plan follows the vessel unlocked by Seagoing Hulls")
+            city_data.unlocked_technologies.erase("merchant_hulls")
+            town_ui._update_foreign_route_plan_summary()
         var saved_plan: Array = (town_ui._foreign_route_plan as Array).duplicate(true)
         var cap: int = int(town_ui._foreign_route_capacity())
         var sell_id: String = str(partner_buys[0])

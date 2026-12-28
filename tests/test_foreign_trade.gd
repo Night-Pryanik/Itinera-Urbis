@@ -63,7 +63,6 @@ func _initialize() -> void:
     get_root().get_node("GameData").load_all_data()
     var balance: Dictionary = get_root().get_node("GameData").game_balance
     balance["foreign_base_loss_chance"] = 0.0
-    balance["foreign_base_capacity"] = 100
     balance["foreign_reputation_units_per_level"] = 1000
 
     var city = get_root().get_node("CityData")
