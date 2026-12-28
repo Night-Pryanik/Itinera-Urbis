@@ -96,8 +96,13 @@ func _test_data_and_fishing(state: Dictionary) -> void:
     for eff in effects:
         if str(eff.get("source", "")) == compass_tech_name:
             compass_effects += 1
-    check(compass_effects == 3,
-            "Compass modifiers must appear in CityData.get_city_effects() (got %d)" % compass_effects, state)
+    var compass_records: int = 0
+    for rec in _gdata.modifiers.get("tech_modifiers", []):
+        if str(rec.get("tech_id", "")) == "compass":
+            compass_records += 1
+    check(compass_records > 0 and compass_effects == compass_records,
+            "Compass modifiers must appear in CityData.get_city_effects() (got %d of %d)"
+                    % [compass_effects, compass_records], state)
     _cdata.unlocked_technologies.clear()
 
 func _test_scouting_and_scroll(state: Dictionary) -> void:
