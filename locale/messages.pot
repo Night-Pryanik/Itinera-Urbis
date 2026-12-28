@@ -3552,6 +3552,9 @@ msgstr ""
 msgid "The trader has left: the route closes after the voyage"
 msgstr ""
 
+msgid "The trader's last route is still at sea: the next one starts after it."
+msgstr ""
+
 msgid "The vessel from %s is back: sold for %d coins, bought for %d coins."
 msgstr ""
 

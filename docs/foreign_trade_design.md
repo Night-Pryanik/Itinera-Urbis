@@ -114,6 +114,8 @@ What is in the game now, and where it lives.
   advanced every frame (scripts/main_map.gd) and saved with the game (scripts/SaveManager.gd).
 - **Slots.** `CityData.foreign_trade_slots` counts the staffed markets that run the recipe, one slot
   each. A route over the limit is retired: the voyage at sea completes, then the route is removed.
+  A route that is leaving keeps its position until it has arrived, so the next route of the trader
+  waits for it (create_route refuses it); a new route never sits behind a leaving one.
 - **Interface.** The routes are rows of the "Trade deals" section (scripts/external_trade_tab.gd),
   with the progress of the voyage. "New foreign route" sets a route up with one good; "Recall" removes
   a route and returns its goods to the warehouse. The bridge to the map is in

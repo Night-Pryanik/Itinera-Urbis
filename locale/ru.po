@@ -3549,6 +3549,9 @@ msgstr "Городки знают, чем славен город."
 msgid "The trader has left: the route closes after the voyage"
 msgstr "Торговец ушёл: маршрут закроется после рейса"
 
+msgid "The trader's last route is still at sea: the next one starts after it."
+msgstr "Последний маршрут торговца ещё в море: следующий начнётся после его возвращения."
+
 msgid "The vessel from %s is back: sold for %d coins, bought for %d coins."
 msgstr "Судно из %s вернулось: продано на %d монет, куплено на %d монет."
 

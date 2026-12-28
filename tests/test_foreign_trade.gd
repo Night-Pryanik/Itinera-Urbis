@@ -14,6 +14,7 @@
 #   7. The slot limit holds a route back.
 #   8. The save round trip keeps the routes and the reputation.
 #   9. The partner's prices follow the quality of the good and the modifiers of the city.
+#  10. A new route waits while the leaving route of the trader is at sea.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -182,6 +183,34 @@ func _initialize() -> void:
     partners.partner["quality"] = {}
     check(manager.get_partner_buy_price("partner_1", "wheat") < buy,
             "a good of the plain quality is cheaper to the partner than a better one")
+
+    # 10. The trader's slot is busy until the route that is leaving has arrived: the next route
+    # waits for it, and it is never created behind it and then cut off by the slot limit.
+    balance["foreign_base_loss_chance"] = 0.0
+    city.add_to_storage("wheat", 40, "common")
+    var slot_manager = trade_script.new()
+    slot_manager.initialize(partners)
+    slot_manager.set_slot_limit(1)
+    var first: Dictionary = slot_manager.create_route("partner_1", [_line("wheat", "sell", 10)])
+    check(first.ok, "the first route is created with the trader")
+    slot_manager.advance(0.1)
+    check(slot_manager.get_route(first.route_id).get("state", "") == "sailing",
+            "the first route sails")
+    slot_manager.set_slot_limit(0)
+    slot_manager.set_slot_limit(1)
+    check(bool(slot_manager.get_route(first.route_id).get("retiring", false)),
+            "the route of a trader that left is leaving")
+    var blocked: Dictionary = slot_manager.create_route("partner_1", [_line("wheat", "sell", 10)])
+    check(not blocked.ok, "a new route waits while the leaving route is at sea")
+    slot_manager.advance(1000.0)
+    check(slot_manager.get_route(first.route_id).is_empty(),
+            "the leaving route is removed when its voyage arrives")
+    var second: Dictionary = slot_manager.create_route("partner_1", [_line("wheat", "sell", 10)])
+    check(second.ok, "the next route is created once the position is free")
+    slot_manager.set_slot_limit(1)
+    var kept: Dictionary = slot_manager.get_route(second.route_id)
+    check(not kept.is_empty() and not bool(kept.get("retiring", false)),
+            "the new route keeps its slot")
 
     _finish()
 

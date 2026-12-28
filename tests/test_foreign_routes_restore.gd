@@ -4,7 +4,8 @@
 # The whole player path, as in test_save_loading: a new game, the market with the Foreign Trade
 # recipe staffed (one route slot), a route to a partner, the save, the menu, "Continue". Checks:
 #
-#   1. The slot is counted by the city tick (CityData.get_foreign_trade_slots), not by the save.
+#   1. The slot is counted by the city tick (CityData.get_foreign_trade_slots) at a staffed market;
+#      the trader is a resident assigned to it, and the save keeps the assignment.
 #   2. The route is created with the slot and sails.
 #   3. After the restore the route is there with the same id, the partners are the same, and the
 #      reputation is the same.
@@ -63,6 +64,12 @@ func _build_and_sail(save_manager: Node) -> bool:
     # 1-2. The city counts the slot of the staffed market; a route is created with it and sails.
     city.unlocked_technologies.append("long_distance_trade")
     city.city_built_buildings.append({"id": "market", "slots": ["foreign_market_trade"]})
+    # The city counts a slot only at a building that has a resident (CityData.do_tick): the
+    # trader is the resident of the market, assigned like any other.
+    var townsfolk = _map.get_node_or_null("TownsfolkManager")
+    city.idle_population = maxi(city.idle_population, 1)
+    check(townsfolk != null and townsfolk.assign_townsfolk(city.city_built_buildings.size() - 1),
+            "a resident is assigned as the trader of the market")
     if not await _wait_for_slots(city, 1):
         return _fail("the staffed market must count one route slot (got %d)"
                 % city.get_foreign_trade_slots())

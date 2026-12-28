@@ -106,7 +106,13 @@ func create_route(partner_id: String, lines: Array) -> Dictionary:
     var partner: Dictionary = _partners.get_partner(partner_id) if _partners != null else {}
     if partner.is_empty():
         return {"ok": false, "message": tr("Unknown partner."), "route_id": ""}
-    if _active_count() >= _slot_limit:
+    # The route takes the next position of the list, and the position is the slot (see
+    # set_slot_limit). A route that is leaving still holds its position until it has arrived, so a
+    # new route waits for it: the list is never longer than the slots.
+    if _routes.size() >= _slot_limit:
+        if _has_leaving_route():
+            return {"ok": false, "route_id": "", "message":
+                    tr("The trader's last route is still at sea: the next one starts after it.")}
         return {"ok": false, "route_id": "", "message":
                 tr("No trader runs a foreign route: put a trader on the foreign trade recipe.")}
     var check := _check_lines(partner, lines)
@@ -177,12 +183,12 @@ func _prune_retired() -> void:
             _routes.remove_at(index)
 
 
-func _active_count() -> int:
-    var count := 0
+# True when a route is on its way out: it still holds a position and blocks the next one.
+func _has_leaving_route() -> bool:
     for route in _routes:
-        if not route.get("retiring", false):
-            count += 1
-    return count
+        if route.get("retiring", false):
+            return true
+    return false
 
 
 # --- The voyage ----------------------------------------------------------------------------------
