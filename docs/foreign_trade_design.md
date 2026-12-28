@@ -93,6 +93,10 @@ mechanic can later become objects (construction, upkeep, loss) without changing 
   sea, or the planned lines of a route in port) and the "Recall" action.
 - While a voyage runs: a timer and a progress bar in the row of the route.
 - On arrival: a notification with the goods sold and bought and the revenue earned.
+- Confirming the departure closes the partner window and returns the player to the city interface on
+  the Trade tab, "Distant trade partners" section, where the new route is listed. Closing the window
+  with its close button or Esc does the same when the window was opened from the city interface; a
+  window opened from the map closes back to the map.
 
 ## Open questions
 
@@ -136,11 +140,14 @@ What is in the game now, and where it lives.
   row of both columns of that window carries the partner's quality stars (the level its prices
   are settled at) with a tooltip naming the level; the city-warehouse breakdown marker stays in
   the local town window. "Recall" removes a route and returns its goods to the warehouse. The
-  bridge to the map is in scripts/main_map/windows.gd.
+  bridge to the map is in scripts/main_map/windows.gd: `_on_foreign_route_requested` remembers the
+  section the window was opened from, and closing the window (or confirming the departure) brings
+  the city back through `open_city_trade` on the Trade tab, "Distant trade partners" section.
 - **Tests.** tests/test_foreign_partners.gd (generation, the pools of the era, the names),
   tests/test_foreign_trade.gd (refusals, prices, loss, reputation, slots, reports, save round trip),
   tests/test_foreign_routes_ui.gd (the rows of the voyages in the live section, the cargo line,
-  the route capacity, the shared route-plan window, the language),
+  the route capacity, the shared route-plan window, the language, the return to the city interface
+  after the departure and after closing the window),
   tests/test_foreign_routes_restore.gd (the whole player path: a staffed market, a route on its
   way, the save, the continue; the route slot and the available-route count are right before the
   first tick, and the route survives the tick).

@@ -346,6 +346,13 @@ func _switch_section(section_id: String) -> void:
         distant_section.visible = section_id == SECTION_DISTANT
     _update_section_buttons()
 
+# Shows one of the sections of the column (see SECTION_*). The city interface returns the player
+# here through city_ui.show_trade_tab after the foreign trade window closes.
+func show_section(section_id: String) -> void:
+    if section_id == SECTION_DISTANT and not CityData.is_tech_unlocked("long_distance_trade"):
+        return
+    _switch_section(section_id)
+
 func _on_section_pressed(section_id: String) -> void:
     _switch_section(section_id)
 

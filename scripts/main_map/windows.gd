@@ -14,6 +14,11 @@ const REWARD_MARK := "• "
 # apply_pause_state) and follows the same AcceptDialog pattern as the challenge news.
 var _celebration_dialog: AcceptDialog = null
 
+# The section of the external trade column the foreign trade window was opened from. Closing the
+# window brings the city interface back on that section; an empty string means the window was
+# not opened from the city, so closing it returns to the map.
+var _town_ui_return_section: String = ""
+
 func open_city():
     city_ui.refresh()
     city_ui.show()
@@ -42,6 +47,17 @@ func open_city_management_policies():
     city_ui.refresh()
     city_ui.show_management_policies()
     city_ui.show()
+    hud.hide()
+    _hide_status_bar_tooltips()
+    top_right_panel.hide()
+    control_panel.hide()
+
+# Opens the city interface on the Trade tab, on a section of the external trade column (an empty
+# section keeps the current one). The foreign trade window returns the player here when it closes.
+func open_city_trade(section_id: String = ""):
+    city_ui.refresh()
+    city_ui.show()
+    city_ui.show_trade_tab(section_id)
     hud.hide()
     _hide_status_bar_tooltips()
     top_right_panel.hide()
@@ -96,6 +112,8 @@ func open_town_ui(row: int, col: int):
     var town = find_town_at(row, col)
     if town == null:
         return
+    # The window is opened from the map: closing it returns to the map, not to the city.
+    _town_ui_return_section = ""
     town_ui.open_town(town, town_manager.is_trade_available(town, tile_data, map_rows, map_cols))
     # The HUD stays visible so the player can see the treasury while trading, but its
     # buttons are disabled (see _update_hud_buttons). The control panel of the hex is not needed
@@ -190,6 +208,13 @@ func _on_town_ui_close():
     # The state is recomputed here rather than in _process: during the active pause _process
     # does not run, and closing the window has to unblock the buttons at once.
     _update_hud_buttons()
+    if not _town_ui_return_section.is_empty():
+        # The player came to the window from the city interface: the city returns on the
+        # section the window was opened from.
+        var section := _town_ui_return_section
+        _town_ui_return_section = ""
+        open_city_trade(section)
+        return
     # We return the control panel of the hex on the exit from the interface of the town.
     control_panel.show()
 
@@ -199,7 +224,11 @@ func _on_foreign_route_requested() -> void:
     if partners.is_empty():
         return
     if city_ui.visible:
+        # The window is opened from the external trade column: closing it brings the city back.
+        _town_ui_return_section = str(city_ui.external_trade_tab.active_section)
         city_ui.close_city()
+    else:
+        _town_ui_return_section = ""
     town_ui.open_foreign_trade(partners)
     _update_hud_buttons()
     control_panel.hide()
@@ -222,9 +251,18 @@ func _update_hud_buttons() -> void:
 
 func _on_foreign_route_submitted(partner_id: String, lines: Array) -> void:
     var result := create_foreign_route_with_lines(partner_id, lines)
-    town_ui.on_foreign_route_result(result)
-    if result.get("ok", false):
-        city_ui.external_trade_tab.update_values()
+    if not result.get("ok", false):
+        town_ui.on_foreign_route_result(result)
+        return
+    # A confirmed departure closes the window and returns the player to the "Distant trade
+    # partners" section, where the new route now appears in the list.
+    var section := str(city_ui.external_trade_tab.SECTION_DISTANT)
+    if town_ui.visible:
+        _town_ui_return_section = section
+        town_ui.close_town()
+    else:
+        _town_ui_return_section = ""
+        open_city_trade(section)
 
 
 func get_foreign_partner_buy_price(partner_id: String, product_id: String) -> float:

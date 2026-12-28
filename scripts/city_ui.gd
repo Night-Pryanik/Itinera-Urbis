@@ -520,6 +520,13 @@ func show_management_policies():
 func show_technologies_tab():
     _open_tab("technologies")
 
+# Opens the Trade tab on a section of the external trade column (an empty section keeps the
+# current one). The foreign trade window returns the player here when it closes.
+func show_trade_tab(section_id: String = ""):
+    _open_tab("trade")
+    if section_id != "":
+        external_trade_tab.show_section(section_id)
+
 # Opens the technology tab on a given technology: the tree brings it into view and selects
 # it. The technology is focused after the tab switch, when the tree is already refreshed.
 func show_technology(tech_id: String):

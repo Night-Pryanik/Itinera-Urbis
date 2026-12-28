@@ -13,6 +13,8 @@
 #   5. The row shows the cargo of the route, and the routes stay out of the "Trade deals" list.
 #   6. The new-route action opens the shared trade window in foreign-partner mode.
 #   7. The shared window uses route-specific confirmation and follows localization.
+#   8. A confirmed departure and the close button return to the city interface on the Distant
+#      trade partners section; a window opened outside the city closes back to the map.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -378,6 +380,10 @@ func _run() -> void:
                             % [town_ui._foreign_route_plan_used_capacity(),
                                     town_ui._foreign_route_capacity()],
                     "the plan panel shows loaded units against vessel capacity")
+        # A trader's slot lets the departure go through: the confirmation closes the window and
+        # returns the player to the city interface on the Distant trade partners section.
+        city_data.unlocked_technologies.append("long_distance_trade")
+        main_map.foreign_trade_manager.set_slot_limit(1)
         town_ui._departure_button.emit_signal("pressed")
         var submitted_lines: Array = submission.get("lines", [])
         var lines_match := submitted_lines.size() == expected_lines.size()
@@ -390,6 +396,12 @@ func _run() -> void:
         check(str(submission.get("partner_id", "")) == str(partner.get("id", ""))
                 and lines_match,
                 "departure confirmation submits the partner and all planned lines")
+        check(not town_ui.visible,
+                "confirming the departure closes the partner trade window")
+        check(city_ui.visible and city_ui.active_tab == "trade",
+                "confirming the departure opens the city interface on the Trade tab")
+        check(tab.active_section == tab.SECTION_DISTANT and tab.distant_section.visible,
+                "the city opens on the Distant trade partners section")
 
     # ---- 6. The route button follows a language change ----
     var localization = get_root().get_node("LocalizationManager")
@@ -404,6 +416,28 @@ func _run() -> void:
     await process_frame
     check(tab._route_button != null and tab._route_button.text == "New foreign route",
             "the route button is back in English")
+
+    # ---- 7. Closing the partner trade window returns to the city interface ----
+    main_map.open_city_trade(tab.SECTION_DISTANT)
+    check(city_ui.visible and city_ui.active_tab == "trade"
+            and tab.active_section == tab.SECTION_DISTANT,
+            "the city opens on the Distant trade partners section")
+    main_map._on_foreign_route_requested()
+    check(not city_ui.visible and town_ui.visible and town_ui._foreign_mode,
+            "the new-route action leaves the city for the partner trade window")
+    town_ui.close_button.emit_signal("pressed")
+    check(not town_ui.visible, "the close button closes the partner trade window")
+    check(city_ui.visible and city_ui.active_tab == "trade",
+            "closing the partner window returns to the Trade tab of the city")
+    check(tab.active_section == tab.SECTION_DISTANT and tab.distant_section.visible,
+            "the city returns on the Distant trade partners section")
+
+    # A window opened outside the city closes back to the map.
+    city_ui.close_city()
+    town_ui.open_foreign_trade(main_map.get_foreign_partner_options())
+    town_ui.close_town()
+    check(not town_ui.visible and not city_ui.visible,
+            "closing a partner window opened outside the city returns to the map")
 
     _finish()
 

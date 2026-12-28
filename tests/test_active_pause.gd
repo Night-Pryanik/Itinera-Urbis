@@ -214,6 +214,8 @@ func _test_hud_buttons_after_town_close(state: Dictionary, main_map, ap) -> void
     check(paused, "the tree must be paused by the active pause", state)
     town_ui.close_town()
     check(not town_ui.visible, "the partner trade window must close", state)
+    # The window was opened from the city interface: closing it brings the city back, and the
+    # HUD buttons stay unblocked for the next return to the map.
     check(not _hud_blocked(main_map),
             "closing the trade window during the active pause unblocks the HUD buttons", state)
 
@@ -226,6 +228,8 @@ func _test_hud_buttons_after_town_close(state: Dictionary, main_map, ap) -> void
     check(not _hud_blocked(main_map),
             "closing the trade window again unblocks the HUD buttons while still paused", state)
 
+    # Back to the map for the checks that follow.
+    main_map.city_ui.close_city()
     ap.set_active(false)
     check(not paused, "the resume must unpause the tree after the trade window check", state)
 
