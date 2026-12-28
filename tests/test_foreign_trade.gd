@@ -98,9 +98,8 @@ func _initialize() -> void:
 	check(city.get_storage_amount("wheat") == 10, "the second departure takes the next 20 wheat")
 
 	# 6. The reputation counts the sold units, and a sale is reported with its revenue.
-	print("REPORTS AT STEP 6: ", sink.reports)
 	check(not sink.reports.is_empty() and not bool(sink.reports[0]["lost"]) and int(sink.reports[0]["revenue"]) > 0,
-			"a sale is reported with its revenue")
+			"a sale is reported with its revenue: " + str(sink.reports))
 	check(manager.get_reputation_units() == 20, "the sold units count for the reputation")
 
 	# 5. A lost voyage loses the cargo and pays nothing: the next arrival uses a rigged chance.
