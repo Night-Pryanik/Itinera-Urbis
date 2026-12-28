@@ -228,6 +228,10 @@ func _arrive(route: Dictionary) -> void:
 		voyage_settled.emit(report)
 		return
 	var units := 0
+	var sold_units: Dictionary = {}
+	var bought_units: Dictionary = {}
+	var revenue_total := 0
+	var cost_total := 0
 	var lines: Array = route.get("sailing_lines", [])
 	# The sale comes first, so the coins it brings can pay for the purchases of the same voyage.
 	for line in lines:
@@ -239,8 +243,8 @@ func _arrive(route: Dictionary) -> void:
 			continue
 		var revenue := int(round(sold * _partner_buy_price(product_id)))
 		_city_data().add_treasury(revenue)
-		report["sold"][product_id] = sold
-		report["revenue"] = int(report["revenue"]) + revenue
+		sold_units[product_id] = sold
+		revenue_total += revenue
 		units += sold
 	for line in lines:
 		if str(line["direction"]) != DIRECTION_BUY:
@@ -253,11 +257,15 @@ func _arrive(route: Dictionary) -> void:
 		if not _city_data().spend_treasury(cost):
 			continue
 		_city_data().add_to_storage(product_id, amount, "common")
-		report["bought"][product_id] = amount
-		report["cost"] = int(report["cost"]) + cost
+		bought_units[product_id] = amount
+		cost_total += cost
 		units += amount
 	_reputation_units += units
-	if not report["sold"].is_empty() or not report["bought"].is_empty():
+	report["sold"] = sold_units
+	report["bought"] = bought_units
+	report["revenue"] = revenue_total
+	report["cost"] = cost_total
+	if not sold_units.is_empty() or not bought_units.is_empty():
 		voyage_settled.emit(report)
 
 

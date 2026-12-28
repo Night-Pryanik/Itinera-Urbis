@@ -22,6 +22,15 @@ var _failed := false
 
 
 # A stub of ForeignPartnerManager: one partner with a fixed pools and voyage time.
+# Receives the voyage reports of the manager: a plain object, so the test does not depend on how
+# a lambda captures an array.
+class ReportSink extends RefCounted:
+	var reports: Array = []
+
+	func receive(report: Dictionary) -> void:
+		reports.append(report)
+
+
 class PartnerStub extends RefCounted:
 	var partner := {
 		"id": "partner_1",
@@ -53,8 +62,8 @@ func _initialize() -> void:
 	# 1. Refusals.
 	var manager = trade_script.new()
 	manager.initialize(partners)
-	var reports: Array = []
-	manager.voyage_settled.connect(func(report: Dictionary): reports.append(report))
+	var sink := ReportSink.new()
+	manager.voyage_settled.connect(sink.receive)
 	check(not manager.create_route("partner_1", [_line("wheat", "sell", 5)]).ok,
 			"no route without a trader's slot")
 	manager.set_slot_limit(1)
@@ -89,7 +98,7 @@ func _initialize() -> void:
 	check(city.get_storage_amount("wheat") == 10, "the second departure takes the next 20 wheat")
 
 	# 6. The reputation counts the sold units, and a sale is reported with its revenue.
-	check(not reports.is_empty() and not bool(reports[0]["lost"]) and int(reports[0]["revenue"]) > 0,
+	check(not sink.reports.is_empty() and not bool(sink.reports[0]["lost"]) and int(sink.reports[0]["revenue"]) > 0,
 			"a sale is reported with its revenue")
 	check(manager.get_reputation_units() == 20, "the sold units count for the reputation")
 
@@ -99,7 +108,7 @@ func _initialize() -> void:
 	manager.advance(300.0)
 	check(city.treasury == coins_before, "a lost voyage pays nothing")
 	check(manager.get_reputation_units() == 20, "a lost voyage adds nothing to the reputation")
-	check(not reports.is_empty() and bool(reports[-1]["lost"]), "a lost voyage reports the loss")
+	check(not sink.reports.is_empty() and bool(sink.reports[-1]["lost"]), "a lost voyage reports the loss")
 	# The third voyage takes the 10 wheat that are left; the lost cargo of the second one is gone.
 	check(city.get_storage_amount("wheat") == 0, "the cargo of a lost voyage is not returned")
 	balance["foreign_base_loss_chance"] = 0.0
