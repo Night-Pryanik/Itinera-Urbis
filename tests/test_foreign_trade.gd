@@ -420,8 +420,10 @@ func _initialize() -> void:
             == maxi(1, int(balance.get("foreign_incident_rolls", 4))),
             "without effects the voyage carries the balance number of storm rolls")
     check(manager._effective_incident_rolls({"voyage_incident_rolls_reduction": 2.0})
-            == maxi(1, int(balance.get("foreign_incident_rolls", 4)) - 2,
+            == maxi(1, int(balance.get("foreign_incident_rolls", 4)) - 2),
             "the roll reduction cuts the storm rolls by its count")
+
+
     check(manager._effective_incident_rolls({"voyage_incident_rolls_reduction": 99.0}) == 1,
             "the storm rolls never drop below one")
     check(is_equal_approx(manager._effective_duration(partners.partner, {}), 300.0),
