@@ -205,6 +205,21 @@
       "profession": "smelter",
       "production_slots": 1.0,
       "unlock_tech": "metallurgy",
+      "upgrades_into": "reverberatory_furnace",
+      "default_recipes": [  ]
+    },
+    {
+      "id": "reverberatory_furnace",
+      "name": "Reverberatory Furnace",
+      "description": "A furnace that keeps the fuel apart from the charge and smelts [ref:products:copper|copper], [ref:products:lead|lead], [ref:products:tin|tin] and their alloys with the reverberating flame.",
+      "flavor": "In a reverberatory furnace the fuel burns in one chamber and the flame is drawn down from a low roof over the ore in another, so the heat reaches the charge without coal or ash touching the metal. The fire bridge, the shallow hearth and the arched roof took shape among metalworkers who wanted to smelt and refine [ref:products:copper|copper], [ref:products:lead|lead] and [ref:products:tin|tin] with plentiful mineral fuel instead of scarce charcoal. The same hearth also served to melt and mix alloys, so one furnace could turn ore into metal and metal into [ref:products:bronze|bronze], [ref:products:brass|brass] or [ref:products:pewter|pewter].",
+      "work_cost": 85,
+      "maintenance_cost": 45.0,
+      "additional_cost": [ { "planks": 200 }, { "@processed_construction_materials": 220 }, { "@building_stone": 40 } ],
+      "icon": "reverberatory_furnace.png",
+      "profession": "smelter",
+      "production_slots": 3.0,
+      "unlock_tech": "metallurgical_furnaces",
       "default_recipes": [  ]
     },
     {
@@ -234,6 +249,21 @@
       "profession": "smelter",
       "production_slots": 1.0,
       "unlock_tech": "blast_furnace",
+      "upgrades_into": "cupola_furnace",
+      "default_recipes": [ "cast_iron" ]
+    },
+    {
+      "id": "cupola_furnace",
+      "name": "Cupola Furnace",
+      "description": "A shaft furnace that remelts [ref:products:cast_iron|cast iron] with coke and pours it into moulds for [ref:products:cast_iron_tools|tools], [ref:products:cast_iron_cookware|cookware] and [ref:products:cast_iron_cannon|cannon].",
+      "flavor": "A cupola is a short, broad shaft furnace: a bed of coke burns at the hearth, blast air enters through tuyeres around the bottom, and bars of pig iron are lowered onto the charge to melt and run out of the spout in a steady stream. One furnace can pour casting after casting without waiting for a batch of ore to be reduced from scratch.",
+      "work_cost": 85,
+      "maintenance_cost": 60.0,
+      "additional_cost": [ { "planks": 180 }, { "@processed_construction_materials": 220 }, { "@building_stone": 40 } ],
+      "icon": "cupola_furnace.png",
+      "profession": "smelter",
+      "production_slots": 3.0,
+      "unlock_tech": "metallurgical_furnaces",
       "default_recipes": [ "cast_iron" ]
     },
     {

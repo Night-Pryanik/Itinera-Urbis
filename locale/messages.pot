@@ -4050,6 +4050,10 @@ msgid "A collection of written works, where scholars produce science."
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "A furnace that keeps the fuel apart from the charge and smelts [ref:products:copper|copper], [ref:products:lead|lead], [ref:products:tin|tin] and their alloys with the reverberating flame."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "A garden of medicinal plants. A [ref:professions:gardener|gardener] tends the beds and gathers 10 [ref:products:healing_herbs|healing herbs] per work cycle."
 msgstr ""
 
@@ -4083,6 +4087,10 @@ msgstr ""
 
 msgctxt "buildings.description"
 msgid "A roofed hall where musicians give concerts for the city."
+msgstr ""
+
+msgctxt "buildings.description"
+msgid "A shaft furnace that remelts [ref:products:cast_iron|cast iron] with coke and pours it into moulds for [ref:products:cast_iron_tools|tools], [ref:products:cast_iron_cookware|cookware] and [ref:products:cast_iron_cannon|cannon]."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -4398,6 +4406,10 @@ msgid "A confectioner's hearth turns whichever flour, ripe fruit or nuts are on 
 msgstr ""
 
 msgctxt "buildings.flavor"
+msgid "A cupola is a short, broad shaft furnace: a bed of coke burns at the hearth, blast air enters through tuyeres around the bottom, and bars of pig iron are lowered onto the charge to melt and run out of the spout in a steady stream. One furnace can pour casting after casting without waiting for a batch of ore to be reduced from scratch."
+msgstr ""
+
+msgctxt "buildings.flavor"
 msgid "A dye shop keeps separate vats for each step of a long process, so one batch can steep while another is fixed or rinsed. Several vats under one roof let different dyes and batches be worked at the same time."
 msgstr ""
 
@@ -4583,6 +4595,10 @@ msgstr ""
 
 msgctxt "buildings.flavor"
 msgid "Grinding grain between stones needs no engine, only a heavy upper stone and a hand to turn it. Hand mills appear wherever people cultivate grain, from the river valleys of South Asia to the highlands of the Americas, and remained in use long after larger mills existed. The small mill lets a household do without the workshop down the road."
+msgstr ""
+
+msgctxt "buildings.flavor"
+msgid "In a reverberatory furnace the fuel burns in one chamber and the flame is drawn down from a low roof over the ore in another, so the heat reaches the charge without coal or ash touching the metal. The fire bridge, the shallow hearth and the arched roof took shape among metalworkers who wanted to smelt and refine [ref:products:copper|copper], [ref:products:lead|lead] and [ref:products:tin|tin] with plentiful mineral fuel instead of scarce charcoal. The same hearth also served to melt and mix alloys, so one furnace could turn ore into metal and metal into [ref:products:bronze|bronze], [ref:products:brass|brass] or [ref:products:pewter|pewter]."
 msgstr ""
 
 msgctxt "buildings.flavor"
@@ -4810,6 +4826,10 @@ msgid "Courthouse"
 msgstr ""
 
 msgctxt "buildings.name"
+msgid "Cupola Furnace"
+msgstr ""
+
+msgctxt "buildings.name"
 msgid "Dairy"
 msgstr ""
 
@@ -4947,6 +4967,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Public Baths"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Reverberatory Furnace"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -15844,7 +15868,7 @@ msgid "Allows you to build the [ref:buildings:chandler_house]: [ref:products:tal
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:coke_oven] to bake [ref:products:coal] into metallurgical [ref:products:coke], substituting for charcoal across smelters, forges and glassworks and unlocking heavier coke smelting in the blast furnace."
+msgid "Allows you to build the [ref:buildings:coke_oven] to bake [ref:products:coal] into metallurgical [ref:products:coke], substituting for charcoal across smelters, forges and glassworks, adding one production slot to the [ref:buildings:blast_furnace] and unlocking heavier coke smelting in it."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -16141,6 +16165,10 @@ msgstr ""
 
 msgctxt "technologies.description"
 msgid "Unlocks the [ref:buildings:courthouse]."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Unlocks the [ref:buildings:cupola_furnace] and the [ref:buildings:reverberatory_furnace] (3 production slots each), upgrading [ref:buildings:blast_furnace|blast furnaces] and [ref:buildings:smelter|smelters] into them.\nThe cupola remelts [ref:products:cast_iron|cast iron] with coke for [ref:products:cast_iron_tools|cast-iron tools], [ref:products:cast_iron_cookware|cast-iron cookware] and [ref:products:cast_iron_cannon|cast-iron cannon]; the reverberatory furnace smelts [ref:products:copper|copper], [ref:products:gold|gold], [ref:products:silver|silver], [ref:products:lead|lead], [ref:products:tin|tin] and [ref:products:zinc|zinc] and melts [ref:products:bronze|bronze], [ref:products:brass|brass] and [ref:products:pewter|pewter]."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -16712,6 +16740,10 @@ msgid "Turning a millstone was only the first errand given to a river. Once cams
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "Two furnaces of the same age answered two different needs of the metal trade. In the cupola a bed of coke burns at the hearth while bars of [ref:products:cast_iron|cast iron] are lowered onto the charge and run out of the spout in a steady stream, freeing a foundry from the single tap of the blast furnace. In the reverberatory furnace the fuel burns in one chamber and the flame is turned down from a low roof over the ore in another, so coal and coke can smelt and refine [ref:products:copper|copper], [ref:products:lead|lead] and [ref:products:tin|tin] without touching the metal. Both rested on the same mastery of brickwork, draught and heat: fire kept where it was wanted and the charge protected from the fuel."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "Two neighbours lay claim to the same field. The law says who may inherit it, but someone must hear the witnesses, examine the seals and decide whose claim holds."
 msgstr ""
 
@@ -17029,6 +17061,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Medicine"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Metallurgical Furnaces"
 msgstr ""
 
 msgctxt "technologies.name"

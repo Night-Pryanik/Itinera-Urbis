@@ -3,7 +3,7 @@
     {
       "id": "copper_from_copper_ore",
       "name": "Copper (from copper ore)",
-      "produced_in": [ "smelter" ],
+      "produced_in": [ "smelter", "reverberatory_furnace" ],
       "resources": { "copper_ore": 20, "@smelting_fuel": 10 },
       "result": { "copper": 10 },
       "time": 5.0,
@@ -13,7 +13,7 @@
     {
       "id": "copper_from_malachite",
       "name": "Copper (from malachite)",
-      "produced_in": [ "smelter" ],
+      "produced_in": [ "smelter", "reverberatory_furnace" ],
       "resources": { "malachite_ore": 20, "@smelting_fuel": 10 },
       "result": { "copper": 10 },
       "time": 5.0,
@@ -43,7 +43,7 @@
     {
       "id": "gold",
       "name": "Gold",
-      "produced_in": [ "smelter" ],
+      "produced_in": [ "smelter", "reverberatory_furnace" ],
       "resources": { "gold_ore": 20, "@smelting_fuel": 10 },
       "result": { "gold": 10 },
       "time": 5.0,
@@ -53,7 +53,7 @@
     {
       "id": "silver",
       "name": "Silver",
-      "produced_in": [ "smelter" ],
+      "produced_in": [ "smelter", "reverberatory_furnace" ],
       "resources": { "silver_ore": 20, "@smelting_fuel": 10 },
       "result": { "silver": 10 },
       "time": 5.0,
@@ -63,7 +63,7 @@
     {
       "id": "bronze",
       "name": "Bronze",
-      "produced_in": [ "smelter" ],
+      "produced_in": [ "smelter", "reverberatory_furnace" ],
       "resources": { "copper": 20, "@bronze_alloys": 10, "@smelting_fuel": 10 },
       "result": { "bronze": 10 },
       "time": 5.0,
@@ -189,7 +189,7 @@
     {
       "id": "tin",
       "name": "Tin",
-      "produced_in": [ "smelter" ],
+      "produced_in": [ "smelter", "reverberatory_furnace" ],
       "resources": { "tin_ore": 20, "@smelting_fuel": 10 },
       "result": { "tin": 10 },
       "time": 5.0,
@@ -199,7 +199,7 @@
     {
       "id": "arsenic",
       "name": "Arsenic",
-      "produced_in": [ "smelter" ],
+      "produced_in": [ "smelter", "reverberatory_furnace" ],
       "resources": { "arsenic_ore": 20, "@smelting_fuel": 10 },
       "result": { "arsenic": 10 },
       "time": 5.0,
@@ -209,7 +209,7 @@
     {
       "id": "antimony",
       "name": "Antimony",
-      "produced_in": [ "smelter" ],
+      "produced_in": [ "smelter", "reverberatory_furnace" ],
       "resources": { "antimony_ore": 20, "@smelting_fuel": 10 },
       "result": { "antimony": 10 },
       "time": 5.0,
@@ -220,7 +220,7 @@
       // Crucible cementation infuses copper directly with zinc vapour from crushed calamine.
       "id": "brass",
       "name": "Brass (cementation)",
-      "produced_in": [ "smelter" ],
+      "produced_in": [ "smelter", "reverberatory_furnace" ],
       "resources": { "copper": 20, "calamine_ore": 10, "@smelting_fuel": 10 },
       "result": { "brass": 10 },
       "time": 6.0,
@@ -231,7 +231,7 @@
       // Zinc boils below its reduction temperature and must be condensed in closed retorts.
       "id": "zinc",
       "name": "Zinc",
-      "produced_in": [ "smelter", "alchemist_house", "chemical_workshop" ],
+      "produced_in": [ "smelter", "reverberatory_furnace", "alchemist_house", "chemical_workshop" ],
       "resources": { "calamine_ore": 20, "@smelting_fuel": 20 },
       "result": { "zinc": 10 },
       "time": 10.0,
@@ -242,7 +242,7 @@
       // Alloying copper with distilled metallic zinc doubles the batch yield over cementation.
       "id": "brass_from_zinc",
       "name": "Brass (from zinc)",
-      "produced_in": [ "smelter" ],
+      "produced_in": [ "smelter", "reverberatory_furnace" ],
       "resources": { "copper": 20, "zinc": 10, "@smelting_fuel": 10 },
       "result": { "brass": 20 },
       "time": 6.0,
@@ -252,7 +252,7 @@
     {
       "id": "brass_powder_metallurgy",
       "name": "Brass (powder metallurgy)",
-      "produced_in": [ "smelter" ],
+      "produced_in": [ "smelter", "reverberatory_furnace" ],
       "resources": { "copper": 20, "calamine_ore": 10, "@smelting_fuel": 10 },
       "result": { "brass": 15 },
       "time": 8.0,
@@ -335,7 +335,7 @@
       // Argentiferous galena yields a minor silver fraction alongside lead on cupellation.
       "id": "lead",
       "name": "Lead",
-      "produced_in": [ "smelter" ],
+      "produced_in": [ "smelter", "reverberatory_furnace" ],
       "resources": { "galena_ore": 30, "@smelting_fuel": 10 },
       "result": { "lead": 15, "silver": 5 },
       "time": 8.0,
@@ -345,7 +345,7 @@
     {
       "id": "pewter",
       "name": "Pewter",
-      "produced_in": [ "smelter" ],
+      "produced_in": [ "smelter", "reverberatory_furnace" ],
       "resources": [ { "tin": 10 }, [ { "antimony": 10 }, { "lead": 10 } ], { "@smelting_fuel": 10 } ],
       "result": { "pewter": 10 },
       "time": 5.0,
@@ -355,7 +355,7 @@
     {
       "id": "type_metal",
       "name": "Type Metal",
-      "produced_in": [ "smelter" ],
+      "produced_in": [ "smelter", "reverberatory_furnace" ],
       "resources": { "lead": 20, "antimony": 10, "tin": 10, "@smelting_fuel": 10 },
       "result": { "type_metal": 10 },
       "time": 8.0,
@@ -386,7 +386,7 @@
       // Continuous fluxed smelting doubles the metal yield per batch of iron ore over a bloomery.
       "id": "cast_iron",
       "name": "Cast Iron",
-      "produced_in": [ "blast_furnace" ],
+      "produced_in": [ "blast_furnace", "cupola_furnace" ],
       "resources": [ { "iron_ore": 20 }, { "@smelting_fuel": 20 }, [ { "limestone": 10 }, { "lime": 10 } ] ],
       "result": { "cast_iron": 20 },
       "time": 6.0,
@@ -398,7 +398,7 @@
       // raising blast-furnace yield per unit of fuel and flux.
       "id": "cast_iron_coke",
       "name": "Coke Smelting",
-      "produced_in": [ "blast_furnace" ],
+      "produced_in": [ "blast_furnace", "cupola_furnace" ],
       "resources": [ { "iron_ore": 30 }, { "coke": 20 }, [ { "limestone": 10 }, { "lime": 10 } ] ],
       "result": { "cast_iron": 30 },
       "time": 7.0,
@@ -431,7 +431,7 @@
       // Mould-casting turns out a larger batch of work tools than forging each piece by hand.
       "id": "cast_iron_tools",
       "name": "Cast-Iron Tools",
-      "produced_in": [ "blast_furnace", "forge", "smithing_workshop", "smithing_manufactory" ],
+      "produced_in": [ "blast_furnace", "cupola_furnace", "forge", "smithing_workshop", "smithing_manufactory" ],
       "resources": { "cast_iron": 30, "@smelting_fuel": 10 },
       "result": { "cast_iron_tools": 20 },
       "time": 6.0,
@@ -441,7 +441,7 @@
     {
       "id": "cast_iron_cookware",
       "name": "Cast-Iron Cookware",
-      "produced_in": [ "blast_furnace", "forge", "smithing_workshop", "smithing_manufactory" ],
+      "produced_in": [ "blast_furnace", "cupola_furnace", "forge", "smithing_workshop", "smithing_manufactory" ],
       "resources": { "cast_iron": 10, "@smelting_fuel": 10 },
       "result": { "cast_iron_cookware": 10 },
       "time": 5.0,
@@ -461,7 +461,7 @@
     {
       "id": "cast_iron_cannon",
       "name": "Cast-Iron Cannon",
-      "produced_in": [ "blast_furnace", "forge", "smithing_workshop", "smithing_manufactory" ],
+      "produced_in": [ "blast_furnace", "cupola_furnace", "forge", "smithing_workshop", "smithing_manufactory" ],
       "resources": { "cast_iron": 120, "@smelting_fuel": 30 },
       "result": { "cast_iron_cannon": 5 },
       "time": 10.0,

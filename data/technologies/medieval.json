@@ -88,7 +88,7 @@
       "science_cost": 6.0,
       "prerequisites": [ [ "coal_mining", "blast_furnace" ] ],
       "icon": "coking.png",
-      "description": "Allows you to build the [ref:buildings:coke_oven] to bake [ref:products:coal] into metallurgical [ref:products:coke], substituting for charcoal across smelters, forges and glassworks and unlocking heavier coke smelting in the blast furnace.",
+      "description": "Allows you to build the [ref:buildings:coke_oven] to bake [ref:products:coal] into metallurgical [ref:products:coke], substituting for charcoal across smelters, forges and glassworks, adding one production slot to the [ref:buildings:blast_furnace] and unlocking heavier coke smelting in it.",
       "flavor": "Raw coal ruins hot iron with sulfur and chokes a furnace with thick tarry smoke, yet the remedy lay in the charcoal burner's own craft. Baked slowly with little air until its volatile fumes burned off, stone coal turned into hard, porous grey coke — first charged into the iron furnaces of Song China when the surrounding hills ran short of timber, bearing heavier ore burdens than fragile wood charcoal ever could."
     },
     {
