@@ -46,7 +46,7 @@
       "id": "copper_sheet",
       "name": "Copper Sheet",
       "produced_in": [ "forge", "smithing_workshop", "smithing_manufactory" ],
-      "resources": { "copper": 20, "@smelting_fuel": 10 },
+      "resources": { "copper": 40, "@smelting_fuel": 10 },
       "result": { "copper_sheet": 10 },
       "time": 8.0,
       "unlock_tech": "copper_sheathing",

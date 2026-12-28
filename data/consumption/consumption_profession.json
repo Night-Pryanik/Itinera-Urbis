@@ -417,11 +417,11 @@
       // out: voyages lose fewer cargoes and finish sooner (see the header).
       "resource": "copper_sheet",
       "profession": [ "boatbuilder" ],
-      "amount": 10,
+      "amount": 30,
       "interval": 20,
       "production_bonus": 0.0,
-      "voyage_loss_reduction": 0.10,
-      "voyage_time_reduction": 0.25
+      "voyage_loss_reduction": 0.05,
+      "voyage_time_reduction": 0.10
     },
     {
       // Mercury extracts gold and silver from ore by amalgamation and coats ornaments
