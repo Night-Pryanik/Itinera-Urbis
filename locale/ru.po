@@ -678,9 +678,6 @@ msgstr "Не более одного здания этого типа в гор�
 msgid "At most one building per %d residents"
 msgstr "Не более одного здания на %d жителей"
 
-msgid "At sea, %s left"
-msgstr "В море, осталось %s"
-
 msgid "Audio"
 msgstr "Аудио"
 
@@ -1875,6 +1872,9 @@ msgstr "Историческая справка:"
 msgid "Historical essay:"
 msgstr "Исторический очерк:"
 
+msgid "Homeward, %s left"
+msgstr "Домой, осталось %s"
+
 msgid "How far the sea may reach from the map edge, in hexes, so that it does not eat the map."
 msgstr "Насколько далеко море может зайти от края карты, в гексах, — чтобы оно не съело карту."
 
@@ -2717,6 +2717,9 @@ msgstr "Отозвать разведчиков. Обследован не бу�
 
 msgid "Recall the scouts?\n\nNone of the %d tiles will be surveyed."
 msgstr "Отозвать разведчиков?\n\nОбследовано не будет ни одной клетки из %d."
+
+msgid "Recalled: returning home, %s left"
+msgstr "Отозван: возвращается домой, осталось %s"
 
 msgid "Recipe is produced in a nonexistent building"
 msgstr "Рецепт производится в несуществующем здании"
@@ -3576,6 +3579,12 @@ msgstr "Радиус вокруг города, который всегда ос
 msgid "The road is built in sections, in parallel with the improvement"
 msgstr "Дорога строится по участкам, одновременно с улучшением"
 
+msgid "The route is already cancelled and the vessel is returning home."
+msgstr "Маршрут уже отменён, судно возвращается домой."
+
+msgid "The route is already closing after this voyage."
+msgstr "Маршрут закроется после этого рейса."
+
 msgid "The side of the square map, in hexes."
 msgstr "Сторона квадратной карты в гексах."
 
@@ -3620,6 +3629,12 @@ msgstr "Последний маршрут торговца ещё в море: �
 
 msgid "The vessel from %s is back: sold for %d coins, bought for %d coins."
 msgstr "Судно из %s вернулось: продано на %d монет, куплено на %d монет."
+
+msgid "The vessel from %s was lost at sea on the way home: the bought goods are gone. Sold for %d coins, bought for %d coins."
+msgstr "Судно из %s пропало в море на обратном пути: закупленные товары потеряны. Продано на %d монет, куплено на %d монет."
+
+msgid "The vessel is already returning home: the route is cancelled when it arrives."
+msgstr "Судно уже возвращается домой: маршрут будет отменён по прибытии."
 
 msgid "The vessel to %s was lost at sea: its cargo is gone."
 msgstr "Судно к %s пропало в море: груз потерян."
@@ -3729,6 +3744,9 @@ msgstr "Границы клеток"
 msgid "Time to maturity:"
 msgstr "Время до взросления:"
 
+msgid "To partner, %s left"
+msgstr "К партнёру, осталось %s"
+
 msgid "Toggle using this product as food"
 msgstr "Вкл/выкл использование этого продукта как еды"
 
@@ -3794,6 +3812,9 @@ msgstr "Тундра"
 
 msgid "Turn a one-time deal into a standing contract"
 msgstr "Превращает разовую сделку в долговременный контракт"
+
+msgid "Turn the vessel around: it returns home in the time it has already sailed, and the route is cancelled."
+msgstr "Развернуть судно: оно вернётся домой за то же время, что уже прошло, а маршрут будет отменён."
 
 msgid "Unavailable goods"
 msgstr "Недоступные товары"

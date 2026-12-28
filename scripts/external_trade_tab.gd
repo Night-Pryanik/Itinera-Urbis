@@ -1206,9 +1206,11 @@ func _collect_routes() -> Array:
 func _routes_signature_of(routes: Array) -> String:
     var parts: Array = []
     for route in routes:
-        parts.append("%s|%s|%s|%s" % [
+        parts.append("%s|%s|%s|%s|%s|%s" % [
                 str(route.get("id", "")), str(route.get("state", "")),
                 "1" if bool(route.get("retiring", false)) else "0",
+                "1" if bool(route.get("recalled", false)) else "0",
+                str(route.get("phase", "")),
                 str(route.get("summary", ""))])
     return ";".join(PackedStringArray(parts))
 
@@ -1232,11 +1234,11 @@ func _fill_routes(routes: Array) -> void:
 
 
 # The row of a foreign route: the partner, the state of the voyage with its progress bar, the
-# cargo the vessel carries along the route and the action that removes the route. The cargo is a
-# line of its own under the partner: the goods of the voyage at sea (see
-# foreign_trade_manager.get_route_views), or the planned lines of a route in port. The goods not
-# yet loaded and the cargo on board go back into the warehouse: nothing is lost by the removal
-# itself.
+# cargo the vessel carries along the route and the recall action. The cargo is a line of its own
+# under the partner: the goods of the voyage at sea (see foreign_trade_manager.get_route_views),
+# or the planned lines of a route in port. The recall action turns a voyage in its first half
+# back before the partner and only closes a voyage already on its way home when it arrives; a
+# route in port is removed at once.
 func _build_route_row(deal: Dictionary) -> VBoxContainer:
     var block := VBoxContainer.new()
     block.add_theme_constant_override("separation", 2)
@@ -1264,7 +1266,21 @@ func _build_route_row(deal: Dictionary) -> VBoxContainer:
         row.add_child(bar)
     var recall := Button.new()
     recall.text = tr("Recall")
-    recall.tooltip_text = tr("Remove the route. Its goods go back into the warehouse.")
+    var recalled := bool(deal.get("recalled", false))
+    var retiring := bool(deal.get("retiring", false))
+    var phase := str(deal.get("phase", ""))
+    if recalled:
+        recall.disabled = true
+        recall.tooltip_text = tr("The route is already cancelled and the vessel is returning home.")
+    elif state == "sailing" and retiring and phase == "homeward":
+        recall.disabled = true
+        recall.tooltip_text = tr("The route is already closing after this voyage.")
+    elif state == "sailing" and phase == "outbound":
+        recall.tooltip_text = tr("Turn the vessel around: it returns home in the time it has already sailed, and the route is cancelled.")
+    elif state == "sailing":
+        recall.tooltip_text = tr("The vessel is already returning home: the route is cancelled when it arrives.")
+    else:
+        recall.tooltip_text = tr("Remove the route. Its goods go back into the warehouse.")
     recall.pressed.connect(_on_route_recall_pressed.bind(str(deal.get("id", ""))))
     row.add_child(recall)
     var cargo_label := Label.new()
@@ -1275,16 +1291,22 @@ func _build_route_row(deal: Dictionary) -> VBoxContainer:
     cargo_label.mouse_filter = Control.MOUSE_FILTER_STOP
     cargo_label.tooltip_text = tr("The goods the vessel carries along the route")
     block.add_child(cargo_label)
-    _route_rows[str(deal.get("id", ""))] = {"status": status, "bar": bar, "cargo": cargo_label}
+    _route_rows[str(deal.get("id", ""))] = {"status": status, "bar": bar, "cargo": cargo_label,
+            "recall": recall}
     return block
 
 
 func _route_status_text(deal: Dictionary) -> String:
-    if bool(deal.get("retiring", false)):
-        return tr("The trader has left: the route closes after the voyage")
     if str(deal.get("state", "")) == "sailing":
         var remaining := maxi(0, ceili(float(deal.get("remaining", 0.0))))
-        return tr("At sea, %s left") % (tr("%d sec") % remaining)
+        var time_left := tr("%d sec") % remaining
+        if bool(deal.get("recalled", false)):
+            return tr("Recalled: returning home, %s left") % time_left
+        if bool(deal.get("retiring", false)):
+            return tr("The trader has left: the route closes after the voyage")
+        if str(deal.get("phase", "")) == "homeward":
+            return tr("Homeward, %s left") % time_left
+        return tr("To partner, %s left") % time_left
     return tr("Ready to sail")
 
 
