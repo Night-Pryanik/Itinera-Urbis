@@ -139,6 +139,7 @@ func create_route(partner_id: String, lines: Array) -> Dictionary:
         "state": STATE_IDLE,
         "elapsed": 0.0,
         "duration": 0.0,
+        "loss_chance": -1.0,
         "cargo": {},
         "sailing_lines": [],
         "voyages_done": 0,
@@ -254,7 +255,11 @@ func _depart(route: Dictionary) -> void:
     route["sailing_lines"] = _copy_lines(route["lines"])
     route["state"] = STATE_SAILING
     route["elapsed"] = 0.0
-    route["duration"] = float(partner.get("voyage_minutes", 5.0)) * 60.0
+    # The supply effects are fixed at departure, like the duration: the yard may
+    # run out of sheets while the vessel is at sea, but the hull already sailed.
+    var effects := _voyage_effects()
+    route["duration"] = _effective_duration(partner, effects)
+    route["loss_chance"] = _effective_loss_chance(effects)
 
 
 func _arrive(route: Dictionary) -> void:
@@ -274,7 +279,10 @@ func _arrive(route: Dictionary) -> void:
         "revenue": 0,
         "cost": 0,
     }
-    var lost := _roll_loss(str(route["id"]), voyage_number)
+    var voyage_chance := float(route.get("loss_chance", -1.0))
+    if voyage_chance < 0.0:
+        voyage_chance = _effective_loss_chance(_voyage_effects())
+    var lost := _roll_loss(str(route["id"]), voyage_number, voyage_chance)
     # A vessel recalled in the first half never reached the partner: no trade happens, and the
     # cargo loaded from the city comes back unless the vessel is lost on the way home.
     if bool(route.get("turned_back", false)):
@@ -426,13 +434,41 @@ func _return_cargo(route: Dictionary) -> void:
     route["cargo"] = {}
 
 
+# The voyage effects of the city's supplied professions (CityData.get_voyage_effects):
+# { "voyage_loss_reduction": float, "voyage_time_reduction": float }. Empty when the
+# city has no such supply (or no WorkerManager to report it).
+func _voyage_effects() -> Dictionary:
+    var city_data = _city_data()
+    if city_data != null and city_data.has_method("get_voyage_effects"):
+        var effects = city_data.get_voyage_effects()
+        if effects is Dictionary:
+            return effects
+    return {}
+
+
+# The loss chance of a voyage under the given effects: the balance base chance less
+# the absolute reduction, clamped to a probability.
+func _effective_loss_chance(effects: Dictionary) -> float:
+    var base := float(_game_data().game_balance.get("foreign_base_loss_chance", 0.2))
+    var reduction := clampf(float(effects.get("voyage_loss_reduction", 0.0)), 0.0, 1.0)
+    return clampf(base - reduction, 0.0, 1.0)
+
+
+# The duration of a voyage to the partner under the given effects: the partner's round
+# trip less the fractional time reduction (never below one second).
+func _effective_duration(partner: Dictionary, effects: Dictionary) -> float:
+    var base := float(partner.get("voyage_minutes", 5.0)) * 60.0
+    var reduction := clampf(float(effects.get("voyage_time_reduction", 0.0)), 0.0, 1.0)
+    return maxf(base * (1.0 - reduction), 1.0)
+
+
 # The loss roll of one voyage. It is a pure function of the world seed, the route and the
-# number of the voyage, so it is the same after a reload.
-func _roll_loss(route_id: String, voyage_number: int) -> bool:
-    var chance := float(_game_data().game_balance.get("foreign_base_loss_chance", 0.2))
+# number of the voyage, so it is the same after a reload. The chance is the one fixed
+# at the departure (see _depart).
+func _roll_loss(route_id: String, voyage_number: int, chance: float) -> bool:
     var rng := RandomNumberGenerator.new()
     rng.seed = ("%d|%s|%d" % [_city_data().world_seed, route_id, voyage_number]).hash()
-    return rng.randf() < chance
+    return rng.randf() < clampf(chance, 0.0, 1.0)
 
 
 # --- Prices ---------------------------------------------------------------------------------------

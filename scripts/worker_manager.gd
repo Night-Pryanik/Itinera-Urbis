@@ -251,6 +251,47 @@ func _aggregate_production_bonus(cons_list: Array) -> float:
             single_sum += b
     return group_sum + single_sum
 
+# The voyage effects (voyage_loss_reduction / voyage_time_reduction) of the currently
+# supplied professions: { "voyage_loss_reduction": float, "voyage_time_reduction": float }.
+# An entry counts when a working consumer of its profession holds a full pack of the
+# resource and the Trade toggle allows the write-off — the same supply condition as a
+# production bonus, but independent of production_bonus: copper sheets, for instance,
+# change the ships a yard turns out without speeding the yard itself. The strongest
+# active reduction of each kind wins, so several supplied copies of one profession
+# do not stack a voyage bonus the way separate production bonuses add up.
+func get_voyage_effects() -> Dictionary:
+    var result := {"voyage_loss_reduction": 0.0, "voyage_time_reduction": 0.0}
+    var profession_counts := _merge_profession_counts(
+            count_workers_by_profession(), CityData.get_townsfolk_professions_count())
+    var working_buildings: Dictionary = CityData.get_working_buildings_count()
+    var working_by_profession: Dictionary = CityData.get_working_buildings_profession_count()
+    for prof_id in profession_counts:
+        var prof := str(prof_id)
+        if prof == "all" or int(profession_counts[prof_id]) <= 0:
+            continue
+        for entry in GameData.get_profession_consumption(prof):
+            _accumulate_voyage_effects(result, entry)
+        for entry in GameData.get_profession_building_scoped_consumption(prof):
+            var scoped := _scoped_building_consumer_count(prof, entry.get("buildings", []),
+                    working_buildings, working_by_profession)
+            if scoped > 0:
+                _accumulate_voyage_effects(result, entry)
+    return result
+
+
+func _accumulate_voyage_effects(result: Dictionary, entry: Dictionary) -> void:
+    var loss := float(entry.get("voyage_loss_reduction", 0.0))
+    var time_reduction := float(entry.get("voyage_time_reduction", 0.0))
+    if loss <= 0.0 and time_reduction <= 0.0:
+        return
+    if not CityData.is_market_consumption_enabled(_entry_display_key(entry)):
+        return
+    var amt := int(entry.get("amount", 0))
+    if amt <= 0 or not _can_consume_full(entry, amt):
+        return
+    result["voyage_loss_reduction"] = maxf(float(result["voyage_loss_reduction"]), loss)
+    result["voyage_time_reduction"] = maxf(float(result["voyage_time_reduction"]), time_reduction)
+
 # True when a group entry carries per-member interval/bonus overrides ("members") and
 # draws one member at a time rather than a whole basket.
 func _has_member_overrides(entry: Dictionary) -> bool:

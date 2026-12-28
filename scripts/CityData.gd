@@ -4503,6 +4503,15 @@ func get_builder_labor() -> float:
 func get_foreign_trade_slots() -> int:
     return foreign_trade_slots
 
+# The voyage effects of the supplied professions (see WorkerManager.get_voyage_effects):
+# { "voyage_loss_reduction": float, "voyage_time_reduction": float }. Without a map
+# there is no WorkerManager and no working consumer, hence no effect.
+func get_voyage_effects() -> Dictionary:
+    var wm = _get_worker_manager()
+    if wm != null and wm.has_method("get_voyage_effects"):
+        return wm.get_voyage_effects()
+    return {"voyage_loss_reduction": 0.0, "voyage_time_reduction": 0.0}
+
 
 # Rebuilds the staffed foreign-trade slot count from the current buildings and assignments
 # without advancing production or consumption. It mirrors the counting in do_tick, so the

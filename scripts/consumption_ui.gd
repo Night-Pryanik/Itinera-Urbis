@@ -64,6 +64,19 @@ static func format_bonus_suffix(min_bonus: float, max_bonus: float) -> String:
     return TranslationServer.translate(" (+%d–%d%% to production)") % [lo_pct, hi_pct]
 
 
+# Formats the voyage-effects suffix: " (-10% voyage loss chance, -25% voyage time)".
+# Both parts are optional; an entry without voyage effects gets no suffix.
+static func format_voyage_suffix(loss_reduction: float, time_reduction: float) -> String:
+    var parts: Array = []
+    if loss_reduction > 0.0:
+        parts.append(TranslationServer.translate("-%d%% voyage loss chance") % int(round(loss_reduction * 100.0)))
+    if time_reduction > 0.0:
+        parts.append(TranslationServer.translate("-%d%% voyage time") % int(round(time_reduction * 100.0)))
+    if parts.is_empty():
+        return ""
+    return " (%s)" % ", ".join(PackedStringArray(parts))
+
+
 # The form of the numeral for a count of working buildings. The rule of the language
 # lives in its catalog ("Plural-Forms"), so no language is preferred here: English needs
 # "1 building / 2 buildings", Russian and Polish add a case for 2-4 that 5+ does not
@@ -93,6 +106,7 @@ static func _buildings_plural(count: int) -> String:
 #     "is_group": bool,        — a group entry (any member is written off),
 #     "per_sec": float,        — the total rate of expense, units/sec,
 #     "production_bonus": float, — 0.5 = +50% to production; 0 = no bonus,
+#     "voyage_loss_reduction": float, "voyage_time_reduction": float,
 #     "workers": int,
 #     "rate_label": String,    — "2 units/sec (+25% to production)",
 #     "label": String }        — "Feathers: 2 units/sec (+25% to production)"
@@ -108,6 +122,8 @@ static func build_rows(prof_id: String, workers: int = 1, building_id: String = 
         var amount := int(entry.get("amount", 0))
         var interval := float(entry.get("interval", 0.0))
         var bonus := float(entry.get("production_bonus", 0.0))
+        var loss_reduction := float(entry.get("voyage_loss_reduction", 0.0))
+        var time_reduction := float(entry.get("voyage_time_reduction", 0.0))
         var bounds: Dictionary = GameData.get_entry_rate_bonus_bounds(entry)
         var active_pid := ""
         if not bounds.is_empty() and not bool(entry.get("consume_all", false)):
@@ -130,6 +146,7 @@ static func build_rows(prof_id: String, workers: int = 1, building_id: String = 
                 count)
         else:
             rate_label = _format_rate_label(per_sec, bonus, count)
+        rate_label += format_voyage_suffix(loss_reduction, time_reduction)
         rows.append({
             "display_key": str(entry.get("display_key", entry.get("product_id", ""))),
             "name": str(entry.get("product_name", entry.get("product_id", ""))),
@@ -139,6 +156,8 @@ static func build_rows(prof_id: String, workers: int = 1, building_id: String = 
             "is_group": bool(entry.get("is_group", false)),
             "per_sec": per_sec,
             "production_bonus": bonus,
+            "voyage_loss_reduction": loss_reduction,
+            "voyage_time_reduction": time_reduction,
             "workers": count,
             "rate_label": rate_label,
         })

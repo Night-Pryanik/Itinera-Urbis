@@ -20,6 +20,9 @@
 #      writes off exactly amount per interval; with an empty storage there is no expense,
 #      and the production multiplier falls to the base (1.0); an idle building
 #      (no townsfolk or all slots empty) spends no resource.
+#   6. Voyage effects: a consumption entry may carry voyage_loss_reduction /
+#      voyage_time_reduction with production_bonus 0 (copper sheets): supplied, the
+#      yard multiplier does not move, but foreign voyages sail faster and safer.
 #
 # IMPORTANT ABOUT THE DATA DEPENDENCY. The balance numbers (the supply id, amount,
 # interval, production_bonus) live in data/consumption.json and in
@@ -48,6 +51,21 @@ var _cdata = null
 var _wm = null
 var _tm = null
 var _consumption_ui = null
+
+
+# A stub of ForeignPartnerManager for the voyage-supply check: one partner, five
+# minutes a round trip, wheat both ways (the same shape as in test_foreign_trade).
+class VoyagePartnerStub extends RefCounted:
+    var partner := {
+        "id": "partner_1",
+        "voyage_minutes": 5.0,
+        "sell_pool": ["wheat"],
+        "buy_pool": ["wheat"],
+    }
+
+    func get_partner(partner_id: String) -> Dictionary:
+        return partner if partner_id == "partner_1" else {}
+
 
 func _initialize():
     WATCHDOG.arm(self)
@@ -104,6 +122,8 @@ func _run() -> void:
         _test_actual_consumption(state, building_id)
     if WATCHDOG.wants_case("building_scoped_consumption"):
         _test_building_scoped_consumption(state)
+    if WATCHDOG.wants_case("voyage_supply"):
+        _test_voyage_supply(state)
 
     _finish(main_map, state)
 
@@ -929,6 +949,103 @@ func _test_building_scoped_consumption(state: Dictionary) -> void:
             % [_cdata.total_population - 3, int(all_entry.get("count", -1))], state)
     _gdata.consumption_rules.remove_at(_gdata.consumption_rules.size() - 1)
     _cdata.total_population = prev_pop
+
+
+# -------------------------------------------------------
+# 7. Voyage effects of occupational consumption (copper sheets)
+# -------------------------------------------------------
+
+# Copper sheets consumed by the boatbuilder carry voyage effects instead of a
+# production bonus: supplied, they shorten and de-risk foreign voyages (the
+# ForeignTradeManager fixes both at the departure); the yard's own multiplier
+# does not move. The expectations come from the registry entry, not from numbers.
+func _test_voyage_supply(state: Dictionary) -> void:
+    var prof := str(_gdata.get_profession_for_building("boatyard"))
+    check(prof == "boatbuilder", "the boatyard assigns the boatbuilder profession", state)
+    if prof != "boatbuilder":
+        return
+    var entry: Dictionary = {}
+    for e in _gdata.get_profession_consumption(prof, "boatyard"):
+        if str(e.get("display_key", "")) == "copper_sheet":
+            entry = e
+            break
+    check(not entry.is_empty(), "the boatbuilder must consume copper_sheet", state)
+    if entry.is_empty():
+        return
+    var amount := int(entry.get("amount", 0))
+    var interval := float(entry.get("interval", 0.0))
+    var loss_red := float(entry.get("voyage_loss_reduction", 0.0))
+    var time_red := float(entry.get("voyage_time_reduction", 0.0))
+    check(is_equal_approx(float(entry.get("production_bonus", 0.0)), 0.0),
+            "copper_sheet must give the boatbuilder no production bonus", state)
+    check(loss_red > 0.0 and time_red > 0.0 and amount > 0 and interval > 0.0,
+            "copper_sheet must carry positive voyage effects with a positive norm", state)
+    if amount <= 0 or interval <= 0.0:
+        return
+
+    var slot := _default_slot_for_building("boatyard")
+    _cdata.city_built_buildings = [
+        {"id": "boatyard", "slots": [slot], "quality_priority": "best"},
+    ]
+    _cdata.idle_population = maxi(_cdata.idle_population, 2)
+    _tm.assign_townsfolk(0)
+    check(_tm.has_townsfolk(0), "a townsfolk is assigned to the boatyard", state)
+    _wm.building_consumption_timers.clear()
+
+    _clear_storage("copper_sheet")
+    var dry_effects: Dictionary = _wm.get_voyage_effects()
+    check(is_equal_approx(float(dry_effects.get("voyage_loss_reduction", 0.0)), 0.0)
+            and is_equal_approx(float(dry_effects.get("voyage_time_reduction", 0.0)), 0.0),
+            "without copper sheets there is no voyage effect (got: %s)" % str(dry_effects), state)
+    var mult_dry: float = _wm.get_building_production_bonus(0)
+
+    _fill_storage("copper_sheet", amount * 10)
+    var effects: Dictionary = _wm.get_voyage_effects()
+    check(is_equal_approx(float(effects.get("voyage_loss_reduction", 0.0)), loss_red)
+            and is_equal_approx(float(effects.get("voyage_time_reduction", 0.0)), time_red),
+            "supplied copper sheets give the registry voyage effects (got: %s)" % str(effects),
+            state)
+    check(is_equal_approx(_wm.get_building_production_bonus(0), mult_dry),
+            "copper sheets must not change the yard production multiplier", state)
+
+    var rows = _consumption_ui.build_rows_for_building("boatyard", 1)
+    var row := _row_by_key(rows, "copper_sheet")
+    check(not row.is_empty(), "the boatyard rows must include copper_sheet", state)
+    if not row.is_empty():
+        var label := str(row.get("rate_label", ""))
+        check(label.contains("-%d%% voyage loss chance" % int(round(loss_red * 100.0)))
+                and label.contains("-%d%% voyage time" % int(round(time_red * 100.0))),
+                "the copper_sheet row must name both voyage effects (got: %s)" % label, state)
+
+    # The yard still writes the sheets off: the supply is real consumption.
+    _wm.building_consumption_timers.clear()
+    var before := _storage_of("copper_sheet")
+    _tick_interval(interval)
+    check(before - _storage_of("copper_sheet") == amount,
+            "a working boatyard writes off amount=%d copper_sheet per interval=%s" % [amount, str(interval)],
+            state)
+
+    # The foreign trade manager fixes both effects at the departure.
+    var trade_script = load("res://scripts/foreign_trade_manager.gd")
+    var manager = trade_script.new()
+    var partners = VoyagePartnerStub.new()
+    manager.initialize(partners)
+    manager.set_slot_limit(1)
+    _cdata.add_to_storage("wheat", 20, "common")
+    var created: Dictionary = manager.create_route("partner_1",
+            [{"product_id": "wheat", "direction": "sell", "amount": 5}])
+    check(bool(created.get("ok", false)), "a foreign route is created for the voyage check", state)
+    if not bool(created.get("ok", false)):
+        return
+    manager.advance(0.1)
+    var route: Dictionary = manager.get_route(str(created.get("route_id", "")))
+    var base_minutes := float(partners.partner.get("voyage_minutes", 5.0))
+    var base_chance := float(_gdata.game_balance.get("foreign_base_loss_chance", 0.2))
+    check(str(route.get("state", "")) == "sailing", "the route sails", state)
+    check(is_equal_approx(float(route.get("duration", 0.0)), base_minutes * 60.0 * (1.0 - time_red)),
+            "the departure duration carries the time reduction (got: %s)" % str(route.get("duration", "")), state)
+    check(is_equal_approx(float(route.get("loss_chance", -1.0)), clampf(base_chance - loss_red, 0.0, 1.0)),
+            "the departure loss chance carries the reduction (got: %s)" % str(route.get("loss_chance", "")), state)
 
 
 # Runs the building consumption for the length of the interval in SIMULATION_TICK steps —

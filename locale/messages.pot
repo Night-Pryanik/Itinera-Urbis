@@ -456,6 +456,12 @@ msgstr ""
 msgid "-%d%% production"
 msgstr ""
 
+msgid "-%d%% voyage loss chance"
+msgstr ""
+
+msgid "-%d%% voyage time"
+msgstr ""
+
 msgid ". Already built sections (%d) will remain"
 msgstr ""
 
@@ -6636,6 +6642,10 @@ msgid "Roasts pyrite to obtain sulfur."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Rolls and hammers copper into thin sheets for sheathing hulls."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Rolls compacted [ref:products:platinum|platinum] into blank strip, anneals it and strikes dense, untarnishing coin for the city."
 msgstr ""
 
@@ -7313,6 +7323,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Copper Ruby Glass"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Copper Sheet"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -10856,6 +10870,10 @@ msgid "Copper ore is the country rock through which the metal is scattered. Its 
 msgstr ""
 
 msgctxt "resources.description"
+msgid "Copper sheet is [ref:products:copper|copper] rolled or hammered thin into broad plates that can be bent over a curved hull and nailed plank by plank. In seawater the surface slowly gives up copper compounds that settle as a faint film: shipworm that bites the hull dies on the film, and weed and barnacles find nothing clean to hold. The bottom stays smoother for far longer than tarred wood, so a sheathed hull keeps its speed on long crossings instead of dragging a living reef.\n\nFleets that crossed warm seas learned the lesson the hard way: worm-eaten planking and fouled bottoms cost more sailings than storms. The first coppered hulls also taught a second lesson, when iron fasteners wasted where they met copper in seawater; the remedy was fasteners of copper alloy rather than iron. Tar, pitch and sacrificial wooden skins had all been tried before, and all of them the worm bored through or the sea stripped away.\n\nIn the town the [ref:buildings:forge|Forge] and the [ref:buildings:smithing_workshop|Smithing Workshop] hammer [ref:products:copper|copper] into sheet, and the [ref:buildings:smithing_manufactory|Smithing Manufactory] rolls it between powered rollers under [ref:technologies:copper_sheathing|Copper Sheathing], the [ref:professions:blacksmith|blacksmith] holding the craft. At the [ref:buildings:boatyard|boatyard] the [ref:professions:boatbuilder|boatbuilder] fits the sheets over the planking; while the sheets are supplied, distant voyages lose fewer cargoes and sail faster."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "Copper tools are the first metal the town put to work. Copper is a soft, reddish brown metal with a warm shine that dulls quickly to a dull red beneath a skin of green oxide, and it is the only common metal that can be hammered into shape while cold. Its ore comes in two kinds: native copper, a pure metal that surfaces in nuggets among the gravel of the dry hills, and the green banded stone of malachite, which gives the metal its name. Copper melts far more easily than iron and can be poured into a mould, but it is soft enough to blunt at once, and a copper axe cuts firewood and then bends.\n\nThe first metal of humanity was found in Anatolia, Cyprus and the Balkans, where the mines of the Aegean were worked for the red metal itself. Copper beads, awls and daggers of the fifth and fourth millennia before Christ come out of the graves of the ancient Near East, and the same ground gave Egypt its axes, chisels and adzes, cut from the metal that came out of the Sinai and the Wadi Hammamat. The craft spread along the roads of the Mediterranean and across the Sahara, and later the Spaniards carried it to the Americas, where the copper of the Andes was cold-hammered into the same tools by peoples who never saw a furnace.\n\nIn the town the metal is dug from the [ref:improvements:mine|mine] as [ref:products:copper_ore|Copper Ore] and as the native nuggets that need no smelting at all, and the [ref:buildings:smelter|Smelter] frees it from the stone. The [ref:buildings:forge|Forge] and the [ref:buildings:smithing_workshop|Smithing Workshop] then hammer and pour the [ref:products:copper|Copper] into [ref:products:copper_tools|Copper Tools]: axes, hoes, chisels, needles and the blunt working edges the town can afford. The [ref:professions:blacksmith|blacksmith] holds the trade, and the tools pass to the [ref:professions:farmer|farmer] and the [ref:professions:miner|miner], whose work is heavier than copper can bear for long."
 msgstr ""
 
@@ -13820,6 +13838,10 @@ msgid "Copper Ruby Glass"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Copper Sheet"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Copper Tools"
 msgstr ""
 
@@ -16308,6 +16330,10 @@ msgid "Unlocks [ref:products:cement] and [ref:products:cement_concrete] in the [
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Unlocks [ref:products:copper_sheet|copper sheets] rolled from [ref:products:copper|copper] in the [ref:buildings:smithing_manufactory|smithing manufactory]. While [ref:professions:boatbuilder|boatbuilders] at the [ref:buildings:boatyard|boatyard] are supplied with sheets, foreign voyages lose fewer cargoes and sail faster: the loss chance falls and the voyage time falls with it."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Unlocks [ref:products:glass_mirror|glass mirrors] backed with a [ref:products:mercury]-[ref:products:tin] amalgam."
 msgstr ""
 
@@ -16597,6 +16623,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "A wheel that rolls is not yet a machine; the teeth are. They turn one turn of the axle into a turn of the millstone, a pull of the press or a lift of the winch, and they hold the load instead of letting it fall back. Vitruvius described a mill whose upright wheel drove a horizontal one through a row of teeth, and a marble saw driven the same way is known from a sarcophagus in Hierapolis."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "A wooden bottom in warm seawater is a banquet: the shipworm bores it to lace, and weed and barnacles roughen what the worm leaves. Copper plates nailed over the planking poison the worm on its first bite and leave the hull too clean for fouling to hold, so a coppered vessel keeps the speed her lines promised. The first coppered bottoms also rotted their own iron fastenings where copper met iron in the sea — a galvanic lesson the yards answered with bolts of copper alloy."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -17145,6 +17175,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Confectionery"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Copper Sheathing"
 msgstr ""
 
 msgctxt "technologies.name"

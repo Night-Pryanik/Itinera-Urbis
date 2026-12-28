@@ -453,6 +453,12 @@ msgstr ", технологии ×%.2f"
 msgid "-%d%% production"
 msgstr "-%d%% производства"
 
+msgid "-%d%% voyage loss chance"
+msgstr "-%d%% к шансу гибели рейса"
+
+msgid "-%d%% voyage time"
+msgstr "-%d%% ко времени рейса"
+
 msgid ". Already built sections (%d) will remain"
 msgstr ". Уже построенные участки (%d) останутся"
 
@@ -6634,6 +6640,10 @@ msgid "Roasts pyrite to obtain sulfur."
 msgstr "Получает серу обжигом пирита"
 
 msgctxt "crafts.description"
+msgid "Rolls and hammers copper into thin sheets for sheathing hulls."
+msgstr "Прокатывает и расковывает медь в тонкие листы для обшивки корпусов."
+
+msgctxt "crafts.description"
 msgid "Rolls compacted [ref:products:platinum|platinum] into blank strip, anneals it and strikes dense, untarnishing coin for the city."
 msgstr "Прокатывает уплотнённую [ref:products:platinum|платину] в заготовочную ленту, отжигает её и чеканит для города плотные монеты, которые не тускнеют."
 
@@ -7312,6 +7322,10 @@ msgstr "Медные точные инструменты"
 msgctxt "crafts.name"
 msgid "Copper Ruby Glass"
 msgstr "Медное рубиновое стекло"
+
+msgctxt "crafts.name"
+msgid "Copper Sheet"
+msgstr "Медный лист"
 
 msgctxt "crafts.name"
 msgid "Copper Tools"
@@ -10854,6 +10868,10 @@ msgid "Copper ore is the country rock through which the metal is scattered. Its 
 msgstr "Медная руда — материнская порода, по которой рассеян металл. Её самые богатые тела — зелёные и синие корки малахита и азурита, карбонатов меди, и тускло-жёлтые массы халькопирита; в хорошей руде даже треть веса не есть металл. Медь также встречается самородными кусками в галечниках сухих русел, где она веками сопротивлялась непогоде. Её добыча — обычная твёрдопородная горная работа: врезка в склон холма, шахта, пробитая вниз сквозь породу, и разбитая руда, поднятая наверх и отсортированная вручную.\n\nМеталл из такой земли дважды менял мир. В деревнях Анатолии, Леванта и Кипра, давших металлу имя, кузнецы научились выплавлять крицу из медной руды и разливать её в открытые формы, и последовавшие за этим топоры, шилья и кинжалы превзошли всё, что делали из камня. Когда те же мастерские добавили в шихту олово, они получили сплав, по которому названа эпоха, и бронза путешествовала теми же дорогами, что медь и олово, её создавшие. Металл никогда не оставался в своих горах: медь Анд обрабатывали задолго до плавания Колумба, Иранское плоскогорье плавило свою, а китайцы отливали собственный бронзу.\n\nВ городе руда приходит из [ref:improvements:mine|шахты] как [ref:products:copper_ore], и [ref:buildings:smelter] освобождает металл от камня под надзором [ref:professions:smelter|плавильщика]. [ref:buildings:forge] и [ref:buildings:smithing_workshop] бьют её в [ref:products:copper_tools] и [ref:products:copper_weapons]; [ref:buildings:jeweler_house] вставляет её в [ref:products:copper_jewelry], [ref:buildings:dyer_house] извлекает из неё зелёную [ref:products:verdigris], [ref:buildings:glass_workshop] красит стекло [ref:products:copper_ruby_glass], а [ref:buildings:mint] чеканит из неё монету. Медь — также металл, который несёт олово в [ref:products:bronze]."
 
 msgctxt "resources.description"
+msgid "Copper sheet is [ref:products:copper|copper] rolled or hammered thin into broad plates that can be bent over a curved hull and nailed plank by plank. In seawater the surface slowly gives up copper compounds that settle as a faint film: shipworm that bites the hull dies on the film, and weed and barnacles find nothing clean to hold. The bottom stays smoother for far longer than tarred wood, so a sheathed hull keeps its speed on long crossings instead of dragging a living reef.\n\nFleets that crossed warm seas learned the lesson the hard way: worm-eaten planking and fouled bottoms cost more sailings than storms. The first coppered hulls also taught a second lesson, when iron fasteners wasted where they met copper in seawater; the remedy was fasteners of copper alloy rather than iron. Tar, pitch and sacrificial wooden skins had all been tried before, and all of them the worm bored through or the sea stripped away.\n\nIn the town the [ref:buildings:forge|Forge] and the [ref:buildings:smithing_workshop|Smithing Workshop] hammer [ref:products:copper|copper] into sheet, and the [ref:buildings:smithing_manufactory|Smithing Manufactory] rolls it between powered rollers under [ref:technologies:copper_sheathing|Copper Sheathing], the [ref:professions:blacksmith|blacksmith] holding the craft. At the [ref:buildings:boatyard|boatyard] the [ref:professions:boatbuilder|boatbuilder] fits the sheets over the planking; while the sheets are supplied, distant voyages lose fewer cargoes and sail faster."
+msgstr "Медный лист — это [ref:products:copper|медь], прокатанная или раскованная в широкие пластины, которые можно изогнуть по обводам корпуса и прибить доска за доской. В морской воде поверхность медленно отдаёт медные соединения, оседающие тонкой плёнкой: корабельный червь, вгрызающийся в корпус, гибнет от этой плёнки, а водорослям и балянусам не за что зацепиться на чистой поверхности. Днище остаётся гладким куда дольше смолёного дерева, и обшитый медью корпус сохраняет скорость на долгих переходах, а не тащит за собой живой риф.\\\n\\\nФлоты, ходившие по тёплым морям, усвоили это на горьком опыте: изъеденная червём обшивка и заросшие днища стоили больше плаваний, чем штормы. Первые медные днища преподали и второй урок: железный крепёж разрушался там, где в морской воде встречался с медью; средством стали болты из медного сплава, а не железные. Смола, вар и жертвованные деревянные рубашки пробовали до этого, но сквозь всё это червь прогрызался, а море сдирало прочь.\\\n\\\nВ городе [ref:buildings:forge|кузница] и [ref:buildings:smithing_workshop|кузнечная мастерская] куют [ref:products:copper|медь] в лист, а [ref:buildings:smithing_manufactory|кузнечная мануфактура] прокатывает его между силовыми вальцами по [ref:technologies:copper_sheathing|Медной обшивке], и дело держит [ref:professions:blacksmith|кузнец]. На [ref:buildings:boatyard|верфи] [ref:professions:boatbuilder|корабельщик] подгоняет листы поверх обшивки; пока листы поступают, дальние рейсы теряют меньше грузов и ходят быстрее."
+
+msgctxt "resources.description"
 msgid "Copper tools are the first metal the town put to work. Copper is a soft, reddish brown metal with a warm shine that dulls quickly to a dull red beneath a skin of green oxide, and it is the only common metal that can be hammered into shape while cold. Its ore comes in two kinds: native copper, a pure metal that surfaces in nuggets among the gravel of the dry hills, and the green banded stone of malachite, which gives the metal its name. Copper melts far more easily than iron and can be poured into a mould, but it is soft enough to blunt at once, and a copper axe cuts firewood and then bends.\n\nThe first metal of humanity was found in Anatolia, Cyprus and the Balkans, where the mines of the Aegean were worked for the red metal itself. Copper beads, awls and daggers of the fifth and fourth millennia before Christ come out of the graves of the ancient Near East, and the same ground gave Egypt its axes, chisels and adzes, cut from the metal that came out of the Sinai and the Wadi Hammamat. The craft spread along the roads of the Mediterranean and across the Sahara, and later the Spaniards carried it to the Americas, where the copper of the Andes was cold-hammered into the same tools by peoples who never saw a furnace.\n\nIn the town the metal is dug from the [ref:improvements:mine|mine] as [ref:products:copper_ore|Copper Ore] and as the native nuggets that need no smelting at all, and the [ref:buildings:smelter|Smelter] frees it from the stone. The [ref:buildings:forge|Forge] and the [ref:buildings:smithing_workshop|Smithing Workshop] then hammer and pour the [ref:products:copper|Copper] into [ref:products:copper_tools|Copper Tools]: axes, hoes, chisels, needles and the blunt working edges the town can afford. The [ref:professions:blacksmith|blacksmith] holds the trade, and the tools pass to the [ref:professions:farmer|farmer] and the [ref:professions:miner|miner], whose work is heavier than copper can bear for long."
 msgstr "Медные инструменты — первый металл, который город пустил в дело. Медь — мягкий красновато-коричневый металл с тёплым блеском, быстро тускнеющим до тускло-красного под плёнкой зелёного окисла, и это единственный обычный металл, которому можно придать форму молотом на холоде. Руда его бывает двух родов: самородная медь, чистый металл, выходящий на поверхность самородками среди гравия сухих холмов, и зелёный полосчатый камень малахит, давший металлу имя. Медь плавится куда легче железа и может быть залита в форму, но она достаточно мягка, чтобы сразу затупиться, и медный топор колет дрова, а затем гнётся.\n\nПервый металл человечества нашли в Анатолии, на Кипре и на Балканах, где рудники Эгейды разрабатывали ради самого красного металла. Медные бусы, шилья и кинжалы пятого и четвёртого тысячелетий до нашей эры выходят из гробниц древнего Ближнего Востока, и та же земля дала Египту топоры, долота и тесла, вырезанные из металла, приходившего из Синая и Вади-Хаммамат. Ремесло распространялось по дорогам Средиземноморья и через Сахару, а позже испанцы занесли его в Америку, где медь Анд холодной ковкой превращали в те же инструменты народы, никогда не видевшие печи.\n\nВ городе металл добывают в [ref:improvements:mine|шахте] как [ref:products:copper_ore|медную руду] и как самородки, вовсе не требующие плавки, а [ref:buildings:smelter|плавильня] освобождает его от камня. [ref:buildings:forge|кузница] и [ref:buildings:smithing_workshop|кузнечная мастерская] затем куют и отливают [ref:products:copper|медь] в [ref:products:copper_tools|медные инструменты]: топоры, мотыги, долота, иглы и тупые рабочие кромки, которые город может себе позволить. Ремесло держит [ref:professions:blacksmith|кузнец], а инструменты переходят к [ref:professions:farmer|фермеру] и [ref:professions:miner|шахтёру], чья работа тяжелее того, что медь может долго выдержать."
 
@@ -13818,6 +13836,10 @@ msgid "Copper Ruby Glass"
 msgstr "Медное рубиновое стекло"
 
 msgctxt "resources.name"
+msgid "Copper Sheet"
+msgstr "Медный лист"
+
+msgctxt "resources.name"
 msgid "Copper Tools"
 msgstr "Медные инструменты"
 
@@ -16306,6 +16328,10 @@ msgid "Unlocks [ref:products:cement] and [ref:products:cement_concrete] in the [
 msgstr "Открывает производство [ref:products:cement|цемента] и [ref:products:cement_concrete|цементного бетона] в [ref:buildings:lime_kilns|печи]."
 
 msgctxt "technologies.description"
+msgid "Unlocks [ref:products:copper_sheet|copper sheets] rolled from [ref:products:copper|copper] in the [ref:buildings:smithing_manufactory|smithing manufactory]. While [ref:professions:boatbuilder|boatbuilders] at the [ref:buildings:boatyard|boatyard] are supplied with sheets, foreign voyages lose fewer cargoes and sail faster: the loss chance falls and the voyage time falls with it."
+msgstr "Открывает [ref:products:copper_sheet|медные листы], прокатанные из [ref:products:copper|меди] в [ref:buildings:smithing_manufactory|кузнечной мануфактуре]. Пока [ref:professions:boatbuilder|корабельщики] на [ref:buildings:boatyard|верфи] снабжены листами, дальние рейсы теряют меньше грузов и ходят быстрее: шанс гибели падает, а вместе с ним — и время рейса."
+
+msgctxt "technologies.description"
 msgid "Unlocks [ref:products:glass_mirror|glass mirrors] backed with a [ref:products:mercury]-[ref:products:tin] amalgam."
 msgstr "Открывает [ref:products:glass_mirror|стеклянные зеркала] на амальгаме из [ref:products:mercury|ртути] и [ref:products:tin|олова]."
 
@@ -16596,6 +16622,10 @@ msgstr "Взвешенный кусок металла с меткой прав�
 msgctxt "technologies.flavor"
 msgid "A wheel that rolls is not yet a machine; the teeth are. They turn one turn of the axle into a turn of the millstone, a pull of the press or a lift of the winch, and they hold the load instead of letting it fall back. Vitruvius described a mill whose upright wheel drove a horizontal one through a row of teeth, and a marble saw driven the same way is known from a sarcophagus in Hierapolis."
 msgstr "Колесо, которое катится, ещё не машина; машину делают зубья. Они превращают один оборот вала в оборот жернова, в тягу пресса или в подъём лебёдки и держат груз, не давая ему сорваться. Витривий описал мельницу, у которой вертикальное колесо через ряд зубьев приводило горизонтальное, а такой же мраморный пильный станок известен по саркофагу из Иераполя."
+
+msgctxt "technologies.flavor"
+msgid "A wooden bottom in warm seawater is a banquet: the shipworm bores it to lace, and weed and barnacles roughen what the worm leaves. Copper plates nailed over the planking poison the worm on its first bite and leave the hull too clean for fouling to hold, so a coppered vessel keeps the speed her lines promised. The first coppered bottoms also rotted their own iron fastenings where copper met iron in the sea — a galvanic lesson the yards answered with bolts of copper alloy."
+msgstr "Деревянное днище в тёплой морской воде — пир: корабельный червь продырявливает его в кружево, а водоросли и балянусы делают шероховатым всё, что оставил червь. Медные пластины, прибитые поверх обшивки, травят червя с первого укуса и оставляют корпус слишком чистым, чтобы на нём держалась обрастаемость, поэтому судно с медным днищем сохраняет скорость, обещанную его обводами. Первые медные днища также гноили собственный железный крепёж там, где медь встречалась с железом в море, — гальванический урок, на который верфи ответили болтами из медного сплава."
 
 msgctxt "technologies.flavor"
 msgid "Alchemists searching for elixirs in Tang and Song China ground saltpeter with sulfur and charcoal and named the sudden roar fire-medicine. Carried west along the trade roads through Persian, Arab and European workshops, the black grain did more than reshape battlefields: tamped into a drilled hole, it split in a breath the granite and vein-rock that picks and wedges had worried for weeks."
@@ -17144,6 +17174,10 @@ msgstr "Бетон"
 msgctxt "technologies.name"
 msgid "Confectionery"
 msgstr "Кондитерское дело"
+
+msgctxt "technologies.name"
+msgid "Copper Sheathing"
+msgstr "Медная обшивка"
 
 msgctxt "technologies.name"
 msgid "Crop Rotation"

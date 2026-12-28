@@ -757,11 +757,16 @@ func _on_foreign_partner_selected(index: int) -> void:
 
 
 # The dropdown entry of a partner: the name and the round trip of the voyage, so the player
-# sees the time the route will take before creating it.
+# sees the time the route will take before creating it. The time is the effective one:
+# a supplied profession (copper sheets on hulls) shortens every voyage.
 func _foreign_partner_item_text(partner: Dictionary) -> String:
     var minutes := float(partner.get("voyage_minutes", 0.0))
+    var effects: Dictionary = {}
+    if CityData.has_method("get_voyage_effects"):
+        effects = CityData.get_voyage_effects()
+    var reduction := clampf(float(effects.get("voyage_time_reduction", 0.0)), 0.0, 1.0)
     return tr("%s — voyage %s") % [str(partner.get("name", "")),
-            _format_voyage_time(minutes)]
+            _format_voyage_time(minutes * (1.0 - reduction))]
 
 
 func _format_voyage_time(minutes: float) -> String:

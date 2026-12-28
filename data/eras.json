@@ -14,7 +14,11 @@
         {"product": "entertainment", "amount": 10000, "icon": "entertainment.png"},
         {"product": "science", "amount": 10000, "icon": "science.png"}
       ]},
-    {"id": "modern", "name": "Modern", "region_width": 2},
+    {"id": "modern", "name": "Modern", "region_width": 2,
+      "advance_requirements": [
+        {"money": true, "amount": 20000, "icon": "coin_stack.png"},
+        {"product": "science", "amount": 20000, "icon": "science.png"}
+      ]},
     {"id": "contemporary", "name": "Contemporary", "region_width": 2}
   ]
 }

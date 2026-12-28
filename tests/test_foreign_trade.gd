@@ -23,6 +23,7 @@
 #  14. A recall in the second half does not turn the vessel: the deal is settled and the route
 #      is removed when it arrives.
 #  15. A voyage lost on the way home still pays for its purchase, but the bought goods are lost.
+#  16. Voyage effects: the loss chance and the duration under a supplied profession.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -123,6 +124,10 @@ func _initialize() -> void:
                     % str(sailing_view.get("summary", "")))
 
     # 3. The arrival pays twice the local price, and the next voyage starts at once.
+    # The loss chance is fixed at the departure, so the rigged chance for the SECOND
+    # voyage (section 5) is set now: the first voyage sails under the 0.0 it was
+    # loaded with, the next one leaves under 1.0.
+    balance["foreign_base_loss_chance"] = 1.0
     var coins_before: int = city.treasury
     manager.advance(300.0)
     var price := float(get_root().get_node("GameData").get_price("wheat")) * 2.0
@@ -142,8 +147,8 @@ func _initialize() -> void:
     check(manager.get_reputation_units() == 20, "the sold units count for the reputation")
 
     # 5. A lost voyage is lost on the way home, after the deal at the partner: the sale is still
-    # paid, and the bought goods never reach the city. The next arrival uses a rigged chance.
-    balance["foreign_base_loss_chance"] = 1.0
+    # paid, and the bought goods never reach the city. This arrival uses the chance rigged
+    # at its departure in section 3.
     coins_before = city.treasury
     manager.advance(300.0)
     check(city.treasury - coins_before == int(round(20 * price)),
@@ -385,6 +390,23 @@ func _initialize() -> void:
             and int(loss_report.get("cost", 0)) == expected_cost
             and not (loss_report.get("bought", {}) as Dictionary).is_empty(),
             "a lost voyage reports the purchase it paid for and lost")
+
+    # 16. Voyage effects (see CityData.get_voyage_effects): the effective chance and
+    # duration under a supplied profession, and their clamps.
+    balance["foreign_base_loss_chance"] = 0.2
+    check(is_equal_approx(manager._effective_loss_chance({}), 0.2),
+            "without effects the loss chance is the base chance")
+    check(is_equal_approx(manager._effective_loss_chance({"voyage_loss_reduction": 0.1}), 0.1),
+            "the loss reduction lowers the chance by its absolute value")
+    check(is_equal_approx(manager._effective_loss_chance({"voyage_loss_reduction": 5.0}), 0.0),
+            "the loss chance never drops below zero")
+    check(is_equal_approx(manager._effective_duration(partners.partner, {}), 300.0),
+            "without effects the duration is the partner's round trip")
+    check(is_equal_approx(manager._effective_duration(partners.partner,
+            {"voyage_time_reduction": 0.25}), 225.0),
+            "the time reduction shortens the voyage by its fraction")
+    check(manager._effective_duration(partners.partner, {"voyage_time_reduction": 2.0}) >= 1.0,
+            "the duration never drops below one second")
     balance["foreign_base_loss_chance"] = 0.0
 
     _finish()

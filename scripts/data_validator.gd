@@ -367,7 +367,8 @@ const RESOURCE_FIELDS := {
     "time_to_mature": LEAF,
     # The legacy consumption "from the resource" (see GameData.get_consumption_consumers): the
     # product is the owner, so the rule has no "resource" field of its own.
-    "consumption": {"profession": LEAF, "amount": LEAF, "interval": LEAF, "production_bonus": LEAF},
+    "consumption": {"profession": LEAF, "amount": LEAF, "interval": LEAF, "production_bonus": LEAF,
+            "voyage_loss_reduction": LEAF, "voyage_time_reduction": LEAF},
 }
 
 const BUILDING_FIELDS := {
@@ -635,6 +636,8 @@ const CONSUMPTION_FIELDS := {
     "amount": LEAF,
     "interval": LEAF,
     "production_bonus": LEAF,
+    "voyage_loss_reduction": LEAF,
+    "voyage_time_reduction": LEAF,
     "consume_all": LEAF,
     "members": {"id_map": CONSUMPTION_MEMBER_FIELDS},
 }
