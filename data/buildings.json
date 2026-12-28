@@ -175,6 +175,21 @@
       "unlock_tech": "water_power",
       "requires_tech": "native_metals",
       "additional_req": "running_water",
+      "upgrades_into": "smithing_manufactory",
+      "default_recipes": [  ]
+    },
+    {
+      "id": "smithing_manufactory",
+      "name": "Smithing Manufactory",
+      "description": "A large metalworking works where water-driven hammers, rollers and finishing benches work under one roof.",
+      "flavor": "A manufactory is not a larger forge but a house of metal trades: smiths, rollers, wire-drawers, grinders and finishers working under one roof, each bench keeping its own pace while the metal passes from one process to the next. Water-driven hammers and bellows are older than this age, and metalworkers in many regions knew how to draw wire and work large pieces of metal; the rolling mill added a new way to shape metal by passing it between turning rollers. Gathering the trades under one roof let a master set several batches in hand at once and turn out tools, weapons and fittings in the same season.",
+      "work_cost": 90,
+      "maintenance_cost": 60.0,
+      "additional_cost": [ { "planks": 250 }, { "@processed_construction_materials": 250 } ],
+      "profession": "blacksmith",
+      "production_slots": 3.0,
+      "unlock_tech": "rolling_mill",
+      "additional_req": "running_water",
       "default_recipes": [  ]
     },
     {

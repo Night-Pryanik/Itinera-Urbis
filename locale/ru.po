@@ -4051,6 +4051,10 @@ msgid "A garden of medicinal plants. A [ref:professions:gardener|gardener] tends
 msgstr "Сад лекарственных растений. [ref:professions:gardener|Садовник] ухаживает за грядками и собирает 10 [ref:products:healing_herbs|лекарственных трав] за рабочий цикл."
 
 msgctxt "buildings.description"
+msgid "A large metalworking works where water-driven hammers, rollers and finishing benches work under one roof."
+msgstr "Крупное металлообрабатывающее производство, где под одной крышей работают водяные молоты, прокатные вальцы и отделочные верстаки."
+
+msgctxt "buildings.description"
 msgid "A large textile works where weaving, knitting, fulling and finishing run side by side."
 msgstr "Крупное текстильное производство, где рядом идут ткачество, вязание, ворсование и отделка тканей."
 
@@ -4429,6 +4433,10 @@ msgstr "Ткацкий стан превращает нить в ткань, п�
 msgctxt "buildings.flavor"
 msgid "A manufactory is not a bigger loom but a house of many textile trades: weavers, knitters, fullers and finishers working under one roof, each craft keeping its own pace while the cloth moves from one bench to the next. Large workshops of this kind arose wherever cloth was a trade — in the great silk works of East Asia, the weaving quarters of South Asia and the Islamic world, and the cloth towns of the Mediterranean and northern Europe. Gathering the trades together let a master set several batches in hand at once and turn out many kinds of cloth in the same season."
 msgstr "Мануфактура — не увеличенный ткацкий станок, а дом многих текстильных ремёсел: ткачи, вязальщики, ворсовщики и отделочники трудятся под одной крышей, каждое ремесло держит свой темп, а ткань переходит от верстака к верстаку. Крупные мастерские такого рода возникали везде, где ткань становилась товаром, — в больших шёлковых мастерских Восточной Азии, ткацких кварталах Южной Азии и исламского мира, суконных городах Средиземноморья и Северной Европы. Собрав ремёсла вместе, хозяин мог вести несколько партий сразу и выпускать в один сезон много родов ткани."
+
+msgctxt "buildings.flavor"
+msgid "A manufactory is not a larger forge but a house of metal trades: smiths, rollers, wire-drawers, grinders and finishers working under one roof, each bench keeping its own pace while the metal passes from one process to the next. Water-driven hammers and bellows are older than this age, and metalworkers in many regions knew how to draw wire and work large pieces of metal; the rolling mill added a new way to shape metal by passing it between turning rollers. Gathering the trades under one roof let a master set several batches in hand at once and turn out tools, weapons and fittings in the same season."
+msgstr "Мануфактура — не увеличенная кузница, а дом металлических ремёсел: кузнецы, прокатчики, волочильщики, точильщики и отделочники трудятся под одной крышей, каждый верстак держит свой темп, а металл переходит от одного процесса к другому. Водяные молоты и мехи старше этой эпохи, и металлисты во многих краях умели тянуть проволоку и обрабатывать крупные куски металла; прокатный стан добавил новый способ придавать металлу форму, пропуская его между вращающимися вальцами. Собрав ремёсла вместе, хозяин мог вести несколько партий сразу и выпускать в один сезон инструменты, оружие и детали."
 
 msgctxt "buildings.flavor"
 msgid "A market is a place where goods change hands regularly rather than by chance encounter. Such meeting places exist in every farming society, from the highlands of the Americas to the river towns of Asia and Africa. The town's market turns trade into a lasting institution."
@@ -4973,6 +4981,10 @@ msgstr "Бойня"
 msgctxt "buildings.name"
 msgid "Smelter"
 msgstr "Плавильня"
+
+msgctxt "buildings.name"
+msgid "Smithing Manufactory"
+msgstr "Кузнечная мануфактура"
 
 msgctxt "buildings.name"
 msgid "Smithing Workshop"
@@ -16154,6 +16166,10 @@ msgid "Unlocks the [ref:buildings:sewers|sewers] and the [ref:buildings:public_b
 msgstr "Открывает [ref:buildings:sewers|канализацию] и [ref:buildings:public_baths|термы]."
 
 msgctxt "technologies.description"
+msgid "Unlocks the [ref:buildings:smithing_manufactory] (3 production slots) and upgrades [ref:buildings:smithing_workshop|smithing workshops] into it: powered rollers, hammers and finishing benches turn metal in several parallel batches."
+msgstr "Открывает [ref:buildings:smithing_manufactory|кузнечную мануфактуру] (3 производственных слота) и позволяет улучшать до неё [ref:buildings:smithing_workshop|кузнечные цеха]: водяные вальцы, молоты и отделочные верстаки ведут металл несколькими параллельными партиями."
+
+msgctxt "technologies.description"
 msgid "Unlocks the [ref:buildings:textile_manufactory] (3 production slots) and upgrades [ref:buildings:weaver_workshop|weaver's workshops] into it: the knitting frame sets the work of the knitter beside weaving, fulling and finishing."
 msgstr "Открывает [ref:buildings:textile_manufactory|текстильную мануфактуру] (3 производственных слота) и позволяет улучшать до неё [ref:buildings:weaver_workshop|ткацкие мастерские]: вязальный станок ставит работу вязальщика рядом с ткачеством, ворсованием и отделкой."
 
@@ -16296,6 +16312,10 @@ msgstr "Протонаука о попытках превращения небл
 msgctxt "technologies.flavor"
 msgid "A road stops at the shore; a hull does not. The pilot reads the swell, the stars and the flight of shorebirds, and the island that no highway can reach takes its place in the same ledger as the inland farm. The monsoon sailors of the Indian Ocean, the island navigators of the Pacific and the coastwise skippers of the northern seas kept no single school: each taught the harbour master the same lesson — the sea is a road that needs no paving."
 msgstr "Дорога обрывается у берега, а корпус судна — нет. Лоцман читает зыбь, звёзды и полёт береговых птиц, и остров, куда не дотянулась ни одна трасса, попадает в ту же книгу счетов, что и поле в глубине страны. Мореходы муссонных морей Индийского океана, островные навигаторы Тихого океана и прибрежные мореплаватели северных морей не учились по одному учебнику: каждый объяснял гаванному мастеру одно и то же — море тоже дорога, только её не мостят."
+
+msgctxt "technologies.flavor"
+msgid "A rolling mill passes metal between two turning rollers, squeezing it into an even sheet, strip or rod. The idea was sketched in Renaissance engineering and put to work for softer metals such as [ref:products:lead|lead], [ref:products:tin|tin], [ref:products:copper|copper] and [ref:products:brass|brass]; water-driven hammers and bellows had already been serving metalworkers in China, the Islamic world and Europe for centuries. In the larger smithing works the rollers, hammers and finishing benches stood together under one roof, where one master could set several batches of metal in hand at once."
+msgstr "Прокатный стан пропускает металл между двумя вращающимися вальцами, сжимая его в ровный лист, полосу или прут. Идею набросали инженеры Ренессанса, а применять её стали для более мягких металлов, таких как [ref:products:lead|свинец], [ref:products:tin|олово], [ref:products:copper|медь] и [ref:products:brass|латунь]; водяные молоты и мехи уже веками служили металлистам в Китае, исламском мире и Европе. В более крупных кузнечных мастерских вальцы, молоты и отделочные верстаки стояли вместе под одной крышей, где хозяин мог вести несколько партий металла сразу."
 
 msgctxt "technologies.flavor"
 msgid "A shaft is only as deep as the rope that serves it. A drum on a windlass, a rope over a pulley, a capstan walked round by men or oxen — and in the Chinese mines a treadwheel the size of a house, turning all day like the water wheel it resembles. What the hoist brings up is what the mine is worth: the ore that cannot be lifted stays in the rock."
@@ -17140,6 +17160,10 @@ msgstr "Дорожное хозяйство"
 msgctxt "technologies.name"
 msgid "Road Paving"
 msgstr "Дорожное мощение"
+
+msgctxt "technologies.name"
+msgid "Rolling Mill"
+msgstr "Прокатный стан"
 
 msgctxt "technologies.name"
 msgid "Rope Making"
