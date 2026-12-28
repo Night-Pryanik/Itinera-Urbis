@@ -8896,6 +8896,10 @@ msgid "Blacksmith and jeweler: +10% production"
 msgstr "Кузнец и ювелир: +10% к производству"
 
 msgctxt "modifiers.tech_modifiers.name"
+msgid "Compass: -5% voyage loss chance"
+msgstr "Компас: -5% к шансу гибели рейса"
+
+msgctxt "modifiers.tech_modifiers.name"
 msgid "Construction: -10% labor cost"
 msgstr "Строительство: -10% к затратам труда"
 
@@ -16488,8 +16492,8 @@ msgid "Unlocks washing [ref:products:platinum_grains|platinum grains] with a [re
 msgstr "Открывает промывку [ref:products:platinum_grains|платиновых зёрен] [ref:improvements:mine|шахтой] на [ref:resources:platinum_placer|платиновых россыпях] и спекание [ref:products:platinum_jewelry|платиновых украшений] в [ref:buildings:jeweler_house|доме ювелира] с использованием [ref:products:gold|золота], золото-медного сплава или [ref:products:copper|меди] в качестве связки."
 
 msgctxt "technologies.description"
-msgid "[ref:improvements:fishing_boats|Fishing boats]: +25% production.\nScouting: up to 7 tiles per area, up to 2 simultaneous expeditions, -30% distance surcharge on scouting cost, and +25% maximum map scroll distance from the city.\nAllows sea trade with coastal towns through [ref:improvements:harbor|harbors] without a road."
-msgstr "[ref:improvements:fishing_boats|Рыбацкие лодки]: +25% к производству.\nРазведка: до 7 тайлов на область, до 2 одновременных экспедиций, -30% к доплате за дальность разведки и +25% к максимальной дистанции прокрутки карты от города.\nПозволяет морскую торговлю с прибрежными городами через [ref:improvements:harbor|гавани] без дороги."
+msgid "[ref:improvements:fishing_boats|Fishing boats]: +25% production.\nScouting: up to 7 tiles per area, up to 2 simultaneous expeditions, -30% distance surcharge on scouting cost, and +25% maximum map scroll distance from the city.\nAllows sea trade with coastal towns through [ref:improvements:harbor|harbors] without a road.\nForeign voyages ([ref:technologies:long_distance_trade|Foreign Trade]) lose fewer cargoes under a compass course: -5% voyage loss chance."
+msgstr "[ref:improvements:fishing_boats|Рыбацкие лодки]: +25% к производству.\nРазведка: до 7 тайлов на область, до 2 одновременных экспедиций, -30% к доплате за дальность разведки и +25% к максимальной дистанции прокрутки карты от города.\nПозволяет морскую торговлю с прибрежными городами через [ref:improvements:harbor|гавани] без дороги.\nДальние рейсы ([ref:technologies:long_distance_trade|Заграничная торговля]) теряют меньше грузов по компасному курсу: -5% к шансу гибели рейса."
 
 msgctxt "technologies.flavor"
 msgid "A bill let a merchant settle an account in a city he had never visited: the coin stayed at home and a scrap of paper crossed the road. Such letters of credit circulated in Song China and in the markets of the Islamic world long before European fairs entered them in their ledgers. An outpost beyond the Region was costly chiefly because it lay far away, and the distance could now be paid on paper instead of in coin."

@@ -8898,6 +8898,10 @@ msgid "Blacksmith and jeweler: +10% production"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
+msgid "Compass: -5% voyage loss chance"
+msgstr ""
+
+msgctxt "modifiers.tech_modifiers.name"
 msgid "Construction: -10% labor cost"
 msgstr ""
 
@@ -16490,7 +16494,7 @@ msgid "Unlocks washing [ref:products:platinum_grains|platinum grains] with a [re
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "[ref:improvements:fishing_boats|Fishing boats]: +25% production.\nScouting: up to 7 tiles per area, up to 2 simultaneous expeditions, -30% distance surcharge on scouting cost, and +25% maximum map scroll distance from the city.\nAllows sea trade with coastal towns through [ref:improvements:harbor|harbors] without a road."
+msgid "[ref:improvements:fishing_boats|Fishing boats]: +25% production.\nScouting: up to 7 tiles per area, up to 2 simultaneous expeditions, -30% distance surcharge on scouting cost, and +25% maximum map scroll distance from the city.\nAllows sea trade with coastal towns through [ref:improvements:harbor|harbors] without a road.\nForeign voyages ([ref:technologies:long_distance_trade|Foreign Trade]) lose fewer cargoes under a compass course: -5% voyage loss chance."
 msgstr ""
 
 msgctxt "technologies.flavor"

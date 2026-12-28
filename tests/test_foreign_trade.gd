@@ -24,6 +24,8 @@
 #      is removed when it arrives.
 #  15. A voyage lost on the way home still pays for its purchase, but the bought goods are lost.
 #  16. Voyage effects: the loss chance and the duration under a supplied profession.
+#  17. Astronomy adds its voyage reductions on top of the supply effects.
+#  18. The Compass adds its loss reduction alone.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -449,6 +451,40 @@ func _initialize() -> void:
                     clampf(0.2 - astro_loss, 0.0, 1.0)),
                     "the departure loss chance carries the astronomy reduction")
         city.unlocked_technologies.erase("astronomy")
+
+    # 18. The Compass (medieval, researched after Foreign Trade) cuts only the
+    # loss chance. The expectation comes from its modifiers record, as in 17.
+    var compass_loss := 0.0
+    for tm in gdata.modifiers.get("tech_modifiers", []):
+        if str(tm.get("tech_id", "")) != "compass":
+            continue
+        for mod in tm.get("modifiers", []):
+            if str(mod.get("target", "")) == "voyage_loss_reduction":
+                compass_loss += float(mod.get("value", 0)) / 100.0
+    check(compass_loss > 0.0,
+            "the compass must carry a voyage loss reduction in data/modifiers.json")
+    if compass_loss > 0.0:
+        city.unlocked_technologies.append("compass")
+        var compass_effects: Dictionary = city.get_voyage_effects()
+        check(is_equal_approx(float(compass_effects.get("voyage_loss_reduction", 0.0)), compass_loss)
+                and is_equal_approx(float(compass_effects.get("voyage_time_reduction", 0.0)), 0.0),
+                "the compass adds only the loss reduction (got: %s)" % str(compass_effects))
+        var compass_manager = trade_script.new()
+        compass_manager.initialize(partners)
+        compass_manager.set_slot_limit(1)
+        city.add_to_storage("wheat", 20, "common")
+        var compass_created: Dictionary = compass_manager.create_route(
+                "partner_1", [_line("wheat", "sell", 5)])
+        check(bool(compass_created.get("ok", false)), "a route is created under the compass")
+        if bool(compass_created.get("ok", false)):
+            compass_manager.advance(0.1)
+            var compass_route: Dictionary = compass_manager.get_route(str(compass_created.get("route_id", "")))
+            check(is_equal_approx(float(compass_route.get("duration", 0.0)), 300.0),
+                    "the departure duration is unchanged under the compass")
+            check(is_equal_approx(float(compass_route.get("loss_chance", -1.0)),
+                    clampf(0.2 - compass_loss, 0.0, 1.0)),
+                    "the departure loss chance carries the compass reduction")
+        city.unlocked_technologies.erase("compass")
     balance["foreign_base_loss_chance"] = 0.0
 
     _finish()
