@@ -76,7 +76,13 @@ func _build_and_sail(save_manager: Node) -> bool:
     var partners: Array = _map.get_foreign_partner_options()
     if partners.is_empty():
         return _fail("the world must have partners")
-    var partner: Dictionary = partners[0]
+    var partner: Dictionary = {}
+    for candidate in partners:
+        if bool((candidate as Dictionary).get("available", true)):
+            partner = candidate
+            break
+    if partner.is_empty():
+        return _fail("the world must have a partner open to the city")
     var product := str((partner["buy_pool"] as Array)[0])
     city.add_to_storage(product, 50, "common")
     var created: Dictionary = _map.create_foreign_route(str(partner["id"]), product, "sell", 10)

@@ -368,7 +368,7 @@ const RESOURCE_FIELDS := {
     # The legacy consumption "from the resource" (see GameData.get_consumption_consumers): the
     # product is the owner, so the rule has no "resource" field of its own.
     "consumption": {"profession": LEAF, "amount": LEAF, "interval": LEAF, "production_bonus": LEAF,
-            "voyage_incident_reduction": LEAF, "voyage_time_reduction": LEAF},
+            "voyage_incident_reduction": LEAF, "voyage_time_reduction": LEAF, "mode": LEAF},
 }
 
 const BUILDING_FIELDS := {
@@ -638,6 +638,7 @@ const CONSUMPTION_FIELDS := {
     "production_bonus": LEAF,
     "voyage_incident_reduction": LEAF,
     "voyage_time_reduction": LEAF,
+    "mode": LEAF,
     "consume_all": LEAF,
     "members": {"id_map": CONSUMPTION_MEMBER_FIELDS},
 }
@@ -685,7 +686,7 @@ const MODIFIER_FIELDS := {
         "building_production_multiplier": BUILDING_MAP,
         "profession_production_multiplier": PROFESSION_MAP,
         "building_production_slots": BUILDING_MAP,
-        "modifiers": {"array": {"target": LEAF, "type": LEAF, "value": LEAF}},
+        "modifiers": {"array": {"target": LEAF, "type": LEAF, "value": LEAF, "mode": LEAF}},
     }},
     "terrain_modifiers": {"array": {
         "terrain_id": LEAF,
@@ -811,10 +812,11 @@ const GAME_BALANCE_BLOCKS := {
         "foreign_partner_count_min": LEAF,
         "foreign_partner_count_max": LEAF,
         "foreign_buy_price_multiplier": LEAF,
+        "foreign_partner_land_min": LEAF,
         "foreign_voyage_minutes_min": LEAF,
         "foreign_voyage_minutes_max": LEAF,
-        "foreign_vessels": {"array": {"id": LEAF, "name": LEAF, "tech": LEAF,
-                "capacity": LEAF, "time_factor": LEAF}},
+        "foreign_carriers": {"array": {"id": LEAF, "name": LEAF, "mode": LEAF, "tech": LEAF,
+                "capacity": LEAF, "time_factor": LEAF, "incident_chance_factor": LEAF}},
         "foreign_base_capacity": LEAF,
         "foreign_base_incident_chance": LEAF,
         "foreign_incident_rolls": LEAF,
@@ -1335,8 +1337,8 @@ static func check_title(kind: String) -> String:
             return TranslationServer.translate("Reference to a nonexistent additional ingredient kind")
         "prerequisite":
             return TranslationServer.translate("Technology requires a nonexistent technology")
-        "foreign_vessel_progression":
-            return TranslationServer.translate("Foreign trade vessel: broken progression")
+        "foreign_carrier_progression":
+            return TranslationServer.translate("Foreign trade carrier: broken progression")
         "specialization_prerequisite":
             return TranslationServer.translate("Specialization requires a nonexistent specialization")
         "specialization_improvement":
@@ -1584,7 +1586,7 @@ func validate(gd: Object) -> Array:
     _validate_consumption(gd.consumption_rules, products, product_groups, professions,
             buildings, blacklisted_buildings, blacklisted_resources, problems)
     _validate_technologies(technologies, problems)
-    _validate_foreign_vessels(gd, technologies, problems)
+    _validate_foreign_carriers(gd, technologies, problems)
     _validate_tech_modifiers(gd.modifiers, technologies, problems)
     var legendary_person_records = gd.get("legendary_persons")
     if not (legendary_person_records is Array):
@@ -2897,35 +2899,40 @@ func _validate_technologies(technologies: Dictionary, problems: Array) -> void:
                         "technology", tname, tid, "prerequisites")
 
 
-# The vessels of the distant trade are an ordered progression: each tier carries more and
-# crosses faster than the one before it, and is unlocked by an existing technology.
-func _validate_foreign_vessels(gd, technologies: Dictionary, problems: Array) -> void:
+# The carriers of the distant trade are an ordered progression within each mode: each tier
+# carries more and moves faster than the one before it of the same mode, and is unlocked by
+# an existing technology (an empty technology is the baseline of its mode).
+func _validate_foreign_carriers(gd, technologies: Dictionary, problems: Array) -> void:
     var balance = gd.get("game_balance")
     if not (balance is Dictionary):
         return
-    var vessels = balance.get("foreign_vessels", [])
-    if not (vessels is Array):
+    var carriers = balance.get("foreign_carriers", [])
+    if not (carriers is Array):
         return
-    var previous_capacity := 0.0
-    var previous_time_factor := INF
+    var previous_capacity := {}
+    var previous_time_factor := {}
     var seen_ids := {}
-    for vessel in vessels:
-        if not (vessel is Dictionary):
+    for carrier in carriers:
+        if not (carrier is Dictionary):
             continue
-        var vid := _as_id(vessel.get("id", ""))
-        var vname := str(vessel.get("name", vid))
-        _check_tech_ref(vessel.get("tech", ""), technologies, problems,
-                "game_balance", vname, vid, "foreign_vessels.tech")
-        var capacity := float(vessel.get("capacity", 0.0))
-        var time_factor := float(vessel.get("time_factor", 0.0))
-        if vid.is_empty() or seen_ids.has(vid) or capacity <= previous_capacity \
-                or time_factor <= 0.0 or time_factor >= previous_time_factor \
-                or time_factor > 1.0:
-            _add(problems, "foreign_vessel_progression", "", vid,
-                    "game_balance", vname, vid, "foreign_vessels")
-        seen_ids[vid] = true
-        previous_capacity = capacity
-        previous_time_factor = time_factor
+        var cid := _as_id(carrier.get("id", ""))
+        var cname := str(carrier.get("name", cid))
+        var mode := str(carrier.get("mode", ""))
+        _check_tech_ref(carrier.get("tech", ""), technologies, problems,
+                "game_balance", cname, cid, "foreign_carriers.tech")
+        var capacity := float(carrier.get("capacity", 0.0))
+        var time_factor := float(carrier.get("time_factor", 0.0))
+        var incident_factor := float(carrier.get("incident_chance_factor", 0.0))
+        var previous_of_mode := float(previous_capacity.get(mode, 0.0))
+        var previous_factor_of_mode := float(previous_time_factor.get(mode, INF))
+        if cid.is_empty() or seen_ids.has(cid) or (mode != "sea" and mode != "land") \
+                or capacity <= previous_of_mode or time_factor <= 0.0 \
+                or time_factor >= previous_factor_of_mode or incident_factor <= 0.0:
+            _add(problems, "foreign_carrier_progression", "", cid,
+                    "game_balance", cname, cid, "foreign_carriers")
+        seen_ids[cid] = true
+        previous_capacity[mode] = capacity
+        previous_time_factor[mode] = time_factor
 
 
 # The technology of every record of "tech_modifiers": the effect belongs to it,
@@ -3559,9 +3566,9 @@ static func build_text(problem: Dictionary) -> void:
         "food_variety_overlap":
             headline = TranslationServer.translate("Food product \"%s\" belongs to more than one diet category: \"%s\" and \"%s\".") % [str(problem.get("ref_id", "")), str(problem.get("source_name", "")), str(problem.get("other_name", ""))]
             where = TranslationServer.translate("The diet categories of the food_variety bonus must be pairwise disjoint: a good in two categories would count as a variety of each.")
-        "foreign_vessel_progression":
-            headline = TranslationServer.translate("Foreign trade vessel \"%s\" breaks the progression of capacity and voyage time.") % str(problem.get("source_name", ""))
-            where = TranslationServer.translate("Every vessel from game_balance.foreign_trade.foreign_vessels must carry more units and have a smaller time_factor than the one before it, and its tech must name an existing technology.")
+        "foreign_carrier_progression":
+            headline = TranslationServer.translate("Foreign trade carrier \"%s\" breaks the progression of capacity and voyage time.") % str(problem.get("source_name", ""))
+            where = TranslationServer.translate("Every carrier from game_balance.foreign_trade.foreign_carriers must have a mode of sea or land, carry more units and have a smaller time_factor than the one before it of the same mode, and its tech must name an existing technology (empty is the baseline of the mode).")
         "food_variety_uncovered":
             headline = TranslationServer.translate("Food product \"%s\" belongs to no diet category.") % str(problem.get("ref_id", ""))
             where = TranslationServer.translate("Every non-branded product with category \"food\" must be listed in exactly one of the category_groups of the food_variety bonus.")

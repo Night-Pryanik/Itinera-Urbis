@@ -29,12 +29,17 @@
 #  19. Storm rolls: each hit stops the vessel under repair (progress frozen), and the
 #      roll count follows the balance and the technology roll reduction.
 #  20. Joint-Stock Company: each trader runs one more route.
+#  21. The modes of the partners: a sea partner needs a harbor on the sea coast, a land
+#      partner is always open, and a sea route whose harbor is gone finishes its voyage and
+#      is removed.
+#  22. The voyage effects belong to the mode: the sea technologies leave a land voyage alone.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
 
 var trade_script = null
 var _failed := false
+var _map_stub: MapStub = null
 
 
 # A stub of ForeignPartnerManager: one partner with a fixed pools and voyage time.
@@ -47,9 +52,18 @@ class ReportSink extends RefCounted:
         reports.append(report)
 
 
+# A MainMap stub: the city has a harbor on the sea coast, so the sea partners are open.
+class MapStub extends Node:
+    var tile_data: Array = []
+    var map_rows := 0
+    var map_cols := 0
+
+
 class PartnerStub extends RefCounted:
     var partner := {
         "id": "partner_1",
+        "name": "Testport",
+        "mode": "sea",
         "voyage_minutes": 5.0,
         "sell_pool": ["wheat", "bread"],
         "buy_pool": ["wheat", "bread"],
@@ -61,6 +75,11 @@ class PartnerStub extends RefCounted:
 
 func _initialize() -> void:
     WATCHDOG.arm(self)
+    call_deferred("_run")
+
+
+func _run() -> void:
+    await process_frame
     trade_script = load("res://scripts/foreign_trade_manager.gd")
     # The prices come from the data: it is loaded first, because loading replaces the balance.
     get_root().get_node("GameData").load_all_data()
@@ -74,6 +93,7 @@ func _initialize() -> void:
     city.treasury = 1000000
     city.city_storage.clear()
     city.city_quality_detail.clear()
+    _add_sea_harbor_map()
 
     var partners := PartnerStub.new()
 
@@ -574,7 +594,117 @@ func _initialize() -> void:
     city.foreign_trade_slots = traders_before
     balance["foreign_base_incident_chance"] = 0.0
 
+    # 21. The modes of the partners and the harbor of the city.
+    _set_sea_harbor("")
+    check(not city.has_sea_harbor(), "without the harbor the city has no sea coast harbor")
+    var gate_manager = trade_script.new()
+    gate_manager.initialize(partners)
+    gate_manager.set_slot_limit(1)
+    city.add_to_storage("wheat", 100, "common")
+    var refused: Dictionary = gate_manager.create_route("partner_1", [_line("wheat", "sell", 5)])
+    check(not bool(refused.get("ok", true))
+            and str(refused.get("message", "")) == "A sea partner needs a harbor on the sea coast.",
+            "a sea partner is refused without a harbor on the sea coast")
+    partners.partner["mode"] = "land"
+    var land_created: Dictionary = gate_manager.create_route("partner_1", [_line("wheat", "sell", 5)])
+    check(bool(land_created.get("ok", false)), "a land partner is open without any harbor")
+    gate_manager.remove_route(str(land_created.get("route_id", "")))
+    partners.partner["mode"] = "sea"
+    _set_sea_harbor("harbor")
+    check(city.has_sea_harbor(), "the harbor on the sea coast opens the sea partners")
+    var sail_sink := ReportSink.new()
+    gate_manager.voyage_settled.connect(sail_sink.receive)
+    var sail_created: Dictionary = gate_manager.create_route("partner_1", [_line("wheat", "sell", 5)])
+    check(bool(sail_created.get("ok", false)), "a sea route is created with the harbor")
+    var sail_id := str(sail_created.get("route_id", ""))
+    gate_manager.advance(0.1)
+    check(str(gate_manager.get_route(sail_id).get("state", "")) == "sailing",
+            "the sea route sails with the harbor")
+    _set_sea_harbor("")
+    gate_manager.advance(400.0)
+    check(gate_manager.get_route(sail_id).is_empty(),
+            "a sea route whose harbor is gone is removed when its voyage is over")
+    check(sail_sink.reports.size() >= 2
+            and not (sail_sink.reports[0].get("sold", {}) as Dictionary).is_empty()
+            and str(sail_sink.reports[-1].get("closed", "")) == "no_harbor"
+            and str(sail_sink.reports[-1].get("partner_name", "")) == "Testport"
+            and str(sail_sink.reports[-1].get("mode", "")) == "sea",
+            "the voyage in flight settles its trade, and then the route reports the lost harbor")
+    _set_sea_harbor("harbor")
+    city.remove_from_storage("wheat", city.get_storage_amount("wheat"))
+    city.add_to_storage("wheat", 5, "common")
+    var waiting_created: Dictionary = gate_manager.create_route("partner_1", [_line("wheat", "sell", 5)])
+    check(bool(waiting_created.get("ok", false)), "a second sea route is created")
+    var idle_id := str(waiting_created.get("route_id", ""))
+    city.remove_from_storage("wheat", city.get_storage_amount("wheat"))
+    gate_manager.advance(0.1)
+    check(str(gate_manager.get_route(idle_id).get("state", "")) == "idle",
+            "a sea route without stock waits in port")
+    _set_sea_harbor("")
+    gate_manager.advance(2.0)
+    check(gate_manager.get_route(idle_id).is_empty(),
+            "a sea route in port is removed at once when the harbor is gone")
+
+    # 22. The voyage effects belong to the mode.
+    _set_sea_harbor("harbor")
+    city.unlocked_technologies.append("astronomy")
+    city.unlocked_technologies.append("compass")
+    partners.partner["mode"] = "land"
+    var land_carrier: Dictionary = city.get_foreign_carrier("land")
+    var land_factor := float(land_carrier.get("time_factor", 1.0))
+    var land_incident := float(land_carrier.get("incident_chance_factor", 1.0))
+    balance["foreign_base_incident_chance"] = 0.3
+    var mode_manager = trade_script.new()
+    mode_manager.initialize(partners)
+    mode_manager.set_slot_limit(1)
+    city.add_to_storage("wheat", 20, "common")
+    var land_mode_created: Dictionary = mode_manager.create_route("partner_1",
+            [_line("wheat", "sell", 5)])
+    check(bool(land_mode_created.get("ok", false)),
+            "a land route is created under the sea technologies")
+    mode_manager.advance(0.1)
+    var land_mode_route: Dictionary = mode_manager.get_route(
+            str(land_mode_created.get("route_id", "")))
+    check(is_equal_approx(float(land_mode_route.get("duration", 0.0)), 300.0 * land_factor),
+            "the sea time reduction does not shorten a land voyage")
+    check(is_equal_approx(float(land_mode_route.get("incident_chance", -1.0)),
+            0.3 * land_incident),
+            "the sea incident reduction does not calm a land voyage")
+    partners.partner["mode"] = "sea"
+    var sea_effects: Dictionary = city.get_voyage_effects("sea")
+    var land_effects: Dictionary = city.get_voyage_effects("land")
+    check(float(sea_effects.get("voyage_time_reduction", 0.0)) > 0.0
+            and float(sea_effects.get("voyage_incident_reduction", 0.0)) > 0.0
+            and is_equal_approx(float(land_effects.get("voyage_time_reduction", 0.0)), 0.0)
+            and is_equal_approx(float(land_effects.get("voyage_incident_reduction", 0.0)), 0.0),
+            "the sea technologies act on a sea voyage only")
+    city.unlocked_technologies.erase("astronomy")
+    city.unlocked_technologies.erase("compass")
+    balance["foreign_base_incident_chance"] = 0.0
+
     _finish()
+
+
+# A 3x3 map: the city's harbor stands on the coast of a sea hex.
+func _add_sea_harbor_map() -> void:
+    _map_stub = MapStub.new()
+    _map_stub.name = "MainMap"
+    _map_stub.map_rows = 3
+    _map_stub.map_cols = 3
+    _map_stub.tile_data = []
+    for row in range(3):
+        var line: Array = []
+        for col in range(3):
+            line.append({"terrain": "plain"})
+        _map_stub.tile_data.append(line)
+    _map_stub.tile_data[1][2]["terrain"] = "sea"
+    _map_stub.tile_data[1][1]["improvement"] = "harbor"
+    get_root().add_child(_map_stub)
+
+
+# Puts the given improvement on the coastal hex of the stub map ("" clears it).
+func _set_sea_harbor(improvement_id: String) -> void:
+    _map_stub.tile_data[1][1]["improvement"] = improvement_id
 
 
 func _line(product_id: String, direction: String, amount: int) -> Dictionary:

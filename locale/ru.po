@@ -99,6 +99,9 @@ msgstr " (база %d)"
 msgid " (breeding reset: %s)"
 msgstr " (разведение сброшено: %s)"
 
+msgid " (delays on the way: %d)"
+msgstr " (задержек в пути: %d)"
+
 msgid " (group \"%s\")"
 msgstr " (группа «%s»)"
 
@@ -339,6 +342,9 @@ msgstr "%s с идентификатором «%s» не существует."
 msgid "%s × %d people"
 msgstr "%s × %d жителей"
 
+msgid "%s — %s, voyage %s"
+msgstr "%s — %s, рейс %s"
+
 msgid "%s — no land route to the city"
 msgstr "%s — от города нет сухопутного пути"
 
@@ -353,9 +359,6 @@ msgstr "%s — нужна технология: %s"
 
 msgid "%s — the outpost fee needs %d coins from the treasury"
 msgstr "%s — плата за факторию требует %d монет из казны"
-
-msgid "%s — voyage %s"
-msgstr "%s — рейс %s"
 
 msgid "%s%s/sec"
 msgstr "%s%s/сек"
@@ -396,6 +399,9 @@ msgstr "%s: %s к цене на внутреннем рынке"
 msgid "%s: %s to the price when sold to towns"
 msgstr "%s: %s к цене при продаже городкам"
 
+msgid "%s: %s — %d units per voyage"
+msgstr "%s: %s — %d ед. груза за рейс"
+
 msgid "%s: consumption priority — %s"
 msgstr "%s: приоритет потребления — %s"
 
@@ -410,6 +416,9 @@ msgstr "%s: до %d ед./сек на участок"
 
 msgid "%s: up to %d units/sec per section, base %d work per section"
 msgstr "%s: до %d ед./сек на участок, база %d труда за участок"
+
+msgid "%s: voyage time %d%% of the partner's round trip"
+msgstr "%s: время рейса %d%% от пути туда-обратно к партнёру"
 
 msgid "(%s x %s + %s x %s) x %s ≈ %d"
 msgstr "(%s x %s + %s x %s) x %s ≈ %d"
@@ -551,6 +560,9 @@ msgstr "В маршруте нужна хотя бы одна строка."
 
 msgid "A route to a partner beyond the map. It needs a trader on the foreign trade recipe in the market."
 msgstr "Маршрут к партнёру за пределами карты. Нужен торговец на рецепте внешней торговли на рынке."
+
+msgid "A sea partner needs a harbor on the sea coast."
+msgstr "Морскому партнёру нужна гавань на морском побережье."
 
 msgid "A specialization of the city"
 msgstr "Специализация города"
@@ -948,6 +960,9 @@ msgstr "Освоить нельзя: территория чужого горо�
 msgid "Cargo capacity: sell %d / %d, buy %d / %d units"
 msgstr "Вместимость: продажа %d / %d, закупка %d / %d ед. груза"
 
+msgid "Carrier: %s"
+msgstr "Транспорт: %s"
+
 msgid "Carving rivers..."
 msgstr "Проведение рек..."
 
@@ -1152,8 +1167,8 @@ msgstr "Подтверждение"
 msgid "Confirm departure"
 msgstr "Подтвердить отплытие"
 
-msgid "Confirm the route plan and send the vessel"
-msgstr "Подтвердить план маршрута и отправить судно"
+msgid "Confirm the route plan and send the carrier"
+msgstr "Подтвердить план маршрута и отправить транспорт"
 
 msgid "Conflicts with: %s"
 msgstr "Конфликтует с: %s"
@@ -1374,6 +1389,9 @@ msgstr "Дебаг: вся карта открыта и в Кольце Влия
 msgid "Decrees"
 msgstr "Указы"
 
+msgid "Delayed on the way, %s left"
+msgstr "Задержка в пути, осталось %s"
+
 msgid "Delete all messages"
 msgstr "Удалить все сообщения"
 
@@ -1554,6 +1572,9 @@ msgstr "Ошибки в игровых данных"
 msgid "Every bonus must declare the fields its type reads; otherwise part of the bonus is silently ignored."
 msgstr "Каждый бонус должен объявлять поля, которые читает его тип; иначе часть бонуса молча игнорируется."
 
+msgid "Every carrier from game_balance.foreign_trade.foreign_carriers must have a mode of sea or land, carry more units and have a smaller time_factor than the one before it of the same mode, and its tech must name an existing technology (empty is the baseline of the mode)."
+msgstr "Каждый транспорт из game_balance.foreign_trade.foreign_carriers должен иметь режим sea или land, перевозить больше единиц груза и иметь меньший time_factor, чем предыдущий транспорт того же режима, а его tech должна ссылаться на существующую технологию (пусто — базовый транспорт режима)."
+
 msgid "Every group id of category_groups must be unique: a repeated category would count twice in the breadth and in the depth of the bonus."
 msgstr "Каждый id группы в category_groups должен быть уникальным: повторённая категория считалась бы дважды и в широте, и в глубине бонуса."
 
@@ -1562,9 +1583,6 @@ msgstr "Все вехи достигнуты."
 
 msgid "Every non-branded product with category \"food\" must be listed in exactly one of the category_groups of the food_variety bonus."
 msgstr "Каждый небрендовый товар категории «food» должен быть перечислен ровно в одной из category_groups бонуса food_variety."
-
-msgid "Every vessel from game_balance.foreign_trade.foreign_vessels must carry more units and have a smaller time_factor than the one before it, and its tech must name an existing technology."
-msgstr "Каждое судно из game_balance.foreign_trade.foreign_vessels должно перевозить больше единиц груза и иметь меньший time_factor, чем предыдущее, а его tech должна ссылаться на существующую технологию."
 
 msgid "Every zone maps each family the generator places — plain, hill, mountain, swamp, the keys of terrain_config — to a terrain that carries the same \"family\" field. Otherwise the hexes of that family keep the raw family name on the map instead of a terrain: no icon, no yields, no vegetation."
 msgstr "Каждая зона сопоставляет каждое семейство, которое размещает генератор (равнина, холмы, горы, болота — ключи terrain_config), местности с тем же значением поля \"family\". Иначе гексы этого семейства остаются на карте с именем семейства вместо местности: без значка, без добычи и без растительности."
@@ -1698,11 +1716,11 @@ msgstr "Прогноз: новый учитель без письменных н
 msgid "Foreign trade"
 msgstr "Внешняя торговля"
 
-msgid "Foreign trade vessel \"%s\" breaks the progression of capacity and voyage time."
-msgstr "Судно дальней торговли «%s» нарушает прогрессию вместимости и времени рейса."
+msgid "Foreign trade carrier \"%s\" breaks the progression of capacity and voyage time."
+msgstr "Транспорт дальней торговли «%s» нарушает прогрессию вместимости и времени рейса."
 
-msgid "Foreign trade vessel: broken progression"
-msgstr "Судно дальней торговли: нарушена прогрессия"
+msgid "Foreign trade carrier: broken progression"
+msgstr "Транспорт дальней торговли: нарушена прогрессия"
 
 msgid "Found %d problems. Some recipes, resources and technologies may work incorrectly — check the files in the res://data folder."
 msgstr "Найдено проблем: %d. Часть рецептов, ресурсов и технологий может работать некорректно — проверьте файлы в папке res://data."
@@ -2030,6 +2048,9 @@ msgstr "Известные типы: %s. Бонус неизвестного т�
 
 msgid "Lake"
 msgstr "Озеро"
+
+msgid "Land"
+msgstr "Суша"
 
 msgid "Land around the city"
 msgstr "Земля вокруг города"
@@ -2856,6 +2877,9 @@ msgstr "Исследование уже идёт"
 msgid "Research already in progress: "
 msgstr "Уже идёт исследование: "
 
+msgid "Research new technologies to move larger, faster carriers."
+msgstr "Изучайте новые технологии, чтобы перевозить груз более крупными и быстрыми транспортами."
+
 msgid "Research the technology that unlocks \"%s\" first"
 msgstr "Сначала изучите технологию, открывающую «%s»"
 
@@ -3420,6 +3444,15 @@ msgstr "Среднее число притоков. Приток начинае�
 msgid "The belts the generator rolls are: polar, cold, mild, subtropical, tropical. A cover is asked for its belts literally, so a misspelled belt is a belt that never happens and the cover simply does not grow there. If EVERY belt of the list is misspelled, the cover never appears on the map at all. An empty list means no restriction, not \"nowhere\"."
 msgstr "Поясов, которые генератор задаёт, пять: polar, cold, mild, subtropical, tropical. Написание значения сравнивается буквально, поэтому пояс с ошибкой — это пояс, которого на карте не бывает, и покров там просто не вырастет. Если с ошибкой написаны ВСЕ пояса списка, покров не появится на карте вовсе. Пустой список означает «никаких ограничений», а не «нигде»."
 
+msgid "The caravan from %s is back: sold for %d coins, bought for %d coins."
+msgstr "Караван из %s вернулся: продано на %d монет, куплено на %d монет."
+
+msgid "The caravan from %s was delayed on the way (stops: %d); the cargo arrived whole. Sold for %d coins, bought for %d coins."
+msgstr "Караван из %s задержался в пути (остановок: %d); груз доставлен целиком. Продано на %d монет, куплено на %d монет."
+
+msgid "The carrier is already returning home: the route is cancelled when it arrives."
+msgstr "Транспорт уже возвращается домой: маршрут будет отменён по прибытии."
+
 msgid "The celebration is over — the citizens return to their daily work."
 msgstr "Празднество окончено — жители возвращаются к повседневному труду."
 
@@ -3516,7 +3549,7 @@ msgstr "Товар в пути из городка. Отмена вернёт н
 msgid "The goods have no price."
 msgstr "У товара нет цены."
 
-msgid "The goods the vessel carries along the route"
+msgid "The goods the carrier carries along the route"
 msgstr "Груз, который транспорт везёт по маршруту"
 
 msgid "The goods whose names contain the typed text stay in the lists"
@@ -3594,8 +3627,8 @@ msgstr "Рисунки игры. Набор из папки tilesets замен�
 msgid "The prestige good is granted by no rung of the fame"
 msgstr "Именной товар не открывает ни одна ступень славы"
 
-msgid "The purchase lines are larger than the cargo of the vessel (%d units)."
-msgstr "Строки закупки больше груза судна (%d ед.)."
+msgid "The purchase lines are larger than the cargo of the carrier (%d units)."
+msgstr "Строки закупки больше груза транспорта (%d ед.)."
 
 msgid "The radius around the city that is always land, in hexes."
 msgstr "Радиус вокруг города, который всегда остаётся землёй, в гексах."
@@ -3603,14 +3636,17 @@ msgstr "Радиус вокруг города, который всегда ос
 msgid "The road is built in sections, in parallel with the improvement"
 msgstr "Дорога строится по участкам, одновременно с улучшением"
 
-msgid "The route is already cancelled and the vessel is returning home."
-msgstr "Маршрут уже отменён, судно возвращается домой."
+msgid "The route is already cancelled and the carrier is returning home."
+msgstr "Маршрут уже отменён, транспорт возвращается домой."
 
 msgid "The route is already closing after this voyage."
 msgstr "Маршрут закроется после этого рейса."
 
-msgid "The sale lines are larger than the cargo of the vessel (%d units)."
-msgstr "Строки продажи больше груза судна (%d ед.)."
+msgid "The route to %s is closed: the city has no harbor on the sea coast."
+msgstr "Маршрут к %s закрыт: у города нет гавани на морском побережье."
+
+msgid "The sale lines are larger than the cargo of the carrier (%d units)."
+msgstr "Строки продажи больше груза транспорта (%d ед.)."
 
 msgid "The side of the square map, in hexes."
 msgstr "Сторона квадратной карты в гексах."
@@ -3659,9 +3695,6 @@ msgstr "Судно из %s вернулось: продано на %d монет
 
 msgid "The vessel from %s was delayed by storms under repair (stops: %d); the cargo arrived whole. Sold for %d coins, bought for %d coins."
 msgstr "Судно из %s задержалось из-за штормов на ремонте (остановок: %d); груз прибыл целиком. Продано на %d монет, куплено на %d монет."
-
-msgid "The vessel is already returning home: the route is cancelled when it arrives."
-msgstr "Судно уже возвращается домой: маршрут будет отменён по прибытии."
 
 msgid "The widest coastal strip, in hexes."
 msgstr "Самая широкая полоса берега, в гексах."
@@ -3837,8 +3870,8 @@ msgstr "Тундра"
 msgid "Turn a one-time deal into a standing contract"
 msgstr "Превращает разовую сделку в долговременный контракт"
 
-msgid "Turn the vessel around: it returns home in the time it has already sailed, and the route is cancelled."
-msgstr "Развернуть судно: оно вернётся домой за то же время, что уже прошло, а маршрут будет отменён."
+msgid "Turn the carrier around: it returns home in the time it has already sailed, and the route is cancelled."
+msgstr "Развернуть транспорт: он вернётся домой за то же время, что уже прошло, а маршрут будет отменён."
 
 msgid "Unavailable goods"
 msgstr "Недоступные товары"
@@ -3945,17 +3978,8 @@ msgstr "Вертикальная синхронизация"
 msgid "Very high"
 msgstr "Очень высокая"
 
-msgid "Vessel: %s"
-msgstr "Судно: %s"
-
-msgid "Vessel: %s — %d units per voyage"
-msgstr "Судно: %s — %d ед. груза за рейс"
-
 msgid "Video"
 msgstr "Видео"
-
-msgid "Voyage time: %d%% of the partner's round trip. Research new technologies to sail larger, faster vessels."
-msgstr "Время рейса: %d%% от туда-обратно к партнёру. Изучайте новые технологии, чтобы плавать на более крупных и быстрых судах."
 
 msgid "Wetland"
 msgstr "Болото"
@@ -4113,6 +4137,9 @@ msgstr "непроходимо"
 msgid "its improvement"
 msgstr "своим улучшением"
 
+msgid "land partner"
+msgstr "сухопутный партнёр"
+
 msgid "no path"
 msgstr "нет пути"
 
@@ -4151,6 +4178,9 @@ msgstr "produces продукта '%s' ресурса '%s'"
 
 msgid "requires a harbor on the same water body"
 msgstr "требует гавань на том же водоёме"
+
+msgid "sea partner"
+msgstr "морской партнёр"
 
 msgid "sec"
 msgstr "сек"
@@ -8455,17 +8485,21 @@ msgctxt "fame_groups.challenge.name"
 msgid "Wool Clothes the Towns Ask for by Name"
 msgstr "Шерстяная одежда, которую спрашивают по имени"
 
-msgctxt "game_balance.foreign_trade.foreign_vessels.name"
+msgctxt "game_balance.foreign_trade.foreign_carriers.name"
 msgid "Cog"
 msgstr "Когг"
 
-msgctxt "game_balance.foreign_trade.foreign_vessels.name"
+msgctxt "game_balance.foreign_trade.foreign_carriers.name"
 msgid "Galleon"
 msgstr "Галеон"
 
-msgctxt "game_balance.foreign_trade.foreign_vessels.name"
+msgctxt "game_balance.foreign_trade.foreign_carriers.name"
 msgid "Galley"
 msgstr "Галера"
+
+msgctxt "game_balance.foreign_trade.foreign_carriers.name"
+msgid "Pack train"
+msgstr "Вьючный обоз"
 
 msgctxt "groups.name"
 msgid "Aromatic Plants"

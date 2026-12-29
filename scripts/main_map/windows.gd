@@ -646,15 +646,22 @@ func get_foreign_route_capacity() -> int:
     return CityData.get_foreign_trade_slots()
 
 
-# The partners to set a route up with: the id, the name and the goods each side trades.
+# The partners to set a route up with: the id, the name, the mode, the goods each side trades,
+# and whether the partner is open now (a sea partner needs a harbor on the sea coast).
 func get_foreign_partner_options() -> Array:
     var result: Array = []
     if foreign_partner_manager == null:
         return result
     for partner in foreign_partner_manager.get_partners():
+        var reason := ""
+        if foreign_trade_manager != null:
+            reason = foreign_trade_manager.get_partner_unavailable_reason(partner)
         result.append({
             "id": str(partner.get("id", "")),
             "name": str(partner.get("name", "")),
+            "mode": str(partner.get("mode", ForeignPartnerManager.MODE_SEA)),
+            "available": reason.is_empty(),
+            "reason": reason,
             "voyage_minutes": float(partner.get("voyage_minutes", 0.0)),
             "quality": partner.get("quality", {}),
             "sell_pool": partner.get("sell_pool", []),
@@ -683,15 +690,24 @@ func remove_foreign_route(route_id: String) -> void:
 
 func _on_foreign_voyage_settled(report: Dictionary) -> void:
     var partner_name := str(report.get("partner_name", ""))
+    if str(report.get("closed", "")) == "no_harbor":
+        hud.show_message(tr("The route to %s is closed: the city has no harbor on the sea coast.") % partner_name,
+                GameData.HUD_MESSAGE_IMPORTANT)
+        return
+    var sea := str(report.get("mode", "sea")) == "sea"
     var revenue := int(report.get("revenue", 0))
     var cost := int(report.get("cost", 0))
     var incident_hits := int(report.get("incident_hits", 0))
     if incident_hits > 0:
-        # Storms only delayed the vessel under repair: the deal was made at the partner and
+        # Incidents only delayed the carrier under repair: the deal was made at the partner and
         # the bought goods arrived whole.
-        var storm_text := tr("The vessel from %s was delayed by storms under repair (stops: %d); the cargo arrived whole. Sold for %d coins, bought for %d coins.")
-        hud.show_message(storm_text % [partner_name, incident_hits, revenue, cost],
+        var delayed_text := tr("The vessel from %s was delayed by storms under repair (stops: %d); the cargo arrived whole. Sold for %d coins, bought for %d coins.") \
+                if sea else \
+                tr("The caravan from %s was delayed on the way (stops: %d); the cargo arrived whole. Sold for %d coins, bought for %d coins.")
+        hud.show_message(delayed_text % [partner_name, incident_hits, revenue, cost],
                 GameData.HUD_MESSAGE_IMPORTANT)
         return
-    var text := tr("The vessel from %s is back: sold for %d coins, bought for %d coins.")
+    var text := tr("The vessel from %s is back: sold for %d coins, bought for %d coins.") \
+            if sea else \
+            tr("The caravan from %s is back: sold for %d coins, bought for %d coins.")
     hud.show_message(text % [partner_name, revenue, cost])

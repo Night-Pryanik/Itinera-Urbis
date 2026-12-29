@@ -11,9 +11,15 @@
 # A partner record:
 #   id              — "partner_<n>", stable within one world;
 #   name            — a name from the city names pool, never the name of a town;
+#   mode            — "sea" or "land": the transport that reaches the partner;
 #   voyage_minutes  — the round trip of a voyage (the distance of the partner);
 #   base_ids        — the unique resources the partner sells at its source;
 #   sell_pool, buy_pool, quality — the trade pools, as in a town record.
+#
+# The mode of a partner is rolled at generation from the map: the share of the sea on the
+# map sets the share of the sea partners (the more sea, the more of them). The land partners
+# are the rest, never fewer than foreign_partner_land_min; a city with no land path to the
+# edge of the map gets no land partners at all.
 #
 # The records are saved with the game (serialize / deserialize). They are not stored in the
 # data files: the numbers come from game_balance.json (the block "foreign_trade").
@@ -24,13 +30,18 @@ extends RefCounted
 # relief that share the same seed.
 const SEED_SALT := 48271
 
+const MODE_SEA := "sea"
+const MODE_LAND := "land"
+
 var partners: Array = []
 
 
 # Creates the partners of a new game. count is clamped to the bounds in game_balance.json.
 # tile_data is the map (tile_data[row][col]); towns are the town records with their rings.
+# city_row / city_col is the hex of the player's city: it decides whether the city has a
+# land path to the edge of the map (negative coordinates skip that check).
 func generate(tile_data: Array, towns: Array, count: int, world_seed: int,
-        current_era: int) -> void:
+        current_era: int, city_row: int = -1, city_col: int = -1) -> void:
     partners = []
     var count_min := int(GameData.game_balance.get("foreign_partner_count_min", 4))
     var count_max := int(GameData.game_balance.get("foreign_partner_count_max", 12))
@@ -76,6 +87,16 @@ func generate(tile_data: Array, towns: Array, count: int, world_seed: int,
             "quality": pools["pool_quality"],
         })
 
+    # The modes are dealt after every other roll, so the names, the shares and the distances
+    # of the partners do not depend on the share of the sea.
+    var sea_count := _sea_partner_count(tile_data, total, city_row, city_col)
+    var order: Array = []
+    for i in range(total):
+        order.append(i)
+    _shuffle(order, rng)
+    for rank in range(order.size()):
+        partners[int(order[rank])]["mode"] = MODE_SEA if rank < sea_count else MODE_LAND
+
 
 # Recomputes the pools of every partner for the era of the player: the goods of the era gate them
 # as they gate the towns (TownEconomy.build_pools). Called when the era changes and after a load.
@@ -107,6 +128,42 @@ func deserialize(data: Variant) -> void:
     partners = []
     if data is Array:
         partners = (data as Array).duplicate(true)
+
+
+# The number of sea partners of a new game. The share of the sea on the map sets it: sea
+# and shallow sea hexes count, a lake is not a sea. The land partners are the rest, never
+# fewer than foreign_partner_land_min — unless the city has no land path to the edge of the
+# map: then its world lies across the water only, and every partner is a sea one.
+func _sea_partner_count(tile_data: Array, total: int, city_row: int, city_col: int) -> int:
+    var land_reachable := true
+    if city_row >= 0 and city_col >= 0 and not tile_data.is_empty():
+        var map_rows := tile_data.size()
+        var map_cols := (tile_data[0] as Array).size() if tile_data[0] != null else 0
+        land_reachable = MapHelpers.has_land_path_to_edge(tile_data, city_row, city_col,
+                map_rows, map_cols)
+    if not land_reachable:
+        return total
+    var land_min := mini(total, int(GameData.game_balance.get("foreign_partner_land_min", 2)))
+    var sea_count := int(round(float(total) * _sea_share(tile_data)))
+    return mini(sea_count, total - land_min)
+
+
+# The share of the sea hexes (sea and shallow sea) among all hexes of the map.
+static func _sea_share(tile_data: Array) -> float:
+    var sea_tiles := 0
+    var all_tiles := 0
+    for line in tile_data:
+        if line == null:
+            continue
+        for tile in line:
+            if tile == null:
+                continue
+            all_tiles += 1
+            if MapHelpers.is_sea_terrain(str(tile.get("terrain", ""))):
+                sea_tiles += 1
+    if all_tiles <= 0:
+        return 0.0
+    return float(sea_tiles) / float(all_tiles)
 
 
 # The tiles that no town ring holds. A hex of a ring belongs to the town, so its resource is

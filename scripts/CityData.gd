@@ -4518,44 +4518,48 @@ func _foreign_trade_slots_bonus() -> int:
                 bonus += int(round(float(mod.get("value", 0))))
     return maxi(0, bonus)
 
-# The vessel of the distant trade: the highest tier of foreign_vessels whose technology
-# is unlocked. The first tier is the baseline of the mechanic and applies before any
-# tier is unlocked. Names in the records are localized at load by data_loader.
-func get_foreign_vessel() -> Dictionary:
-    var vessels = GameData.game_balance.get("foreign_vessels", [])
-    if not (vessels is Array) or vessels.is_empty():
+# The carrier of the distant trade of one mode: the highest tier of foreign_carriers of
+# that mode whose technology is unlocked. The first record of a mode is its baseline and
+# applies before any tier is unlocked. Names in the records are localized at load by
+# data_loader.
+func get_foreign_carrier(mode: String = "sea") -> Dictionary:
+    var carriers = GameData.game_balance.get("foreign_carriers", [])
+    if not (carriers is Array) or carriers.is_empty():
         return {}
     var current: Dictionary = {}
-    for vessel in vessels:
-        if not (vessel is Dictionary):
+    var baseline: Dictionary = {}
+    for carrier in carriers:
+        if not (carrier is Dictionary) or str(carrier.get("mode", "")) != mode:
             continue
-        var tech_id := str(vessel.get("tech", ""))
+        if baseline.is_empty():
+            baseline = carrier
+        var tech_id := str(carrier.get("tech", ""))
         if not tech_id.is_empty() and not is_tech_unlocked(tech_id):
             continue
-        if current.is_empty() or float(vessel.get("capacity", 0.0)) >= float(current.get("capacity", 0.0)):
-            current = vessel
-    if current.is_empty() and vessels[0] is Dictionary:
-        return vessels[0]
+        if current.is_empty() or float(carrier.get("capacity", 0.0)) >= float(current.get("capacity", 0.0)):
+            current = carrier
+    if current.is_empty():
+        return baseline
     return current
 
-# The voyage effects of the city: { "voyage_incident_reduction": float,
-# "voyage_time_reduction": float, "voyage_incident_rolls_reduction": float }.
+# The voyage effects of the city for one transport mode: { "voyage_incident_reduction":
+# float, "voyage_time_reduction": float, "voyage_incident_rolls_reduction": float }.
 # Two sources add up, because they are independent factors of a crossing:
-#   * the supplied professions (WorkerManager.get_voyage_effects) — within the
+#   * the supplied professions (WorkerManager.get_voyage_effects(mode)) — within the
 #     supply the strongest active reduction wins;
-#   * the unlocked technologies carrying the voyage targets in
+#   * the unlocked technologies carrying the voyage targets of this mode in
 #     data/modifiers.json (Astronomy's star-wise course) — every such
 #     technology adds its percentage points for the incident chance and the
 #     time, while the storm-roll reduction is a plain count of rolls.
 # Without a map there is no WorkerManager, so only the technology part can
 # be present. The sums are not clamped here: ForeignTradeManager clamps the
 # incident chance, the roll count and the duration when it fixes a voyage.
-func get_voyage_effects() -> Dictionary:
+func get_voyage_effects(mode: String = "sea") -> Dictionary:
     var result := {"voyage_incident_reduction": 0.0, "voyage_time_reduction": 0.0,
             "voyage_incident_rolls_reduction": 0.0}
     var wm = _get_worker_manager()
     if wm != null and wm.has_method("get_voyage_effects"):
-        var supplied: Dictionary = wm.get_voyage_effects()
+        var supplied: Dictionary = wm.get_voyage_effects(mode)
         result["voyage_incident_reduction"] = float(supplied.get("voyage_incident_reduction", 0.0))
         result["voyage_time_reduction"] = float(supplied.get("voyage_time_reduction", 0.0))
     for tm in GameData.modifiers.get("tech_modifiers", []):
@@ -4563,6 +4567,8 @@ func get_voyage_effects() -> Dictionary:
         if tech_id.is_empty() or not is_tech_unlocked(tech_id):
             continue
         for mod in tm.get("modifiers", []):
+            if str(mod.get("mode", "sea")) != mode:
+                continue
             var target := str(mod.get("target", ""))
             if target == "voyage_incident_reduction" or target == "voyage_time_reduction":
                 result[target] = float(result[target]) + float(mod.get("value", 0)) / 100.0
@@ -5765,6 +5771,15 @@ func get_city_water_access() -> String:
 
 func has_city_fresh_water() -> bool:
     return get_city_water_access() != ""
+
+# Whether the city has a harbor on the sea coast: a harbor of the player beside the sea
+# (a harbor on a lake does not count). The sea partners of the distant trade are open
+# only with it.
+func has_sea_harbor() -> bool:
+    var main_map = _get_city_map_node()
+    if main_map == null:
+        return false
+    return MapHelpers.has_sea_harbor(main_map.tile_data, main_map.map_rows, main_map.map_cols)
 
 # The active water bonuses of one producer. owner_id is an improvement id or a
 # building id; is_building selects which id map of the block is read. A block

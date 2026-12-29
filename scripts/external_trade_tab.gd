@@ -46,7 +46,7 @@
 #
 # The section "Distant trade partners" holds the routes to the partners beyond the map (see
 # foreign_trade_manager.get_route_views): the "New foreign route" action, the count of the
-# available route slots and the rows of the routes, each with the cargo the vessel carries
+# available route slots and the rows of the routes, each with the cargo the carrier moves
 # along the route and the progress of the voyage. The section is available only after the
 # technology "Foreign Trade" is researched.
 #
@@ -145,7 +145,7 @@ static func income_color() -> Color:
 # The scene nodes of the column (filled in setup).
 var external_panel: Control = null
 var route_capacity_label: Label = null
-var vessel_label: Label = null
+var carrier_label: Label = null
 var deals_section: Control = null
 var partners_section: Control = null
 var distant_section: Control = null
@@ -224,20 +224,20 @@ func setup(panel: Control, helpers: Node) -> void:
     deals_section = panel.get_node_or_null("DealsSection")
     partners_section = panel.get_node_or_null("PartnersSection")
     distant_section = panel.get_node_or_null("DistantSection")
-    vessel_label = Label.new()
-    vessel_label.name = "VesselLabel"
-    vessel_label.visible = false
-    vessel_label.add_theme_color_override("font_color", caption_color())
+    carrier_label = Label.new()
+    carrier_label.name = "CarrierLabel"
+    carrier_label.visible = false
+    carrier_label.add_theme_color_override("font_color", caption_color())
     route_capacity_label = Label.new()
     route_capacity_label.name = "RouteCapacityLabel"
     route_capacity_label.visible = false
     route_capacity_label.add_theme_color_override("font_color", caption_color())
     route_capacity_label.tooltip_text = tr("Free trade route slots out of the staffed market capacity")
     var capacity_parent: Control = distant_section if distant_section != null else panel
-    capacity_parent.add_child(vessel_label)
+    capacity_parent.add_child(carrier_label)
     capacity_parent.add_child(route_capacity_label)
     if distant_section != null:
-        distant_section.move_child(vessel_label, 0)
+        distant_section.move_child(carrier_label, 0)
         distant_section.move_child(route_capacity_label, 1)
     deals_list = panel.get_node_or_null("DealsSection/DealsScroll/DealsList")
     partners_list = panel.get_node_or_null("PartnersSection/PartnersScroll/PartnersList")
@@ -317,15 +317,30 @@ func _update_route_capacity_label() -> void:
         route_capacity_label.visible = unlocked
         if unlocked:
             route_capacity_label.text = tr("Available trade routes: %d / %d") % [available, capacity]
-    if vessel_label != null and is_instance_valid(vessel_label):
-        vessel_label.visible = unlocked
+    if carrier_label != null and is_instance_valid(carrier_label):
+        carrier_label.visible = unlocked
         if unlocked:
-            var vessel := CityData.get_foreign_vessel()
-            vessel_label.text = tr("Vessel: %s — %d units per voyage") \
-                    % [str(vessel.get("name", "")), maxi(0, int(vessel.get("capacity", 100)))]
-            vessel_label.tooltip_text = tr("Voyage time: %d%% of the partner's round trip. Research new technologies to sail larger, faster vessels.") \
-                    % int(round(clampf(float(vessel.get("time_factor", 1.0)), 0.01, 1.0) * 100.0))
+            _update_carrier_label()
     _update_route_button(available, capacity, routes)
+
+
+# The label of the section names the carrier of each transport mode now and its cargo, one
+# line per mode; the tooltip gives the share of the partner's round trip each carrier takes.
+func _update_carrier_label() -> void:
+    var lines: Array = []
+    var tooltips: Array = []
+    for mode in ["sea", "land"]:
+        var carrier := CityData.get_foreign_carrier(mode)
+        if carrier.is_empty():
+            continue
+        var mode_name := tr("Sea") if mode == "sea" else tr("Land")
+        lines.append(tr("%s: %s — %d units per voyage") % [mode_name,
+                str(carrier.get("name", "")), maxi(0, int(carrier.get("capacity", 100)))])
+        tooltips.append(tr("%s: voyage time %d%% of the partner's round trip") % [mode_name,
+                int(round(clampf(float(carrier.get("time_factor", 1.0)), 0.01, 10.0) * 100.0))])
+    tooltips.append(tr("Research new technologies to move larger, faster carriers."))
+    carrier_label.text = "\n".join(PackedStringArray(lines))
+    carrier_label.tooltip_text = "\n".join(PackedStringArray(tooltips))
 
 
 # The action is available only while a free route slot exists; a disabled button carries the
@@ -1227,7 +1242,7 @@ func _routes_signature_of(routes: Array) -> String:
                 "1" if bool(route.get("recalled", false)) else "0",
                 str(route.get("phase", "")),
                 str(route.get("summary", "")),
-                str(route.get("vessel", ""))])
+                str(route.get("carrier", ""))])
     return ";".join(PackedStringArray(parts))
 
 
@@ -1250,7 +1265,7 @@ func _fill_routes(routes: Array) -> void:
 
 
 # The row of a foreign route: the partner, the state of the voyage with its progress bar, the
-# cargo the vessel carries along the route and the recall action. The cargo is a line of its own
+# cargo the carrier moves along the route and the recall action. The cargo is a line of its own
 # under the partner: the goods of the voyage at sea (see foreign_trade_manager.get_route_views),
 # or the planned lines of a route in port. The recall action turns a voyage in its first half
 # back before the partner and only closes a voyage already on its way home when it arrives; a
@@ -1265,9 +1280,9 @@ func _build_route_row(deal: Dictionary) -> VBoxContainer:
     var name_label := Label.new()
     name_label.text = str(deal.get("name", ""))
     name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    var vessel_name := str(deal.get("vessel", ""))
-    if not vessel_name.is_empty():
-        name_label.tooltip_text = tr("Vessel: %s") % vessel_name
+    var carrier_name := str(deal.get("carrier", ""))
+    if not carrier_name.is_empty():
+        name_label.tooltip_text = tr("Carrier: %s") % carrier_name
     row.add_child(name_label)
     var state := str(deal.get("state", ""))
     var status := Label.new()
@@ -1290,14 +1305,14 @@ func _build_route_row(deal: Dictionary) -> VBoxContainer:
     var phase := str(deal.get("phase", ""))
     if recalled:
         recall.disabled = true
-        recall.tooltip_text = tr("The route is already cancelled and the vessel is returning home.")
+        recall.tooltip_text = tr("The route is already cancelled and the carrier is returning home.")
     elif state == "sailing" and retiring and phase == "homeward":
         recall.disabled = true
         recall.tooltip_text = tr("The route is already closing after this voyage.")
     elif state == "sailing" and phase == "outbound":
-        recall.tooltip_text = tr("Turn the vessel around: it returns home in the time it has already sailed, and the route is cancelled.")
+        recall.tooltip_text = tr("Turn the carrier around: it returns home in the time it has already sailed, and the route is cancelled.")
     elif state == "sailing":
-        recall.tooltip_text = tr("The vessel is already returning home: the route is cancelled when it arrives.")
+        recall.tooltip_text = tr("The carrier is already returning home: the route is cancelled when it arrives.")
     else:
         recall.tooltip_text = tr("Remove the route. Its goods go back into the warehouse.")
     recall.pressed.connect(_on_route_recall_pressed.bind(str(deal.get("id", ""))))
@@ -1308,7 +1323,7 @@ func _build_route_row(deal: Dictionary) -> VBoxContainer:
     cargo_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     cargo_label.add_theme_color_override("font_color", caption_color())
     cargo_label.mouse_filter = Control.MOUSE_FILTER_STOP
-    cargo_label.tooltip_text = tr("The goods the vessel carries along the route")
+    cargo_label.tooltip_text = tr("The goods the carrier carries along the route")
     block.add_child(cargo_label)
     _route_rows[str(deal.get("id", ""))] = {"status": status, "bar": bar, "cargo": cargo_label,
             "recall": recall}
@@ -1320,8 +1335,12 @@ func _route_status_text(deal: Dictionary) -> String:
         var remaining := maxi(0, ceili(float(deal.get("remaining", 0.0))))
         var time_left := tr("%d sec") % remaining
         var text := ""
+        var mode := str(deal.get("mode", "sea"))
         if bool(deal.get("repairing", false)):
-            text = tr("Storm damage: under repair, %s left") % time_left
+            if mode == "sea":
+                text = tr("Storm damage: under repair, %s left") % time_left
+            else:
+                text = tr("Delayed on the way, %s left") % time_left
         elif bool(deal.get("recalled", false)):
             text = tr("Recalled: returning home, %s left") % time_left
         elif bool(deal.get("retiring", false)):
@@ -1332,7 +1351,10 @@ func _route_status_text(deal: Dictionary) -> String:
             text = tr("To partner, %s left") % time_left
         var hits := int(deal.get("incident_hits", 0))
         if hits > 0 and not bool(deal.get("repairing", false)):
-            text += tr(" (storms survived: %d)") % hits
+            if mode == "sea":
+                text += tr(" (storms survived: %d)") % hits
+            else:
+                text += tr(" (delays on the way: %d)") % hits
         return text
     return tr("Ready to sail")
 

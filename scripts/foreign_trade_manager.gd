@@ -5,13 +5,18 @@
 # a direction. A line "sell" takes the good out of the city warehouse at the departure and sells
 # it to the partner at the arrival; a line "buy" buys the good from the partner at the arrival
 # and puts it into the warehouse. The sale lines and the purchase lines each have the full
-# capacity of the vessel: the hold is emptied at the partner before the bought goods are loaded.
+# capacity of the carrier: the hold is emptied at the partner before the bought goods are loaded.
 #
-# A voyage is a batch: nothing is settled while the vessel is at sea, and the whole result comes
-# at the arrival. A round trip has two halves of equal length: the vessel sails to the partner
-# (the first half) and comes home (the second half). Storms hit a voyage several times over:
-# each of the voyage's rolls (see _depart) may catch the vessel in bad weather, and then she
-# lies stopped under repair for a while — the sailing progress stands still, but the cargo and
+# The transport of a route is the mode of its partner ("sea" or "land"): the carrier, the
+# voyage effects and the incident chance come from that mode. A sea partner is open only
+# while the city has a harbor on the sea coast; a route to a sea partner whose harbor is gone
+# finishes its voyage and is removed when the carrier is back in port.
+#
+# A voyage is a batch: nothing is settled while the carrier is on the way, and the whole result
+# comes at the arrival. A round trip has two halves of equal length: the carrier goes to the
+# partner (the first half) and comes home (the second half). Incidents hit a voyage several
+# times over: each of the voyage's rolls (see _depart) may catch the carrier in trouble, and
+# then it lies stopped under repair for a while — the progress stands still, but the cargo and
 # the deal are never lost. The route goes on by itself, and the next voyage starts at once
 # when a slot is free.
 #
@@ -25,15 +30,17 @@
 # can be created. A route over the limit is retired: the voyage at sea completes, then the route
 # is removed (see the design document).
 #
-# Routes and the reputation are saved with the game (serialize / deserialize). The storm
+# Routes and the reputation are saved with the game (serialize / deserialize). The incident
 # rolls do not keep a random state: each is seeded from the world seed, the route, the number
 # of its voyages and the roll, so a reload rolls the same weather.
 class_name ForeignTradeManager
 extends RefCounted
 
-# Emitted when a voyage arrives and has something to report: a storm delay, a sale or a
-# purchase. The report: {route_id, partner_name, incident_hits, repair_time,
+# Emitted when a voyage arrives and has something to report: an incident delay, a sale or a
+# purchase. The report: {route_id, partner_name, mode, incident_hits, repair_time,
 # sold {product: units}, bought {product: units}, revenue (coins in), cost (coins out)}.
+# A route removed because its sea partner is no longer open reports {route_id, partner_name,
+# mode, closed: "no_harbor"}.
 signal voyage_settled(report: Dictionary)
 
 # The bonus of the city's specialization on its purchases (CityData.SPEC_TRADE_BUY_PRICE).
@@ -44,12 +51,16 @@ const STATE_IDLE := "idle"
 const STATE_SAILING := "sailing"
 const PHASE_OUTBOUND := "outbound"
 const PHASE_HOMEWARD := "homeward"
+# How often advance refreshes the state of the sea harbor, in game seconds.
+const HARBOR_CHECK_INTERVAL := 1.0
 
 var _partners = null
 var _routes: Array = []
 var _route_counter := 0
 var _reputation_units := 0
 var _slot_limit := 0
+var _sea_open := true
+var _harbor_check_left := 0.0
 
 
 # partners is the ForeignPartnerManager of the world.
@@ -118,6 +129,13 @@ func create_route(partner_id: String, lines: Array) -> Dictionary:
     var partner: Dictionary = _partners.get_partner(partner_id) if _partners != null else {}
     if partner.is_empty():
         return {"ok": false, "message": tr("Unknown partner."), "route_id": ""}
+    var unavailable := get_partner_unavailable_reason(partner)
+    if not unavailable.is_empty():
+        return {"ok": false, "message": unavailable, "route_id": ""}
+    # The check above read the harbor of the city directly, so the cached state is brought in
+    # line with it: the new route must not be closed by the next advance as if the harbor were
+    # still gone.
+    _sea_open = _sea_partner_open()
     # The route takes the next position of the list, and the position is the slot (see
     # set_slot_limit). A route that is leaving still holds its position until it has arrived, so a
     # new route waits for it: the list is never longer than the slots.
@@ -171,7 +189,7 @@ func update_route(route_id: String, lines: Array) -> Dictionary:
 
 
 # Recalls a route. A route in port is removed at once: its goods are not loaded yet. A voyage in
-# its first half turns back before the partner: the vessel returns in the time it has already
+# its first half turns back before the partner: the carrier returns in the time it has already
 # sailed, no trade happens, and the route is removed when it docks. A voyage in its second half
 # is already on its way home, so the recall only closes the route after this voyage arrives.
 func remove_route(route_id: String) -> void:
@@ -199,22 +217,40 @@ func remove_route(route_id: String) -> void:
 
 
 # Advances the voyages by delta game seconds. Called on every frame, like the deliveries.
+# An idle route is removed at once when its partner is no longer open (the sea harbor is
+# gone); a voyage already on its way finishes and is removed on the frame it arrives.
 func advance(delta: float) -> void:
     if delta <= 0.0:
         return
-    for index in range(_routes.size()):
+    # The harbor of the city is read from the map, so it is refreshed on a timer rather
+    # than on every frame: a route closes within a second of the harbor's loss.
+    _harbor_check_left -= delta
+    if _harbor_check_left <= 0.0:
+        _sea_open = _sea_partner_open()
+        _harbor_check_left = HARBOR_CHECK_INTERVAL
+    var index := 0
+    while index < _routes.size():
         var route: Dictionary = _routes[index]
         if str(route["state"]) == STATE_SAILING:
             _advance_route(route, delta)
-        var idle := str(route["state"]) == STATE_IDLE
-        if idle and not route.get("retiring", false) and _has_slot(index):
-            _depart(route)
-    _prune_retired()
+        if str(route["state"]) == STATE_IDLE:
+            if bool(route.get("retiring", false)):
+                _return_cargo(route)
+                _routes.remove_at(index)
+                continue
+            if not _route_accessible(route):
+                _return_cargo(route)
+                _report_closed(route)
+                _routes.remove_at(index)
+                continue
+            if _has_slot(index):
+                _depart(route)
+        index += 1
 
 
 # Moves one sailing route by delta seconds. The sailing progress (elapsed) advances toward
-# the duration; at each roll's boundary the precomputed storm roll is spent: a hit stops the
-# vessel under repair for the stop duration (the progress stands still while the repair time
+# the duration; at each roll's boundary the precomputed incident roll is spent: a hit stops the
+# carrier under repair for the stop duration (the progress stands still while the repair time
 # runs out), then the sailing resumes. A hit on the last boundary repairs in the partner's
 # port before the arrival settles the voyage.
 func _advance_route(route: Dictionary, delta: float) -> void:
@@ -253,20 +289,60 @@ func _advance_route(route: Dictionary, delta: float) -> void:
                 and float(route.get("repair_remaining", 0.0)) <= 0.0:
             _arrive(route)
             return
-    # The last repair may have run out exactly as the delta did: the vessel is at the partner
+    # The last repair may have run out exactly as the delta did: the carrier is at the partner
     # all the same, so the voyage settles now instead of one tick later.
     if float(route["elapsed"]) >= duration and int(route.get("roll_index", 0)) >= rolls.size() \
             and float(route.get("repair_remaining", 0.0)) <= 0.0:
         _arrive(route)
 
 
-# Removes the retired routes that are idle again: their voyage has arrived.
-func _prune_retired() -> void:
-    for index in range(_routes.size() - 1, -1, -1):
-        var route: Dictionary = _routes[index]
-        if route.get("retiring", false) and str(route["state"]) == STATE_IDLE:
-            _return_cargo(route)
-            _routes.remove_at(index)
+# True when the route may run now: its partner is open to the city. A route whose partner is
+# gone from the list is not judged here (it is left as it is). The state of the sea harbor
+# is the one refreshed by advance.
+func _route_accessible(route: Dictionary) -> bool:
+    var partner: Dictionary = _partners.get_partner(str(route["partner_id"])) if _partners != null else {}
+    if partner.is_empty():
+        return true
+    return _partner_mode(partner) != ForeignPartnerManager.MODE_SEA or _sea_open
+
+
+# Tells the city that a route was removed because its partner is no longer open.
+func _report_closed(route: Dictionary) -> void:
+    var partner: Dictionary = _partners.get_partner(str(route["partner_id"])) if _partners != null else {}
+    voyage_settled.emit({
+        "route_id": str(route["id"]),
+        "partner_name": str(partner.get("name", "")),
+        "mode": _partner_mode(partner),
+        "closed": "no_harbor",
+    })
+
+
+# Whether the city may trade with the partner now. A land partner is always open; a sea
+# partner only while the city has a harbor on the sea coast.
+func is_partner_accessible(partner: Dictionary) -> bool:
+    return get_partner_unavailable_reason(partner).is_empty()
+
+
+# Why the partner is closed to the city now, or an empty string when it is open.
+func get_partner_unavailable_reason(partner: Dictionary) -> String:
+    if _partner_mode(partner) != ForeignPartnerManager.MODE_SEA:
+        return ""
+    if _sea_partner_open():
+        return ""
+    return tr("A sea partner needs a harbor on the sea coast.")
+
+
+# Whether the city has a harbor on the sea coast now (CityData.has_sea_harbor).
+func _sea_partner_open() -> bool:
+    var city_data = _city_data()
+    if city_data != null and city_data.has_method("has_sea_harbor"):
+        return city_data.has_sea_harbor()
+    return true
+
+
+# The mode of the partner: "sea" or "land".
+func _partner_mode(partner: Dictionary) -> String:
+    return str(partner.get("mode", ForeignPartnerManager.MODE_SEA))
 
 
 # True when a route is on its way out: it still holds a position and blocks the next one.
@@ -310,12 +386,13 @@ func _depart(route: Dictionary) -> void:
     route["sailing_lines"] = _copy_lines(route["lines"])
     route["state"] = STATE_SAILING
     route["elapsed"] = 0.0
-    route["vessel_id"] = str(_vessel().get("id", ""))
-    # The supply effects are fixed at departure, like the duration: the yard may
-    # run out of sheets while the vessel is at sea, but the hull already sailed.
-    var effects := _voyage_effects()
+    var mode := _partner_mode(partner)
+    route["carrier_id"] = str(_carrier(mode).get("id", ""))
+    # The supply effects are fixed at departure, like the duration: the supply may
+    # run out while the carrier is on the way, but it has already left.
+    var effects := _voyage_effects(mode)
     route["duration"] = _effective_duration(partner, effects)
-    route["incident_chance"] = _effective_incident_chance(effects)
+    route["incident_chance"] = _effective_incident_chance(effects, mode)
     route["stop_duration"] = _repair_stop_duration(float(route["duration"]))
     route["incident_rolls"] = _roll_incidents(str(route["id"]), int(route["voyages_done"]),
             _effective_incident_rolls(effects), float(route["incident_chance"]))
@@ -336,6 +413,7 @@ func _arrive(route: Dictionary) -> void:
     var report := {
         "route_id": str(route["id"]),
         "partner_name": str(partner.get("name", "")),
+        "mode": _partner_mode(partner),
         "incident_hits": int(route.get("incident_hits", 0)),
         "repair_time": float(route.get("repair_time", 0.0)),
         "sold": {},
@@ -343,8 +421,8 @@ func _arrive(route: Dictionary) -> void:
         "revenue": 0,
         "cost": 0,
     }
-    # A vessel recalled in the first half never reached the partner: no trade happens, and the
-    # cargo loaded from the city comes back (storms on the way home only delayed it).
+    # A carrier recalled in the first half never reached the partner: no trade happens, and the
+    # cargo loaded from the city comes back (incidents on the way home only delayed it).
     if bool(route.get("turned_back", false)):
         route["turned_back"] = false
         route["recalled"] = false
@@ -353,7 +431,7 @@ func _arrive(route: Dictionary) -> void:
         return
     route["recalled"] = false
     # The deal is made at the partner before the return leg: the sale and the purchase count
-    # even when storms delayed the vessel, and the bought goods always reach the city.
+    # even when incidents delayed the carrier, and the bought goods always reach the city.
     var units := 0
     var sold_units: Dictionary = {}
     var bought_units: Dictionary = {}
@@ -399,10 +477,10 @@ func _arrive(route: Dictionary) -> void:
 
 # The routes as the interface shows them: one dictionary per route, in the shape of a deal row.
 # progress is the share of the voyage at sea (0 when the route is in port; it stands still while
-# the vessel lies under repair after a storm, see repairing), remaining the seconds left of it
+# the carrier lies under repair after an incident, see repairing), remaining the seconds left of it
 # (the sailing left plus the repair still running), phase the half of the voyage ("outbound"
 # before the partner, "homeward" after the turn or after a recall), incident_hits how many
-# storms have caught the vessel on this voyage so far. summary is the cargo of the route as a
+# incidents have caught the carrier on this voyage so far. summary is the cargo of the route as a
 # line of text: the lines of the voyage at sea (the sale goods with the amounts actually
 # loaded, the purchase lines it will settle by), or the planned lines of a route in port.
 func get_route_views() -> Array:
@@ -422,12 +500,14 @@ func get_route_views() -> Array:
         var phase := ""
         if sailing:
             phase = _phase_of(route)
-        var vessel_id := str(route.get("vessel_id", ""))
+        var carrier_id := str(route.get("carrier_id", ""))
+        var mode := _partner_mode(partner)
         views.append({
             "kind": "route",
             "id": str(route["id"]),
             "name": str(partner.get("name", "")),
-            "vessel": _vessel_name(vessel_id),
+            "mode": mode,
+            "carrier": _carrier_name(carrier_id, mode),
             "type": "route",
             "price": 0,
             "state": str(route["state"]),
@@ -443,7 +523,7 @@ func get_route_views() -> Array:
     return views
 
 
-# The half of the voyage the vessel is in: "outbound" before it reaches the partner, "homeward"
+# The half of the voyage the carrier is in: "outbound" before it reaches the partner, "homeward"
 # after the turn. A recalled voyage is always homeward.
 func _phase_of(route: Dictionary) -> String:
     if bool(route.get("turned_back", false)):
@@ -496,76 +576,80 @@ func _return_cargo(route: Dictionary) -> void:
     route["cargo"] = {}
 
 
-# The vessel that sails the routes now (CityData.get_foreign_vessel). The balance table
-# holds the progression of hulls; an empty result means a test without loaded data.
-func _vessel() -> Dictionary:
+# The carrier that moves the routes of one mode now (CityData.get_foreign_carrier). The
+# balance table holds the progression of carriers of each mode; an empty result means a
+# test without loaded data.
+func _carrier(mode: String) -> Dictionary:
     var city_data = _city_data()
-    if city_data != null and city_data.has_method("get_foreign_vessel"):
-        var vessel = city_data.get_foreign_vessel()
-        if vessel is Dictionary:
-            return vessel
+    if city_data != null and city_data.has_method("get_foreign_carrier"):
+        var carrier = city_data.get_foreign_carrier(mode)
+        if carrier is Dictionary:
+            return carrier
     return {}
 
 
-# The localized name of a vessel by id; an empty id names the vessel of the city now.
-func _vessel_name(vessel_id: String) -> String:
-    if vessel_id.is_empty():
-        return str(_vessel().get("name", ""))
-    var vessels = _game_data().game_balance.get("foreign_vessels", [])
-    if vessels is Array:
-        for vessel in vessels:
-            if vessel is Dictionary and str(vessel.get("id", "")) == vessel_id:
-                return str(vessel.get("name", ""))
+# The localized name of a carrier by id; an empty id names the carrier of the mode now.
+func _carrier_name(carrier_id: String, mode: String) -> String:
+    if carrier_id.is_empty():
+        return str(_carrier(mode).get("name", ""))
+    var carriers = _game_data().game_balance.get("foreign_carriers", [])
+    if carriers is Array:
+        for carrier in carriers:
+            if carrier is Dictionary and str(carrier.get("id", "")) == carrier_id:
+                return str(carrier.get("name", ""))
     return ""
 
 
-# The voyage effects of the city (CityData.get_voyage_effects):
+# The voyage effects of the city for one mode (CityData.get_voyage_effects):
 # { "voyage_incident_reduction": float, "voyage_time_reduction": float,
 # "voyage_incident_rolls_reduction": float }. Empty when the city has no such supply
 # (or no WorkerManager to report it).
-func _voyage_effects() -> Dictionary:
+func _voyage_effects(mode: String) -> Dictionary:
     var city_data = _city_data()
     if city_data != null and city_data.has_method("get_voyage_effects"):
-        var effects = city_data.get_voyage_effects()
+        var effects = city_data.get_voyage_effects(mode)
         if effects is Dictionary:
             return effects
     return {}
 
 
-# The chance that one storm roll of a voyage catches the vessel under the given effects:
-# the balance base chance less the absolute reduction, clamped to a probability.
-func _effective_incident_chance(effects: Dictionary) -> float:
+# The chance that one incident roll of a voyage catches the carrier under the given effects
+# and the carrier of the mode: the balance base chance less the absolute reduction, scaled
+# by the carrier's incident_chance_factor (a land carrier meets trouble less often),
+# clamped to a probability.
+func _effective_incident_chance(effects: Dictionary, mode: String = ForeignPartnerManager.MODE_SEA) -> float:
     var base := float(_game_data().game_balance.get("foreign_base_incident_chance", 0.35))
     var reduction := clampf(float(effects.get("voyage_incident_reduction", 0.0)), 0.0, 1.0)
-    return clampf(base - reduction, 0.0, 1.0)
+    var factor := clampf(float(_carrier(mode).get("incident_chance_factor", 1.0)), 0.0, 1.0)
+    return clampf((base - reduction) * factor, 0.0, 1.0)
 
 
-# The number of storm rolls of a voyage under the given effects: the balance count less
-# the technology roll reduction (forecasts that warn the vessel early), never below one.
+# The number of incident rolls of a voyage under the given effects: the balance count less
+# the technology roll reduction (forecasts that warn the carrier early), never below one.
 func _effective_incident_rolls(effects: Dictionary) -> int:
     var base := _balance_int("foreign_incident_rolls", 4)
     var reduction := int(round(float(effects.get("voyage_incident_rolls_reduction", 0.0))))
     return maxi(1, base - reduction)
 
 
-# How long one storm repair stops the vessel: the given share of the sailing duration.
+# How long one incident repair stops the carrier: the given share of the sailing duration.
 func _repair_stop_duration(duration: float) -> float:
     var fraction := clampf(float(_game_data().game_balance.get(
             "foreign_repair_stop_fraction", 0.15)), 0.0, 1.0)
     return duration * fraction
 
 
-# The duration of a voyage to the partner under the given effects and the current vessel:
-# the partner's round trip less the fractional time reduction, scaled by the vessel's
-# time_factor (never below one second).
+# The duration of a voyage to the partner under the given effects and the carrier of the
+# partner's mode: the partner's round trip less the fractional time reduction, scaled by the
+# carrier's time_factor (below 1 is faster, above 1 is slower; never below one second).
 func _effective_duration(partner: Dictionary, effects: Dictionary) -> float:
     var base := float(partner.get("voyage_minutes", 5.0)) * 60.0
     var reduction := clampf(float(effects.get("voyage_time_reduction", 0.0)), 0.0, 1.0)
-    var time_factor := clampf(float(_vessel().get("time_factor", 1.0)), 0.01, 1.0)
+    var time_factor := clampf(float(_carrier(_partner_mode(partner)).get("time_factor", 1.0)), 0.01, 10.0)
     return maxf(base * (1.0 - reduction) * time_factor, 1.0)
 
 
-# The storm rolls of one voyage, precomputed at the departure: roll i is spent when the
+# The incident rolls of one voyage, precomputed at the departure: roll i is spent when the
 # sailing passes its i-th boundary (see _advance_route). Each roll is a pure function of
 # the world seed, the route, the number of the voyage and its index, so the weather is
 # the same after a reload. The chance is the one fixed at the departure (see _depart).
@@ -642,7 +726,7 @@ func _check_lines(partner: Dictionary, lines: Array) -> String:
         return tr("Unknown partner.")
     if lines.is_empty():
         return tr("A route needs at least one line.")
-    var capacity := maxi(1, int(_vessel().get("capacity", 100)))
+    var capacity := maxi(1, int(_carrier(_partner_mode(partner)).get("capacity", 100)))
     var total_sell := 0
     var total_buy := 0
     var seen: Dictionary = {}
@@ -656,9 +740,9 @@ func _check_lines(partner: Dictionary, lines: Array) -> String:
         else:
             total_buy += int(line["amount"])
     if total_sell > capacity:
-        return tr("The sale lines are larger than the cargo of the vessel (%d units).") % capacity
+        return tr("The sale lines are larger than the cargo of the carrier (%d units).") % capacity
     if total_buy > capacity:
-        return tr("The purchase lines are larger than the cargo of the vessel (%d units).") % capacity
+        return tr("The purchase lines are larger than the cargo of the carrier (%d units).") % capacity
     return ""
 
 

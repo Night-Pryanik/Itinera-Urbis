@@ -37,16 +37,18 @@
   //                       separate supply chains and both are paid for.
   //                       It does not apply to the pseudo-profession "all" (0.0):
   //                       city consumption gives no bonus at all.
-  //   voyage_incident_reduction — an absolute reduction of the per-roll storm
+  //   voyage_incident_reduction — an absolute reduction of the per-roll incident
   //                       chance of a foreign voyage while the resource is supplied
   //                       (0.05 lowers a 0.35 base chance to 0.30; fewer rolls of the
-  //                       voyage then end with the vessel stopped under repair). It is
+  //                       voyage then end with the carrier stopped). It is
   //                       a voyage effect, not a production multiplier, so an entry may
   //                       carry it with production_bonus 0 (copper sheets on hulls).
   //   voyage_time_reduction — the fraction by which the foreign-voyage duration
   //                       is shortened while supplied (0.25 = a quarter faster).
   //                       For both voyage effects the strongest active reduction
   //                       wins: extra copies of a supplied profession do not stack.
+  //   mode              — the transport the voyage effects belong to: "sea" or
+  //                       "land". A route uses the effects of its own mode only.
   //   consume_all       — for a group resource only. true (the default for
   //                       "all") takes the full "amount" from EVERY member with
   //                       stock in the same tick, so the order has no effect;
@@ -422,7 +424,8 @@
       "interval": 20,
       "production_bonus": 0.0,
       "voyage_incident_reduction": 0.05,
-      "voyage_time_reduction": 0.10
+      "voyage_time_reduction": 0.10,
+      "mode": "sea"
     },
     {
       // Mercury extracts gold and silver from ore by amalgamation and coats ornaments

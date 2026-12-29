@@ -14,6 +14,9 @@
 #   8. A game loaded in another era gets the pools of its era (refresh_pools).
 #   9. No partner takes the name of the player's city.
 #  10. Every good of a partner's pools has a quality level (the raw goods too).
+#  11. The mode of a partner: the share of the sea on the map sets the share of sea partners,
+#      the land partners never fall below foreign_partner_land_min, and a city with no land
+#      path to the edge of the map gets sea partners only.
 extends SceneTree
 
 # The script is loaded at run time: a preloaded script is compiled before the autoloads exist,
@@ -151,7 +154,77 @@ func _initialize() -> void:
             empty_count += 1
     check(empty_count == 3, "three partners stay empty with one unique resource")
 
+    # 11. The modes of the partners.
+    for partner in manager.get_partners():
+        check(str(partner.get("mode", "")) == "land",
+                "an all-land map gives land partners only")
+
+    var land_min := int(balance.get("foreign_partner_land_min", 2))
+    var mostly_land = partner_script.new()
+    mostly_land.generate(_grid_map_with_sea(_SEA_EIGHT), towns, 4, 4242, 0, 2, 2)
+    check(_count_mode(mostly_land.get_partners(), "sea") == 1
+            and _count_mode(mostly_land.get_partners(), "land") == 3,
+            "a map with a third of sea gives one sea partner of four")
+
+    var mostly_sea = partner_script.new()
+    mostly_sea.generate(_grid_map_mostly_sea(), towns, 4, 4242, 0, 2, 2)
+    check(_count_mode(mostly_sea.get_partners(), "sea") == 4 - land_min
+            and _count_mode(mostly_sea.get_partners(), "land") == land_min,
+            "a mostly sea map keeps the minimum of land partners")
+
+    var ring: Array = []
+    for n in HexUtils.get_neighbors_odd_r(2, 2, 5, 5):
+        ring.append([n.row, n.col])
+    var island := _grid_map_with_sea(ring)
+    var island_no_coords = partner_script.new()
+    island_no_coords.generate(island, towns, 4, 4242, 0)
+    check(_count_mode(island_no_coords.get_partners(), "sea") == 1,
+            "without the city hex only the share of the sea counts")
+    var island_city = partner_script.new()
+    island_city.generate(island, towns, 4, 4242, 0, 2, 2)
+    check(_count_mode(island_city.get_partners(), "sea") == 4
+            and _count_mode(island_city.get_partners(), "land") == 0,
+            "a city cut off from the edge of the map by water has sea partners only")
+
+    var modes_first := JSON.stringify(mostly_land.serialize())
+    mostly_land.generate(_grid_map_with_sea(_SEA_EIGHT), towns, 4, 4242, 0, 2, 2)
+    check(JSON.stringify(mostly_land.serialize()) == modes_first,
+            "the same seed gives the same modes")
+    var modes_restored = partner_script.new()
+    modes_restored.deserialize(JSON.parse_string(modes_first))
+    check(JSON.stringify(modes_restored.serialize()) == modes_first,
+            "the save round trip keeps the modes")
+
     _finish()
+
+
+# Eight sea hexes of the 5x5 grid (32% of the map), none of them a unique resource.
+const _SEA_EIGHT := [[0, 1], [0, 2], [0, 3], [1, 0], [1, 4], [2, 0], [2, 4], [3, 0]]
+# The 5x5 map with sea everywhere except a land corridor from the city (2,2) to the edge.
+func _grid_map_mostly_sea() -> Array:
+    var tiles := _grid_map()
+    for row in range(5):
+        for col in range(5):
+            if (row == 2 and col == 2) or (row == 1 and col == 2) or (row == 0 and col == 2):
+                continue
+            tiles[row][col]["terrain"] = "sea"
+    return tiles
+
+
+# The 5x5 map with the given hexes turned into sea.
+func _grid_map_with_sea(sea_hexes: Array) -> Array:
+    var tiles := _grid_map()
+    for hex in sea_hexes:
+        tiles[int(hex[0])][int(hex[1])]["terrain"] = "sea"
+    return tiles
+
+
+func _count_mode(partners: Array, mode: String) -> int:
+    var count := 0
+    for partner in partners:
+        if str(partner.get("mode", "")) == mode:
+            count += 1
+    return count
 
 
 # A 5x5 map: the ring of the town covers the centre and its neighbours, and one resource lies

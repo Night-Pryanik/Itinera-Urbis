@@ -252,14 +252,15 @@ func _aggregate_production_bonus(cons_list: Array) -> float:
     return group_sum + single_sum
 
 # The voyage effects (voyage_incident_reduction / voyage_time_reduction) of the currently
-# supplied professions: { "voyage_incident_reduction": float, "voyage_time_reduction": float }.
-# An entry counts when a working consumer of its profession holds a full pack of the
-# resource and the Trade toggle allows the write-off — the same supply condition as a
-# production bonus, but independent of production_bonus: copper sheets, for instance,
-# change the ships a yard turns out without speeding the yard itself. The strongest
-# active reduction of each kind wins, so several supplied copies of one profession
-# do not stack a voyage bonus the way separate production bonuses add up.
-func get_voyage_effects() -> Dictionary:
+# supplied professions for one transport mode: { "voyage_incident_reduction": float,
+# "voyage_time_reduction": float }. An entry counts for the mode named by its "mode"
+# field ("sea" when absent). An entry counts when a working consumer of its profession
+# holds a full pack of the resource and the Trade toggle allows the write-off — the same
+# supply condition as a production bonus, but independent of production_bonus: copper
+# sheets, for instance, change the ships a yard turns out without speeding the yard
+# itself. The strongest active reduction of each kind wins, so several supplied copies
+# of one profession do not stack a voyage bonus the way separate production bonuses add up.
+func get_voyage_effects(mode: String = "sea") -> Dictionary:
     var result := {"voyage_incident_reduction": 0.0, "voyage_time_reduction": 0.0}
     var profession_counts := _merge_profession_counts(
             count_workers_by_profession(), CityData.get_townsfolk_professions_count())
@@ -270,19 +271,21 @@ func get_voyage_effects() -> Dictionary:
         if prof == "all" or int(profession_counts[prof_id]) <= 0:
             continue
         for entry in GameData.get_profession_consumption(prof):
-            _accumulate_voyage_effects(result, entry)
+            _accumulate_voyage_effects(result, entry, mode)
         for entry in GameData.get_profession_building_scoped_consumption(prof):
             var scoped := _scoped_building_consumer_count(prof, entry.get("buildings", []),
                     working_buildings, working_by_profession)
             if scoped > 0:
-                _accumulate_voyage_effects(result, entry)
+                _accumulate_voyage_effects(result, entry, mode)
     return result
 
 
-func _accumulate_voyage_effects(result: Dictionary, entry: Dictionary) -> void:
+func _accumulate_voyage_effects(result: Dictionary, entry: Dictionary, mode: String) -> void:
     var incident := float(entry.get("voyage_incident_reduction", 0.0))
     var time_reduction := float(entry.get("voyage_time_reduction", 0.0))
     if incident <= 0.0 and time_reduction <= 0.0:
+        return
+    if str(entry.get("mode", "sea")) != mode:
         return
     if not CityData.is_market_consumption_enabled(_entry_display_key(entry)):
         return

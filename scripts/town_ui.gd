@@ -563,7 +563,7 @@ func _build_foreign_route_plan_panel() -> void:
     _departure_button = Button.new()
     _departure_button.name = "ConfirmDepartureButton"
     _departure_button.text = tr("Confirm departure")
-    _departure_button.tooltip_text = tr("Confirm the route plan and send the vessel")
+    _departure_button.tooltip_text = tr("Confirm the route plan and send the carrier")
     _departure_button.pressed.connect(_on_foreign_departure_pressed)
     _style_panel_button(_departure_button)
     footer.add_child(_departure_button)
@@ -607,7 +607,14 @@ func _update_foreign_route_plan_panel() -> void:
 
 
 func _foreign_route_capacity() -> int:
-    return maxi(0, int(CityData.get_foreign_vessel().get("capacity", 100)))
+    var mode := str(_foreign_partner.get("mode", "sea"))
+    return maxi(0, int(CityData.get_foreign_carrier(mode).get("capacity", 100)))
+
+
+# True when the partner of the window is closed to the city now (a sea partner without a
+# harbor on the sea coast).
+func _foreign_partner_locked() -> bool:
+    return not bool(_foreign_partner.get("available", true))
 
 
 func _foreign_route_plan_used_capacity(direction: String) -> int:
@@ -620,11 +627,13 @@ func _foreign_route_plan_used_capacity(direction: String) -> int:
 
 
 func _foreign_route_plan_issue() -> String:
+    if _foreign_partner_locked():
+        return str(_foreign_partner.get("reason", ""))
     var capacity := _foreign_route_capacity()
     if _foreign_route_plan_used_capacity("sell") > capacity:
-        return tr("The sale lines are larger than the cargo of the vessel (%d units).") % capacity
+        return tr("The sale lines are larger than the cargo of the carrier (%d units).") % capacity
     if _foreign_route_plan_used_capacity("buy") > capacity:
-        return tr("The purchase lines are larger than the cargo of the vessel (%d units).") % capacity
+        return tr("The purchase lines are larger than the cargo of the carrier (%d units).") % capacity
     for line in _foreign_route_plan:
         if str(line.get("direction", "")) != "sell":
             continue
@@ -652,7 +661,7 @@ func _update_foreign_route_plan_summary() -> void:
     var issue := _foreign_route_plan_issue()
     _departure_button.disabled = not issue.is_empty()
     _departure_button.tooltip_text = issue if not issue.is_empty() \
-            else tr("Confirm the route plan and send the vessel")
+            else tr("Confirm the route plan and send the carrier")
 
 
 func _remove_foreign_route_plan_line(product_id: String) -> void:
@@ -671,7 +680,9 @@ func _save_foreign_route_plan() -> void:
 
 
 func _set_foreign_status_for_plan() -> void:
-    if _foreign_route_plan.is_empty():
+    if _foreign_partner_locked():
+        _foreign_status_message = str(_foreign_partner.get("reason", ""))
+    elif _foreign_route_plan.is_empty():
         _foreign_status_message = ""
     else:
         var issue := _foreign_route_plan_issue()
@@ -727,14 +738,35 @@ func open_foreign_trade(partners: Array) -> void:
     _foreign_status_message = ""
     _trade_available = true
     has_town = true
-    _foreign_partner_option.clear()
-    for index in range(_foreign_partners.size()):
-        _foreign_partner_option.add_item(_foreign_partner_item_text(_foreign_partners[index]), index)
+    _fill_foreign_partner_options()
     _foreign_partner_option.show()
     _reset_search()
-    _activate_foreign_partner(0)
+    _activate_foreign_partner(_first_available_foreign_partner())
     _center_window()
     show()
+
+
+# Fills the dropdown of the distant partners: every partner is listed with its mode and the
+# round trip of its carrier. A closed partner (a sea one without a harbor on the sea coast)
+# stays in the list, disabled, with the reason in its tooltip.
+func _fill_foreign_partner_options() -> void:
+    _foreign_partner_option.clear()
+    for index in range(_foreign_partners.size()):
+        var partner: Dictionary = _foreign_partners[index]
+        _foreign_partner_option.add_item(_foreign_partner_item_text(partner), index)
+        if not bool(partner.get("available", true)):
+            _foreign_partner_option.set_item_disabled(index, true)
+            _foreign_partner_option.get_popup().set_item_tooltip(index,
+                    str(partner.get("reason", "")))
+
+
+# The index of the first open partner, or 0 when every partner is closed: the window still
+# shows a closed partner's goods and the reason why it is closed.
+func _first_available_foreign_partner() -> int:
+    for index in range(_foreign_partners.size()):
+        if bool((_foreign_partners[index] as Dictionary).get("available", true)):
+            return index
+    return 0
 
 
 func _activate_foreign_partner(index: int) -> void:
@@ -763,17 +795,22 @@ func _on_foreign_partner_selected(index: int) -> void:
     _activate_foreign_partner(index)
 
 
-# The dropdown entry of a partner: the name and the round trip of the voyage, so the player
-# sees the time the route will take before creating it. The time is the effective one:
-# a supplied profession (copper sheets on hulls) shortens every voyage.
+# The dropdown entry of a partner: the name, the mode and the round trip of the voyage, so the
+# player sees the time the route will take before creating it. The time is the effective one:
+# the carrier of the partner's mode scales the partner's round trip, and the voyage effects of
+# that mode shorten it.
 func _foreign_partner_item_text(partner: Dictionary) -> String:
+    var mode := str(partner.get("mode", "sea"))
     var minutes := float(partner.get("voyage_minutes", 0.0))
+    var carrier := CityData.get_foreign_carrier(mode)
+    var factor := clampf(float(carrier.get("time_factor", 1.0)), 0.01, 10.0)
     var effects: Dictionary = {}
     if CityData.has_method("get_voyage_effects"):
-        effects = CityData.get_voyage_effects()
+        effects = CityData.get_voyage_effects(mode)
     var reduction := clampf(float(effects.get("voyage_time_reduction", 0.0)), 0.0, 1.0)
-    return tr("%s — voyage %s") % [str(partner.get("name", "")),
-            _format_voyage_time(minutes * (1.0 - reduction))]
+    var kind := tr("sea partner") if mode == "sea" else tr("land partner")
+    return tr("%s — %s, voyage %s") % [str(partner.get("name", "")), kind,
+            _format_voyage_time(minutes * (1.0 - reduction) * factor)]
 
 
 func _format_voyage_time(minutes: float) -> String:
@@ -811,15 +848,13 @@ func _on_foreign_locale_changed(_locale: String) -> void:
         _search_field.tooltip_text = tr("The goods whose names contain the typed text stay in the lists")
     if _departure_button != null and is_instance_valid(_departure_button):
         _departure_button.text = tr("Confirm departure")
-        _departure_button.tooltip_text = tr("Confirm the route plan and send the vessel")
+        _departure_button.tooltip_text = tr("Confirm the route plan and send the carrier")
     var selected_id := str(_foreign_partner.get("id", ""))
     _foreign_partners = _map.get_foreign_partner_options()
-    _foreign_partner_option.clear()
+    _fill_foreign_partner_options()
     var selected_index := 0
     for index in range(_foreign_partners.size()):
-        var partner: Dictionary = _foreign_partners[index]
-        _foreign_partner_option.add_item(_foreign_partner_item_text(partner), index)
-        if str(partner.get("id", "")) == selected_id:
+        if str((_foreign_partners[index] as Dictionary).get("id", "")) == selected_id:
             selected_index = index
     if not _foreign_partners.is_empty():
         _activate_foreign_partner(selected_index)

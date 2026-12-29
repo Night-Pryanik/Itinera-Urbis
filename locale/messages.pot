@@ -102,6 +102,9 @@ msgstr ""
 msgid " (breeding reset: %s)"
 msgstr ""
 
+msgid " (delays on the way: %d)"
+msgstr ""
+
 msgid " (group \"%s\")"
 msgstr ""
 
@@ -342,6 +345,9 @@ msgstr ""
 msgid "%s × %d people"
 msgstr ""
 
+msgid "%s — %s, voyage %s"
+msgstr ""
+
 msgid "%s — no land route to the city"
 msgstr ""
 
@@ -355,9 +361,6 @@ msgid "%s — requires technology: %s"
 msgstr ""
 
 msgid "%s — the outpost fee needs %d coins from the treasury"
-msgstr ""
-
-msgid "%s — voyage %s"
 msgstr ""
 
 msgid "%s%s/sec"
@@ -399,6 +402,9 @@ msgstr ""
 msgid "%s: %s to the price when sold to towns"
 msgstr ""
 
+msgid "%s: %s — %d units per voyage"
+msgstr ""
+
 msgid "%s: consumption priority — %s"
 msgstr ""
 
@@ -412,6 +418,9 @@ msgid "%s: up to %d units/sec per section"
 msgstr ""
 
 msgid "%s: up to %d units/sec per section, base %d work per section"
+msgstr ""
+
+msgid "%s: voyage time %d%% of the partner's round trip"
 msgstr ""
 
 msgid "(%s x %s + %s x %s) x %s ≈ %d"
@@ -553,6 +562,9 @@ msgid "A route needs at least one line."
 msgstr ""
 
 msgid "A route to a partner beyond the map. It needs a trader on the foreign trade recipe in the market."
+msgstr ""
+
+msgid "A sea partner needs a harbor on the sea coast."
 msgstr ""
 
 msgid "A specialization of the city"
@@ -951,6 +963,9 @@ msgstr ""
 msgid "Cargo capacity: sell %d / %d, buy %d / %d units"
 msgstr ""
 
+msgid "Carrier: %s"
+msgstr ""
+
 msgid "Carving rivers..."
 msgstr ""
 
@@ -1155,7 +1170,7 @@ msgstr ""
 msgid "Confirm departure"
 msgstr ""
 
-msgid "Confirm the route plan and send the vessel"
+msgid "Confirm the route plan and send the carrier"
 msgstr ""
 
 msgid "Conflicts with: %s"
@@ -1377,6 +1392,9 @@ msgstr ""
 msgid "Decrees"
 msgstr ""
 
+msgid "Delayed on the way, %s left"
+msgstr ""
+
 msgid "Delete all messages"
 msgstr ""
 
@@ -1557,6 +1575,9 @@ msgstr ""
 msgid "Every bonus must declare the fields its type reads; otherwise part of the bonus is silently ignored."
 msgstr ""
 
+msgid "Every carrier from game_balance.foreign_trade.foreign_carriers must have a mode of sea or land, carry more units and have a smaller time_factor than the one before it of the same mode, and its tech must name an existing technology (empty is the baseline of the mode)."
+msgstr ""
+
 msgid "Every group id of category_groups must be unique: a repeated category would count twice in the breadth and in the depth of the bonus."
 msgstr ""
 
@@ -1564,9 +1585,6 @@ msgid "Every milestone has been reached."
 msgstr ""
 
 msgid "Every non-branded product with category \"food\" must be listed in exactly one of the category_groups of the food_variety bonus."
-msgstr ""
-
-msgid "Every vessel from game_balance.foreign_trade.foreign_vessels must carry more units and have a smaller time_factor than the one before it, and its tech must name an existing technology."
 msgstr ""
 
 msgid "Every zone maps each family the generator places — plain, hill, mountain, swamp, the keys of terrain_config — to a terrain that carries the same \"family\" field. Otherwise the hexes of that family keep the raw family name on the map instead of a terrain: no icon, no yields, no vegetation."
@@ -1701,10 +1719,10 @@ msgstr ""
 msgid "Foreign trade"
 msgstr ""
 
-msgid "Foreign trade vessel \"%s\" breaks the progression of capacity and voyage time."
+msgid "Foreign trade carrier \"%s\" breaks the progression of capacity and voyage time."
 msgstr ""
 
-msgid "Foreign trade vessel: broken progression"
+msgid "Foreign trade carrier: broken progression"
 msgstr ""
 
 msgid "Found %d problems. Some recipes, resources and technologies may work incorrectly — check the files in the res://data folder."
@@ -2032,6 +2050,9 @@ msgid "Known types are: %s. A bonus of an unknown type is ignored by the game."
 msgstr ""
 
 msgid "Lake"
+msgstr ""
+
+msgid "Land"
 msgstr ""
 
 msgid "Land around the city"
@@ -2859,6 +2880,9 @@ msgstr ""
 msgid "Research already in progress: "
 msgstr ""
 
+msgid "Research new technologies to move larger, faster carriers."
+msgstr ""
+
 msgid "Research the technology that unlocks \"%s\" first"
 msgstr ""
 
@@ -3423,6 +3447,15 @@ msgstr ""
 msgid "The belts the generator rolls are: polar, cold, mild, subtropical, tropical. A cover is asked for its belts literally, so a misspelled belt is a belt that never happens and the cover simply does not grow there. If EVERY belt of the list is misspelled, the cover never appears on the map at all. An empty list means no restriction, not \"nowhere\"."
 msgstr ""
 
+msgid "The caravan from %s is back: sold for %d coins, bought for %d coins."
+msgstr ""
+
+msgid "The caravan from %s was delayed on the way (stops: %d); the cargo arrived whole. Sold for %d coins, bought for %d coins."
+msgstr ""
+
+msgid "The carrier is already returning home: the route is cancelled when it arrives."
+msgstr ""
+
 msgid "The celebration is over — the citizens return to their daily work."
 msgstr ""
 
@@ -3519,7 +3552,7 @@ msgstr ""
 msgid "The goods have no price."
 msgstr ""
 
-msgid "The goods the vessel carries along the route"
+msgid "The goods the carrier carries along the route"
 msgstr ""
 
 msgid "The goods whose names contain the typed text stay in the lists"
@@ -3597,7 +3630,7 @@ msgstr ""
 msgid "The prestige good is granted by no rung of the fame"
 msgstr ""
 
-msgid "The purchase lines are larger than the cargo of the vessel (%d units)."
+msgid "The purchase lines are larger than the cargo of the carrier (%d units)."
 msgstr ""
 
 msgid "The radius around the city that is always land, in hexes."
@@ -3606,13 +3639,16 @@ msgstr ""
 msgid "The road is built in sections, in parallel with the improvement"
 msgstr ""
 
-msgid "The route is already cancelled and the vessel is returning home."
+msgid "The route is already cancelled and the carrier is returning home."
 msgstr ""
 
 msgid "The route is already closing after this voyage."
 msgstr ""
 
-msgid "The sale lines are larger than the cargo of the vessel (%d units)."
+msgid "The route to %s is closed: the city has no harbor on the sea coast."
+msgstr ""
+
+msgid "The sale lines are larger than the cargo of the carrier (%d units)."
 msgstr ""
 
 msgid "The side of the square map, in hexes."
@@ -3661,9 +3697,6 @@ msgid "The vessel from %s is back: sold for %d coins, bought for %d coins."
 msgstr ""
 
 msgid "The vessel from %s was delayed by storms under repair (stops: %d); the cargo arrived whole. Sold for %d coins, bought for %d coins."
-msgstr ""
-
-msgid "The vessel is already returning home: the route is cancelled when it arrives."
 msgstr ""
 
 msgid "The widest coastal strip, in hexes."
@@ -3840,7 +3873,7 @@ msgstr ""
 msgid "Turn a one-time deal into a standing contract"
 msgstr ""
 
-msgid "Turn the vessel around: it returns home in the time it has already sailed, and the route is cancelled."
+msgid "Turn the carrier around: it returns home in the time it has already sailed, and the route is cancelled."
 msgstr ""
 
 msgid "Unavailable goods"
@@ -3948,16 +3981,7 @@ msgstr ""
 msgid "Very high"
 msgstr ""
 
-msgid "Vessel: %s"
-msgstr ""
-
-msgid "Vessel: %s — %d units per voyage"
-msgstr ""
-
 msgid "Video"
-msgstr ""
-
-msgid "Voyage time: %d%% of the partner's round trip. Research new technologies to sail larger, faster vessels."
 msgstr ""
 
 msgid "Wetland"
@@ -4116,6 +4140,9 @@ msgstr ""
 msgid "its improvement"
 msgstr ""
 
+msgid "land partner"
+msgstr ""
+
 msgid "no path"
 msgstr ""
 
@@ -4153,6 +4180,9 @@ msgid "produces goods '%s' from resource '%s'"
 msgstr ""
 
 msgid "requires a harbor on the same water body"
+msgstr ""
+
+msgid "sea partner"
 msgstr ""
 
 msgid "sec"
@@ -8457,16 +8487,20 @@ msgctxt "fame_groups.challenge.name"
 msgid "Wool Clothes the Towns Ask for by Name"
 msgstr ""
 
-msgctxt "game_balance.foreign_trade.foreign_vessels.name"
+msgctxt "game_balance.foreign_trade.foreign_carriers.name"
 msgid "Cog"
 msgstr ""
 
-msgctxt "game_balance.foreign_trade.foreign_vessels.name"
+msgctxt "game_balance.foreign_trade.foreign_carriers.name"
 msgid "Galleon"
 msgstr ""
 
-msgctxt "game_balance.foreign_trade.foreign_vessels.name"
+msgctxt "game_balance.foreign_trade.foreign_carriers.name"
 msgid "Galley"
+msgstr ""
+
+msgctxt "game_balance.foreign_trade.foreign_carriers.name"
+msgid "Pack train"
 msgstr ""
 
 msgctxt "groups.name"
