@@ -143,6 +143,19 @@
       "prerequisites": [ [ "chemistry", "rolling_mill" ] ],
       "description": "Unlocks the [ref:buildings:glass_manufactory] (3 production slots) and upgrades [ref:buildings:glass_workshop|glass workshops] into it. Unlocks [ref:products:plate_glass|plate glass]: broad panes cast flat, ground and polished for windows and mirrors.",
       "flavor": "Blown glass gives a round crown or an opened cylinder, but neither yields the broad, truly plane surface a large window or a mirror asks for. Pouring the melt onto a table and pressing it into a ribbon, then grinding both faces with [ref:products:emery|emery] on water-driven wheels, turns glass into a plate. The craft joined the glasshouse, which knew its melt and its furnace, with the mill that could turn a grinding stone and hold a sheet true. In the larger glass manufactory the furnace, the annealing oven, the casting table and the polishing wheels stood under one roof, and a master could set several batches in hand at once."
+    },
+    {
+      "id": "ocean_galleons",
+      "name": "Ocean Galleons",
+      "era": "renaissance",
+      "science_cost": 8.0,
+      "prerequisites": [ [ "merchant_hulls" ] ],
+      "icon": "ocean_galleons.png",
+      "description": "Replaces the cog with the galleon in distant trade: 320 units per voyage and -15% voyage time.",
+      "flavor": "A bigger hold is of little use if the hull cannot stand the crossing or be worked by a small crew far from shore. Shipwrights stepped two or three masts with square courses and a lateen mizzen, braced the frames with transverse bulkheads, and raised a high stern over a deep waist so that the deck shipped less water. The ocean-going carracks and galleons that followed drew on the sewn-plank and bulkhead traditions of the Indian Ocean as much as on the framed hulls of the northern yards: a merchantman could now carry a city's trade across an ocean in one passage and bring it home dry.",
+      "unlock_effects": [
+        { "icon": "ocean_galleons.png", "name": "Galleon: 320 units per voyage, -15% voyage time" }
+      ]
     }
   ]
 }

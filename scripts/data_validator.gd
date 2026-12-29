@@ -813,6 +813,8 @@ const GAME_BALANCE_BLOCKS := {
         "foreign_buy_price_multiplier": LEAF,
         "foreign_voyage_minutes_min": LEAF,
         "foreign_voyage_minutes_max": LEAF,
+        "foreign_vessels": {"array": {"id": LEAF, "name": LEAF, "tech": LEAF,
+                "capacity": LEAF, "time_factor": LEAF}},
         "foreign_base_capacity": LEAF,
         "foreign_base_incident_chance": LEAF,
         "foreign_incident_rolls": LEAF,
@@ -1333,6 +1335,8 @@ static func check_title(kind: String) -> String:
             return TranslationServer.translate("Reference to a nonexistent additional ingredient kind")
         "prerequisite":
             return TranslationServer.translate("Technology requires a nonexistent technology")
+        "foreign_vessel_progression":
+            return TranslationServer.translate("Foreign trade vessel: broken progression")
         "specialization_prerequisite":
             return TranslationServer.translate("Specialization requires a nonexistent specialization")
         "specialization_improvement":
@@ -1580,6 +1584,7 @@ func validate(gd: Object) -> Array:
     _validate_consumption(gd.consumption_rules, products, product_groups, professions,
             buildings, blacklisted_buildings, blacklisted_resources, problems)
     _validate_technologies(technologies, problems)
+    _validate_foreign_vessels(gd, technologies, problems)
     _validate_tech_modifiers(gd.modifiers, technologies, problems)
     var legendary_person_records = gd.get("legendary_persons")
     if not (legendary_person_records is Array):
@@ -2892,6 +2897,37 @@ func _validate_technologies(technologies: Dictionary, problems: Array) -> void:
                         "technology", tname, tid, "prerequisites")
 
 
+# The vessels of the distant trade are an ordered progression: each tier carries more and
+# crosses faster than the one before it, and is unlocked by an existing technology.
+func _validate_foreign_vessels(gd, technologies: Dictionary, problems: Array) -> void:
+    var balance = gd.get("game_balance")
+    if not (balance is Dictionary):
+        return
+    var vessels = balance.get("foreign_vessels", [])
+    if not (vessels is Array):
+        return
+    var previous_capacity := 0.0
+    var previous_time_factor := INF
+    var seen_ids := {}
+    for vessel in vessels:
+        if not (vessel is Dictionary):
+            continue
+        var vid := _as_id(vessel.get("id", ""))
+        var vname := str(vessel.get("name", vid))
+        _check_tech_ref(vessel.get("tech", ""), technologies, problems,
+                "game_balance", vname, vid, "foreign_vessels.tech")
+        var capacity := float(vessel.get("capacity", 0.0))
+        var time_factor := float(vessel.get("time_factor", 0.0))
+        if vid.is_empty() or seen_ids.has(vid) or capacity <= previous_capacity \
+                or time_factor <= 0.0 or time_factor >= previous_time_factor \
+                or time_factor > 1.0:
+            _add(problems, "foreign_vessel_progression", "", vid,
+                    "game_balance", vname, vid, "foreign_vessels")
+        seen_ids[vid] = true
+        previous_capacity = capacity
+        previous_time_factor = time_factor
+
+
 # The technology of every record of "tech_modifiers": the effect belongs to it,
 # and an effect of a technology that does not exist is never in force. A
 # misspelled technology silently switches the whole record off: the technology
@@ -3523,6 +3559,9 @@ static func build_text(problem: Dictionary) -> void:
         "food_variety_overlap":
             headline = TranslationServer.translate("Food product \"%s\" belongs to more than one diet category: \"%s\" and \"%s\".") % [str(problem.get("ref_id", "")), str(problem.get("source_name", "")), str(problem.get("other_name", ""))]
             where = TranslationServer.translate("The diet categories of the food_variety bonus must be pairwise disjoint: a good in two categories would count as a variety of each.")
+        "foreign_vessel_progression":
+            headline = TranslationServer.translate("Foreign trade vessel \"%s\" breaks the progression of capacity and voyage time.") % str(problem.get("source_name", ""))
+            where = TranslationServer.translate("Every vessel from game_balance.foreign_trade.foreign_vessels must carry more units and have a smaller time_factor than the one before it, and its tech must name an existing technology.")
         "food_variety_uncovered":
             headline = TranslationServer.translate("Food product \"%s\" belongs to no diet category.") % str(problem.get("ref_id", ""))
             where = TranslationServer.translate("Every non-branded product with category \"food\" must be listed in exactly one of the category_groups of the food_variety bonus.")

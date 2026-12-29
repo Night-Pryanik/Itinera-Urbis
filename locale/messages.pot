@@ -1566,6 +1566,9 @@ msgstr ""
 msgid "Every non-branded product with category \"food\" must be listed in exactly one of the category_groups of the food_variety bonus."
 msgstr ""
 
+msgid "Every vessel from game_balance.foreign_trade.foreign_vessels must carry more units and have a smaller time_factor than the one before it, and its tech must name an existing technology."
+msgstr ""
+
 msgid "Every zone maps each family the generator places — plain, hill, mountain, swamp, the keys of terrain_config — to a terrain that carries the same \"family\" field. Otherwise the hexes of that family keep the raw family name on the map instead of a terrain: no icon, no yields, no vegetation."
 msgstr ""
 
@@ -1696,6 +1699,12 @@ msgid "Forecast: one new teacher without writing sets. Each new school adds %s g
 msgstr ""
 
 msgid "Foreign trade"
+msgstr ""
+
+msgid "Foreign trade vessel \"%s\" breaks the progression of capacity and voyage time."
+msgstr ""
+
+msgid "Foreign trade vessel: broken progression"
 msgstr ""
 
 msgid "Found %d problems. Some recipes, resources and technologies may work incorrectly — check the files in the res://data folder."
@@ -3939,7 +3948,16 @@ msgstr ""
 msgid "Very high"
 msgstr ""
 
+msgid "Vessel: %s"
+msgstr ""
+
+msgid "Vessel: %s — %d units per voyage"
+msgstr ""
+
 msgid "Video"
+msgstr ""
+
+msgid "Voyage time: %d%% of the partner's round trip. Research new technologies to sail larger, faster vessels."
 msgstr ""
 
 msgid "Wetland"
@@ -8437,6 +8455,18 @@ msgstr ""
 
 msgctxt "fame_groups.challenge.name"
 msgid "Wool Clothes the Towns Ask for by Name"
+msgstr ""
+
+msgctxt "game_balance.foreign_trade.foreign_vessels.name"
+msgid "Cog"
+msgstr ""
+
+msgctxt "game_balance.foreign_trade.foreign_vessels.name"
+msgid "Galleon"
+msgstr ""
+
+msgctxt "game_balance.foreign_trade.foreign_vessels.name"
+msgid "Galley"
 msgstr ""
 
 msgctxt "groups.name"
@@ -16292,6 +16322,14 @@ msgid "Reduces the effect of distance from the city on the work cost of building
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Replaces the cog with the galleon in distant trade: 320 units per voyage and -15% voyage time."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Replaces the galley with the cog in distant trade: 180 units per voyage and -10% voyage time."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Reveals [ref:resources:whales] and [ref:resources:sperm_whales] and unlocks [ref:improvements:whaling_boats]."
 msgstr ""
 
@@ -16504,6 +16542,10 @@ msgid "[ref:improvements:fishing_boats|Fishing boats]: +25% production.\nScoutin
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "A bigger hold is of little use if the hull cannot stand the crossing or be worked by a small crew far from shore. Shipwrights stepped two or three masts with square courses and a lateen mizzen, braced the frames with transverse bulkheads, and raised a high stern over a deep waist so that the deck shipped less water. The ocean-going carracks and galleons that followed drew on the sewn-plank and bulkhead traditions of the Indian Ocean as much as on the framed hulls of the northern yards: a merchantman could now carry a city's trade across an ocean in one passage and bring it home dry."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "A bill let a merchant settle an account in a city he had never visited: the coin stayed at home and a scrap of paper crossed the road. Such letters of credit circulated in Song China and in the markets of the Islamic world long before European fairs entered them in their ledgers. An outpost beyond the Region was costly chiefly because it lay far away, and the distance could now be paid on paper instead of in coin."
 msgstr ""
 
@@ -16541,6 +16583,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "A firm bed of rubble carries the weight; fitted stones hold the surface together. When the rains come, loaded carts can still reach the city."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "A galley is long and light, built to be rowed along a coast; a merchant hull is deep and broad, framed to carry a full hold across open water without a bank of oars. The cog took a clinker-built hull of overlapping planks, a square of [ref:products:canvas|canvas] on its mast and a rudder on the sternpost, its high sides keeping a deck-load dry in a following sea. Deep merchant hulls answered the same need as the sewn-plank ships of the Indian Ocean, and the ropewalk let the yards rig them with cordage thick enough for a crossing. Bulk cargo over open water became a trade in its own right rather than a coastal errand."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -17380,6 +17426,10 @@ msgid "Navigation"
 msgstr ""
 
 msgctxt "technologies.name"
+msgid "Ocean Galleons"
+msgstr ""
+
+msgctxt "technologies.name"
 msgid "Oil Making"
 msgstr ""
 
@@ -17501,6 +17551,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Scriptoriums"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Seagoing Hulls"
 msgstr ""
 
 msgctxt "technologies.name"
@@ -17644,7 +17698,15 @@ msgid "Automatically collects a poll tax from every citizen."
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
+msgid "Cog: 180 units per voyage, -10% voyage time"
+msgstr ""
+
+msgctxt "technologies.unlock_effects.name"
 msgid "Compass: -5% voyage storm chance"
+msgstr ""
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Galleon: 320 units per voyage, -15% voyage time"
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
