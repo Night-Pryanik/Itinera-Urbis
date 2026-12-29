@@ -16348,8 +16348,8 @@ msgid "Specialized farming: growing cash crops. Allows you to build [ref:improve
 msgstr "Специализированное земледелие: выращивание товарных культур. Позволяет строить [ref:improvements:plantation|плантации]."
 
 msgctxt "technologies.description"
-msgid "Tax income: +10%.\nInternal-market trade income: +10%.\nExternal-market trade income: +10%."
-msgstr "Налоговый доход: +10%.\nДоход от торговли на внутреннем рынке: +10%.\nДоход от торговли на внешнем рынке: +10%."
+msgid "Tax income: +10%.\nInternal-market trade income: +10%.\nExternal-market trade income: +10%.\nAdds one production slot to the [ref:buildings:market]."
+msgstr "Налоговый доход: +10%.\nДоход от торговли на внутреннем рынке: +10%.\nДоход от торговли на внешнем рынке: +10%.\nДобавляет один производственный слот [ref:buildings:market|рынку]."
 
 msgctxt "technologies.description"
 msgid "The knowledge that opens the way to markets beyond the known world."

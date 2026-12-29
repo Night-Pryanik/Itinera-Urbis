@@ -218,6 +218,13 @@
         "modifiers": [ { "target": "external_market_trade_income", "type": "percent", "value": 10 } ]
       },
       {
+        // Banks gather merchants and their clerks under one roof: every Market
+        // gains a second trader place beside the first — for the internal market,
+        // or for a voyage once Foreign Trade is known.
+        "tech_id": "banking",
+        "building_production_slots": { "market": 1 }
+      },
+      {
         // A bill settles an account at a distance, so the coin charge of an
         // outpost grows more slowly the farther it lies from the city. The flat
         // base fee stays in force: only the per-hex part is discounted.

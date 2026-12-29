@@ -1,4 +1,4 @@
-# Headless test of the Banking technology and its treasury bonuses:
+# Headless test of the Banking technology, its treasury bonuses and its extra Market slot:
 #   godot --headless --path . --script res://tests/test_banking.gd
 extends SceneTree
 
@@ -27,8 +27,9 @@ func _run() -> void:
     var description := str(banking.get("description", ""))
     check(description.contains("Tax income: +10%")
             and description.contains("Internal-market trade income: +10%")
-            and description.contains("External-market trade income: +10%"),
-            "the description must name all three 10% bonuses", state)
+            and description.contains("External-market trade income: +10%")
+            and description.contains("production slot"),
+            "the description must name all three 10% bonuses and the Market slot", state)
     var flavor := str(banking.get("flavor", "")).to_lower()
     check(flavor.contains("banking-like practices")
             and flavor.contains("ancient near east")
@@ -44,8 +45,13 @@ func _run() -> void:
 
     var modifier_values: Dictionary = {}
     var modifier_names: Dictionary = {}
+    var market_slot_grant := 0
     for modifier in gdata.modifiers.get("tech_modifiers", []):
         if str(modifier.get("tech_id", "")) != "banking":
+            continue
+        var grants: Dictionary = modifier.get("building_production_slots", {})
+        if not grants.is_empty():
+            market_slot_grant += int(grants.get("market", 0))
             continue
         check(str(modifier.get("icon", "")) == "money_bonus.png",
                 "each Banking effect must use the money bonus icon", state)
@@ -65,6 +71,8 @@ func _run() -> void:
             and modifier_names.has("Internal-market trade income: +10%")
             and modifier_names.has("External-market trade income: +10%"),
             "all three effects must be named in the technology effects", state)
+    check(market_slot_grant == 1,
+            "Banking must grant one extra production slot to the Market", state)
 
     city.total_population = 10
     city.tax_collector_share = 0.0
@@ -82,7 +90,11 @@ func _run() -> void:
             city.get_trade_sell_price_multiplier("silver_jewelry")
 
     check(not city.is_tech_unlocked("banking"), "a new city must not start with Banking", state)
+    check(city.get_production_slot_count("market") == 1,
+            "the Market starts with one trader place", state)
     city.unlocked_technologies.append("banking")
+    check(city.get_production_slot_count("market") == 2,
+            "Banking must give the Market a second trader place", state)
 
     var expected_tax: int = int(round(float(tax_without_banking) * 1.1))
     check(city.get_tax_income_per_tick() == expected_tax,
@@ -119,11 +131,18 @@ func _run() -> void:
 
     var banking_effect_count := 0
     var banking_effect_names: Dictionary = {}
+    var banking_slot_effects := 0
     for effect in city.get_city_effects():
         if str(effect.get("source", "")) != city.get_tech_name("banking"):
             continue
+        if str(effect.get("icon", "")) == "production_slot.png":
+            banking_slot_effects += 1
+            check(str(effect.get("name", "")).contains("Market")
+                    and str(effect.get("name", "")).contains("+1 production slot"),
+                    "the slot effect must name the Market and its bonus", state)
+            continue
         check(str(effect.get("icon", "")) == "money_bonus.png",
-                "each researched Banking effect must use the money bonus icon", state)
+                "each researched Banking money effect must use the money bonus icon", state)
         banking_effect_count += 1
         banking_effect_names[str(effect.get("name", ""))] = true
     check(banking_effect_count == 3
@@ -131,6 +150,8 @@ func _run() -> void:
             and banking_effect_names.has("Internal-market trade income: +10%")
             and banking_effect_names.has("External-market trade income: +10%"),
             "the city effects must show all three researched Banking bonuses", state)
+    check(banking_slot_effects == 1,
+            "the city effects must show Banking's extra Market slot", state)
 
     _test_external_sale(city, gdata, state)
 
