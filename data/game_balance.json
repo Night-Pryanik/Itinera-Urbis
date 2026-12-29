@@ -342,7 +342,7 @@
       // foreign_base_incident_chance — the chance that one storm roll catches the vessel
       // in bad weather (see foreign_incident_rolls). A storm only delays the voyage by a
       // repair stop; the cargo always arrives.
-      "foreign_base_incident_chance": 0.2,
+      "foreign_base_incident_chance": 0.35,
 
       // foreign_incident_rolls — the storm rolls of one voyage, spread evenly over the
       // sailing. Technologies that warn of the weather early can cut this count.

@@ -509,7 +509,7 @@ func _voyage_effects() -> Dictionary:
 # The chance that one storm roll of a voyage catches the vessel under the given effects:
 # the balance base chance less the absolute reduction, clamped to a probability.
 func _effective_incident_chance(effects: Dictionary) -> float:
-    var base := float(_game_data().game_balance.get("foreign_base_incident_chance", 0.2))
+    var base := float(_game_data().game_balance.get("foreign_base_incident_chance", 0.35))
     var reduction := clampf(float(effects.get("voyage_incident_reduction", 0.0)), 0.0, 1.0)
     return clampf(base - reduction, 0.0, 1.0)
 

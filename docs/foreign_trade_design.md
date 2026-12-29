@@ -69,7 +69,7 @@ because no town produces it.
 - The base capacity of the first vessel (galley) is about 100 units per direction per voyage.
   Technologies increase it.
 - Storms delay a voyage, several times over: the sailing is watched by a few rolls (4 by
-  default), each with a base chance of about 20% to catch the vessel in bad weather. A hit
+  default), each with a base chance of about 35% to catch the vessel in bad weather. A hit
   stops her under repair for a share of the sailing time — the progress stands still while
   the repair runs out, then she sails on; a hit on the last roll is repaired in the partner's
   port before the deal settles. The cargo and the deal are never lost: storms cost time only.

@@ -39,7 +39,7 @@
   //                       city consumption gives no bonus at all.
   //   voyage_incident_reduction — an absolute reduction of the per-roll storm
   //                       chance of a foreign voyage while the resource is supplied
-  //                       (0.05 lowers a 0.20 base chance to 0.15; fewer rolls of the
+  //                       (0.05 lowers a 0.35 base chance to 0.30; fewer rolls of the
   //                       voyage then end with the vessel stopped under repair). It is
   //                       a voyage effect, not a production multiplier, so an entry may
   //                       carry it with production_bonus 0 (copper sheets on hulls).
