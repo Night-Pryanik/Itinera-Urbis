@@ -39,7 +39,7 @@ func _initialize() -> void:
     city = get_root().get_node("CityData")
     gdata.load_all_data()
     balance = gdata.game_balance
-    balance["foreign_base_loss_chance"] = 0.0
+    balance["foreign_base_incident_chance"] = 0.0
     city.world_seed = 777
     city.treasury = 1000000
     city.city_storage.clear()

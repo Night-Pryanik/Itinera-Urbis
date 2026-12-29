@@ -356,9 +356,9 @@
       "science_cost": 5.0,
       "icon": "astronomy.png",
       "prerequisites": [ [ "mathematics", "precision_instruments" ] ],
-      "description": "The reading of the sky: the fixed points by which the traveller names the distant road and the husbandman counts the seasons.\nForeign voyages ([ref:technologies:long_distance_trade|Foreign Trade]) lose fewer cargoes and sail faster under a star-wise course: -5% voyage loss chance, -5% voyage time.",
+      "description": "The reading of the sky: the fixed points by which the traveller names the distant road and the husbandman counts the seasons.\nForeign voyages ([ref:technologies:long_distance_trade|Foreign Trade]) are caught by storms less often and sail faster under a star-wise course: -5% voyage storm chance, -5% voyage time.",
       "flavor": "The ploughman reads the seasons and the sailor reads the swell, but the traveller beyond both needs a sky that does not change. Star paths were measured in the camps of the steppe, on the reefs of the Pacific, in the caravans of the desert and in the observatories of Serica and Alexandria; the same fixed points led a caravan across the sand and a hull across dark water. With the astrolabe at his belt the scholar could teach the angle of a star to an apprentice and give the distant road a name.",
-      "unlock_effects": [ { "icon": "astronomy.png", "name": "Astronomy: -5% voyage loss chance, -5% voyage time" } ]
+      "unlock_effects": [ { "icon": "astronomy.png", "name": "Astronomy: -5% voyage storm chance, -5% voyage time" } ]
     },
     {
       // The second stage of trade: partners that are not towns on the map at all.

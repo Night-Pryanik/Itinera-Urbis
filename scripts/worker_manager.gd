@@ -251,8 +251,8 @@ func _aggregate_production_bonus(cons_list: Array) -> float:
             single_sum += b
     return group_sum + single_sum
 
-# The voyage effects (voyage_loss_reduction / voyage_time_reduction) of the currently
-# supplied professions: { "voyage_loss_reduction": float, "voyage_time_reduction": float }.
+# The voyage effects (voyage_incident_reduction / voyage_time_reduction) of the currently
+# supplied professions: { "voyage_incident_reduction": float, "voyage_time_reduction": float }.
 # An entry counts when a working consumer of its profession holds a full pack of the
 # resource and the Trade toggle allows the write-off — the same supply condition as a
 # production bonus, but independent of production_bonus: copper sheets, for instance,
@@ -260,7 +260,7 @@ func _aggregate_production_bonus(cons_list: Array) -> float:
 # active reduction of each kind wins, so several supplied copies of one profession
 # do not stack a voyage bonus the way separate production bonuses add up.
 func get_voyage_effects() -> Dictionary:
-    var result := {"voyage_loss_reduction": 0.0, "voyage_time_reduction": 0.0}
+    var result := {"voyage_incident_reduction": 0.0, "voyage_time_reduction": 0.0}
     var profession_counts := _merge_profession_counts(
             count_workers_by_profession(), CityData.get_townsfolk_professions_count())
     var working_buildings: Dictionary = CityData.get_working_buildings_count()
@@ -280,16 +280,16 @@ func get_voyage_effects() -> Dictionary:
 
 
 func _accumulate_voyage_effects(result: Dictionary, entry: Dictionary) -> void:
-    var loss := float(entry.get("voyage_loss_reduction", 0.0))
+    var incident := float(entry.get("voyage_incident_reduction", 0.0))
     var time_reduction := float(entry.get("voyage_time_reduction", 0.0))
-    if loss <= 0.0 and time_reduction <= 0.0:
+    if incident <= 0.0 and time_reduction <= 0.0:
         return
     if not CityData.is_market_consumption_enabled(_entry_display_key(entry)):
         return
     var amt := int(entry.get("amount", 0))
     if amt <= 0 or not _can_consume_full(entry, amt):
         return
-    result["voyage_loss_reduction"] = maxf(float(result["voyage_loss_reduction"]), loss)
+    result["voyage_incident_reduction"] = maxf(float(result["voyage_incident_reduction"]), incident)
     result["voyage_time_reduction"] = maxf(float(result["voyage_time_reduction"]), time_reduction)
 
 # True when a group entry carries per-member interval/bonus overrides ("members") and

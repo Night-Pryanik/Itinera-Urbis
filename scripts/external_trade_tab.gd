@@ -1319,13 +1319,21 @@ func _route_status_text(deal: Dictionary) -> String:
     if str(deal.get("state", "")) == "sailing":
         var remaining := maxi(0, ceili(float(deal.get("remaining", 0.0))))
         var time_left := tr("%d sec") % remaining
-        if bool(deal.get("recalled", false)):
-            return tr("Recalled: returning home, %s left") % time_left
-        if bool(deal.get("retiring", false)):
-            return tr("The trader has left: the route closes after the voyage")
-        if str(deal.get("phase", "")) == "homeward":
-            return tr("Homeward, %s left") % time_left
-        return tr("To partner, %s left") % time_left
+        var text := ""
+        if bool(deal.get("repairing", false)):
+            text = tr("Storm damage: under repair, %s left") % time_left
+        elif bool(deal.get("recalled", false)):
+            text = tr("Recalled: returning home, %s left") % time_left
+        elif bool(deal.get("retiring", false)):
+            text = tr("The trader has left: the route closes after the voyage")
+        elif str(deal.get("phase", "")) == "homeward":
+            text = tr("Homeward, %s left") % time_left
+        else:
+            text = tr("To partner, %s left") % time_left
+        var hits := int(deal.get("incident_hits", 0))
+        if hits > 0 and not bool(deal.get("repairing", false)):
+            text += tr(" (storms survived: %d)") % hits
+        return text
     return tr("Ready to sail")
 
 

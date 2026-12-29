@@ -246,22 +246,22 @@
         // are separate factors of a safe crossing, so they stack.
         "tech_id": "astronomy",
         "icon": "astronomy.png",
-        "name": "Astronomy: -5% voyage loss chance, -5% voyage time",
+        "name": "Astronomy: -5% voyage storm chance, -5% voyage time",
         "modifiers": [
-          { "target": "voyage_loss_reduction", "type": "percent", "value": 5 },
+          { "target": "voyage_incident_reduction", "type": "percent", "value": 5 },
           { "target": "voyage_time_reduction", "type": "percent", "value": 5 }
         ]
       },
       {
         // The compass held to a bearing: through fog and night the needle keeps
-        // the course, so a crossing under foreign sails loses fewer cargoes to
-        // the dark and the storm. Percentage points added on top of the other
-        // voyage reductions (CityData.get_voyage_effects).
+        // the course, so a crossing under foreign sails is caught by storms less
+        // often. Percentage points added on top of the other voyage reductions
+        // (CityData.get_voyage_effects).
         "tech_id": "compass",
         "icon": "compass.png",
-        "name": "Compass: -5% voyage loss chance",
+        "name": "Compass: -5% voyage storm chance",
         "modifiers": [
-          { "target": "voyage_loss_reduction", "type": "percent", "value": 5 }
+          { "target": "voyage_incident_reduction", "type": "percent", "value": 5 }
         ]
       },
       {

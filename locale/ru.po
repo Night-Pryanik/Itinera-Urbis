@@ -138,6 +138,9 @@ msgstr " (фактория вне Региона, снабжается море�
 msgid " (replaced: %s)"
 msgstr " (заменён: %s)"
 
+msgid " (storms survived: %d)"
+msgstr " (пережито штормов: %d)"
+
 msgid " (trade unavailable: no road or sea harbor route to the town)"
 msgstr " (торговля недоступна: нет дороги или морского пути через пристани к городку)"
 
@@ -453,8 +456,8 @@ msgstr ", технологии ×%.2f"
 msgid "-%d%% production"
 msgstr "-%d%% производства"
 
-msgid "-%d%% voyage loss chance"
-msgstr "-%d%% к шансу гибели рейса"
+msgid "-%d%% voyage storm chance"
+msgstr "-%d%% к шансу шторма в рейсе"
 
 msgid "-%d%% voyage time"
 msgstr "-%d%% ко времени рейса"
@@ -3255,6 +3258,9 @@ msgstr "Склад"
 msgid "Storage:"
 msgstr "Склад:"
 
+msgid "Storm damage: under repair, %s left"
+msgstr "Штормовые повреждения: ремонт, осталось %s"
+
 msgid "Students"
 msgstr "Обучающихся"
 
@@ -3651,14 +3657,11 @@ msgstr "Последний маршрут торговца ещё в море: �
 msgid "The vessel from %s is back: sold for %d coins, bought for %d coins."
 msgstr "Судно из %s вернулось: продано на %d монет, куплено на %d монет."
 
-msgid "The vessel from %s was lost at sea on the way home: the bought goods are gone. Sold for %d coins, bought for %d coins."
-msgstr "Судно из %s пропало в море на обратном пути: закупленные товары потеряны. Продано на %d монет, куплено на %d монет."
+msgid "The vessel from %s was delayed by storms under repair (stops: %d); the cargo arrived whole. Sold for %d coins, bought for %d coins."
+msgstr "Судно из %s задержалось из-за штормов на ремонте (остановок: %d); груз прибыл целиком. Продано на %d монет, куплено на %d монет."
 
 msgid "The vessel is already returning home: the route is cancelled when it arrives."
 msgstr "Судно уже возвращается домой: маршрут будет отменён по прибытии."
-
-msgid "The vessel to %s was lost at sea: its cargo is gone."
-msgstr "Судно к %s пропало в море: груз потерян."
 
 msgid "The widest coastal strip, in hexes."
 msgstr "Самая широкая полоса берега, в гексах."
@@ -8921,16 +8924,16 @@ msgid "Assaying: +50% to the mint worker's output"
 msgstr "Пробирное дело: +50% к продукции монетчика"
 
 msgctxt "modifiers.tech_modifiers.name"
-msgid "Astronomy: -5% voyage loss chance, -5% voyage time"
-msgstr "Астрономия: -5% к шансу гибели рейса, -5% ко времени рейса"
+msgid "Astronomy: -5% voyage storm chance, -5% voyage time"
+msgstr "Астрономия: -5% к шансу шторма в рейсе, -5% ко времени рейса"
 
 msgctxt "modifiers.tech_modifiers.name"
 msgid "Blacksmith and jeweler: +10% production"
 msgstr "Кузнец и ювелир: +10% к производству"
 
 msgctxt "modifiers.tech_modifiers.name"
-msgid "Compass: -5% voyage loss chance"
-msgstr "Компас: -5% к шансу гибели рейса"
+msgid "Compass: -5% voyage storm chance"
+msgstr "Компас: -5% к шансу шторма в рейсе"
 
 msgctxt "modifiers.tech_modifiers.name"
 msgid "Construction: -10% labor cost"
@@ -16349,8 +16352,8 @@ msgid "The master of the [ref:buildings:mint] now tests the metal as well as str
 msgstr "Мастер [ref:buildings:mint|монетного двора] теперь не только чеканит, но и испытывает металл: +50% к сеньоражу монет.\nРасходует точные инструменты."
 
 msgctxt "technologies.description"
-msgid "The reading of the sky: the fixed points by which the traveller names the distant road and the husbandman counts the seasons.\nForeign voyages ([ref:technologies:long_distance_trade|Foreign Trade]) lose fewer cargoes and sail faster under a star-wise course: -5% voyage loss chance, -5% voyage time."
-msgstr "Чтение неба: неподвижные точки, по которым путешественник называет дальнюю дорогу, а земледелец считает времена года.\nДальние рейсы ([ref:technologies:long_distance_trade|Заграничная торговля]) теряют меньше грузов и ходят быстрее по звёздному курсу: -5% к шансу гибели рейса, -5% ко времени рейса."
+msgid "The reading of the sky: the fixed points by which the traveller names the distant road and the husbandman counts the seasons.\nForeign voyages ([ref:technologies:long_distance_trade|Foreign Trade]) are caught by storms less often and sail faster under a star-wise course: -5% voyage storm chance, -5% voyage time."
+msgstr "Чтение неба: неподвижные точки, по которым путешественник называет дальнюю дорогу, а земледелец считает времена года.\nДальние рейсы ([ref:technologies:long_distance_trade|Заграничная торговля]) реже попадают в шторм и ходят быстрее по звёздному курсу: -5% к шансу шторма в рейсе, -5% ко времени рейса."
 
 msgctxt "technologies.description"
 msgid "The science of epidemics shows that contagion thickens in the crowd; by order of the city its people keep their distance, and the excess health drain of crowding is cut by 30%: a large city keeps the health dynamics of a smaller one."
@@ -16533,8 +16536,8 @@ msgid "Unlocks washing [ref:products:platinum_grains|platinum grains] with a [re
 msgstr "Открывает промывку [ref:products:platinum_grains|платиновых зёрен] [ref:improvements:mine|шахтой] на [ref:resources:platinum_placer|платиновых россыпях] и спекание [ref:products:platinum_jewelry|платиновых украшений] в [ref:buildings:jeweler_house|доме ювелира] с использованием [ref:products:gold|золота], золото-медного сплава или [ref:products:copper|меди] в качестве связки."
 
 msgctxt "technologies.description"
-msgid "[ref:improvements:fishing_boats|Fishing boats]: +25% production.\nScouting: up to 7 tiles per area, up to 2 simultaneous expeditions, -30% distance surcharge on scouting cost, and +25% maximum map scroll distance from the city.\nAllows sea trade with coastal towns through [ref:improvements:harbor|harbors] without a road.\nForeign voyages ([ref:technologies:long_distance_trade|Foreign Trade]) lose fewer cargoes under a compass course: -5% voyage loss chance."
-msgstr "[ref:improvements:fishing_boats|Рыбацкие лодки]: +25% к производству.\nРазведка: до 7 тайлов на область, до 2 одновременных экспедиций, -30% к доплате за дальность разведки и +25% к максимальной дистанции прокрутки карты от города.\nПозволяет морскую торговлю с прибрежными городами через [ref:improvements:harbor|гавани] без дороги.\nДальние рейсы ([ref:technologies:long_distance_trade|Заграничная торговля]) теряют меньше грузов по компасному курсу: -5% к шансу гибели рейса."
+msgid "[ref:improvements:fishing_boats|Fishing boats]: +25% production.\nScouting: up to 7 tiles per area, up to 2 simultaneous expeditions, -30% distance surcharge on scouting cost, and +25% maximum map scroll distance from the city.\nAllows sea trade with coastal towns through [ref:improvements:harbor|harbors] without a road.\nForeign voyages ([ref:technologies:long_distance_trade|Foreign Trade]) are caught by storms less often under a compass course: -5% voyage storm chance."
+msgstr "[ref:improvements:fishing_boats|Рыбацкие лодки]: +25% к производству.\nРазведка: до 7 тайлов на область, до 2 одновременных экспедиций, -30% к доплате за дальность разведки и +25% к максимальной дистанции прокрутки карты от города.\nПозволяет морскую торговлю с прибрежными городами через [ref:improvements:harbor|гавани] без дороги.\nДальние рейсы ([ref:technologies:long_distance_trade|Заграничная торговля]) реже попадают в шторм по компасному курсу: -5% к шансу шторма в рейсе."
 
 msgctxt "technologies.flavor"
 msgid "A bigger hold is of little use if the hull cannot stand the crossing or be worked by a small crew far from shore. Shipwrights stepped two or three masts with square courses and a lateen mizzen, braced the frames with transverse bulkheads, and raised a high stern over a deep waist so that the deck shipped less water. The ocean-going carracks and galleons that followed drew on the sewn-plank and bulkhead traditions of the Indian Ocean as much as on the framed hulls of the northern yards: a merchantman could now carry a city's trade across an ocean in one passage and bring it home dry."
@@ -17685,8 +17688,8 @@ msgid "Assaying: +50% to the Mint's seigniorage"
 msgstr "Пробирное дело: +50% к сеньоражу монетного двора"
 
 msgctxt "technologies.unlock_effects.name"
-msgid "Astronomy: -5% voyage loss chance, -5% voyage time"
-msgstr "Астрономия: -5% к шансу гибели рейса, -5% ко времени рейса"
+msgid "Astronomy: -5% voyage storm chance, -5% voyage time"
+msgstr "Астрономия: -5% к шансу шторма в рейсе, -5% ко времени рейса"
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Automatically collects a poll tax from every citizen."
@@ -17695,6 +17698,10 @@ msgstr "С каждого жителя автоматически взимает
 msgctxt "technologies.unlock_effects.name"
 msgid "Cog: 180 units per voyage, -10% voyage time"
 msgstr "Когг: 180 ед. груза за рейс, -10% ко времени рейса"
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Compass: -5% voyage storm chance"
+msgstr "Компас: -5% к шансу шторма в рейсе"
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Galleon: 320 units per voyage, -15% voyage time"

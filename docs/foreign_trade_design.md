@@ -68,19 +68,24 @@ because no town produces it.
   settled as usual.
 - The cargo capacity of each direction of a voyage comes from the current vessel (see "Vessels");
   the first vessel (galley) carries 100 units per direction per voyage.
-- A voyage can be lost with a base chance of about 20%. Technologies reduce the chance. The loss
-  happens on the return leg, after the deal at the partner: the sale is paid and the purchase is
-  spent, but the bought goods never reach the city. The route continues on its own, and the next
-  voyage starts at once.
+- Storms delay a voyage, several times over: the sailing is watched by a few rolls (4 by
+  default), each with a base chance of about 35% to catch the vessel in bad weather. A hit
+  stops her under repair for a share of the sailing time — the progress stands still while
+  the repair runs out, then she sails on; a hit on the last roll is repaired in the partner's
+  port before the deal settles. The cargo and the deal are never lost: storms cost time only.
+  Technologies reduce the chance per roll, and forecasts that warn of the weather early can
+  cut the number of rolls themselves. The route continues on its own, and the next voyage
+  starts at once.
 - Occupational consumption can carry voyage effects beside the production bonus:
-  `voyage_loss_reduction` (an absolute cut of the loss chance) and
+  `voyage_incident_reduction` (an absolute cut of the per-roll storm chance) and
   `voyage_time_reduction` (a fraction cut of the duration). While a boatyard's
   boatbuilder is supplied with copper sheets, voyages are safer and faster; the
   sheets give the yard no production bonus. Both effects are fixed at the departure
   for the voyage that sails. Technology knowledge adds on top of the supply
   effects: Astronomy's star-wise course cuts both, and the Compass's steady
-  bearing cuts the loss chance further (the voyage targets in
-  `data/modifiers.json`).
+  bearing cuts the storm chance further (the voyage targets in
+  `data/modifiers.json`); the voyage targets also carry the storm-roll
+  reduction, a plain count of rolls.
 - No voyage gives a bonus beyond the normal sale and purchase revenue.
 
 ## Vessels
@@ -140,7 +145,7 @@ the save format.
   Whether that is acceptable is to be decided once the real numbers of a map are known.
 - Partner names come from the city names pool, so they can repeat the names of other settlements on other maps.
 
-- Values of the technologies: voyage time, capacity, loss chance, price effects.
+- Values of the technologies: voyage time, capacity, storm chance and roll count, price effects.
 - Balance of the 2× price against the existing trade bonuses (for example the Foreign Trade specialisation, +10% sale price).
 - The product-scoped part of the `trade_buy_price` bonus is not applied to purchases from partners (nor to the towns' sale column yet).
 
@@ -157,15 +162,17 @@ What is in the game now, and where it lives.
   game: their unique goods, names and voyage times. The count is chosen in the new-game menu
   (`CityData.world_partner_count`, scripts/main_menu.gd).
 - **Routes and voyages.** scripts/foreign_trade_manager.gd keeps the routes, settles the voyages on
-  arrival, rolls the loss of a voyage from the world seed (with the chance fixed at the
-  departure, after `CityData.get_voyage_effects`), and keeps the reputation. It emits
+  arrival, rolls the storms of a voyage from the world seed (the rolls, the chance and the
+  counts are fixed at the departure, after `CityData.get_voyage_effects`; a hit stops the
+  vessel under repair while the repair time runs out, the sailing progress standing still),
+  and keeps the reputation. It emits
   `voyage_settled` with the report of an arrival. It is held by the map state (scripts/main_map/state.gd),
   advanced every frame (scripts/main_map.gd) and saved with the game (scripts/SaveManager.gd).
   The halves of a voyage are `PHASE_OUTBOUND` / `PHASE_HOMEWARD` of the route view; a recall in
   the first half sets `recalled` / `turned_back`, shortens `duration` to twice the elapsed time
   and skips the trade on arrival; a recall in the second half only sets `recalled` / `retiring`.
-  A lost voyage still settles the sale and the purchase, but the bought goods are not put into
-  the warehouse.
+  Storms never lose cargo: the sale and the purchase always settle and the bought goods
+  always reach the warehouse; a storm only costs the repair time.
 - **Slots.** `CityData.foreign_trade_slots` counts the staffed markets that run the recipe, one slot
   each. A route over the limit is retired: the voyage at sea completes, then the route is removed.
   A route that is leaving keeps its position until it has arrived, so the next route of the trader
@@ -187,9 +194,9 @@ What is in the game now, and where it lives.
   section the window was opened from, and closing the window (or confirming the departure) brings
   the city back through `open_city_trade` on the Trade tab, "Distant trade partners" section.
 - **Tests.** tests/test_foreign_partners.gd (generation, the pools of the era, the names),
-  tests/test_foreign_trade.gd (refusals, prices, loss, reputation, slots, reports, save round trip,
-  recalls in port, in the first half and in the second half, the loss of a recalled vessel and the
-  purchase lost on the way home),
+  tests/test_foreign_trade.gd (refusals, prices, storm delays, reputation, slots, reports, save
+  round trip, recalls in port, in the first half and in the second half, the storm-delayed
+  turned-back vessel and the storm-delayed purchase),
   tests/test_foreign_routes_ui.gd (the rows of the voyages in the live section, the cargo line,
   the route capacity, the shared route-plan window, the language, the return to the city interface
   after the departure and after closing the window, the recall action and the status of the
@@ -204,5 +211,5 @@ What is in the game now, and where it lives.
 
 - The interface of the form is only partly checked: the rows and the language are tested
   (test_foreign_routes_ui), the form's controls are checked by hand in the game.
-- The numbers (capacity, voyage time, loss chance, the 2% per reputation level and its cap of 50%)
+- The numbers (capacity, voyage time, storm chance, the 2% per reputation level and its cap of 50%)
   are the first proposal and are to be tuned with the real game.

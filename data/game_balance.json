@@ -345,8 +345,18 @@
         { "id": "galleon", "name": "Galleon", "tech": "ocean_galleons", "capacity": 320, "time_factor": 0.85 }
       ],
 
-      // foreign_base_loss_chance — the chance that a voyage is lost; only its cargo is lost.
-      "foreign_base_loss_chance": 0.2,
+      // foreign_base_incident_chance — the chance that one storm roll catches the vessel
+      // in bad weather (see foreign_incident_rolls). A storm only delays the voyage by a
+      // repair stop; the cargo always arrives.
+      "foreign_base_incident_chance": 0.35,
+
+      // foreign_incident_rolls — the storm rolls of one voyage, spread evenly over the
+      // sailing. Technologies that warn of the weather early can cut this count.
+      "foreign_incident_rolls": 4,
+
+      // foreign_repair_stop_fraction — how long one storm repair stops the vessel, as a
+      // share of the sailing duration.
+      "foreign_repair_stop_fraction": 0.15,
 
       // foreign_reputation_units_per_level — the units of goods traded with partners (sold to
       //                          them and bought from them alike) for one level of reputation.

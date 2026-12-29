@@ -685,17 +685,13 @@ func _on_foreign_voyage_settled(report: Dictionary) -> void:
     var partner_name := str(report.get("partner_name", ""))
     var revenue := int(report.get("revenue", 0))
     var cost := int(report.get("cost", 0))
-    if bool(report.get("lost", false)):
-        # A voyage lost on the way home has already traded at the partner: the sale is paid, the
-        # purchase is spent, and only the bought goods are gone. A vessel lost after a recall in
-        # the first half never traded, so there is nothing to account for.
-        if revenue > 0 or cost > 0:
-            var lost_text := tr("The vessel from %s was lost at sea on the way home: the bought goods are gone. Sold for %d coins, bought for %d coins.")
-            hud.show_message(lost_text % [partner_name, revenue, cost],
-                    GameData.HUD_MESSAGE_IMPORTANT)
-        else:
-            hud.show_message(tr("The vessel to %s was lost at sea: its cargo is gone.") % partner_name,
-                    GameData.HUD_MESSAGE_IMPORTANT)
+    var incident_hits := int(report.get("incident_hits", 0))
+    if incident_hits > 0:
+        # Storms only delayed the vessel under repair: the deal was made at the partner and
+        # the bought goods arrived whole.
+        var storm_text := tr("The vessel from %s was delayed by storms under repair (stops: %d); the cargo arrived whole. Sold for %d coins, bought for %d coins.")
+        hud.show_message(storm_text % [partner_name, incident_hits, revenue, cost],
+                GameData.HUD_MESSAGE_IMPORTANT)
         return
     var text := tr("The vessel from %s is back: sold for %d coins, bought for %d coins.")
     hud.show_message(text % [partner_name, revenue, cost])
