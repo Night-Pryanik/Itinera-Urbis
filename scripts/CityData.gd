@@ -4542,21 +4542,38 @@ func get_foreign_carrier(mode: String = "sea") -> Dictionary:
         return baseline
     return current
 
+
+# The cargo capacity of the carrier of one mode per direction of a voyage: the carrier's
+# capacity raised by the voyage capacity bonus of the city (CityData.get_voyage_effects,
+# target voyage_capacity_bonus; a land carrier's share of it comes from Rolling Mill).
+func get_foreign_carrier_capacity(mode: String = "sea") -> int:
+    var capacity := maxi(1, int(get_foreign_carrier(mode).get("capacity", 100)))
+    var bonus := maxf(0.0, float(get_voyage_effects(mode).get("voyage_capacity_bonus", 0.0)))
+    return maxi(1, int(floor(float(capacity) * (1.0 + bonus))))
+
+
 # The voyage effects of the city for one transport mode: { "voyage_incident_reduction":
-# float, "voyage_time_reduction": float, "voyage_incident_rolls_reduction": float }.
-# Two sources add up, because they are independent factors of a crossing:
+# float, "voyage_time_reduction": float, "voyage_incident_rolls_reduction": float,
+# "voyage_capacity_bonus": float }.
+# Three sources add up, because they are independent factors of a crossing:
 #   * the supplied professions (WorkerManager.get_voyage_effects(mode)) — within the
 #     supply the strongest active reduction wins;
 #   * the unlocked technologies carrying the voyage targets of this mode in
-#     data/modifiers.json (Astronomy's star-wise course) — every such
-#     technology adds its percentage points for the incident chance and the
-#     time, while the storm-roll reduction is a plain count of rolls.
-# Without a map there is no WorkerManager, so only the technology part can
-# be present. The sums are not clamped here: ForeignTradeManager clamps the
-# incident chance, the roll count and the duration when it fixes a voyage.
+#     data/modifiers.json (Astronomy's star-wise course, Rolling Mill's rolled iron) —
+#     every such technology adds its percentage points for the incident chance, the
+#     time and the cargo capacity, while the storm-roll reduction is a plain count of
+#     rolls;
+#   * the best road level the city has reached for a LAND voyage (data/roads.json,
+#     the fields voyage_time_reduction / voyage_incident_reduction of
+#     GameData.get_max_unlocked_road_level()): the land voyage is abstract, so the
+#     road does not have to be built to the city or to the edge of the map — the
+#     unlocked road level of the realm shortens the way and makes it safer.
+# Without a map there is no WorkerManager, so only the technology part can be present.
+# The sums are not clamped here: ForeignTradeManager clamps the incident chance, the
+# roll count and the duration when it fixes a voyage.
 func get_voyage_effects(mode: String = "sea") -> Dictionary:
     var result := {"voyage_incident_reduction": 0.0, "voyage_time_reduction": 0.0,
-            "voyage_incident_rolls_reduction": 0.0}
+            "voyage_incident_rolls_reduction": 0.0, "voyage_capacity_bonus": 0.0}
     var wm = _get_worker_manager()
     if wm != null and wm.has_method("get_voyage_effects"):
         var supplied: Dictionary = wm.get_voyage_effects(mode)
@@ -4570,12 +4587,19 @@ func get_voyage_effects(mode: String = "sea") -> Dictionary:
             if str(mod.get("mode", "sea")) != mode:
                 continue
             var target := str(mod.get("target", ""))
-            if target == "voyage_incident_reduction" or target == "voyage_time_reduction":
+            if target == "voyage_incident_reduction" or target == "voyage_time_reduction" \
+                    or target == "voyage_capacity_bonus":
                 result[target] = float(result[target]) + float(mod.get("value", 0)) / 100.0
             elif target == "voyage_incident_rolls":
                 result["voyage_incident_rolls_reduction"] = \
                         float(result["voyage_incident_rolls_reduction"]) \
                         + float(mod.get("value", 0))
+    if mode == ForeignPartnerManager.MODE_LAND:
+        var road: Dictionary = GameData.get_road_by_level(GameData.get_max_unlocked_road_level())
+        result["voyage_time_reduction"] = float(result["voyage_time_reduction"]) \
+                + float(road.get("voyage_time_reduction", 0.0))
+        result["voyage_incident_reduction"] = float(result["voyage_incident_reduction"]) \
+                + float(road.get("voyage_incident_reduction", 0.0))
     return result
 
 

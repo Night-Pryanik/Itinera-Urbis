@@ -20,6 +20,13 @@
   //                waits on the route and is delivered later (see
   //                scripts/delivery_manager.gd). Nothing is lost.
   //
+  // A level also carries the effect of a good road on the LAND voyages of the
+  // distant trade (CityData.get_voyage_effects("land")): the caravan leaves the
+  // city by the best road level the city has UNLOCKED (GameData.
+  // get_max_unlocked_road_level) — the land voyage is abstract, so the road does
+  // not have to be built to the city or to the edge of the map. The effects are
+  // fixed at the departure, like every other voyage effect.
+  //
   // Entry fields:
   //   id          — string identifier (snake_case), as for all entities;
   //   level       — ordinal level number, 1-based. The levels go consecutively,
@@ -39,6 +46,11 @@
   //                 level is available from the start of the game. Checked by
   //                 data_validator.gd (a reference to a non-existent technology
   //                 is a data error);
+  //   voyage_time_reduction     — the share (0..1) by which a land voyage is
+  //                 shortened along this road level;
+  //   voyage_incident_reduction — the absolute cut of the per-roll incident
+  //                 chance of a land voyage (the same units as the voyage targets
+  //                 of data/modifiers.json). A trail gives nothing;
   //   color       — RGB 0..255, the colour of the segment on the map
   //                 (map_renderer);
   //   width       — thickness of the segment line on the map, in pixels.
@@ -59,6 +71,8 @@
       "work_cost": 5,
       "max_speed": 10,
       "unlock_tech": null,
+      "voyage_time_reduction": 0.0,
+      "voyage_incident_reduction": 0.0,
       "color": [ 140, 110, 70 ],
       "width": 5
     },
@@ -70,6 +84,8 @@
       "work_cost": 10,
       "max_speed": 30,
       "unlock_tech": "wheel",
+      "voyage_time_reduction": 0.04,
+      "voyage_incident_reduction": 0.02,
       "color": [ 120, 90, 55 ],
       "width": 8
     },
@@ -81,6 +97,8 @@
       "work_cost": 20,
       "max_speed": 50,
       "unlock_tech": "road_paving",
+      "voyage_time_reduction": 0.08,
+      "voyage_incident_reduction": 0.04,
       "color": [ 126, 122, 115 ],
       "width": 10
     },
@@ -92,8 +110,23 @@
       "work_cost": 35,
       "max_speed": 80,
       "unlock_tech": "road_administration",
+      "voyage_time_reduction": 0.12,
+      "voyage_incident_reduction": 0.06,
       "color": [ 156, 116, 69 ],
       "width": 13
+    },
+    {
+      "id": "post_roads",
+      "level": 5,
+      "name": "Post Roads",
+      "description": "A road kept in repair with relay stations: the fastest and safest way out of the city.",
+      "work_cost": 50,
+      "max_speed": 120,
+      "unlock_tech": "postal_service",
+      "voyage_time_reduction": 0.16,
+      "voyage_incident_reduction": 0.08,
+      "color": [ 176, 166, 148 ],
+      "width": 16
     }
   ]
 }

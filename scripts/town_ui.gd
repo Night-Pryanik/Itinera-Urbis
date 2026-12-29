@@ -608,6 +608,8 @@ func _update_foreign_route_plan_panel() -> void:
 
 func _foreign_route_capacity() -> int:
     var mode := str(_foreign_partner.get("mode", "sea"))
+    if CityData.has_method("get_foreign_carrier_capacity"):
+        return maxi(0, int(CityData.get_foreign_carrier_capacity(mode)))
     return maxi(0, int(CityData.get_foreign_carrier(mode).get("capacity", 100)))
 
 

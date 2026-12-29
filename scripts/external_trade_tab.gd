@@ -325,7 +325,8 @@ func _update_route_capacity_label() -> void:
 
 
 # The label of the section names the carrier of each transport mode now and its cargo, one
-# line per mode; the tooltip gives the share of the partner's round trip each carrier takes.
+# line per mode; the tooltip gives the share of the partner's round trip each carrier takes
+# and, when the city has a road level above the trail, the voyage effect of that road.
 func _update_carrier_label() -> void:
     var lines: Array = []
     var tooltips: Array = []
@@ -334,10 +335,20 @@ func _update_carrier_label() -> void:
         if carrier.is_empty():
             continue
         var mode_name := tr("Sea") if mode == "sea" else tr("Land")
+        var capacity := int(CityData.get_foreign_carrier_capacity(mode)) \
+                if CityData.has_method("get_foreign_carrier_capacity") \
+                else maxi(0, int(carrier.get("capacity", 100)))
         lines.append(tr("%s: %s — %d units per voyage") % [mode_name,
-                str(carrier.get("name", "")), maxi(0, int(carrier.get("capacity", 100)))])
+                str(carrier.get("name", "")), maxi(0, capacity)])
         tooltips.append(tr("%s: voyage time %d%% of the partner's round trip") % [mode_name,
                 int(round(clampf(float(carrier.get("time_factor", 1.0)), 0.01, 10.0) * 100.0))])
+    var road_level := int(GameData.get_max_unlocked_road_level())
+    var road: Dictionary = GameData.get_road_by_level(road_level)
+    var road_time := float(road.get("voyage_time_reduction", 0.0))
+    var road_incident := float(road.get("voyage_incident_reduction", 0.0))
+    if road_level > 1 and (road_time > 0.0 or road_incident > 0.0):
+        tooltips.append(tr("Land roads (%s): -%d%% voyage time, -%.2f delay chance") % [
+                GameData.get_road_name(road_level), int(round(road_time * 100.0)), road_incident])
     tooltips.append(tr("Research new technologies to move larger, faster carriers."))
     carrier_label.text = "\n".join(PackedStringArray(lines))
     carrier_label.tooltip_text = "\n".join(PackedStringArray(tooltips))

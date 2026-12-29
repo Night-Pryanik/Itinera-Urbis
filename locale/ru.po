@@ -2055,6 +2055,9 @@ msgstr "Суша"
 msgid "Land around the city"
 msgstr "Земля вокруг города"
 
+msgid "Land roads (%s): -%d%% voyage time, -%.2f delay chance"
+msgstr "Дороги у города (%s): -%d%% времени рейса, -%.2f к шансу задержки"
+
 msgid "Language"
 msgstr "Язык"
 
@@ -2996,6 +2999,9 @@ msgstr "Дорога до города: не нужна"
 
 msgid "Road to town \"%s\""
 msgstr "Дорога до городка «%s»"
+
+msgid "Road voyage effect must be between 0 and 1"
+msgstr "Эффект дороги на рейс должен быть от 0 до 1"
 
 msgid "Road work cost cannot be negative"
 msgstr "Цена участка дороги не может быть отрицательной"
@@ -8498,6 +8504,10 @@ msgid "Galley"
 msgstr "Галера"
 
 msgctxt "game_balance.foreign_trade.foreign_carriers.name"
+msgid "Horse wagon train"
+msgstr "Конный обоз"
+
+msgctxt "game_balance.foreign_trade.foreign_carriers.name"
 msgid "Pack train"
 msgstr "Вьючный обоз"
 
@@ -9060,6 +9070,10 @@ msgstr "Снижает влияние расстояния от города н�
 msgctxt "modifiers.tech_modifiers.name"
 msgid "Reduces the effect of distance from the city on the outpost fee by 20%"
 msgstr "Снижает вклад расстояния от города в плату за факторию на 20%"
+
+msgctxt "modifiers.tech_modifiers.name"
+msgid "Rolling Mill: land carriers carry +25% cargo"
+msgstr "Прокатный стан: сухопутные транспорты везут на 25% больше груза"
 
 msgctxt "modifiers.tech_modifiers.name"
 msgid "Scouting: up to 7 tiles per area, up to 2 simultaneous expeditions, +25% map scroll range"
@@ -15678,6 +15692,10 @@ msgid "A leveled road for carts. Three times the load of a trail."
 msgstr "Ровная дорога для телег. Позволяет перевозить втрое больше, чем тропка."
 
 msgctxt "roads.description"
+msgid "A road kept in repair with relay stations: the fastest and safest way out of the city."
+msgstr "Дорога, за которой постоянно следят и где стоят почтовые станции: самый быстрый и безопасный путь из города."
+
+msgctxt "roads.description"
 msgid "A simple footpath worn into the ground. Cheap, but it carries very little."
 msgstr "Простая тропа, протоптанная в земле. Дёшево, но мало что везёт."
 
@@ -15700,6 +15718,10 @@ msgstr "Большие тракты"
 msgctxt "roads.name"
 msgid "Paved Roads"
 msgstr "Мощеные дороги"
+
+msgctxt "roads.name"
+msgid "Post Roads"
+msgstr "Почтовые тракты"
 
 msgctxt "roads.name"
 msgid "Trail"
@@ -16030,8 +16052,8 @@ msgid "+10% to the production of agricultural workers: the [ref:professions:farm
 msgstr "+10% к производству работников сельского хозяйства: [ref:professions:farmer|фермеров], [ref:professions:herder|скотоводов], [ref:professions:stockman|животноводов], [ref:professions:swineherd|свиноводов], [ref:professions:vinedresser|виноградарей], [ref:professions:planter|плантаторов], [ref:professions:gardener|садовников] и [ref:professions:beekeeper|пчеловодов] города."
 
 msgctxt "technologies.description"
-msgid "+20% to resource production on [ref:improvements:farm|farms] and [ref:buildings:animal_mill|animal mills].\nReduces the effect of distance from the city on the work cost of building improvements by 20%."
-msgstr "+20% к производству ресурсов на [ref:improvements:farm|фермах] и [ref:buildings:animal_mill|мельницах с тягой животных].\nСнижает влияние расстояния до города на стоимость работ по возведению улучшений на 20%."
+msgid "+20% to resource production on [ref:improvements:farm|farms] and [ref:buildings:animal_mill|animal mills].\nReduces the effect of distance from the city on the work cost of building improvements by 20%.\nReplaces the pack train with the horse wagon in distant trade: 160 units per voyage and -19% voyage time."
+msgstr "+20% к производству ресурсов на [ref:improvements:farm|фермах] и [ref:buildings:animal_mill|мельницах с тягой животных].\nСнижает влияние расстояния до города на стоимость работ по возведению улучшений на 20%.\nЗаменяет вьючный обоз на конный в дальней торговле: 160 ед. груза за рейс и -19% времени рейса."
 
 msgctxt "technologies.description"
 msgid "+20% to the production of the [ref:improvements:lumberjack_hut] only where fresh water is available."
@@ -16414,6 +16436,10 @@ msgid "Unlocks Paved Roads (road level 3): up to 50 units/sec per section."
 msgstr "Открывает мощеные дороги (дорога 3-го уровня): до 50 ед./с на участок."
 
 msgctxt "technologies.description"
+msgid "Unlocks Post Roads (road level 5): up to 120 units/sec per section. Land voyages from the city along them are faster and safer: -16% voyage time and -0.08 incident chance."
+msgstr "Открывает Почтовые тракты (5-й уровень дорог): до 120 ед./с на участок. Сухопутные рейсы из города по ним быстрее и безопаснее: -16% времени рейса и -0.08 к шансу задержки."
+
+msgctxt "technologies.description"
 msgid "Unlocks [ref:products:calamine_ore|calamine] mining and the cementation of [ref:products:copper] with calamine into [ref:products:brass], along with [ref:products:brass_tools] and [ref:products:brass_jewelry]."
 msgstr "Открывает добычу [ref:products:calamine_ore|каламина] и цементацию [ref:products:copper|меди] с каламином в [ref:products:brass|латунь], а также [ref:products:brass_tools|латунные инструменты] и [ref:products:brass_jewelry|латунные украшения]."
 
@@ -16530,8 +16556,8 @@ msgid "Unlocks the [ref:buildings:sewers|sewers] and the [ref:buildings:public_b
 msgstr "Открывает [ref:buildings:sewers|канализацию] и [ref:buildings:public_baths|термы]."
 
 msgctxt "technologies.description"
-msgid "Unlocks the [ref:buildings:smithing_manufactory] (3 production slots) and upgrades [ref:buildings:smithing_workshop|smithing workshops] into it: powered rollers, hammers and finishing benches turn metal in several parallel batches."
-msgstr "Открывает [ref:buildings:smithing_manufactory|кузнечную мануфактуру] (3 производственных слота) и позволяет улучшать до неё [ref:buildings:smithing_workshop|кузнечные цеха]: водяные вальцы, молоты и отделочные верстаки ведут металл несколькими параллельными партиями."
+msgid "Unlocks the [ref:buildings:smithing_manufactory] (3 production slots) and upgrades [ref:buildings:smithing_workshop|smithing workshops] into it: powered rollers, hammers and finishing benches turn metal in several parallel batches.\nLand carriers of the distant trade carry 25% more cargo: rolled iron for axles, tyres and fittings."
+msgstr "Открывает [ref:buildings:smithing_manufactory|кузнечную мануфактуру] (3 производственных слота) и позволяет улучшать до неё [ref:buildings:smithing_workshop|кузнечные цеха]: водяные вальцы, молоты и отделочные верстаки ведут металл несколькими параллельными партиями.\nСухопутные транспорты дальней торговли везут на 25% больше груза: прокатное железо для осей, шин и креплений."
 
 msgctxt "technologies.description"
 msgid "Unlocks the [ref:buildings:textile_manufactory] (3 production slots) and upgrades [ref:buildings:weaver_workshop|weaver's workshops] into it: the knitting frame sets the work of the knitter beside weaving, fulling and finishing."
@@ -16876,6 +16902,10 @@ msgstr "Вязание превращает одну нить в полотно 
 msgctxt "technologies.flavor"
 msgid "Knowledge kept on one shelf dies with the man who read it. Teaching makes it survive: a master reads aloud, pupils copy, question and correct, and the next generation begins where the last one stopped. Academies in China, madrasas, monastery schools and houses of learning in Africa and India kept that same cycle in their own way. A university is what a scriptorium becomes when copying gives way to teaching."
 msgstr "Знание, что хранится на одной полке, умирает вместе с тем, кто его читал. Обучение сохраняет его: наставник читает вслух, ученики списывают, спорят и исправляют, а следующее поколение начинает там, где остановилось прежнее. Академии в Китае, медресе, монастырские школы и дома обучения в Африке и Индии вели этот же круг по-своему. Университет — то, чем становится скрипторий, когда переписывание уступает место обучению."
+
+msgctxt "technologies.flavor"
+msgid "Letters and goods have always travelled fastest where someone kept the road and fed the horses. The Persian royal road passed the king's message from rider to rider by relay; the Roman cursus publicus kept stations and repair gangs along its highways; Chinese couriers and the Mongol yam crossed their empires by the same principle, and runners carried word along the Andes on foot. In Renaissance Europe the post became a standing enterprise: fixed stages with fresh horses, a timetable and a road kept in repair by the stations that used it. A caravan on such a road travelled by short daily stages instead of one long haul and found a bridge or a smith at every stop."
+msgstr "Письма и товары всегда шли быстрее там, где кто-то следил за дорогой и кормил лошадей. Персидская царская дорога передавала весть от всадника к всаднику по эстафете; римская cursus publicus держала станции и ремонтные артели вдоль своих трактов; китайские гонцы и монгольская ямская служба пересекали свои империи по тому же принципу, а в Андах весть несли бегом. В ренессансной Европе почта стала постоянным предприятием: твёрдые станции со свежими лошадьми, расписание и дорога, которую чинили те, кто ею пользовался. Караван на такой дороге шёл короткими дневными переходами вместо одного долгого броска и на каждой остановке находил мост или кузнеца."
 
 msgctxt "technologies.flavor"
 msgid "Lime mixed with reactive volcanic ash or ground tuff forms a binder that can set in water. Stone aggregate turns it into a concrete mass for walls, vaults and waterworks. A watertight channel can carry mountain water to a city without a river of its own. The same idea arose independently elsewhere: Greek and Minoan builders worked volcanic ash and crushed pottery into their mortar, Maya masons burned limestone into a lime concrete for pyramids and roads, and Indus Valley and later Indian builders used ground brick, surkhi, as a pozzolan."
@@ -17530,6 +17560,10 @@ msgid "Plow"
 msgstr "Плуг"
 
 msgctxt "technologies.name"
+msgid "Postal Service"
+msgstr "Почтовая служба"
+
+msgctxt "technologies.name"
 msgid "Potash"
 msgstr "Поташ"
 
@@ -17758,8 +17792,16 @@ msgid "Galleon: 320 units per voyage, -15% voyage time"
 msgstr "Галеон: 320 ед. груза за рейс, -15% ко времени рейса"
 
 msgctxt "technologies.unlock_effects.name"
+msgid "Horse wagon: 160 units per voyage, -19% voyage time"
+msgstr "Конный обоз: 160 ед. груза за рейс, -19% времени рейса"
+
+msgctxt "technologies.unlock_effects.name"
 msgid "Joint-Stock Company: +1 foreign route per trader"
 msgstr "Акционерное общество: +1 маршрут на торговца"
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Land voyages from the city: -16% voyage time, -0.08 incident chance"
+msgstr "Сухопутные рейсы из города: -16% времени рейса, -0.08 к шансу задержки"
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Lets you set lawkeeper powers."

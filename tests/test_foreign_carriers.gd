@@ -15,6 +15,10 @@
 #   5. The carrier of a voyage survives the save round trip.
 #   6. The land carrier is slower, carries less and meets trouble less often than the sea
 #      one, and a land route uses it without any harbor.
+#   7. Horse Collar brings the horse wagon, Rolling Mill raises the cargo capacity of the
+#      land carriers (a land-only capacity bonus).
+#   8. The unlocked road level gives a land voyage its time and incident effects, fixed at
+#      the departure; a sea voyage does not see the roads.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -37,6 +41,8 @@ class MapStub extends Node:
     var tile_data: Array = []
     var map_rows := 0
     var map_cols := 0
+    var city_row := 1
+    var city_col := 1
 
 
 var _failed := false
@@ -256,6 +262,124 @@ func _run() -> void:
             and str((land_manager.get_route_views()[0] as Dictionary).get("carrier", ""))
                     == str(land.get("name", "")),
             "the route view names the land mode and its carrier")
+
+    # 7. The medieval land tier: Horse Collar brings the horse wagon; Rolling Mill raises the
+    # cargo capacity of the land carriers (a land-only voyage capacity bonus).
+    city.unlocked_technologies.append("horse_collar")
+    var wagon: Dictionary = city.get_foreign_carrier("land")
+    var wagon_capacity := int(wagon.get("capacity", 0))
+    var wagon_factor := float(wagon.get("time_factor", 1.0))
+    check(str(wagon.get("id", "")) == "horse_wagon" and wagon_capacity > land_capacity
+            and wagon_factor < land_factor,
+            "Horse Collar replaces the pack train with a larger, faster horse wagon")
+    check(float(wagon.get("incident_chance_factor", 1.0)) > 0.0
+            and float(wagon.get("incident_chance_factor", 1.0))
+                    < float(first.get("incident_chance_factor", 1.0)),
+            "the horse wagon meets trouble less often than a ship")
+    check(int(city.get_foreign_carrier_capacity("land")) == wagon_capacity,
+            "without the capacity bonus the land capacity is the carrier's own")
+    city.unlocked_technologies.append("rolling_mill")
+    var land_bonus := float(city.get_voyage_effects("land").get("voyage_capacity_bonus", 0.0))
+    check(is_equal_approx(land_bonus, 0.25),
+            "Rolling Mill adds a 25% capacity bonus to a land voyage")
+    var boosted := int(city.get_foreign_carrier_capacity("land"))
+    check(boosted == int(floor(wagon_capacity * 1.25)),
+            "the capacity bonus raises the land carrier's cargo")
+    check(int(city.get_foreign_carrier_capacity("sea")) == third_capacity,
+            "the land capacity bonus leaves a sea carrier alone")
+    var wagon_manager = load("res://scripts/foreign_trade_manager.gd").new()
+    wagon_manager.initialize(partners)
+    wagon_manager.set_slot_limit(1)
+    check(wagon_manager._check_lines(partners.partner, [_line("wheat", boosted)]).is_empty(),
+            "the boosted land cargo fits the lines")
+    check(not wagon_manager._check_lines(partners.partner,
+            [_line("wheat", boosted + 1)]).is_empty(),
+            "one unit over the boosted land cargo is refused")
+    city.add_to_storage("wheat", boosted, "common")
+    var wagon_created: Dictionary = wagon_manager.create_route("partner_1",
+            [_line("wheat", boosted)])
+    check(bool(wagon_created.get("ok", false)), "a route with the boosted cargo is created")
+    wagon_manager.advance(0.1)
+    var wagon_route: Dictionary = wagon_manager.get_route(str(wagon_created.get("route_id", "")))
+    check(is_equal_approx(float(wagon_route.get("duration", 0.0)), 300.0 * wagon_factor)
+            and str(wagon_route.get("carrier_id", "")) == "horse_wagon",
+            "a land route is moved by the horse wagon")
+    TranslationServer.set_locale("ru")
+    gdata.load_all_data()
+    check(str(city.get_foreign_carrier("land").get("name", "")) == "Конный обоз",
+            "the horse wagon name is translated from its contextual data entry")
+    TranslationServer.set_locale("en")
+    gdata.load_all_data()
+
+    # 8. The road level the city has reached: the highest road level unlocked by the
+    # technologies gives a land voyage its time and incident effects. The road does not have
+    # to be built — the land voyage is abstract, like the rest of the distant trade.
+    var road_levels: Array = gdata.get_road_levels()
+    var trail_effects: Dictionary = city.get_voyage_effects("land")
+    check(is_equal_approx(float(trail_effects.get("voyage_time_reduction", 0.0)), 0.0)
+            and is_equal_approx(float(trail_effects.get("voyage_incident_reduction", 0.0)), 0.0),
+            "the trail gives a land voyage no road effect")
+    city.unlocked_technologies.append(str(gdata.get_road_by_level(2).get("unlock_tech", "")))
+    var cart_road: Dictionary = gdata.get_road_by_level(2)
+    var cart_effects: Dictionary = city.get_voyage_effects("land")
+    check(is_equal_approx(float(cart_effects.get("voyage_time_reduction", 0.0)),
+            float(cart_road.get("voyage_time_reduction", 0.0)))
+            and is_equal_approx(float(cart_effects.get("voyage_incident_reduction", 0.0)),
+                    float(cart_road.get("voyage_incident_reduction", 0.0))),
+            "the unlocked cart road gives its time and incident effects to a land voyage")
+    var slow_manager = load("res://scripts/foreign_trade_manager.gd").new()
+    slow_manager.initialize(partners)
+    slow_manager.set_slot_limit(1)
+    city.add_to_storage("wheat", boosted, "common")
+    var road_created: Dictionary = slow_manager.create_route("partner_1",
+            [_line("wheat", boosted)])
+    check(bool(road_created.get("ok", false)), "a land route under a cart road is created")
+    slow_manager.advance(0.1)
+    var cart_duration := 300.0 * wagon_factor \
+            * (1.0 - float(cart_road.get("voyage_time_reduction", 0.0)))
+    var road_route: Dictionary = slow_manager.get_route(str(road_created.get("route_id", "")))
+    check(is_equal_approx(float(road_route.get("duration", 0.0)), cart_duration),
+            "the departure fixes the road effect of the voyage")
+    # The rest of the road levels are unlocked while the wagon is on the way.
+    for level in range(3, road_levels.size() + 1):
+        var unlock_tech := str(gdata.get_road_by_level(level).get("unlock_tech", ""))
+        if not unlock_tech.is_empty():
+            city.unlocked_technologies.append(unlock_tech)
+    var best_level := int(road_levels.back())
+    check(gdata.get_max_unlocked_road_level() == best_level,
+            "the road level of the city is the highest unlocked one")
+    var best_effects: Dictionary = city.get_voyage_effects("land")
+    var best_time := float(best_effects.get("voyage_time_reduction", 0.0))
+    var best_incident := float(best_effects.get("voyage_incident_reduction", 0.0))
+    check(best_time > float(cart_road.get("voyage_time_reduction", 0.0))
+            and best_incident > float(cart_road.get("voyage_incident_reduction", 0.0)),
+            "a better road shortens a land voyage and makes it safer")
+    check(is_equal_approx(wagon_manager._effective_duration(partners.partner, best_effects),
+            300.0 * wagon_factor * (1.0 - best_time)),
+            "the road time reduction multiplies the land carrier's duration")
+    gdata.game_balance["foreign_base_incident_chance"] = 0.4
+    check(is_equal_approx(wagon_manager._effective_incident_chance(best_effects, "land"),
+            (0.4 - best_incident) * float(wagon.get("incident_chance_factor", 1.0))),
+            "the road incident reduction cuts the land incident chance")
+    gdata.game_balance["foreign_base_incident_chance"] = 0.0
+    var sea_with_roads: Dictionary = city.get_voyage_effects("sea")
+    check(is_equal_approx(float(sea_with_roads.get("voyage_incident_reduction", 0.0)),
+            astro_time)
+            and is_equal_approx(float(sea_with_roads.get("voyage_time_reduction", 0.0)),
+                    astro_time),
+            "the roads leave a sea voyage to its own technology effects")
+    # The effects are fixed at the departure: a road level unlocked while the wagon is on the
+    # way does not change the voyage already sailing, and the next departure takes the new road.
+    slow_manager.advance(cart_duration)
+    check(is_equal_approx(float(slow_manager.get_route(str(road_created.get("route_id", "")))
+            .get("duration", 0.0)), cart_duration),
+            "a road level unlocked on the way leaves the voyage on its way unchanged")
+    city.add_to_storage("wheat", boosted, "common")
+    slow_manager.advance(0.1)
+    road_route = slow_manager.get_route(str(road_created.get("route_id", "")))
+    check(is_equal_approx(float(road_route.get("duration", 0.0)),
+            300.0 * wagon_factor * (1.0 - best_time)),
+            "the next departure takes the newly unlocked road level")
 
     _finish()
 

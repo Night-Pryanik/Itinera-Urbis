@@ -92,8 +92,10 @@ because no town produces it.
   home, so the recall only closes the route after this voyage arrives, and the voyage is
   settled as usual.
 - The cargo capacity of each direction of a voyage comes from the current carrier of the
-  partner's mode (see "Carriers"); the baseline sea carrier (galley) carries 100 units per
-  direction per voyage, the baseline land one (pack train) 60.
+  partner's mode (see "Carriers") plus the capacity bonus of that mode (see "Voyages"):
+  the baseline sea carrier (galley) carries 100 units per direction per voyage, the baseline
+  land one (pack train) 60. The capacity of a voyage is fixed at the departure, like its
+  duration and its incident chance.
 - Incidents delay a voyage, several times over: the sailing is watched by a few rolls (4 by
   default), each with a base chance of about 35% to catch the carrier in trouble (storms at sea,
   a delay on land). A hit stops the carrier for a share of the sailing time — the progress stands
@@ -112,9 +114,26 @@ because no town produces it.
   effects: Astronomy's star-wise course cuts both, and the Compass's steady
   bearing cuts the incident chance further (the voyage targets in
   `data/modifiers.json`); the voyage targets also carry the incident-roll
-  reduction, a plain count of rolls. A voyage effect carries a `mode` (`sea` when it is
+  reduction, a plain count of rolls, and the capacity bonus, a share added to the cargo
+  capacity of the mode (the Rolling Mill adds 25% to land carriers, the cargo rounded down).
+  A voyage effect carries a `mode` (`sea` when it is
   omitted) and acts on the voyages of that mode only: Astronomy, the Compass and the copper
   sheets leave a land voyage alone. A target without `mode` applies to both modes.
+- Land voyages also take the voyage effects of the **road level the city has reached**: the
+  highest road level unlocked by its technologies (`GameData.get_max_unlocked_road_level`). The
+  road does not have to be built to the city or to the edge of the map: like the rest of the
+  distant trade, the land voyage is abstract, so the unlocked road level of the realm is what
+  counts. The effects live in `data/roads.json` (`voyage_time_reduction`,
+  `voyage_incident_reduction`) and are fixed at the departure like the other effects; the trail
+  (level 1, unlocked from the start) has no effect. Sea voyages ignore the roads.
+
+  | Road level | Technology | Voyage time | Incident chance |
+  | --- | --- | --- | --- |
+  | 1 Trail | — (baseline) | — | — |
+  | 2 Cart Road | Wheel | −4% | −0.02 |
+  | 3 Paved Roads | Road Paving | −8% | −0.04 |
+  | 4 Great Highways | Road Administration | −12% | −0.06 |
+  | 5 Post Roads | Postal Service (Renaissance, needs Road Administration) | −16% | −0.08 |
 - No voyage gives a bonus beyond the normal sale and purchase revenue.
 
 ## Carriers
@@ -136,14 +155,19 @@ at sea affects the next departure.
 | Cog | sea | Seagoing Hulls (Medieval, needs Compass + Rope Twisting) | 180 | 90% | 100% |
 | Galleon | sea | Ocean Galleons (Renaissance, needs Seagoing Hulls) | 320 | 85% | 100% |
 | Pack train | land | — (baseline) | 60 | 130% | 50% |
+| Horse wagon | land | Horse Collar (Medieval) | 160 | 105% | 55% |
 
-The sea is always faster and more capacious, especially in the late game; the land carrier is
-slower and smaller but meets trouble less often: `incident_chance_factor` scales the per-roll
-incident chance of a voyage of that mode. The specific land carriers, the technologies and the
-effects that act on them are a next step; the pack train is the foundation.
+The sea is faster and more capacious, especially in the late game; the land carrier is slower
+and smaller but meets trouble less often: `incident_chance_factor` scales the per-roll incident
+chance of a voyage of that mode. The land progression is short: the pack train is the baseline,
+the horse wagon is its one upgrade (Horse Collar, Medieval), and the Rolling Mill (Renaissance)
+adds a capacity bonus instead of a new carrier: land carriers carry 25% more cargo, which
+raises the pack train to 75 and the horse wagon to 200 units per voyage. The unlocked road
+level works on top of the carrier, making land voyages faster and safer (see "Voyages").
 
-Steamship and container ship are deliberately deferred until the technology tree approaches
-steam power and industrial shipping.
+The modern carriers are deliberately deferred: the freight train (`railways`) and the
+steamship wait until steam power and industrial shipping are part of the technology tree, and
+the train must beat the galleon and the steamship of the era, not just the wagon.
 
 Carriers are types derived from technologies, not objects in the game: there is no construction,
 upkeep or separate loss. The data layout keeps the door open for those without changing the
@@ -165,7 +189,9 @@ save format.
   map) and "Distant trade partners" (the routes to the partners beyond the map).
 - The section "Distant trade partners" appears after the technology `long_distance_trade` is
   researched. It holds the "New foreign route" action, the count of the available route slots,
-  the carrier of each mode with its cargo per voyage, and the rows of the routes. Each row shows
+  the carrier of each mode with its cargo per voyage (after the capacity bonus of the mode; the
+  tooltip of a land carrier also names the unlocked road level and its voyage effects when the
+  level is above the trail), and the rows of the routes. Each row shows
   the partner (its tooltip names the carrier), the state of the voyage with its progress bar,
   the cargo the carrier carries along the route (the sale and purchase lines of the voyage at
   sea, or the planned lines of a route in port) and the "Recall" action. A sea carrier under
@@ -203,6 +229,9 @@ What is in the game now, and where it lives.
   incident chance factor than the one before it of the same mode (scripts/data_validator.gd).
   The voyage modifiers of the technologies (`data/modifiers.json`) and of the supplied
   professions (`data/consumption/consumption_profession.json`) carry the `mode` they act on.
+  The road levels (`data/roads.json`) carry the land voyage effects of the highest unlocked
+  road level (`voyage_time_reduction`, `voyage_incident_reduction`, both between 0 and 1,
+  checked by the validator as `road_voyage_effect`).
 - **Partners.** scripts/foreign_partner_manager.gd generates the partners with the towns of a new
   game: their unique goods, names, voyage times and modes (sea and land, by the sea share of the
   map and the land path of the city to the edge). The count is chosen in the new-game menu
@@ -211,7 +240,11 @@ What is in the game now, and where it lives.
   arrival, rolls the storms of a voyage from the world seed (the rolls, the chance and the
   counts are fixed at the departure, after `CityData.get_voyage_effects`; a hit stops the
   carrier under repair while the repair time runs out, the sailing progress standing still),
-  and keeps the reputation. It emits
+  and keeps the reputation. `CityData.get_voyage_effects` gathers three sources: the supplied
+  professions, the unlocked technology modifiers of the mode, and (for land) the voyage effects
+  of the highest unlocked road level; `CityData.get_foreign_carrier_capacity` applies the
+  capacity bonus of the mode to the current carrier of the mode, and the manager and the
+  interface both read the capacity through it. It emits
   `voyage_settled` with the report of an arrival. It is held by the map state (scripts/main_map/state.gd),
   advanced every frame (scripts/main_map.gd) and saved with the game (scripts/SaveManager.gd).
   The halves of a voyage are `PHASE_OUTBOUND` / `PHASE_HOMEWARD` of the route view; a recall in
@@ -247,7 +280,8 @@ What is in the game now, and where it lives.
   round trip, recalls in port, in the first half and in the second half, the storm-delayed
   turned-back carrier and the storm-delayed purchase),
   tests/test_foreign_routes_ui.gd (the rows of the voyages in the live section, the cargo line,
-  the route capacity, the shared route-plan window, the language, the return to the city interface
+  the route capacity, the carrier label with the capacity bonus and the road line of its
+  tooltip, the shared route-plan window, the language, the return to the city interface
   after the departure and after closing the window, the recall action and the status of the
   voyage halves),
   tests/test_foreign_routes_restore.gd (the whole player path: a staffed market, a route on its
@@ -255,7 +289,10 @@ What is in the game now, and where it lives.
   first tick, and the route survives the tick), and tests/test_foreign_carriers.gd (the carrier
   progression of both modes, cargo capacity, voyage time, stacking with technology effects, the
   carrier fixed at departure, the land carrier's slower, smaller and safer voyage, the harbor
-  gating of a sea route, the localized carrier names and the save round trip).
+  gating of a sea route, the localized carrier names and the save round trip; the horse wagon
+  tier, the Rolling Mill capacity bonus on land only, and the unlocked road-level voyage
+  effects with their departure fix). tests/test_road_levels.gd covers the Post Roads level 5
+  and the Postal Service technology that unlocks it.
 
 ## Known gaps
 

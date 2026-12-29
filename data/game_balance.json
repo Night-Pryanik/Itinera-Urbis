@@ -355,7 +355,8 @@
         { "id": "galley", "name": "Galley", "mode": "sea", "tech": "shipbuilding", "capacity": 100, "time_factor": 1.0, "incident_chance_factor": 1.0 },
         { "id": "cog", "name": "Cog", "mode": "sea", "tech": "merchant_hulls", "capacity": 180, "time_factor": 0.9, "incident_chance_factor": 1.0 },
         { "id": "galleon", "name": "Galleon", "mode": "sea", "tech": "ocean_galleons", "capacity": 320, "time_factor": 0.85, "incident_chance_factor": 1.0 },
-        { "id": "pack_train", "name": "Pack train", "mode": "land", "tech": "", "capacity": 60, "time_factor": 1.3, "incident_chance_factor": 0.5 }
+        { "id": "pack_train", "name": "Pack train", "mode": "land", "tech": "", "capacity": 60, "time_factor": 1.3, "incident_chance_factor": 0.5 },
+        { "id": "horse_wagon", "name": "Horse wagon train", "mode": "land", "tech": "horse_collar", "capacity": 160, "time_factor": 1.05, "incident_chance_factor": 0.55 }
       ],
 
       // foreign_base_incident_chance — the chance that one incident roll catches the

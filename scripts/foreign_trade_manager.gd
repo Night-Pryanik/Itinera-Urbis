@@ -602,8 +602,8 @@ func _carrier_name(carrier_id: String, mode: String) -> String:
 
 # The voyage effects of the city for one mode (CityData.get_voyage_effects):
 # { "voyage_incident_reduction": float, "voyage_time_reduction": float,
-# "voyage_incident_rolls_reduction": float }. Empty when the city has no such supply
-# (or no WorkerManager to report it).
+# "voyage_incident_rolls_reduction": float, "voyage_capacity_bonus": float }. Empty when
+# the city has no such supply (or no WorkerManager to report it).
 func _voyage_effects(mode: String) -> Dictionary:
     var city_data = _city_data()
     if city_data != null and city_data.has_method("get_voyage_effects"):
@@ -611,6 +611,15 @@ func _voyage_effects(mode: String) -> Dictionary:
         if effects is Dictionary:
             return effects
     return {}
+
+
+# The cargo capacity of the carrier of one mode per direction of a voyage, with the
+# voyage capacity bonus of the city already applied (CityData.get_foreign_carrier_capacity).
+func _effective_capacity(mode: String) -> int:
+    var city_data = _city_data()
+    if city_data != null and city_data.has_method("get_foreign_carrier_capacity"):
+        return maxi(1, int(city_data.get_foreign_carrier_capacity(mode)))
+    return maxi(1, int(_carrier(mode).get("capacity", 100)))
 
 
 # The chance that one incident roll of a voyage catches the carrier under the given effects
@@ -726,7 +735,7 @@ func _check_lines(partner: Dictionary, lines: Array) -> String:
         return tr("Unknown partner.")
     if lines.is_empty():
         return tr("A route needs at least one line.")
-    var capacity := maxi(1, int(_carrier(_partner_mode(partner)).get("capacity", 100)))
+    var capacity := _effective_capacity(_partner_mode(partner))
     var total_sell := 0
     var total_buy := 0
     var seen: Dictionary = {}
