@@ -28,6 +28,7 @@
 #  18. The Compass adds its incident reduction alone.
 #  19. Storm rolls: each hit stops the vessel under repair (progress frozen), and the
 #      roll count follows the balance and the technology roll reduction.
+#  20. Joint-Stock Company: each trader runs one more route.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -549,6 +550,28 @@ func _initialize() -> void:
         check(not rolls_sink.reports.is_empty()
                 and int(rolls_sink.reports[-1].get("incident_hits", 0)) == rolls_count,
                 "the settled voyage reports all its storm stops")
+
+    # 20. Joint-Stock Company: each trader runs one more route. The bonus comes
+    # from its modifiers record.
+    var stock_bonus := 0
+    for tm in gdata.modifiers.get("tech_modifiers", []):
+        if str(tm.get("tech_id", "")) != "joint_stock_company":
+            continue
+        for mod in tm.get("modifiers", []):
+            if str(mod.get("target", "")) == "foreign_trade_slots_per_trader":
+                stock_bonus += int(round(float(mod.get("value", 0))))
+    check(stock_bonus > 0,
+            "the joint-stock company must carry the slots-per-trader bonus in data/modifiers.json")
+    var traders_before: int = city.foreign_trade_slots
+    city.foreign_trade_slots = 2
+    check(city.get_foreign_trade_slots() == 2,
+            "without the company each trader runs one route")
+    if stock_bonus > 0:
+        city.unlocked_technologies.append("joint_stock_company")
+        check(city.get_foreign_trade_slots() == 2 * (1 + stock_bonus),
+                "the company adds its routes per trader (got: %d)" % city.get_foreign_trade_slots())
+        city.unlocked_technologies.erase("joint_stock_company")
+    city.foreign_trade_slots = traders_before
     balance["foreign_base_incident_chance"] = 0.0
 
     _finish()

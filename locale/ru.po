@@ -8976,6 +8976,10 @@ msgid "Internal-market trade income: +10%"
 msgstr "Доход от торговли на внутреннем рынке: +10%"
 
 msgctxt "modifiers.tech_modifiers.name"
+msgid "Joint-Stock Company: +1 foreign route per trader"
+msgstr "Акционерное общество: +1 маршрут на торговца"
+
+msgctxt "modifiers.tech_modifiers.name"
 msgid "Lumberjack: +10% production"
 msgstr "Лесоруб: +10% к производству"
 
@@ -16308,6 +16312,10 @@ msgid "Enables water-powered upgrades for the [ref:buildings:paper_workshop] and
 msgstr "Включает водяные улучшения для [ref:buildings:paper_workshop|бумажной мастерской] и [ref:buildings:forge|кузницы]. +25% к производству для [ref:improvements:mine|шахт], [ref:improvements:quarry|каменоломен], [ref:buildings:bloomery|сыродутных печей] и [ref:buildings:smelter|плавилен] только там, где есть пресная вода."
 
 msgctxt "technologies.description"
+msgid "Foreign voyages ([ref:technologies:long_distance_trade|Foreign Trade]): each trader on the foreign-trade market runs one additional route at a time (+1 foreign route per trader)."
+msgstr "Дальние рейсы ([ref:technologies:long_distance_trade|Заграничная торговля]): каждый торговец на рынке внешней торговли ведёт одновременно ещё один маршрут (+1 маршрут на торговца)."
+
+msgctxt "technologies.description"
 msgid "Germ theory names the agents of disease and remedies are found against them, so the illness runs a milder course and the thresholds of sickness deepen: poor health spans a deficit of −1 to −7, widespread illness −8 to −14, and the epidemic begins only at −15 and below."
 msgstr "Теория микробов называет возбудителей болезни, и найденные против них средства делают недуг легче, а пороги болезни углубляются: слабое здоровье длится при дефиците от −1 до −7, повальная болезнь — от −8 до −14, а эпидемия начинается лишь с −15 и ниже."
 
@@ -16618,6 +16626,10 @@ msgstr "На карте видно, где сходятся дороги. Зем
 msgctxt "technologies.flavor"
 msgid "A market at the edge of the known world is not the end of trade. Merchants who knew the stars and the carry of a hull sent their wares past the last road, to ports and courts no map of the region showed: the bargain was written in the ledger of the city, not on its fields. The caravanserai of the steppe and the counting houses of the monsoon coast kept the same book."
 msgstr "Рынок на краю известного мира — ещё не конец торговли. Купцы, знавшие звёзды и груз судна, отправляли товары дальше последней дороги, в порты и дворы, которых не было ни на одной карте региона: сделка записывалась в книгу города, а не на его полях. Караван-сарай степи и счётные конторы муссонного побережья вели одну и ту же книгу."
+
+msgctxt "technologies.flavor"
+msgid "A merchant ventured his own strongbox on a single hull, and one wreck ruined him. The chartered company sold the risk in slices: hundreds of subscribers bought a share of the fleet, and with their pooled coin the house could keep several ventures at sea at once, absorb the losses from the profits of the survivors, and bargain in ports it had never seen. Capital learned to sail in a fleet."
+msgstr "Купец ставил собственную казну на один корпус — и одно крушение его разоряло. Уставная компания продавала риск по частям: сотни подписчиков покупали долю во флоте, и на их объединённые деньги дом мог держать в море сразу несколько предприятий, покрывать убытки прибылью уцелевших и торговать в портах, которых никогда не видел. Капитал научился ходить в соединении."
 
 msgctxt "technologies.flavor"
 msgid "A neighbour's ox strays into a field. A borrowed measure of grain is never returned. A wall falls and kills the man who paid to have it built. The elders had settled such matters for generations, but one elder remembered the custom differently from the next. A law cut into stone outlived the men who made it. It told the injured what they were owed, the offender what he must pay, and the judge what had been decided before he took his seat."
@@ -17344,6 +17356,10 @@ msgid "Jewelry"
 msgstr "Ювелирное дело"
 
 msgctxt "technologies.name"
+msgid "Joint-Stock Company"
+msgstr "Акционерное общество"
+
+msgctxt "technologies.name"
 msgid "Judiciary"
 msgstr "Судопроизводство"
 
@@ -17706,6 +17722,10 @@ msgstr "Компас: -5% к шансу шторма в рейсе"
 msgctxt "technologies.unlock_effects.name"
 msgid "Galleon: 320 units per voyage, -15% voyage time"
 msgstr "Галеон: 320 ед. груза за рейс, -15% ко времени рейса"
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Joint-Stock Company: +1 foreign route per trader"
+msgstr "Акционерное общество: +1 маршрут на торговца"
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Lets you set lawkeeper powers."

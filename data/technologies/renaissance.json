@@ -156,6 +156,19 @@
       "unlock_effects": [
         { "icon": "ocean_galleons.png", "name": "Galleon: 320 units per voyage, -15% voyage time" }
       ]
+    },
+    {
+      "id": "joint_stock_company",
+      "name": "Joint-Stock Company",
+      "era": "renaissance",
+      "science_cost": 9.0,
+      "prerequisites": [ [ "bills_of_exchange" ] ],
+      "icon": "joint_stock_company.png",
+      "description": "Foreign voyages ([ref:technologies:long_distance_trade|Foreign Trade]): each trader on the foreign-trade market runs one additional route at a time (+1 foreign route per trader).",
+      "flavor": "A merchant ventured his own strongbox on a single hull, and one wreck ruined him. The chartered company sold the risk in slices: hundreds of subscribers bought a share of the fleet, and with their pooled coin the house could keep several ventures at sea at once, absorb the losses from the profits of the survivors, and bargain in ports it had never seen. Capital learned to sail in a fleet.",
+      "unlock_effects": [
+        { "icon": "joint_stock_company.png", "name": "Joint-Stock Company: +1 foreign route per trader" }
+      ]
     }
   ]
 }

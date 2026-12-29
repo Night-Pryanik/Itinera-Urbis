@@ -265,6 +265,17 @@
         ]
       },
       {
+        // Pooled capital: backers who buy shares in a voyage let one trading house
+        // keep several ventures at sea at once — each trader runs one more route
+        // (CityData.get_foreign_trade_slots). A plain count of routes per trader.
+        "tech_id": "joint_stock_company",
+        "icon": "joint_stock_company.png",
+        "name": "Joint-Stock Company: +1 foreign route per trader",
+        "modifiers": [
+          { "target": "foreign_trade_slots_per_trader", "value": 1 }
+        ]
+      },
+      {
         // The germ theory of disease (microbiology): with the agents of contagion named
         // and remedies found against them the illness runs a milder course — the
         // thresholds of the tier 2 and of the tier 3 move deeper, −8 and −15 instead of
