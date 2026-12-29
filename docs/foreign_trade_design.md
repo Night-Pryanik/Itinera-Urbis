@@ -13,9 +13,34 @@ the technology `long_distance_trade` (Foreign Trade, Antiquity).
 - Its sell pool holds the unique raw resources (see below) and the products made from them.
   Its buy pool is built from the inputs of the chains it does not produce itself.
 - Each partner has a distance, also generated from the seed. The distance sets the voyage time.
+- Each partner has a **mode**: `sea` or `land` (see "Modes of the partners").
 
 Implementation: `scripts/foreign_partner_manager.gd`, created with the towns of a new game and saved with the game.
 The numbers are in `data/game_balance.json`, block `foreign_trade`.
+
+## Modes of the partners: sea and land
+
+Every partner is either a sea partner or a land partner. The mode belongs to the partner, not to
+the city: a route takes the mode of its partner, and the carrier, the voyage effects and the
+incident chance of the route come from that mode. On an average map there are partners of both
+modes, and the player chooses whom to trade with.
+
+- The share of sea partners follows the sea on the map: only the `sea` and `shallow_sea` hexes
+  count (lakes do not). The sea share is `count(sea hexes) / all hexes`, and the number of sea
+  partners is `round(total × share)`, capped so that at least `foreign_partner_land_min` (2)
+  partners stay on land.
+- When the city has no land path to the edge of the map (it is walled off by water), there are no
+  land partners at all: every partner is a sea one. The path is a flood fill over the non-water
+  hexes to any border hex (`MapHelpers.has_land_path_to_edge`).
+- The modes are rolled after the names, the pools and the distances, so they do not change the
+  other fields of the partners; the partner record keeps `mode` in the save.
+- A **land partner is always open**. A **sea partner needs a harbor on the sea coast**: a
+  non-decorative `water_body_harbor` improvement on a land hex adjacent to a `sea` hex
+  (`CityData.has_sea_harbor`, `MapHelpers.has_sea_harbor`). In the partner list a closed sea
+  partner stays visible, disabled, with the reason "A sea partner needs a harbor on the sea coast."
+- A route to a sea partner whose harbor is gone finishes its current voyage and is removed when
+  the carrier is back in port; a route in port is removed at once. The report of the removal
+  carries `closed: "no_harbor"`, and the HUD names the partner.
 
 ## Unique resources
 
@@ -50,66 +75,79 @@ because no town produces it.
 - A route is a standing deal with one partner, set up once by the player and repeated automatically.
 - A route is a list of goods. Each good has a direction: sell to the partner, or buy from it.
   Buying a single good is a route with one line.
-- Cargo capacity applies separately to each direction of a voyage: the vessel loads up to its
+- Cargo capacity applies separately to each direction of a voyage: the carrier loads up to its
   capacity with goods to sell, unloads them at the partner, and loads up to the same capacity
   with goods bought there.
 - Routes appear in the "Deals" section of the Trade tab, next to the contracts with the towns.
 
 ## Voyages
 
-- A voyage is a batch: the goods are settled when the vessel returns, not as a flow each tick.
+- A voyage is a batch: the goods are settled when the carrier returns, not as a flow each tick.
 - A round trip lasts 5–10 minutes, depending on the distance. Technologies shorten it. The trip
-  has two halves of equal length: the vessel sails to the partner (the first half) and comes
+  has two halves of equal length: the carrier goes to the partner (the first half) and comes
   home (the second half); the deal is made at the partner before the return leg.
 - A route can be recalled. A route in port is removed at once. A voyage in its first half turns
   back before the partner: it returns home in the time it has already sailed, no trade happens,
   and the route is removed when it docks. A voyage in its second half is already on its way
   home, so the recall only closes the route after this voyage arrives, and the voyage is
   settled as usual.
-- The cargo capacity of each direction of a voyage comes from the current vessel (see "Vessels");
-  the first vessel (galley) carries 100 units per direction per voyage.
-- Storms delay a voyage, several times over: the sailing is watched by a few rolls (4 by
-  default), each with a base chance of about 35% to catch the vessel in bad weather. A hit
-  stops her under repair for a share of the sailing time — the progress stands still while
-  the repair runs out, then she sails on; a hit on the last roll is repaired in the partner's
-  port before the deal settles. The cargo and the deal are never lost: storms cost time only.
-  Technologies reduce the chance per roll, and forecasts that warn of the weather early can
-  cut the number of rolls themselves. The route continues on its own, and the next voyage
-  starts at once.
+- The cargo capacity of each direction of a voyage comes from the current carrier of the
+  partner's mode (see "Carriers"); the baseline sea carrier (galley) carries 100 units per
+  direction per voyage, the baseline land one (pack train) 60.
+- Incidents delay a voyage, several times over: the sailing is watched by a few rolls (4 by
+  default), each with a base chance of about 35% to catch the carrier in trouble (storms at sea,
+  a delay on land). A hit stops the carrier for a share of the sailing time — the progress stands
+  still while the repair or the delay runs out, then it goes on; a hit on the last roll is
+  waited out before the deal settles. The cargo and the deal are never lost: incidents cost time
+  only. The carrier of the mode scales the chance (`incident_chance_factor`: a land carrier meets
+  trouble half as often). Technologies reduce the chance per roll, and forecasts that warn of
+  the weather early can cut the number of rolls themselves. The route continues on its own, and
+  the next voyage starts at once.
 - Occupational consumption can carry voyage effects beside the production bonus:
-  `voyage_incident_reduction` (an absolute cut of the per-roll storm chance) and
+  `voyage_incident_reduction` (an absolute cut of the per-roll incident chance) and
   `voyage_time_reduction` (a fraction cut of the duration). While a boatyard's
-  boatbuilder is supplied with copper sheets, voyages are safer and faster; the
+  boatbuilder is supplied with copper sheets, sea voyages are safer and faster; the
   sheets give the yard no production bonus. Both effects are fixed at the departure
   for the voyage that sails. Technology knowledge adds on top of the supply
   effects: Astronomy's star-wise course cuts both, and the Compass's steady
-  bearing cuts the storm chance further (the voyage targets in
-  `data/modifiers.json`); the voyage targets also carry the storm-roll
-  reduction, a plain count of rolls.
+  bearing cuts the incident chance further (the voyage targets in
+  `data/modifiers.json`); the voyage targets also carry the incident-roll
+  reduction, a plain count of rolls. A voyage effect carries a `mode` (`sea` when it is
+  omitted) and acts on the voyages of that mode only: Astronomy, the Compass and the copper
+  sheets leave a land voyage alone. A target without `mode` applies to both modes.
 - No voyage gives a bonus beyond the normal sale and purchase revenue.
 
-## Vessels
+## Carriers
 
-The transport ships of the distant trade form a progression: each tier carries more units per
-voyage (in each direction) and crosses faster. The current vessel is the highest tier of
-`foreign_vessels` in `data/game_balance.json` whose technology is unlocked (`CityData.get_foreign_vessel`);
-the first tier is the baseline before any tier technology is researched. The speed is a
-`time_factor` that scales the partner's round trip, multiplying on top of the voyage time
-reductions from Astronomy and supplied professions. A departure fixes the vessel and the
-duration of that voyage, so researching a new technology at sea affects the next departure.
+The transport of the distant trade is a **carrier**: a neutral word for a ship at sea and a pack
+train on land. The carriers form a progression within each mode: each tier carries more units per
+voyage (in each direction) and crosses faster than the one before it. The current carrier of a
+mode is the highest tier of `foreign_carriers` in `data/game_balance.json` of that mode whose
+technology is unlocked (`CityData.get_foreign_carrier(mode)`); the first tier (an empty `tech`)
+is the baseline before any tier technology is researched. The speed is a `time_factor` that
+scales the partner's round trip (below 1 is faster, above 1 is slower), multiplying on top of the
+voyage time reductions of that mode (Astronomy and the supplied professions). A departure fixes
+the carrier, the duration and the incident chance of that voyage, so researching a new technology
+at sea affects the next departure.
 
-| Vessel | Technology | Capacity | Voyage time |
-| --- | --- | --- | --- |
-| Galley | Shipbuilding (Antiquity) | 100 | 100% (baseline) |
-| Cog | Seagoing Hulls (Medieval, needs Compass + Rope Twisting) | 180 | 90% |
-| Galleon | Ocean Galleons (Renaissance, needs Seagoing Hulls) | 320 | 85% |
+| Carrier | Mode | Technology | Capacity | Voyage time | Incident chance |
+| --- | --- | --- | --- | --- | --- |
+| Galley | sea | Shipbuilding (Antiquity) | 100 | 100% (baseline) | 100% |
+| Cog | sea | Seagoing Hulls (Medieval, needs Compass + Rope Twisting) | 180 | 90% | 100% |
+| Galleon | sea | Ocean Galleons (Renaissance, needs Seagoing Hulls) | 320 | 85% | 100% |
+| Pack train | land | — (baseline) | 60 | 130% | 50% |
+
+The sea is always faster and more capacious, especially in the late game; the land carrier is
+slower and smaller but meets trouble less often: `incident_chance_factor` scales the per-roll
+incident chance of a voyage of that mode. The specific land carriers, the technologies and the
+effects that act on them are a next step; the pack train is the foundation.
 
 Steamship and container ship are deliberately deferred until the technology tree approaches
 steam power and industrial shipping.
 
-Vessels are types derived from technologies, not objects in the game: there is no construction,
-upkeep or separate ship loss. The data layout keeps the door open for those without changing
-the save format.
+Carriers are types derived from technologies, not objects in the game: there is no construction,
+upkeep or separate loss. The data layout keeps the door open for those without changing the
+save format.
 
 ## Trader and route slots
 
@@ -126,13 +164,16 @@ the save format.
   contracts and deliveries with the towns), "Local trade partners" (the towns discovered on the
   map) and "Distant trade partners" (the routes to the partners beyond the map).
 - The section "Distant trade partners" appears after the technology `long_distance_trade` is
-  researched. It holds the "New foreign route" action, the count of the available route slots and
-  the rows of the routes. Each row shows the partner, the state of the voyage with its progress
-  bar, the cargo the vessel carries along the route (the sale and purchase lines of the voyage at
-  sea, or the planned lines of a route in port) and the "Recall" action.
+  researched. It holds the "New foreign route" action, the count of the available route slots,
+  the carrier of each mode with its cargo per voyage, and the rows of the routes. Each row shows
+  the partner (its tooltip names the carrier), the state of the voyage with its progress bar,
+  the cargo the carrier carries along the route (the sale and purchase lines of the voyage at
+  sea, or the planned lines of a route in port) and the "Recall" action. A sea carrier under
+  repair shows "Storm damage", a land one "Delayed on the way"; the survived storms / delays on
+  the way are counted after the time left.
 - While a voyage runs: a timer and a progress bar in the row of the route.
 - The recall action of a row follows the half of the voyage: in the first half it turns the
-  vessel around, in the second half it only closes the route on arrival; a route already recalled
+  carrier around, in the second half it only closes the route on arrival; a route already recalled
   or closing after its voyage cannot be recalled again. The status of the row names the half
   ("To partner" / "Homeward") and a recalled voyage ("Recalled: returning home").
 - On arrival: a notification with the goods sold and bought and the revenue earned.
@@ -156,25 +197,30 @@ the save format.
 What is in the game now, and where it lives.
 
 - **Data.** The recipe `foreign_market_trade` (data/crafts/pseudo.json) runs in the market and is
-  unlocked by the technology `long_distance_trade`. The balance numbers and the vessel progression
-  are in data/game_balance.json, block `foreign_trade`; the data validator checks every field of it
-  and that each vessel carries more and crosses faster than the one before it
-  (scripts/data_validator.gd).
+  unlocked by the technology `long_distance_trade`. The balance numbers and the carrier
+  progression are in data/game_balance.json, block `foreign_trade`; the data validator checks
+  every field of it and that each carrier of a mode carries more, crosses faster and has a lower
+  incident chance factor than the one before it of the same mode (scripts/data_validator.gd).
+  The voyage modifiers of the technologies (`data/modifiers.json`) and of the supplied
+  professions (`data/consumption/consumption_profession.json`) carry the `mode` they act on.
 - **Partners.** scripts/foreign_partner_manager.gd generates the partners with the towns of a new
-  game: their unique goods, names and voyage times. The count is chosen in the new-game menu
+  game: their unique goods, names, voyage times and modes (sea and land, by the sea share of the
+  map and the land path of the city to the edge). The count is chosen in the new-game menu
   (`CityData.world_partner_count`, scripts/main_menu.gd).
 - **Routes and voyages.** scripts/foreign_trade_manager.gd keeps the routes, settles the voyages on
   arrival, rolls the storms of a voyage from the world seed (the rolls, the chance and the
   counts are fixed at the departure, after `CityData.get_voyage_effects`; a hit stops the
-  vessel under repair while the repair time runs out, the sailing progress standing still),
+  carrier under repair while the repair time runs out, the sailing progress standing still),
   and keeps the reputation. It emits
   `voyage_settled` with the report of an arrival. It is held by the map state (scripts/main_map/state.gd),
   advanced every frame (scripts/main_map.gd) and saved with the game (scripts/SaveManager.gd).
   The halves of a voyage are `PHASE_OUTBOUND` / `PHASE_HOMEWARD` of the route view; a recall in
   the first half sets `recalled` / `turned_back`, shortens `duration` to twice the elapsed time
   and skips the trade on arrival; a recall in the second half only sets `recalled` / `retiring`.
-  Storms never lose cargo: the sale and the purchase always settle and the bought goods
-  always reach the warehouse; a storm only costs the repair time.
+  Incidents never lose cargo: the sale and the purchase always settle and the bought goods
+  always reach the warehouse; an incident only costs the repair time. The harbor of the city is
+  refreshed on a one-second timer in `advance`, and `create_route` refuses a sea partner without
+  a harbor (`get_partner_unavailable_reason`).
 - **Slots.** `CityData.foreign_trade_slots` counts the staffed foreign-trade places that run the recipe,
   one slot each (a Market has two places once Banking is researched). A route over the limit is retired: the
   voyage at sea completes, then the route is removed.
@@ -199,16 +245,17 @@ What is in the game now, and where it lives.
 - **Tests.** tests/test_foreign_partners.gd (generation, the pools of the era, the names),
   tests/test_foreign_trade.gd (refusals, prices, storm delays, reputation, slots, reports, save
   round trip, recalls in port, in the first half and in the second half, the storm-delayed
-  turned-back vessel and the storm-delayed purchase),
+  turned-back carrier and the storm-delayed purchase),
   tests/test_foreign_routes_ui.gd (the rows of the voyages in the live section, the cargo line,
   the route capacity, the shared route-plan window, the language, the return to the city interface
   after the departure and after closing the window, the recall action and the status of the
   voyage halves),
   tests/test_foreign_routes_restore.gd (the whole player path: a staffed market, a route on its
   way, the save, the continue; the route slot and the available-route count are right before the
-  first tick, and the route survives the tick), and tests/test_foreign_vessels.gd (the vessel
-  progression, cargo capacity, voyage time, stacking with technology effects, the vessel fixed
-  at departure, and the save round trip).
+  first tick, and the route survives the tick), and tests/test_foreign_carriers.gd (the carrier
+  progression of both modes, cargo capacity, voyage time, stacking with technology effects, the
+  carrier fixed at departure, the land carrier's slower, smaller and safer voyage, the harbor
+  gating of a sea route, the localized carrier names and the save round trip).
 
 ## Known gaps
 

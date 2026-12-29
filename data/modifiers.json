@@ -250,25 +250,26 @@
         // holds its course on a crossing without landmarks. The two targets
         // are percentage points added on top of the consumption-supplied
         // voyage effects (CityData.get_voyage_effects): knowledge and hull
-        // are separate factors of a safe crossing, so they stack.
+        // are separate factors of a safe crossing, so they stack. "mode" names
+        // the transport the effect belongs to: a sea voyage only.
         "tech_id": "astronomy",
         "icon": "astronomy.png",
         "name": "Astronomy: -5% voyage storm chance, -5% voyage time",
         "modifiers": [
-          { "target": "voyage_incident_reduction", "type": "percent", "value": 5 },
-          { "target": "voyage_time_reduction", "type": "percent", "value": 5 }
+          { "target": "voyage_incident_reduction", "type": "percent", "value": 5, "mode": "sea" },
+          { "target": "voyage_time_reduction", "type": "percent", "value": 5, "mode": "sea" }
         ]
       },
       {
         // The compass held to a bearing: through fog and night the needle keeps
         // the course, so a crossing under foreign sails is caught by storms less
         // often. Percentage points added on top of the other voyage reductions
-        // (CityData.get_voyage_effects).
+        // (CityData.get_voyage_effects). A sea voyage only.
         "tech_id": "compass",
         "icon": "compass.png",
         "name": "Compass: -5% voyage storm chance",
         "modifiers": [
-          { "target": "voyage_incident_reduction", "type": "percent", "value": 5 }
+          { "target": "voyage_incident_reduction", "type": "percent", "value": 5, "mode": "sea" }
         ]
       },
       {

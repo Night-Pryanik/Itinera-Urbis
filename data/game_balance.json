@@ -327,6 +327,13 @@
       "foreign_partner_count_min": 4,
       "foreign_partner_count_max": 12,
 
+      // foreign_partner_land_min — the smallest number of LAND partners of a new game when
+      //                          the city can reach the edge of the map overland. The sea
+      //                          share of the map sets how many partners are sea: the more
+      //                          sea, the more sea partners. A city cut off from the edge
+      //                          by water gets no land partners at all.
+      "foreign_partner_land_min": 2,
+
       // foreign_buy_price_multiplier — the price a partner pays for a unit against the local
       //                          price of the same good.
       "foreign_buy_price_multiplier": 2.0,
@@ -336,25 +343,32 @@
       "foreign_voyage_minutes_min": 5.0,
       "foreign_voyage_minutes_max": 10.0,
 
-      // foreign_vessels — the transport ships of the distant trade, in progression order.
-      // Each tier is unlocked by its technology, carries more (capacity, units per voyage
-      // in each direction) and crosses faster (time_factor scales the round trip of a partner).
-      "foreign_vessels": [
-        { "id": "galley", "name": "Galley", "tech": "shipbuilding", "capacity": 100, "time_factor": 1.0 },
-        { "id": "cog", "name": "Cog", "tech": "merchant_hulls", "capacity": 180, "time_factor": 0.9 },
-        { "id": "galleon", "name": "Galleon", "tech": "ocean_galleons", "capacity": 320, "time_factor": 0.85 }
+      // foreign_carriers — the carriers of the distant trade, in progression order within
+      // their mode. Each tier is unlocked by its technology (empty = the baseline of its
+      // mode), carries more (capacity, units per voyage in each direction) and moves faster
+      // (time_factor scales the round trip of a partner; below 1 is faster, above 1 is
+      // slower than the partner's round trip). mode is the transport the carrier serves:
+      // "sea" or "land"; a route uses the carriers of its partner's mode.
+      // incident_chance_factor scales the base incident chance of a voyage: a land carrier
+      // meets trouble on the road less often than a ship meets storms.
+      "foreign_carriers": [
+        { "id": "galley", "name": "Galley", "mode": "sea", "tech": "shipbuilding", "capacity": 100, "time_factor": 1.0, "incident_chance_factor": 1.0 },
+        { "id": "cog", "name": "Cog", "mode": "sea", "tech": "merchant_hulls", "capacity": 180, "time_factor": 0.9, "incident_chance_factor": 1.0 },
+        { "id": "galleon", "name": "Galleon", "mode": "sea", "tech": "ocean_galleons", "capacity": 320, "time_factor": 0.85, "incident_chance_factor": 1.0 },
+        { "id": "pack_train", "name": "Pack train", "mode": "land", "tech": "", "capacity": 60, "time_factor": 1.3, "incident_chance_factor": 0.5 }
       ],
 
-      // foreign_base_incident_chance — the chance that one storm roll catches the vessel
-      // in bad weather (see foreign_incident_rolls). A storm only delays the voyage by a
-      // repair stop; the cargo always arrives.
+      // foreign_base_incident_chance — the chance that one incident roll catches the
+      // carrier in trouble (see foreign_incident_rolls); the carrier of the mode scales it
+      // by its incident_chance_factor. An incident only delays the voyage by a repair or
+      // waiting stop; the cargo always arrives.
       "foreign_base_incident_chance": 0.35,
 
-      // foreign_incident_rolls — the storm rolls of one voyage, spread evenly over the
-      // sailing. Technologies that warn of the weather early can cut this count.
+      // foreign_incident_rolls — the incident rolls of one voyage, spread evenly over the
+      // sailing. Technologies that warn of the trouble early can cut this count.
       "foreign_incident_rolls": 4,
 
-      // foreign_repair_stop_fraction — how long one storm repair stops the vessel, as a
+      // foreign_repair_stop_fraction — how long one incident stop holds the carrier, as a
       // share of the sailing duration.
       "foreign_repair_stop_fraction": 0.15,
 

@@ -53,11 +53,14 @@ func check(cond: bool, msg: String) -> void:
         _failed = true
 
 
-func _route(route_id: String, state: String, progress: float, remaining: float) -> Dictionary:
+func _route(route_id: String, state: String, progress: float, remaining: float,
+        mode: String = "sea") -> Dictionary:
     return {
         "kind": "route",
         "id": route_id,
         "name": "Testpartner",
+        "mode": mode,
+        "carrier": "Galley" if mode == "sea" else "Pack train",
         "type": "route",
         "price": 0,
         "state": state,
@@ -71,10 +74,13 @@ func _route(route_id: String, state: String, progress: float, remaining: float) 
 
 
 func _run() -> void:
-    var main_map = load("res://scenes/MainMap.tscn").instantiate()
-    get_root().add_child(main_map)
     var game_data = get_root().get_node("GameData")
     var city_data = get_root().get_node("CityData")
+    # The world generation re-seeds the global RNG from this field: a fixed seed makes the
+    # map, the partners and their modes the same on every run.
+    city_data.world_seed = 31415
+    var main_map = load("res://scenes/MainMap.tscn").instantiate()
+    get_root().add_child(main_map)
     await process_frame
     await process_frame
     var city_ui = main_map.get_node_or_null("CityUI")
@@ -94,8 +100,8 @@ func _run() -> void:
             "the distant trade partners are hidden before Foreign Trade is researched")
     check(not tab.route_capacity_label.visible,
             "route capacity is hidden before Foreign Trade is researched")
-    check(not tab.vessel_label.visible,
-            "the vessel is hidden before Foreign Trade is researched")
+    check(not tab.carrier_label.visible,
+            "the carrier is hidden before Foreign Trade is researched")
     check(tab.route_capacity_label.get_parent() == tab.distant_section,
             "the route capacity belongs to the distant trade partners section")
     check(tab._route_button == null or tab._route_button.get_parent() == tab.distant_section,
@@ -112,19 +118,30 @@ func _run() -> void:
     check(tab.route_capacity_label.text == "Available trade routes: 1 / 3",
             "route capacity shows free slots out of the total capacity: "
                     + tab.route_capacity_label.text)
-    check(tab.vessel_label.visible
-            and tab.vessel_label.text == "Vessel: Galley — 100 units per voyage",
-            "the section names the current vessel and its cargo: " + tab.vessel_label.text)
+    check(tab.carrier_label.visible
+            and tab.carrier_label.text
+                    == "Sea: Galley — 100 units per voyage\nLand: Pack train — 60 units per voyage",
+            "the section names the carrier of each mode and its cargo: " + tab.carrier_label.text)
+    check(tab.carrier_label.tooltip_text
+            == "Sea: voyage time 100% of the partner's round trip\n"
+                    + "Land: voyage time 130% of the partner's round trip\n"
+                    + "Research new technologies to move larger, faster carriers.",
+            "the tooltip gives the voyage time of each carrier: "
+                    + tab.carrier_label.tooltip_text)
     city_data.unlocked_technologies.append("merchant_hulls")
     tab.update_values()
-    check(tab.vessel_label.text == "Vessel: Cog — 180 units per voyage"
-            and tab.vessel_label.tooltip_text.begins_with("Voyage time: 90%"),
-            "Seagoing Hulls switches the section to the cog: " + tab.vessel_label.text)
+    check(tab.carrier_label.text
+            == "Sea: Cog — 180 units per voyage\nLand: Pack train — 60 units per voyage"
+            and tab.carrier_label.tooltip_text
+                    .begins_with("Sea: voyage time 90% of the partner's round trip"),
+            "Seagoing Hulls switches the sea carrier to the cog: " + tab.carrier_label.text)
     city_data.unlocked_technologies.append("ocean_galleons")
     tab.update_values()
-    check(tab.vessel_label.text == "Vessel: Galleon — 320 units per voyage"
-            and tab.vessel_label.tooltip_text.begins_with("Voyage time: 85%"),
-            "Ocean Galleons switches the section to the galleon: " + tab.vessel_label.text)
+    check(tab.carrier_label.text
+            == "Sea: Galleon — 320 units per voyage\nLand: Pack train — 60 units per voyage"
+            and tab.carrier_label.tooltip_text
+                    .begins_with("Sea: voyage time 85% of the partner's round trip"),
+            "Ocean Galleons switches the sea carrier to the galleon: " + tab.carrier_label.text)
     city_data.unlocked_technologies.erase("merchant_hulls")
     city_data.unlocked_technologies.erase("ocean_galleons")
     tab.update_values()
@@ -176,7 +193,7 @@ func _run() -> void:
     check(bar_before != null, "a sailing route has a progress bar")
     check(cargo_before != null and cargo_before.visible
             and cargo_before.text == "wheat ×10",
-            "the route row shows the cargo the vessel carries: %s"
+            "the route row shows the cargo the carrier carries: %s"
                     % (cargo_before.text if cargo_before != null else "<no label>"))
     check(cargo_before != null and cargo_before.get_parent().get_parent() == tab.distant_list,
             "the route row lives in the list of the distant trade partners")
@@ -209,6 +226,28 @@ func _run() -> void:
     check(tab._route_status_text(recalled_status) == "Recalled: returning home, 60 sec left",
             "a recalled voyage shows that it is returning home: %s"
                     % tab._route_status_text(recalled_status))
+    var sea_repair := _route("r1", "sailing", 0.5, 60.0, "sea")
+    sea_repair["repairing"] = true
+    sea_repair["incident_hits"] = 1
+    check(tab._route_status_text(sea_repair) == "Storm damage: under repair, 60 sec left",
+            "a sea carrier under repair shows storm damage: %s"
+                    % tab._route_status_text(sea_repair))
+    var sea_hits := _route("r1", "sailing", 0.5, 60.0, "sea")
+    sea_hits["incident_hits"] = 2
+    check(tab._route_status_text(sea_hits) == "To partner, 60 sec left (storms survived: 2)",
+            "a sea voyage counts the storms it survived: %s"
+                    % tab._route_status_text(sea_hits))
+    var land_repair := _route("r1", "sailing", 0.5, 60.0, "land")
+    land_repair["repairing"] = true
+    land_repair["incident_hits"] = 1
+    check(tab._route_status_text(land_repair) == "Delayed on the way, 60 sec left",
+            "a land carrier under repair is delayed on the way: %s"
+                    % tab._route_status_text(land_repair))
+    var land_hits := _route("r1", "sailing", 0.5, 60.0, "land")
+    land_hits["incident_hits"] = 2
+    check(tab._route_status_text(land_hits) == "To partner, 60 sec left (delays on the way: 2)",
+            "a land voyage counts its delays: %s"
+                    % tab._route_status_text(land_hits))
 
     # ---- 3. The signature ignores the progress and the time left ----
     var sig_a: String = tab._routes_signature_of([_route("r1", "sailing", 0.1, 60.0)])
@@ -252,8 +291,8 @@ func _run() -> void:
     var recall_button: Button = tab._route_rows["r1"].get("recall", null)
     check(recall_button != null and not recall_button.disabled
             and recall_button.tooltip_text
-                    == "Turn the vessel around: it returns home in the time it has already sailed, and the route is cancelled.",
-            "the recall in the first half turns the vessel around: %s"
+                    == "Turn the carrier around: it returns home in the time it has already sailed, and the route is cancelled.",
+            "the recall in the first half turns the carrier around: %s"
                     % (recall_button.tooltip_text if recall_button != null else "<none>"))
     var homeward_route := _route("r1", "sailing", 0.7, 90.0)
     homeward_route["phase"] = "homeward"
@@ -263,7 +302,7 @@ func _run() -> void:
     recall_button = tab._route_rows["r1"].get("recall", null)
     check(recall_button != null and not recall_button.disabled
             and recall_button.tooltip_text
-                    == "The vessel is already returning home: the route is cancelled when it arrives.",
+                    == "The carrier is already returning home: the route is cancelled when it arrives.",
             "the recall in the second half only closes the route on arrival: %s"
                     % (recall_button.tooltip_text if recall_button != null else "<none>"))
     var recalled_route := _route("r1", "sailing", 0.5, 60.0)
@@ -276,7 +315,7 @@ func _run() -> void:
     recall_button = tab._route_rows["r1"].get("recall", null)
     check(recall_button != null and recall_button.disabled
             and recall_button.tooltip_text
-                    == "The route is already cancelled and the vessel is returning home.",
+                    == "The route is already cancelled and the carrier is returning home.",
             "an already recalled route cannot be recalled again")
     var closing_route := _route("r1", "sailing", 0.7, 90.0)
     closing_route["phase"] = "homeward"
@@ -313,27 +352,50 @@ func _run() -> void:
             "the route-plan panel does not overlap the partner goods columns")
     if town_ui._foreign_partner_option.item_count > 0:
         var partner: Dictionary = town_ui._foreign_partner
-        check(town_ui._foreign_partner_option.get_item_text(0)
-                == "%s — voyage %s" % [str(partner.get("name", "")),
-                        town_ui._format_voyage_time(float(partner.get("voyage_minutes", 0.0)))],
-                "the partner dropdown shows the voyage time before the route is created: "
-                        + town_ui._foreign_partner_option.get_item_text(0))
+        var open_index := -1
+        for index in range(town_ui._foreign_partners.size()):
+            if bool((town_ui._foreign_partners[index] as Dictionary).get("available", true)):
+                open_index = index
+                break
+        check(open_index >= 0
+                and town_ui._foreign_partner_option.selected == open_index
+                and str(partner.get("id", ""))
+                        == str((town_ui._foreign_partners[open_index] as Dictionary).get("id", "")),
+                "the window opens on the first open partner")
         check(town_ui._format_voyage_time(7.3) == "7 min 18 sec"
                 and town_ui._format_voyage_time(5.0) == "5 min",
                 "the voyage time is shown in minutes and whole seconds")
-        if town_ui._foreign_partner_option.item_count > 1:
-            var second_partner: Dictionary = town_ui._foreign_partners[1]
-            check(town_ui._foreign_partner_option.get_item_text(1)
-                    == "%s — voyage %s" % [str(second_partner.get("name", "")),
-                            town_ui._format_voyage_time(
-                                    float(second_partner.get("voyage_minutes", 0.0)))],
-                    "every partner entry carries its own voyage time")
-            town_ui._on_foreign_partner_selected(1)
-            check(town_ui._foreign_partner_option.selected == 1
+        for index in range(town_ui._foreign_partners.size()):
+            var entry: Dictionary = town_ui._foreign_partners[index]
+            var entry_mode := str(entry.get("mode", "sea"))
+            check(town_ui._foreign_partner_option.get_item_text(index)
+                    == _partner_text(town_ui, entry, city_data),
+                    "every partner entry carries its own mode and voyage time: "
+                            + town_ui._foreign_partner_option.get_item_text(index))
+            check(town_ui._foreign_partner_option.get_item_text(index).contains(
+                    " — %s, voyage " % ("sea partner" if entry_mode == "sea"
+                            else "land partner")),
+                    "the partner dropdown names the mode of the partner: "
+                            + town_ui._foreign_partner_option.get_item_text(index))
+            check(town_ui._foreign_partner_option.is_item_disabled(index)
+                    == not bool(entry.get("available", true)),
+                    "a closed partner stays in the list, disabled")
+        for index in range(town_ui._foreign_partners.size()):
+            if index == open_index or not bool((town_ui._foreign_partners[index]
+                    as Dictionary).get("available", true)):
+                continue
+            town_ui._on_foreign_partner_selected(index)
+            check(town_ui._foreign_partner_option.selected == index
                     and str(town_ui._foreign_partner.get("id", ""))
-                            == str(second_partner.get("id", "")),
+                            == str((town_ui._foreign_partners[index] as Dictionary).get("id", "")),
                     "choosing another partner selects its entry with its voyage time")
-            town_ui._on_foreign_partner_selected(0)
+            town_ui._on_foreign_partner_selected(open_index)
+            check(town_ui._foreign_partner_option.selected == open_index
+                    and str(town_ui._foreign_partner.get("id", ""))
+                            == str(partner.get("id", "")),
+                    "choosing the open partner back restores its plan")
+            break
+        var partner_mode := str(partner.get("mode", "sea"))
         # Every row of both columns carries the stars of the partner's quality level: the same
         # level its prices are settled at. The buy column used to show the city-warehouse
         # breakdown marker instead, which was empty for goods the city did not hold.
@@ -342,7 +404,7 @@ func _run() -> void:
                 "the partner options carry the quality level of every traded good")
         var options: Array = main_map.get_foreign_partner_options()
         check(not options.is_empty()
-                and options[0].get("quality", {}) == partner_quality,
+                and options[open_index].get("quality", {}) == partner_quality,
                 "get_foreign_partner_options passes the partner quality through")
         # The rows are keyed by display name too (two ids can share a name), so the check walks
         # the rows the player actually sees.
@@ -365,8 +427,9 @@ func _run() -> void:
             check(label.visible and label.text == game_data.get_quality_stars(quality_id)
                     and label.tooltip_text
                             == "Quality: " + game_data.get_quality_name(quality_id),
-                    "the buy row of %s shows the partner's quality stars: %s / %s"
-                            % [product_id, label.text, label.tooltip_text])
+                    "the buy row of %s shows the partner's quality stars: %s / %s (visible %s, expected %s)"
+                            % [product_id, label.text, label.tooltip_text, str(label.visible),
+                                    quality_id])
             var breakdown_hover := false
             for connection in label.mouse_entered.get_connections():
                 if str(connection.get("callable", Callable()).get_method()) \
@@ -391,8 +454,9 @@ func _run() -> void:
             check(label.visible and label.text == game_data.get_quality_stars(quality_id)
                     and label.tooltip_text
                             == "Quality: " + game_data.get_quality_name(quality_id),
-                    "the sell row of %s shows the partner's quality stars: %s / %s"
-                            % [str(display_name), label.text, label.tooltip_text])
+                    "the sell row of %s shows the partner's quality stars: %s / %s (visible %s, expected %s)"
+                            % [str(display_name), label.text, label.tooltip_text,
+                                    str(label.visible), quality_id])
             sell_quality_checked += 1
         check(sell_quality_checked > 0, "at least one partner good was checked in the sell column")
         var candidates: Array = []
@@ -458,7 +522,7 @@ func _run() -> void:
             expected_lines.append({"product_id": product_id,
                     "direction": str(candidate["direction"]), "amount": 10})
             check(submission.is_empty(),
-                    "adding a good to the plan does not send the vessel")
+                    "adding a good to the plan does not send the carrier")
             check(town_ui._foreign_route_plan.size() == expected_lines.size()
                     and str(town_ui.status_label.text) == "Ready to sail"
                     and town_ui._departure_button.visible,
@@ -471,17 +535,19 @@ func _run() -> void:
                                     town_ui._foreign_route_capacity(),
                                     town_ui._foreign_route_plan_used_capacity("buy"),
                                     town_ui._foreign_route_capacity()],
-                    "the plan panel shows loaded units against vessel capacity per direction")
-            check(town_ui._foreign_route_capacity() == 100,
-                    "the plan uses the galley's capacity by default")
+                    "the plan panel shows loaded units against carrier capacity per direction")
+            var base_cap := int(city_data.get_foreign_carrier(partner_mode).get("capacity", 100))
+            check(town_ui._foreign_route_capacity() == base_cap,
+                    "the plan uses the carrier of the partner's mode by default")
             city_data.unlocked_technologies.append("merchant_hulls")
             town_ui._update_foreign_route_plan_summary()
-            check(town_ui._foreign_route_capacity() == 180
+            var hull_cap := 180 if partner_mode == "sea" else base_cap
+            check(town_ui._foreign_route_capacity() == hull_cap
                     and town_ui._route_capacity_label.text
                             == "Cargo capacity: sell %d / %d, buy %d / %d units" \
-                            % [town_ui._foreign_route_plan_used_capacity("sell"), 180,
-                                    town_ui._foreign_route_plan_used_capacity("buy"), 180],
-                    "the plan follows the vessel unlocked by Seagoing Hulls")
+                            % [town_ui._foreign_route_plan_used_capacity("sell"), hull_cap,
+                                    town_ui._foreign_route_plan_used_capacity("buy"), hull_cap],
+                    "the plan follows the carrier unlocked by Seagoing Hulls")
             city_data.unlocked_technologies.erase("merchant_hulls")
             town_ui._update_foreign_route_plan_summary()
         var saved_plan: Array = (town_ui._foreign_route_plan as Array).duplicate(true)
@@ -498,12 +564,12 @@ func _run() -> void:
                 "a full hold in each direction is allowed by the route plan")
         town_ui._foreign_route_plan[1]["amount"] = cap + 1
         check(town_ui._foreign_route_plan_issue()
-                == "The purchase lines are larger than the cargo of the vessel (%d units)." % cap,
+                == "The purchase lines are larger than the cargo of the carrier (%d units)." % cap,
                 "the route plan rejects purchase lines over the capacity")
         town_ui._foreign_route_plan[1]["amount"] = cap
         town_ui._foreign_route_plan[0]["amount"] = cap + 1
         check(town_ui._foreign_route_plan_issue()
-                == "The sale lines are larger than the cargo of the vessel (%d units)." % cap,
+                == "The sale lines are larger than the cargo of the carrier (%d units)." % cap,
                 "the route plan rejects sale lines over the capacity")
         town_ui._foreign_route_plan = saved_plan
         town_ui._update_foreign_route_plan_panel()
@@ -566,7 +632,51 @@ func _run() -> void:
     check(not town_ui.visible and not city_ui.visible,
             "closing a partner window opened outside the city returns to the map")
 
+    # ---- 8. A closed sea partner stays in the list, disabled, with the reason ----
+    var closed_sea := {
+        "id": "closed_port", "name": "Closedport", "mode": "sea", "available": false,
+        "reason": "A sea partner needs a harbor on the sea coast.", "voyage_minutes": 5.0,
+        "quality": {}, "sell_pool": ["bread"], "buy_pool": ["wheat"],
+    }
+    var open_land := {
+        "id": "open_port", "name": "Openport", "mode": "land", "available": true,
+        "reason": "", "voyage_minutes": 5.0,
+        "quality": {}, "sell_pool": ["bread"], "buy_pool": ["wheat"],
+    }
+    town_ui.open_foreign_trade([closed_sea, open_land])
+    await process_frame
+    check(town_ui._foreign_partner_option.item_count == 2
+            and town_ui._foreign_partner_option.is_item_disabled(0)
+            and not town_ui._foreign_partner_option.is_item_disabled(1),
+            "a closed sea partner is listed disabled, an open land partner stays selectable")
+    check(town_ui._foreign_partner_option.get_popup().get_item_tooltip(0)
+            == "A sea partner needs a harbor on the sea coast.",
+            "the closed partner carries the reason in its tooltip")
+    check(str(town_ui._foreign_partner.get("id", "")) == "open_port",
+            "the window opens on the open partner when the first one is closed")
+    town_ui._on_foreign_partner_selected(0)
+    check(town_ui._foreign_partner_locked()
+            and town_ui._foreign_route_plan_issue()
+                    == "A sea partner needs a harbor on the sea coast."
+            and town_ui._departure_button.disabled,
+            "the plan of a closed partner is refused with the reason")
+    town_ui.close_town()
+
     _finish()
+
+
+# The dropdown text a partner should have: the name, its mode and the effective voyage time of
+# the carrier of that mode under the city's voyage effects.
+func _partner_text(town_ui, partner: Dictionary, city_data) -> String:
+    var mode := str(partner.get("mode", "sea"))
+    var carrier: Dictionary = city_data.get_foreign_carrier(mode)
+    var factor := clampf(float(carrier.get("time_factor", 1.0)), 0.01, 10.0)
+    var effects: Dictionary = city_data.get_voyage_effects(mode)
+    var reduction := clampf(float(effects.get("voyage_time_reduction", 0.0)), 0.0, 1.0)
+    var kind := "sea partner" if mode == "sea" else "land partner"
+    return "%s — %s, voyage %s" % [str(partner.get("name", "")), kind,
+            town_ui._format_voyage_time(float(partner.get("voyage_minutes", 0.0)) * factor
+                    * (1.0 - reduction))]
 
 
 func _finish() -> void:

@@ -273,7 +273,7 @@ func _initialize_map():
     # The foreign partners come after the towns: their unique resources are the resources
     # that no town ring holds (see foreign_partner_manager.gd).
     foreign_partner_manager.generate(tile_data, town_manager.towns, CityData.world_partner_count,
-            CityData.world_seed, CityData.current_era_index)
+            CityData.world_seed, CityData.current_era_index, city_row, city_col)
     foreign_trade_manager.initialize(foreign_partner_manager)
 
     # The mirrors town_hexes / town_influence_hexes are built ONLY AFTER generate_towns:

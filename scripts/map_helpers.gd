@@ -1645,6 +1645,10 @@ static func is_mountain_terrain(terrain_id: String) -> bool:
 static func _water_body_type(terrain_id: String) -> String:
     return "sea" if terrain_id == "shallow_sea" else terrain_id
 
+## Whether a type of the terrain is a sea one (either sea depth); a lake is not a sea.
+static func is_sea_terrain(terrain_id: String) -> bool:
+    return _water_body_type(terrain_id) == "sea"
+
 ## Whether the hex (row, col) has a neighbour that is water (a lake/the sea). The
 ## hex itself can be any: checking the type of the hex is the concern of the calling
 ## code.
@@ -1708,6 +1712,63 @@ static func has_harbor_access(tile_data: Array, row: int, col: int, map_rows: in
                         and not bool(nt.get("decorative", false)):
                     return true
     return false
+
+## Whether the city can reach the edge of the map by land: a path of non-water hexes
+## from (row, col) to any border hex. A city cut off from the edge by water (an island,
+## a peninsula closed by the sea) has no overland way to the world beyond the map.
+static func has_land_path_to_edge(tile_data: Array, row: int, col: int, map_rows: int, map_cols: int) -> bool:
+    if row < 0 or row >= map_rows or col < 0 or col >= map_cols:
+        return false
+    var start = tile_data[row][col]
+    if start == null or is_water_terrain(str(start.get("terrain", ""))):
+        return false
+    var visited := {}
+    var queue: Array = [{"row": row, "col": col}]
+    visited[row * map_cols + col] = true
+    while not queue.is_empty():
+        var cur: Dictionary = queue.pop_front()
+        var r := int(cur["row"])
+        var c := int(cur["col"])
+        if r == 0 or c == 0 or r == map_rows - 1 or c == map_cols - 1:
+            return true
+        for n in HexUtils.get_neighbors_odd_r(r, c, map_rows, map_cols):
+            var key: int = n.row * map_cols + n.col
+            if visited.has(key):
+                continue
+            var nt = tile_data[n.row][n.col]
+            if nt == null or is_water_terrain(str(nt.get("terrain", ""))):
+                continue
+            visited[key] = true
+            queue.push_back({"row": n.row, "col": n.col})
+    return false
+
+
+## Whether the player has a harbor on the coast of a sea body (sea / shallow_sea): a
+## non-decorative improvement with water_body_harbor on a land hex beside the sea. A
+## harbor on a lake does not count, and neither does the decorative harbor of a town.
+static func has_sea_harbor(tile_data: Array, map_rows: int, map_cols: int) -> bool:
+    for row in range(map_rows):
+        var line = tile_data[row]
+        if line == null:
+            continue
+        for col in range(map_cols):
+            var tile = line[col]
+            if tile == null or bool(tile.get("decorative", false)):
+                continue
+            var imp_id = tile.get("improvement", null)
+            if imp_id == null or imp_id == "":
+                continue
+            var imp_data: Dictionary = GameData.improvements.get(str(imp_id), {})
+            if not bool(imp_data.get("water_body_harbor", false)):
+                continue
+            for n in HexUtils.get_neighbors_odd_r(row, col, map_rows, map_cols):
+                var nt = tile_data[n.row][n.col]
+                if nt == null:
+                    continue
+                if is_sea_terrain(str(nt.get("terrain", ""))):
+                    return true
+    return false
+
 
 ## Finds the shortest sea trade route between any harbor in the town's influence
 ## ring and a player-built harbor on the same connected sea body ("sea" /

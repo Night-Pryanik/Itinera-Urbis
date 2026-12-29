@@ -58,6 +58,7 @@ var _consumption_ui = null
 class VoyagePartnerStub extends RefCounted:
     var partner := {
         "id": "partner_1",
+        "mode": "sea",
         "voyage_minutes": 5.0,
         "sell_pool": ["wheat"],
         "buy_pool": ["wheat"],
@@ -1025,7 +1026,9 @@ func _test_voyage_supply(state: Dictionary) -> void:
             "a working boatyard writes off amount=%d copper_sheet per interval=%s" % [amount, str(interval)],
             state)
 
-    # The foreign trade manager fixes both effects at the departure.
+    # The foreign trade manager fixes both effects at the departure. The partner is a sea
+    # one, so the city needs a harbor on the sea coast of the live map.
+    check(_ensure_sea_harbor(), "the live map has a sea coast to put the harbor on", state)
     var trade_script = load("res://scripts/foreign_trade_manager.gd")
     var manager = trade_script.new()
     var partners = VoyagePartnerStub.new()
@@ -1046,6 +1049,33 @@ func _test_voyage_supply(state: Dictionary) -> void:
             "the departure duration carries the time reduction (got: %s)" % str(route.get("duration", "")), state)
     check(is_equal_approx(float(route.get("incident_chance", -1.0)), clampf(base_chance - incident_red, 0.0, 1.0)),
             "the departure incident chance carries the reduction (got: %s)" % str(route.get("incident_chance", "")), state)
+
+
+# Puts a harbor on a coastal land hex of the live map: a sea partner is open only while the
+# city has a harbor on the sea coast. Returns false when the map has no sea coast at all.
+func _ensure_sea_harbor() -> bool:
+    var main_map = get_root().get_node_or_null("MainMap")
+    if main_map == null:
+        return false
+    var tiles = main_map.get("tile_data")
+    if not (tiles is Array) or tiles.is_empty():
+        return false
+    var map_helpers = load("res://scripts/map_helpers.gd")
+    var rows: int = int(main_map.map_rows)
+    var cols: int = int(main_map.map_cols)
+    for row in range(rows):
+        for col in range(cols):
+            var tile = tiles[row][col]
+            if tile == null or bool(tile.get("decorative", false)):
+                continue
+            if map_helpers.is_water_terrain(str(tile.get("terrain", ""))):
+                continue
+            for n in HexUtils.get_neighbors_odd_r(row, col, rows, cols):
+                var nt = tiles[n.row][n.col]
+                if nt != null and map_helpers.is_sea_terrain(str(nt.get("terrain", ""))):
+                    tile["improvement"] = "harbor"
+                    return true
+    return false
 
 
 # Runs the building consumption for the length of the interval in SIMULATION_TICK steps —
