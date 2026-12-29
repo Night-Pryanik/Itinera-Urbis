@@ -4501,7 +4501,22 @@ func get_builder_labor() -> float:
 
 # The number of route slots of the foreign trade: one per staffed market on the recipe.
 func get_foreign_trade_slots() -> int:
-    return foreign_trade_slots
+    return foreign_trade_slots * (1 + _foreign_trade_slots_bonus())
+
+
+# How many additional foreign routes each trader runs (the voyage targets in
+# data/modifiers.json): pooled capital lets one trading house keep several
+# ventures at sea at once. A plain count, summed over the unlocked technologies.
+func _foreign_trade_slots_bonus() -> int:
+    var bonus := 0
+    for tm in GameData.modifiers.get("tech_modifiers", []):
+        var tech_id := str(tm.get("tech_id", ""))
+        if tech_id.is_empty() or not is_tech_unlocked(tech_id):
+            continue
+        for mod in tm.get("modifiers", []):
+            if str(mod.get("target", "")) == "foreign_trade_slots_per_trader":
+                bonus += int(round(float(mod.get("value", 0))))
+    return maxi(0, bonus)
 
 # The vessel of the distant trade: the highest tier of foreign_vessels whose technology
 # is unlocked. The first tier is the baseline of the mechanic and applies before any

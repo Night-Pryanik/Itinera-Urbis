@@ -115,6 +115,7 @@ the save format.
 
 - The recipe "Foreign Trade" (`long_distance_trade`) runs in the Market, performed by a trader.
 - One trader on that recipe provides one route slot. The slot is in use while the trader performs the recipe.
+  The Joint-Stock Company technology lets each trader run one additional route at a time.
 - When the trader is taken off the recipe, the current voyage is completed, the route is removed,
   and the goods not yet loaded return to the warehouse. The route must be created again when the trader returns.
 

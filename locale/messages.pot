@@ -8978,6 +8978,10 @@ msgid "Internal-market trade income: +10%"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
+msgid "Joint-Stock Company: +1 foreign route per trader"
+msgstr ""
+
+msgctxt "modifiers.tech_modifiers.name"
 msgid "Lumberjack: +10% production"
 msgstr ""
 
@@ -16310,6 +16314,10 @@ msgid "Enables water-powered upgrades for the [ref:buildings:paper_workshop] and
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Foreign voyages ([ref:technologies:long_distance_trade|Foreign Trade]): each trader on the foreign-trade market runs one additional route at a time (+1 foreign route per trader)."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Germ theory names the agents of disease and remedies are found against them, so the illness runs a milder course and the thresholds of sickness deepen: poor health spans a deficit of −1 to −7, widespread illness −8 to −14, and the epidemic begins only at −15 and below."
 msgstr ""
 
@@ -16619,6 +16627,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "A market at the edge of the known world is not the end of trade. Merchants who knew the stars and the carry of a hull sent their wares past the last road, to ports and courts no map of the region showed: the bargain was written in the ledger of the city, not on its fields. The caravanserai of the steppe and the counting houses of the monsoon coast kept the same book."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "A merchant ventured his own strongbox on a single hull, and one wreck ruined him. The chartered company sold the risk in slices: hundreds of subscribers bought a share of the fleet, and with their pooled coin the house could keep several ventures at sea at once, absorb the losses from the profits of the survivors, and bargain in ports it had never seen. Capital learned to sail in a fleet."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -17346,6 +17358,10 @@ msgid "Jewelry"
 msgstr ""
 
 msgctxt "technologies.name"
+msgid "Joint-Stock Company"
+msgstr ""
+
+msgctxt "technologies.name"
 msgid "Judiciary"
 msgstr ""
 
@@ -17707,6 +17723,10 @@ msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Galleon: 320 units per voyage, -15% voyage time"
+msgstr ""
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Joint-Stock Company: +1 foreign route per trader"
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
