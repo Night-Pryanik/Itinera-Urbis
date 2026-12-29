@@ -115,7 +115,8 @@ the save format.
 
 - The recipe "Foreign Trade" (`long_distance_trade`) runs in the Market, performed by a trader.
 - One trader on that recipe provides one route slot. The slot is in use while the trader performs the recipe.
-  The Joint-Stock Company technology lets each trader run one additional route at a time.
+  The Joint-Stock Company technology lets each trader run one additional route at a time. Banking gives
+  every Market a second trader place; it can stay on internal market trade or run a voyage.
 - When the trader is taken off the recipe, the current voyage is completed, the route is removed,
   and the goods not yet loaded return to the warehouse. The route must be created again when the trader returns.
 
@@ -174,8 +175,9 @@ What is in the game now, and where it lives.
   and skips the trade on arrival; a recall in the second half only sets `recalled` / `retiring`.
   Storms never lose cargo: the sale and the purchase always settle and the bought goods
   always reach the warehouse; a storm only costs the repair time.
-- **Slots.** `CityData.foreign_trade_slots` counts the staffed markets that run the recipe, one slot
-  each. A route over the limit is retired: the voyage at sea completes, then the route is removed.
+- **Slots.** `CityData.foreign_trade_slots` counts the staffed foreign-trade places that run the recipe,
+  one slot each (a Market has two places once Banking is researched). A route over the limit is retired: the
+  voyage at sea completes, then the route is removed.
   A route that is leaving keeps its position until it has arrived, so the next route of the trader
   waits for it (create_route refuses it); a new route never sits behind a leaving one. After a load
   the count is rebuilt from the saved assignments (`CityData.recalculate_foreign_trade_slots`)

@@ -16350,7 +16350,7 @@ msgid "Specialized farming: growing cash crops. Allows you to build [ref:improve
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Tax income: +10%.\nInternal-market trade income: +10%.\nExternal-market trade income: +10%."
+msgid "Tax income: +10%.\nInternal-market trade income: +10%.\nExternal-market trade income: +10%.\nAdds one production slot to the [ref:buildings:market]."
 msgstr ""
 
 msgctxt "technologies.description"
