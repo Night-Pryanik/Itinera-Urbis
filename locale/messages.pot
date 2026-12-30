@@ -9047,6 +9047,10 @@ msgid "Blacksmith and jeweler: +10% production"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
+msgid "Builder, ropemaker, boatbuilder: +10% production"
+msgstr ""
+
+msgctxt "modifiers.tech_modifiers.name"
 msgid "Compass: -5% voyage storm chance"
 msgstr ""
 
@@ -9120,6 +9124,10 @@ msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
 msgid "Optician: +10% production"
+msgstr ""
+
+msgctxt "modifiers.tech_modifiers.name"
+msgid "Physics: blacksmiths +10% production only where fresh water is available"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
@@ -16479,11 +16487,23 @@ msgid "Tax income: +10%.\nInternal-market trade income: +10%.\nExternal-market t
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "The fluid that starts in rubbed amber ends in a wire: a current that can be led where it is needed and spent as work. Leyden jars and lightning rods were marvels; now the bolt has a road built for it, and the engines of the coming age are waiting for it."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "The knowledge that opens the way to markets beyond the known world."
 msgstr ""
 
 msgctxt "technologies.description"
 msgid "The master of the [ref:buildings:mint] now tests the metal as well as strikes it: +50% to the seigniorage of the coins.\nConsumes precision instruments."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "The motions of heavy bodies become rules: lever, pulley, falling water and the flight of a stone are weighed and numbered. Adds one production slot to the [ref:buildings:windmill]. [ref:professions:blacksmith|blacksmiths] gain +10% production where fresh water runs, water wheels driving their bellows and hammers. The pulley, the lever and the inclined plane likewise speed the [ref:professions:builder|builders], the [ref:professions:ropemaker|ropemakers] and the [ref:professions:boatbuilder|boatbuilders]: +10% production."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "The needle's secret is named: it turns north because the earth itself is a great magnet, and the magnetic pole is not the true pole. The sailor's charm becomes natural philosophy — the lodestone, questioned and weighed, gives up the laws of the invisible pull."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -16927,6 +16947,10 @@ msgid "For centuries potters watched sand and alkali turn in their kilns into a 
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "For two thousand years the millwright and the smith knew their machines the way a rider knows his horse — by feel, and the knowledge died with the hands that held it. When natural philosophy turned from what things are made of to how they move, the machine acquired a theory of its own: Archimedes weighing a crown in his bath and reading the lever's law from a balance beam; Ibn al-Haytham shutting light into a darkened chamber to measure it; Buridan and Oresme in the schools asking why a thrown stone holds its flight, and answering with impetus rather than habit. Falling water, turning wheels, swinging pendulums: each became a quantity that could be set down in numbers before it was cut in wood. A mill built by rule outlasted a mill built by memory, and the craftsman's feel became the engineer's proof."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "Hand pressing leaves much of the oil locked in the cake. Wooden wedges driven between stout timbers multiply the blow of a mallet many times over, and a row of presses can work several batches at once while the [ref:products:vegetable_oil] runs into a common trough. Workshops from the Nile valley to South and East Asia and West Africa each shaped the press to their own timber and oilseed. The [ref:buildings:oil_mill] gathers them under one roof, turning seed into oil at a scale no household press can match."
 msgstr ""
 
@@ -17071,6 +17095,10 @@ msgid "Ropes became an important material for building, sailing and farming, let
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "Rubbed amber begins the story, as it did for Thales: straws leaping to the cloth. For two thousand years the spark stayed a traveller's marvel — jars that bit the curious hand, rods that coaxed lightning down out of the sky and bottled it. What changed was patience. Galvani's frogs danced on brass hooks, Volta stacked his discs of zinc and silver into a pile that raised a steady stream, Ørsted watched a compass needle swing beside a wire carrying the current, and Faraday turned the stream back into motion. The invisible fluid acquired roads of copper wire; along those roads would travel the dynamo and the motor, and work that once needed muscle began to answer a switch."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "Salt became an important product for preserving food."
 msgstr ""
 
@@ -17096,6 +17124,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "Tar sealed ships, ropes and leather, and it came both from a burning pine heap and from the bituminous ground."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "Thales already knew that amber rubbed with wool draws straws, and that the lodestone found near Magnesia draws iron; the two marvels waited two thousand years to be recognised as kin. Chinese diviners floated lodestone spoons over bronze plates, and by the time sailors carried the needle to sea across clouded waters, nobody was asking the stone why it turned. In 1269 Petrus Peregrinus, at the siege of Lucera, wrote down the first laws of the lodestone: unlike poles attract, like repel, and a needle pivoted freely will seek the pole of the earth itself. Three centuries on, William Gilbert took a small round earth cut from lodestone — a terrella — and showed the needle dipping toward its pole, so that the declination wandering across every sea chart became a number with a cause. The sailor's charm was explained at last; and explanation, given time, arms itself with coils and currents."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -17411,6 +17443,10 @@ msgid "Dyeing"
 msgstr ""
 
 msgctxt "technologies.name"
+msgid "Electricity"
+msgstr ""
+
+msgctxt "technologies.name"
 msgid "Emporia"
 msgstr ""
 
@@ -17504,6 +17540,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Leatherworking"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Magnetism"
 msgstr ""
 
 msgctxt "technologies.name"
@@ -17616,6 +17656,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Pharmacy"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Physics"
 msgstr ""
 
 msgctxt "technologies.name"
@@ -17851,6 +17895,10 @@ msgid "Automatically collects a poll tax from every citizen."
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
+msgid "Builder, ropemaker, boatbuilder: +10% production"
+msgstr ""
+
+msgctxt "technologies.unlock_effects.name"
 msgid "Cog: 180 units per voyage, -10% voyage time"
 msgstr ""
 
@@ -17884,6 +17932,10 @@ msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Natural Philosophy: +15% scholar output"
+msgstr ""
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Physics: blacksmiths +10% production only where fresh water is available"
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"

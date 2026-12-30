@@ -12,6 +12,16 @@
       "prerequisites": [ [ "rolling_mill" ] ],
       "description": "Unlocks [ref:products:copper_sheet|copper sheets] rolled from [ref:products:copper|copper] in the [ref:buildings:smithing_manufactory|smithing manufactory]. While [ref:professions:boatbuilder|boatbuilders] at the [ref:buildings:boatyard|boatyard] are supplied with sheets, foreign voyages lose fewer cargoes and sail faster: the loss chance falls and the voyage time falls with it.",
       "flavor": "A wooden bottom in warm seawater is a banquet: the shipworm bores it to lace, and weed and barnacles roughen what the worm leaves. Copper plates nailed over the planking poison the worm on its first bite and leave the hull too clean for fouling to hold, so a coppered vessel keeps the speed her lines promised. The first coppered bottoms also rotted their own iron fastenings where copper met iron in the sea — a galvanic lesson the yards answered with bolts of copper alloy."
+    },
+    {
+      "id": "electricity",
+      "name": "Electricity",
+      "era": "modern",
+      "science_cost": 12.0,
+      "icon": "electricity.png",
+      "prerequisites": [ [ "magnetism" ] ],
+      "description": "The fluid that starts in rubbed amber ends in a wire: a current that can be led where it is needed and spent as work. Leyden jars and lightning rods were marvels; now the bolt has a road built for it, and the engines of the coming age are waiting for it.",
+      "flavor": "Rubbed amber begins the story, as it did for Thales: straws leaping to the cloth. For two thousand years the spark stayed a traveller's marvel — jars that bit the curious hand, rods that coaxed lightning down out of the sky and bottled it. What changed was patience. Galvani's frogs danced on brass hooks, Volta stacked his discs of zinc and silver into a pile that raised a steady stream, Ørsted watched a compass needle swing beside a wire carrying the current, and Faraday turned the stream back into motion. The invisible fluid acquired roads of copper wire; along those roads would travel the dynamo and the motor, and work that once needed muscle began to answer a switch."
     }
   ]
 }

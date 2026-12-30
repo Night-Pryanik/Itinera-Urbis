@@ -388,6 +388,20 @@
       "unlock_effects": [
         { "icon": "shipbuilding.png", "name": "Cog: 180 units per voyage, -10% voyage time" }
       ]
+    },
+    {
+      "id": "physics",
+      "name": "Physics",
+      "era": "medieval",
+      "science_cost": 6.0,
+      "prerequisites": [ [ "natural_philosophy" ] ],
+      "icon": "physics.png",
+      "description": "The motions of heavy bodies become rules: lever, pulley, falling water and the flight of a stone are weighed and numbered. Adds one production slot to the [ref:buildings:windmill]. [ref:professions:blacksmith|blacksmiths] gain +10% production where fresh water runs, water wheels driving their bellows and hammers. The pulley, the lever and the inclined plane likewise speed the [ref:professions:builder|builders], the [ref:professions:ropemaker|ropemakers] and the [ref:professions:boatbuilder|boatbuilders]: +10% production.",
+      "flavor": "For two thousand years the millwright and the smith knew their machines the way a rider knows his horse — by feel, and the knowledge died with the hands that held it. When natural philosophy turned from what things are made of to how they move, the machine acquired a theory of its own: Archimedes weighing a crown in his bath and reading the lever's law from a balance beam; Ibn al-Haytham shutting light into a darkened chamber to measure it; Buridan and Oresme in the schools asking why a thrown stone holds its flight, and answering with impetus rather than habit. Falling water, turning wheels, swinging pendulums: each became a quantity that could be set down in numbers before it was cut in wood. A mill built by rule outlasted a mill built by memory, and the craftsman's feel became the engineer's proof.",
+      "unlock_effects": [
+        { "icon": "production_bonus.png", "name": "Physics: blacksmiths +10% production only where fresh water is available" },
+        { "icon": "production_bonus.png", "name": "Builder, ropemaker, boatbuilder: +10% production" }
+      ]
     }
   ]
 }

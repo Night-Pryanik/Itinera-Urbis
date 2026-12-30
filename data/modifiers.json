@@ -134,6 +134,38 @@
         "building_production_slots": { "animal_mill": 1, "water_mill": 1 }
       },
       {
+        // The quantified machine again: the windmill, geared by rule rather
+        // than by habit, turns a second pair of stones, and the smith's
+        // bellows and trip hammer, driven by a water wheel, work steadily
+        // where fresh water runs. The smithing bonus targets the blacksmith
+        // trade, so it reaches the forge, the workshop and the manufactory
+        // alike; the two effects stay separate records because only the
+        // smithing needs the water.
+        "tech_id": "physics",
+        "building_production_slots": { "windmill": 1 }
+      },
+      {
+        "tech_id": "physics",
+        "icon": "production_bonus.png",
+        "name": "Physics: blacksmiths +10% production only where fresh water is available",
+        "requires_water": true,
+        "profession_production_multiplier": { "blacksmith": 1.1 }
+      },
+      {
+        // The pulley, the lever and the inclined plane, computed instead of
+        // guessed: the builder's treadwheel crane, the ropemaker's laying
+        // machine and the boatbuilder's launch ways all trade force for
+        // distance by the same reckoning. The miner, the quarryman and the
+        // mason already work under the cogwheel's gearing, so Physics takes
+        // up the trades it still owes their machine age.
+        "tech_id": "physics",
+        "icon": "production_bonus.png",
+        "name": "Builder, ropemaker, boatbuilder: +10% production",
+        "profession_production_multiplier": {
+          "builder": 1.1, "ropemaker": 1.1, "boatbuilder": 1.1
+        }
+      },
+      {
         // Padded rigid shoulder harness: draft horses pull heavier plows, mill
         // sweeps and road wagons without choking on a throat strap. The bonus
         // targets the farmer's trade on the map; the animal mill is the exception
