@@ -9121,6 +9121,10 @@ msgid "Optician: +10% production"
 msgstr "Оптик: +10% к производству"
 
 msgctxt "modifiers.tech_modifiers.name"
+msgid "Physics: water-driven bellows at the forge +20% only where fresh water is available"
+msgstr "Физика: водяные мехи в кузнице +20% только там, где есть свежая вода"
+
+msgctxt "modifiers.tech_modifiers.name"
 msgid "Planters: +30% production"
 msgstr "Плантаторы: +30% к производству"
 
@@ -16477,12 +16481,24 @@ msgid "Tax income: +10%.\nInternal-market trade income: +10%.\nExternal-market t
 msgstr "Налоговый доход: +10%.\nДоход от торговли на внутреннем рынке: +10%.\nДоход от торговли на внешнем рынке: +10%.\nДобавляет один производственный слот [ref:buildings:market|рынку]."
 
 msgctxt "technologies.description"
+msgid "The fluid that starts in rubbed amber ends in a wire: a current that can be led where it is needed and spent as work. Leyden jars and lightning rods were marvels; now the bolt has a road built for it, and the engines of the coming age are waiting for it."
+msgstr "Сила, что начинается в потёртом янтаре, заканчивается в проводе: ток,который можно направить куда нужно и потратить как работу. Лейденскиебанки и молниеотводы были чудесами; теперь у молнии есть дорога,построенная для неё, и двигатели грядущего века ждут её."
+
+msgctxt "technologies.description"
 msgid "The knowledge that opens the way to markets beyond the known world."
 msgstr "Знание, открывающее путь к рынкам за пределами известного мира."
 
 msgctxt "technologies.description"
 msgid "The master of the [ref:buildings:mint] now tests the metal as well as strikes it: +50% to the seigniorage of the coins.\nConsumes precision instruments."
 msgstr "Мастер [ref:buildings:mint|монетного двора] теперь не только чеканит, но и испытывает металл: +50% к сеньоражу монет.\nРасходует точные инструменты."
+
+msgctxt "technologies.description"
+msgid "The motions of heavy bodies become rules: lever, pulley, falling water and the flight of a stone are weighed and numbered. Adds one production slot to the [ref:buildings:windmill]. The water-driven bellows of the [ref:buildings:forge] gain +20% production where fresh water runs."
+msgstr "Движения тяжёлых тел становятся правилами: рычаг, блок, падающая вода иполёт камня взвешены и сосчитаны. Добавляет один производственный слот:[ref:buildings:windmill]. Водяные мехи [ref:buildings:forge] дают +20% кпроизводству там, где есть свежая вода."
+
+msgctxt "technologies.description"
+msgid "The needle's secret is named: it turns north because the earth itself is a great magnet, and the magnetic pole is not the true pole. The sailor's charm becomes natural philosophy — the lodestone, questioned and weighed, gives up the laws of the invisible pull."
+msgstr "Секрет стрелки назван: она указывает на север потому, что сама Земля —великий магнит, а магнитный полюс не совпадает с истинным. Талисман морякастановится натурфилософией: расспрошенный и взвешенный магнит выдаётзаконы невидимой силы."
 
 msgctxt "technologies.description"
 msgid "The reading of the sky: the fixed points by which the traveller names the distant road and the husbandman counts the seasons.\nForeign voyages ([ref:technologies:long_distance_trade|Foreign Trade]) are caught by storms less often and sail faster under a star-wise course: -5% voyage storm chance, -5% voyage time."
@@ -16925,6 +16941,10 @@ msgid "For centuries potters watched sand and alkali turn in their kilns into a 
 msgstr "Веками гончары наблюдали, как песок и щелочь в их печах превращаются в блестящую стеклянную корку. Однажды кому-то пришло в голову сделать это намеренно. Стеклоделие стало не просто случайностью, а осознанным ремеслом. Новый материал изменил мир: бусы, амулеты, а позже — посуда и окна. Прозрачность стала символом просвещения."
 
 msgctxt "technologies.flavor"
+msgid "For two thousand years the millwright and the smith knew their machines the way a rider knows his horse — by feel, and the knowledge died with the hands that held it. When natural philosophy turned from what things are made of to how they move, the machine acquired a theory of its own: Archimedes weighing a crown in his bath and reading the lever's law from a balance beam; Ibn al-Haytham shutting light into a darkened chamber to measure it; Buridan and Oresme in the schools asking why a thrown stone holds its flight, and answering with impetus rather than habit. Falling water, turning wheels, swinging pendulums: each became a quantity that could be set down in numbers before it was cut in wood. A mill built by rule outlasted a mill built by memory, and the craftsman's feel became the engineer's proof."
+msgstr "Две тысячи лет мельник и кузнец знали свои машины так, как всадник знаетлошадь, — на ощупь, и знание умирало вместе с руками, что его держали.Когда натурфилософия повернулась от того, из чего вещи сделаны, к тому,как они движутся, у машины появилась своя теория: Архимед взвешиваеткорону в бане и читает закон рычага по коромыслу весов; Ибн аль-Хайсамзапирает свет в тёмной комнате, чтобы измерить его; Буридан и Орем вшколах спрашивают, почему брошенный камень удерживает полёт, и отвечаютимпетусом, а не привычкой. Падающая вода, вращающиеся колёса, качающиесямаятники: каждое стало величиной, которую можно записать числом прежде,чем вырезать из дерева. Мельница, построенная по правилу, переживаламельницу, построенную по памяти, и чутьё ремесленника сталодоказательством инженера."
+
+msgctxt "technologies.flavor"
 msgid "Hand pressing leaves much of the oil locked in the cake. Wooden wedges driven between stout timbers multiply the blow of a mallet many times over, and a row of presses can work several batches at once while the [ref:products:vegetable_oil] runs into a common trough. Workshops from the Nile valley to South and East Asia and West Africa each shaped the press to their own timber and oilseed. The [ref:buildings:oil_mill] gathers them under one roof, turning seed into oil at a scale no household press can match."
 msgstr "Ручной пресс оставляет много масла в жмыхе. Деревянные клинья, вбитые между крепкими брусьями, во много раз умножают силу удара молота, и ряд прессов работает сразу с несколькими партиями, пока [ref:products:vegetable_oil|растительное масло] стекает в общий желоб. Мастерские от долины Нила до Южной и Восточной Азии и Западной Африки приспосабливали такой пресс к своему лесу и своим масличным культурам. [ref:buildings:oil_mill|Маслобойня] сводит их под одну крышу и перерабатывает семена в масштабе, недоступном домашнему прессу."
 
@@ -17069,6 +17089,10 @@ msgid "Ropes became an important material for building, sailing and farming, let
 msgstr "Верёвки стали важным материалом для строительства, мореплавания и сельского хозяйства, позволяя связывать, тянуть и поднимать грузы."
 
 msgctxt "technologies.flavor"
+msgid "Rubbed amber begins the story, as it did for Thales: straws leaping to the cloth. For two thousand years the spark stayed a traveller's marvel — jars that bit the curious hand, rods that coaxed lightning down out of the sky and bottled it. What changed was patience. Galvani's frogs danced on brass hooks, Volta stacked his discs of zinc and silver into a pile that raised a steady stream, Ørsted watched a compass needle swing beside a wire carrying the current, and Faraday turned the stream back into motion. The invisible fluid acquired roads of copper wire; along those roads would travel the dynamo and the motor, and work that once needed muscle began to answer a switch."
+msgstr "Потёртый янтарь начинает историю, как для Фалеса: соломинки, прыгающие кматерии. Две тысячи лет искра оставалась дорожным чудом — банки, кусающиелюбопытную руку, стержни, сговаривающие молнию с неба в бутылку. Измениловсё терпение. Лягушки Гальвани плясали на латунных крючках, Вольта сложилдиски цинка и серебра в столб, дающий ровный ток, Эрстед увидел, каккачнулась стрелка компаса рядом с проводом, по которому шёл ток, а Фарадейповернул ток обратно в движение. Невидимая жидкость обзавелась дорогами измедной проволоки; по этим дорогам пойдут динамо и мотор, и работа,нуждавшаяся прежде в мускулах, начнёт отвечать на выключатель."
+
+msgctxt "technologies.flavor"
 msgid "Salt became an important product for preserving food."
 msgstr "Соль стала важным продуктом для сохранения пищи."
 
@@ -17095,6 +17119,10 @@ msgstr "Выделка кожи дала людям прочный и гибки
 msgctxt "technologies.flavor"
 msgid "Tar sealed ships, ropes and leather, and it came both from a burning pine heap and from the bituminous ground."
 msgstr "Смолой пропитывали корабли, канаты и кожу, и получали её и из горящей сосновой кучи, и из битуминозной земли."
+
+msgctxt "technologies.flavor"
+msgid "Thales already knew that amber rubbed with wool draws straws, and that the lodestone found near Magnesia draws iron; the two marvels waited two thousand years to be recognised as kin. Chinese diviners floated lodestone spoons over bronze plates, and by the time sailors carried the needle to sea across clouded waters, nobody was asking the stone why it turned. In 1269 Petrus Peregrinus, at the siege of Lucera, wrote down the first laws of the lodestone: unlike poles attract, like repel, and a needle pivoted freely will seek the pole of the earth itself. Three centuries on, William Gilbert took a small round earth cut from lodestone — a terrella — and showed the needle dipping toward its pole, so that the declination wandering across every sea chart became a number with a cause. The sailor's charm was explained at last; and explanation, given time, arms itself with coils and currents."
+msgstr "Фалес уже знал, что потёртый о шерсть янтарь тянет соломинки, а найденныйблиз Магнесии магнит тянет железо; два чуда ждали две тысячи лет, чтобыпризнать их родство. Китайские гадатели плавали магнитные ложки побронзовым пластинам, а когда моряки вынесли иглу в море под облачнымнебом, никто не спрашивал камень, отчего она поворачивается. В 1269 годуПётр Перегрин при осаде Лучеры записал первые законы магнита: разноимённыеполюсы притягиваются, одноимённые отталкиваются, а свободно подвешеннаястрелка ищет полюс самой Земли. Три века спустя Уильям Гилберт взял малуюкруглую Землю, высеченную из магнита, — терреллу — и показал, как стрелканаклоняется к её полюсу, так что склонение, блуждающее по каждой морскойкарте, стало числом с причиной. Талисман моряка был наконец объяснён; аобъяснение, дай ему время, вооружится катушками и токами."
 
 msgctxt "technologies.flavor"
 msgid "The amalgam mirror was bright, but its vapour sickened the room that made it and its film darkened with age. Chemistry offered a cleaner answer: silver dissolved in acid and laid down as a thin, even layer on clear glass. The reflection was truer, and it lasted."
@@ -17409,6 +17437,10 @@ msgid "Dyeing"
 msgstr "Красильное дело"
 
 msgctxt "technologies.name"
+msgid "Electricity"
+msgstr "Электричество"
+
+msgctxt "technologies.name"
 msgid "Emporia"
 msgstr "Эмпории"
 
@@ -17503,6 +17535,10 @@ msgstr "Вязальный станок"
 msgctxt "technologies.name"
 msgid "Leatherworking"
 msgstr "Кожевенное дело"
+
+msgctxt "technologies.name"
+msgid "Magnetism"
+msgstr "Магнетизм"
 
 msgctxt "technologies.name"
 msgid "Masonry"
@@ -17615,6 +17651,10 @@ msgstr "Фармакопея"
 msgctxt "technologies.name"
 msgid "Pharmacy"
 msgstr "Аптечное дело"
+
+msgctxt "technologies.name"
+msgid "Physics"
+msgstr "Физика"
 
 msgctxt "technologies.name"
 msgid "Plantations"
@@ -17883,6 +17923,10 @@ msgstr "Монетный двор: монета из меди, серебра и
 msgctxt "technologies.unlock_effects.name"
 msgid "Natural Philosophy: +15% scholar output"
 msgstr "Натуральная философия: +15% к выработке учёных"
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Physics: water-driven bellows at the forge +20% only where fresh water is available"
+msgstr "Физика: водяные мехи в кузнице +20% только там, где есть свежая вода"
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Reveals coal seams and allows you to mine coal."

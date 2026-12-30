@@ -184,6 +184,16 @@
       "unlock_effects": [
         { "icon": "time_bonus.png", "name": "Land voyages from the city: -16% voyage time, -0.08 incident chance" }
       ]
+    },
+    {
+      "id": "magnetism",
+      "name": "Magnetism",
+      "era": "renaissance",
+      "science_cost": 8.0,
+      "prerequisites": [ [ "physics", "compass" ] ],
+      "icon": "magnetism.png",
+      "description": "The needle's secret is named: it turns north because the earth itself is a great magnet, and the magnetic pole is not the true pole. The sailor's charm becomes natural philosophy — the lodestone, questioned and weighed, gives up the laws of the invisible pull.",
+      "flavor": "Thales already knew that amber rubbed with wool draws straws, and that the lodestone found near Magnesia draws iron; the two marvels waited two thousand years to be recognised as kin. Chinese diviners floated lodestone spoons over bronze plates, and by the time sailors carried the needle to sea across clouded waters, nobody was asking the stone why it turned. In 1269 Petrus Peregrinus, at the siege of Lucera, wrote down the first laws of the lodestone: unlike poles attract, like repel, and a needle pivoted freely will seek the pole of the earth itself. Three centuries on, William Gilbert took a small round earth cut from lodestone — a terrella — and showed the needle dipping toward its pole, so that the declination wandering across every sea chart became a number with a cause. The sailor's charm was explained at last; and explanation, given time, arms itself with coils and currents."
     }
   ]
 }
