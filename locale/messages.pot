@@ -8899,7 +8899,7 @@ msgid "Woodcutter's Camp"
 msgstr ""
 
 msgctxt "language.name"
-msgid "--check"
+msgid "ru"
 msgstr ""
 
 msgctxt "legendary_persons.description"

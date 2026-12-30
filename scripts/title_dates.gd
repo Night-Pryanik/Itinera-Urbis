@@ -15,7 +15,9 @@
 # Independence Day, 5 Iyar) goes through HebrewCalendar. Korea keeps its
 # 1 March (Samiljeol) because 3 October is already Germany's Unity Day.
 # The holiday literals in holiday_text are written out explicitly, like the
-# validator's labels: the catalogue builder only sees literal tr() calls.
+# validator's labels: the catalogue builder only sees literal translate()
+# calls. They go through TranslationServer.translate because this class is
+# used statically, where GDScript forbids tr() — same as data_validator.
 # tests/test_title_dates.gd checks every row's texture exists and every
 # holiday key resolves to a text.
 class_name TitleDates
@@ -87,38 +89,38 @@ static func holiday_key_for_today() -> String:
 static func holiday_text(key: String) -> String:
     match key:
         "jp":
-            return tr("National Foundation Day (Japan)")
+            return TranslationServer.translate("National Foundation Day (Japan)")
         "kr":
-            return tr("Independence Movement Day")
+            return TranslationServer.translate("Independence Movement Day")
         "gr":
-            return tr("Greek Independence Day")
+            return TranslationServer.translate("Greek Independence Day")
         "it":
-            return tr("Republic Day (Italy)")
+            return TranslationServer.translate("Republic Day (Italy)")
         "pt":
-            return tr("Day of Portugal")
+            return TranslationServer.translate("Day of Portugal")
         "ru":
-            return tr("Russia Day")
+            return TranslationServer.translate("Russia Day")
         "us":
-            return tr("Independence Day")
+            return TranslationServer.translate("Independence Day")
         "fr":
-            return tr("Bastille Day")
+            return TranslationServer.translate("Bastille Day")
         "ua":
-            return tr("Independence Day of Ukraine")
+            return TranslationServer.translate("Independence Day of Ukraine")
         "sa":
-            return tr("Saudi National Day")
+            return TranslationServer.translate("Saudi National Day")
         "cn":
-            return tr("National Day of China")
+            return TranslationServer.translate("National Day of China")
         "de":
-            return tr("German Unity Day")
+            return TranslationServer.translate("German Unity Day")
         "es":
-            return tr("National Day of Spain")
+            return TranslationServer.translate("National Day of Spain")
         "cs":
-            return tr("Foundation Day (Czechia)")
+            return TranslationServer.translate("Foundation Day (Czechia)")
         "tr":
-            return tr("Republic Day (Türkiye)")
+            return TranslationServer.translate("Republic Day (Türkiye)")
         "pl":
-            return tr("Independence Day (Poland)")
+            return TranslationServer.translate("Independence Day (Poland)")
         "il":
-            return tr("Independence Day (Israel)")
+            return TranslationServer.translate("Independence Day (Israel)")
         _:
             return key
