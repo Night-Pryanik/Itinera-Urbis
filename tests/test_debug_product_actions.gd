@@ -10,6 +10,8 @@
 #      the good with the fame manager, without touching the shelves, the treasury or a town.
 #   4. The window is stretched to the control panel at the bottom of the canvas, so all the items
 #      of the menu fit on one screen.
+#   5. The touch launcher is a Debug button in the HUD column, and pressing it toggles the
+#      menu like F9 does: a touch device has no F9 key.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -90,6 +92,8 @@ func _run() -> void:
         _test_sell(state)
     if WATCHDOG.wants_case("height"):
         _test_height(state, map)
+    if WATCHDOG.wants_case("launcher"):
+        _test_touch_launcher(state, map)
 
     WATCHDOG.report_skipped()
     if state["failed"]:
@@ -123,6 +127,23 @@ func _button_with(button_text: String) -> Button:
             return child
     return null
 
+
+# The HUD column of the stub map gets the launcher, and its press toggles the menu.
+func _test_touch_launcher(state: Dictionary, map) -> void:
+    var hud_node := Node.new()
+    hud_node.name = "HUD"
+    var vbox := VBoxContainer.new()
+    vbox.name = "VBoxContainer"
+    hud_node.add_child(vbox)
+    map.add_child(hud_node)
+    var btn: Button = _debug._add_launcher_button(vbox)
+    check(btn != null and btn.get_parent() == vbox and btn.text == tr("Debug"),
+            "the touch launcher is a Debug button in the HUD column", state)
+    check(not _debug.is_open, "the menu starts closed", state)
+    btn.pressed.emit()
+    check(_debug.is_open, "the touch launcher opens the debug menu", state)
+    btn.pressed.emit()
+    check(not _debug.is_open, "the touch launcher closes the debug menu", state)
 
 func _test_form(state: Dictionary) -> void:
     _debug._show_main_menu()

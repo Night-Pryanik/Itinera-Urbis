@@ -1380,6 +1380,9 @@ msgstr ""
 msgid "Cyrillic"
 msgstr ""
 
+msgid "Debug"
+msgstr ""
+
 msgid "Debug menu"
 msgstr ""
 
@@ -2476,6 +2479,9 @@ msgid "Only whole positive numbers are accepted"
 msgstr ""
 
 msgid "Open %s"
+msgstr ""
+
+msgid "Open the debug menu"
 msgstr ""
 
 msgid "Open the journal of important messages"

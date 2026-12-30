@@ -1377,6 +1377,9 @@ msgstr "Циклическая вложенность групп товаров"
 msgid "Cyrillic"
 msgstr "кириллица"
 
+msgid "Debug"
+msgstr "Дебаг"
+
 msgid "Debug menu"
 msgstr "Дебаг-меню"
 
@@ -2474,6 +2477,9 @@ msgstr "Принимаются только целые положительны�
 
 msgid "Open %s"
 msgstr "Открыть %s"
+
+msgid "Open the debug menu"
+msgstr "Открыть дебаг-меню"
 
 msgid "Open the journal of important messages"
 msgstr "Открыть журнал важных сообщений"

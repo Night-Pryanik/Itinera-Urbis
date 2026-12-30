@@ -1,5 +1,6 @@
 # debug_manager.gd
-# The debug menu: opened/closed with F9.
+# The debug menu: opened/closed with F9, or with the Debug button in the HUD on a
+# touch device, which has no F9 key.
 # The window can be dragged by its title. Interaction with the map
 # under the window is blocked while the menu is open.
 extends Control
@@ -63,6 +64,9 @@ var _content_vbox: VBoxContainer
 var _scroll: ScrollContainer
 var _header_vbox: VBoxContainer
 var _status_label: Label
+# The HUD button that calls the menu on a touch device. It stands outside the
+# menu, so a language change re-labels it here instead of a rebuild.
+var _launcher_button: Button
 
 # Dragging the window by its title
 var _dragging: bool = false
@@ -90,6 +94,33 @@ func initialize(main_node: Node):
     LocalizationManager.locale_changed.connect(_on_locale_changed)
     _build_ui()
     hide()
+    _setup_touch_launcher()
+
+# Whether the device has a touch screen: such a device has no F9 key to call the menu.
+func _touchscreen_available() -> bool:
+    return DisplayServer.is_touchscreen_available()
+
+# On a touch device the HUD gets a button that calls the same toggle() as F9. A
+# screen gesture would fight the map pan, the pinch and the long-tap tooltip, and
+# the corners of the screen are taken by the status bar and the control panel, so
+# the launcher is a plain button in the HUD column, like the era button. Without
+# the HUD column (a test stub) there is nowhere to put it.
+func _setup_touch_launcher() -> void:
+    if not _touchscreen_available() or main_map == null:
+        return
+    var vbox = main_map.get_node_or_null("HUD/VBoxContainer") as VBoxContainer
+    if vbox != null:
+        _add_launcher_button(vbox)
+
+func _add_launcher_button(vbox: Container) -> Button:
+    var btn = Button.new()
+    btn.name = "DebugButton"
+    btn.text = tr("Debug")
+    btn.tooltip_text = tr("Open the debug menu")
+    btn.pressed.connect(toggle)
+    vbox.add_child(btn)
+    _launcher_button = btn
+    return btn
 
 # The keys of the menu live here and not in the map: this node keeps working during
 # the pause, main_map does not. InputHandler stands earlier in the tree and takes the
@@ -824,6 +855,8 @@ func _on_locale_changed(_locale: String) -> void:
     if _title_label == null:
         return
     _title_label.text = tr("Debug menu")
+    if _launcher_button != null:
+        _launcher_button.text = tr("Debug")
     _redraw_current_view()
 
 # The state word of a toggle row — the only part of the label that changes
