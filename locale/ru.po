@@ -16498,14 +16498,7 @@ msgstr "Мастер [ref:buildings:mint|монетного двора] тепе
 
 msgctxt "technologies.description"
 msgid "The motions of heavy bodies become rules: lever, pulley, falling water and the flight of a stone are weighed and numbered. Adds one production slot to the [ref:buildings:windmill]. [ref:professions:blacksmith|blacksmiths] gain +20% production where fresh water runs, water wheels driving their bellows and hammers. The pulley, the lever and the inclined plane likewise speed the [ref:professions:builder|builders], the [ref:professions:ropemaker|ropemakers] and the [ref:professions:boatbuilder|boatbuilders]: +20% production."
-msgstr "Движения тяжёлых тел становятся правилами: рычаг, блок, падающая вода и"
-"полёт камня взвешены и сосчитаны. Добавляет один производственный слот:"
-"[ref:buildings:windmill]. [ref:professions:blacksmith|кузнецы] получают"
-"+20% к производству там, где есть свежая вода: водяные колёса движут их"
-"мехами и молотами. Блок, рычаг и наклонная плоскость также ускоряют"
-"[ref:professions:builder|строителей],"
-"[ref:professions:ropemaker|канатчиков] и"
-"[ref:professions:boatbuilder|лодочных мастеров]: +20% к производству."
+msgstr "Движения тяжёлых тел становятся правилами: рычаг, блок, падающая вода и полёт камня взвешены и сосчитаны. Добавляет один производственный слот: [ref:buildings:windmill]. [ref:professions:blacksmith|кузнецы] получают +20% к производству там, где есть свежая вода: водяные колёса движут их мехами и молотами. Блок, рычаг и наклонная плоскость также ускоряют [ref:professions:builder|строителей], [ref:professions:ropemaker|канатчиков] и [ref:professions:boatbuilder|лодочных мастеров]: +20% к производству."
 
 msgctxt "technologies.description"
 msgid "The needle's secret is named: it turns north because the earth itself is a great magnet, and the magnetic pole is not the true pole. The sailor's charm becomes natural philosophy — the lodestone, questioned and weighed, gives up the laws of the invisible pull."
