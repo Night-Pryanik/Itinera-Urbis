@@ -52,8 +52,10 @@ func _run() -> void:
             "5 Iyar 5786 is 22 Apr 2026")
     _check(HebrewCalendar.gregorian_to_hebrew(2025, 5, 3) == [5785, 8, 5],
             "5 Iyar 5785 is 3 May 2025")
-    _check(HebrewCalendar.gregorian_to_hebrew(2024, 4, 13) == [5784, 8, 5],
-            "5 Iyar 5784 (a leap year) is 13 Apr 2024")
+    _check(HebrewCalendar.gregorian_to_hebrew(2024, 5, 13) == [5784, 9, 5],
+            "5 Iyar 5784 (a leap year, month 9) is 13 May 2024")
+    _check(HebrewCalendar.gregorian_to_hebrew(2027, 5, 12) == [5787, 9, 5],
+            "5 Iyar 5787 (a leap year, month 9) is 12 May 2027")
     _check(HebrewCalendar.gregorian_to_hebrew(2028, 5, 1) == [5788, 8, 5],
             "5 Iyar 5788 is 1 May 2028")
     _check(TitleDates.texture_for_date(2026, 4, 22)
@@ -61,6 +63,18 @@ func _run() -> void:
             "5 Iyar 5786 resolves to the Israel title")
     _check(TitleDates.texture_for_date(2026, 4, 23).is_empty(),
             "the day after Independence Day is ordinary")
+    # The leap-year trap: month 8 is Nisan then, so 5 Nisan must NOT resolve —
+    # only the true 5 Iyar (month 9) may pick the Israel title.
+    _check(TitleDates.texture_for_date(2024, 5, 13)
+            == "res://backgrounds/main_menu/logo_title_il.png",
+            "5 Iyar 5784 (leap year) resolves to the Israel title")
+    _check(TitleDates.texture_for_date(2024, 4, 13).is_empty(),
+            "5 Nisan 5784 does not resolve (month 8 in a leap year is Nisan)")
+    _check(TitleDates.texture_for_date(2027, 5, 12)
+            == "res://backgrounds/main_menu/logo_title_il.png",
+            "5 Iyar 5787 (leap year) resolves to the Israel title")
+    _check(TitleDates.texture_for_date(2027, 4, 12).is_empty(),
+            "5 Nisan 5787 does not resolve")
 
     if not _failed:
         print("TITLE DATES TEST OK")

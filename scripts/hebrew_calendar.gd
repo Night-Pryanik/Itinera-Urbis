@@ -26,6 +26,13 @@ static func is_leap_year(year: int) -> bool:
     return year % 19 in [0, 3, 6, 8, 11, 14, 17]
 
 
+# The month number (from Tishri) of Iyar: Adar I and Adar II both count in a
+# leap year, pushing Nisan to 8 and Iyar to 9. A fixed month number for Iyar
+# would silently land on Nisan in leap years.
+static func iyar_month(year: int) -> int:
+    return 9 if is_leap_year(year) else 8
+
+
 # The molad of Tishri of the year: [days since the epoch day, parts of the day
 # from 18:00]. The epoch molad itself is Monday, 5h 204p, so day 0 is a Monday.
 static func _molad(year: int) -> Array:

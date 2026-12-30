@@ -236,7 +236,7 @@ def main() -> int:
         out_path = OUT_DIR / f"logo_title_{code}.png"
         compose(fill, sil).save(out_path, optimize=True)
         if code == "il":
-            print(f'{{"hebrew_month": 8, "hebrew_day": 5, "texture": "{out_path.name}"}},  # 5 Iyar')
+            print(f'{{"hebrew_iyar_day": 5, "texture": "{out_path.name}"}},  # 5 Iyar')
         else:
             print(f'{{"month": {month}, "day": {day}, "texture": "{out_path.name}"}},')
         print(f"  wrote {out_path.relative_to(ROOT)}", file=sys.stderr)

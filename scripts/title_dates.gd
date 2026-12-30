@@ -46,8 +46,8 @@ static func texture_for_date(year: int, month: int, day: int) -> String:
         else:
             if hebrew.is_empty():
                 hebrew = HebrewCalendar.gregorian_to_hebrew(year, month, day)
-            if int(hebrew[1]) == int(row["hebrew_month"]) \
-                    and int(hebrew[2]) == int(row["hebrew_day"]):
+            if int(hebrew[1]) == HebrewCalendar.iyar_month(int(hebrew[0])) \
+                    and int(hebrew[2]) == int(row["hebrew_iyar_day"]):
                 return str(row["texture"])
     return ""
 
