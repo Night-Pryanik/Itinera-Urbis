@@ -136,7 +136,7 @@ func _test_touch_launcher(state: Dictionary, map) -> void:
     vbox.name = "VBoxContainer"
     hud_node.add_child(vbox)
     map.add_child(hud_node)
-    var btn := _debug._add_launcher_button(vbox)
+    var btn: Button = _debug._add_launcher_button(vbox)
     check(btn != null and btn.get_parent() == vbox and btn.text == tr("Debug"),
             "the touch launcher is a Debug button in the HUD column", state)
     check(not _debug.is_open, "the menu starts closed", state)
