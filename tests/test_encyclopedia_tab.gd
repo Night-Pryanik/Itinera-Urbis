@@ -121,14 +121,14 @@ func _run() -> void:
             "Body/EntitiesColumn/ScrollContainer") as ScrollContainer
     check(list.mouse_filter == Control.MOUSE_FILTER_PASS,
             "the container of the list passes a touch drag to its scroll area", state)
-    check(entities_scroll != null and entities_scroll.deadzone == SCROLL_DEADZONE,
+    check(entities_scroll != null and entities_scroll.scroll_deadzone == SCROLL_DEADZONE,
             "the list scrolls by a touch drag past a small deadzone (got %d)"
-                    % (entities_scroll.deadzone if entities_scroll != null else -1), state)
+                    % (entities_scroll.scroll_deadzone if entities_scroll != null else -1), state)
     check(detail_name.mouse_filter == Control.MOUSE_FILTER_PASS,
             "the name of the picked entity passes a touch drag to its scroll area", state)
-    check(detail_scroll != null and detail_scroll.deadzone == SCROLL_DEADZONE,
+    check(detail_scroll != null and detail_scroll.scroll_deadzone == SCROLL_DEADZONE,
             "the description scrolls by a touch drag past a small deadzone (got %d)"
-                    % (detail_scroll.deadzone if detail_scroll != null else -1), state)
+                    % (detail_scroll.scroll_deadzone if detail_scroll != null else -1), state)
 
     var expected := [tr("Resources"), tr("Products"), tr("Technologies"),
             tr("Buildings"), tr("Improvements"), tr("Professions"), tr("Game concepts")]

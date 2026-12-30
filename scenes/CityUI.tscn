@@ -892,7 +892,7 @@ text = "Resources"
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
-deadzone = 16
+scroll_deadzone = 16
 
 [node name="EntityList" type="VBoxContainer" parent="ContentPanel/EncyclopediaPanel/Body/EntitiesColumn/ScrollContainer" unique_id=1900000812]
 layout_mode = 2
@@ -905,7 +905,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
-deadzone = 16
+scroll_deadzone = 16
 
 [node name="DetailColumn" type="VBoxContainer" parent="ContentPanel/EncyclopediaPanel/Body/DetailScroll" unique_id=1900000813]
 layout_mode = 2
