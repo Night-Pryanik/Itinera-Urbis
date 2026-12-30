@@ -31,7 +31,7 @@ const SPECIAL_DATES: Array = [
     {"month": 10, "day": 28, "texture": "res://backgrounds/main_menu/logo_title_cs.png"},  # Czechia, Foundation Day
     {"month": 10, "day": 29, "texture": "res://backgrounds/main_menu/logo_title_tr.png"},  # Türkiye, Republic Day
     {"month": 11, "day": 11, "texture": "res://backgrounds/main_menu/logo_title_pl.png"},  # Poland, Independence Day
-    {"hebrew_month": 8, "hebrew_day": 5, "texture": "res://backgrounds/main_menu/logo_title_il.png"},  # Israel, Independence Day (5 Iyar)
+    {"hebrew_iyar_day": 5, "texture": "res://backgrounds/main_menu/logo_title_il.png"},  # Israel, Independence Day (5 Iyar; month 8 or 9 by leap year)
 ]
 
 

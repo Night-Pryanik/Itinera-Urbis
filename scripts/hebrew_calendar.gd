@@ -10,8 +10,9 @@
 # against reference conversions for every day of 1900-2100; the anchors are
 # pinned in tests/test_title_dates.gd.
 #
-# Months are counted from Tishri here (1 = Tishri, ..., 8 = Iyar), the order
-# the year actually starts in.
+# Months are counted from Tishri here, the order the year actually starts in.
+# Iyar is the 8th month in a common year but the 9th in a leap year, where
+# Adar I and Adar II both count (see iyar_month).
 class_name HebrewCalendar
 extends RefCounted
 
