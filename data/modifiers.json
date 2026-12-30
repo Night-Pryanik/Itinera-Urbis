@@ -152,6 +152,20 @@
         "profession_production_multiplier": { "blacksmith": 1.2 }
       },
       {
+        // The pulley, the lever and the inclined plane, computed instead of
+        // guessed: the builder's treadwheel crane, the ropemaker's laying
+        // machine and the boatbuilder's launch ways all trade force for
+        // distance by the same reckoning. The miner, the quarryman and the
+        // mason already work under the cogwheel's gearing, so Physics takes
+        // up the trades it still owes their machine age.
+        "tech_id": "physics",
+        "icon": "production_bonus.png",
+        "name": "Builder, ropemaker, boatbuilder: +20% production",
+        "profession_production_multiplier": {
+          "builder": 1.2, "ropemaker": 1.2, "boatbuilder": 1.2
+        }
+      },
+      {
         // Padded rigid shoulder harness: draft horses pull heavier plows, mill
         // sweeps and road wagons without choking on a throat strap. The bonus
         // targets the farmer's trade on the map; the animal mill is the exception

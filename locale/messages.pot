@@ -9047,6 +9047,10 @@ msgid "Blacksmith and jeweler: +10% production"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
+msgid "Builder, ropemaker, boatbuilder: +20% production"
+msgstr ""
+
+msgctxt "modifiers.tech_modifiers.name"
 msgid "Compass: -5% voyage storm chance"
 msgstr ""
 
@@ -16495,7 +16499,7 @@ msgid "The master of the [ref:buildings:mint] now tests the metal as well as str
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "The motions of heavy bodies become rules: lever, pulley, falling water and the flight of a stone are weighed and numbered. Adds one production slot to the [ref:buildings:windmill]. [ref:professions:blacksmith|blacksmiths] gain +20% production where fresh water runs, water wheels driving their bellows and hammers."
+msgid "The motions of heavy bodies become rules: lever, pulley, falling water and the flight of a stone are weighed and numbered. Adds one production slot to the [ref:buildings:windmill]. [ref:professions:blacksmith|blacksmiths] gain +20% production where fresh water runs, water wheels driving their bellows and hammers. The pulley, the lever and the inclined plane likewise speed the [ref:professions:builder|builders], the [ref:professions:ropemaker|ropemakers] and the [ref:professions:boatbuilder|boatbuilders]: +20% production."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -17888,6 +17892,10 @@ msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Automatically collects a poll tax from every citizen."
+msgstr ""
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Builder, ropemaker, boatbuilder: +20% production"
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
