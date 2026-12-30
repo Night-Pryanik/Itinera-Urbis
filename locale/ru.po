@@ -9121,8 +9121,8 @@ msgid "Optician: +10% production"
 msgstr "Оптик: +10% к производству"
 
 msgctxt "modifiers.tech_modifiers.name"
-msgid "Physics: water-driven bellows at the forge +20% only where fresh water is available"
-msgstr "Физика: водяные мехи в кузнице +20% только там, где есть свежая вода"
+msgid "Physics: blacksmiths +20% production only where fresh water is available"
+msgstr "Физика: кузнецы +20% к производству только там, где есть свежая вода"
 
 msgctxt "modifiers.tech_modifiers.name"
 msgid "Planters: +30% production"
@@ -16493,8 +16493,8 @@ msgid "The master of the [ref:buildings:mint] now tests the metal as well as str
 msgstr "Мастер [ref:buildings:mint|монетного двора] теперь не только чеканит, но и испытывает металл: +50% к сеньоражу монет.\nРасходует точные инструменты."
 
 msgctxt "technologies.description"
-msgid "The motions of heavy bodies become rules: lever, pulley, falling water and the flight of a stone are weighed and numbered. Adds one production slot to the [ref:buildings:windmill]. The water-driven bellows of the [ref:buildings:forge] gain +20% production where fresh water runs."
-msgstr "Движения тяжёлых тел становятся правилами: рычаг, блок, падающая вода иполёт камня взвешены и сосчитаны. Добавляет один производственный слот:[ref:buildings:windmill]. Водяные мехи [ref:buildings:forge] дают +20% кпроизводству там, где есть свежая вода."
+msgid "The motions of heavy bodies become rules: lever, pulley, falling water and the flight of a stone are weighed and numbered. Adds one production slot to the [ref:buildings:windmill]. [ref:professions:blacksmith|blacksmiths] gain +20% production where fresh water runs, water wheels driving their bellows and hammers."
+msgstr "Движения тяжёлых тел становятся правилами: рычаг, блок, падающая вода иполёт камня взвешены и сосчитаны. Добавляет один производственный слот:[ref:buildings:windmill]. [ref:professions:blacksmith|кузнецы] получают+20% к производству там, где есть свежая вода: водяные колёса движут ихмехами и молотами."
 
 msgctxt "technologies.description"
 msgid "The needle's secret is named: it turns north because the earth itself is a great magnet, and the magnetic pole is not the true pole. The sailor's charm becomes natural philosophy — the lodestone, questioned and weighed, gives up the laws of the invisible pull."
@@ -17925,8 +17925,8 @@ msgid "Natural Philosophy: +15% scholar output"
 msgstr "Натуральная философия: +15% к выработке учёных"
 
 msgctxt "technologies.unlock_effects.name"
-msgid "Physics: water-driven bellows at the forge +20% only where fresh water is available"
-msgstr "Физика: водяные мехи в кузнице +20% только там, где есть свежая вода"
+msgid "Physics: blacksmiths +20% production only where fresh water is available"
+msgstr "Физика: кузнецы +20% к производству только там, где есть свежая вода"
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Reveals coal seams and allows you to mine coal."

@@ -9123,7 +9123,7 @@ msgid "Optician: +10% production"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
-msgid "Physics: water-driven bellows at the forge +20% only where fresh water is available"
+msgid "Physics: blacksmiths +20% production only where fresh water is available"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
@@ -16495,7 +16495,7 @@ msgid "The master of the [ref:buildings:mint] now tests the metal as well as str
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "The motions of heavy bodies become rules: lever, pulley, falling water and the flight of a stone are weighed and numbered. Adds one production slot to the [ref:buildings:windmill]. The water-driven bellows of the [ref:buildings:forge] gain +20% production where fresh water runs."
+msgid "The motions of heavy bodies become rules: lever, pulley, falling water and the flight of a stone are weighed and numbered. Adds one production slot to the [ref:buildings:windmill]. [ref:professions:blacksmith|blacksmiths] gain +20% production where fresh water runs, water wheels driving their bellows and hammers."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -17927,7 +17927,7 @@ msgid "Natural Philosophy: +15% scholar output"
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
-msgid "Physics: water-driven bellows at the forge +20% only where fresh water is available"
+msgid "Physics: blacksmiths +20% production only where fresh water is available"
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
