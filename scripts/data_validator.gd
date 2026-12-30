@@ -1559,6 +1559,7 @@ func validate(gd: Object) -> Array:
     var blacklisted: Dictionary = gd.get("blacklisted")
     var blacklisted_buildings: Dictionary = blacklisted.get("buildings", {})
     var blacklisted_resources: Dictionary = blacklisted.get("resources", {})
+    var blacklisted_crafts: Dictionary = blacklisted.get("crafts", {})
     # The fame tasks and the era tasks the blacklists removed (data_loader
     # ._record_removed_challenge_id). A branch or a recipe that waits for a removed task is
     # dormant, not a broken reference — the author of the mod removed the task on purpose, and
@@ -1586,7 +1587,7 @@ func validate(gd: Object) -> Array:
     _validate_buildings(gd.buildings, technologies, professions, problems)
     _validate_improvements(improvements, technologies, professions, problems)
     _validate_resources(products, raw_resources, categories, technologies, improvements, problems)
-    _validate_good_eras(products, gd.crafts, buildings, technologies, gd.eras, problems)
+    _validate_good_eras(products, gd.crafts, technologies, gd.eras, blacklisted_crafts, problems)
     for pid in products:
         var product: Dictionary = products[pid]
         if product.has("education_professions"):
@@ -2582,8 +2583,13 @@ func _validate_product_sources(products: Dictionary, produced_ids: Dictionary,
 # late although the good is obtainable in every era. Both are data bugs with a
 # silent symptom, so they are reported here against the product record.
 #
-# Only usable recipes count (a producer building in the game) — the same rule the
-# runtime derivation and the town closure apply. A recipe behind an unknown
+# Every recipe in the data counts, including dormant ones whose producer building
+# a mod removed: declaration consistency is a property of the authored data, and
+# the validator elsewhere forgives references to blacklisted entities. For the
+# same reason a set that blacklists recipes at all is not judged here: removing
+# a recipe changes the surviving landscape under a vanilla declaration by
+# construction (the shipped test mod does exactly that), and the removed
+# recipe's result cannot be recovered from its id. A recipe behind an unknown
 # technology is skipped: the unlock_tech check already reports that reference.
 #
 # One exemption: an ungated recipe under an era-0 declaration is not reported.
@@ -2592,8 +2598,10 @@ func _validate_product_sources(products: Dictionary, produced_ids: Dictionary,
 # the map production of the good instead (CityData._is_product_available) — fodder
 # declared by animal_husbandry while gum recipes yield it ungated as a byproduct
 # is that shape, not a misdated good.
-func _validate_good_eras(products: Dictionary, crafts, buildings: Dictionary,
-        technologies: Dictionary, eras, problems: Array) -> void:
+func _validate_good_eras(products: Dictionary, crafts, technologies: Dictionary,
+        eras, blacklisted_crafts: Dictionary, problems: Array) -> void:
+    if not blacklisted_crafts.is_empty():
+        return
     var era_index: Dictionary = {}
     if eras is Array:
         for i in range(eras.size()):
@@ -2601,12 +2609,10 @@ func _validate_good_eras(products: Dictionary, crafts, buildings: Dictionary,
             if era is Dictionary:
                 era_index[str(era.get("id", ""))] = i
     # pid -> {"ungated": bool, "min_era": int, "tech": String}: the verdict over the
-    # usable recipes that produce the good.
+    # recipes that produce the good.
     var recipe_techs: Dictionary = {}
     for craft in crafts:
         if not (craft is Dictionary):
-            continue
-        if not _good_era_recipe_usable(craft, buildings):
             continue
         var results = craft.get("result", {})
         if not (results is Dictionary):
@@ -2655,27 +2661,13 @@ func _validate_good_eras(products: Dictionary, crafts, buildings: Dictionary,
         var extra: Dictionary = {"product_tech": declared_tech,
                 "recipe_tech": str(entry.get("tech", "")),
                 "ungated": bool(entry.get("ungated", false))}
-        if bool(entry.get("ungated", false)) and declared_era > 0:
-            _add(problems, "good_era", "product", pid,
-                    "product", _entity_name(product, pid), pid, "unlock_tech", extra)
+        if bool(entry.get("ungated", false)):
+            if declared_era > 0:
+                _add(problems, "good_era", "product", pid,
+                        "product", _entity_name(product, pid), pid, "unlock_tech", extra)
         elif int(entry.get("min_era", -1)) != declared_era:
             _add(problems, "good_era", "product", pid,
                     "product", _entity_name(product, pid), pid, "unlock_tech", extra)
-
-
-# Whether a recipe has a producer building in the game ("*" counts, an empty
-# produced_in is no restriction) — the rule the runtime era derivation applies.
-func _good_era_recipe_usable(craft: Dictionary, buildings: Dictionary) -> bool:
-    var produced_in = craft.get("produced_in", [])
-    if produced_in is String:
-        produced_in = [produced_in]
-    if not (produced_in is Array) or produced_in.is_empty():
-        return true
-    for building_id in produced_in:
-        var id := _as_id(building_id)
-        if id == ANY_BUILDING_MARKER or buildings.has(id):
-            return true
-    return false
 
 
 # The set of the ids which are released somewhere at least.

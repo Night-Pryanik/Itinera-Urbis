@@ -1004,6 +1004,14 @@ func _test_good_era(state: Dictionary) -> void:
             "the agreeing declaration stays silent", state)
     check(_find(broken, "good_era", "era_derived", "era_derived").is_empty(),
             "a missing declaration stays silent (the era is derived)", state)
+
+    # A set that blacklists recipes is not judged: removing a recipe changes the
+    # surviving landscape under a declaration by construction (the shipped test
+    # mod removes a recipe of sulfuric_acid and stays clean).
+    gd.blacklisted = {"crafts": {"era_late_recipe": true}}
+    var forgiven: Array = validator.validate(gd)
+    check(_only_kind(forgiven, "good_era").is_empty(),
+            "a set with blacklisted recipes is not reported", state)
     gd.free()
 
 
