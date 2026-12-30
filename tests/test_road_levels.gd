@@ -209,6 +209,7 @@ func _test_later_road_levels(state: Dictionary) -> void:
     for spec in [
         {"level": 3, "tech": "road_paving", "era": "antiquity", "prereq": "masonry", "capacity": 50},
         {"level": 4, "tech": "road_administration", "era": "medieval", "prereq": "cartography", "capacity": 80},
+        {"level": 5, "tech": "postal_service", "era": "renaissance", "prereq": "road_administration", "capacity": 120},
     ]:
         var level: int = spec.level
         var tech_id: String = spec.tech
@@ -225,6 +226,10 @@ func _test_later_road_levels(state: Dictionary) -> void:
         check(not _cdata.is_tech_era_allowed(tech_id),
                 "%s is not available in the previous era" % tech_id, state)
         _cdata.current_era_index = era_index
+        # The prerequisite may already be unlocked by an earlier level of this loop (a later
+        # level can build on the previous road technology): take it out to see the technology
+        # locked, then put it back.
+        _cdata.unlocked_technologies.erase(spec.prereq)
         check(not _cdata.is_tech_available(tech_id),
                 "%s still requires %s" % [tech_id, spec.prereq], state)
         _cdata.unlocked_technologies.append(spec.prereq)
@@ -236,7 +241,7 @@ func _test_later_road_levels(state: Dictionary) -> void:
         _unlock_level(level)
         check(_gdata.get_max_unlocked_road_level() == level,
                 "level %d becomes the default after research" % level, state)
-    check(_gdata.get_unlocked_road_levels() == [1, 2, 3, 4],
+    check(_gdata.get_unlocked_road_levels() == [1, 2, 3, 4, 5],
             "researching the last level keeps earlier roads available", state)
 
     _cdata.unlocked_technologies.assign(previous_techs)

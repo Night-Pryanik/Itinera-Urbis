@@ -6,7 +6,9 @@
 # routes. Checks:
 #
 #   1. Route capacity appears after its technology is unlocked and counts free slots; the
-#      section of the distant partners and its action live in their own section.
+#      section of the distant partners and its action live in their own section; the carrier
+#      label shows the cargo after the capacity bonus and the tooltip names the unlocked road
+#      level.
 #   2. A voyage on its way is updated IN PLACE: its row is not rebuilt as progress changes.
 #   3. The list signature does not depend on voyage progress or time remaining.
 #   4. A structural change rebuilds the row: a voyage that is ready has no bar.
@@ -142,6 +144,32 @@ func _run() -> void:
             and tab.carrier_label.tooltip_text
                     .begins_with("Sea: voyage time 85% of the partner's round trip"),
             "Ocean Galleons switches the sea carrier to the galleon: " + tab.carrier_label.text)
+    city_data.unlocked_technologies.append("horse_collar")
+    tab.update_values()
+    check(tab.carrier_label.text
+            == "Sea: Galleon — 320 units per voyage\nLand: Horse wagon train — 160 units per voyage",
+            "Horse Collar switches the land carrier to the horse wagon: " + tab.carrier_label.text)
+    city_data.unlocked_technologies.append("rolling_mill")
+    tab.update_values()
+    check(tab.carrier_label.text
+            == "Sea: Galleon — 320 units per voyage\nLand: Horse wagon train — 200 units per voyage"
+            and tab.carrier_label.tooltip_text
+                    .contains("\nLand: voyage time 105% of the partner's round trip\n"),
+            "the Rolling Mill raises the cargo of the land carrier only: "
+                    + tab.carrier_label.text)
+    # An unlocked road level adds its voyage effect line to the tooltip.
+    city_data.unlocked_technologies.append("wheel")
+    tab.update_values()
+    check(tab.carrier_label.tooltip_text
+            == "Sea: voyage time 85% of the partner's round trip\n"
+                    + "Land: voyage time 105% of the partner's round trip\n"
+                    + "Land roads (Cart Road): -4% voyage time, -0.02 delay chance\n"
+                    + "Research new technologies to move larger, faster carriers.",
+            "the land carrier tooltip names the unlocked road level: "
+                    + tab.carrier_label.tooltip_text)
+    city_data.unlocked_technologies.erase("wheel")
+    city_data.unlocked_technologies.erase("rolling_mill")
+    city_data.unlocked_technologies.erase("horse_collar")
     city_data.unlocked_technologies.erase("merchant_hulls")
     city_data.unlocked_technologies.erase("ocean_galleons")
     tab.update_values()

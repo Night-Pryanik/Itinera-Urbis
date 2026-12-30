@@ -54,6 +54,7 @@
 #   road_level         — a road level has an incorrect or duplicate number
 #   road_max_speed     — a road level has a non-positive maximum speed
 #   road_work_cost     — a road level has a negative price of a segment
+#   road_voyage_effect — a road level's land voyage effect is outside 0..1
 #   zone_axes          — a climate zone has an unknown temperature or humidity value
 #   zone_terrain       — a climate zone maps a family to a terrain that is not of that family
 #   cover_belt         — a cover names a temperature belt the generator never rolls
@@ -538,6 +539,8 @@ const ROAD_FIELDS := {
     "work_cost": LEAF,
     "max_speed": LEAF,
     "unlock_tech": LEAF,
+    "voyage_time_reduction": LEAF,
+    "voyage_incident_reduction": LEAF,
 }
 
 const TERRAIN_FIELDS := {
@@ -1375,6 +1378,8 @@ static func check_title(kind: String) -> String:
             return TranslationServer.translate("Road max speed must be greater than zero")
         "road_work_cost":
             return TranslationServer.translate("Road work cost cannot be negative")
+        "road_voyage_effect":
+            return TranslationServer.translate("Road voyage effect must be between 0 and 1")
         "zone_axes":
             return TranslationServer.translate("Climate zone: unknown climate axis value")
         "zone_terrain":
@@ -1500,6 +1505,7 @@ const CHECK_ORDER := [
     "road_level",
     "road_max_speed",
     "road_work_cost",
+    "road_voyage_effect",
     "zone_axes",
     "zone_terrain",
     "cover_belt",
@@ -2164,6 +2170,13 @@ func _validate_roads(roads, technologies: Dictionary, problems: Array) -> void:
         if int(road.get("work_cost", 0)) < 0:
             _add(problems, "road_work_cost", "road", road_id,
                     "road", rname, road_id, "work_cost")
+        for field in ["voyage_time_reduction", "voyage_incident_reduction"]:
+            if not road.has(field):
+                continue
+            var value := float(road.get(field, 0.0))
+            if value < 0.0 or value > 1.0:
+                _add(problems, "road_voyage_effect", "road", road_id,
+                        "road", rname, road_id, field)
 
 
 # --- THE REQUIREMENTS OF THE ERA TRANSITION ---------------------------------------

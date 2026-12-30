@@ -27,8 +27,11 @@
       "science_cost": 5.0,
       "prerequisites": [ [ "draft_animals", "plow" ] ],
       "icon": "horse_collar.png",
-      "description": "+20% to resource production on [ref:improvements:farm|farms] and [ref:buildings:animal_mill|animal mills].\nReduces the effect of distance from the city on the work cost of building improvements by 20%.",
-      "flavor": "An ancient throat-and-girth strap pressed against a horse's windpipe the moment it leaned into a heavy load; the harder the animal pulled, the less it could breathe. Developed along the northern frontiers of China from earlier breast-strap harness and carried west across the steppe to medieval farms and roads, the padded rigid collar shifted the pull onto the shoulders, turning the horse into a fast, tireless draft partner for plow, mill and wagon alike."
+      "description": "+20% to resource production on [ref:improvements:farm|farms] and [ref:buildings:animal_mill|animal mills].\nReduces the effect of distance from the city on the work cost of building improvements by 20%.\nReplaces the pack train with the horse wagon in distant trade: 160 units per voyage and -19% voyage time.",
+      "flavor": "An ancient throat-and-girth strap pressed against a horse's windpipe the moment it leaned into a heavy load; the harder the animal pulled, the less it could breathe. Developed along the northern frontiers of China from earlier breast-strap harness and carried west across the steppe to medieval farms and roads, the padded rigid collar shifted the pull onto the shoulders, turning the horse into a fast, tireless draft partner for plow, mill and wagon alike.",
+      "unlock_effects": [
+        { "icon": "horse_collar.png", "name": "Horse wagon: 160 units per voyage, -19% voyage time" }
+      ]
     },
     {
       "id": "road_administration",

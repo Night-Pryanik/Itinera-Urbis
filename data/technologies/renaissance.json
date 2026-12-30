@@ -115,7 +115,7 @@
       "science_cost": 8.0,
       "icon": "rolling_mill.png",
       "prerequisites": [ [ "blast_furnace", "precision_instruments" ] ],
-      "description": "Unlocks the [ref:buildings:smithing_manufactory] (3 production slots) and upgrades [ref:buildings:smithing_workshop|smithing workshops] into it: powered rollers, hammers and finishing benches turn metal in several parallel batches.",
+      "description": "Unlocks the [ref:buildings:smithing_manufactory] (3 production slots) and upgrades [ref:buildings:smithing_workshop|smithing workshops] into it: powered rollers, hammers and finishing benches turn metal in several parallel batches.\nLand carriers of the distant trade carry 25% more cargo: rolled iron for axles, tyres and fittings.",
       "flavor": "A rolling mill passes metal between two turning rollers, squeezing it into an even sheet, strip or rod. The idea was sketched in Renaissance engineering and put to work for softer metals such as [ref:products:lead|lead], [ref:products:tin|tin], [ref:products:copper|copper] and [ref:products:brass|brass]; water-driven hammers and bellows had already been serving metalworkers in China, the Islamic world and Europe for centuries. In the larger smithing works the rollers, hammers and finishing benches stood together under one roof, where one master could set several batches of metal in hand at once."
     },
     {
@@ -168,6 +168,21 @@
       "flavor": "A merchant ventured his own strongbox on a single hull, and one wreck ruined him. The chartered company sold the risk in slices: hundreds of subscribers bought a share of the fleet, and with their pooled coin the house could keep several ventures at sea at once, absorb the losses from the profits of the survivors, and bargain in ports it had never seen. Capital learned to sail in a fleet.",
       "unlock_effects": [
         { "icon": "joint_stock_company.png", "name": "Joint-Stock Company: +1 foreign route per trader" }
+      ]
+    },
+    {
+      // Relay stations, fresh horses and roads kept in repair: the post gives
+      // the land trade the best road of the Renaissance.
+      "id": "postal_service",
+      "name": "Postal Service",
+      "era": "renaissance",
+      "science_cost": 7.0,
+      "prerequisites": [ [ "road_administration" ] ],
+      "icon": "postal_service.png",
+      "description": "Unlocks Post Roads (road level 5): up to 120 units/sec per section. Land voyages from the city along them are faster and safer: -16% voyage time and -0.08 incident chance.",
+      "flavor": "Letters and goods have always travelled fastest where someone kept the road and fed the horses. The Persian royal road passed the king's message from rider to rider by relay; the Roman cursus publicus kept stations and repair gangs along its highways; Chinese couriers and the Mongol yam crossed their empires by the same principle, and runners carried word along the Andes on foot. In Renaissance Europe the post became a standing enterprise: fixed stages with fresh horses, a timetable and a road kept in repair by the stations that used it. A caravan on such a road travelled by short daily stages instead of one long haul and found a bridge or a smith at every stop.",
+      "unlock_effects": [
+        { "icon": "time_bonus.png", "name": "Land voyages from the city: -16% voyage time, -0.08 incident chance" }
       ]
     }
   ]

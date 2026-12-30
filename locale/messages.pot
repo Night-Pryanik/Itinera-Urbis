@@ -2058,6 +2058,9 @@ msgstr ""
 msgid "Land around the city"
 msgstr ""
 
+msgid "Land roads (%s): -%d%% voyage time, -%.2f delay chance"
+msgstr ""
+
 msgid "Language"
 msgstr ""
 
@@ -2998,6 +3001,9 @@ msgid "Road to the city: not needed"
 msgstr ""
 
 msgid "Road to town \"%s\""
+msgstr ""
+
+msgid "Road voyage effect must be between 0 and 1"
 msgstr ""
 
 msgid "Road work cost cannot be negative"
@@ -8500,6 +8506,10 @@ msgid "Galley"
 msgstr ""
 
 msgctxt "game_balance.foreign_trade.foreign_carriers.name"
+msgid "Horse wagon train"
+msgstr ""
+
+msgctxt "game_balance.foreign_trade.foreign_carriers.name"
 msgid "Pack train"
 msgstr ""
 
@@ -9061,6 +9071,10 @@ msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
 msgid "Reduces the effect of distance from the city on the outpost fee by 20%"
+msgstr ""
+
+msgctxt "modifiers.tech_modifiers.name"
+msgid "Rolling Mill: land carriers carry +25% cargo"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
@@ -15680,6 +15694,10 @@ msgid "A leveled road for carts. Three times the load of a trail."
 msgstr ""
 
 msgctxt "roads.description"
+msgid "A road kept in repair with relay stations: the fastest and safest way out of the city."
+msgstr ""
+
+msgctxt "roads.description"
 msgid "A simple footpath worn into the ground. Cheap, but it carries very little."
 msgstr ""
 
@@ -15701,6 +15719,10 @@ msgstr ""
 
 msgctxt "roads.name"
 msgid "Paved Roads"
+msgstr ""
+
+msgctxt "roads.name"
+msgid "Post Roads"
 msgstr ""
 
 msgctxt "roads.name"
@@ -16032,7 +16054,7 @@ msgid "+10% to the production of agricultural workers: the [ref:professions:farm
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "+20% to resource production on [ref:improvements:farm|farms] and [ref:buildings:animal_mill|animal mills].\nReduces the effect of distance from the city on the work cost of building improvements by 20%."
+msgid "+20% to resource production on [ref:improvements:farm|farms] and [ref:buildings:animal_mill|animal mills].\nReduces the effect of distance from the city on the work cost of building improvements by 20%.\nReplaces the pack train with the horse wagon in distant trade: 160 units per voyage and -19% voyage time."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -16416,6 +16438,10 @@ msgid "Unlocks Paved Roads (road level 3): up to 50 units/sec per section."
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Unlocks Post Roads (road level 5): up to 120 units/sec per section. Land voyages from the city along them are faster and safer: -16% voyage time and -0.08 incident chance."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Unlocks [ref:products:calamine_ore|calamine] mining and the cementation of [ref:products:copper] with calamine into [ref:products:brass], along with [ref:products:brass_tools] and [ref:products:brass_jewelry]."
 msgstr ""
 
@@ -16532,7 +16558,7 @@ msgid "Unlocks the [ref:buildings:sewers|sewers] and the [ref:buildings:public_b
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks the [ref:buildings:smithing_manufactory] (3 production slots) and upgrades [ref:buildings:smithing_workshop|smithing workshops] into it: powered rollers, hammers and finishing benches turn metal in several parallel batches."
+msgid "Unlocks the [ref:buildings:smithing_manufactory] (3 production slots) and upgrades [ref:buildings:smithing_workshop|smithing workshops] into it: powered rollers, hammers and finishing benches turn metal in several parallel batches.\nLand carriers of the distant trade carry 25% more cargo: rolled iron for axles, tyres and fittings."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -16877,6 +16903,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "Knowledge kept on one shelf dies with the man who read it. Teaching makes it survive: a master reads aloud, pupils copy, question and correct, and the next generation begins where the last one stopped. Academies in China, madrasas, monastery schools and houses of learning in Africa and India kept that same cycle in their own way. A university is what a scriptorium becomes when copying gives way to teaching."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "Letters and goods have always travelled fastest where someone kept the road and fed the horses. The Persian royal road passed the king's message from rider to rider by relay; the Roman cursus publicus kept stations and repair gangs along its highways; Chinese couriers and the Mongol yam crossed their empires by the same principle, and runners carried word along the Andes on foot. In Renaissance Europe the post became a standing enterprise: fixed stages with fresh horses, a timetable and a road kept in repair by the stations that used it. A caravan on such a road travelled by short daily stages instead of one long haul and found a bridge or a smith at every stop."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -17532,6 +17562,10 @@ msgid "Plow"
 msgstr ""
 
 msgctxt "technologies.name"
+msgid "Postal Service"
+msgstr ""
+
+msgctxt "technologies.name"
 msgid "Potash"
 msgstr ""
 
@@ -17760,7 +17794,15 @@ msgid "Galleon: 320 units per voyage, -15% voyage time"
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
+msgid "Horse wagon: 160 units per voyage, -19% voyage time"
+msgstr ""
+
+msgctxt "technologies.unlock_effects.name"
 msgid "Joint-Stock Company: +1 foreign route per trader"
+msgstr ""
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Land voyages from the city: -16% voyage time, -0.08 incident chance"
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"

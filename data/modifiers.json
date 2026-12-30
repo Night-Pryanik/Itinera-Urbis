@@ -273,6 +273,18 @@
         ]
       },
       {
+        // Rolled iron and steel: stronger axles, tyres and fittings let a land
+        // convoy take more cargo without adding animals. Percentage points
+        // added on top of the carrier's capacity (CityData.get_voyage_effects,
+        // target voyage_capacity_bonus). A land voyage only.
+        "tech_id": "rolling_mill",
+        "icon": "rolling_mill.png",
+        "name": "Rolling Mill: land carriers carry +25% cargo",
+        "modifiers": [
+          { "target": "voyage_capacity_bonus", "type": "percent", "value": 25, "mode": "land" }
+        ]
+      },
+      {
         // Pooled capital: backers who buy shares in a voyage let one trading house
         // keep several ventures at sea at once — each trader runs one more route
         // (CityData.get_foreign_trade_slots). A plain count of routes per trader.
