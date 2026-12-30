@@ -753,6 +753,9 @@ msgstr ""
 msgid "Base: %d work per section"
 msgstr ""
 
+msgid "Bastille Day"
+msgstr ""
+
 msgid "Bays"
 msgstr ""
 
@@ -1380,6 +1383,9 @@ msgstr ""
 msgid "Cyrillic"
 msgstr ""
 
+msgid "Day of Portugal"
+msgstr ""
+
 msgid "Debug"
 msgstr ""
 
@@ -1731,6 +1737,9 @@ msgstr ""
 msgid "Found %d problems. Some recipes, resources and technologies may work incorrectly — check the files in the res://data folder."
 msgstr ""
 
+msgid "Foundation Day (Czechia)"
+msgstr ""
+
 msgid "Founding towns..."
 msgstr ""
 
@@ -1797,6 +1806,9 @@ msgstr ""
 msgid "Generating seas..."
 msgstr ""
 
+msgid "German Unity Day"
+msgstr ""
+
 msgid "Giant (200×200)"
 msgstr ""
 
@@ -1822,6 +1834,9 @@ msgid "Goods group \"%s\" contains itself through \"%s\"."
 msgstr ""
 
 msgid "Greek"
+msgstr ""
+
+msgid "Greek Independence Day"
 msgstr ""
 
 msgid "Grow islands inside the seas."
@@ -1990,6 +2005,21 @@ msgid "Income:"
 msgstr ""
 
 msgid "Income: %s"
+msgstr ""
+
+msgid "Independence Day"
+msgstr ""
+
+msgid "Independence Day (Israel)"
+msgstr ""
+
+msgid "Independence Day (Poland)"
+msgstr ""
+
+msgid "Independence Day of Ukraine"
+msgstr ""
+
+msgid "Independence Movement Day"
 msgstr ""
 
 msgid "Inside another town's influence ring"
@@ -2248,6 +2278,15 @@ msgid "Move the mod up"
 msgstr ""
 
 msgid "Narrowest coast"
+msgstr ""
+
+msgid "National Day of China"
+msgstr ""
+
+msgid "National Day of Spain"
+msgstr ""
+
+msgid "National Foundation Day (Japan)"
 msgstr ""
 
 msgid "Negative entertainment dynamics"
@@ -2823,6 +2862,12 @@ msgstr ""
 msgid "Remove this good from the route plan"
 msgstr ""
 
+msgid "Republic Day (Italy)"
+msgstr ""
+
+msgid "Republic Day (Türkiye)"
+msgstr ""
+
 msgid "Reputation"
 msgstr ""
 
@@ -3036,7 +3081,13 @@ msgstr ""
 msgid "Route to the city: %d sections, average %.1f units/sec"
 msgstr ""
 
+msgid "Russia Day"
+msgstr ""
+
 msgid "Sale"
+msgstr ""
+
+msgid "Saudi National Day"
 msgstr ""
 
 msgid "Save"

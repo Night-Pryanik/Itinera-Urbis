@@ -750,6 +750,9 @@ msgstr "База: %d труда"
 msgid "Base: %d work per section"
 msgstr "База: %d труда за участок"
 
+msgid "Bastille Day"
+msgstr "День взятия Бастилии"
+
 msgid "Bays"
 msgstr "Бухты"
 
@@ -1377,6 +1380,9 @@ msgstr "Циклическая вложенность групп товаров"
 msgid "Cyrillic"
 msgstr "кириллица"
 
+msgid "Day of Portugal"
+msgstr "День Португалии"
+
 msgid "Debug"
 msgstr "Дебаг"
 
@@ -1728,6 +1734,9 @@ msgstr "Транспорт дальней торговли: нарушена п�
 msgid "Found %d problems. Some recipes, resources and technologies may work incorrectly — check the files in the res://data folder."
 msgstr "Найдено проблем: %d. Часть рецептов, ресурсов и технологий может работать некорректно — проверьте файлы в папке res://data."
 
+msgid "Foundation Day (Czechia)"
+msgstr "День образования государства (Чехия)"
+
 msgid "Founding towns..."
 msgstr "Основание городов..."
 
@@ -1794,6 +1803,9 @@ msgstr "Генерация рельефа..."
 msgid "Generating seas..."
 msgstr "Генерация морей..."
 
+msgid "German Unity Day"
+msgstr "День германского единства"
+
 msgid "Giant (200×200)"
 msgstr "Гигантская (200×200)"
 
@@ -1820,6 +1832,9 @@ msgstr "Группа товаров \"%s\" включает саму себя ч
 
 msgid "Greek"
 msgstr "греческая"
+
+msgid "Greek Independence Day"
+msgstr "День независимости Греции"
 
 msgid "Grow islands inside the seas."
 msgstr "Выращивать острова внутри морей."
@@ -1988,6 +2003,21 @@ msgstr "Доход:"
 
 msgid "Income: %s"
 msgstr "Доход: %s"
+
+msgid "Independence Day"
+msgstr "День независимости США"
+
+msgid "Independence Day (Israel)"
+msgstr "День независимости Израиля"
+
+msgid "Independence Day (Poland)"
+msgstr "День независимости Польши"
+
+msgid "Independence Day of Ukraine"
+msgstr "День независимости Украины"
+
+msgid "Independence Movement Day"
+msgstr "День движения за независимость"
 
 msgid "Inside another town's influence ring"
 msgstr "В кольце влияния чужого городка"
@@ -2246,6 +2276,15 @@ msgstr "Переместить модификацию вверх"
 
 msgid "Narrowest coast"
 msgstr "Минимальная ширина берега"
+
+msgid "National Day of China"
+msgstr "Национальный день Китая"
+
+msgid "National Day of Spain"
+msgstr "Национальный день Испании"
+
+msgid "National Foundation Day (Japan)"
+msgstr "День основания государства (Япония)"
 
 msgid "Negative entertainment dynamics"
 msgstr "Отрицательная динамика развлечений"
@@ -2820,6 +2859,12 @@ msgstr "Снять рабочего с улучшения"
 msgid "Remove this good from the route plan"
 msgstr "Убрать этот товар из плана маршрута"
 
+msgid "Republic Day (Italy)"
+msgstr "День Республики (Италия)"
+
+msgid "Republic Day (Türkiye)"
+msgstr "День Республики (Турция)"
+
 msgid "Reputation"
 msgstr "Репутация"
 
@@ -3033,8 +3078,14 @@ msgstr "План маршрута"
 msgid "Route to the city: %d sections, average %.1f units/sec"
 msgstr "Маршрут до города: %d участков, средняя %.1f ед./сек"
 
+msgid "Russia Day"
+msgstr "День России"
+
 msgid "Sale"
 msgstr "Продажа"
+
+msgid "Saudi National Day"
+msgstr "Национальный день Саудовской Аравии"
 
 msgid "Save"
 msgstr "Сохранить"

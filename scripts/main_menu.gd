@@ -128,6 +128,14 @@ var _title_offsets: Array[float] = []
 var _menu_offsets: Array[float] = []
 var _button_font_sizes: Dictionary = {}
 var _button_outlines: Dictionary = {}
+# The holiday caption of the title easter egg (TitleDates), created only on a
+# special day: its key (for retranslation on a language switch), the label
+# itself, and the values the scale compensation divides by, like the buttons'.
+var _holiday_key := ""
+var _holiday_label: Label = null
+var _holiday_offsets: Array[float] = []
+var _holiday_font_size := 22
+var _holiday_outline := 6
 
 # The window of the saves, created on the first click on "Load game".
 var save_load_window: CanvasLayer = null
@@ -197,6 +205,39 @@ var _preview_build: Dictionary = {}
 
 func _ready():
     AndroidBack.disable_auto_quit()
+    # The title easter egg: on a country's national day the logo swaps to that
+    # country's own name for the game (scripts/title_dates.gd). Applied before
+    # the first frame, so the special day never flashes the default title.
+    var special_title := TitleDates.texture_for_today()
+    if not special_title.is_empty():
+        title_logo.texture = load(special_title) as Texture2D
+    # Five seconds in, the holiday's name fades in under the title, in the
+    # game's own language — the special logo is in the day's language, and
+    # this says which holiday it is to everyone else. The tween is bound to
+    # this node, so leaving the menu before it fires simply cancels it.
+    _holiday_key = TitleDates.holiday_key_for_today()
+    if not _holiday_key.is_empty():
+        _holiday_label = Label.new()
+        _holiday_label.text = TitleDates.holiday_text(_holiday_key)
+        _holiday_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        _holiday_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        _holiday_label.anchor_left = 0.5
+        _holiday_label.anchor_right = 0.5
+        _holiday_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
+        _holiday_label.offset_left = -360.0
+        _holiday_label.offset_right = 360.0
+        _holiday_label.offset_top = 250.0
+        _holiday_label.offset_bottom = 284.0
+        _holiday_label.add_theme_font_size_override("font_size", _holiday_font_size)
+        # The logo's gold, darkened a touch for the busy panorama behind it.
+        _holiday_label.add_theme_color_override("font_color", Color(0.88, 0.80, 0.63))
+        _holiday_label.add_theme_color_override("font_outline_color", Color(0.12, 0.10, 0.08, 0.9))
+        _holiday_label.add_theme_constant_override("outline_size", _holiday_outline)
+        _holiday_label.modulate.a = 0.0
+        add_child(_holiday_label)
+        var fade := create_tween()
+        fade.tween_interval(5.0)
+        fade.tween_property(_holiday_label, "modulate:a", 1.0, 1.5)
     # The saved window is applied before the menu is shown, so a player who chose a
     # resolution or a window mode does not see the project default first.
     DisplaySettings.apply_saved()
@@ -243,10 +284,22 @@ func apply_ui_scale_compensation() -> void:
                 settings_button, about_button, quit_button]:
             _button_font_sizes[button] = button.get_theme_font_size("font_size")
             _button_outlines[button] = button.get_theme_constant("outline_size")
+        if _holiday_label != null:
+            _holiday_offsets = [_holiday_label.offset_left, _holiday_label.offset_top,
+                    _holiday_label.offset_right, _holiday_label.offset_bottom]
     title_logo.offset_left = _title_offsets[0] * factor
     title_logo.offset_top = _title_offsets[1] * factor
     title_logo.offset_right = _title_offsets[2] * factor
     title_logo.offset_bottom = _title_offsets[3] * factor
+    if _holiday_label != null and not _holiday_offsets.is_empty():
+        _holiday_label.offset_left = _holiday_offsets[0] * factor
+        _holiday_label.offset_top = _holiday_offsets[1] * factor
+        _holiday_label.offset_right = _holiday_offsets[2] * factor
+        _holiday_label.offset_bottom = _holiday_offsets[3] * factor
+        _holiday_label.add_theme_font_size_override("font_size",
+                maxi(8, roundi(float(_holiday_font_size) * factor)))
+        _holiday_label.add_theme_constant_override("outline_size",
+                maxi(1, roundi(float(_holiday_outline) * factor)))
     var menu_box := $VBoxContainer as Control
     menu_box.offset_left = _menu_offsets[0] * factor
     menu_box.offset_top = _menu_offsets[1] * factor
@@ -274,6 +327,9 @@ func _refresh_save_buttons():
 # The data has already been re-read in the new language by LocalizationManager.
 func _on_locale_changed(_locale: String) -> void:
     _refresh_save_buttons()
+    # The holiday caption is assembled in code like the tooltip: retranslate it.
+    if _holiday_label != null and not _holiday_key.is_empty():
+        _holiday_label.text = TitleDates.holiday_text(_holiday_key)
 
 # Checks the integrity of the game data before the start of a game.
 #
