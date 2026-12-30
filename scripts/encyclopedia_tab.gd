@@ -1068,6 +1068,10 @@ func _make_rich_text(text: String) -> RichTextLabel:
     label.bbcode_enabled = true
     label.fit_content = true
     label.scroll_active = false
+    # PASS, like every control between a block and the detail scroll area: a touch
+    # drag that starts on the text must reach the area and scroll it, while a tap
+    # on a link still clicks the link.
+    label.mouse_filter = Control.MOUSE_FILTER_PASS
     label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     # The links underline themselves with [u] so that only they carry a line.

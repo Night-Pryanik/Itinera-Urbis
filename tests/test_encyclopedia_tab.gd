@@ -22,11 +22,15 @@
 #     special properties and historical note in separate blocks; the technology and the
 #     profession are links into their own sections.
 #  9. A query searches every section at once and survives a refresh and a change of language.
+# 10. On a touch screen a drag that starts on a row or on the text reaches the scroll
+#     areas of the list and of the description (the drag itself is driven in
+#     test_scrolling_list.gd).
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
 
 const DETAIL_ICON_SIZE := Vector2(256, 256)
+const SCROLL_DEADZONE := 16
 
 func _initialize():
     WATCHDOG.arm(self)
@@ -110,6 +114,22 @@ func _run() -> void:
             and detail_scroll.is_ancestor_of(description),
             "the icon, the name and the description share one scroll area", state)
 
+    # On a touch screen a drag starts on a row or on the text: every control between
+    # the finger and a scroll area passes the event up to the area, and the area
+    # starts scrolling only past a deadzone, so a slightly moving tap stays a tap.
+    var entities_scroll := panel.get_node_or_null(
+            "Body/EntitiesColumn/ScrollContainer") as ScrollContainer
+    check(list.mouse_filter == Control.MOUSE_FILTER_PASS,
+            "the container of the list passes a touch drag to its scroll area", state)
+    check(entities_scroll != null and entities_scroll.scroll_deadzone == SCROLL_DEADZONE,
+            "the list scrolls by a touch drag past a small deadzone (got %d)"
+                    % (entities_scroll.scroll_deadzone if entities_scroll != null else -1), state)
+    check(detail_name.mouse_filter == Control.MOUSE_FILTER_PASS,
+            "the name of the picked entity passes a touch drag to its scroll area", state)
+    check(detail_scroll != null and detail_scroll.scroll_deadzone == SCROLL_DEADZONE,
+            "the description scrolls by a touch drag past a small deadzone (got %d)"
+                    % (detail_scroll.scroll_deadzone if detail_scroll != null else -1), state)
+
     var expected := [tr("Resources"), tr("Products"), tr("Technologies"),
             tr("Buildings"), tr("Improvements"), tr("Professions"), tr("Game concepts")]
     check(column.get_child_count() == expected.size(),
@@ -162,6 +182,13 @@ func _run() -> void:
         check(str(detail_name.text) == str(pictured.text),
                 "the description names the picked entity (got \"%s\")" % str(detail_name.text), state)
         check(detail_icon.texture != null, "the description shows the picture of the entity", state)
+        var rich_pass := true
+        var description_blocks := _rich_labels(description as VBoxContainer)
+        for label in description_blocks:
+            if label.mouse_filter != Control.MOUSE_FILTER_PASS:
+                rich_pass = false
+        check(rich_pass and not description_blocks.is_empty(),
+                "the blocks of the description pass a touch drag to its scroll area", state)
 
     # A building is drawn at the resolution its icon was made in, not blown up to 256.
     column.get_child(3).pressed.emit()

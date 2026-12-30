@@ -11,6 +11,9 @@
 #   6. The chosen row is marked, and the mark follows the choice.
 #   7. A name that does not fit into the row keeps the height of the row.
 #   8. The picture of a row stands before the name, at the left edge of the row.
+#   9. A touch drag that starts on a row scrolls the list without pressing the row,
+#      while a tap on a row still presses it: the rows pass pointer events up to
+#      the scroll area instead of stopping them.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -118,6 +121,45 @@ func _run() -> void:
 				"the picture of a row stands before the name (got %d)"
 						% rows[0].icon_alignment, state)
 
+	# A touch drag that starts on a row scrolls the list; a tap presses the row.
+	_list.set_items(items)
+	_scroll.get_v_scroll_bar().value = 0.0
+	await process_frame
+	check(_list.mouse_filter == Control.MOUSE_FILTER_PASS,
+			"the list passes pointer events to its scroll area", state)
+	rows = _visible_rows()
+	var rows_pass := not rows.is_empty()
+	for row in rows:
+		if row.mouse_filter != Control.MOUSE_FILTER_PASS:
+			rows_pass = false
+	check(rows_pass, "every row passes pointer events to its scroll area", state)
+	var first_pos: Vector2 = rows[0].get_global_rect().get_center() \
+		if not rows.is_empty() else Vector2.ZERO
+	var picked_before := picked.size()
+	_touch(0, first_pos, true)
+	_touch(0, first_pos, false)
+	await process_frame
+	check(picked.size() == picked_before + 1 and str(picked.back()) == "good_000",
+			"a tap on a row presses the row (got %s)" % str(picked), state)
+	_scroll.get_v_scroll_bar().value = 0.0
+	await process_frame
+	rows = _visible_rows()
+	var drag_pos: Vector2 = rows[0].get_global_rect().get_center() \
+		if not rows.is_empty() else Vector2.ZERO
+	picked_before = picked.size()
+	_touch(0, drag_pos, true)
+	for i in range(5):
+		var next_pos := drag_pos + Vector2(0.0, -20.0)
+		_drag(0, next_pos, next_pos - drag_pos)
+		drag_pos = next_pos
+	_touch(0, drag_pos, false)
+	await process_frame
+	await process_frame
+	check(_scroll.scroll_vertical > 40,
+			"a touch drag on a row scrolls the list (got %d)" % _scroll.scroll_vertical, state)
+	check(picked.size() == picked_before,
+			"a scrolling drag does not press the row it started on (got %s)" % str(picked), state)
+
 	WATCHDOG.report_skipped()
 	if state["failed"]:
 		print("SCROLLING LIST TEST FAILED")
@@ -125,6 +167,22 @@ func _run() -> void:
 	else:
 		print("SCROLLING LIST TEST OK")
 		quit(0)
+
+# A raw touch at a viewport position, as a finger sends it.
+func _touch(index: int, pos: Vector2, pressed: bool) -> void:
+	var event := InputEventScreenTouch.new()
+	event.index = index
+	event.position = pos
+	event.pressed = pressed
+	get_root().push_input(event, true)
+
+# A raw touch drag to a viewport position.
+func _drag(index: int, pos: Vector2, relative: Vector2) -> void:
+	var event := InputEventScreenDrag.new()
+	event.index = index
+	event.position = pos
+	event.relative = relative
+	get_root().push_input(event, true)
 
 # The rows that are on the screen.
 func _visible_rows() -> Array:

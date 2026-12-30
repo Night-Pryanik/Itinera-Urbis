@@ -48,6 +48,13 @@ var _rows: Array = []
 var _row_ids: Array = []
 var _selected := ""
 
+# Every control between a row and the scroll area passes pointer events up
+# instead of stopping them: a touch drag that starts on a row must reach the
+# scroll area, and the area cancels the row's press once the drag passes its
+# deadzone, so a tap still presses the row while a drag scrolls the list.
+func _init() -> void:
+	mouse_filter = Control.MOUSE_FILTER_PASS
+
 # The list is put into the scroll area and follows its scrollbar.
 func setup(scroll_area: ScrollContainer) -> void:
 	scroll = scroll_area
@@ -173,6 +180,7 @@ func _ensure_rows(count: int) -> void:
 		row.custom_minimum_size = Vector2(0, row_height)
 		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.focus_mode = Control.FOCUS_NONE
+		row.mouse_filter = Control.MOUSE_FILTER_PASS
 		row.toggle_mode = toggle_rows
 		row.expand_icon = true
 		row.icon_alignment = icon_alignment

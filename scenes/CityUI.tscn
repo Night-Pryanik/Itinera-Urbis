@@ -892,9 +892,11 @@ text = "Resources"
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
+scroll_deadzone = 16
 
 [node name="EntityList" type="VBoxContainer" parent="ContentPanel/EncyclopediaPanel/Body/EntitiesColumn/ScrollContainer" unique_id=1900000812]
 layout_mode = 2
+mouse_filter = 1
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
@@ -903,6 +905,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
+scroll_deadzone = 16
 
 [node name="DetailColumn" type="VBoxContainer" parent="ContentPanel/EncyclopediaPanel/Body/DetailScroll" unique_id=1900000813]
 layout_mode = 2
@@ -919,6 +922,7 @@ stretch_mode = 3
 
 [node name="NameLabel" type="Label" parent="ContentPanel/EncyclopediaPanel/Body/DetailScroll/DetailColumn" unique_id=1900000815]
 layout_mode = 2
+mouse_filter = 1
 size_flags_horizontal = 3
 horizontal_alignment = 1
 autowrap_mode = 3
