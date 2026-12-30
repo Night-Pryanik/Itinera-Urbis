@@ -197,6 +197,12 @@ var _preview_build: Dictionary = {}
 
 func _ready():
     AndroidBack.disable_auto_quit()
+    # The title easter egg: on a country's national day the logo swaps to that
+    # country's own name for the game (scripts/title_dates.gd). Applied before
+    # the first frame, so the special day never flashes the default title.
+    var special_title := TitleDates.texture_for_today()
+    if not special_title.is_empty():
+        title_logo.texture = load(special_title) as Texture2D
     # The saved window is applied before the menu is shown, so a player who chose a
     # resolution or a window mode does not see the project default first.
     DisplaySettings.apply_saved()
