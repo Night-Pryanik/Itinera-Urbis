@@ -147,9 +147,9 @@
       {
         "tech_id": "physics",
         "icon": "production_bonus.png",
-        "name": "Physics: blacksmiths +20% production only where fresh water is available",
+        "name": "Physics: blacksmiths +10% production only where fresh water is available",
         "requires_water": true,
-        "profession_production_multiplier": { "blacksmith": 1.2 }
+        "profession_production_multiplier": { "blacksmith": 1.1 }
       },
       {
         // The pulley, the lever and the inclined plane, computed instead of
@@ -160,9 +160,9 @@
         // up the trades it still owes their machine age.
         "tech_id": "physics",
         "icon": "production_bonus.png",
-        "name": "Builder, ropemaker, boatbuilder: +20% production",
+        "name": "Builder, ropemaker, boatbuilder: +10% production",
         "profession_production_multiplier": {
-          "builder": 1.2, "ropemaker": 1.2, "boatbuilder": 1.2
+          "builder": 1.1, "ropemaker": 1.1, "boatbuilder": 1.1
         }
       },
       {

@@ -9047,7 +9047,7 @@ msgid "Blacksmith and jeweler: +10% production"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
-msgid "Builder, ropemaker, boatbuilder: +20% production"
+msgid "Builder, ropemaker, boatbuilder: +10% production"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
@@ -9127,7 +9127,7 @@ msgid "Optician: +10% production"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
-msgid "Physics: blacksmiths +20% production only where fresh water is available"
+msgid "Physics: blacksmiths +10% production only where fresh water is available"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
@@ -16499,7 +16499,7 @@ msgid "The master of the [ref:buildings:mint] now tests the metal as well as str
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "The motions of heavy bodies become rules: lever, pulley, falling water and the flight of a stone are weighed and numbered. Adds one production slot to the [ref:buildings:windmill]. [ref:professions:blacksmith|blacksmiths] gain +20% production where fresh water runs, water wheels driving their bellows and hammers. The pulley, the lever and the inclined plane likewise speed the [ref:professions:builder|builders], the [ref:professions:ropemaker|ropemakers] and the [ref:professions:boatbuilder|boatbuilders]: +20% production."
+msgid "The motions of heavy bodies become rules: lever, pulley, falling water and the flight of a stone are weighed and numbered. Adds one production slot to the [ref:buildings:windmill]. [ref:professions:blacksmith|blacksmiths] gain +10% production where fresh water runs, water wheels driving their bellows and hammers. The pulley, the lever and the inclined plane likewise speed the [ref:professions:builder|builders], the [ref:professions:ropemaker|ropemakers] and the [ref:professions:boatbuilder|boatbuilders]: +10% production."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -17895,7 +17895,7 @@ msgid "Automatically collects a poll tax from every citizen."
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
-msgid "Builder, ropemaker, boatbuilder: +20% production"
+msgid "Builder, ropemaker, boatbuilder: +10% production"
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
@@ -17935,7 +17935,7 @@ msgid "Natural Philosophy: +15% scholar output"
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
-msgid "Physics: blacksmiths +20% production only where fresh water is available"
+msgid "Physics: blacksmiths +10% production only where fresh water is available"
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
