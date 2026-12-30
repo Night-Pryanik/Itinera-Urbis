@@ -39,6 +39,10 @@
 #      or technology reference, a malformed record — is a startup bug the game
 #      reports, so it fails the test. The problem list is printed for diagnosis.
 #   6) File and line reference (see _check_file_and_line).
+#   7) THE ERA OF A GOOD (see _test_good_era). A product whose declared unlock_tech
+#      disagrees with the technologies of its producing recipes — or which declares
+#      one while a producing recipe has none — is reported; a product that declares
+#      nothing is NOT, because the runtime derives its era from the recipes.
 #
 # Real data/*.json is a hard gate: the validator's problem list must be empty,
 # so a commit that introduces a broken reference fails CI. The per-kind checks
@@ -76,6 +80,8 @@ func _initialize():
         _test_profession_modifier_maps(state)
     if WATCHDOG.wants_case("era_requirements"):
         _test_era_requirements(state)
+    if WATCHDOG.wants_case("good_era"):
+        _test_good_era(state)
     if WATCHDOG.wants_case("real_data"):
         _test_real_data(state)
     if WATCHDOG.wants_case("localization"):
@@ -941,6 +947,63 @@ func _test_era_requirements(state: Dictionary) -> void:
     var word_flag: Array = validator.validate(gd)
     check(not _find(word_flag, "era_requirement_source", "antiquity", "antiquity").is_empty(),
             "a money flag that is not a boolean is reported", state)
+    gd.free()
+
+
+# --- 7) The era of a good vs the technologies of its recipes -----------------
+#
+# The synthetic set of _make_data() has no eras of its own (its technologies carry
+# no "era"), so this case builds its own: two eras and two technologies. The checks
+# filter on the good_era kind only — the rest of the synthetic set is not the subject.
+func _test_good_era(state: Dictionary) -> void:
+    var validator = DataValidator.new()
+    var gd = _make_data()
+    gd.eras = [
+        {"id": "ancient", "name": "Ancient", "region_width": 2},
+        {"id": "medieval", "name": "Medieval", "region_width": 2},
+    ]
+    gd.technologies.append({"id": "t_early", "name": "Early", "era": "ancient"})
+    gd.technologies.append({"id": "t_late", "name": "Late", "era": "medieval"})
+
+    # Agreeing declaration: the product and its only recipe name the same technology.
+    gd.products["era_ok"] = {"id": "era_ok", "name": "Era OK", "category": "other",
+            "unlock_tech": "t_late"}
+    gd.crafts.append({"id": "era_ok_recipe", "name": "Era OK Recipe",
+            "produced_in": ["bakery"], "resources": {}, "result": {"era_ok": 1},
+            "unlock_tech": "t_late"})
+    # No declaration at all: the runtime derives the era from the recipe, so the
+    # validator stays silent (this is the cannon shape before its declaration).
+    gd.products["era_derived"] = {"id": "era_derived", "name": "Era Derived",
+            "category": "other"}
+    gd.crafts.append({"id": "era_derived_recipe", "name": "Era Derived Recipe",
+            "produced_in": ["bakery"], "resources": {}, "result": {"era_derived": 1},
+            "unlock_tech": "t_late"})
+    var clean: Array = validator.validate(gd)
+    check(_only_kind(clean, "good_era").is_empty(),
+            "an agreeing declaration and a missing one are not reported", state)
+
+    # The declaration is LATER than the recipe: the good reads as late although an
+    # early recipe makes it.
+    gd.products["era_late"] = {"id": "era_late", "name": "Era Late", "category": "other",
+            "unlock_tech": "t_late"}
+    gd.crafts.append({"id": "era_late_recipe", "name": "Era Late Recipe",
+            "produced_in": ["bakery"], "resources": {}, "result": {"era_late": 1},
+            "unlock_tech": "t_early"})
+    # The declaration names a technology while a producing recipe has none: the
+    # good is obtainable in every era, the declaration says otherwise.
+    gd.products["era_free"] = {"id": "era_free", "name": "Era Free", "category": "other",
+            "unlock_tech": "t_late"}
+    gd.crafts.append({"id": "era_free_recipe", "name": "Era Free Recipe",
+            "produced_in": ["bakery"], "resources": {}, "result": {"era_free": 1}})
+    var broken: Array = validator.validate(gd)
+    check(not _find(broken, "good_era", "era_late", "era_late").is_empty(),
+            "a declaration later than its recipe is reported", state)
+    check(not _find(broken, "good_era", "era_free", "era_free").is_empty(),
+            "a declaration over an ungated recipe is reported", state)
+    check(_find(broken, "good_era", "era_ok", "era_ok").is_empty(),
+            "the agreeing declaration stays silent", state)
+    check(_find(broken, "good_era", "era_derived", "era_derived").is_empty(),
+            "a missing declaration stays silent (the era is derived)", state)
     gd.free()
 
 

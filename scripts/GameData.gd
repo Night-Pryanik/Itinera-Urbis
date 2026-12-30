@@ -34,6 +34,12 @@ var craft_extra_kinds: Array = []
 # The data is read once per load, so a generated recipe is as stable as a plain one; the cache
 # is dropped together with the data.
 var _craft_cache: Dictionary = {}
+# The era derived from the SOURCES of a good: id -> the earliest era among the usable
+# recipes that produce it and the records whose "produces" yields it. Built lazily by
+# _ensure_good_source_eras() for get_good_era_index() and dropped together with the data,
+# like _craft_cache.
+var _good_source_era: Dictionary = {}
+var _good_source_era_version := -1
 # Changes when the loaded data is replaced, so that consumers can drop derived caches
 # without knowing which files a mod has changed. The counter is shared by all the
 # instances (including the detached mod probes), so two different datasets never
@@ -243,6 +249,8 @@ func _assign_from(loader) -> void:
     craft_extras = loader.craft_extras
     craft_extra_kinds = loader.craft_extra_kinds
     _craft_cache.clear()
+    _good_source_era.clear()
+    _good_source_era_version = -1
     _next_data_version += 1
     data_version = _next_data_version
     buildings = loader.buildings
@@ -576,17 +584,104 @@ func get_technology_era_index(tech_id: String) -> int:
             return -1
     return -1
 
-# The earliest era a good is available in: the era of the technology that gates it —
-# the product's "unlock_tech" or the raw resource's "tech_required". -1 when neither
-# field is set: such a good is available in every era (wild food, plain wheat).
+# The earliest era a good is available in. The good's own declaration wins: the era of
+# the technology that gates it — the product's "unlock_tech" or the raw resource's
+# "tech_required". Without a declaration the era is DERIVED from the sources that produce
+# the good (see _ensure_good_source_eras): a good made only by gated recipes (a cannon,
+# gated by gunpowder) must not read as available in every era merely because its product
+# record omits "unlock_tech". -1 when no source declares a technology: such a good is
+# available in every era (wild food, plain wheat).
 func get_good_era_index(res_id: String) -> int:
     var data := get_resource_data(res_id)
     var tech := str(data.get("unlock_tech", ""))
     if tech.is_empty():
         tech = str(data.get("tech_required", ""))
-    if tech.is_empty():
-        return -1
-    return get_technology_era_index(tech)
+    if not tech.is_empty():
+        return get_technology_era_index(tech)
+    _ensure_good_source_eras()
+    if _good_source_era.has(res_id):
+        return int(_good_source_era[res_id])
+    # A generated good inherits the era of its base good.
+    var base := str(data.get("base", ""))
+    if not base.is_empty() and base != res_id:
+        return get_good_era_index(base)
+    return -1
+
+# Builds _good_source_era for the loaded data: for every good, the earliest era among
+# the usable recipes whose result yields it and among the records (raw resources and
+# products) whose "produces" yields it. A source without a technology (or with an
+# unknown one) makes the good available in every era (-1): one ungated source is enough,
+# just like one early gated source is enough to date the good.
+#
+# A recipe whose producer building is not in the game does not count — the same rule
+# TownEconomy._has_producer_in_game applies to the production closure, so the era gate
+# and the closure always agree about which recipes actually make the good.
+func _ensure_good_source_eras() -> void:
+    if _good_source_era_version == data_version:
+        return
+    _good_source_era.clear()
+    var tech_era: Dictionary = {}
+    for tech in technologies:
+        if tech is Dictionary:
+            tech_era[str(tech.get("id", ""))] = get_technology_era_index(str(tech.get("id", "")))
+    var building_ids: Dictionary = {}
+    for building in buildings:
+        if building is Dictionary:
+            building_ids[str(building.get("id", ""))] = true
+    for craft in crafts:
+        if not (craft is Dictionary):
+            continue
+        if not _craft_has_producer_in_game(craft, building_ids):
+            continue
+        var results = craft.get("result", {})
+        if not (results is Dictionary):
+            continue
+        var recipe_era: int = int(tech_era.get(str(craft.get("unlock_tech", "")), -1))
+        for pid in results:
+            _record_good_source_era(str(pid), recipe_era)
+    for collection in [raw_resources, products]:
+        for rid in collection:
+            var record = collection[rid]
+            if not (record is Dictionary):
+                continue
+            var produces = record.get("produces", {})
+            if not (produces is Dictionary) or produces.is_empty():
+                continue
+            var source_tech := str(record.get("unlock_tech", ""))
+            if source_tech.is_empty():
+                source_tech = str(record.get("tech_required", ""))
+            var source_era: int = int(tech_era.get(source_tech, -1))
+            for pid in produces:
+                _record_good_source_era(str(pid), source_era)
+    _good_source_era_version = data_version
+
+
+func _record_good_source_era(pid: String, era: int) -> void:
+    if not _good_source_era.has(pid):
+        _good_source_era[pid] = era
+        return
+    var current: int = int(_good_source_era[pid])
+    if current < 0 or era < 0:
+        _good_source_era[pid] = -1
+    else:
+        _good_source_era[pid] = mini(current, era)
+
+
+# Whether a recipe has at least one producer building in the game (the "*" service
+# marker counts as any building, an empty produced_in as no restriction). Mirrors
+# TownEconomy._has_producer_in_game, kept separate because the era index is built
+# here, at data level.
+func _craft_has_producer_in_game(craft: Dictionary, building_ids: Dictionary) -> bool:
+    var produced_in = craft.get("produced_in", [])
+    if produced_in is String:
+        produced_in = [produced_in]
+    if not (produced_in is Array) or produced_in.is_empty():
+        return true
+    for building_id in produced_in:
+        var id := str(building_id)
+        if id == "*" or building_ids.has(id):
+            return true
+    return false
 
 # The base price from the JSON (the "price" field). If the field is absent — 0.
 func get_base_price(res_id: String) -> float:

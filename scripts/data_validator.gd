@@ -32,6 +32,9 @@
 #   improved_by        — a resource is improved by a non-existent improvement
 #   unlock_improvement — a product is unlocked by a non-existent improvement
 #   unlock_tech        — a building/improvement/product/recipe → a non-existent technology
+#   good_era           — a product's unlock_tech disagrees with the technologies of the
+#                       recipes that produce it (a producing recipe has none at all, or
+#                       the earliest gated recipe belongs to another era)
 #   profession         — a building/improvement → a non-existent profession
 #   category           — a product → a non-existent category
 #   product_source     — a product is produced NEITHER by the map, NOR by a recipe
@@ -1296,6 +1299,8 @@ static func check_title(kind: String) -> String:
             return TranslationServer.translate("Product is unlocked by a nonexistent improvement")
         "unlock_tech":
             return TranslationServer.translate("Reference to a nonexistent technology")
+        "good_era":
+            return TranslationServer.translate("Product technology disagrees with its recipes")
         "profession":
             return TranslationServer.translate("Reference to a nonexistent profession")
         "category":
@@ -1466,6 +1471,7 @@ const CHECK_ORDER := [
     "improved_by",
     "unlock_improvement",
     "unlock_tech",
+    "good_era",
     "profession",
     "category",
     "group_member",
@@ -1580,6 +1586,7 @@ func validate(gd: Object) -> Array:
     _validate_buildings(gd.buildings, technologies, professions, problems)
     _validate_improvements(improvements, technologies, professions, problems)
     _validate_resources(products, raw_resources, categories, technologies, improvements, problems)
+    _validate_good_eras(products, gd.crafts, buildings, technologies, gd.eras, problems)
     for pid in products:
         var product: Dictionary = products[pid]
         if product.has("education_professions"):
@@ -2564,6 +2571,113 @@ func _validate_product_sources(products: Dictionary, produced_ids: Dictionary,
         _add_missing_source(problems, _entity_name(product, pid), pid)
 
 
+# --- THE ERA OF A GOOD -------------------------------------------------------
+#
+# GameData.get_good_era_index derives a good's era from its producing recipes when
+# the product itself declares no unlock_tech, so a missing declaration is no longer
+# a leak into early-era pools. What still breaks the gate is a declaration that
+# DISAGREES with the recipes: the declaration wins at runtime, so a product that
+# declares an early technology while every recipe is late reads as an early good,
+# and one that declares a late technology while a recipe has none at all reads as
+# late although the good is obtainable in every era. Both are data bugs with a
+# silent symptom, so they are reported here against the product record.
+#
+# Only usable recipes count (a producer building in the game) — the same rule the
+# runtime derivation and the town closure apply. A recipe behind an unknown
+# technology is skipped: the unlock_tech check already reports that reference.
+#
+# One exemption: an ungated recipe under an era-0 declaration is not reported.
+# Eras -1 and 0 pass the gate in exactly the same eras (the current era is never
+# negative when the gate applies), and an era-0 declaration may deliberately gate
+# the map production of the good instead (CityData._is_product_available) — fodder
+# declared by animal_husbandry while gum recipes yield it ungated as a byproduct
+# is that shape, not a misdated good.
+func _validate_good_eras(products: Dictionary, crafts, buildings: Dictionary,
+        technologies: Dictionary, eras, problems: Array) -> void:
+    var era_index: Dictionary = {}
+    if eras is Array:
+        for i in range(eras.size()):
+            var era = eras[i]
+            if era is Dictionary:
+                era_index[str(era.get("id", ""))] = i
+    # pid -> {"ungated": bool, "min_era": int, "tech": String}: the verdict over the
+    # usable recipes that produce the good.
+    var recipe_techs: Dictionary = {}
+    for craft in crafts:
+        if not (craft is Dictionary):
+            continue
+        if not _good_era_recipe_usable(craft, buildings):
+            continue
+        var results = craft.get("result", {})
+        if not (results is Dictionary):
+            continue
+        var recipe_tech := _as_id(craft.get("unlock_tech", ""))
+        var gated := false
+        var recipe_era := -1
+        if technologies.has(recipe_tech):
+            var recipe_record = technologies[recipe_tech]
+            if not (recipe_record is Dictionary):
+                continue
+            recipe_era = int(era_index.get(str(recipe_record.get("era", "")), -1))
+            gated = recipe_era >= 0
+        elif not recipe_tech.is_empty():
+            # An unknown technology: the unlock_tech check reports the reference;
+            # its era cannot be judged here.
+            continue
+        for pid_v in results:
+            var pid := str(pid_v)
+            var entry: Dictionary = recipe_techs.get(pid, {})
+            if entry.is_empty():
+                entry = {"ungated": false, "min_era": -1, "tech": ""}
+            if not gated:
+                entry["ungated"] = true
+            elif int(entry.get("min_era", -1)) < 0 or recipe_era < int(entry["min_era"]):
+                entry["min_era"] = recipe_era
+                entry["tech"] = recipe_tech
+            recipe_techs[pid] = entry
+    for pid_v in products:
+        var product = products[pid_v]
+        if not (product is Dictionary):
+            continue
+        var pid := str(pid_v)
+        var declared_tech := _as_id(product.get("unlock_tech", ""))
+        if declared_tech.is_empty() or not technologies.has(declared_tech):
+            continue
+        if not recipe_techs.has(pid):
+            continue
+        var declared_record = technologies[declared_tech]
+        if not (declared_record is Dictionary):
+            continue
+        var declared_era: int = int(era_index.get(str(declared_record.get("era", "")), -1))
+        if declared_era < 0:
+            continue
+        var entry: Dictionary = recipe_techs[pid]
+        var extra: Dictionary = {"product_tech": declared_tech,
+                "recipe_tech": str(entry.get("tech", "")),
+                "ungated": bool(entry.get("ungated", false))}
+        if bool(entry.get("ungated", false)) and declared_era > 0:
+            _add(problems, "good_era", "product", pid,
+                    "product", _entity_name(product, pid), pid, "unlock_tech", extra)
+        elif int(entry.get("min_era", -1)) != declared_era:
+            _add(problems, "good_era", "product", pid,
+                    "product", _entity_name(product, pid), pid, "unlock_tech", extra)
+
+
+# Whether a recipe has a producer building in the game ("*" counts, an empty
+# produced_in is no restriction) — the rule the runtime era derivation applies.
+func _good_era_recipe_usable(craft: Dictionary, buildings: Dictionary) -> bool:
+    var produced_in = craft.get("produced_in", [])
+    if produced_in is String:
+        produced_in = [produced_in]
+    if not (produced_in is Array) or produced_in.is_empty():
+        return true
+    for building_id in produced_in:
+        var id := _as_id(building_id)
+        if id == ANY_BUILDING_MARKER or buildings.has(id):
+            return true
+    return false
+
+
 # The set of the ids which are released somewhere at least.
 #
 # Four paths of the appearance of a product — all four are needed, otherwise the check is noisy:
@@ -3535,6 +3649,16 @@ static func build_text(problem: Dictionary) -> void:
         "product_source":
             headline = TranslationServer.translate("Product \"%s\" is not produced anywhere.") % str(problem.get("ref_id", ""))
             where = TranslationServer.translate("Source not found: product \"%s\" (%s) appears neither in produces of any map resource, nor in result/display_result of any recipe, nor in additional_yield of any building. Add a data source or remove the product from the file.") % [str(problem.get("source_name", "")), str(problem.get("source_id", ""))]
+        "good_era":
+            # The declared technology of the product is the stray: the headline names the
+            # product and both technologies, the second line says why the disagreement
+            # matters (the declaration wins at runtime, so the era gate reads the era of
+            # the declaration, not of the recipes that actually produce the good).
+            if bool(problem.get("ungated", false)):
+                headline = TranslationServer.translate("Product \"%s\" declares technology \"%s\", but one of its recipes has no technology.") % [str(problem.get("ref_id", "")), str(problem.get("product_tech", ""))]
+            else:
+                headline = TranslationServer.translate("Product \"%s\" declares technology \"%s\", but its earliest recipe is unlocked by \"%s\".") % [str(problem.get("ref_id", "")), str(problem.get("product_tech", "")), str(problem.get("recipe_tech", ""))]
+            where = TranslationServer.translate("The era of a good is derived from its declared technology and from the technologies of the recipes that produce it: a mismatch puts the good into trade pools of the wrong era. Align the product's unlock_tech with the earliest recipe, or give the recipe the same technology.")
         "zone_axes":
             headline = TranslationServer.translate("Climate zone %s has an unknown %s \"%s\".") % [_quote_owner(str(problem.get("source_name", "")), str(problem.get("source_id", ""))), str(problem.get("field", "")), str(problem.get("ref_id", ""))]
             where = TranslationServer.translate("The temperature is one of: polar, cold, mild, subtropical, tropical; the humidity — one of: wet, dry. The generator compares the values literally, so a zone with any other spelling never appears on the map: its pair of axes stays empty and the climate falls back to another zone of the same temperature.")

@@ -45,9 +45,13 @@
 #      satisfies the basket. These purchases do not expand the production closure.
 #
 # --- WHAT IS DELIBERATELY NOT CHECKED ---
-#   - the unlock_tech of the recipe. The town has no tech tree of its own, and a gate by
-#     the PLAYER's technologies would tie the trade pool to the progress of the player: a town at
-#     the edge of the map would "freeze" at the level of the era the player has not grown into yet.
+#   - the unlock_tech of the recipe as a CONDITION of the closure. The town has no tech
+#     tree of its own, and a gate by the PLAYER's technologies would tie the trade pool to
+#     the progress of the player: a town at the edge of the map would "freeze" at the level
+#     of the era the player has not grown into yet. The recipe technologies DO date the
+#     resulting good, though: GameData.get_good_era_index derives a good's era from its
+#     producing recipes when the product itself declares none, so the era gate in
+#     build_pools keeps a late good (a cannon) out of an early-era pool.
 #   - whether the town itself has the recipe's building. Towns can produce goods without
 #     constructing city buildings, but a recipe whose producer building was removed from
 #     the game is unavailable.

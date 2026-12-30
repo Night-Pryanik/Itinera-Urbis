@@ -2640,6 +2640,12 @@ msgstr ""
 msgid "Produces:"
 msgstr ""
 
+msgid "Product \"%s\" declares technology \"%s\", but its earliest recipe is unlocked by \"%s\"."
+msgstr ""
+
+msgid "Product \"%s\" declares technology \"%s\", but one of its recipes has no technology."
+msgstr ""
+
 msgid "Product \"%s\" is not produced anywhere."
 msgstr ""
 
@@ -2647,6 +2653,9 @@ msgid "Product has no source (neither the map nor a recipe produces it)"
 msgstr ""
 
 msgid "Product is unlocked by a nonexistent improvement"
+msgstr ""
+
+msgid "Product technology disagrees with its recipes"
 msgstr ""
 
 msgid "Product: %s"
@@ -3532,6 +3541,9 @@ msgid "The diet categories of the food_variety bonus must be pairwise disjoint: 
 msgstr ""
 
 msgid "The elevation hill around the city: it guarantees that the city starts on a continent."
+msgstr ""
+
+msgid "The era of a good is derived from its declared technology and from the technologies of the recipes that produce it: a mismatch puts the good into trade pools of the wrong era. Align the product's unlock_tech with the earliest recipe, or give the recipe the same technology."
 msgstr ""
 
 msgid "The fame of a good counts an unknown trigger"
