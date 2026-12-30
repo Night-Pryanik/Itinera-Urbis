@@ -366,6 +366,70 @@ func _test_era_gate() -> void:
             _check(e < 0 or e <= 0,
                 "gated buy pool holds \"%s\" of era %d beyond era 0" % [pid, e])
 
+    # The cannons. Their product records declared no unlock_tech (only the recipes
+    # carry gunpowder / blast_furnace / coking), so the era gate read them as
+    # available in every era and a medieval cannon could stand in an ancient
+    # partner's sell pool. The era is now declared on the product AND derived from
+    # the recipes by get_good_era_index, so the good is dated either way.
+    var cannon_techs := {"bronze_cannon": "gunpowder",
+            "cast_iron_cannon": "blast_furnace", "steel_cannon": "coking"}
+    for cannon in cannon_techs:
+        _check(int(gd.get_good_era_index(cannon)) == int(gd.get_technology_era_index(cannon_techs[cannon])),
+            "the era of \"%s\" must be the era of its tech \"%s\"" % [cannon, cannon_techs[cannon]])
+
+    # The invariant behind the cannons, over the real data: a good ALL of whose
+    # sources — producing recipes AND records whose "produces" yields it — are
+    # tech-gated must resolve to a non-negative era, otherwise the era gate waves
+    # it into every pool. Recipes without a producer building in the game do not
+    # count (the same usable rule the derivation applies); a map yield counts with
+    # the gating of its record, so copper (yielded by deposits directly) is
+    # legitimately undated although its smelting recipe is gated.
+    var gated_only: Dictionary = {}
+    for craft_v in gd.crafts:
+        if not (craft_v is Dictionary):
+            continue
+        var craft: Dictionary = craft_v
+        if not _te._has_producer_in_game(craft):
+            continue
+        var results_v = craft.get("result", {})
+        if not (results_v is Dictionary):
+            continue
+        var results: Dictionary = results_v
+        var recipe_tech := str(craft.get("unlock_tech", ""))
+        var recipe_gated := not recipe_tech.is_empty() \
+                and int(gd.get_technology_era_index(recipe_tech)) >= 0
+        for pid in results:
+            var key := str(pid)
+            if not recipe_gated:
+                gated_only[key] = false
+            elif not gated_only.has(key):
+                gated_only[key] = true
+    for collection_v in [gd.raw_resources, gd.products]:
+        for rid in collection_v:
+            var record_v = collection_v[rid]
+            if not (record_v is Dictionary):
+                continue
+            var record: Dictionary = record_v
+            var produces_v = record.get("produces", {})
+            if not (produces_v is Dictionary):
+                continue
+            var produces: Dictionary = produces_v
+            var source_tech := str(record.get("unlock_tech", ""))
+            if source_tech.is_empty():
+                source_tech = str(record.get("tech_required", ""))
+            var source_gated := not source_tech.is_empty() \
+                    and int(gd.get_technology_era_index(source_tech)) >= 0
+            for pid in produces:
+                var key := str(pid)
+                if not source_gated:
+                    gated_only[key] = false
+                elif not gated_only.has(key):
+                    gated_only[key] = true
+    for pid in gated_only:
+        if bool(gated_only[pid]):
+            _check(int(gd.get_good_era_index(str(pid))) >= 0,
+                "the good \"%s\" has only gated sources but no era" % pid)
+
 
 # 9. GROUPS IN THE BUY POOL. A group demand becomes concrete choices for the player.
 # Overlapping group and individual demands must not duplicate a product.

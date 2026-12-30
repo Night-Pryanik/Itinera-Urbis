@@ -111,6 +111,7 @@
       "description": "The gun of bronze: heavy, costly, and cast in one piece.",
       "type": "product",
       "category": "weapons",
+      "unlock_tech": "gunpowder",
       "icon": "bronze_cannon.png"
     },
     {
@@ -120,6 +121,7 @@
       "description": "The gun of cast iron: cheap, stern, and cast in numbers.",
       "type": "product",
       "category": "weapons",
+      "unlock_tech": "blast_furnace",
       "icon": "cast_iron_cannon.png"
     },
     {
@@ -129,6 +131,7 @@
       "description": "The finest gun of all, cast of steel.",
       "type": "product",
       "category": "weapons",
+      "unlock_tech": "coking",
       "icon": "steel_cannon.png"
     }
   ]
