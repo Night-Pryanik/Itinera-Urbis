@@ -4614,6 +4614,10 @@ msgid "Saws timber into planks for construction and crafts; any citizen can rais
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "Several benches raise barrels in parallel, hoop after hoop."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "Several dye vats run different batches and stages of dyeing side by side."
 msgstr ""
 
@@ -4659,6 +4663,10 @@ msgstr ""
 
 msgctxt "buildings.description"
 msgid "The yard where the dues of the citizens are tallied, weighed and carried into the treasury."
+msgstr ""
+
+msgctxt "buildings.description"
+msgid "Turned legs and joined frames are made in parallel batches."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -4807,6 +4815,10 @@ msgstr ""
 
 msgctxt "buildings.flavor"
 msgid "A treadle spins the workpiece with the foot, leaving both hands to guide the chisel. Wood turners used foot-driven lathes in Asia and in the workshops of the Islamic world long before such tools became common elsewhere, shaping round ware, spokes and tool handles. Several lathes and saw benches under one roof let one carpenter prepare far more timber in a day without taking on more hands."
+msgstr ""
+
+msgctxt "buildings.flavor"
+msgid "A turned leg or a spindle wants the lathe more than the saw bench. With the treadle spinning the work, the maker turns a run of identical legs in a morning and joins chairs, tables and chests in parallel — one frame curing in the clamps while the next is glued."
 msgstr ""
 
 msgctxt "buildings.flavor"
@@ -5026,6 +5038,10 @@ msgid "The seeds of many plants hold oil that can be pressed out with a simple l
 msgstr ""
 
 msgctxt "buildings.flavor"
+msgid "The treadle spins the turnings while the hands guide the adze and the driver. Staves dressed in parallel batches and hoops shrunk on in sequence turn out barrels by the stack, where the house raised them one at a time — and every press, vat and cart in the city waits on the cooper's yard."
+msgstr ""
+
+msgctxt "buildings.flavor"
 msgid "The well is older than the wall and the temple: wherever people stayed in one place, they had to reach water that animals and refuse had not spoiled. A pit lined with stone or clay, a curb to keep the bucket clean, a place set apart for drawing — the stepwells of India, the qanats of Persia, the rope wells of China and the village wells of Europe are all one answer to one need. Water drawn clean is the first medicine of the town, and the well is its smallest and most dependable source."
 msgstr ""
 
@@ -5150,6 +5166,10 @@ msgid "Cooper's House"
 msgstr ""
 
 msgctxt "buildings.name"
+msgid "Cooper's Workshop"
+msgstr ""
+
+msgctxt "buildings.name"
 msgid "Courthouse"
 msgstr ""
 
@@ -5187,6 +5207,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Furniture Maker's House"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Furniture Maker's Workshop"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -16320,7 +16344,7 @@ msgid "Allows you to build the [ref:buildings:brewer_house]. Unlocks recipes for
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:carpenter_workshop] (2 production slots) and upgrade [ref:buildings:carpenter_house|carpenter's houses] into it. Adds one production slot to the [ref:buildings:cooper_house|cooper's houses] and the [ref:buildings:furniture_maker_house|furniture maker's houses]."
+msgid "Allows you to build the [ref:buildings:carpenter_workshop], the [ref:buildings:cooper_workshop] and the [ref:buildings:furniture_workshop] (2 production slots each) and upgrade [ref:buildings:carpenter_house|carpenter's houses], [ref:buildings:cooper_house|coopers' houses] and [ref:buildings:furniture_maker_house|furniture makers' houses] into them."
 msgstr ""
 
 msgctxt "technologies.description"

@@ -229,12 +229,6 @@
         "building_production_slots": { "lime_kilns": 1 }
       },
       {
-        // The treadle lathe spreads from the carpenter's bench to the neighbouring
-        // wood trades: turned work for the cooper's vessels and the furniture maker's legs.
-        "tech_id": "treadle_lathe",
-        "building_production_slots": { "cooper_house": 1, "furniture_maker_house": 1 }
-      },
-      {
         // The seigniorage of the Mint is scaled by the building's output multiplier, so a
         // staffed assayer with the craft of assaying takes more coin out of every strike.
         // The bonus targets the mint worker's trade, which works only in the Mint.

@@ -4611,6 +4611,10 @@ msgid "Saws timber into planks for construction and crafts; any citizen can rais
 msgstr "Пилит древесину на доски для строительства и ремёсел; его может возвести любой житель."
 
 msgctxt "buildings.description"
+msgid "Several benches raise barrels in parallel, hoop after hoop."
+msgstr "Несколько верстаков поднимают бочки параллельно, обруч за обручем."
+
+msgctxt "buildings.description"
 msgid "Several dye vats run different batches and stages of dyeing side by side."
 msgstr "Несколько красильных чанов ведут разные партии и стадии окраски одновременно."
 
@@ -4657,6 +4661,10 @@ msgstr "Строительный двор, где строители храня�
 msgctxt "buildings.description"
 msgid "The yard where the dues of the citizens are tallied, weighed and carried into the treasury."
 msgstr "Двор, где считают и отвешивают подати горожан, а затем относят их в казну."
+
+msgctxt "buildings.description"
+msgid "Turned legs and joined frames are made in parallel batches."
+msgstr "Точёные ножки и собранные каркасы делаются параллельными партиями."
 
 msgctxt "buildings.description"
 msgid "Turns milk into cheese, a good that keeps for a long time."
@@ -4805,6 +4813,10 @@ msgstr "Театр — здание, созданное для представ�
 msgctxt "buildings.flavor"
 msgid "A treadle spins the workpiece with the foot, leaving both hands to guide the chisel. Wood turners used foot-driven lathes in Asia and in the workshops of the Islamic world long before such tools became common elsewhere, shaping round ware, spokes and tool handles. Several lathes and saw benches under one roof let one carpenter prepare far more timber in a day without taking on more hands."
 msgstr "Педаль вращает заготовку ногой, оставляя обе руки свободными для стамески. Токари работали на ножных станках в Азии и в мастерских исламского мира задолго до того, как такие инструменты стали обычными в других краях, — они вытачивали круглую посуду, спицы и рукояти инструментов. Несколько станков и пильных верстаков под одной крышей позволяют одному плотнику заготовить гораздо больше древесины за день, не нанимая дополнительных рабочих."
+
+msgctxt "buildings.flavor"
+msgid "A turned leg or a spindle wants the lathe more than the saw bench. With the treadle spinning the work, the maker turns a run of identical legs in a morning and joins chairs, tables and chests in parallel — one frame curing in the clamps while the next is glued."
+msgstr "Точёной ножке или балясине токарный станок нужнее пильного верстака. При ножном приводе мастер за утро точит партию одинаковых ножек и параллельно собирает стулья, столы и сундуки — один каркас сохнет в зажимах, пока клеится следующий."
 
 msgctxt "buildings.flavor"
 msgid "A university is not a larger scriptorium: the work changes from copying what was written to teaching it and asking what else might be true. Houses of higher learning took different names in different regions — academies, madrasas, monastery schools, guilds of masters — but each kept texts, teachers and pupils together in one place."
@@ -5023,6 +5035,10 @@ msgid "The seeds of many plants hold oil that can be pressed out with a simple l
 msgstr "Семена многих растений содержат масло, которое можно выжать простым рычагом или клином. Кунжут в Африке и Азии, олива в Средиземноморье и масличные культуры Америки привели к одному и тому же ремеслу. Мастерская даёт кухонный жир, основу для мыла и топливо для ламп."
 
 msgctxt "buildings.flavor"
+msgid "The treadle spins the turnings while the hands guide the adze and the driver. Staves dressed in parallel batches and hoops shrunk on in sequence turn out barrels by the stack, where the house raised them one at a time — and every press, vat and cart in the city waits on the cooper's yard."
+msgstr "Ножной привод крутит точение, пока руки ведут тесло и набойник. Клёпки, оструганные параллельными партиями, и обручи, насаженные по очереди, дают бочки штабелями там, где дом поднимал их по одной, — а каждый пресс, чан и воз города ждёт бондарного двора."
+
+msgctxt "buildings.flavor"
 msgid "The well is older than the wall and the temple: wherever people stayed in one place, they had to reach water that animals and refuse had not spoiled. A pit lined with stone or clay, a curb to keep the bucket clean, a place set apart for drawing — the stepwells of India, the qanats of Persia, the rope wells of China and the village wells of Europe are all one answer to one need. Water drawn clean is the first medicine of the town, and the well is its smallest and most dependable source."
 msgstr "Колодец старше стены и храма: стоит людям осесть на одном месте, как им нужна вода, которой не испортили скот и нечистоты. Яма, облицованная камнем или глиной, навес над воротом, чтобы ведро оставалось чистым, отведенное место для воды — ступенчатые колодцы Индии, канаты Персии, колодцы с воротом в Китае и деревенские колодцы Европы — это один ответ на одну нужду. Чистая вода — первое лекарство города, и колодец — его малый и надёжный источник."
 
@@ -5147,6 +5163,10 @@ msgid "Cooper's House"
 msgstr "Дом бондаря"
 
 msgctxt "buildings.name"
+msgid "Cooper's Workshop"
+msgstr "Бондарная мастерская"
+
+msgctxt "buildings.name"
 msgid "Courthouse"
 msgstr "Дом суда"
 
@@ -5185,6 +5205,10 @@ msgstr "Кузница"
 msgctxt "buildings.name"
 msgid "Furniture Maker's House"
 msgstr "Дом мебельщика"
+
+msgctxt "buildings.name"
+msgid "Furniture Maker's Workshop"
+msgstr "Мастерская мебельщика"
 
 msgctxt "buildings.name"
 msgid "Glass Manufactory"
@@ -16318,8 +16342,8 @@ msgid "Allows you to build the [ref:buildings:brewer_house]. Unlocks recipes for
 msgstr "Позволяет строить [ref:buildings:brewer_house|дом пивовара]. Открывает рецепты приготовления [ref:products:beer|пива], [ref:products:pulque|пульке], [ref:products:sake|сакэ] и [ref:products:toddy|тодди]."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:carpenter_workshop] (2 production slots) and upgrade [ref:buildings:carpenter_house|carpenter's houses] into it. Adds one production slot to the [ref:buildings:cooper_house|cooper's houses] and the [ref:buildings:furniture_maker_house|furniture maker's houses]."
-msgstr "Позволяет строить [ref:buildings:carpenter_workshop|столярную мастерскую] (2 слота производства) и улучшать [ref:buildings:carpenter_house|дома плотника] в неё. Добавляет один производственный слот [ref:buildings:cooper_house|домам бондаря] и [ref:buildings:furniture_maker_house|домам мебельщика]."
+msgid "Allows you to build the [ref:buildings:carpenter_workshop], the [ref:buildings:cooper_workshop] and the [ref:buildings:furniture_workshop] (2 production slots each) and upgrade [ref:buildings:carpenter_house|carpenter's houses], [ref:buildings:cooper_house|coopers' houses] and [ref:buildings:furniture_maker_house|furniture makers' houses] into them."
+msgstr "Позволяет строить [ref:buildings:carpenter_workshop|столярную мастерскую], [ref:buildings:cooper_workshop|бондарную мастерскую] и [ref:buildings:furniture_workshop|мастерскую мебельщика] (по 2 слота производства) и улучшать в них [ref:buildings:carpenter_house|дома плотника], [ref:buildings:cooper_house|дома бондаря] и [ref:buildings:furniture_maker_house|дома мебельщика]."
 
 msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:chandler_house]: [ref:products:tallow] → [ref:products:tallow_candles], [ref:products:wax] → [ref:products:wax_candles]."

@@ -1013,7 +1013,7 @@
     {
       "id": "wooden_barrel",
       "name": "Wooden Barrel",
-      "produced_in": [ "cooper_house" ],
+      "produced_in": [ "cooper_house", "cooper_workshop" ],
       "resources": { "@barrel_wood": 20 },
       "result": { "wooden_barrel": 10 },
       "time": 5.0,
@@ -1023,7 +1023,7 @@
     {
       "id": "furniture",
       "name": "Furniture",
-      "produced_in": [ "furniture_maker_house" ],
+      "produced_in": [ "furniture_maker_house", "furniture_workshop" ],
       "resources": [ [ { "wood": 20 }, { "bamboo": 20 } ] ],
       "result": { "furniture": 10 },
       "time": 8.0,
@@ -1033,7 +1033,7 @@
     {
       "id": "luxury_furniture",
       "name": "Luxury Furniture",
-      "produced_in": [ "furniture_maker_house" ],
+      "produced_in": [ "furniture_maker_house", "furniture_workshop" ],
       "resources": { "@precious_woods": 20 },
       "result": { "luxury_furniture": 5 },
       "extra_kinds": ["ivory"],
