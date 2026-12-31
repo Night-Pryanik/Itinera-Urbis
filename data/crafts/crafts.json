@@ -330,7 +330,7 @@
     {
       "id": "branded_silk",
       "name": "Satin",
-      "produced_in": [ "silk_maker_house" ],
+      "produced_in": [ "silk_maker_house", "silk_workshop", "textile_manufactory" ],
       "resources": { "silk": 20 },
       "result": { "branded_silk": 10 },
       "time": 6.0,
@@ -768,7 +768,7 @@
     {
       "id": "silk",
       "name": "Silk",
-      "produced_in": [ "silk_maker_house" ],
+      "produced_in": [ "silk_maker_house", "silk_workshop", "textile_manufactory" ],
       "resources": { "silk_cocoon": 20 },
       "result": { "silk": 10 },
       "time": 5.0,

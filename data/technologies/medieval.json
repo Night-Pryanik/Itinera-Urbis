@@ -233,7 +233,7 @@
       "science_cost": 50.0,
       "prerequisites": [ [ "weaving" ] ],
       "icon": "treadle_loom.png",
-      "description": "Unlocks the [ref:buildings:weaver_workshop]. Adds one production slot to the [ref:buildings:silk_maker_house|silk maker's house].",
+      "description": "Unlocks the [ref:buildings:weaver_workshop] and the [ref:buildings:silk_workshop] (2 production slots each) and upgrades [ref:buildings:weaver_house|weaver's houses] and [ref:buildings:silk_maker_house|silkmakers' houses] into them.",
       "flavor": "The weaver works the shuttle with both hands while the feet raise and lower the heddles. Treadle looms were long established in East Asia and reached Europe in the eleventh to thirteenth centuries, probably through the Islamic world."
     },
     {

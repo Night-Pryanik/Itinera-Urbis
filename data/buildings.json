@@ -650,6 +650,22 @@
       "profession": "silk_maker",
       "production_slots": 1.0,
       "unlock_tech": "sericulture",
+      "upgrades_into": "silk_workshop",
+      "default_recipes": [ "silk" ]
+    },
+    {
+      "id": "silk_workshop",
+      "name": "Silkmaker's Workshop",
+      "description": "Foot-treadle looms weave silk cloth in parallel batches.",
+      "flavor": "Raising the worms and reeling the thread are slow work, and weaving the silk cloth is slower. The treadle takes the heddles to the feet and leaves both hands to the shuttle, so several looms under one roof weave silk in parallel while the cocoons wait in their trays.",
+      "work_cost": 50,
+      "maintenance_cost": 100.0,
+      "additional_cost": [ { "planks": 150 }, { "@processed_construction_materials": 100 } ],
+      "icon": "silk_workshop.png",
+      "profession": "silk_maker",
+      "production_slots": 2.0,
+      "unlock_tech": "treadle_loom",
+      "upgrades_into": "textile_manufactory",
       "default_recipes": [ "silk" ]
     },
     {

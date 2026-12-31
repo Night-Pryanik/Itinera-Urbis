@@ -235,12 +235,6 @@
         "building_production_slots": { "cooper_house": 1, "furniture_maker_house": 1 }
       },
       {
-        // The treadle loom doubles the weavers' appetite for silk thread, and the
-        // silkworm keeper's house takes a second run of cocoons.
-        "tech_id": "treadle_loom",
-        "building_production_slots": { "silk_maker_house": 1 }
-      },
-      {
         // The seigniorage of the Mint is scaled by the building's output multiplier, so a
         // staffed assayer with the craft of assaying takes more coin out of every strike.
         // The bonus targets the mint worker's trade, which works only in the Mint.

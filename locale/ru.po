@@ -4507,6 +4507,10 @@ msgid "Fires clay vessels, bricks and tablets in a high-temperature kiln."
 msgstr "Обжигает глиняную посуду, кирпич и таблички в высокотемпературной печи."
 
 msgctxt "buildings.description"
+msgid "Foot-treadle looms weave silk cloth in parallel batches."
+msgstr "Ножные ткацкие станки ткут шёлковые ткани параллельными партиями."
+
+msgctxt "buildings.description"
 msgid "Fuses glass and blows glassware."
 msgstr "Варка стекла и выдувание стеклянных изделий."
 
@@ -4959,6 +4963,10 @@ msgid "Parchment is made from animal skin that has been scraped, soaked and stre
 msgstr "Пергамент делают из шкуры, которую соскабливают, вымачивают и натягивают. В отличие от папируса, его можно сделать там, где разводят скот, поэтому он стал писчим материалом во многих краях. Мастерская поставляет листы, которые выдерживают частое использование и дорогу."
 
 msgctxt "buildings.flavor"
+msgid "Raising the worms and reeling the thread are slow work, and weaving the silk cloth is slower. The treadle takes the heddles to the feet and leaves both hands to the shuttle, so several looms under one roof weave silk in parallel while the cocoons wait in their trays."
+msgstr "Выращивание червей и разматывание нити — медленная работа, а ткачество шёлковой ткани ещё медленнее. Ножной привод переносит подъём ремизок на ноги и оставляет обе руки челноку, поэтому несколько станков под одной крышей ткут шёлк параллельно, пока коконы ждут своей очереди на лотках."
+
+msgctxt "buildings.flavor"
 msgid "Rope is made by twisting fibres together; the twist is what gives a bundle of strands its strength. Fibres differ by region — hemp, flax, jute, agave — but the operation is the same. Every ship, well and building site needs the product of this house."
 msgstr "Верёвку получают, скручивая волокна; именно крутка придаёт пучку нитей прочность. Волокна различаются по краям — конопля, лён, джут, агава — но операция одна и та же. Каждое судно, колодец и стройплощадка нуждаются в изделии этой мастерской."
 
@@ -5321,6 +5329,10 @@ msgstr "Канализация"
 msgctxt "buildings.name"
 msgid "Silkmaker's House"
 msgstr "Дом шелкопряда"
+
+msgctxt "buildings.name"
+msgid "Silkmaker's Workshop"
+msgstr "Шёлкопрядная мастерская"
 
 msgctxt "buildings.name"
 msgid "Slaughterhouse"
@@ -16686,8 +16698,8 @@ msgid "Unlocks the [ref:buildings:smithing_manufactory] (3 production slots) and
 msgstr "Открывает [ref:buildings:smithing_manufactory|кузнечную мануфактуру] (3 производственных слота) и позволяет улучшать до неё [ref:buildings:smithing_workshop|кузнечные цеха]: водяные вальцы, молоты и отделочные верстаки ведут металл несколькими параллельными партиями.\nСухопутные транспорты дальней торговли везут на 25% больше груза: прокатное железо для осей, шин и креплений."
 
 msgctxt "technologies.description"
-msgid "Unlocks the [ref:buildings:textile_manufactory] (3 production slots) and upgrades [ref:buildings:weaver_workshop|weaver's workshops] into it: the knitting frame sets the work of the knitter beside weaving, fulling and finishing."
-msgstr "Открывает [ref:buildings:textile_manufactory|текстильную мануфактуру] (3 производственных слота) и позволяет улучшать до неё [ref:buildings:weaver_workshop|ткацкие мастерские]: вязальный станок ставит работу вязальщика рядом с ткачеством, ворсованием и отделкой."
+msgid "Unlocks the [ref:buildings:textile_manufactory] (3 production slots) and upgrades [ref:buildings:weaver_workshop|weaver's workshops] and [ref:buildings:silk_workshop|silkmakers' workshops] into it: the knitting frame sets the work of the knitter beside weaving, fulling and finishing."
+msgstr "Открывает [ref:buildings:textile_manufactory|текстильную мануфактуру] (3 производственных слота) и позволяет улучшать до неё [ref:buildings:weaver_workshop|ткацкие мастерские] и [ref:buildings:silk_workshop|шёлкопрядные мастерские]: вязальный станок ставит работу вязальщика рядом с ткачеством, ворсованием и отделкой."
 
 msgctxt "technologies.description"
 msgid "Unlocks the [ref:buildings:watchmaker_house] and [ref:products:watch|pocket watches] driven by wound springs and gears."
@@ -16698,8 +16710,8 @@ msgid "Unlocks the [ref:buildings:water_mill]: the running water sets the millst
 msgstr "Открывает [ref:buildings:water_mill|водяную мельницу]: текущая вода приводит жернова в движение."
 
 msgctxt "technologies.description"
-msgid "Unlocks the [ref:buildings:weaver_workshop]. Adds one production slot to the [ref:buildings:silk_maker_house|silk maker's house]."
-msgstr "Открывает [ref:buildings:weaver_workshop|ткацкую мастерскую]. Добавляет один производственный слот [ref:buildings:silk_maker_house|дому шелкопряда]."
+msgid "Unlocks the [ref:buildings:weaver_workshop] and the [ref:buildings:silk_workshop] (2 production slots each) and upgrades [ref:buildings:weaver_house|weaver's houses] and [ref:buildings:silk_maker_house|silkmakers' houses] into them."
+msgstr "Открывает [ref:buildings:weaver_workshop|ткацкую мастерскую] и [ref:buildings:silk_workshop|шёлкопрядную мастерскую] (по 2 слота производства) и улучшает в них [ref:buildings:weaver_house|дома ткача] и [ref:buildings:silk_maker_house|дома шёлкопряда]."
 
 msgctxt "technologies.description"
 msgid "Unlocks the [ref:products:microscope|microscope], ground in the [ref:buildings:optical_workshop], and scholars supplied with microscopes produce 60% more."

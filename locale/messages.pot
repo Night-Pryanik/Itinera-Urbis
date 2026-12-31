@@ -4510,6 +4510,10 @@ msgid "Fires clay vessels, bricks and tablets in a high-temperature kiln."
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "Foot-treadle looms weave silk cloth in parallel batches."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "Fuses glass and blows glassware."
 msgstr ""
 
@@ -4962,6 +4966,10 @@ msgid "Parchment is made from animal skin that has been scraped, soaked and stre
 msgstr ""
 
 msgctxt "buildings.flavor"
+msgid "Raising the worms and reeling the thread are slow work, and weaving the silk cloth is slower. The treadle takes the heddles to the feet and leaves both hands to the shuttle, so several looms under one roof weave silk in parallel while the cocoons wait in their trays."
+msgstr ""
+
+msgctxt "buildings.flavor"
 msgid "Rope is made by twisting fibres together; the twist is what gives a bundle of strands its strength. Fibres differ by region — hemp, flax, jute, agave — but the operation is the same. Every ship, well and building site needs the product of this house."
 msgstr ""
 
@@ -5323,6 +5331,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Silkmaker's House"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Silkmaker's Workshop"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -16688,7 +16700,7 @@ msgid "Unlocks the [ref:buildings:smithing_manufactory] (3 production slots) and
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks the [ref:buildings:textile_manufactory] (3 production slots) and upgrades [ref:buildings:weaver_workshop|weaver's workshops] into it: the knitting frame sets the work of the knitter beside weaving, fulling and finishing."
+msgid "Unlocks the [ref:buildings:textile_manufactory] (3 production slots) and upgrades [ref:buildings:weaver_workshop|weaver's workshops] and [ref:buildings:silk_workshop|silkmakers' workshops] into it: the knitting frame sets the work of the knitter beside weaving, fulling and finishing."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -16700,7 +16712,7 @@ msgid "Unlocks the [ref:buildings:water_mill]: the running water sets the millst
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks the [ref:buildings:weaver_workshop]. Adds one production slot to the [ref:buildings:silk_maker_house|silk maker's house]."
+msgid "Unlocks the [ref:buildings:weaver_workshop] and the [ref:buildings:silk_workshop] (2 production slots each) and upgrades [ref:buildings:weaver_house|weaver's houses] and [ref:buildings:silk_maker_house|silkmakers' houses] into them."
 msgstr ""
 
 msgctxt "technologies.description"
