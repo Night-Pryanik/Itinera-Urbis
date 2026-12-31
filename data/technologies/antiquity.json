@@ -260,6 +260,16 @@
       "flavor": "A town soon learns that illness is not only a private misfortune. Water gone bad, refuse left in the streets, wash water thrown at the door — the filth of one household becomes the fever of the next. So the care of the common health turns into a public business: channels are cut and covered, places for washing are built and kept, and what is foul is carried out of the city. The idea is as old as the first towns and as modern as the first boards of health."
     },
     {
+      "id": "mass_spectacles",
+      "name": "Mass Spectacles",
+      "era": "antiquity",
+      "science_cost": 50.0,
+      "icon": "mass_spectacles.png",
+      "prerequisites": [ [ "art_patronage" ] ],
+      "description": "Allows you to build the [ref:buildings:circus] and upgrade the [ref:buildings:tlachtli] into it: a stone arena where horse races entertain the city in thousands.",
+      "flavor": "Patrons once kept stages for hundreds; a crowd that fills stone tiers numbers in the thousands, and a spectacle of that size becomes the heartbeat of the city. Where mass games take hold, feeding the crowd's hunger for races holds the city quieter than any garrison — entertainment turns into an industry of stables, trainers and betting rings."
+    },
+    {
       "id": "quarantine",
       "name": "Quarantine",
       "era": "antiquity",

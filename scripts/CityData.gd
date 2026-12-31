@@ -822,12 +822,11 @@ func _tick_health() -> void:
 # source for the display. The base income is the city's own culture (game_balance.json).
 const ENTERTAINMENT_PRODUCT_ID := "entertainment"
 # A recipe declares itself an entertainment pass with the optional "entertainment" flag; the
-# value it produces is read from its display_result (see _entertainment_recipe_yield).
-# The base entertainment a cultural building yields even without a professional: the dwellers
-# use it as amateurs. Shared by the theater, the odeon and the art workshop.
-const ENTERTAINMENT_BASE_YIELD: float = 1.0
-# The entertainment one citizen writes off per tick.
-const ENTERTAINMENT_PER_CITIZEN: float = 1.0
+# value it produces is read from its display_result (see _entertainment_recipe_yield). The
+# fixed entertainment of a building (additional_yield.entertainment in data/buildings.json)
+# is credited for every standing building, staffed or not, like its fixed health and order:
+# a young court yields 1, a circus 3. The entertainment one citizen writes off per tick is
+# balanced in game_balance.json (entertainment_per_citizen).
 # The source names are English and are translated where they are drawn (resources_tab.gd), like
 # the treasury types (TAX_INCOME_TYPE): the keys of the breakdown must stay stable across languages.
 const ENTERTAINMENT_SOURCE_CITY: String = "City"
@@ -2903,15 +2902,14 @@ func do_tick(outdoor_workers: Dictionary = {}):
         _record_education(next_education, fixed_yields, false)
         building_order += float(fixed_yields.get("public_order", 0))
         building_health += float(fixed_yields.get("health", 0))
+        var fixed_entertainment := float(fixed_yields.get("entertainment", 0))
+        if fixed_entertainment > 0.0:
+            entertainment_buildings_income[building_source] = \
+                    entertainment_buildings_income.get(building_source, 0.0) \
+                    + fixed_entertainment
 
         var slots = bld.get("slots", [])
         if slots.is_empty():
-            # The base entertainment of a cultural building is credited through the recipe of
-            # its slot below; a building without slots carries its fixed entertainment here.
-            if float(fixed_yields.get("entertainment", 0)) > 0.0:
-                entertainment_buildings_income[building_source] = \
-                        entertainment_buildings_income.get(building_source, 0.0) \
-                        + float(fixed_yields.get("entertainment", 0))
             continue
 
         # We check whether there is a citizen on this building
@@ -2920,12 +2918,6 @@ func do_tick(outdoor_workers: Dictionary = {}):
             has_worker = tm.has_townsfolk(i)
 
         if not has_worker:
-            # A cultural building still yields its base entertainment without a professional:
-            # the dwellers use it as amateurs. The base is shared by all three buildings.
-            if _building_has_entertainment_recipe(slots):
-                entertainment_buildings_income[building_source] = \
-                        entertainment_buildings_income.get(building_source, 0.0) \
-                        + ENTERTAINMENT_BASE_YIELD
             continue # the building does not work
 
         # --- THE PROFESSION OF THE CITIZEN (the field "profession" in data/buildings.json) ---
@@ -2956,13 +2948,6 @@ func do_tick(outdoor_workers: Dictionary = {}):
         # Virtual yields that predate the full building multiplier still use the
         # resident and supply factors. Include legendary efficiency here too.
         var resident_multiplier := prof_multiplier * efficiency_multiplier
-
-        # Every cultural building yields its base entertainment, even before its recipes run;
-        # a working recipe adds its own yield on top of it.
-        if _building_has_entertainment_recipe(slots):
-            entertainment_buildings_income[building_source] = \
-                    entertainment_buildings_income.get(building_source, 0.0) \
-                    + ENTERTAINMENT_BASE_YIELD
 
         # --- THE CONTINUOUS CRAFTING (CraftContainer) ---
         # The priority of the quality of the raw material: from the building or the default. It is passed into the container
@@ -3337,7 +3322,7 @@ func _planned_food_production_per_sec() -> int:
 # it with the full breakdown (buildings, improvements) as soon as it runs.
 func seed_entertainment_display_sources() -> void:
     var income := float(GameData.game_balance.get("entertainment_base_growth", 10))
-    var expense := float(total_population) * ENTERTAINMENT_PER_CITIZEN
+    var expense := float(total_population) * float(GameData.game_balance.get("entertainment_per_citizen", 1.0))
     entertainment_income_sources = {
         ENTERTAINMENT_SOURCE_CITY: income
     }
@@ -3360,7 +3345,7 @@ func _tick_entertainment() -> void:
     # The improvement income is consumed here and reset, so the next tick starts clean.
     entertainment_improvements_income.clear()
     entertainment_income_sources = income_sources
-    var expense := float(total_population) * ENTERTAINMENT_PER_CITIZEN
+    var expense := float(total_population) * float(GameData.game_balance.get("entertainment_per_citizen", 1.0))
     entertainment_expense_sources = { ENTERTAINMENT_SOURCE_CITIZENS: expense }
     var total_income := 0.0
     for value in income_sources.values():
@@ -5710,14 +5695,6 @@ func can_craft_in(craft_id: String, building_id: String) -> bool:
         return true
     return false
 
-# Whether any slot of a building carries one of the entertainment recipes. Used to credit the
-# base entertainment of a cultural building that has no professional assigned.
-func _building_has_entertainment_recipe(slots: Array) -> bool:
-    for slot in slots:
-        if _is_entertainment_recipe(str(slot)):
-            return true
-    return false
-
 # Whether a recipe is an entertainment pass, as declared by the optional "entertainment" flag.
 func _is_entertainment_recipe(recipe_id: String) -> bool:
     var recipe := GameData.get_craft(recipe_id)
@@ -5728,7 +5705,7 @@ func _is_entertainment_recipe(recipe_id: String) -> bool:
 func _entertainment_recipe_yield(recipe_id: String) -> float:
     var recipe := GameData.get_craft(recipe_id)
     var declared := float(recipe.get("display_result", {}).get("entertainment", 0))
-    return declared if declared > 0.0 else ENTERTAINMENT_BASE_YIELD
+    return declared
 
 func add_animal(animal_id: String):
     if Engine.is_editor_hint():

@@ -151,6 +151,23 @@
       "description": "Performances, music and works of art that entertain the citizens."
     },
     {
+      // The pass recipe of the circus: the races. Unlike the costless performances of
+      // the theater, a race burns through a string of horses — ten a run — so the
+      // spectacle lasts only while the city can spare the herd. The building's fixed
+      // yield (additional_yield.entertainment) is the real base output; a working
+      // race adds its own yield on top.
+      "id": "horse_races",
+      "name": "Horse Races",
+      "produced_in": [ "circus" ],
+      "resources": [ [ { "horses": 10 } ] ],
+      "result": {  },
+      "display_result": { "entertainment": 3 },
+      "entertainment": true,
+      "time": 20.0,
+      "unlock_tech": "mass_spectacles",
+      "description": "Chariot and rider races around the arena, spending a string of horses for the crowd's roar."
+    },
+    {
       // The pass recipe of the art workshop, like "Entertainment": the building's fixed
       // yield (additional_yield.entertainment) is the real output. Unlike performance,
       // carving spends a material — the artist cuts stone down to the figure hidden in

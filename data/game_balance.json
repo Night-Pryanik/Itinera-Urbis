@@ -92,9 +92,11 @@
       //                        (units/sec). The city generates this culture by itself,
       //                        like the base science, so the early game is not blocked.
       //                        The citizens consume one unit each (see CityData
-      //                        .ENTERTAINMENT_PER_CITIZEN). Read every tick in
+      //                        entertainment_per_citizen). Read every tick in
       //                        CityData._tick_entertainment.
       "entertainment_base_growth": 10,
+      // entertainment_per_citizen — the entertainment one citizen writes off per tick.
+      "entertainment_per_citizen": 1.0,
       "public_order_base_growth": 10,
       "public_order_per_citizen": 0.5,
       "public_order_happiness_threshold": 10.0,

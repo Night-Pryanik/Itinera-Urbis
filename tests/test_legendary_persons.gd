@@ -468,8 +468,8 @@ func _test_scholar_preserves_citizen_needs() -> void:
     _check(float(before["health_worker_income"]) > 0.0,
             "the control healer must produce health")
     var theater_source: String = _gdata.building_source_id("theater")
-    _check(float(before["entertainment_income"].get(theater_source, 0.0))
-            > _city.ENTERTAINMENT_BASE_YIELD,
+    var theater_base := float(_gdata.get_building_additional_yield("theater").get("entertainment", 0))
+    _check(float(before["entertainment_income"].get(theater_source, 0.0)) > theater_base,
             "the control performer must add entertainment above the theater base")
     var citizen_entertainment := float(before["entertainment_expense"].get(
             _city.ENTERTAINMENT_SOURCE_CITIZENS, 0.0))

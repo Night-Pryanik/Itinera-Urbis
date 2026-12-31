@@ -333,7 +333,23 @@
       "icon": "tlachtli.png",
       "production_slots": 0.0,
       "unlock_tech": "masonry",
+      "upgrades_into": "circus",
       "additional_yield": { "entertainment": 1 }
+    },
+    {
+      "id": "circus",
+      "name": "Circus",
+      "description": "A stone arena for races and games, grown from the citizens' ball court. Provides 3 entertainment per second on its own; its [ref:professions:attendant|attendant] can stage horse races to entertain the city further.",
+      "flavor": "Where the [ref:buildings:tlachtli] once hosted the citizens' own games, the circus raises stone tiers around the court and packs them with a crowd. Races thunder around the spina and the ball game plays on below the stands: what citizens once played themselves is now watched by thousands. The price is in [ref:resources:horses] — ten a race, spent as quickly as the crowd forgets yesterday's winner.",
+      "work_cost": 140,
+      "maintenance_cost": 10.0,
+      "additional_cost": [ { "planks": 250 }, { "@processed_construction_materials": 350 } ],
+      "icon": "circus.png",
+      "profession": "attendant",
+      "production_slots": 1.0,
+      "unlock_tech": "mass_spectacles",
+      "default_recipes": [],
+      "additional_yield": { "entertainment": 3 }
     },
     {
       "id": "leatherworker_house",
