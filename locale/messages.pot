@@ -8603,6 +8603,10 @@ msgctxt "game_balance.foreign_trade.foreign_carriers.name"
 msgid "Pack train"
 msgstr ""
 
+msgctxt "game_balance.foreign_trade.foreign_carriers.name"
+msgid "Steamship"
+msgstr ""
+
 msgctxt "groups.name"
 msgid "Aromatic Plants"
 msgstr ""
