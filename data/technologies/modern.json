@@ -22,6 +22,29 @@
       "prerequisites": [ [ "magnetism" ] ],
       "description": "The fluid that starts in rubbed amber ends in a wire: a current that can be led where it is needed and spent as work. Leyden jars and lightning rods were marvels; now the bolt has a road built for it, and the engines of the coming age are waiting for it.",
       "flavor": "Rubbed amber begins the story, as it did for Thales: straws leaping to the cloth. For two thousand years the spark stayed a traveller's marvel — jars that bit the curious hand, rods that coaxed lightning down out of the sky and bottled it. What changed was patience. Galvani's frogs danced on brass hooks, Volta stacked his discs of zinc and silver into a pile that raised a steady stream, Ørsted watched a compass needle swing beside a wire carrying the current, and Faraday turned the stream back into motion. The invisible fluid acquired roads of copper wire; along those roads would travel the dynamo and the motor, and work that once needed muscle began to answer a switch."
+    },
+    {
+      // The engine that burns fuel to make motion: Newcomen's pump freed the mine,
+      // Watt's separate condenser freed the factory, and the locomotive took the
+      // same fire onto the road.
+      "id": "steam_power",
+      "name": "Steam Power",
+      "era": "modern",
+      "science_cost": 120.0,
+      "icon": "steam_power.png",
+      "prerequisites": [ [ "physics" ] ],
+      "description": "Unlocks the freight train for the distant trade, and opens the way to railways: engines that burn fuel to turn wheels where muscle ran out.",
+      "flavor": "Hero of Alexandria spun a toy on steam and walked away; two thousand years later the toy learned to work. Newcomen's atmospheric engine pumped the mines dry, Smeaton and Watt made it thrifty, and Trevithick set it on rails and watched it pull a trainload of iron. The fire that once only heated a room now hauled cargoes past the limits of fodder, and the timetable replaced the season."
+    },
+    {
+      "id": "railways",
+      "name": "Railways",
+      "era": "modern",
+      "science_cost": 120.0,
+      "icon": "railways.png",
+      "prerequisites": [ [ "steam_power", "steel_making" ] ],
+      "description": "Unlocks the railroad, the sixth level of roads: an iron way on a stone bed that carries loads no post road could move.",
+      "flavor": "A flanged wheel on a smooth rail needs almost no pull — the oldest trick in the cartwright's book, married to the engine and to steel that can be rolled into long, true bars. Where the iron road runs, a single locomotive drags what a hundred wagons dragged."
     }
   ]
 }

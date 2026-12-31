@@ -8582,6 +8582,10 @@ msgid "Cog"
 msgstr "Когг"
 
 msgctxt "game_balance.foreign_trade.foreign_carriers.name"
+msgid "Freight train"
+msgstr "Грузовой поезд"
+
+msgctxt "game_balance.foreign_trade.foreign_carriers.name"
 msgid "Galleon"
 msgstr "Галеон"
 
@@ -15794,6 +15798,10 @@ msgid "A simple footpath worn into the ground. Cheap, but it carries very little
 msgstr "Простая тропа, протоптанная в земле. Дёшево, но мало что везёт."
 
 msgctxt "roads.description"
+msgid "Iron rails on a stone bed: trains haul what no wagon team could move."
+msgstr "Железные рельсы на каменном основании: поезда везут то, что не увезёт ни одна гужевая упряжка."
+
+msgctxt "roads.description"
 msgid "Stone paving and a firm foundation keep loaded carts from sinking into mud."
 msgstr "Каменное покрытие и прочное основание не дают гружёным телегам увязнуть в грязи."
 
@@ -15816,6 +15824,10 @@ msgstr "Мощеные дороги"
 msgctxt "roads.name"
 msgid "Post Roads"
 msgstr "Почтовые тракты"
+
+msgctxt "roads.name"
+msgid "Railroad"
+msgstr "Железная дорога"
 
 msgctxt "roads.name"
 msgid "Trail"
@@ -16698,6 +16710,14 @@ msgid "Unlocks the ability to grow water-loving crops: rice and taro.\nAllows [r
 msgstr "Открывает умение выращивать влаголюбивые культуры: рис и таро.\nПозволяет [ref:improvements:farm|фермам] и [ref:improvements:plantation|плантациям] передавать пресную воду по цепочке (до 3 гексов).\nПозволяет осушать болота."
 
 msgctxt "technologies.description"
+msgid "Unlocks the freight train for the distant trade, and opens the way to railways: engines that burn fuel to turn wheels where muscle ran out."
+msgstr "Открывает грузовой поезд для дальней торговли и дорогу к железным дорогам: двигатели, сжигающие топливо ради колёс там, где кончились мускулы."
+
+msgctxt "technologies.description"
+msgid "Unlocks the railroad, the sixth level of roads: an iron way on a stone bed that carries loads no post road could move."
+msgstr "Открывает железную дорогу — шестой уровень путей: железный путь на каменном основании несёт грузы, неподъёмные для почтовой дороги."
+
+msgctxt "technologies.description"
 msgid "Unlocks the recipe for [ref:products:hopped_beer]."
 msgstr "Открывает рецепт [ref:products:hopped_beer|охмелённого пива]."
 
@@ -16760,6 +16780,10 @@ msgstr "Поле, засеваемое одним и тем же зерном и
 msgctxt "technologies.flavor"
 msgid "A firm bed of rubble carries the weight; fitted stones hold the surface together. When the rains come, loaded carts can still reach the city."
 msgstr "Прочное основание из щебня выдерживает тяжесть возов, а плотно подогнанные камни держат покрытие. Даже в дождь гружёные телеги добираются до города."
+
+msgctxt "technologies.flavor"
+msgid "A flanged wheel on a smooth rail needs almost no pull — the oldest trick in the cartwright's book, married to the engine and to steel that can be rolled into long, true bars. Where the iron road runs, a single locomotive drags what a hundred wagons dragged."
+msgstr "Колесо с ребордой на гладком рельсе почти не требует тяги — старейший приём тележного дела, сочетавшийся с двигателем и со сталью, которую можно катать в длинные ровные полосы. Где проходит железный путь, один локомотив тянет то, что тащили сто повозок."
 
 msgctxt "technologies.flavor"
 msgid "A galley is long and light, built to be rowed along a coast; a merchant hull is deep and broad, framed to carry a full hold across open water without a bank of oars. The cog took a clinker-built hull of overlapping planks, a square of [ref:products:canvas|canvas] on its mast and a rudder on the sternpost, its high sides keeping a deck-load dry in a following sea. Deep merchant hulls answered the same need as the sewn-plank ships of the Indian Ocean, and the ropewalk let the yards rig them with cordage thick enough for a crossing. Bulk cargo over open water became a trade in its own right rather than a coastal errand."
@@ -16972,6 +16996,10 @@ msgstr "Две тысячи лет мельник и кузнец знали с�
 msgctxt "technologies.flavor"
 msgid "Hand pressing leaves much of the oil locked in the cake. Wooden wedges driven between stout timbers multiply the blow of a mallet many times over, and a row of presses can work several batches at once while the [ref:products:vegetable_oil] runs into a common trough. Workshops from the Nile valley to South and East Asia and West Africa each shaped the press to their own timber and oilseed. The [ref:buildings:oil_mill] gathers them under one roof, turning seed into oil at a scale no household press can match."
 msgstr "Ручной пресс оставляет много масла в жмыхе. Деревянные клинья, вбитые между крепкими брусьями, во много раз умножают силу удара молота, и ряд прессов работает сразу с несколькими партиями, пока [ref:products:vegetable_oil|растительное масло] стекает в общий желоб. Мастерские от долины Нила до Южной и Восточной Азии и Западной Африки приспосабливали такой пресс к своему лесу и своим масличным культурам. [ref:buildings:oil_mill|Маслобойня] сводит их под одну крышу и перерабатывает семена в масштабе, недоступном домашнему прессу."
+
+msgctxt "technologies.flavor"
+msgid "Hero of Alexandria spun a toy on steam and walked away; two thousand years later the toy learned to work. Newcomen's atmospheric engine pumped the mines dry, Smeaton and Watt made it thrifty, and Trevithick set it on rails and watched it pull a trainload of iron. The fire that once only heated a room now hauled cargoes past the limits of fodder, and the timetable replaced the season."
+msgstr "Герон Александрийский закрутил игрушку паром и ушёл; через две тысячи лет игрушка научилась работать. Атмосферная машина Ньюкомена осушила шахты, Смитон и Уатт сделали её экономной, а Тревитик поставил её на рельсы и смотрел, как она тянет состав железа. Огонь, что раньше лишь грел комнату, теперь возил грузы дальше пределов фуража, и расписание заменило сезон."
 
 msgctxt "technologies.flavor"
 msgid "Honey, fruit and nuts were mixed or simmered into sweets long before sugar was available; flour-based treats arose wherever grain and honey met. Cooks combined whatever was at hand into sweets for feasts and everyday tables."
@@ -17730,6 +17758,10 @@ msgid "Quarantine"
 msgstr "Карантин"
 
 msgctxt "technologies.name"
+msgid "Railways"
+msgstr "Железные дороги"
+
+msgctxt "technologies.name"
 msgid "Raised Fields"
 msgstr "Приподнятые поля"
 
@@ -17804,6 +17836,10 @@ msgstr "Мыловарение"
 msgctxt "technologies.name"
 msgid "Soda Extraction"
 msgstr "Добыча соды"
+
+msgctxt "technologies.name"
+msgid "Steam Power"
+msgstr "Паровая энергия"
 
 msgctxt "technologies.name"
 msgid "Steel Making"

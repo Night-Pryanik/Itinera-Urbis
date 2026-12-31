@@ -8584,6 +8584,10 @@ msgid "Cog"
 msgstr ""
 
 msgctxt "game_balance.foreign_trade.foreign_carriers.name"
+msgid "Freight train"
+msgstr ""
+
+msgctxt "game_balance.foreign_trade.foreign_carriers.name"
 msgid "Galleon"
 msgstr ""
 
@@ -15796,6 +15800,10 @@ msgid "A simple footpath worn into the ground. Cheap, but it carries very little
 msgstr ""
 
 msgctxt "roads.description"
+msgid "Iron rails on a stone bed: trains haul what no wagon team could move."
+msgstr ""
+
+msgctxt "roads.description"
 msgid "Stone paving and a firm foundation keep loaded carts from sinking into mud."
 msgstr ""
 
@@ -15817,6 +15825,10 @@ msgstr ""
 
 msgctxt "roads.name"
 msgid "Post Roads"
+msgstr ""
+
+msgctxt "roads.name"
+msgid "Railroad"
 msgstr ""
 
 msgctxt "roads.name"
@@ -16700,6 +16712,14 @@ msgid "Unlocks the ability to grow water-loving crops: rice and taro.\nAllows [r
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Unlocks the freight train for the distant trade, and opens the way to railways: engines that burn fuel to turn wheels where muscle ran out."
+msgstr ""
+
+msgctxt "technologies.description"
+msgid "Unlocks the railroad, the sixth level of roads: an iron way on a stone bed that carries loads no post road could move."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Unlocks the recipe for [ref:products:hopped_beer]."
 msgstr ""
 
@@ -16761,6 +16781,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "A firm bed of rubble carries the weight; fitted stones hold the surface together. When the rains come, loaded carts can still reach the city."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "A flanged wheel on a smooth rail needs almost no pull — the oldest trick in the cartwright's book, married to the engine and to steel that can be rolled into long, true bars. Where the iron road runs, a single locomotive drags what a hundred wagons dragged."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -16973,6 +16997,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "Hand pressing leaves much of the oil locked in the cake. Wooden wedges driven between stout timbers multiply the blow of a mallet many times over, and a row of presses can work several batches at once while the [ref:products:vegetable_oil] runs into a common trough. Workshops from the Nile valley to South and East Asia and West Africa each shaped the press to their own timber and oilseed. The [ref:buildings:oil_mill] gathers them under one roof, turning seed into oil at a scale no household press can match."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "Hero of Alexandria spun a toy on steam and walked away; two thousand years later the toy learned to work. Newcomen's atmospheric engine pumped the mines dry, Smeaton and Watt made it thrifty, and Trevithick set it on rails and watched it pull a trainload of iron. The fire that once only heated a room now hauled cargoes past the limits of fodder, and the timetable replaced the season."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -17732,6 +17760,10 @@ msgid "Quarantine"
 msgstr ""
 
 msgctxt "technologies.name"
+msgid "Railways"
+msgstr ""
+
+msgctxt "technologies.name"
 msgid "Raised Fields"
 msgstr ""
 
@@ -17805,6 +17837,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Soda Extraction"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Steam Power"
 msgstr ""
 
 msgctxt "technologies.name"
