@@ -159,15 +159,17 @@ at sea affects the next departure.
 
 The sea is faster and more capacious, especially in the late game; the land carrier is slower
 and smaller but meets trouble less often: `incident_chance_factor` scales the per-roll incident
-chance of a voyage of that mode. The land progression is short: the pack train is the baseline,
-the horse wagon is its one upgrade (Horse Collar, Medieval), and the Rolling Mill (Renaissance)
-adds a capacity bonus instead of a new carrier: land carriers carry 25% more cargo, which
-raises the pack train to 75 and the horse wagon to 200 units per voyage. The unlocked road
+chance of a voyage of that mode. The land progression has three tiers: the pack train is the baseline,
+the horse wagon (Horse Collar, Medieval) is its first upgrade, and the freight train
+(Steam Power, Modern) is the last. The Rolling Mill (Renaissance) adds a capacity bonus:
+land carriers carry 25% more cargo, which raises the pack train to 75 and the horse
+wagon to 200 units per voyage. The unlocked road
 level works on top of the carrier, making land voyages faster and safer (see "Voyages").
 
-The modern carriers are deliberately deferred: the freight train (`railways`) and the
-steamship wait until steam power and industrial shipping are part of the technology tree, and
-the train must beat the galleon and the steamship of the era, not just the wagon.
+The modern land carrier is the freight train (`steam_power`, capacity 520), which beats
+the galleon, not just the wagon; the Railways technology (`railways`) adds the railroad
+road level on top of the carrier, as the post roads do for the wagon. The steamship
+remains deferred until the sea carriers get their own modern step.
 
 Carriers are types derived from technologies, not objects in the game: there is no construction,
 upkeep or separate loss. The data layout keeps the door open for those without changing the

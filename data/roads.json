@@ -127,6 +127,19 @@
       "voyage_incident_reduction": 0.08,
       "color": [ 176, 166, 148 ],
       "width": 16
+    },
+    {
+      "id": "railroad",
+      "level": 6,
+      "name": "Railroad",
+      "description": "Iron rails on a stone bed: trains haul what no wagon team could move.",
+      "work_cost": 100,
+      "max_speed": 320,
+      "unlock_tech": "railways",
+      "voyage_time_reduction": 0.16,
+      "voyage_incident_reduction": 0.08,
+      "color": [ 96, 104, 128 ],
+      "width": 19
     }
   ]
 }
