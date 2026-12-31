@@ -233,7 +233,7 @@
       "science_cost": 50.0,
       "prerequisites": [ [ "weaving" ] ],
       "icon": "treadle_loom.png",
-      "description": "Unlocks the [ref:buildings:weaver_workshop].",
+      "description": "Unlocks the [ref:buildings:weaver_workshop]. Adds one production slot to the [ref:buildings:silk_maker_house|silk maker's house].",
       "flavor": "The weaver works the shuttle with both hands while the feet raise and lower the heddles. Treadle looms were long established in East Asia and reached Europe in the eleventh to thirteenth centuries, probably through the Islamic world."
     },
     {
@@ -333,7 +333,7 @@
       "science_cost": 50.0,
       "prerequisites": [ [ "concrete", "high_temperature_firing" ] ],
       "icon": "cement.png",
-      "description": "Unlocks [ref:products:cement] and [ref:products:cement_concrete] in the [ref:buildings:lime_kilns|kiln].",
+      "description": "Unlocks [ref:products:cement] and [ref:products:cement_concrete] in the [ref:buildings:lime_kilns|kiln]. Adds one production slot to the [ref:buildings:lime_kilns|kiln yard].",
       "flavor": "A carefully proportioned mixture of [ref:products:limestone] and [ref:products:clay] is fired until it forms hard clinker. Ground with [ref:products:gypsum], it makes a hydraulic binder; mixed with sand and stone, it gives builders concrete without volcanic tuff."
     },
     {
@@ -343,7 +343,7 @@
       "science_cost": 50.0,
       "prerequisites": [ [ "wood_processing", "mechanics" ] ],
       "icon": "treadle_lathe.png",
-      "description": "Allows you to build the [ref:buildings:carpenter_workshop] (2 production slots) and upgrade [ref:buildings:carpenter_house|carpenter's houses] into it.",
+      "description": "Allows you to build the [ref:buildings:carpenter_workshop] (2 production slots) and upgrade [ref:buildings:carpenter_house|carpenter's houses] into it. Adds one production slot to the [ref:buildings:cooper_house|cooper's houses] and the [ref:buildings:furniture_maker_house|furniture maker's houses].",
       "flavor": "A bow lathe is worked with one hand on the cord and the other on the chisel. A treadle takes the cord's motion to the foot and leaves both hands on the tool, so the cut is steadier and the piece can be longer. Wood turners in Asia and in the workshops of the Islamic world used foot-driven lathes long before they became common elsewhere; the mechanism turns a carpenter's bench into a workshop trade."
     },
     {

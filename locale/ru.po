@@ -16306,8 +16306,8 @@ msgid "Allows you to build the [ref:buildings:brewer_house]. Unlocks recipes for
 msgstr "Позволяет строить [ref:buildings:brewer_house|дом пивовара]. Открывает рецепты приготовления [ref:products:beer|пива], [ref:products:pulque|пульке], [ref:products:sake|сакэ] и [ref:products:toddy|тодди]."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:carpenter_workshop] (2 production slots) and upgrade [ref:buildings:carpenter_house|carpenter's houses] into it."
-msgstr "Позволяет строить [ref:buildings:carpenter_workshop|столярную мастерскую] (2 слота производства) и улучшать [ref:buildings:carpenter_house|дома плотника] в неё."
+msgid "Allows you to build the [ref:buildings:carpenter_workshop] (2 production slots) and upgrade [ref:buildings:carpenter_house|carpenter's houses] into it. Adds one production slot to the [ref:buildings:cooper_house|cooper's houses] and the [ref:buildings:furniture_maker_house|furniture maker's houses]."
+msgstr "Позволяет строить [ref:buildings:carpenter_workshop|столярную мастерскую] (2 слота производства) и улучшать [ref:buildings:carpenter_house|дома плотника] в неё. Добавляет один производственный слот [ref:buildings:cooper_house|домам бондаря] и [ref:buildings:furniture_maker_house|домам мебельщика]."
 
 msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:chandler_house]: [ref:products:tallow] → [ref:products:tallow_candles], [ref:products:wax] → [ref:products:wax_candles]."
@@ -16570,8 +16570,8 @@ msgid "Unlocks [ref:products:calamine_ore|calamine] mining and the cementation o
 msgstr "Открывает добычу [ref:products:calamine_ore|каламина] и цементацию [ref:products:copper|меди] с каламином в [ref:products:brass|латунь], а также [ref:products:brass_tools|латунные инструменты] и [ref:products:brass_jewelry|латунные украшения]."
 
 msgctxt "technologies.description"
-msgid "Unlocks [ref:products:cement] and [ref:products:cement_concrete] in the [ref:buildings:lime_kilns|kiln]."
-msgstr "Открывает производство [ref:products:cement|цемента] и [ref:products:cement_concrete|цементного бетона] в [ref:buildings:lime_kilns|печи]."
+msgid "Unlocks [ref:products:cement] and [ref:products:cement_concrete] in the [ref:buildings:lime_kilns|kiln]. Adds one production slot to the [ref:buildings:lime_kilns|kiln yard]."
+msgstr "Открывает производство [ref:products:cement|цемента] и [ref:products:cement_concrete|цементного бетона] в [ref:buildings:lime_kilns|печи]. Добавляет один производственный слот [ref:buildings:lime_kilns|печному двору]."
 
 msgctxt "technologies.description"
 msgid "Unlocks [ref:products:copper_sheet|copper sheets] rolled from [ref:products:copper|copper] in the [ref:buildings:smithing_manufactory|smithing manufactory]. While [ref:professions:boatbuilder|boatbuilders] at the [ref:buildings:boatyard|boatyard] are supplied with sheets, foreign voyages lose fewer cargoes and sail faster: the loss chance falls and the voyage time falls with it."
@@ -16698,8 +16698,8 @@ msgid "Unlocks the [ref:buildings:water_mill]: the running water sets the millst
 msgstr "Открывает [ref:buildings:water_mill|водяную мельницу]: текущая вода приводит жернова в движение."
 
 msgctxt "technologies.description"
-msgid "Unlocks the [ref:buildings:weaver_workshop]."
-msgstr "Открывает [ref:buildings:weaver_workshop|ткацкую мастерскую]."
+msgid "Unlocks the [ref:buildings:weaver_workshop]. Adds one production slot to the [ref:buildings:silk_maker_house|silk maker's house]."
+msgstr "Открывает [ref:buildings:weaver_workshop|ткацкую мастерскую]. Добавляет один производственный слот [ref:buildings:silk_maker_house|дому шелкопряда]."
 
 msgctxt "technologies.description"
 msgid "Unlocks the [ref:products:microscope|microscope], ground in the [ref:buildings:optical_workshop], and scholars supplied with microscopes produce 60% more."

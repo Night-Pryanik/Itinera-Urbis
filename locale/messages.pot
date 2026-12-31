@@ -16308,7 +16308,7 @@ msgid "Allows you to build the [ref:buildings:brewer_house]. Unlocks recipes for
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:carpenter_workshop] (2 production slots) and upgrade [ref:buildings:carpenter_house|carpenter's houses] into it."
+msgid "Allows you to build the [ref:buildings:carpenter_workshop] (2 production slots) and upgrade [ref:buildings:carpenter_house|carpenter's houses] into it. Adds one production slot to the [ref:buildings:cooper_house|cooper's houses] and the [ref:buildings:furniture_maker_house|furniture maker's houses]."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -16572,7 +16572,7 @@ msgid "Unlocks [ref:products:calamine_ore|calamine] mining and the cementation o
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks [ref:products:cement] and [ref:products:cement_concrete] in the [ref:buildings:lime_kilns|kiln]."
+msgid "Unlocks [ref:products:cement] and [ref:products:cement_concrete] in the [ref:buildings:lime_kilns|kiln]. Adds one production slot to the [ref:buildings:lime_kilns|kiln yard]."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -16700,7 +16700,7 @@ msgid "Unlocks the [ref:buildings:water_mill]: the running water sets the millst
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks the [ref:buildings:weaver_workshop]."
+msgid "Unlocks the [ref:buildings:weaver_workshop]. Adds one production slot to the [ref:buildings:silk_maker_house|silk maker's house]."
 msgstr ""
 
 msgctxt "technologies.description"
