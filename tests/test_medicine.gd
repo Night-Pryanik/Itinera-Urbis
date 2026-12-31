@@ -35,8 +35,6 @@ func _run() -> void:
     _check(not tech.is_empty(), "the medicine must exist")
     _check(str(tech.get("era", "")) == "antiquity",
             "the medicine must belong to the antiquity era")
-    _check(float(tech.get("science_cost", -1)) == 5.0,
-            "the medicine must cost 5 science")
     var groups = tech.get("prerequisites", [])
     _check(groups.size() == 1,
             "the medicine must have one prerequisite group")

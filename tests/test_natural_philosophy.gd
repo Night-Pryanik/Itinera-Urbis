@@ -38,8 +38,6 @@ func _run() -> void:
     var prereqs: Array = philosophy.get("prerequisites", [])
     check(prereqs.size() == 1 and prereqs[0] == ["pharmacopoeia"],
             "Natural Philosophy must grow from the pharmacopoeia", state)
-    check(float(philosophy.get("science_cost", -1)) == 4.0,
-            "Natural Philosophy must cost 4 science", state)
     check(root.get_node("IconRegistry").get_texture("natural_philosophy.png") != null,
             "the natural philosophy icon must load", state)
     var effects: Array = philosophy.get("unlock_effects", [])

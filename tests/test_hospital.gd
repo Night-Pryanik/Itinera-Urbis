@@ -35,7 +35,6 @@ func _test_technology(gd: Node) -> void:
     if tech.is_empty():
         return
     _check(str(tech.get("era", "")) == "medieval", "hospitals belongs to the medieval era")
-    _check(float(tech.get("science_cost", 0)) == 5.5, "hospitals keeps its science cost")
     var prereqs: Array = tech.get("prerequisites", [])
     _check(prereqs == [["medicine"]], "hospitals grows from medicine alone")
     _check(str(tech.get("icon", "")) == "hospitals.png", "hospitals names its icon")

@@ -2472,7 +2472,11 @@ func _update_states():
                 progress.visible = true
                 progress.value = CityData.research_progress * 100.0
             else:
-                progress.visible = false
+                # A technology switched away from keeps its banked progress visible.
+                var banked: float = CityData.get_banked_research_fraction(tech_id)
+                progress.visible = banked > 0.0
+                if banked > 0.0:
+                    progress.value = banked * 100.0
 
         # The tooltip with the actual state
         _update_tech_tooltip(btn, tech_id)
@@ -2497,7 +2501,7 @@ func _tech_tooltip_text(tech_id: String) -> String:
     var desc: String = str(tech_data.get("description", ""))
     if desc.is_empty():
         desc = tr("No description available.")
-    var cost: int = int(tech_data.get("science_cost", 3))
+    var cost: int = CityData.get_tech_research_cost(tech_id)
     return _authored_text_bbcode(desc) + "\n" + _bbcode_escape(
             tr("Science: %d") % cost + _tech_state_text(tech_id))
 
@@ -2606,6 +2610,8 @@ func _tech_state_text(tech_id: String) -> String:
         return tr("\n\n[Researched]")
     if tech_id == CityData.current_research_tech_id:
         return tr("\n\n[Researching]")
+    if CityData.get_banked_research_fraction(tech_id) > 0.0:
+        return tr("\n\n[Partially researched]")
     if CityData.is_tech_available(tech_id):
         return ""
     if CityData.is_tech_era_allowed(tech_id):

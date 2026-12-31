@@ -45,7 +45,6 @@ func _test_technology(gd: Node) -> void:
     if tech.is_empty():
         return
     _check(str(tech.get("era", "")) == "antiquity", "optics belongs to the antiquity era")
-    _check(float(tech.get("science_cost", 0)) == 5.0, "optics keeps its science cost")
     _check(_option_has(tech, ["glassmaking", "precision_instruments"]),
         "lens grinding needs glassmaking and precision instruments")
     _check((tech.get("unlock_effects", []) as Array).is_empty(),

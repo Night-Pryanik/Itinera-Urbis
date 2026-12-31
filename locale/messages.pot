@@ -33,6 +33,9 @@ msgstr ""
 msgid "\n\n[Era: %s — advance to it first]"
 msgstr ""
 
+msgid "\n\n[Partially researched]"
+msgstr ""
+
 msgid "\n\n[Required: %s]"
 msgstr ""
 
@@ -2935,12 +2938,6 @@ msgid "Research %s (science: %d) to unlock %s"
 msgstr ""
 
 msgid "Research Schools to unlock education."
-msgstr ""
-
-msgid "Research already in progress"
-msgstr ""
-
-msgid "Research already in progress: "
 msgstr ""
 
 msgid "Research new technologies to move larger, faster carriers."

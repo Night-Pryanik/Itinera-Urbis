@@ -489,7 +489,7 @@ func _build_technology_description(tech_id: String) -> void:
 
     _add_separator()
     _add_labeled_block(tr("Cost:"),
-            _bbcode_escape(tr("%d science") % int(record.get("science_cost", 0))))
+            _bbcode_escape(tr("%d science") % CityData.get_tech_research_cost(tech_id)))
 
     _add_separator()
     var era_value := "—"

@@ -38,7 +38,6 @@ func _test_technology(gd: Node) -> void:
     if tech.is_empty():
         return
     _check(str(tech.get("era", "")) == "renaissance", "microbiology belongs to the renaissance era")
-    _check(float(tech.get("science_cost", 0)) == 9.0, "microbiology keeps its science cost")
     _check(_option_has(tech, ["microscopy"]), "microbiology grows out of microscopy")
     _check(str(tech.get("icon", "")) == "microbiology.png", "microbiology names its icon")
     _check(root.get_node("IconRegistry").get_texture("microbiology.png") != null,

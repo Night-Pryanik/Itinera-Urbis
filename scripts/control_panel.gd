@@ -1419,11 +1419,7 @@ func _append_special_action(actions: Array, sa_id: String, sa: Dictionary, toolt
 # substituted into the tooltip and must be a display name, not a raw id.
 func _make_research_action(tech_id: String, for_what: String) -> Dictionary:
     var tech_name = _get_tech_name(tech_id)
-    var tech_cost = 3
-    for t in GameData.technologies:
-        if t["id"] == tech_id:
-            tech_cost = int(t.get("science_cost", 3))
-            break
+    var tech_cost = CityData.get_tech_research_cost(tech_id)
     return {
         "type": "research_tech",
         "label": tr("Research %s") % tech_name,
