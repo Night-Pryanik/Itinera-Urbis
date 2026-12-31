@@ -42,7 +42,7 @@
       "id": "mining",
       "name": "Mining",
       "era": "ancient",
-      "science_cost": 300.0,
+      "science_cost": 30.0,
       "icon": "mining.png",
       "description": "Allows you to build [ref:improvements:mine|mines].",
       "flavor": "People learned to draw stone and ore from the depths of the earth, opening a new era in tools."
