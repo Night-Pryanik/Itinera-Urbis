@@ -4395,6 +4395,10 @@ msgid "A stage where performers act plays and entertain the citizens."
 msgstr "Сцена, где артисты играют спектакли и развлекают жителей."
 
 msgctxt "buildings.description"
+msgid "A stone arena for races and games, grown from the citizens' ball court. Provides 3 entertainment per second on its own; its [ref:professions:attendant|attendant] can stage horse races to entertain the city further."
+msgstr "Каменная арена для скачек и игр, выросшая из народного игрового поля. Даёт 3 единицы развлечений в секунду сама по себе; её [ref:professions:attendant|служитель] может устраивать скачки ради большего."
+
+msgctxt "buildings.description"
 msgid "A tall shaft furnace that smelts iron ore with limestone or lime flux into molten cast iron."
 msgstr "Высокая шахтная печь, выплавляющая из железной руды с флюсом из известняка или извести жидкий чугун."
 
@@ -5023,6 +5027,10 @@ msgid "Water-driven stampers beat fibre into pulp far faster than hands can, so 
 msgstr "Водяные толчеи взбивают волокно в массу куда быстрее рук, поэтому мельница может вести несколько партий сразу. Принцип тот же, что у водяной мельницы и сукновальни, только материал другой. Мельница делает бумагу массовым товаром."
 
 msgctxt "buildings.flavor"
+msgid "Where the [ref:buildings:tlachtli] once hosted the citizens' own games, the circus raises stone tiers around the court and packs them with a crowd. Races thunder around the spina and the ball game plays on below the stands: what citizens once played themselves is now watched by thousands. The price is in [ref:resources:horses] — ten a race, spent as quickly as the crowd forgets yesterday's winner."
+msgstr "Там, где [ref:buildings:tlachtli] принимал игры самих граждан, цирк поднимает каменные ярусы вокруг поля и заполняет их толпой. Скачки гремят вокруг спины, а игра в мяч продолжается под трибунами: то, во что граждане когда-то играли сами, теперь смотрят тысячи. Цена — [ref:resources:horses|лошади]: десять за забег, и тают они быстрее, чем толпа забывает вчерашнего победителя."
+
+msgctxt "buildings.flavor"
 msgid "Where the sick were gathered and watched, care became a craft of its own. The temples of Egypt and Greece kept rooms where the sufferers slept in hope of cure, the emperor Ashoka ordered houses of healing along the Indian roads, the Chinese kept their court physicians and their dispensaries, the monasteries and the caravanserais of the Islamic world opened rooms for the stricken traveler, and in the Andes the healers tended their patients with the plants of the mountain terraces. The infirmary is such a room in this city: beds, remedies, and hands that do not leave the sick alone."
 msgstr "Там, где больных собирали и наблюдали, забота стала отдельным ремеслом. В храмах Египта и Греции держали комнаты, где страждущие спали в надежде на исцеление; царь Ашока велел устраивать лечебницы вдоль дорог Индии; в Китае держали придворных лекарей и общественные амбулатории; монастыри и караван-сараи исламского мира открывали комнаты для больного путника, а в Андах знахари лечили своих больных растениями горных террас. Лечебница — такая комната в этом городе: кровати, снадобья и руки, что не оставляют больных одних."
 
@@ -5113,6 +5121,10 @@ msgstr "Печь для обжига древесного угля"
 msgctxt "buildings.name"
 msgid "Chemical Workshop"
 msgstr "Химическая мастерская"
+
+msgctxt "buildings.name"
+msgid "Circus"
+msgstr "Цирк"
 
 msgctxt "buildings.name"
 msgid "Coke Oven"
@@ -5984,6 +5996,10 @@ msgstr "Льёт лучшую пушку — стальную."
 msgctxt "crafts.description"
 msgid "Cements finely milled [ref:products:copper|copper] powder and [ref:products:calamine_ore|calamine ore] in sealed vessels, driving more zinc into the batch to yield [ref:products:brass|brass]."
 msgstr "Подвергает цементации тонко размолотый порошок [ref:products:copper|меди] с [ref:products:calamine_ore|каламиновой рудой] в запаянных сосудах: в шихту переходит больше цинка, и выход [ref:products:brass|латуни] выше."
+
+msgctxt "crafts.description"
+msgid "Chariot and rider races around the arena, spending a string of horses for the crowd's roar."
+msgstr "Колесничные и конные скачки по арене — десяток лошадей ради рёва толпы."
 
 msgctxt "crafts.description"
 msgid "Clarifies [ref:products:tallow] into a grease for gears and axles."
@@ -7700,6 +7716,10 @@ msgstr "Медовый дистиллят"
 msgctxt "crafts.name"
 msgid "Hopped Beer"
 msgstr "Хмелевое пиво"
+
+msgctxt "crafts.name"
+msgid "Horse Races"
+msgstr "Скачки"
 
 msgctxt "crafts.name"
 msgid "Horsemeat"
@@ -16278,6 +16298,10 @@ msgid "Allows you to build the [ref:buildings:chandler_house]: [ref:products:tal
 msgstr "Позволяет строить [ref:buildings:chandler_house|дом свечника]: [ref:products:tallow|сало] → [ref:products:tallow_candles|сальные свечи], [ref:products:wax|воск] → [ref:products:wax_candles|восковые свечи]."
 
 msgctxt "technologies.description"
+msgid "Allows you to build the [ref:buildings:circus] and upgrade the [ref:buildings:tlachtli] into it: a stone arena where horse races entertain the city in thousands."
+msgstr "Позволяет строить [ref:buildings:circus|цирк] и превращать в него [ref:buildings:tlachtli]: каменную арену, где скачки развлекают город тысячами зрителей."
+
+msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:coke_oven] to bake [ref:products:coal] into metallurgical [ref:products:coke], substituting for charcoal across smelters, forges and glassworks, adding one production slot to the [ref:buildings:blast_furnace] and unlocking heavier coke smelting in it."
 msgstr "Позволяет строить [ref:buildings:coke_oven|коксовую печь], чтобы прокаливать [ref:products:coal|уголь] в металлургический [ref:products:coke|кокс], заменяющий древесный уголь на плавильнях, в кузницах и стекольных производствах, добавляет один производственный слот [ref:buildings:blast_furnace|доменной печи] и открывает более тяжёлую выплавку на коксе в ней."
 
@@ -17042,6 +17066,10 @@ msgid "Pasteur bent the necks of his flasks and showed that life does not spring
 msgstr "Пастер изогнул горлышки колб и показал, что жизнь не зарождается в бульоне сама собой; Кох вырастил колонии на прозрачной пластинке студня и связал одну палочку с одной болезнью. Лихорадки, опустошавшие улицы, наконец получили имена — а против названного врага нашлись и средства. Народ, знающий, с чем он воюет, болел реже и переносил болезнь легче: город дольше держался в лёгких степенях нездоровья и доходил до тяжёлых позже."
 
 msgctxt "technologies.flavor"
+msgid "Patrons once kept stages for hundreds; a crowd that fills stone tiers numbers in the thousands, and a spectacle of that size becomes the heartbeat of the city. Where mass games take hold, feeding the crowd's hunger for races holds the city quieter than any garrison — entertainment turns into an industry of stables, trainers and betting rings."
+msgstr "Меценаты некогда содержали сцены для сотен; толпа на каменных ярусах исчисляется тысячами, и зрелище такого масштаба становится сердцебиением города. Где укореняются массовые игры, насыщение жажды скачек удерживает город тише любого гарнизона: развлечения превращаются в индустрию конюшен, тренеров и тотализаторов."
+
+msgctxt "technologies.flavor"
 msgid "Patrons who support artists and performers turn crafts into public entertainment. Where money has a standard measure, a wealthy city can keep theaters, odeons and artists' workshops running, letting the arts flourish."
 msgstr "Покровители, поддерживающие художников и артистов, превращают ремёсла в публичное развлечение. Где деньги имеют общепринятую меру, богатый город может содержать театры, одеоны и мастерские художников, позволяя искусствам процветать."
 
@@ -17544,6 +17572,10 @@ msgstr "Магнетизм"
 msgctxt "technologies.name"
 msgid "Masonry"
 msgstr "Каменная кладка"
+
+msgctxt "technologies.name"
+msgid "Mass Spectacles"
+msgstr "Массовые зрелища"
 
 msgctxt "technologies.name"
 msgid "Mathematics"

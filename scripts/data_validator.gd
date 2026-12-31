@@ -768,6 +768,7 @@ const GAME_BALANCE_BLOCKS := {
         "initial_treasury": LEAF,
         "internal_market_price_multiplier": LEAF,
         "entertainment_base_growth": LEAF,
+        "entertainment_per_citizen": LEAF,
         "public_order_base_growth": LEAF,
         "public_order_per_citizen": LEAF,
         "public_order_happiness_threshold": LEAF,

@@ -4398,6 +4398,10 @@ msgid "A stage where performers act plays and entertain the citizens."
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "A stone arena for races and games, grown from the citizens' ball court. Provides 3 entertainment per second on its own; its [ref:professions:attendant|attendant] can stage horse races to entertain the city further."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "A tall shaft furnace that smelts iron ore with limestone or lime flux into molten cast iron."
 msgstr ""
 
@@ -5026,6 +5030,10 @@ msgid "Water-driven stampers beat fibre into pulp far faster than hands can, so 
 msgstr ""
 
 msgctxt "buildings.flavor"
+msgid "Where the [ref:buildings:tlachtli] once hosted the citizens' own games, the circus raises stone tiers around the court and packs them with a crowd. Races thunder around the spina and the ball game plays on below the stands: what citizens once played themselves is now watched by thousands. The price is in [ref:resources:horses] — ten a race, spent as quickly as the crowd forgets yesterday's winner."
+msgstr ""
+
+msgctxt "buildings.flavor"
 msgid "Where the sick were gathered and watched, care became a craft of its own. The temples of Egypt and Greece kept rooms where the sufferers slept in hope of cure, the emperor Ashoka ordered houses of healing along the Indian roads, the Chinese kept their court physicians and their dispensaries, the monasteries and the caravanserais of the Islamic world opened rooms for the stricken traveler, and in the Andes the healers tended their patients with the plants of the mountain terraces. The infirmary is such a room in this city: beds, remedies, and hands that do not leave the sick alone."
 msgstr ""
 
@@ -5115,6 +5123,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Chemical Workshop"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Circus"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -5985,6 +5997,10 @@ msgstr ""
 
 msgctxt "crafts.description"
 msgid "Cements finely milled [ref:products:copper|copper] powder and [ref:products:calamine_ore|calamine ore] in sealed vessels, driving more zinc into the batch to yield [ref:products:brass|brass]."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Chariot and rider races around the arena, spending a string of horses for the crowd's roar."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -7701,6 +7717,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Hopped Beer"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Horse Races"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -16280,6 +16300,10 @@ msgid "Allows you to build the [ref:buildings:chandler_house]: [ref:products:tal
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Allows you to build the [ref:buildings:circus] and upgrade the [ref:buildings:tlachtli] into it: a stone arena where horse races entertain the city in thousands."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:coke_oven] to bake [ref:products:coal] into metallurgical [ref:products:coke], substituting for charcoal across smelters, forges and glassworks, adding one production slot to the [ref:buildings:blast_furnace] and unlocking heavier coke smelting in it."
 msgstr ""
 
@@ -17044,6 +17068,10 @@ msgid "Pasteur bent the necks of his flasks and showed that life does not spring
 msgstr ""
 
 msgctxt "technologies.flavor"
+msgid "Patrons once kept stages for hundreds; a crowd that fills stone tiers numbers in the thousands, and a spectacle of that size becomes the heartbeat of the city. Where mass games take hold, feeding the crowd's hunger for races holds the city quieter than any garrison — entertainment turns into an industry of stables, trainers and betting rings."
+msgstr ""
+
+msgctxt "technologies.flavor"
 msgid "Patrons who support artists and performers turn crafts into public entertainment. Where money has a standard measure, a wealthy city can keep theaters, odeons and artists' workshops running, letting the arts flourish."
 msgstr ""
 
@@ -17545,6 +17573,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Masonry"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Mass Spectacles"
 msgstr ""
 
 msgctxt "technologies.name"
