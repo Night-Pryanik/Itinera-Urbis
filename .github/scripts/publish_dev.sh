@@ -7,6 +7,14 @@
 # outgoing asset are accumulated into stats.json on the `dev-stats` branch
 # before the replacement. The release notes show the running totals.
 #
+# GitHub dates a release by the commit its tag points at, not by when the
+# release was created or its assets were uploaded. The `dev` tag therefore
+# moves to every published commit: the rolling pre-release stays dated by its
+# latest build and sorts above older stable releases on the releases page.
+# The release itself is kept (not recreated), so its assets and download
+# counters survive. It is marked a pre-release so it never takes the "Latest"
+# badge from a stable release.
+#
 # Usage: publish_dev.sh <windows|android> <file>
 set -euo pipefail
 
@@ -80,6 +88,24 @@ ensure_release() {
       --notes "Automatic build from the master branch." \
       --prerelease
   fi
+}
+
+# Moves the `dev` tag to the published commit. A late publish from an older
+# run must not drag the tag backwards, so the move is skipped when the tag
+# already points at a newer commit.
+move_release_tag() {
+  local current sha_date tag_date
+  current=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${RELEASE_TAG}" --jq '.object.sha')
+  if [[ "$current" == "$GITHUB_SHA" ]]; then
+    return 0
+  fi
+  sha_date=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}" --jq '.commit.committer.date')
+  tag_date=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${current}" --jq '.commit.committer.date')
+  if [[ "$sha_date" < "$tag_date" ]]; then
+    return 0
+  fi
+  gh api -X PATCH "repos/${GITHUB_REPOSITORY}/git/refs/tags/${RELEASE_TAG}" \
+    -f "sha=${GITHUB_SHA}" -F "force=true" >/dev/null
 }
 
 # Assets come from the REST API: gh's --json output has a string `id` and a
@@ -169,4 +195,6 @@ gh release edit "$RELEASE_TAG" \
   --notes "Automatic build from the master branch.
 
 Latest build: #${GITHUB_RUN_NUMBER} ($(date -u +%Y-%m-%d\ %H:%M) UTC)
-Total downloads across all dev builds: Windows $(total_downloads windows), Android $(total_downloads android)."
+Total downloads across all dev builds: Windows $(total_downloads windows), Android $(total_downloads android)." \
+  --prerelease
+move_release_tag
