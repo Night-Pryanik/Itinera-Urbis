@@ -904,6 +904,7 @@
       "work_cost": 80,
       "maintenance_cost": 0,
       "additional_cost": [ { "planks": 200 }, { "@processed_construction_materials": 150 } ],
+      "icon": "academy.png",
       "profession": "scientist",
       "production_slots": 3.0,
       "unlock_tech": "education",
