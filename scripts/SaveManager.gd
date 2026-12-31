@@ -321,7 +321,6 @@ func _collect_data(main_map: Node) -> Dictionary:
         "current_research_science_cost": CityData.current_research_science_cost,
         "research_science_accumulated": CityData.research_science_accumulated,
         "research_progress": CityData.research_progress,
-        "research_progress_by_tech": CityData.research_progress_by_tech,
         "current_era_index": CityData.current_era_index,
         # The units the city has produced in the current era, by good, and the coins it has
         # earned in it. The requirement of the next era (data/eras.json) is measured against
@@ -476,20 +475,6 @@ func apply_loaded_data():
     CityData.current_research_science_cost = saved_data.get("current_research_science_cost", 0)
     CityData.research_science_accumulated = saved_data.get("research_science_accumulated", 0.0)
     CityData.research_progress = saved_data.get("research_progress", 0.0)
-    var saved_research_progress: Dictionary = saved_data.get("research_progress_by_tech", {})
-    if not saved_research_progress.is_empty():
-        CityData.research_progress_by_tech = saved_research_progress.duplicate(true)
-    elif str(CityData.current_research_tech_id) != "" and float(CityData.research_science_accumulated) > 0.0:
-        # A save from before per-technology progress existed: bank the
-        # in-flight research into the new map under its saved price.
-        CityData.research_progress_by_tech = {
-            CityData.current_research_tech_id: {
-                "accumulated": float(CityData.research_science_accumulated),
-                "cost": int(CityData.current_research_science_cost),
-            }
-        }
-    else:
-        CityData.research_progress_by_tech = {}
     # The current era. If the field is absent, the value is
     # restored from map_state in main_map._apply_saved_map_state().
     CityData.current_era_index = saved_data.get("current_era_index", 0)
