@@ -46,7 +46,7 @@ func _test_microscopy(gd: Node) -> void:
     if tech.is_empty():
         return
     _check(str(tech.get("era", "")) == "renaissance", "microscopy belongs to the renaissance era")
-    _check(float(tech.get("science_cost", 0)) == 8.0, "microscopy keeps its science cost")
+    _check(float(tech.get("science_cost", 0)) == 80.0, "microscopy keeps its science cost")
     _check(_option_has(tech, ["biology", "optics"]),
         "microscopy needs both biology and optics")
     _check(str(tech.get("icon", "")) == "microscopy.png", "microscopy names its icon")

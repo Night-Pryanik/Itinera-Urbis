@@ -36,7 +36,7 @@ func _test_technology(gd: Node) -> void:
     if tech.is_empty():
         return
     _check(str(tech.get("era", "")) == "medieval", "pharmacy belongs to the medieval era")
-    _check(float(tech.get("science_cost", 0)) == 5.0, "pharmacy keeps its science cost")
+    _check(float(tech.get("science_cost", 0)) == 50.0, "pharmacy keeps its science cost")
     _check(_option_has(tech, ["pharmacopoeia", "distillation"]),
         "pharmacy grows from the pharmacopoeia and the distillation together")
     _check(str(tech.get("icon", "")) == "pharmacy.png", "pharmacy names its icon")

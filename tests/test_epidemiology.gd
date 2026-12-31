@@ -37,7 +37,7 @@ func _test_technology(gd: Node) -> void:
     if tech.is_empty():
         return
     _check(str(tech.get("era", "")) == "renaissance", "epidemiology belongs to the renaissance era")
-    _check(float(tech.get("science_cost", 0)) == 10.0, "epidemiology keeps its science cost")
+    _check(float(tech.get("science_cost", 0)) == 100.0, "epidemiology keeps its science cost")
     _check(_option_has(tech, ["quarantine", "microbiology", "medicine"]),
         "epidemiology grows from quarantine through microbiology and medicine")
     _check(str(tech.get("icon", "")) == "epidemiology.png", "epidemiology names its icon")

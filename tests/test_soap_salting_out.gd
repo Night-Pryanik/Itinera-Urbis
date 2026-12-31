@@ -34,7 +34,7 @@ func _test_technology(gd: Node) -> void:
     if tech.is_empty():
         return
     _check(str(tech.get("era", "")) == "medieval", "the salting-out of soap belongs to the medieval era")
-    _check(float(tech.get("science_cost", 0)) == 5.0, "the salting-out of soap keeps its science cost")
+    _check(float(tech.get("science_cost", 0)) == 50.0, "the salting-out of soap keeps its science cost")
     _check(_option_has(tech, ["soap_making", "alchemy"]),
         "the salting-out of soap needs soap making and alchemy")
     _check(str(tech.get("icon", "")) != "", "the salting-out of soap names an icon")

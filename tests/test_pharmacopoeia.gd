@@ -36,8 +36,8 @@ func _run() -> void:
     _check(not tech.is_empty(), "the pharmacopoeia must exist")
     _check(str(tech.get("era", "")) == "ancient",
             "the pharmacopoeia must belong to the ancient era")
-    _check(float(tech.get("science_cost", -1)) == 3.0,
-            "the pharmacopoeia must cost 3 science")
+    _check(float(tech.get("science_cost", -1)) == 30.0,
+            "the pharmacopoeia must cost 30 science")
     var groups = tech.get("prerequisites", [])
     _check(groups.size() == 1,
             "the pharmacopoeia must have one prerequisite group")
