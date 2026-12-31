@@ -8601,6 +8601,10 @@ msgctxt "game_balance.foreign_trade.foreign_carriers.name"
 msgid "Pack train"
 msgstr "Вьючный обоз"
 
+msgctxt "game_balance.foreign_trade.foreign_carriers.name"
+msgid "Steamship"
+msgstr "Пароход"
+
 msgctxt "groups.name"
 msgid "Aromatic Plants"
 msgstr "Парфюмерные растения"

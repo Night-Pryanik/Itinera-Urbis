@@ -154,8 +154,10 @@ at sea affects the next departure.
 | Galley | sea | Shipbuilding (Antiquity) | 100 | 100% (baseline) | 100% |
 | Cog | sea | Seagoing Hulls (Medieval, needs Compass + Rope Twisting) | 180 | 90% | 100% |
 | Galleon | sea | Ocean Galleons (Renaissance, needs Seagoing Hulls) | 320 | 85% | 100% |
+| Steamship | sea | Steam Power (Modern) | 460 | 80% | 90% |
 | Pack train | land | — (baseline) | 60 | 130% | 50% |
 | Horse wagon | land | Horse Collar (Medieval) | 160 | 105% | 55% |
+| Freight train | land | Steam Power (Modern) | 520 | 75% | 45% |
 
 The sea is faster and more capacious, especially in the late game; the land carrier is slower
 and smaller but meets trouble less often: `incident_chance_factor` scales the per-roll incident
@@ -166,10 +168,11 @@ land carriers carry 25% more cargo, which raises the pack train to 75 and the ho
 wagon to 200 units per voyage. The unlocked road
 level works on top of the carrier, making land voyages faster and safer (see "Voyages").
 
-The modern land carrier is the freight train (`steam_power`, capacity 520), which beats
-the galleon, not just the wagon; the Railways technology (`railways`) adds the railroad
-road level on top of the carrier, as the post roads do for the wagon. The steamship
-remains deferred until the sea carriers get their own modern step.
+The modern carriers both come from Steam Power: the freight train (land) and the
+steamship (sea, capacity 460, 80% time, 90% incidents — the first safety step on the sea,
+where every sail carrier keeps the full incident chance). The train (520) still beats the
+galleon and the steamship, not just the wagon; the Railways technology (`railways`) adds
+the railroad road level on top of the land carrier, as the post roads do for the wagon.
 
 Carriers are types derived from technologies, not objects in the game: there is no construction,
 upkeep or separate loss. The data layout keeps the door open for those without changing the
