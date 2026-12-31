@@ -159,7 +159,7 @@
       "id": "horse_races",
       "name": "Horse Races",
       "produced_in": [ "circus" ],
-      "resources": [ [ { "horses": 10 } ] ],
+      "resources": [ [ { "live_horses": 10 } ] ],
       "result": {  },
       "display_result": { "entertainment": 3 },
       "entertainment": true,
