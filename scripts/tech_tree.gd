@@ -2497,7 +2497,7 @@ func _tech_tooltip_text(tech_id: String) -> String:
     var desc: String = str(tech_data.get("description", ""))
     if desc.is_empty():
         desc = tr("No description available.")
-    var cost: int = int(tech_data.get("science_cost", 3))
+    var cost: int = CityData.get_tech_research_cost(tech_id)
     return _authored_text_bbcode(desc) + "\n" + _bbcode_escape(
             tr("Science: %d") % cost + _tech_state_text(tech_id))
 
