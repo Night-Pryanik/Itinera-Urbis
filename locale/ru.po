@@ -30,6 +30,9 @@ msgstr "\n\nОплаченные %d монет вернутся в казну."
 msgid "\n\n[Era: %s — advance to it first]"
 msgstr "\n\n[Эпоха: %s — сначала перейдите в неё]"
 
+msgid "\n\n[Partially researched]"
+msgstr "\n\n[Исследовано частично]"
+
 msgid "\n\n[Required: %s]"
 msgstr "\n\n[Требуется: %s]"
 
@@ -2933,12 +2936,6 @@ msgstr "Изучить %s (наука: %d) для разблокировки %s"
 
 msgid "Research Schools to unlock education."
 msgstr "Изучите технологию «Школы», чтобы открыть образование."
-
-msgid "Research already in progress"
-msgstr "Исследование уже идёт"
-
-msgid "Research already in progress: "
-msgstr "Уже идёт исследование: "
 
 msgid "Research new technologies to move larger, faster carriers."
 msgstr "Изучайте новые технологии, чтобы перевозить груз более крупными и быстрыми транспортами."

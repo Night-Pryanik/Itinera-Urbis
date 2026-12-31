@@ -102,6 +102,10 @@ var current_research_tech_id: String = ""
 var current_research_science_cost: int = 0
 var research_progress: float = 0.0
 var research_science_accumulated: float = 0.0
+# The banked research progress by technology: tech_id -> {"accumulated": float, "cost": int}.
+# Switching the researched technology does not lose the accumulated science; the cost is
+# the effective price snapshotted when the technology was first started.
+var research_progress_by_tech: Dictionary = {}
 
 # The messages for the HUD after the completion of a research (about the found resources)
 var current_era_index: int = 0
@@ -504,8 +508,8 @@ func is_era_advance_ready(era_index: int) -> bool:
 const BASE_SCIENCE_PER_SEC: float = 1.0
 # The research cost grows with the number of technologies already known: each known
 # technology adds RESEARCH_COST_GROWTH_PER_TECH to the multiplier, up to
-# RESEARCH_COST_MAX_MULTIPLIER. The price is snapshotted when a research starts, so
-# it cannot move while the research is running.
+# RESEARCH_COST_MAX_MULTIPLIER. The price is snapshotted when a research starts (and
+# banked with its progress), so learning other technologies in between does not move it.
 const RESEARCH_COST_GROWTH_PER_TECH: float = 0.01
 const RESEARCH_COST_MAX_MULTIPLIER: float = 2.0
 # The cache of the contribution of the working science buildings to the rate of the research (points/sec).
@@ -1140,6 +1144,7 @@ func setup():
     current_research_science_cost = 0
     research_progress = 0.0
     research_science_accumulated = 0.0
+    research_progress_by_tech.clear()
     science_buildings_rate_per_sec = 0.0
     science_breakdown = {}
     crime_loss_remainders.clear()
@@ -3675,8 +3680,12 @@ func _remove_one_citizen() -> bool:
 
 # --- THE RESEARCH ---
 # The effective science cost of a technology: its authored price grown by the
-# technologies already known.
+# technologies already known. A technology with banked progress keeps the price
+# snapshotted in its entry.
 func get_tech_research_cost(tech_id: String) -> int:
+    var entry: Dictionary = research_progress_by_tech.get(tech_id, {})
+    if not entry.is_empty():
+        return maxi(1, int(entry.get("cost", 1)))
     var tech_data = _get_tech_data(tech_id)
     if tech_data == null:
         return 3
@@ -3687,6 +3696,17 @@ func get_tech_research_cost(tech_id: String) -> int:
             1.0 + RESEARCH_COST_GROWTH_PER_TECH * float(unlocked_technologies.size()))
     return maxi(1, int(round(float(base) * multiplier)))
 
+# The fraction (0..1) of the science already invested into a technology that is
+# not the current research but has banked progress — 0 for a technology that was
+# never started (or has just been started). Used by the tech tree to show the
+# partially researched technologies.
+func get_banked_research_fraction(tech_id: String) -> float:
+    var entry: Dictionary = research_progress_by_tech.get(tech_id, {})
+    if entry.is_empty():
+        return 0.0
+    var cost := maxi(1, int(entry.get("cost", 1)))
+    return clampf(float(entry.get("accumulated", 0.0)) / float(cost), 0.0, 1.0)
+
 func start_research(tech_id: String) -> bool:
     if Engine.is_editor_hint():
         return false
@@ -3695,20 +3715,9 @@ func start_research(tech_id: String) -> bool:
     # of the science. The current research is not interrupted at that time.
     if ignore_tech_requirements:
         return _complete_tech_instantly(tech_id)
-    if current_research_tech_id != "":
-        var current_tech_name = current_research_tech_id
-        for t in GameData.technologies:
-            if t["id"] == current_research_tech_id:
-                current_tech_name = t["name"]
-                break
-        emit_signal("research_error", tr("Research already in progress: ") + current_tech_name, 1)
-        return false
-    # The same refusal for a research that is only WAITING in the queue of the active
-    # pause: two researches of the same moment cannot be queued and then started one
-    # after another on the resume.
-    if _get_active_pause() != null and _get_active_pause().has_pending_key("research"):
-        emit_signal("research_error", tr("Research already in progress"), 1)
-        return false
+    # Switching the research is allowed: the accumulated science of the previous
+    # technology stays banked in research_progress_by_tech (every tick writes it
+    # there) and is resumed when the player comes back to it.
     if tech_id in unlocked_technologies:
         var tech_name = tech_id
         for t in GameData.technologies:
@@ -3752,9 +3761,17 @@ func start_research(tech_id: String) -> bool:
         return true
 
     current_research_tech_id = tech_id
-    current_research_science_cost = get_tech_research_cost(tech_id)
-    research_progress = 0.0
-    research_science_accumulated = 0.0
+    # The progress banks per technology: starting a technology resumes its
+    # accumulated science at the price snapshotted when it first started.
+    if not research_progress_by_tech.has(tech_id):
+        research_progress_by_tech[tech_id] = {
+            "accumulated": 0.0,
+            "cost": get_tech_research_cost(tech_id),
+        }
+    var entry: Dictionary = research_progress_by_tech[tech_id]
+    current_research_science_cost = maxi(1, int(entry.get("cost", 1)))
+    research_science_accumulated = float(entry.get("accumulated", 0.0))
+    research_progress = clampf(research_science_accumulated / float(current_research_science_cost), 0.0, 1.0)
     print("The research has started: ", tech_data["name"])
     emit_signal("city_updated")
     return true
@@ -3778,6 +3795,7 @@ func _complete_tech_instantly(tech_id: String) -> bool:
         emit_signal("research_error", tr("Technology not found: ") + tech_id, 1)
         return false
     unlocked_technologies.append(tech_id)
+    research_progress_by_tech.erase(tech_id)
     sync_production_slots()
     # The technology can open the new kinds of the resources — we spawn them on the map and
     # The actual rate of the science of the city (points/sec) — a direct sum of the sources:
@@ -3825,6 +3843,10 @@ func tick_research_science_continuous(delta: float) -> void:
     if current_research_science_cost <= 0:
         current_research_science_cost = 1
     research_science_accumulated += get_science_rate_per_sec() * delta
+    # Bank the progress under the current technology, so switching away and
+    # back resumes it instead of losing the accumulated science.
+    if research_progress_by_tech.has(current_research_tech_id):
+        (research_progress_by_tech[current_research_tech_id] as Dictionary)["accumulated"] = research_science_accumulated
     # The production of the science is counted once per simulation tick in do_tick (from the
     # RATE, whether or not a research is selected). Here only the progress of the research moves:
     # the points are spent on a technology, they are not produced a second time.
@@ -3837,6 +3859,7 @@ func _complete_research():
         return
     var completed_tech_id = current_research_tech_id
     unlocked_technologies.append(current_research_tech_id)
+    research_progress_by_tech.erase(completed_tech_id)
     sync_production_slots()
     # The completion notice is shown by the handler of research_completed, which knows
     # the technology id and can use the typed message (icon, importance and text template).
