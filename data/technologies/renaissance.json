@@ -194,6 +194,22 @@
       "icon": "magnetism.png",
       "description": "The needle's secret is named: it turns north because the earth itself is a great magnet, and the magnetic pole is not the true pole. The sailor's charm becomes natural philosophy — the lodestone, questioned and weighed, gives up the laws of the invisible pull.",
       "flavor": "Thales already knew that amber rubbed with wool draws straws, and that the lodestone found near Magnesia draws iron; the two marvels waited two thousand years to be recognised as kin. Chinese diviners floated lodestone spoons over bronze plates, and by the time sailors carried the needle to sea across clouded waters, nobody was asking the stone why it turned. In 1269 Petrus Peregrinus, at the siege of Lucera, wrote down the first laws of the lodestone: unlike poles attract, like repel, and a needle pivoted freely will seek the pole of the earth itself. Three centuries on, William Gilbert took a small round earth cut from lodestone — a terrella — and showed the needle dipping toward its pole, so that the declination wandering across every sea chart became a number with a cause. The sailor's charm was explained at last; and explanation, given time, arms itself with coils and currents."
+    },
+    {
+      // Cured rubber: raw rubber mixed with sulfur and heated turns tough and
+      // elastic, and solid tyres give the animal-drawn land carriers of the
+      // distant trade a faster, steadier road.
+      "id": "vulcanization",
+      "name": "Vulcanization",
+      "era": "renaissance",
+      "science_cost": 70.0,
+      "prerequisites": [ [ "chemistry" ] ],
+      "icon": "vulcanization.png",
+      "description": "Raw [ref:products:rubber|rubber] mixed with [ref:products:sulfur|sulfur] and heated turns tough and elastic instead of sticky in the heat and brittle in the cold. Solid rubber tyres give the animal-drawn carriers of the distant trade a faster and steadier road: -6% voyage time and -0.02 delay chance.",
+      "flavor": "Rubber was in use long before Europe knew its name. The peoples of Mesoamerica tapped the latex of trees and cured it with the juice of a climbing vine into balls that bounced, and the peoples of the Amazon made vessels and waterproof cloth from the same milk. In the nineteenth century European and American workshops found another way to cure it: rubber mixed with sulfur and left too long on a hot stove came out hard and elastic instead of melting, and the discovery turned a sticky nuisance into a material of tyres, hoses and raincoats. A wheel shod in rubber no longer jolts at every stone in the road.",
+      "unlock_effects": [
+        { "icon": "time_bonus.png", "name": "Animal-drawn land carriers: -6% voyage time, -0.02 delay chance" }
+      ]
     }
   ]
 }

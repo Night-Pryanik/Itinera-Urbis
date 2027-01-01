@@ -9224,6 +9224,10 @@ msgid "Tax income: +10%"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
+msgid "Vulcanization: -6% land voyage time, -0.02 delay chance"
+msgstr ""
+
+msgctxt "modifiers.tech_modifiers.name"
 msgid "Woodcutter's camp: +20% production only where fresh water is available"
 msgstr ""
 
@@ -16528,6 +16532,10 @@ msgid "Germ theory names the agents of disease and remedies are found against th
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Raw [ref:products:rubber|rubber] mixed with [ref:products:sulfur|sulfur] and heated turns tough and elastic instead of sticky in the heat and brittle in the cold. Solid rubber tyres give the animal-drawn carriers of the distant trade a faster and steadier road: -6% voyage time and -0.02 delay chance."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Reduces the effect of distance from the city on the outpost fee by 20%."
 msgstr ""
 
@@ -17189,6 +17197,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "Rubbed amber begins the story, as it did for Thales: straws leaping to the cloth. For two thousand years the spark stayed a traveller's marvel — jars that bit the curious hand, rods that coaxed lightning down out of the sky and bottled it. What changed was patience. Galvani's frogs danced on brass hooks, Volta stacked his discs of zinc and silver into a pile that raised a steady stream, Ørsted watched a compass needle swing beside a wire carrying the current, and Faraday turned the stream back into motion. The invisible fluid acquired roads of copper wire; along those roads would travel the dynamo and the motor, and work that once needed muscle began to answer a switch."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "Rubber was in use long before Europe knew its name. The peoples of Mesoamerica tapped the latex of trees and cured it with the juice of a climbing vine into balls that bounced, and the peoples of the Amazon made vessels and waterproof cloth from the same milk. In the nineteenth century European and American workshops found another way to cure it: rubber mixed with sulfur and left too long on a hot stove came out hard and elastic instead of melting, and the discovery turned a sticky nuisance into a material of tyres, hoses and raincoats. A wheel shod in rubber no longer jolts at every stone in the road."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -17920,6 +17932,10 @@ msgid "Vat Fermentation"
 msgstr ""
 
 msgctxt "technologies.name"
+msgid "Vulcanization"
+msgstr ""
+
+msgctxt "technologies.name"
 msgid "Water Power"
 msgstr ""
 
@@ -17985,6 +18001,10 @@ msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Allows you to build improvements on explored resource hexes outside the Region."
+msgstr ""
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Animal-drawn land carriers: -6% voyage time, -0.02 delay chance"
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"

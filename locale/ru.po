@@ -9222,6 +9222,10 @@ msgid "Tax income: +10%"
 msgstr "Налоговый доход: +10%"
 
 msgctxt "modifiers.tech_modifiers.name"
+msgid "Vulcanization: -6% land voyage time, -0.02 delay chance"
+msgstr "Вулканизация: -6% времени сухопутного рейса, -0.02 к шансу задержки"
+
+msgctxt "modifiers.tech_modifiers.name"
 msgid "Woodcutter's camp: +20% production only where fresh water is available"
 msgstr "Лесная делянка: +20% к производству только при наличии пресной воды"
 
@@ -16526,6 +16530,10 @@ msgid "Germ theory names the agents of disease and remedies are found against th
 msgstr "Теория микробов называет возбудителей болезни, и найденные против них средства делают недуг легче, а пороги болезни углубляются: слабое здоровье длится при дефиците от −1 до −7, повальная болезнь — от −8 до −14, а эпидемия начинается лишь с −15 и ниже."
 
 msgctxt "technologies.description"
+msgid "Raw [ref:products:rubber|rubber] mixed with [ref:products:sulfur|sulfur] and heated turns tough and elastic instead of sticky in the heat and brittle in the cold. Solid rubber tyres give the animal-drawn carriers of the distant trade a faster and steadier road: -6% voyage time and -0.02 delay chance."
+msgstr "Сырой [ref:products:rubber|каучук], смешанный с [ref:products:sulfur|серой] и нагретый, перестаёт быть липким в жару и хрупким на холоде — он становится прочным и упругим. Сплошные резиновые шины дают гужевым транспортам дальней торговли более быстрый и ровный путь: -6% времени рейса и -0.02 к шансу задержки."
+
+msgctxt "technologies.description"
 msgid "Reduces the effect of distance from the city on the outpost fee by 20%."
 msgstr "Снижает вклад расстояния от города в плату за факторию на 20%."
 
@@ -17188,6 +17196,10 @@ msgstr "Верёвки стали важным материалом для ст�
 msgctxt "technologies.flavor"
 msgid "Rubbed amber begins the story, as it did for Thales: straws leaping to the cloth. For two thousand years the spark stayed a traveller's marvel — jars that bit the curious hand, rods that coaxed lightning down out of the sky and bottled it. What changed was patience. Galvani's frogs danced on brass hooks, Volta stacked his discs of zinc and silver into a pile that raised a steady stream, Ørsted watched a compass needle swing beside a wire carrying the current, and Faraday turned the stream back into motion. The invisible fluid acquired roads of copper wire; along those roads would travel the dynamo and the motor, and work that once needed muscle began to answer a switch."
 msgstr "Потёртый янтарь начинает историю, как для Фалеса: соломинки, прыгающие кматерии. Две тысячи лет искра оставалась дорожным чудом — банки, кусающиелюбопытную руку, стержни, сговаривающие молнию с неба в бутылку. Измениловсё терпение. Лягушки Гальвани плясали на латунных крючках, Вольта сложилдиски цинка и серебра в столб, дающий ровный ток, Эрстед увидел, каккачнулась стрелка компаса рядом с проводом, по которому шёл ток, а Фарадейповернул ток обратно в движение. Невидимая жидкость обзавелась дорогами измедной проволоки; по этим дорогам пойдут динамо и мотор, и работа,нуждавшаяся прежде в мускулах, начнёт отвечать на выключатель."
+
+msgctxt "technologies.flavor"
+msgid "Rubber was in use long before Europe knew its name. The peoples of Mesoamerica tapped the latex of trees and cured it with the juice of a climbing vine into balls that bounced, and the peoples of the Amazon made vessels and waterproof cloth from the same milk. In the nineteenth century European and American workshops found another way to cure it: rubber mixed with sulfur and left too long on a hot stove came out hard and elastic instead of melting, and the discovery turned a sticky nuisance into a material of tyres, hoses and raincoats. A wheel shod in rubber no longer jolts at every stone in the road."
+msgstr "Каучук был в ходу задолго до того, как Европа узнала его имя. Народы Мезоамерики собирали сок деревьев и с помощью сока лианы превращали его в мячи, которые отскакивали, а народы Амазонии делали из того же молока сосуды и водонепроницаемую ткань. В XIX веке европейские и американские мастерские нашли другой способ его закрепления: каучук, смешанный с серой и слишком долго пролежавший на горячей плите, выходил твёрдым и упругим вместо того, чтобы растекаться, — и открытие превратило липкую обузу в материал для шин, шлангов и дождевиков. Колесо, обутое в резину, больше не вздрагивает на каждом камне дороги."
 
 msgctxt "technologies.flavor"
 msgid "Salt became an important product for preserving food."
@@ -17918,6 +17930,10 @@ msgid "Vat Fermentation"
 msgstr "Чановое брожение"
 
 msgctxt "technologies.name"
+msgid "Vulcanization"
+msgstr "Вулканизация"
+
+msgctxt "technologies.name"
 msgid "Water Power"
 msgstr "Водяной привод"
 
@@ -17984,6 +18000,10 @@ msgstr "Позволяет торговцам рынка совершать ре
 msgctxt "technologies.unlock_effects.name"
 msgid "Allows you to build improvements on explored resource hexes outside the Region."
 msgstr "Позволяет строить улучшения на разведанных гексах с ресурсами вне Региона."
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Animal-drawn land carriers: -6% voyage time, -0.02 delay chance"
+msgstr "Гужевые сухопутные транспорты: -6% времени рейса, -0.02 к шансу задержки"
 
 msgctxt "technologies.unlock_effects.name"
 msgid "Assaying: +50% to the Mint's seigniorage"
