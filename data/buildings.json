@@ -650,6 +650,22 @@
       "profession": "silk_maker",
       "production_slots": 1.0,
       "unlock_tech": "sericulture",
+      "upgrades_into": "silk_workshop",
+      "default_recipes": [ "silk" ]
+    },
+    {
+      "id": "silk_workshop",
+      "name": "Silkmaker's Workshop",
+      "description": "Foot-treadle looms weave silk cloth in parallel batches.",
+      "flavor": "Raising the worms and reeling the thread are slow work, and weaving the silk cloth is slower. The treadle takes the heddles to the feet and leaves both hands to the shuttle, so several looms under one roof weave silk in parallel while the cocoons wait in their trays.",
+      "work_cost": 50,
+      "maintenance_cost": 100.0,
+      "additional_cost": [ { "planks": 150 }, { "@processed_construction_materials": 100 } ],
+      "icon": "silk_workshop.png",
+      "profession": "silk_maker",
+      "production_slots": 2.0,
+      "unlock_tech": "treadle_loom",
+      "upgrades_into": "textile_manufactory",
       "default_recipes": [ "silk" ]
     },
     {
@@ -1012,6 +1028,21 @@
       "profession": "cooper",
       "production_slots": 1.0,
       "unlock_tech": "wood_processing",
+      "upgrades_into": "cooper_workshop",
+      "default_recipes": [ "wooden_barrel" ]
+    },
+    {
+      "id": "cooper_workshop",
+      "name": "Cooper's Workshop",
+      "description": "Several benches raise barrels in parallel, hoop after hoop.",
+      "flavor": "The treadle spins the turnings while the hands guide the adze and the driver. Staves dressed in parallel batches and hoops shrunk on in sequence turn out barrels by the stack, where the house raised them one at a time \u2014 and every press, vat and cart in the city waits on the cooper's yard.",
+      "work_cost": 50,
+      "maintenance_cost": 36.0,
+      "additional_cost": [ { "planks": 150 }, { "@processed_construction_materials": 100 } ],
+      "icon": "cooper_workshop.png",
+      "profession": "cooper",
+      "production_slots": 2.0,
+      "unlock_tech": "treadle_lathe",
       "default_recipes": [ "wooden_barrel" ]
     },
     {
@@ -1068,6 +1099,21 @@
       "profession": "furniture_maker",
       "production_slots": 1.0,
       "unlock_tech": "wood_processing",
+      "upgrades_into": "furniture_workshop",
+      "default_recipes": [ "furniture" ]
+    },
+    {
+      "id": "furniture_workshop",
+      "name": "Furniture Maker's Workshop",
+      "description": "Turned legs and joined frames are made in parallel batches.",
+      "flavor": "A turned leg or a spindle wants the lathe more than the saw bench. With the treadle spinning the work, the maker turns a run of identical legs in a morning and joins chairs, tables and chests in parallel \u2014 one frame curing in the clamps while the next is glued.",
+      "work_cost": 50,
+      "maintenance_cost": 17.7,
+      "additional_cost": [ { "planks": 150 }, { "@processed_construction_materials": 100 } ],
+      "icon": "furniture_workshop.png",
+      "profession": "furniture_maker",
+      "production_slots": 2.0,
+      "unlock_tech": "treadle_lathe",
       "default_recipes": [ "furniture" ]
     },
     {

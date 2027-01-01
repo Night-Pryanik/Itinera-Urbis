@@ -102,7 +102,7 @@
       "science_cost": 80.0,
       "icon": "knitting_frame.png",
       "prerequisites": [ [ "treadle_loom", "cogwheel" ] ],
-      "description": "Unlocks the [ref:buildings:textile_manufactory] (3 production slots) and upgrades [ref:buildings:weaver_workshop|weaver's workshops] into it: the knitting frame sets the work of the knitter beside weaving, fulling and finishing.",
+      "description": "Unlocks the [ref:buildings:textile_manufactory] (3 production slots) and upgrades [ref:buildings:weaver_workshop|weaver's workshops] and [ref:buildings:silk_workshop|silkmakers' workshops] into it: the knitting frame sets the work of the knitter beside weaving, fulling and finishing.",
       "flavor": "Knitting draws a single thread into cloth loop by loop, and the hand knitter's craft is older than any machine, practiced wherever yarn was made. The knitting frame sets a row of hooked needles in a wooden bed and turns a bar to draw each new loop through the one before it, so that a flat or seamless piece grows row by row. The frame appeared in the late sixteenth century and took its place beside the loom, the fulling bath and the finishing bench in the larger textile works, where one master could set several textile crafts in hand at once."
     },
     {

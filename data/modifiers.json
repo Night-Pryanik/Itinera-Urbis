@@ -223,6 +223,12 @@
         "building_production_slots": { "blast_furnace": 1 }
       },
       {
+        // Cement clinker is fired in a second charge beside the lime: the kiln
+        // yard burns a parallel kiln for the new binder and keeps the lime run.
+        "tech_id": "cement",
+        "building_production_slots": { "lime_kilns": 1 }
+      },
+      {
         // The seigniorage of the Mint is scaled by the building's output multiplier, so a
         // staffed assayer with the craft of assaying takes more coin out of every strike.
         // The bonus targets the mint worker's trade, which works only in the Mint.
