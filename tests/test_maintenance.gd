@@ -42,8 +42,10 @@ func _run() -> void:
                 "improvement %s must have a non-negative maintenance_cost" % imp_id, state)
     check(gdata.get_building_maintenance_cost("hand_mill") == 3.6,
             "the hand mill must cost 3.6 coins/sec", state)
-    check(gdata.get_building_maintenance_cost("bakery") == 21.6,
-            "the bakery must cost 21.6 coins/sec", state)
+    check(gdata.get_building_maintenance_cost("bakery") == 36.0,
+            "the bakery must cost 36 coins/sec", state)
+    check(gdata.get_building_maintenance_cost("baker_house") == 22.0,
+            "the baker's house must cost 22 coins/sec", state)
     check(gdata.get_improvement_maintenance_cost("farm") == 0.2,
             "the founding farm must cost 0.2 coins/sec", state)
     check(gdata.get_improvement_maintenance_cost("plantation") == 54.0,
