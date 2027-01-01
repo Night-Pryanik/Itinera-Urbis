@@ -19,8 +19,9 @@
 #      land carriers (a land-only capacity bonus).
 #   8. The unlocked road level gives a land voyage its time and incident effects, fixed at
 #      the departure; a sea voyage does not see the roads.
-#   9. Vulcanization gives its time and incident effects to the animal-drawn land carriers
-#      only; the steam freight train does not get the rubber tyres, and the sea is left alone.
+#   9. Vulcanization gives its time and incident effects to the wheeled, animal-drawn land
+#      carrier only; the wheel-less pack train and the steam freight train do not get the
+#      rubber tyres, and the sea is left alone.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -90,8 +91,6 @@ func _run() -> void:
         check(factor < float(previous_factor.get(mode, INF)),
                 "every carrier moves faster than the previous one of its mode")
         check(not str(carrier.get("name", "")).is_empty(), "every carrier has a name")
-        check(str(carrier.get("traction", "")) in ["muscle", "wind", "steam"],
-                "every carrier has a traction of muscle, wind or steam")
         var tech := str(carrier.get("tech", ""))
         check(tech.is_empty() or _has_tech(tech),
                 "every carrier is unlocked by an existing technology or is a baseline")
@@ -385,20 +384,35 @@ func _run() -> void:
             300.0 * wagon_factor * (1.0 - best_time)),
             "the next departure takes the newly unlocked road level")
 
-    # 9. Vulcanization: solid rubber tyres speed the animal-drawn land carriers up, but a
-    # steam train on iron rails has no tyres to gain, and the sea is left alone.
+    # 9. Vulcanization: solid rubber tyres need wheels. The wheeled horse wagon gets them,
+    # the pack train (no wheels) and the steam freight train on iron rails do not, and the
+    # sea is left alone.
     var before_vulcan: Dictionary = city.get_voyage_effects("land")
     var before_time := float(before_vulcan.get("voyage_time_reduction", 0.0))
     var before_incident := float(before_vulcan.get("voyage_incident_reduction", 0.0))
     var sea_before_vulcan: Dictionary = city.get_voyage_effects("sea")
-    city.unlocked_technologies.append("chemistry")
+    # While Horse Collar is not researched the land carrier stays the pack train, which has
+    # no wheels: Vulcanization gives it nothing.
+    city.unlocked_technologies.erase("horse_collar")
+    if not city.unlocked_technologies.has("chemistry"):
+        city.unlocked_technologies.append("chemistry")
+    city.unlocked_technologies.append("vulcanization")
+    check(str(city.get_foreign_carrier("land").get("id", "")) == "pack_train",
+            "without Horse Collar the land carrier is the pack train")
+    var pack_vulcan: Dictionary = city.get_voyage_effects("land")
+    check(is_equal_approx(float(pack_vulcan.get("voyage_time_reduction", 0.0)), before_time)
+            and is_equal_approx(float(pack_vulcan.get("voyage_incident_reduction", 0.0)),
+                    before_incident),
+            "Vulcanization gives the wheel-less pack train nothing")
+    city.unlocked_technologies.erase("vulcanization")
+    city.unlocked_technologies.append("horse_collar")
     city.unlocked_technologies.append("vulcanization")
     var with_vulcan: Dictionary = city.get_voyage_effects("land")
     check(is_equal_approx(float(with_vulcan.get("voyage_time_reduction", 0.0)) - before_time,
             0.06)
             and is_equal_approx(float(with_vulcan.get("voyage_incident_reduction", 0.0))
                     - before_incident, 0.02),
-            "Vulcanization adds -6% time and -0.02 incident chance to a muscle-drawn carrier")
+            "Vulcanization adds -6% time and -0.02 incident chance to the wheeled horse wagon")
     check(is_equal_approx(float(with_vulcan.get("voyage_capacity_bonus", 0.0)), 0.25),
             "Vulcanization leaves the cargo capacity bonus alone")
     check(is_equal_approx(wagon_manager._effective_duration(partners.partner, with_vulcan),
@@ -432,8 +446,8 @@ func _run() -> void:
     city.unlocked_technologies.append("steam_power")
     var train: Dictionary = city.get_foreign_carrier("land")
     var train_factor := float(train.get("time_factor", 1.0))
-    check(str(train.get("id", "")) == "freight_train" and str(train.get("traction", "")) == "steam",
-            "Steam Power brings the steam-traction freight train")
+    check(str(train.get("id", "")) == "freight_train",
+            "Steam Power brings the freight train")
     var train_effects: Dictionary = city.get_voyage_effects("land")
     check(is_equal_approx(float(train_effects.get("voyage_time_reduction", 0.0)), before_time)
             and is_equal_approx(float(train_effects.get("voyage_incident_reduction", 0.0)),

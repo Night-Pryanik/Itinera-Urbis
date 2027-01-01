@@ -693,7 +693,7 @@ const MODIFIER_FIELDS := {
         "profession_production_multiplier": PROFESSION_MAP,
         "building_production_slots": BUILDING_MAP,
         "modifiers": {"array": {"target": LEAF, "type": LEAF, "value": LEAF, "mode": LEAF,
-                "traction": LEAF}},
+                "carriers": {"array": LEAF}}},
     }},
     "terrain_modifiers": {"array": {
         "terrain_id": LEAF,
@@ -824,8 +824,7 @@ const GAME_BALANCE_BLOCKS := {
         "foreign_voyage_minutes_min": LEAF,
         "foreign_voyage_minutes_max": LEAF,
         "foreign_carriers": {"array": {"id": LEAF, "name": LEAF, "mode": LEAF, "tech": LEAF,
-                "traction": LEAF, "capacity": LEAF, "time_factor": LEAF,
-                "incident_chance_factor": LEAF}},
+                "capacity": LEAF, "time_factor": LEAF, "incident_chance_factor": LEAF}},
         "foreign_base_capacity": LEAF,
         "foreign_base_incident_chance": LEAF,
         "foreign_incident_rolls": LEAF,

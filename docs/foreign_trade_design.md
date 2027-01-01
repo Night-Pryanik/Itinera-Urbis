@@ -119,10 +119,10 @@ because no town produces it.
   A voyage effect carries a `mode` (`sea` when it is
   omitted) and acts on the voyages of that mode only: Astronomy, the Compass and the copper
   sheets leave a land voyage alone. A target without `mode` applies to both modes. A voyage
-  modifier may also name a carrier `traction` (`muscle`, `wind` or `steam`) and then acts only
-  on the carriers of that traction: Vulcanization's solid rubber tyres give the animal-drawn
-  land carriers −6% voyage time and −0.02 incident chance, while the steam freight train on
-  iron rails gets nothing.
+  modifier may also name the carriers it acts on (`carriers`: carrier ids of the mode) and
+  then acts only on them: Vulcanization's solid rubber tyres need wheels, so they name the
+  horse wagon (−6% voyage time, −0.02 incident chance), while the wheel-less pack train and
+  the steam freight train on iron rails get nothing.
 - Land voyages also take the voyage effects of the **road level the city has reached**: the
   highest road level unlocked by its technologies (`GameData.get_max_unlocked_road_level`). The
   road does not have to be built to the city or to the edge of the map: like the rest of the
@@ -154,15 +154,15 @@ voyage time reductions of that mode (Astronomy and the supplied professions). A 
 the carrier, the duration and the incident chance of that voyage, so researching a new technology
 at sea affects the next departure.
 
-| Carrier | Mode | Traction | Technology | Capacity | Voyage time | Incident chance |
-| --- | --- | --- | --- | --- | --- | --- |
-| Galley | sea | wind | Shipbuilding (Antiquity) | 100 | 100% (baseline) | 100% |
-| Cog | sea | wind | Seagoing Hulls (Medieval, needs Compass + Rope Twisting) | 180 | 90% | 100% |
-| Galleon | sea | wind | Ocean Galleons (Renaissance, needs Seagoing Hulls) | 320 | 85% | 100% |
-| Steamship | sea | steam | Steam Power (Modern) | 460 | 80% | 90% |
-| Pack train | land | muscle | — (baseline) | 60 | 130% | 50% |
-| Horse wagon | land | muscle | Horse Collar (Medieval) | 160 | 105% | 55% |
-| Freight train | land | steam | Steam Power (Modern) | 520 | 75% | 45% |
+| Carrier | Mode | Technology | Capacity | Voyage time | Incident chance |
+| --- | --- | --- | --- | --- | --- |
+| Galley | sea | Shipbuilding (Antiquity) | 100 | 100% (baseline) | 100% |
+| Cog | sea | Seagoing Hulls (Medieval, needs Compass + Rope Twisting) | 180 | 90% | 100% |
+| Galleon | sea | Ocean Galleons (Renaissance, needs Seagoing Hulls) | 320 | 85% | 100% |
+| Steamship | sea | Steam Power (Modern) | 460 | 80% | 90% |
+| Pack train | land | — (baseline) | 60 | 130% | 50% |
+| Horse wagon | land | Horse Collar (Medieval) | 160 | 105% | 55% |
+| Freight train | land | Steam Power (Modern) | 520 | 75% | 45% |
 
 The sea is faster and more capacious, especially in the late game; the land carrier is slower
 and smaller but meets trouble less often: `incident_chance_factor` scales the per-roll incident
@@ -170,9 +170,9 @@ chance of a voyage of that mode. The land progression has three tiers: the pack 
 the horse wagon (Horse Collar, Medieval) is its first upgrade, and the freight train
 (Steam Power, Modern) is the last. The Rolling Mill (Renaissance) adds a capacity bonus:
 land carriers carry 25% more cargo, which raises the pack train to 75 and the horse
-wagon to 200 units per voyage. Vulcanization (Renaissance) gives the animal-drawn land
-carriers (traction `muscle`) −6% voyage time and −0.02 incident chance; the steam freight
-train is left alone. The unlocked road
+wagon to 200 units per voyage. Vulcanization (Renaissance) gives the horse wagon, the only
+animal-drawn carrier with wheels, −6% voyage time and −0.02 incident chance; the wheel-less
+pack train and the steam freight train are left alone. The unlocked road
 level works on top of the carrier, making land voyages faster and safer (see "Voyages").
 
 The modern carriers both come from Steam Power: the freight train (land) and the
@@ -241,9 +241,8 @@ What is in the game now, and where it lives.
   incident chance factor than the one before it of the same mode (scripts/data_validator.gd).
   The voyage modifiers of the technologies (`data/modifiers.json`) and of the supplied
   professions (`data/consumption/consumption_profession.json`) carry the `mode` they act on,
-  and a technology modifier may name a carrier `traction` to act only on the carriers of that
-  traction (Vulcanization on the animal-drawn land carriers). Each carrier record of
-  `foreign_carriers` has its `traction` (`muscle`, `wind` or `steam`).
+  and a technology modifier may name the carriers it acts on (`carriers`: carrier ids of
+  `foreign_carriers`) to act only on them (Vulcanization on the horse wagon).
   The road levels (`data/roads.json`) carry the land voyage effects of the highest unlocked
   road level (`voyage_time_reduction`, `voyage_incident_reduction`, both between 0 and 1,
   checked by the validator as `road_voyage_effect`).
@@ -256,8 +255,9 @@ What is in the game now, and where it lives.
   counts are fixed at the departure, after `CityData.get_voyage_effects`; a hit stops the
   carrier under repair while the repair time runs out, the sailing progress standing still),
   and keeps the reputation. `CityData.get_voyage_effects` gathers three sources: the supplied
-  professions, the unlocked technology modifiers of the mode (a modifier with a `traction`
-  is skipped when the current carrier of the mode has another traction), and (for land) the
+  professions, the unlocked technology modifiers of the mode (a modifier with a `carriers`
+  list is skipped when the current carrier of the mode is not in it),
+  and (for land) the
   voyage effects of the highest unlocked road level; `CityData.get_foreign_carrier_capacity` applies the
   capacity bonus of the mode to the current carrier of the mode, and the manager and the
   interface both read the capacity through it. It emits
@@ -307,8 +307,8 @@ What is in the game now, and where it lives.
   carrier fixed at departure, the land carrier's slower, smaller and safer voyage, the harbor
   gating of a sea route, the localized carrier names and the save round trip; the horse wagon
   tier, the Rolling Mill capacity bonus on land only, the unlocked road-level voyage
-  effects with their departure fix, and Vulcanization's effects on the animal-drawn carriers
-  only with the steam freight train left alone). tests/test_road_levels.gd covers the Post Roads
+  effects with their departure fix, and Vulcanization's effects on the wheeled horse wagon
+  only — the wheel-less pack train and the steam freight train get nothing). tests/test_road_levels.gd covers the Post Roads
   level 5 and the Postal Service technology that unlocks it.
 
 ## Known gaps

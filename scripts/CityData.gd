@@ -4589,9 +4589,10 @@ func get_foreign_carrier_capacity(mode: String = "sea") -> int:
 #     data/modifiers.json (Astronomy's star-wise course, Rolling Mill's rolled iron) —
 #     every such technology adds its percentage points for the incident chance, the
 #     time and the cargo capacity, while the storm-roll reduction is a plain count of
-#     rolls. A modifier may name a carrier traction ("muscle", "wind" or "steam") and
-#     then acts only on the carriers of that traction: Vulcanization's rubber tyres
-#     speed the animal-drawn carriers up but leave a steam train on iron rails alone;
+#     rolls. A modifier may name the carriers it acts on ("carriers": carrier ids of the
+#     mode) and then acts only on them: Vulcanization's rubber tyres name the horse wagon,
+#     the animal-drawn carrier with wheels, and leave the pack train (no wheels) and the
+#     steam train on iron rails alone;
 #   * the best road level the city has reached for a LAND voyage (data/roads.json,
 #     the fields voyage_time_reduction / voyage_incident_reduction of
 #     GameData.get_max_unlocked_road_level()): the land voyage is abstract, so the
@@ -4608,7 +4609,7 @@ func get_voyage_effects(mode: String = "sea") -> Dictionary:
         var supplied: Dictionary = wm.get_voyage_effects(mode)
         result["voyage_incident_reduction"] = float(supplied.get("voyage_incident_reduction", 0.0))
         result["voyage_time_reduction"] = float(supplied.get("voyage_time_reduction", 0.0))
-    var traction := str(get_foreign_carrier(mode).get("traction", ""))
+    var carrier_id := str(get_foreign_carrier(mode).get("id", ""))
     for tm in GameData.modifiers.get("tech_modifiers", []):
         var tech_id := str(tm.get("tech_id", ""))
         if tech_id.is_empty() or not is_tech_unlocked(tech_id):
@@ -4616,7 +4617,7 @@ func get_voyage_effects(mode: String = "sea") -> Dictionary:
         for mod in tm.get("modifiers", []):
             if str(mod.get("mode", "sea")) != mode:
                 continue
-            if mod.has("traction") and str(mod.get("traction", "")) != traction:
+            if mod.has("carriers") and not (carrier_id in mod.get("carriers", [])):
                 continue
             var target := str(mod.get("target", ""))
             if target == "voyage_incident_reduction" or target == "voyage_time_reduction" \

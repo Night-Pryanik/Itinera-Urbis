@@ -327,14 +327,15 @@
         // elastic, and solid rubber tyres soften the road. Percentage points
         // added on top of the other voyage reductions (CityData.get_voyage_effects);
         // the incident reduction is the same percentage of a full chance, so 2
-        // means -0.02. A land voyage only, and only for the muscle-drawn carriers:
-        // a steam train on iron rails has no tyres to gain.
+        // means -0.02. A land voyage only, and only for the carriers named: the
+        // horse wagon train has wheels to shoe with rubber tyres, the pack train
+        // has no wheels, and a steam train on iron rails has no tyres to gain.
         "tech_id": "vulcanization",
         "icon": "vulcanization.png",
         "name": "Vulcanization: -6% land voyage time, -0.02 delay chance",
         "modifiers": [
-          { "target": "voyage_time_reduction", "type": "percent", "value": 6, "mode": "land", "traction": "muscle" },
-          { "target": "voyage_incident_reduction", "type": "percent", "value": 2, "mode": "land", "traction": "muscle" }
+          { "target": "voyage_time_reduction", "type": "percent", "value": 6, "mode": "land", "carriers": ["horse_wagon"] },
+          { "target": "voyage_incident_reduction", "type": "percent", "value": 2, "mode": "land", "carriers": ["horse_wagon"] }
         ]
       },
       {

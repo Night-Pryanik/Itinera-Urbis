@@ -197,18 +197,19 @@
     },
     {
       // Cured rubber: raw rubber mixed with sulfur and heated turns tough and
-      // elastic, and solid tyres give the animal-drawn land carriers of the
-      // distant trade a faster, steadier road.
+      // elastic, and solid tyres give the horse wagon train of the distant trade
+      // a faster, steadier road. A pack train has no wheels, and a steam train on
+      // iron rails has no tyres to gain.
       "id": "vulcanization",
       "name": "Vulcanization",
       "era": "renaissance",
       "science_cost": 70.0,
       "prerequisites": [ [ "chemistry" ] ],
       "icon": "vulcanization.png",
-      "description": "Raw [ref:products:rubber|rubber] mixed with [ref:products:sulfur|sulfur] and heated turns tough and elastic instead of sticky in the heat and brittle in the cold. Solid rubber tyres give the animal-drawn carriers of the distant trade a faster and steadier road: -6% voyage time and -0.02 delay chance.",
+      "description": "Raw [ref:products:rubber|rubber] mixed with [ref:products:sulfur|sulfur] and heated turns tough and elastic instead of sticky in the heat and brittle in the cold. Solid rubber tyres soften the road for the animal-drawn wagon of the distant trade: the horse wagon train gains -6% voyage time and -0.02 delay chance. A pack train has no wheels, so the tyres do nothing for it.",
       "flavor": "Rubber was in use long before Europe knew its name. The peoples of Mesoamerica tapped the latex of trees and cured it with the juice of a climbing vine into balls that bounced, and the peoples of the Amazon made vessels and waterproof cloth from the same milk. In the nineteenth century European and American workshops found another way to cure it: rubber mixed with sulfur and left too long on a hot stove came out hard and elastic instead of melting, and the discovery turned a sticky nuisance into a material of tyres, hoses and raincoats. A wheel shod in rubber no longer jolts at every stone in the road.",
       "unlock_effects": [
-        { "icon": "time_bonus.png", "name": "Animal-drawn land carriers: -6% voyage time, -0.02 delay chance" }
+        { "icon": "time_bonus.png", "name": "Horse wagon train: -6% voyage time, -0.02 delay chance" }
       ]
     }
   ]
