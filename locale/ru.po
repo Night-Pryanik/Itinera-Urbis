@@ -4499,6 +4499,10 @@ msgid "Dips rendered tallow and moulds beeswax into candles for households, mine
 msgstr "Отливает и макает свечи из животного жира и пчелиного воска для домов, шахт и мастерских."
 
 msgctxt "buildings.description"
+msgid "Dips rows of wicks over the vats and moulds wax candles by the hundred under the guild seal."
+msgstr "Макает ряды фитилей над чанами и формует восковые свечи сотнями под гильдейской печатью."
+
+msgctxt "buildings.description"
 msgid "Distils fermented drinks and sweet mashes into strong spirits, rectified spirit and fragrant cordials."
 msgstr "Перегоняет сброженные напитки и сладкое сусло в крепкие напитки, спирт-ректификат и ароматные настойки."
 
@@ -4753,6 +4757,10 @@ msgstr "Кузница — место, где нагретый металл пр
 msgctxt "buildings.flavor"
 msgid "A hide left untreated soon decays; tanning with bark or other plant matter turns it into leather that lasts. The craft is found wherever animals are raised, from the steppes to the savannas. The tanner's house supplies shoes, straps and covers to the rest of the city."
 msgstr "Необработанная шкура быстро гниёт; дубление корой или другими растительными веществами превращает её в долговечную кожу. Ремесло встречается всюду, где разводят животных — от степей до саванн. Кожевник обеспечивает город обувью, ремнями и покрывалами."
+
+msgctxt "buildings.flavor"
+msgid "A house chandler dips one wick at a time for the street; the chartered workshop hangs whole frames of wicks over clarified tallow and beeswax, draws them again and again until the taper takes its weight, and casts the finer sorts in moulds. Several vats run side by side, so candles are made by the dozen for ships, mines and altars instead of by the household."
+msgstr "Дворовый свечник макает по одному фитилю для улицы; хартийная мастерская вывешивает целые рамы фитилей над очищенными салом и пчелиным воском, вытягивает их снова и снова, пока свеча не наберёт вес, и формует лучшие сорта в формах. Несколько чанов работают бок о бок, поэтому свечи делают дюжинами для кораблей, шахт и алтарей, а не для одного дома."
 
 msgctxt "buildings.flavor"
 msgid "A kiln that holds a steady, fierce fire turns a household craft into a workshop trade. Such kilns were built in East Asia and West Asia, where potters learned to read the flame and mix mineral glazes; better draught and a charge that does not spoil let one potter fire far more ware in a day."
@@ -5161,6 +5169,10 @@ msgstr "Плотницкая мастерская"
 msgctxt "buildings.name"
 msgid "Chandler's House"
 msgstr "Дом свечника"
+
+msgctxt "buildings.name"
+msgid "Chandler's Workshop"
+msgstr "Мастерская свечника"
 
 msgctxt "buildings.name"
 msgid "Charcoal Kiln"
@@ -16458,8 +16470,8 @@ msgid "Allows you to build the [ref:buildings:silk_maker_house]: [ref:products:s
 msgstr "Позволяет строить [ref:buildings:silk_maker_house|дом шелковода]: [ref:products:silk_cocoon|коконы] → [ref:products:silk|шёлк]."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:slaughterhouse] and the [ref:buildings:bakery] and upgrade [ref:buildings:butcher_house|butchers' houses] and [ref:buildings:baker_house|bakers' houses] into them: the chartered guilds gather the yard butchers and bakers under inspected roofs."
-msgstr "Позволяет строить [ref:buildings:slaughterhouse|бойню] и [ref:buildings:bakery|пекарню] и улучшать в них [ref:buildings:butcher_house|дома мясника] и [ref:buildings:baker_house|дома пекаря]: гильдии по хартии собирают дворовых мясников и пекарей под осматриваемыми крышами."
+msgid "Allows you to build the [ref:buildings:slaughterhouse], the [ref:buildings:bakery] and the [ref:buildings:candle_workshop], and upgrade [ref:buildings:butcher_house|butchers' houses], [ref:buildings:baker_house|bakers' houses] and [ref:buildings:chandler_house|chandlers' houses] into them: the chartered guilds gather the yard craftsmen under inspected roofs."
+msgstr "Позволяет строить [ref:buildings:slaughterhouse|бойню], [ref:buildings:bakery|пекарню] и [ref:buildings:candle_workshop|мастерскую свечника] и улучшать в них [ref:buildings:butcher_house|дома мясника], [ref:buildings:baker_house|дома пекаря] и [ref:buildings:chandler_house|дома свечника]: гильдии по хартии собирают дворовых ремесленников под осматриваемыми крышами."
 
 msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:smelter] and smelt metal out of ore."

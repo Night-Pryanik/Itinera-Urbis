@@ -4502,6 +4502,10 @@ msgid "Dips rendered tallow and moulds beeswax into candles for households, mine
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "Dips rows of wicks over the vats and moulds wax candles by the hundred under the guild seal."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "Distils fermented drinks and sweet mashes into strong spirits, rectified spirit and fragrant cordials."
 msgstr ""
 
@@ -4755,6 +4759,10 @@ msgstr ""
 
 msgctxt "buildings.flavor"
 msgid "A hide left untreated soon decays; tanning with bark or other plant matter turns it into leather that lasts. The craft is found wherever animals are raised, from the steppes to the savannas. The tanner's house supplies shoes, straps and covers to the rest of the city."
+msgstr ""
+
+msgctxt "buildings.flavor"
+msgid "A house chandler dips one wick at a time for the street; the chartered workshop hangs whole frames of wicks over clarified tallow and beeswax, draws them again and again until the taper takes its weight, and casts the finer sorts in moulds. Several vats run side by side, so candles are made by the dozen for ships, mines and altars instead of by the household."
 msgstr ""
 
 msgctxt "buildings.flavor"
@@ -5163,6 +5171,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Chandler's House"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Chandler's Workshop"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -16460,7 +16472,7 @@ msgid "Allows you to build the [ref:buildings:silk_maker_house]: [ref:products:s
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:slaughterhouse] and the [ref:buildings:bakery] and upgrade [ref:buildings:butcher_house|butchers' houses] and [ref:buildings:baker_house|bakers' houses] into them: the chartered guilds gather the yard butchers and bakers under inspected roofs."
+msgid "Allows you to build the [ref:buildings:slaughterhouse], the [ref:buildings:bakery] and the [ref:buildings:candle_workshop], and upgrade [ref:buildings:butcher_house|butchers' houses], [ref:buildings:baker_house|bakers' houses] and [ref:buildings:chandler_house|chandlers' houses] into them: the chartered guilds gather the yard craftsmen under inspected roofs."
 msgstr ""
 
 msgctxt "technologies.description"
