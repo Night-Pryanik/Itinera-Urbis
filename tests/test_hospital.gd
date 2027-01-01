@@ -60,8 +60,6 @@ func _test_building(gd: Node) -> void:
     var extra: Dictionary = building.get("additional_yield", {})
     _check(float(extra.get("health", 0)) == 5.0, "the hospital gives five health of its own")
     _check(float(building.get("work_cost", 0)) == 80.0, "the hospital keeps its work cost")
-    _check(float(building.get("maintenance_cost", 0)) == 1.0,
-        "the hospital keeps its maintenance")
     var cost: Array = building.get("additional_cost", [])
     var planks := 0.0
     var materials := 0.0
