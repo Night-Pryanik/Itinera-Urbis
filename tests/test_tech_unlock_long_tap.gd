@@ -77,10 +77,10 @@ func _run() -> void:
             "the tooltip wraps long hints", state)
     var tip_rect: Rect2 = tree._unlock_tooltip_panel.get_global_rect()
     check(tip_rect.grow(20.0).has_point(pos), "the tooltip is anchored at the finger", state)
+    var tip_end: Vector2 = tip_rect.position + tip_rect.size
     var vp_size: Vector2 = tree.get_viewport_rect().size
     check(tip_rect.position.x >= -1.0 and tip_rect.position.y >= -1.0
-            and tip_rect.get_end().x <= vp_size.x + 1.0
-            and tip_rect.get_end().y <= vp_size.y + 1.0,
+            and tip_end.x <= vp_size.x + 1.0 and tip_end.y <= vp_size.y + 1.0,
             "the tooltip stays inside the viewport", state)
     check(tree._suppress_click,
             "the emulated release of a long tap does not select the tech", state)
@@ -156,7 +156,7 @@ func _run() -> void:
 
 func _visible_unlock_icon(tree) -> TextureRect:
     var scroll: ScrollContainer = tree._scroll
-    var clip := scroll.get_global_rect().growth(-24.0)
+    var clip := scroll.get_global_rect().grow(-24.0)
     for entry in tree._tech_nodes.values():
         var btn: Button = entry.get("button")
         if not is_instance_valid(btn) or not clip.has_point(btn.get_global_rect().get_center()):
