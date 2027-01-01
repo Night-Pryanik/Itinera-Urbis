@@ -4367,10 +4367,6 @@ msgid "A large textile works where weaving, knitting, fulling and finishing run 
 msgstr "Крупное текстильное производство, где рядом идут ткачество, вязание, ворсование и отделка тканей."
 
 msgctxt "buildings.description"
-msgid "A large works where string, wind and percussion benches build instruments in parallel under guild masters."
-msgstr "Большое производство, где струнные, духовые и ударные цеха строят инструменты параллельно под гильдейскими мастерами."
-
-msgctxt "buildings.description"
 msgid "A loom for weaving cloth, clothes and carpets from fibers."
 msgstr "Ткацкий станок для производства тканей, одежды и ковров из волокон."
 
@@ -4631,6 +4627,10 @@ msgid "Saws timber into planks for construction and crafts; any citizen can rais
 msgstr "Пилит древесину на доски для строительства и ремёсел; его может возвести любой житель."
 
 msgctxt "buildings.description"
+msgid "Several benches build string, wind and percussion instruments in parallel under guild masters."
+msgstr "Несколько скамеек параллельно строят струнные, духовые и ударные инструменты под гильдейскими мастерами."
+
+msgctxt "buildings.description"
 msgid "Several benches raise barrels in parallel, hoop after hoop."
 msgstr "Несколько верстаков поднимают бочки параллельно, обруч за обручем."
 
@@ -4775,6 +4775,10 @@ msgid "A house confectioner works one hearth for the street; the chartered works
 msgstr "Дворовый кондитер работает у одного очага для улицы; хартийная мастерская держит несколько медных котлов при кипении, темперируя шоколад и отливая сахарные изделия бок о бок, а печать мастера ставится на брендированные сладости и шоколад, носящие имя города. Каждая партия проходит проверку, прежде чем покинуть мастерскую."
 
 msgctxt "buildings.flavor"
+msgid "A house maker builds one instrument at a time for the odeon; the chartered workshop sets string benches, wind bores and drum shops side by side, each master keeping his own pace while gut, silk and metal strings, reed and clay pipes and skins are fitted to their bodies. Several instruments run in hand at once, so the workshop answers a whole order in one season instead of one instrument after another."
+msgstr "Дворовый мастер строит по одному инструменту для одеона; хартийная мастерская ставит струнные скамьи, духовые станки и барабанные лавки бок о бок, каждый мастер при своём темпе, пока жильные, шёлковые и металлические струны, тростниковые и глиняные трубки и кожи не встанут на свои корпуса. Несколько инструментов идут в работе сразу, поэтому мастерская отвечает на весь заказ за один сезон, а не по одному инструменту."
+
+msgctxt "buildings.flavor"
 msgid "A kiln that holds a steady, fierce fire turns a household craft into a workshop trade. Such kilns were built in East Asia and West Asia, where potters learned to read the flame and mix mineral glazes; better draught and a charge that does not spoil let one potter fire far more ware in a day."
 msgstr "Печь, которая держит ровный и сильный жар, превращает домашнее ремесло в промысел мастерской. Такие печи строили в Восточной и Западной Азии, где гончары научились читать пламя и смешивать минеральные глазури; улучшенная тяга и надёжный обжиг позволяют одному гончару за день выпускать гораздо больше посуды."
 
@@ -4793,10 +4797,6 @@ msgstr "Длинный крытый проход позволяет сверну
 msgctxt "buildings.flavor"
 msgid "A loom turns thread into cloth, crossing one thread after another. Simple looms were known to farmers and herders in many regions — flax in the north, cotton in South Asia, ramie in East Asia, wool on the steppes. The house keeps that daily work inside the town."
 msgstr "Ткацкий стан превращает нить в ткань, переплетая её по одной нити за раз. Простейшие станки знали земледельцы и скотоводы во многих краях — лён на севере, хлопок в Южной Азии, рами в Восточной Азии, шерсть в степи. Дом сохраняет эту повседневную работу внутри города."
-
-msgctxt "buildings.flavor"
-msgid "A manufactory is not a bigger bench but a house of instrument trades: string benches, wind bores and drum shops working under one roof, each master keeping his own pace while gut, silk and metal strings, reed and clay pipes and skins are fitted to their bodies. Gathering the trades let a master set several instruments in hand at once and answer an odeon's whole order in one season."
-msgstr "Мануфактура — не увеличенная скамья, а дом инструментальных ремесел: струнные цеха, духовые мастерские и барабанные лавки под одной крышей, каждый мастер при своём темпе, пока жильные, шёлковые и металлические струны, тростниковые и глиняные трубки и кожи не встанут на свои корпуса. Собранные вместе ремесла позволяли мастеру держать несколько инструментов в работе сразу и отвечать на весь заказ одеона за один сезон."
 
 msgctxt "buildings.flavor"
 msgid "A manufactory is not a bigger loom but a house of many textile trades: weavers, knitters, fullers and finishers working under one roof, each craft keeping its own pace while the cloth moves from one bench to the next. Large workshops of this kind arose wherever cloth was a trade — in the great silk works of East Asia, the weaving quarters of South Asia and the Islamic world, and the cloth towns of the Mediterranean and northern Europe. Gathering the trades together let a master set several batches in hand at once and turn out many kinds of cloth in the same season."
@@ -5299,8 +5299,8 @@ msgid "Instrument Maker's House"
 msgstr "Дом изготовителя инструментов"
 
 msgctxt "buildings.name"
-msgid "Instrument Manufactory"
-msgstr "Мануфактура инструментов"
+msgid "Instrument Maker's Workshop"
+msgstr "Мастерская изготовителя инструментов"
 
 msgctxt "buildings.name"
 msgid "Jeweler's House"
@@ -16494,8 +16494,8 @@ msgid "Allows you to build the [ref:buildings:silk_maker_house]: [ref:products:s
 msgstr "Позволяет строить [ref:buildings:silk_maker_house|дом шелковода]: [ref:products:silk_cocoon|коконы] → [ref:products:silk|шёлк]."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:slaughterhouse], the [ref:buildings:bakery], the [ref:buildings:candle_workshop], the [ref:buildings:confectioner_workshop] and the [ref:buildings:instrument_manufactory], and upgrade [ref:buildings:butcher_house|butchers' houses], [ref:buildings:baker_house|bakers' houses], [ref:buildings:chandler_house|chandlers' houses], [ref:buildings:confectioner_house|confectioners' houses] and [ref:buildings:instrument_maker_house|instrument makers' houses] into them: the chartered guilds gather the yard craftsmen under inspected roofs."
-msgstr "Позволяет строить [ref:buildings:slaughterhouse|бойню], [ref:buildings:bakery|пекарню], [ref:buildings:candle_workshop|мастерскую свечника], [ref:buildings:confectioner_workshop|кондитерскую мастерскую] и [ref:buildings:instrument_manufactory|мануфактуру инструментов] и улучшать в них [ref:buildings:butcher_house|дома мясника], [ref:buildings:baker_house|дома пекаря], [ref:buildings:chandler_house|дома свечника], [ref:buildings:confectioner_house|дома кондитера] и [ref:buildings:instrument_maker_house|дома изготовителя инструментов]: гильдии по хартии собирают дворовых ремесленников под осматриваемыми крышами."
+msgid "Allows you to build the [ref:buildings:slaughterhouse], the [ref:buildings:bakery], the [ref:buildings:candle_workshop], the [ref:buildings:confectioner_workshop] and the [ref:buildings:instrument_workshop], and upgrade [ref:buildings:butcher_house|butchers' houses], [ref:buildings:baker_house|bakers' houses], [ref:buildings:chandler_house|chandlers' houses], [ref:buildings:confectioner_house|confectioners' houses] and [ref:buildings:instrument_maker_house|instrument makers' houses] into them: the chartered guilds gather the yard craftsmen under inspected roofs."
+msgstr "Позволяет строить [ref:buildings:slaughterhouse|бойню], [ref:buildings:bakery|пекарню], [ref:buildings:candle_workshop|мастерскую свечника], [ref:buildings:confectioner_workshop|кондитерскую мастерскую] и [ref:buildings:instrument_workshop|мастерскую изготовителя инструментов] и улучшать в них [ref:buildings:butcher_house|дома мясника], [ref:buildings:baker_house|дома пекаря], [ref:buildings:chandler_house|дома свечника], [ref:buildings:confectioner_house|дома кондитера] и [ref:buildings:instrument_maker_house|дома изготовителя инструментов]: гильдии по хартии собирают дворовых ремесленников под осматриваемыми крышами."
 
 msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:smelter] and smelt metal out of ore."

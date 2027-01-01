@@ -4370,10 +4370,6 @@ msgid "A large textile works where weaving, knitting, fulling and finishing run 
 msgstr ""
 
 msgctxt "buildings.description"
-msgid "A large works where string, wind and percussion benches build instruments in parallel under guild masters."
-msgstr ""
-
-msgctxt "buildings.description"
 msgid "A loom for weaving cloth, clothes and carpets from fibers."
 msgstr ""
 
@@ -4634,6 +4630,10 @@ msgid "Saws timber into planks for construction and crafts; any citizen can rais
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "Several benches build string, wind and percussion instruments in parallel under guild masters."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "Several benches raise barrels in parallel, hoop after hoop."
 msgstr ""
 
@@ -4778,6 +4778,10 @@ msgid "A house confectioner works one hearth for the street; the chartered works
 msgstr ""
 
 msgctxt "buildings.flavor"
+msgid "A house maker builds one instrument at a time for the odeon; the chartered workshop sets string benches, wind bores and drum shops side by side, each master keeping his own pace while gut, silk and metal strings, reed and clay pipes and skins are fitted to their bodies. Several instruments run in hand at once, so the workshop answers a whole order in one season instead of one instrument after another."
+msgstr ""
+
+msgctxt "buildings.flavor"
 msgid "A kiln that holds a steady, fierce fire turns a household craft into a workshop trade. Such kilns were built in East Asia and West Asia, where potters learned to read the flame and mix mineral glazes; better draught and a charge that does not spoil let one potter fire far more ware in a day."
 msgstr ""
 
@@ -4795,10 +4799,6 @@ msgstr ""
 
 msgctxt "buildings.flavor"
 msgid "A loom turns thread into cloth, crossing one thread after another. Simple looms were known to farmers and herders in many regions — flax in the north, cotton in South Asia, ramie in East Asia, wool on the steppes. The house keeps that daily work inside the town."
-msgstr ""
-
-msgctxt "buildings.flavor"
-msgid "A manufactory is not a bigger bench but a house of instrument trades: string benches, wind bores and drum shops working under one roof, each master keeping his own pace while gut, silk and metal strings, reed and clay pipes and skins are fitted to their bodies. Gathering the trades let a master set several instruments in hand at once and answer an odeon's whole order in one season."
 msgstr ""
 
 msgctxt "buildings.flavor"
@@ -5302,7 +5302,7 @@ msgid "Instrument Maker's House"
 msgstr ""
 
 msgctxt "buildings.name"
-msgid "Instrument Manufactory"
+msgid "Instrument Maker's Workshop"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -16496,7 +16496,7 @@ msgid "Allows you to build the [ref:buildings:silk_maker_house]: [ref:products:s
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:slaughterhouse], the [ref:buildings:bakery], the [ref:buildings:candle_workshop], the [ref:buildings:confectioner_workshop] and the [ref:buildings:instrument_manufactory], and upgrade [ref:buildings:butcher_house|butchers' houses], [ref:buildings:baker_house|bakers' houses], [ref:buildings:chandler_house|chandlers' houses], [ref:buildings:confectioner_house|confectioners' houses] and [ref:buildings:instrument_maker_house|instrument makers' houses] into them: the chartered guilds gather the yard craftsmen under inspected roofs."
+msgid "Allows you to build the [ref:buildings:slaughterhouse], the [ref:buildings:bakery], the [ref:buildings:candle_workshop], the [ref:buildings:confectioner_workshop] and the [ref:buildings:instrument_workshop], and upgrade [ref:buildings:butcher_house|butchers' houses], [ref:buildings:baker_house|bakers' houses], [ref:buildings:chandler_house|chandlers' houses], [ref:buildings:confectioner_house|confectioners' houses] and [ref:buildings:instrument_maker_house|instrument makers' houses] into them: the chartered guilds gather the yard craftsmen under inspected roofs."
 msgstr ""
 
 msgctxt "technologies.description"
