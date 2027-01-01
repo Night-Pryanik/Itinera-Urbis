@@ -9,6 +9,7 @@
       "maintenance_cost": 3.6,
       "additional_cost": [ { "planks": 30 } ],
       "icon": "hand_mill.png",
+      "profession": "miller",
       "production_slots": 1.0,
       "upgrades_into": [ "animal_mill", "water_mill", "windmill" ],
       "default_recipes": [ "grind_grain_hand" ]
@@ -650,6 +651,7 @@
       "maintenance_cost": 10.8,
       "additional_cost": [ { "planks": 120 }, { "@processed_construction_materials": 80 } ],
       "icon": "tar_distillery.png",
+      "profession": "tar_distiller",
       "production_slots": 1.0,
       "unlock_tech": "tar_burning",
       "default_recipes": [  ]
@@ -722,6 +724,7 @@
       "maintenance_cost": 6.8,
       "additional_cost": [ { "planks": 120 }, { "@processed_construction_materials": 60 } ],
       "icon": "lime_kilns.png",
+      "profession": "lime_burner",
       "production_slots": 1.0,
       "unlock_tech": "limestone_burning",
       "default_recipes": [ "lime" ]
@@ -924,6 +927,7 @@
       "maintenance_cost": 27.0,
       "additional_cost": [ { "planks": 100 }, { "@processed_construction_materials": 50 } ],
       "icon": "dryer_house.png",
+      "profession": "dryer",
       "production_slots": 1.0,
       "unlock_tech": "fermentation",
       "default_recipes": [  ]

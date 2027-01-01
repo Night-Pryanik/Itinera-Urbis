@@ -754,24 +754,29 @@ func _test_actual_consumption(state: Dictionary, building_id: String) -> void:
 # 6. Building-scoped occupational consumption ("buildings")
 # -------------------------------------------------------
 
-# The three powered mills employ a miller: the animal and water mills spend
-# millstones, the windmill spends both millstones and canvas, and the oilmaker's
+# The mills employ a miller: the animal and water mills spend
+# millstones, the windmill spends both millstones and canvas, the hand mill spends
+# millstone only (no canvas and no driven-gear lubricants), and the oilmaker's
 # house shares the millstone rule while keeping its own unrestricted supplies.
-# The hand mill is not a miller's building — it is turned by hand and has no
-# profession.
 func _test_building_scoped_consumption(state: Dictionary) -> void:
-    for mill_id in ["animal_mill", "water_mill", "windmill"]:
+    for mill_id in ["animal_mill", "water_mill", "windmill", "hand_mill"]:
         check(str(_gdata.get_profession_for_building(mill_id)) == "miller",
             "\"%s\" must assign the miller profession" % mill_id, state)
-    check(str(_gdata.get_profession_for_building("hand_mill")) == "",
-        "the hand mill is turned by hand and must have no profession", state)
 
     check(_gdata.get_profession_consumption("miller").is_empty(),
         "miller must have no unrestricted consumption rules outside specific buildings", state)
-    check(_gdata.get_profession_consumption("miller", "hand_mill").is_empty(),
-        "hand_mill must ignore building-scoped miller consumption rules", state)
-    check(_consumption_ui.build_rows_for_building("hand_mill").is_empty(),
-        "hand_mill must have no ConsumptionUi rows", state)
+    var hand_entries: Array = _gdata.get_profession_consumption("miller", "hand_mill")
+    var hand_has_stone := false
+    var hand_has_other := false
+    for e in hand_entries:
+        if str(e.get("display_key", "")) == "millstone":
+            hand_has_stone = true
+        else:
+            hand_has_other = true
+    check(hand_has_stone and not hand_has_other,
+        "hand_mill must consume millstone only (no canvas, no driven-gear lubricants)", state)
+    check(not _consumption_ui.build_rows_for_building("hand_mill").is_empty(),
+        "hand_mill must have ConsumptionUi rows", state)
 
     for powered_mill in ["animal_mill", "water_mill"]:
         var pm_entries: Array = _gdata.get_profession_consumption("miller", powered_mill)
@@ -840,9 +845,9 @@ func _test_building_scoped_consumption(state: Dictionary) -> void:
     var miller_blds: Array = stone_miller.get("buildings", [])
     var oil_blds: Array = stone_oilmaker.get("buildings", [])
     check(miller_blds.has("animal_mill") and miller_blds.has("water_mill")
-            and miller_blds.has("windmill") and not miller_blds.has("hand_mill")
+            and miller_blds.has("windmill") and miller_blds.has("hand_mill")
             and not miller_blds.has("oilmaker_house"),
-        "reverse consumer index for millstone must list only the three powered mills under miller (got: %s)"
+        "reverse consumer index for millstone must list only the four mills under miller (got: %s)"
             % str(miller_blds), state)
     check(oil_blds.size() == 2 and oil_blds.has("oilmaker_house")
             and oil_blds.has("oil_mill"),
@@ -891,8 +896,8 @@ func _test_building_scoped_consumption(state: Dictionary) -> void:
     _tm.assign_townsfolk(3)
     _fill_storage("millstone", stone_amount * 4)
 
-    check(is_equal_approx(_wm.get_building_production_bonus(0), 1.0),
-        "hand mill bonus stays 1.0 even with canvas and millstone stocked", state)
+    check(is_equal_approx(_wm.get_building_production_bonus(0), 1.0 + stone_bonus),
+        "supplied hand mill receives 1 + millstone bonus", state)
     check(is_equal_approx(_wm.get_building_production_bonus(1), 1.0 + stone_bonus),
         "supplied water mill receives 1 + millstone bonus", state)
     check(is_equal_approx(_wm.get_building_production_bonus(2), 1.0 + bonus + stone_bonus),
@@ -906,9 +911,9 @@ func _test_building_scoped_consumption(state: Dictionary) -> void:
         "planned canvas demand must count only the 1 windmill (got: %s)" % str(canvas_plan), state)
     var stone_miller_plan: Dictionary = planned.get("millstone", {}).get(miller_src, {})
     var stone_oil_plan: Dictionary = planned.get("millstone", {}).get(oil_src, {})
-    check(int(stone_miller_plan.get("count", 0)) == 2
-            and int(stone_miller_plan.get("amount", 0)) == stone_amount * 2,
-        "planned millstone demand for miller must count water_mill + windmill, not hand_mill (got: %s)"
+    check(int(stone_miller_plan.get("count", 0)) == 3
+            and int(stone_miller_plan.get("amount", 0)) == stone_amount * 3,
+        "planned millstone demand for miller must count hand_mill + water_mill + windmill (got: %s)"
             % str(stone_miller_plan), state)
     check(int(stone_oil_plan.get("count", 0)) == 1
             and int(stone_oil_plan.get("amount", 0)) == stone_amount,
@@ -917,8 +922,8 @@ func _test_building_scoped_consumption(state: Dictionary) -> void:
 
     var pop_map: Dictionary = _wm.get_population_consumption_map()
     var stone_card: Dictionary = pop_map.get("millstone", {})
-    check(int(stone_card.get("consumers_total", 0)) == 3,
-        "Trade-tab millstone row must count 3 consumers (water_mill, windmill, oilmaker_house), got %d"
+    check(int(stone_card.get("consumers_total", 0)) == 4,
+        "Trade-tab millstone row must count 4 consumers (hand_mill, water_mill, windmill, oilmaker_house), got %d"
             % int(stone_card.get("consumers_total", 0)), state)
 
     var before_canvas := _storage_of("canvas")
@@ -931,8 +936,8 @@ func _test_building_scoped_consumption(state: Dictionary) -> void:
         "hand + water + wind mill must spend one windmill canvas portion (%d, got %d)"
             % [amount, spent_canvas], state)
 
-    # Priority against a city-wide "all" rule on millstone: excludes water_mill, windmill
-    # and oilmaker_house (3), while the hand mill (which consumes nothing) remains inside "all".
+    # Priority against a city-wide "all" rule on millstone: excludes hand_mill,
+    # water_mill, windmill and oilmaker_house (the 4 consuming buildings).
     var prev_pop: int = _cdata.total_population
     _cdata.total_population = maxi(prev_pop, 6)
     _gdata.consumption_rules.append({
@@ -945,11 +950,20 @@ func _test_building_scoped_consumption(state: Dictionary) -> void:
     var all_src: String = _gdata.profession_source_id("all")
     var all_pop: Dictionary = _wm.get_population_consumption_map()
     var all_entry: Dictionary = all_pop.get("millstone", {}).get("sources", {}).get(all_src, {})
-    check(int(all_entry.get("count", -1)) == _cdata.total_population - 3,
-        "an \"all\" rule on millstone must exclude only the 3 consuming buildings (expected %d, got %d)"
-            % [_cdata.total_population - 3, int(all_entry.get("count", -1))], state)
+    check(int(all_entry.get("count", -1)) == _cdata.total_population - 4,
+        "an \"all\" rule on millstone must exclude only the 4 consuming buildings (expected %d, got %d)"
+            % [_cdata.total_population - 4, int(all_entry.get("count", -1))], state)
     _gdata.consumption_rules.remove_at(_gdata.consumption_rules.size() - 1)
     _cdata.total_population = prev_pop
+
+    # The remaining producing buildings that had no profession now assign one,
+    # and the profession's rules consume at work.
+    for special_id in ["lime_kilns", "tar_distillery", "dryer_house"]:
+        var special_prof := str(_gdata.get_profession_for_building(special_id))
+        check(not special_prof.is_empty(),
+            "\"%s\" must assign a profession" % special_id, state)
+        check(not _gdata.get_profession_consumption(special_prof, special_id).is_empty(),
+            "\"%s\" profession must have consumption rules" % special_id, state)
 
 
 # -------------------------------------------------------

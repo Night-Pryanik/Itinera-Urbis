@@ -9816,6 +9816,10 @@ msgid "The distiller separates the volatile part of a mash from the rest by boil
 msgstr ""
 
 msgctxt "professions.description"
+msgid "The dryer receives the fresh harvest of the plantations - tea leaf, coffee beans, cocoa, mate and the other drink plants - and dries and cures it for keeping. The leaf is withered, rolled and gently fired; beans are spread, turned and roasted dry; each batch is judged by colour and smell and packed by grade before it can spoil or ferment wild.\n\nThe drying fires want coal fed steadily under the trays: too damp and the leaf moulds, too hot and it scorches bitter. Trays, sieves and knives wear down in a busy season, and a careless firing ruins a harvest that took a hillside of picking. The dryer's knowledge is the moment when green turns to cured - neither raw nor burnt.\n\nIn the city the dryer works in the [ref:buildings:dryer_house|Dryer's House], where carts of fresh leaf and beans arrive from the plantations and dried, cured goods go out to the brewers, the confectioners and the shops. The craft is the one of [ref:technologies:fermentation|fermentation]."
+msgstr ""
+
+msgctxt "professions.description"
 msgid "The dyer gives colour to cloth and thread, and the colours are made from whatever the region provides: the leaf of a plant, the root of a shrub, the bark of a tree, the dried body of an insect, the ground ore of a mineral. Whatever the source, the colour must be fixed to the fibre with a mordant, or it washes out at the first wetting.\n\nDyeing grew wherever cloth was woven, and each region built up its own palette. The peoples of the Americas and of Africa mastered the deep blues of indigo and the crimsons of cochineal; the peoples of Asia and of Europe had the madder reds, the woad blues, the saffron and turmeric yellows. Recipes were closely guarded, so knowledge travelled by apprenticeship. The synthetic dyes of the nineteenth century displaced most of the natural ones, but the craft survived wherever a local colour was part of a local identity.\n\nIn the town the work is done in the [ref:buildings:dyer_house] and in the [ref:buildings:dyeing_workshop], where several vats run different stages of the same bath side by side. The [ref:products:indigofera_leaves|indigo leaves] give the [ref:products:indigo|indigo] and the [ref:products:woad_leaves|woad leaves] the [ref:products:woad|woad]; the dried [ref:products:cochineal|cochineal] gives the [ref:products:carmine|carmine], the [ref:products:marena_roots|madder root] the [ref:products:rose_madder|rose madder], and the [ref:products:lazurite_ore|lapis] of the mountains the [ref:products:ultramarine|ultramarine]. The [ref:products:ink|ink] and the [ref:products:ochre|ochre] are made on the same benches, and beside them the [ref:products:henna|henna] and the [ref:products:purple|purple]. The craft is unlocked by [ref:technologies:dyeing|dyeing] and its larger vats by [ref:technologies:vat_dyeing|vat dyeing]."
 msgstr ""
 
@@ -9837,6 +9841,10 @@ msgstr ""
 
 msgctxt "professions.description"
 msgid "The jeweller works in precious metal and in stone, and the craft is older than any city: beads of shell, bone and stone appear in the graves of the earliest peoples of every continent, and gold was worked in Egypt, in Nubia, in the Indus valley and in the Americas long before any of these regions had heard of the others. The work begins with the hammer and the file, the graver and the drill; the stone is set in the metal with claws or a closed bezel, and the whole is polished.\n\nThe metal decides the technique: gold is soft and must be alloyed before it can carry a setting, silver is worked with the file and the punch, and copper and bronze take a colour of their own. Stones were carried a long way and traded far from where they were found, so that the lapis of one region was set in the gold of another and the amber of the Baltic travelled south to the Mediterranean and to Egypt.\n\nIn the town the work is done in the [ref:buildings:jeweler_house], where the [ref:products:gold|gold] and the [ref:products:silver|silver] of the mines and the [ref:products:amber|amber], the [ref:products:pearl|pearl] and the [ref:products:coral|coral] of the shore become the [ref:products:gold_jewelry|gold jewelry], the [ref:products:silver_jewelry|silver jewelry], the [ref:products:pearl_jewelry|pearl jewelry] and the [ref:products:amber_jewelry|amber jewelry]. The stones of the [ref:products:lazurite_ore|lazurite], the [ref:products:malachite_ore|malachite], the [ref:products:nephrite|nephrite], the [ref:products:porphyry|porphyry], the [ref:products:amethyst|amethyst], the [ref:products:ruby|ruby], the [ref:products:sapphire|sapphire] and the [ref:products:opal|opal] give the gem-set pieces, and the polished bronze the [ref:products:bronze_mirror|bronze mirror]. The craft is unlocked by [ref:technologies:jewelry|jewelry]."
+msgstr ""
+
+msgctxt "professions.description"
+msgid "The lime burner turns limestone into lime. The stone is broken, charged into the kiln in layers with fuel, and fired for days; at full heat the stone gives up its breath and comes out as quicklime, which the burner draws, cools and slakes in the yard. The same kilns burn gypsum to plaster and raise the alum and mineral salts the other workshops buy, and the yard mixes the mortar and concrete on the spot.\n\nThe kiln fires want coal fed without pause once the charge is lit: a cold kiln wastes days, and an overfed one burns the batch to ash. Picks, shovels and barrows wear fast on broken stone, and the burner judges every charge by flame colour and the ring of the stone, because half-burnt lumps leave grit in the mortar and unslaked pockets swell and crack the wall behind the plaster.\n\nIn the city the lime burner works in the [ref:buildings:lime_kilns|Kiln], where quarried limestone comes in carts and lime, plaster and mortar go out to the masons, the potters and the builders. The craft is the one of [ref:technologies:limestone_burning|limestone burning]."
 msgstr ""
 
 msgctxt "professions.description"
@@ -9908,6 +9916,10 @@ msgid "The tanner turns a raw hide into leather. The skin is soaked and limed to
 msgstr ""
 
 msgctxt "professions.description"
+msgid "The tar distiller heats bitumen, resinous wood and oil shale in closed retorts and lets the products run off in order: first the light oils, then tar and pitch, leaving rosin and charcoal behind. The fractions are caught separately - turpentine and spirit varnish, shale oil and kerosene, wood tar and glue - and the yard tars ropes and makes the bitumen grease the cartwrights buy.\n\nRetort fires want steady coal and a practised eye: too fierce and the charge burns to ash, too slack and the run stays thin and watery. Tar and oil are drawn off into barrels, and the shovels, ladles and still tools wear in the tarry heat. The distiller judges the run by smoke colour and smell, because pitch caught late is brittle and oil caught early carries water.\n\nIn the city the tar distiller works in the [ref:buildings:tar_distillery|Tar Distillery], where crude tar and bitumen from the tar pits arrive, and tar, oils and varnish go out to the coopers, the boatbuilders and the rope makers. The craft is the one of [ref:technologies:tar_burning|tar burning]."
+msgstr ""
+
+msgctxt "professions.description"
 msgid "The tobacco worker cures and cuts the leaf. Green leaf is picked, strung or laid in the curing barn, and dried slowly - by air, by sun or by a gentle fire below the racks - until it turns from green to brown and the harshness leaves it. Cured leaf is then aged, sorted by grade and cut, ready for smoking, chewing or snuff.\n\nCuring is judged by hand and nose: too damp and the leaf moulds, too hot and it burns, too fast and it stays green and bitter. The barn fires want feeding through the curing weeks, and the knives and presses that cut and pack the leaf wear quickly in a busy season. The worker's craft is patience measured in barns - a full curing house is a harvest hanging to dry.\n\nIn the city the tobacco worker works in the [ref:buildings:tobacco_workshop|Tobacco Workshop], where carts of green leaf arrive from the plantations and cured, cut tobacco goes out to the shops and the pipe smokers. The craft is the one of [ref:technologies:tobacco_curing|tobacco curing]."
 msgstr ""
 
@@ -9976,6 +9988,10 @@ msgid "Bread is as old as farming: ground grain and water baked on a hot stone i
 msgstr ""
 
 msgctxt "professions.flavor"
+msgid "Burning lime is among the oldest chemical crafts: crushed limestone is fired in the kiln until the stone gives up its gas and crumbles to powder. Every mortar bed, plaster skin and whitewash in a building town passes through the kiln yard first, and the burner's eye - flame colour, draw of the kiln, the ring of a struck stone - decides whether the batch slakes clean or stays half-burnt grit that ruins the mix."
+msgstr ""
+
+msgctxt "professions.flavor"
 msgid "Butchery is as old as domestication: once animals were kept, killing and dividing the carcass followed. Stone and bone knives preceded metal, and customs differed — halal and kosher rules, pig butchery in East Asia, llama and camel butchery in the Andes and Central Asia.\n\nButchers bled and dressed the animal, split the hide, removed organs and cut meat into pieces for cooking, drying or salting. Nothing was wasted: fat became tallow, skin became leather, bones and sinew served other trades. The work was often done outdoors, shaped by custom, season and household need."
 msgstr ""
 
@@ -10037,6 +10053,10 @@ msgstr ""
 
 msgctxt "professions.flavor"
 msgid "Fish were taken long before boats: bone hooks, woven nets and spears appear at coastal sites everywhere. Outrigger canoes in the Pacific, dhows in the Indian Ocean, junks in East Asia and kayaks in the Arctic carried fishers beyond the surf to grounds the shore could not reach.\n\nA dock made the boat a tool: a place to land, mend nets and cure the catch. Hulls and sails improved, voyages lengthened, and dried or salted fish went inland. The craft adapted to local waters, but its rhythm of setting, hauling and preserving stayed the same."
+msgstr ""
+
+msgctxt "professions.flavor"
+msgid "Fresh leaf and beans spoil faster than almost any harvest: left wet, tea leaf ferments wild, coffee moulds, cocoa heats in the pile. Sun and air dry them where the weather allows, but the dryer house dries and cures them under cover, in any weather, at the pace the harvest demands. The dryer's craft is judgment by hand and nose - moisture, colour and smell tell when the cure is done."
 msgstr ""
 
 msgctxt "professions.flavor"
@@ -10161,6 +10181,10 @@ msgstr ""
 
 msgctxt "professions.flavor"
 msgid "Sweet foods appeared in many early societies: honey cakes, fruit simmered in syrup and nuts bound with honey. The confectioner measures ingredients and turns whichever flour, fruit or nuts are at hand into sweets with a sweetener."
+msgstr ""
+
+msgctxt "professions.flavor"
+msgid "Tar and pitch were won wherever resinous wood or bitumen could be heated in closed vessels until the tar ran out and the vapours condensed. The distiller reads the smoke, smells the condensate and knows by colour when the run turns from watery to tarry, because the same retort yields pitch, oils and varnishes in sequence and each fraction must be caught in its moment."
 msgstr ""
 
 msgctxt "professions.flavor"
@@ -10304,6 +10328,10 @@ msgid "Distiller"
 msgstr ""
 
 msgctxt "professions.name"
+msgid "Dryer"
+msgstr ""
+
+msgctxt "professions.name"
 msgid "Dyer"
 msgstr ""
 
@@ -10349,6 +10377,10 @@ msgstr ""
 
 msgctxt "professions.name"
 msgid "Lawkeeper"
+msgstr ""
+
+msgctxt "professions.name"
+msgid "Lime Burner"
 msgstr ""
 
 msgctxt "professions.name"
@@ -10465,6 +10497,10 @@ msgstr ""
 
 msgctxt "professions.name"
 msgid "Tar Burner"
+msgstr ""
+
+msgctxt "professions.name"
+msgid "Tar Distiller"
 msgstr ""
 
 msgctxt "professions.name"
