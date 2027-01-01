@@ -133,6 +133,11 @@ func _run() -> void:
     check(tree._unlock_long_tap_index == -1, "the scrolling gesture ends the hold", state)
 
     # A second finger is a pinch, not an inspection: it cancels the hold and hides the tip.
+    # The previous scroll moved the icon away, so return to it first.
+    tree._apply_scroll_position(float(scroll_before), float(tree._scroll.scroll_vertical))
+    await process_frame
+    icon = _visible_unlock_icon(tree)
+    pos = icon.get_global_rect().get_center()
     _touch(0, pos, true)
     await process_frame
     tree._process_unlock_long_tap(tree._unlock_long_tap_delay + 0.1)
