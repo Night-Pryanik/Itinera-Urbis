@@ -3,7 +3,7 @@
     {
       "id": "bread",
       "name": "Bread",
-      "produced_in": [ "bakery" ],
+      "produced_in": [ "baker_house", "bakery" ],
       "resources": { "flour": 10 },
       "result": { "bread": 20 },
       "time": 5
@@ -12,7 +12,7 @@
       // The same sweets can be made in either building with flour, sweet fruit or nuts on hand.
       "id": "sweets_confectioner",
       "name": "Confectioner's Sweets",
-      "produced_in": [ "confectioner_house" ],
+      "produced_in": [ "confectioner_house", "confectioner_workshop" ],
       "resources": [
         [ { "flour": 10 }, { "@sweet_fruits": 10 }, { "@nuts": 10 } ],
         { "@sweeteners": 10 }
@@ -24,7 +24,7 @@
     {
       "id": "sweets_bakery",
       "name": "Bakery Sweets",
-      "produced_in": [ "bakery" ],
+      "produced_in": [ "baker_house", "bakery" ],
       "resources": [
         [ { "flour": 10 }, { "@sweet_fruits": 10 }, { "@nuts": 10 } ],
         { "@sweeteners": 10 }
@@ -37,7 +37,7 @@
       // The prestige recipe is available only after the sales of sweets earn its brand tier.
       "id": "branded_sweets",
       "name": "Marzipan",
-      "produced_in": [ "confectioner_house" ],
+      "produced_in": [ "confectioner_house", "confectioner_workshop" ],
       "resources": [ { "@nuts": 10 }, { "@sweeteners": 10 } ],
       "result": { "branded_sweets": 10 },
       "time": 10.0,
@@ -50,7 +50,7 @@
       // (data/craft_extras.json).
       "id": "chocolate",
       "name": "Chocolate",
-      "produced_in": [ "confectioner_house" ],
+      "produced_in": [ "confectioner_house", "confectioner_workshop" ],
       "resources": [ { "cocoa": 20 }, { "@sweeteners": 10 } ],
       "result": { "chocolate": 10 },
       "extra_kinds": [ "milk", "fruit", "nut" ],
@@ -64,7 +64,7 @@
       // The additions of the base recipe are open to it as well.
       "id": "branded_chocolate",
       "name": "Branded Chocolate",
-      "produced_in": [ "confectioner_house" ],
+      "produced_in": [ "confectioner_house", "confectioner_workshop" ],
       "resources": [ { "cocoa": 20 }, { "@sweeteners": 10 } ],
       "result": { "branded_chocolate": 10 },
       "extra_kinds": [ "milk", "fruit", "nut" ],
@@ -90,7 +90,7 @@
       // supply it, but the two buildings are independent of each other.
       "id": "beef",
       "name": "Beef",
-      "produced_in": [ "slaughterhouse" ],
+      "produced_in": [ "butcher_house", "slaughterhouse" ],
       "resources": { "@bovines": 20 },
       "result": { "beef": 120, "hide": 20, "tallow": 10, "rennet": 5, "guts": 10 },
       "time": 5
@@ -98,7 +98,7 @@
     {
       "id": "mutton",
       "name": "Mutton",
-      "produced_in": [ "slaughterhouse" ],
+      "produced_in": [ "butcher_house", "slaughterhouse" ],
       "resources": { "live_sheep": 20 },
       "result": { "mutton": 120, "tallow": 10, "rennet": 5, "guts": 10 },
       "time": 5
@@ -106,7 +106,7 @@
     {
       "id": "goat_meat",
       "name": "Goat Meat",
-      "produced_in": [ "slaughterhouse" ],
+      "produced_in": [ "butcher_house", "slaughterhouse" ],
       "resources": { "live_goats": 20 },
       "result": { "goat_meat": 120, "hide": 20, "tallow": 10, "rennet": 5, "guts": 10 },
       "time": 5
@@ -114,7 +114,7 @@
     {
       "id": "horse_meat",
       "name": "Horsemeat",
-      "produced_in": [ "slaughterhouse" ],
+      "produced_in": [ "butcher_house", "slaughterhouse" ],
       "resources": { "live_horses": 20 },
       "result": { "horse_meat": 120, "hide": 20, "tallow": 10, "guts": 10 },
       "time": 5
@@ -122,7 +122,7 @@
     {
       "id": "pork",
       "name": "Pork",
-      "produced_in": [ "slaughterhouse" ],
+      "produced_in": [ "butcher_house", "slaughterhouse" ],
       "resources": { "live_pigs": 20 },
       "result": { "pork": 120, "hide": 20, "tallow": 10, "guts": 10 },
       "time": 5
@@ -130,7 +130,7 @@
     {
       "id": "venison",
       "name": "Venison",
-      "produced_in": [ "slaughterhouse" ],
+      "produced_in": [ "butcher_house", "slaughterhouse" ],
       "resources": { "live_deer": 20 },
       "result": { "venison": 120, "hide": 20, "tallow": 10, "guts": 10 },
       "time": 5
@@ -138,7 +138,7 @@
     {
       "id": "camel_meat",
       "name": "Camel Meat",
-      "produced_in": [ "slaughterhouse" ],
+      "produced_in": [ "butcher_house", "slaughterhouse" ],
       "resources": { "live_camel": 20 },
       "result": { "camel_meat": 120, "hide": 20, "tallow": 10, "guts": 10 },
       "time": 5
@@ -146,7 +146,7 @@
     {
       "id": "llama_meat",
       "name": "Llama Meat",
-      "produced_in": [ "slaughterhouse" ],
+      "produced_in": [ "butcher_house", "slaughterhouse" ],
       "resources": { "live_llama": 20 },
       "result": { "llama_meat": 120, "tallow": 10, "guts": 10 },
       "time": 5
@@ -154,7 +154,7 @@
     {
       "id": "alpaca_meat",
       "name": "Alpaca Meat",
-      "produced_in": [ "slaughterhouse" ],
+      "produced_in": [ "butcher_house", "slaughterhouse" ],
       "resources": { "live_alpaca": 20 },
       "result": { "alpaca_meat": 120, "tallow": 10, "guts": 10 },
       "time": 5
@@ -162,7 +162,7 @@
     {
       "id": "chicken_meat",
       "name": "Chicken",
-      "produced_in": [ "slaughterhouse" ],
+      "produced_in": [ "butcher_house", "slaughterhouse" ],
       "resources": { "live_chicken": 20 },
       "result": { "chicken_meat": 120 },
       "time": 5
@@ -170,7 +170,7 @@
     {
       "id": "turkey_meat",
       "name": "Turkey",
-      "produced_in": [ "slaughterhouse" ],
+      "produced_in": [ "butcher_house", "slaughterhouse" ],
       "resources": { "live_turkey": 20 },
       "result": { "turkey_meat": 120 },
       "time": 5
@@ -178,7 +178,7 @@
     {
       "id": "duck_meat",
       "name": "Duck",
-      "produced_in": [ "slaughterhouse" ],
+      "produced_in": [ "butcher_house", "slaughterhouse" ],
       "resources": { "live_duck": 20 },
       "result": { "duck_meat": 120 },
       "time": 5
@@ -186,7 +186,7 @@
     {
       "id": "goose_meat",
       "name": "Goose",
-      "produced_in": [ "slaughterhouse" ],
+      "produced_in": [ "butcher_house", "slaughterhouse" ],
       "resources": { "live_goose": 20 },
       "result": { "goose_meat": 120 },
       "time": 5
@@ -194,7 +194,7 @@
     {
       "id": "guineafowl_meat",
       "name": "Guineafowl",
-      "produced_in": [ "slaughterhouse" ],
+      "produced_in": [ "butcher_house", "slaughterhouse" ],
       "resources": { "live_guineafowl": 20 },
       "result": { "guineafowl_meat": 120 },
       "time": 5
@@ -202,7 +202,7 @@
     {
       "id": "ostrich_meat",
       "name": "Ostrich Meat",
-      "produced_in": [ "slaughterhouse" ],
+      "produced_in": [ "butcher_house", "slaughterhouse" ],
       "resources": { "live_ostrich": 20 },
       "result": { "ostrich_meat": 120, "hide": 20 },
       "time": 5
@@ -210,7 +210,7 @@
     {
       "id": "rabbit_meat",
       "name": "Rabbit Meat",
-      "produced_in": [ "slaughterhouse" ],
+      "produced_in": [ "butcher_house", "slaughterhouse" ],
       "resources": { "live_rabbit": 20 },
       "result": { "rabbit_meat": 120, "hide": 10 },
       "time": 5
@@ -218,7 +218,7 @@
     {
       "id": "pigeon_meat",
       "name": "Pigeon",
-      "produced_in": [ "slaughterhouse" ],
+      "produced_in": [ "butcher_house", "slaughterhouse" ],
       "resources": { "live_pigeon": 20 },
       "result": { "pigeon_meat": 120 },
       "time": 5

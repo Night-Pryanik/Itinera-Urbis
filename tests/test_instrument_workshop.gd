@@ -1,12 +1,12 @@
-# Headless regression test for the musical instrument workshop and its instruments:
-#   godot --headless --path . --script res://tests/test_instrument_workshop.gd
+# Headless regression test for the instrument maker's house and its instruments:
+#   godot --headless --path . --script res://tests/test_instrument_maker_house.gd
 #
 # Checks:
-#   1. The workshop opens with Patronage of the Arts and is staffed by the instrument maker.
+#   1. The house opens with Patronage of the Arts and is staffed by the instrument maker.
 #   2. The mammals of the herd give guts at the slaughterhouse; the birds give none.
 #   3. Three recipes make the same string instruments: gut strings from the start, silk
 #      strings after Sericulture and metal strings of any drawn metal after Wire Drawing.
-#   4. Every recipe completes a cycle in the workshop from its own string material.
+#   4. Every recipe completes a cycle in the house from its own string material.
 #   5. Four recipes make the same wind instruments: wood from the start, bamboo or papyrus
 #      reed after Plantations, fired clay or kaolin after Pottery and sheet metal after
 #      Metallurgy.
@@ -17,7 +17,8 @@
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
-const BUILDING_ID := "instrument_workshop"
+const BUILDING_ID := "instrument_maker_house"
+const WORKSHOP_ID := "instrument_workshop"
 const PRODUCT_ID := "string_instruments"
 const WIND_ID := "wind_instruments"
 const HARD_METALS := ["copper", "bronze", "brass", "iron", "steel"]
@@ -46,20 +47,32 @@ func _run() -> void:
     _test_consumption(gd)
 
     WATCHDOG.report_skipped()
-    print("INSTRUMENT WORKSHOP TEST FAILED" if _failed else "INSTRUMENT WORKSHOP TEST OK")
+    print("INSTRUMENT MAKER'S HOUSE TEST FAILED" if _failed else "INSTRUMENT MAKER'S HOUSE TEST OK")
     quit(1 if _failed else 0)
 
 func _test_building(gd: Node) -> void:
     var building: Dictionary = gd.get_building_data(BUILDING_ID)
-    _check(not building.is_empty(), "the instrument workshop exists")
+    _check(not building.is_empty(), "the instrument maker's house exists")
     _check(str(building.get("unlock_tech", "")) == "art_patronage",
-        "the instrument workshop opens with Patronage of the Arts")
+        "the instrument maker's house opens with Patronage of the Arts")
     _check(str(building.get("profession", "")) == "instrument_maker",
-        "the instrument maker works in the workshop")
+        "the instrument maker works in the house")
     _check(not gd.get_profession("instrument_maker").is_empty(), "the instrument maker profession exists")
-    _check(building.get("default_recipes", []).has(PRODUCT_ID), "the workshop starts on gut-strung instruments")
+    _check(building.get("default_recipes", []).has(PRODUCT_ID), "the house starts on gut-strung instruments")
     var icons = root.get_node("IconRegistry")
-    _check(icons.get_texture(str(building.get("icon", ""))) != null, "the instrument workshop icon loads")
+    _check(icons.get_texture(str(building.get("icon", ""))) != null, "the instrument maker's house icon loads")
+    _check(str(building.get("upgrades_into", "")) == WORKSHOP_ID,
+        "the house upgrades into the instrument workshop")
+    var workshop: Dictionary = gd.get_building_data(WORKSHOP_ID)
+    _check(not workshop.is_empty(), "the instrument workshop exists")
+    _check(str(workshop.get("unlock_tech", "")) == "guilds",
+        "the instrument workshop opens with Guilds")
+    _check(str(workshop.get("profession", "")) == "instrument_maker",
+        "the instrument maker works in the workshop")
+    _check(float(workshop.get("production_slots", 0)) == 2.0,
+        "the workshop has two production slots")
+    _check(icons.get_texture(str(workshop.get("icon", ""))) != null,
+        "the instrument workshop icon loads")
 
     var product: Dictionary = gd.products.get(PRODUCT_ID, {})
     _check(not product.is_empty(), "the string instruments are a product")
@@ -91,8 +104,8 @@ func _test_recipes(gd: Node, city: Node) -> void:
     for recipe in gd.crafts:
         if int(recipe.get("result", {}).get(PRODUCT_ID, 0)) > 0:
             count += 1
-            _check(recipe.get("produced_in", []) == [BUILDING_ID],
-                "the string instruments are made only in the workshop: " + str(recipe.get("id", "")))
+            _check(recipe.get("produced_in", []) == [BUILDING_ID, WORKSHOP_ID],
+                "the string instruments are made only in the house and the workshop: " + str(recipe.get("id", "")))
     _check(count == 3, "three recipes make string instruments (got %d)" % count)
 
     for recipe_id in expected:
@@ -128,8 +141,8 @@ func _test_wind_recipes(gd: Node, city: Node) -> void:
     for recipe in gd.crafts:
         if int(recipe.get("result", {}).get(WIND_ID, 0)) > 0:
             count += 1
-            _check(recipe.get("produced_in", []) == [BUILDING_ID],
-                "the wind instruments are made only in the workshop: " + str(recipe.get("id", "")))
+            _check(recipe.get("produced_in", []) == [BUILDING_ID, WORKSHOP_ID],
+                "the wind instruments are made only in the house and the workshop: " + str(recipe.get("id", "")))
     _check(count == 4, "four recipes make wind instruments (got %d)" % count)
 
     for recipe_id in expected:
@@ -171,8 +184,8 @@ func _test_percussion_recipes(gd: Node, city: Node) -> void:
     for recipe in gd.crafts:
         if int(recipe.get("result", {}).get(PERCUSSION_ID, 0)) > 0:
             count += 1
-            _check(recipe.get("produced_in", []) == [BUILDING_ID],
-                "the percussion instruments are made only in the workshop: " + str(recipe.get("id", "")))
+            _check(recipe.get("produced_in", []) == [BUILDING_ID, WORKSHOP_ID],
+                "the percussion instruments are made only in the house and the workshop: " + str(recipe.get("id", "")))
     _check(count == 3, "three recipes make percussion instruments (got %d)" % count)
 
     for recipe_id in expected:

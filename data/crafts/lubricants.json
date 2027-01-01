@@ -22,7 +22,7 @@
     {
       "id": "tallow_lubricant",
       "name": "Tallow Grease",
-      "produced_in": [ "chandler_house", "soap_maker_house", "soap_workshop" ],
+      "produced_in": [ "chandler_house", "candle_workshop", "soap_maker_house", "soap_workshop" ],
       "resources": { "tallow": 20 },
       "result": { "tallow_lubricant": 10 },
       "time": 5.0,

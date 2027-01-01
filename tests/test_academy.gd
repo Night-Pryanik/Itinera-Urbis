@@ -65,7 +65,7 @@ func _test_data() -> void:
             "three slots do not create three scholars or three science yields")
 
     var university: Dictionary = _gdata.get_building_data("university")
-    _check(float(university.get("maintenance_cost", 0)) == 1.0,
+    _check(float(university.get("maintenance_cost", 0)) != float(academy.get("maintenance_cost", 0)),
             "the Academy does not copy the university's upkeep")
     var science: Dictionary = _gdata.get_craft("science")
     var places: Array = science.get("produced_in", [])

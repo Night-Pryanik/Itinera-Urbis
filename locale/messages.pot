@@ -4358,6 +4358,10 @@ msgid "A garden of medicinal plants. A [ref:professions:gardener|gardener] tends
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "A house where string, wind and percussion instruments are built for the city's musicians."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "A large metalworking works where water-driven hammers, rollers and finishing benches work under one roof."
 msgstr ""
 
@@ -4430,10 +4434,6 @@ msgid "A workshop where artists paint pictures and carve sculptures for the city
 msgstr ""
 
 msgctxt "buildings.description"
-msgid "A workshop where string, wind and percussion instruments are built for the city's musicians."
-msgstr ""
-
-msgctxt "buildings.description"
 msgid "An alembic stills fragrant waters and oils, while benches and vats blend perfumes and incense at a larger scale."
 msgstr ""
 
@@ -4443,6 +4443,10 @@ msgstr ""
 
 msgctxt "buildings.description"
 msgid "Bakes bread from flour, the staple of the city diet."
+msgstr ""
+
+msgctxt "buildings.description"
+msgid "Bakes bread in a small yard oven: the staple of the city diet."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -4463,6 +4467,10 @@ msgstr ""
 
 msgctxt "buildings.description"
 msgid "Boils oil or tallow with lye and salts the batch out into hard, dry soap."
+msgstr ""
+
+msgctxt "buildings.description"
+msgid "Boils sugar by the copper, seasons chocolate and turns out sweets and branded goods in batches under the guild seal."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -4495,6 +4503,10 @@ msgstr ""
 
 msgctxt "buildings.description"
 msgid "Dips rendered tallow and moulds beeswax into candles for households, mines and workshops."
+msgstr ""
+
+msgctxt "buildings.description"
+msgid "Dips rows of wicks over the vats and moulds wax candles by the hundred under the guild seal."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -4531,6 +4543,10 @@ msgstr ""
 
 msgctxt "buildings.description"
 msgid "Horizontal foot-treadle looms weave different batches in parallel."
+msgstr ""
+
+msgctxt "buildings.description"
+msgid "Kills and divides livestock in a small yard house: meat, hides and bones."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -4611,6 +4627,10 @@ msgstr ""
 
 msgctxt "buildings.description"
 msgid "Saws timber into planks for construction and crafts; any citizen can raise it."
+msgstr ""
+
+msgctxt "buildings.description"
+msgid "Several benches build string, wind and percussion instruments in parallel under guild masters."
 msgstr ""
 
 msgctxt "buildings.description"
@@ -4750,6 +4770,18 @@ msgid "A hide left untreated soon decays; tanning with bark or other plant matte
 msgstr ""
 
 msgctxt "buildings.flavor"
+msgid "A house chandler dips one wick at a time for the street; the chartered workshop hangs whole frames of wicks over clarified tallow and beeswax, draws them again and again until the taper takes its weight, and casts the finer sorts in moulds. Several vats run side by side, so candles are made by the dozen for ships, mines and altars instead of by the household."
+msgstr ""
+
+msgctxt "buildings.flavor"
+msgid "A house confectioner works one hearth for the street; the chartered workshop keeps several copper pans at the boil, tempering chocolate and casting sugarwork side by side, while the master's seal goes on the branded sweets and chocolate that carry the town's name. Batch after batch passes inspection before it leaves."
+msgstr ""
+
+msgctxt "buildings.flavor"
+msgid "A house maker builds one instrument at a time for the odeon; the chartered workshop sets string benches, wind bores and drum shops side by side, each master keeping his own pace while gut, silk and metal strings, reed and clay pipes and skins are fitted to their bodies. Several instruments run in hand at once, so the workshop answers a whole order in one season instead of one instrument after another."
+msgstr ""
+
+msgctxt "buildings.flavor"
 msgid "A kiln that holds a steady, fierce fire turns a household craft into a workshop trade. Such kilns were built in East Asia and West Asia, where potters learned to read the flame and mix mineral glazes; better draught and a charge that does not spoil let one potter fire far more ware in a day."
 msgstr ""
 
@@ -4798,7 +4830,7 @@ msgid "A soap works runs the same boiling vats as the house, but it adds the sal
 msgstr ""
 
 msgctxt "buildings.flavor"
-msgid "A string instrument is a wooden sound box with strings stretched over it, and every tradition strung it with what it had: twisted gut for the lutes and harps of the Near East and the Mediterranean, silk for the zithers of China and Japan, drawn metal wire for later citterns and zithers. Wind instruments are older still: flutes of wood, reed and bamboo, ocarinas and whistles of fired clay, horns and trumpets of hammered metal. Percussion is the oldest of all: wooden clappers and slit drums, drums with a leather head, bronze gongs and cymbals. The workshop makes all three kinds for the musicians of the odeon."
+msgid "A string instrument is a wooden sound box with strings stretched over it, and every tradition strung it with what it had: twisted gut for the lutes and harps of the Near East and the Mediterranean, silk for the zithers of China and Japan, drawn metal wire for later citterns and zithers. Wind instruments are older still: flutes of wood, reed and bamboo, ocarinas and whistles of fired clay, horns and trumpets of hammered metal. Percussion is the oldest of all: wooden clappers and slit drums, drums with a leather head, bronze gongs and cymbals. The house makes all three kinds for the musicians of the odeon."
 msgstr ""
 
 msgctxt "buildings.flavor"
@@ -4878,6 +4910,10 @@ msgid "Bread needs only flour, water and fire, yet keeping a steady oven hot is 
 msgstr ""
 
 msgctxt "buildings.flavor"
+msgid "Bread needs only flour, water and fire, yet keeping even a small oven hot is work in itself. The yard baker tends one hearth for the household and the street; under the guild charter the bakers gather into the bakery, where several ovens and journeymen work under one inspected roof."
+msgstr ""
+
+msgctxt "buildings.flavor"
 msgid "Butchery is as old as domestication: once animals are kept for milk or wool, their meat, hide and bones must eventually be processed. A slaughterhouse gathers that work in one place so that nothing of the animal is wasted. It links the pasture to the tanner, the soap maker and the kitchen."
 msgstr ""
 
@@ -4923,6 +4959,10 @@ msgstr ""
 
 msgctxt "buildings.flavor"
 msgid "Grinding grain between stones needs no engine, only a heavy upper stone and a hand to turn it. Hand mills appear wherever people cultivate grain, from the river valleys of South Asia to the highlands of the Americas, and remained in use long after larger mills existed. The small mill lets a household do without the workshop down the road."
+msgstr ""
+
+msgctxt "buildings.flavor"
+msgid "Household butchery is the oldest stage of the craft: an animal is killed and divided in the yard, and nothing is wasted — fat to the chandler, hide to the tanner, guts to the string maker. When the tanner's pits demand hides by the stack, the yard house gives way to the slaughterhouse."
 msgstr ""
 
 msgctxt "buildings.flavor"
@@ -5094,6 +5134,10 @@ msgid "Art Workshop"
 msgstr ""
 
 msgctxt "buildings.name"
+msgid "Baker's House"
+msgstr ""
+
+msgctxt "buildings.name"
 msgid "Bakery"
 msgstr ""
 
@@ -5130,6 +5174,10 @@ msgid "Builder's Yard"
 msgstr ""
 
 msgctxt "buildings.name"
+msgid "Butcher's House"
+msgstr ""
+
+msgctxt "buildings.name"
 msgid "Carpenter's House"
 msgstr ""
 
@@ -5139,6 +5187,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Chandler's House"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Chandler's Workshop"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -5159,6 +5211,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Confectioner's House"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Confectioner's Workshop"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -5242,6 +5298,14 @@ msgid "Infirmary"
 msgstr ""
 
 msgctxt "buildings.name"
+msgid "Instrument Maker's House"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Instrument Maker's Workshop"
+msgstr ""
+
+msgctxt "buildings.name"
 msgid "Jeweler's House"
 msgstr ""
 
@@ -5263,10 +5327,6 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Mint"
-msgstr ""
-
-msgctxt "buildings.name"
-msgid "Musical Instrument Workshop"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -9768,7 +9828,7 @@ msgid "The healer tends the sick at the [ref:buildings:healer_house|herbalist's 
 msgstr ""
 
 msgctxt "professions.description"
-msgid "The instrument maker builds the instruments. It is a craft of families rather than of a single instrument: the stringed instruments, whose bodies are hollowed and bowed and strung; the wind instruments, bored from wood, cane or reed or blown from metal; and the percussion instruments, the drum, the gong and the bell, whose sound comes from a stretched skin, a plate of metal or a hollow shell. Every part of the world has its own instruments, and they are not variants of one another. There are harps in Mesopotamia and Egypt, lutes in Persia and North Africa, zithers and plucked boards in China and in the East Asian courts, flutes and reed pipes in India and in the Andes, panpipes and rattles throughout the Americas, and the gongs, the chimes and the bowed lutes of East Asia, whose traditions of tuning and of construction are their own.\n\nThe making of an instrument is a slow and exact business, and it has always been split among several hands. The body is carved from a block of wood that must not split, or bent from staves of maple or plane tree, or turned from a piece of calabash; the soundboard is thinned from the inside by scraping until it is thin enough to move and thick enough to resist; the neck is set into the body at an angle that decides the tension of the strings; the strings are gut, or silk, or the metal wire of the later workshops; and the sound is judged by the ear, for the maker has no instrument to measure it with. The materials were precious and few — the ivory and the tortoiseshell of the courts, the rosewood and the mahogany of the workshops, the parchment of the drums — and a good instrument was an heirloom, played by one family for a century.\n\nIn the city the instrument maker works in the [ref:buildings:instrument_workshop|musical instrument workshop], where the [ref:products:wood|wood] of the [ref:buildings:carpenter_workshop|carpenter's workshop], the [ref:products:guts|gut] and the [ref:products:silk|silk] for the strings, the [ref:products:leather|leather] for the drums and the [ref:products:brass|brass] for the horns are worked into the [ref:products:string_instruments|string instruments], the [ref:products:wind_instruments|wind instruments] and the [ref:products:percussion_instruments|percussion instruments] of the [ref:buildings:odeon|odeon]."
+msgid "The instrument maker builds the instruments. It is a craft of families rather than of a single instrument: the stringed instruments, whose bodies are hollowed and bowed and strung; the wind instruments, bored from wood, cane or reed or blown from metal; and the percussion instruments, the drum, the gong and the bell, whose sound comes from a stretched skin, a plate of metal or a hollow shell. Every part of the world has its own instruments, and they are not variants of one another. There are harps in Mesopotamia and Egypt, lutes in Persia and North Africa, zithers and plucked boards in China and in the East Asian courts, flutes and reed pipes in India and in the Andes, panpipes and rattles throughout the Americas, and the gongs, the chimes and the bowed lutes of East Asia, whose traditions of tuning and of construction are their own.\n\nThe making of an instrument is a slow and exact business, and it has always been split among several hands. The body is carved from a block of wood that must not split, or bent from staves of maple or plane tree, or turned from a piece of calabash; the soundboard is thinned from the inside by scraping until it is thin enough to move and thick enough to resist; the neck is set into the body at an angle that decides the tension of the strings; the strings are gut, or silk, or the metal wire of the later workshops; and the sound is judged by the ear, for the maker has no instrument to measure it with. The materials were precious and few — the ivory and the tortoiseshell of the courts, the rosewood and the mahogany of the workshops, the parchment of the drums — and a good instrument was an heirloom, played by one family for a century.\n\nIn the city the instrument maker works in the [ref:buildings:instrument_maker_house|instrument maker's house], where the [ref:products:wood|wood] of the [ref:buildings:carpenter_workshop|carpenter's workshop], the [ref:products:guts|gut] and the [ref:products:silk|silk] for the strings, the [ref:products:leather|leather] for the drums and the [ref:products:brass|brass] for the horns are worked into the [ref:products:string_instruments|string instruments], the [ref:products:wind_instruments|wind instruments] and the [ref:products:percussion_instruments|percussion instruments] of the [ref:buildings:odeon|odeon]."
 msgstr ""
 
 msgctxt "professions.description"
@@ -9792,7 +9852,7 @@ msgid "The mint worker makes the small pieces of metal that a town uses as money
 msgstr ""
 
 msgctxt "professions.description"
-msgid "The musician plays music for others. The instruments are as old as the craft and as widely spread: a flute of bone or reed, a drum of skin and clay, a string of gut or hair or silk, a pipe of cane or metal, a horn of horn or brass. Every society that had a voice and an ear made music of some kind, and the instruments grew out of what the country gave — the reed of the marsh, the hide of the herd, the wood of the tree, the clay of the river bank, the shell and the ivory that came to the coast with the trade.\n\nThe player's part came later and grew more slowly. The earliest music was sung and played for the dance, for the rite and for the work, and it was carried by the voice and the memory of the people who made it. The professional musician appeared with the court, the temple and the town, with the guild of the minstrels and the band of the city watch, and with the writing of the notes that let one player learn another's music without hearing it. Instruments were multiplied and refined in the same centuries: the reed pipe and the horn and the harp of the ancient world, the long-necked lute of Persia, the zither and the sheng of China, the pipe and tabor and the viol of the European towns, and in the eighteenth century the keyboard and the orchestra, which made the concert a form of its own. A concert hall is a late idea, and the roofed hall that the ancient Greeks built for hearing is its ancestor.\n\nIn the city the musician plays in the [ref:buildings:odeon|odeon], the roofed hall that carries the sound of the playing to the whole town at once. The instruments themselves are made by the [ref:professions:instrument_maker|instrument maker] in the [ref:buildings:instrument_workshop|musical instrument workshop], and the [ref:products:string_instruments|string instruments], the [ref:products:wind_instruments|wind instruments] and the [ref:products:percussion_instruments|percussion instruments] are what the player is called for."
+msgid "The musician plays music for others. The instruments are as old as the craft and as widely spread: a flute of bone or reed, a drum of skin and clay, a string of gut or hair or silk, a pipe of cane or metal, a horn of horn or brass. Every society that had a voice and an ear made music of some kind, and the instruments grew out of what the country gave — the reed of the marsh, the hide of the herd, the wood of the tree, the clay of the river bank, the shell and the ivory that came to the coast with the trade.\n\nThe player's part came later and grew more slowly. The earliest music was sung and played for the dance, for the rite and for the work, and it was carried by the voice and the memory of the people who made it. The professional musician appeared with the court, the temple and the town, with the guild of the minstrels and the band of the city watch, and with the writing of the notes that let one player learn another's music without hearing it. Instruments were multiplied and refined in the same centuries: the reed pipe and the horn and the harp of the ancient world, the long-necked lute of Persia, the zither and the sheng of China, the pipe and tabor and the viol of the European towns, and in the eighteenth century the keyboard and the orchestra, which made the concert a form of its own. A concert hall is a late idea, and the roofed hall that the ancient Greeks built for hearing is its ancestor.\n\nIn the city the musician plays in the [ref:buildings:odeon|odeon], the roofed hall that carries the sound of the playing to the whole town at once. The instruments themselves are made by the [ref:professions:instrument_maker|instrument maker] in the [ref:buildings:instrument_maker_house|instrument maker's house], and the [ref:products:string_instruments|string instruments], the [ref:products:wind_instruments|wind instruments] and the [ref:products:percussion_instruments|percussion instruments] are what the player is called for."
 msgstr ""
 
 msgctxt "professions.description"
@@ -10636,7 +10696,7 @@ msgid "A pearl is a gem grown inside the shell of an oyster or a mussel. The ani
 msgstr ""
 
 msgctxt "resources.description"
-msgid "A percussion instrument is struck rather than blown or plucked, and the workshop divides them by what is struck and what it is made of. From [ref:products:planks|planks] alone come the clappers, the wood blocks and the slit drums, in which a hollowed log is cut with a narrow opening that speaks when it is beaten. With the addition of [ref:products:leather|leather] stretched and laced over a wooden shell come the drums and the tambourines, the skin dampened and pulled tight so that it speaks at a touch. From metal come the gongs, the cymbals and the bells, cast in [ref:products:bronze|bronze] and [ref:products:brass|brass] and hammered in [ref:products:copper|copper], [ref:products:iron|iron] and [ref:products:steel|steel], with [ref:products:cast_iron|cast iron] for the great bells. The wood speaks in a click, the skin in a rolling beat, the metal in a ring that goes on long after the stroke.\n\nThe struck instrument is the oldest of the three families and the most widely owned. The frame drum travelled through the Near East and North Africa, where the daf and the bendir are still played with the flat of the hand, and it reached Europe as the bodhrán of Ireland. The tambourine kept its place in the medieval tavern and in the folk dance of the Mediterranean. The gong belongs to the East and to Southeast Asia above all: the bronze gongs of the Javanese and Balinese gamelan, the great Chinese drum of bronze sounded in the temple courtyards, the small hand gongs of the Vietnamese court. The cymbal came out of the Turkish military band and reached Europe with it, and the sistrum of ancient Egypt was shaken rather than struck. The slit drum of West Africa and the block of the temple yard are of the same age as the pottery they were played with, and the bell, once the casting was good enough, hung in the tower and told the hours of the town.\n\nIn the town the instruments are made in the [ref:buildings:instrument_workshop|instrument workshop] by the [ref:professions:instrument_maker|instrument maker], who hollows the drum shells, stretches the skins over them and tunes the pair, then casts or hammers the metal plates and hangs them to sound. The wood is sawn in the carpenter's shop, the leather is dressed at the tanner's, the metal is brought from the [ref:buildings:smelter|smelter] as ingot. A [ref:professions:musician|musician] of the [ref:buildings:odeon|odeon] needs all three families for the same concert, because the beat carries a tune that the strings and the pipes cannot carry alone."
+msgid "A percussion instrument is struck rather than blown or plucked, and the workshop divides them by what is struck and what it is made of. From [ref:products:planks|planks] alone come the clappers, the wood blocks and the slit drums, in which a hollowed log is cut with a narrow opening that speaks when it is beaten. With the addition of [ref:products:leather|leather] stretched and laced over a wooden shell come the drums and the tambourines, the skin dampened and pulled tight so that it speaks at a touch. From metal come the gongs, the cymbals and the bells, cast in [ref:products:bronze|bronze] and [ref:products:brass|brass] and hammered in [ref:products:copper|copper], [ref:products:iron|iron] and [ref:products:steel|steel], with [ref:products:cast_iron|cast iron] for the great bells. The wood speaks in a click, the skin in a rolling beat, the metal in a ring that goes on long after the stroke.\n\nThe struck instrument is the oldest of the three families and the most widely owned. The frame drum travelled through the Near East and North Africa, where the daf and the bendir are still played with the flat of the hand, and it reached Europe as the bodhrán of Ireland. The tambourine kept its place in the medieval tavern and in the folk dance of the Mediterranean. The gong belongs to the East and to Southeast Asia above all: the bronze gongs of the Javanese and Balinese gamelan, the great Chinese drum of bronze sounded in the temple courtyards, the small hand gongs of the Vietnamese court. The cymbal came out of the Turkish military band and reached Europe with it, and the sistrum of ancient Egypt was shaken rather than struck. The slit drum of West Africa and the block of the temple yard are of the same age as the pottery they were played with, and the bell, once the casting was good enough, hung in the tower and told the hours of the town.\n\nIn the town the instruments are made in the [ref:buildings:instrument_maker_house|instrument maker's house] by the [ref:professions:instrument_maker|instrument maker], who hollows the drum shells, stretches the skins over them and tunes the pair, then casts or hammers the metal plates and hangs them to sound. The wood is sawn in the carpenter's shop, the leather is dressed at the tanner's, the metal is brought from the [ref:buildings:smelter|smelter] as ingot. A [ref:professions:musician|musician] of the [ref:buildings:odeon|odeon] needs all three families for the same concert, because the beat carries a tune that the strings and the pipes cannot carry alone."
 msgstr ""
 
 msgctxt "resources.description"
@@ -10708,7 +10768,7 @@ msgid "A spring of naturally mineral water, bottled at the source."
 msgstr ""
 
 msgctxt "resources.description"
-msgid "A string instrument is a sound box and a set of strings. The box is hollowed from timber and ribbed inside so that it speaks, and the strings stretched across it decide the voice of the instrument. The workshop builds lutes and zithers, harps and fiddles, and it builds them from the same [ref:products:planks|planks] in three different stringings. The gut strings are twisted from the cleaned intestines of the herd; the silk strings are finer and brighter, drawn from the cocoon of the silkworm; the metal strings are wire, pulled through a die until the line is even, and they hold their pitch longer than either of the others. The body is much the same in all three; the string is what the city must trade for.\n\nThe chordophone is among the oldest of the instrument families, and no single people invented it. The lute form travelled widely: the oud of the Arab world, the barbat of Persia, the pipa of China, the veena and the tanpura of India, the biwa and the koto of Japan. The zither, whose strings run over a flat soundboard instead of along a neck, belongs to the same many-named world — the guzheng of China, the santur of Persia, the psaltery of the northern towns. The harp is older still and belongs to Mesopotamia and to Egypt; it survived in the West in the Irish and the Welsh harps, and in the kora of the West African courts. The fiddle came late, the rebec and the vielle of the medieval players giving way to the bowed family that grew out of them. The string itself changed with the trade: gut for the earliest lutes, silk where the silk road ran, drawn wire once the drawing plate was understood.\n\nIn the town the instruments are made in the [ref:buildings:instrument_workshop|instrument workshop] by the [ref:professions:instrument_maker|instrument maker], who carves the body, fits the neck and strings the instrument to the scale he wants. The gut comes out of the [ref:buildings:slaughterhouse|slaughterhouse] as [ref:products:guts|guts], the silk from the [ref:buildings:silk_maker_house|silkmaker's house], the wire from the forge that draws it. The customer is the [ref:professions:musician|musician] of the [ref:buildings:odeon|odeon]: strings wear out, sound boxes crack, and a concert needs instruments that are ready when the hall fills."
+msgid "A string instrument is a sound box and a set of strings. The box is hollowed from timber and ribbed inside so that it speaks, and the strings stretched across it decide the voice of the instrument. The workshop builds lutes and zithers, harps and fiddles, and it builds them from the same [ref:products:planks|planks] in three different stringings. The gut strings are twisted from the cleaned intestines of the herd; the silk strings are finer and brighter, drawn from the cocoon of the silkworm; the metal strings are wire, pulled through a die until the line is even, and they hold their pitch longer than either of the others. The body is much the same in all three; the string is what the city must trade for.\n\nThe chordophone is among the oldest of the instrument families, and no single people invented it. The lute form travelled widely: the oud of the Arab world, the barbat of Persia, the pipa of China, the veena and the tanpura of India, the biwa and the koto of Japan. The zither, whose strings run over a flat soundboard instead of along a neck, belongs to the same many-named world — the guzheng of China, the santur of Persia, the psaltery of the northern towns. The harp is older still and belongs to Mesopotamia and to Egypt; it survived in the West in the Irish and the Welsh harps, and in the kora of the West African courts. The fiddle came late, the rebec and the vielle of the medieval players giving way to the bowed family that grew out of them. The string itself changed with the trade: gut for the earliest lutes, silk where the silk road ran, drawn wire once the drawing plate was understood.\n\nIn the town the instruments are made in the [ref:buildings:instrument_maker_house|instrument maker's house] by the [ref:professions:instrument_maker|instrument maker], who carves the body, fits the neck and strings the instrument to the scale he wants. The gut comes out of the [ref:buildings:slaughterhouse|slaughterhouse] as [ref:products:guts|guts], the silk from the [ref:buildings:silk_maker_house|silkmaker's house], the wire from the forge that draws it. The customer is the [ref:professions:musician|musician] of the [ref:buildings:odeon|odeon]: strings wear out, sound boxes crack, and a concert needs instruments that are ready when the hall fills."
 msgstr ""
 
 msgctxt "resources.description"
@@ -10748,7 +10808,7 @@ msgid "A wild ox of the tropics, domesticated for milk and beef."
 msgstr ""
 
 msgctxt "resources.description"
-msgid "A wind instrument is a column of air that the player sets in motion. Some are tubes, some are vessels, and the difference lies in how the air is started and how it is shaped. The workshop makes them in four materials. From [ref:products:planks|planks] it bores the flutes and shawms, cutting a finger hole into a wooden tube and stopping the bore to a measured width. From the hollow stems of [ref:products:bamboo|bamboo] and [ref:products:papyrus_plant|papyrus] it cuts the reed pipes, which need little shaping and speak at once when the reed is bound on. From the [ref:products:clay|clay] and the [ref:products:kaolin|kaolin] of the potter it models the ocarinas and the whistles, which are hollowed, dried and fired and never need a bore cut at all. From hammered sheet metal it raises the horns and the trumpets, which must be bent, chased and soldered. The reed and the clay ask least of the maker; a metal horn asks most.\n\nWind instruments are the oldest family of all, and the reed pipe is the first of them. The double pipes of Mesopotamia and of Egypt, the reed pipes of the ancient Near East and the aulos of the Greeks all belong to a long line of instruments in which the player's breath drives a beating reed. The panpipes of the Andes, where the siku and the zampoña are bound of graduated tubes, and the nai of the Romanian hills are the same idea simplified. The flute came in many forms: the transverse flute and the recorder of the western towns, the dizi and the shakuhachi of the Far East, the quena of the Andes, the didgeridoo of the Australian north. The horn and the trumpet are the metal branch, from the alphorn of the Alps and the natural horn of the hunting field to the Roman tuba, the straight trumpet of the Renaissance and the sheng of China; the shofar of the Levant was cut from a ram's horn long before any metal was shaped for sound.\n\nIn the town the pipes are cut and bored in the [ref:buildings:instrument_workshop|instrument workshop] by the [ref:professions:instrument_maker|instrument maker], who tests every tube against his own ear and scrapes it down until it speaks. The clay comes from the potter's ground, the stems from the plantations and the wetlands, the sheet metal from the [ref:buildings:forge|forge]. The [ref:professions:musician|musician] of the [ref:buildings:odeon|odeon] buys them in the three families for the same reason: a concert wants the reed under the melody, the flute above it and the horn to fill the hall."
+msgid "A wind instrument is a column of air that the player sets in motion. Some are tubes, some are vessels, and the difference lies in how the air is started and how it is shaped. The workshop makes them in four materials. From [ref:products:planks|planks] it bores the flutes and shawms, cutting a finger hole into a wooden tube and stopping the bore to a measured width. From the hollow stems of [ref:products:bamboo|bamboo] and [ref:products:papyrus_plant|papyrus] it cuts the reed pipes, which need little shaping and speak at once when the reed is bound on. From the [ref:products:clay|clay] and the [ref:products:kaolin|kaolin] of the potter it models the ocarinas and the whistles, which are hollowed, dried and fired and never need a bore cut at all. From hammered sheet metal it raises the horns and the trumpets, which must be bent, chased and soldered. The reed and the clay ask least of the maker; a metal horn asks most.\n\nWind instruments are the oldest family of all, and the reed pipe is the first of them. The double pipes of Mesopotamia and of Egypt, the reed pipes of the ancient Near East and the aulos of the Greeks all belong to a long line of instruments in which the player's breath drives a beating reed. The panpipes of the Andes, where the siku and the zampoña are bound of graduated tubes, and the nai of the Romanian hills are the same idea simplified. The flute came in many forms: the transverse flute and the recorder of the western towns, the dizi and the shakuhachi of the Far East, the quena of the Andes, the didgeridoo of the Australian north. The horn and the trumpet are the metal branch, from the alphorn of the Alps and the natural horn of the hunting field to the Roman tuba, the straight trumpet of the Renaissance and the sheng of China; the shofar of the Levant was cut from a ram's horn long before any metal was shaped for sound.\n\nIn the town the pipes are cut and bored in the [ref:buildings:instrument_maker_house|instrument maker's house] by the [ref:professions:instrument_maker|instrument maker], who tests every tube against his own ear and scrapes it down until it speaks. The clay comes from the potter's ground, the stems from the plantations and the wetlands, the sheet metal from the [ref:buildings:forge|forge]. The [ref:professions:musician|musician] of the [ref:buildings:odeon|odeon] buys them in the three families for the same reason: a concert wants the reed under the melody, the flute above it and the horn to fill the hall."
 msgstr ""
 
 msgctxt "resources.description"
@@ -10832,7 +10892,7 @@ msgid "Arsenic ore is coloured like a warning. The commonest forms are orpiment,
 msgstr ""
 
 msgctxt "resources.description"
-msgid "Bamboo is a grass, and a giant one: some of the canes that rise from the rhizome of a single clump reach twenty or thirty metres in a season, hollow and jointed, with a hard outer sheath and a light woody wall. The cane is harvested green, cut in sections at the nodes, and split into slivers or peeled into ribbons for plaiting, matting and weaving; the young shoots are eaten, and the seeds of the flowering years are gathered as a food that is scarce, because the plant flowers rarely and dies after it.\n\nBamboo is Asian in its heart, and it has been used in China, in India, in the Malay world and in the islands of the Pacific for as long as there are records of any of them. In China it served for the bow, the arrow, the fishing rod, the flute and the writing brush, and the scholar's bamboo slips were the medium of a literature before paper. It was the building material of the south, light and quick to raise and resistant to damp. It travelled with the Buddhist missions across Asia, and in the seventeenth century the Jesuit missionaries described for Europe the groves of the Philippines and the uses the natives made of them.\n\nIn the town the bamboo grove is worked as a [ref:improvements:plantation|plantation]. The canes are cut and split for the [ref:buildings:furniture_maker_house|Furniture Maker's House], which makes [ref:products:furniture] of wood or bamboo; the [ref:buildings:charcoal_kiln|Charcoal Kiln] burns them into [ref:products:charcoal]; the [ref:buildings:instrument_workshop|Musical Instrument Workshop] bores the hollow tubes into the [ref:products:wind_instruments] of the reed flutes and panpipes; and the [ref:buildings:paper_workshop|paper workshop] and the [ref:buildings:paper_mill|paper mill] beat the fibre into [ref:products:paper]. A cane that reaches its full height in a single season is the quickest timber the town has."
+msgid "Bamboo is a grass, and a giant one: some of the canes that rise from the rhizome of a single clump reach twenty or thirty metres in a season, hollow and jointed, with a hard outer sheath and a light woody wall. The cane is harvested green, cut in sections at the nodes, and split into slivers or peeled into ribbons for plaiting, matting and weaving; the young shoots are eaten, and the seeds of the flowering years are gathered as a food that is scarce, because the plant flowers rarely and dies after it.\n\nBamboo is Asian in its heart, and it has been used in China, in India, in the Malay world and in the islands of the Pacific for as long as there are records of any of them. In China it served for the bow, the arrow, the fishing rod, the flute and the writing brush, and the scholar's bamboo slips were the medium of a literature before paper. It was the building material of the south, light and quick to raise and resistant to damp. It travelled with the Buddhist missions across Asia, and in the seventeenth century the Jesuit missionaries described for Europe the groves of the Philippines and the uses the natives made of them.\n\nIn the town the bamboo grove is worked as a [ref:improvements:plantation|plantation]. The canes are cut and split for the [ref:buildings:furniture_maker_house|Furniture Maker's House], which makes [ref:products:furniture] of wood or bamboo; the [ref:buildings:charcoal_kiln|Charcoal Kiln] burns them into [ref:products:charcoal]; the [ref:buildings:instrument_maker_house|Instrument Maker's House] bores the hollow tubes into the [ref:products:wind_instruments] of the reed flutes and panpipes; and the [ref:buildings:paper_workshop|paper workshop] and the [ref:buildings:paper_mill|paper mill] beat the fibre into [ref:products:paper]. A cane that reaches its full height in a single season is the quickest timber the town has."
 msgstr ""
 
 msgctxt "resources.description"
@@ -10876,7 +10936,7 @@ msgid "Brandy is the spirit of the wine: the wine of the grape is heated in the 
 msgstr ""
 
 msgctxt "resources.description"
-msgid "Brass is copper brightened by zinc, and it is made, not found. Zinc itself will not melt with copper in the open fire: it boils away long before the copper does, so the metal must either be let into the copper as a vapour in a closed vessel, or the two must be melted together as metal once the zinc has been won separately. The result is a yellow metal, harder than copper, that does not corrode the way copper does and takes a fine polish.\n\nThe alloy is old wherever copper and calamine were found together, and the cementation process, heating copper with the calamine in a sealed pot, was the ordinary way to make it through the medieval workshops of the Mediterranean and of the Islamic world, where the metal went into the vessels, the lamps and the fittings of the household. Later, when the zinc could be distilled out of the calamine as metal, the alloy was made cleaner and in greater quantity, and it spread into the instruments, the cases, the buttons and the money of the towns of the north. The colour of it was the reason it was prized: a metal that looked like gold and cost a fraction of it.\n\nIn the town the alloy is made in the [ref:buildings:smelter] by the [ref:professions:smelter|smelter worker], either by cementing [ref:products:copper] with the [ref:products:calamine_ore] or by melting it with [ref:products:zinc] won separately. The [ref:buildings:forge] and the [ref:buildings:smithing_workshop] beat it into the [ref:products:brass_tools], the [ref:buildings:jeweler_house] works it into [ref:products:brass_jewelry], the [ref:buildings:instrument_workshop] casts the [ref:products:brass_precision_instruments], and the [ref:buildings:watchmaker_house] uses it for the case of the [ref:products:watch]."
+msgid "Brass is copper brightened by zinc, and it is made, not found. Zinc itself will not melt with copper in the open fire: it boils away long before the copper does, so the metal must either be let into the copper as a vapour in a closed vessel, or the two must be melted together as metal once the zinc has been won separately. The result is a yellow metal, harder than copper, that does not corrode the way copper does and takes a fine polish.\n\nThe alloy is old wherever copper and calamine were found together, and the cementation process, heating copper with the calamine in a sealed pot, was the ordinary way to make it through the medieval workshops of the Mediterranean and of the Islamic world, where the metal went into the vessels, the lamps and the fittings of the household. Later, when the zinc could be distilled out of the calamine as metal, the alloy was made cleaner and in greater quantity, and it spread into the instruments, the cases, the buttons and the money of the towns of the north. The colour of it was the reason it was prized: a metal that looked like gold and cost a fraction of it.\n\nIn the town the alloy is made in the [ref:buildings:smelter] by the [ref:professions:smelter|smelter worker], either by cementing [ref:products:copper] with the [ref:products:calamine_ore] or by melting it with [ref:products:zinc] won separately. The [ref:buildings:forge] and the [ref:buildings:smithing_workshop] beat it into the [ref:products:brass_tools], the [ref:buildings:jeweler_house] works it into [ref:products:brass_jewelry], the [ref:buildings:instrument_maker_house] casts the [ref:products:brass_precision_instruments], and the [ref:buildings:watchmaker_house] uses it for the case of the [ref:products:watch]."
 msgstr ""
 
 msgctxt "resources.description"
@@ -10896,7 +10956,7 @@ msgid "Broad, flat glass cast onto a table and polished on both faces."
 msgstr ""
 
 msgctxt "resources.description"
-msgid "Bronze is not a metal of the ground but a metal made in the crucible: copper with tin in it, in the older proportions about nine parts of copper to one of tin, though antimony or arsenic could take the tin's place. The alloy is harder than either of its metals and far tougher than the copper alone, and it melts more easily, and it takes a polish that keeps the edge of the tool. Its colour is warmer and browner than the grey of iron, and the cast surface holds the finest detail of a mould.\n\nBronze named the third age of the world, and the metal earned the name: the axes, the spearheads and the ornaments of the third millennium before the common era are bronze far more often than copper, and the alloy spread with the trade of the metal that made it. It was carried across the seas of the Aegean and the Indus and the rivers of the Chinese south, and it was worked wherever there were furnaces hot enough to melt it. As the craft grew the alloy changed: the tin bronze of the first great ages gave way in part to the arsenical and antimony bronzes, and later to a metal that mixed all three at once.\n\nIn the town the alloy is melted in the [ref:buildings:smelter] by the [ref:professions:smelter|smelter worker], who joins [ref:products:copper] with [ref:products:tin], or with [ref:products:antimony] or [ref:products:arsenic] in its place. The [ref:buildings:forge] and the [ref:buildings:smithing_workshop] beat it into the [ref:products:bronze_tools] and the [ref:products:bronze_weapons], the [ref:buildings:jeweler_house] casts it into [ref:products:bronze_jewelry] and polishes the [ref:products:bronze_mirror], and the [ref:buildings:instrument_workshop] engraves the [ref:products:bronze_precision_instruments] that the musicians and the scholars use."
+msgid "Bronze is not a metal of the ground but a metal made in the crucible: copper with tin in it, in the older proportions about nine parts of copper to one of tin, though antimony or arsenic could take the tin's place. The alloy is harder than either of its metals and far tougher than the copper alone, and it melts more easily, and it takes a polish that keeps the edge of the tool. Its colour is warmer and browner than the grey of iron, and the cast surface holds the finest detail of a mould.\n\nBronze named the third age of the world, and the metal earned the name: the axes, the spearheads and the ornaments of the third millennium before the common era are bronze far more often than copper, and the alloy spread with the trade of the metal that made it. It was carried across the seas of the Aegean and the Indus and the rivers of the Chinese south, and it was worked wherever there were furnaces hot enough to melt it. As the craft grew the alloy changed: the tin bronze of the first great ages gave way in part to the arsenical and antimony bronzes, and later to a metal that mixed all three at once.\n\nIn the town the alloy is melted in the [ref:buildings:smelter] by the [ref:professions:smelter|smelter worker], who joins [ref:products:copper] with [ref:products:tin], or with [ref:products:antimony] or [ref:products:arsenic] in its place. The [ref:buildings:forge] and the [ref:buildings:smithing_workshop] beat it into the [ref:products:bronze_tools] and the [ref:products:bronze_weapons], the [ref:buildings:jeweler_house] casts it into [ref:products:bronze_jewelry] and polishes the [ref:products:bronze_mirror], and the [ref:buildings:instrument_maker_house] engraves the [ref:products:bronze_precision_instruments] that the musicians and the scholars use."
 msgstr ""
 
 msgctxt "resources.description"
@@ -11000,7 +11060,7 @@ msgid "Clarified [ref:products:tallow] worked into a grease that clings to gears
 msgstr ""
 
 msgctxt "resources.description"
-msgid "Clay is the commonest earth on the surface of the ground: a soft, sticky grey or buff material that smells of the ground after rain and dries to a hard pale crust in the sun. It is born of the decay of rock, of feldspar ground down into minute plates that make it plastic when wet and brittle when dry. It is dug from the bank of a river or from a pit in the flat country, cut out in blocks with the spade, and kneaded with water, with sand and often with chopped straw or dung, to keep it from cracking as it dries.\n\nThe shaping of clay is as old as the making of pots, and the earliest fired vessels of the Neolithic tell us that the craft was already settled in East Asia, in Africa and in the Near East before history began to be written down. The Nile gave Egypt a clay without equal for brick and for the vessels that carried grain and oil down the river, and the potters of the Greek and Roman towns worked near the great kilns that fired their amphorae by the thousand. In the Far East the demand for a white, hard and non-porous body pushed the potters towards another clay and hotter kilns, and the glazed wares of Jingdezhen became the porcelain that Europe later copied and bought.\n\nIn the town the clay is dug from the [ref:improvements:clay_pit|clay pit], and the [ref:professions:clay_digger|clay digger] knows which bed will hold and which will crack. It is prepared and turned in the [ref:buildings:potter_house|Potter's House] and the [ref:buildings:pottery_workshop|Pottery Workshop] by the [ref:professions:potter|potter], and fired into [ref:products:pottery|pottery] and into the finer [ref:products:fine_ceramics|fine ceramics]. The [ref:buildings:art_workshop|Art Workshop] models with it, the [ref:buildings:chemical_workshop|Chemical Workshop] and the [ref:buildings:alchemist_house|Alchemist's House] need it for their crucibles, and the [ref:buildings:instrument_workshop|Musical Instrument Workshop] for its clay pipes. For the keeping of accounts there is the [ref:products:clay_tablets|clay tablet]."
+msgid "Clay is the commonest earth on the surface of the ground: a soft, sticky grey or buff material that smells of the ground after rain and dries to a hard pale crust in the sun. It is born of the decay of rock, of feldspar ground down into minute plates that make it plastic when wet and brittle when dry. It is dug from the bank of a river or from a pit in the flat country, cut out in blocks with the spade, and kneaded with water, with sand and often with chopped straw or dung, to keep it from cracking as it dries.\n\nThe shaping of clay is as old as the making of pots, and the earliest fired vessels of the Neolithic tell us that the craft was already settled in East Asia, in Africa and in the Near East before history began to be written down. The Nile gave Egypt a clay without equal for brick and for the vessels that carried grain and oil down the river, and the potters of the Greek and Roman towns worked near the great kilns that fired their amphorae by the thousand. In the Far East the demand for a white, hard and non-porous body pushed the potters towards another clay and hotter kilns, and the glazed wares of Jingdezhen became the porcelain that Europe later copied and bought.\n\nIn the town the clay is dug from the [ref:improvements:clay_pit|clay pit], and the [ref:professions:clay_digger|clay digger] knows which bed will hold and which will crack. It is prepared and turned in the [ref:buildings:potter_house|Potter's House] and the [ref:buildings:pottery_workshop|Pottery Workshop] by the [ref:professions:potter|potter], and fired into [ref:products:pottery|pottery] and into the finer [ref:products:fine_ceramics|fine ceramics]. The [ref:buildings:art_workshop|Art Workshop] models with it, the [ref:buildings:chemical_workshop|Chemical Workshop] and the [ref:buildings:alchemist_house|Alchemist's House] need it for their crucibles, and the [ref:buildings:instrument_maker_house|Instrument Maker's House] for its clay pipes. For the keeping of accounts there is the [ref:products:clay_tablets|clay tablet]."
 msgstr ""
 
 msgctxt "resources.description"
@@ -11352,7 +11412,7 @@ msgid "Guarana seeds are the dark, glossy stones inside the red capsules of the 
 msgstr ""
 
 msgctxt "resources.description"
-msgid "Gut is the cleaned intestine of the slaughtered beast, freed of the fat and of what the gut held, washed, scraped and dried. It is a limp, faintly greasy tube that shrinks as it dries and turns hard and yellowish in the store; the finest tubes of the sheep and of the goat are barely thicker than a cord, and a whole intestine is long enough to wind several times round the hand. The butcher keeps it because nothing else in the carcass will serve the string maker.\n\nGut strings are among the oldest strings ever made. The lyres and the lutes of the ancient world were strung with twisted gut, and the craft travelled with them across the Mediterranean and the Near East; in the Middle Ages the bow came into use, and the fiddle string made of gut became the voice of the whole European art of the instrument. Gut held its place through the classical period, in the lutes of Italy, the viols of France and the pipes of the German towns, where the string maker was a craftsman of some standing. In the nineteenth century the steel string, and later the wound string, began to displace it, and gut survives today as a choice for the voice rather than for the volume.\n\nIn the town the gut leaves the [ref:buildings:slaughterhouse|slaughterhouse] as one of the products of the butchering, and the [ref:professions:butcher|butcher] cleans and dries it before it is counted. The [ref:buildings:instrument_workshop|Musical Instrument Workshop] is where it is twisted into strings, the [ref:professions:instrument_maker|instrument maker] measuring the thickness and the tension for each [ref:products:string_instruments|string instruments] that the workshop builds; a fiddle, a lute and a harp of that house all speak through gut."
+msgid "Gut is the cleaned intestine of the slaughtered beast, freed of the fat and of what the gut held, washed, scraped and dried. It is a limp, faintly greasy tube that shrinks as it dries and turns hard and yellowish in the store; the finest tubes of the sheep and of the goat are barely thicker than a cord, and a whole intestine is long enough to wind several times round the hand. The butcher keeps it because nothing else in the carcass will serve the string maker.\n\nGut strings are among the oldest strings ever made. The lyres and the lutes of the ancient world were strung with twisted gut, and the craft travelled with them across the Mediterranean and the Near East; in the Middle Ages the bow came into use, and the fiddle string made of gut became the voice of the whole European art of the instrument. Gut held its place through the classical period, in the lutes of Italy, the viols of France and the pipes of the German towns, where the string maker was a craftsman of some standing. In the nineteenth century the steel string, and later the wound string, began to displace it, and gut survives today as a choice for the voice rather than for the volume.\n\nIn the town the gut leaves the [ref:buildings:slaughterhouse|slaughterhouse] as one of the products of the butchering, and the [ref:professions:butcher|butcher] cleans and dries it before it is counted. The [ref:buildings:instrument_maker_house|Instrument Maker's House] is where it is twisted into strings, the [ref:professions:instrument_maker|instrument maker] measuring the thickness and the tension for each [ref:products:string_instruments|string instruments] that the workshop builds; a fiddle, a lute and a harp of that house all speak through gut."
 msgstr ""
 
 msgctxt "resources.description"
@@ -11444,7 +11504,7 @@ msgid "Jute of the warm river plains, the coarse fibre of the sack."
 msgstr ""
 
 msgctxt "resources.description"
-msgid "Kaolin is the white china clay, a soft powder of kaolinite formed when granite decays and leaves behind the fine white residue that the water carries away. It is white, dull and slightly greasy, and mixed with water it makes a paste that is plastic but that shrinks and cracks more than the ordinary clays when it is fired. It is found in beds among the decomposed rock of the hills and the mountains, where the granite has been broken down and the runoff has sorted the fine particles out of the coarser grit.\n\nThe Chinese found it early and used it for the white wares that are the ancestor of porcelain, and the potters of Jingdezhen built their kilns around the deposits of their district. The knowledge and the material travelled west: the Dutch brought the ware itself to Europe in the seventeenth century, and the kilns of Delft and later of Meissen learned to make a body that was white, hard and translucent in the thin wall. Kaolin did not replace the common clay; it was used for the fine wares and for the glaze, while the ordinary clay of the pit went on into the pots of the common people.\n\nIn the town the kaolin is dug from the [ref:improvements:clay_pit|clay pit] in the hills and sorted and levigated before it reaches the wheel. The [ref:buildings:pottery_workshop|Pottery Workshop] and the [ref:buildings:potter_house|Potter's House] fire it in the high kiln, where [ref:technologies:high_temperature_firing|high-temperature firing] stands behind the white body of [ref:products:fine_ceramics|fine ceramics] and of the [ref:products:branded_pottery|porcelain of the town]. The [ref:buildings:chemical_workshop|Chemical Workshop] and the [ref:buildings:alchemist_house|Alchemist's House] want it for crucibles and stoppers, and the [ref:buildings:instrument_workshop|Musical Instrument Workshop] for the moulds of its casting."
+msgid "Kaolin is the white china clay, a soft powder of kaolinite formed when granite decays and leaves behind the fine white residue that the water carries away. It is white, dull and slightly greasy, and mixed with water it makes a paste that is plastic but that shrinks and cracks more than the ordinary clays when it is fired. It is found in beds among the decomposed rock of the hills and the mountains, where the granite has been broken down and the runoff has sorted the fine particles out of the coarser grit.\n\nThe Chinese found it early and used it for the white wares that are the ancestor of porcelain, and the potters of Jingdezhen built their kilns around the deposits of their district. The knowledge and the material travelled west: the Dutch brought the ware itself to Europe in the seventeenth century, and the kilns of Delft and later of Meissen learned to make a body that was white, hard and translucent in the thin wall. Kaolin did not replace the common clay; it was used for the fine wares and for the glaze, while the ordinary clay of the pit went on into the pots of the common people.\n\nIn the town the kaolin is dug from the [ref:improvements:clay_pit|clay pit] in the hills and sorted and levigated before it reaches the wheel. The [ref:buildings:pottery_workshop|Pottery Workshop] and the [ref:buildings:potter_house|Potter's House] fire it in the high kiln, where [ref:technologies:high_temperature_firing|high-temperature firing] stands behind the white body of [ref:products:fine_ceramics|fine ceramics] and of the [ref:products:branded_pottery|porcelain of the town]. The [ref:buildings:chemical_workshop|Chemical Workshop] and the [ref:buildings:alchemist_house|Alchemist's House] want it for crucibles and stoppers, and the [ref:buildings:instrument_maker_house|Instrument Maker's House] for the moulds of its casting."
 msgstr ""
 
 msgctxt "resources.description"
@@ -11480,7 +11540,7 @@ msgid "Lead is the softest of the common metals and the heaviest of the light-co
 msgstr ""
 
 msgctxt "resources.description"
-msgid "Leather is the hide of an animal, taken from the raw skin and made soft and durable by tanning. Tanning is the change that turns the skin of a dead beast into a material that will bend, take a stitch and outlast the wearer: the hide is soaked in a lime bath to loosen the hair and swell the fibres, cleaned in the running water of a pit or a beck, and then tanned with oak bark, with sumac or with other materials that bind the fibres together and give the surface its colour and its resistance to decay. A well tanned skin is firm and warm, and it smells of bark and of the yard rather than of the animal.\n\nLeather is older than pottery, and the hunter of the Alps left the world with his clothes of hide stitched with sinew. The Egyptians made sandals, shields and buckets of it, and the craft of the ancient world, from the quivers of the Assyrians to the belts of the Romans, was worked in leather. In the medieval town the tanner's yard was one of the smelliest and most necessary trades, its rules written down and its guild watching the quality of the skins, and the finished leather was traded as widely as the wool. The cordovan of the Andalusian city, the morocco of the Moorish workshops and the Russia leather of the eastern tanneries carried the name of the place that made them.\n\nIn the town the raw skin comes from the [ref:buildings:slaughterhouse|slaughterhouse] as [ref:products:hide|hide], and the [ref:buildings:leatherworker_house|Tanner's House] and the [ref:buildings:leatherworker_workshop|Tanner's Workshop] are where the [ref:professions:tanner|tanner] turns it into [ref:products:leather|leather], the craft of [ref:technologies:leatherworking|leatherworking]. The leather is cut and sewn into [ref:products:leather_clothes|leather clothes], into harness and belts and shoes, and it is handed to the [ref:buildings:bookbinder_workshop|Bookbinder's Workshop], where the [ref:professions:bookbinder|bookbinder] covers the [ref:products:book|book] with it, and to the [ref:buildings:instrument_workshop|Musical Instrument Workshop] for drums and bellows."
+msgid "Leather is the hide of an animal, taken from the raw skin and made soft and durable by tanning. Tanning is the change that turns the skin of a dead beast into a material that will bend, take a stitch and outlast the wearer: the hide is soaked in a lime bath to loosen the hair and swell the fibres, cleaned in the running water of a pit or a beck, and then tanned with oak bark, with sumac or with other materials that bind the fibres together and give the surface its colour and its resistance to decay. A well tanned skin is firm and warm, and it smells of bark and of the yard rather than of the animal.\n\nLeather is older than pottery, and the hunter of the Alps left the world with his clothes of hide stitched with sinew. The Egyptians made sandals, shields and buckets of it, and the craft of the ancient world, from the quivers of the Assyrians to the belts of the Romans, was worked in leather. In the medieval town the tanner's yard was one of the smelliest and most necessary trades, its rules written down and its guild watching the quality of the skins, and the finished leather was traded as widely as the wool. The cordovan of the Andalusian city, the morocco of the Moorish workshops and the Russia leather of the eastern tanneries carried the name of the place that made them.\n\nIn the town the raw skin comes from the [ref:buildings:slaughterhouse|slaughterhouse] as [ref:products:hide|hide], and the [ref:buildings:leatherworker_house|Tanner's House] and the [ref:buildings:leatherworker_workshop|Tanner's Workshop] are where the [ref:professions:tanner|tanner] turns it into [ref:products:leather|leather], the craft of [ref:technologies:leatherworking|leatherworking]. The leather is cut and sewn into [ref:products:leather_clothes|leather clothes], into harness and belts and shoes, and it is handed to the [ref:buildings:bookbinder_workshop|Bookbinder's Workshop], where the [ref:professions:bookbinder|bookbinder] covers the [ref:products:book|book] with it, and to the [ref:buildings:instrument_maker_house|Instrument Maker's House] for drums and bellows."
 msgstr ""
 
 msgctxt "resources.description"
@@ -11696,7 +11756,7 @@ msgid "Paper is a thin sheet of felted fibre, made by beating plant material unt
 msgstr ""
 
 msgctxt "resources.description"
-msgid "Papyrus is a tall sedge of the Nile floodplain, not a reed but a close relative of the mace. Its stem is triangular and hollow, and at the top it carries a crown of fine rays like a hand of green threads. The stem is cut in the shallows, split into strips, laid out in the sun and pressed, and the pith within becomes a sheet that is smooth on one side and lightly ridged on the other. The plant grows where the water stands fresh, in the marshes of the delta.\n\nEgypt made papyrus its writing material and kept the art of it to itself for long centuries. The scribes of the pharaohs cut the sheets and wrote on them with a reed brush and black ink, and the rolls went into the temples, the tombs and the archives; the Book of the Dead was painted on them. The Greeks learned the craft under the Ptolemies, and under Roman rule the export of the rolls became one of Egypt's chief trades, carried to the libraries and the law courts of the Mediterranean. When the temples were closed the papyrus trade fell away and parchment took its place, though the technique survived and was carried east by the Arabs, who kept making paper from the sedge long after the West had given it up.\n\nIn the town the sedge grows in the marsh and swamp country and is harvested from the beds of a [ref:improvements:plantation|a plantation] as [ref:products:papyrus_plant]. The [ref:buildings:papyrus_workshop|papyrus workshop] takes the stems, bleaches them and presses them into the sheet sold as [ref:products:papyrus], and the writing of books and of registers rests on that sheet. The same stems are cut for the pipes of the [ref:buildings:instrument_workshop|musical instrument workshop], which ask for tubes of an even, hollow wall. The craft stands with the [ref:technologies:writing|writing] itself, for a town that writes needs both the signs and the leaf."
+msgid "Papyrus is a tall sedge of the Nile floodplain, not a reed but a close relative of the mace. Its stem is triangular and hollow, and at the top it carries a crown of fine rays like a hand of green threads. The stem is cut in the shallows, split into strips, laid out in the sun and pressed, and the pith within becomes a sheet that is smooth on one side and lightly ridged on the other. The plant grows where the water stands fresh, in the marshes of the delta.\n\nEgypt made papyrus its writing material and kept the art of it to itself for long centuries. The scribes of the pharaohs cut the sheets and wrote on them with a reed brush and black ink, and the rolls went into the temples, the tombs and the archives; the Book of the Dead was painted on them. The Greeks learned the craft under the Ptolemies, and under Roman rule the export of the rolls became one of Egypt's chief trades, carried to the libraries and the law courts of the Mediterranean. When the temples were closed the papyrus trade fell away and parchment took its place, though the technique survived and was carried east by the Arabs, who kept making paper from the sedge long after the West had given it up.\n\nIn the town the sedge grows in the marsh and swamp country and is harvested from the beds of a [ref:improvements:plantation|a plantation] as [ref:products:papyrus_plant]. The [ref:buildings:papyrus_workshop|papyrus workshop] takes the stems, bleaches them and presses them into the sheet sold as [ref:products:papyrus], and the writing of books and of registers rests on that sheet. The same stems are cut for the pipes of the [ref:buildings:instrument_maker_house|instrument maker's house], which ask for tubes of an even, hollow wall. The craft stands with the [ref:technologies:writing|writing] itself, for a town that writes needs both the signs and the leaf."
 msgstr ""
 
 msgctxt "resources.description"
@@ -11924,7 +11984,7 @@ msgid "Sheets made from the papyrus reed."
 msgstr ""
 
 msgctxt "resources.description"
-msgid "Silk is a single continuous filament, wound by the caterpillar and pulled off the cocoon in one piece, which is why it can be finer than any spun thread. It is a protein, smooth and round in section, and it takes dye the way no other fibre does: the colour lies deep and does not fade with washing, and the cloth made from it drapes and catches the light with a soft lustre. Reeled silk is raw and slightly uneven, gummy where the sericin has not been boiled away; the silk maker softens the filaments in warm water and twists them together.\n\nThe Chinese kept the secret of the caterpillar for a long time, and the cloth they made was finer than anything the West could copy. The knowledge moved to Korea and Japan, to Central Asia, and to the Persian and Arab workshops, which were so good at it that the Italians of the fourteenth century had their silk woven for them in the East before learning to raise the worm themselves. Medieval Italy became the great centre of European silk, first in Lucca and Florence and later in Venice, where the guilds regulated the dyeing and the finish of every piece. France followed in the seventeenth century around the looms of Lyon, and silk became the fabric of ceremony.\n\nIn the town the thread is made at the [ref:buildings:silk_maker_house|Silkmaker's House], where the [ref:professions:silk_maker|silk maker] reels the [ref:products:silk_cocoon|silk cocoons] into [ref:products:silk|silk]. The [ref:buildings:weaver_house|Weaver's House] and the [ref:buildings:weaver_workshop|Weaver's Workshop] take it for the warp and the weft and give back [ref:products:silk_clothes|silk clothes], cut and sewed for the richer households. The [ref:buildings:instrument_workshop|Musical Instrument Workshop] buys the thread for the strings of the [ref:products:string_instruments|string instruments], where the [ref:professions:instrument_maker|instrument maker] twists it with the hair to give the bow its grip. The weaver and the silk maker hold the whole line, from the leaf to the finished garment."
+msgid "Silk is a single continuous filament, wound by the caterpillar and pulled off the cocoon in one piece, which is why it can be finer than any spun thread. It is a protein, smooth and round in section, and it takes dye the way no other fibre does: the colour lies deep and does not fade with washing, and the cloth made from it drapes and catches the light with a soft lustre. Reeled silk is raw and slightly uneven, gummy where the sericin has not been boiled away; the silk maker softens the filaments in warm water and twists them together.\n\nThe Chinese kept the secret of the caterpillar for a long time, and the cloth they made was finer than anything the West could copy. The knowledge moved to Korea and Japan, to Central Asia, and to the Persian and Arab workshops, which were so good at it that the Italians of the fourteenth century had their silk woven for them in the East before learning to raise the worm themselves. Medieval Italy became the great centre of European silk, first in Lucca and Florence and later in Venice, where the guilds regulated the dyeing and the finish of every piece. France followed in the seventeenth century around the looms of Lyon, and silk became the fabric of ceremony.\n\nIn the town the thread is made at the [ref:buildings:silk_maker_house|Silkmaker's House], where the [ref:professions:silk_maker|silk maker] reels the [ref:products:silk_cocoon|silk cocoons] into [ref:products:silk|silk]. The [ref:buildings:weaver_house|Weaver's House] and the [ref:buildings:weaver_workshop|Weaver's Workshop] take it for the warp and the weft and give back [ref:products:silk_clothes|silk clothes], cut and sewed for the richer households. The [ref:buildings:instrument_maker_house|Instrument Maker's House] buys the thread for the strings of the [ref:products:string_instruments|string instruments], where the [ref:professions:instrument_maker|instrument maker] twists it with the hair to give the bow its grip. The weaver and the silk maker hold the whole line, from the leaf to the finished garment."
 msgstr ""
 
 msgctxt "resources.description"
@@ -16436,6 +16496,10 @@ msgid "Allows you to build the [ref:buildings:silk_maker_house]: [ref:products:s
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Allows you to build the [ref:buildings:slaughterhouse], the [ref:buildings:bakery], the [ref:buildings:candle_workshop], the [ref:buildings:confectioner_workshop] and the [ref:buildings:instrument_workshop], and upgrade [ref:buildings:butcher_house|butchers' houses], [ref:buildings:baker_house|bakers' houses], [ref:buildings:chandler_house|chandlers' houses], [ref:buildings:confectioner_house|confectioners' houses] and [ref:buildings:instrument_maker_house|instrument makers' houses] into them: the chartered guilds gather the yard craftsmen under inspected roofs."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:smelter] and smelt metal out of ore."
 msgstr ""
 
@@ -16452,7 +16516,7 @@ msgid "Allows you to build the [ref:buildings:sugar_boiler]: sweet juice → [re
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:theater], the [ref:buildings:odeon] and the [ref:buildings:art_workshop], which produce entertainment, and the [ref:buildings:instrument_workshop]."
+msgid "Allows you to build the [ref:buildings:theater], the [ref:buildings:odeon] and the [ref:buildings:art_workshop], which produce entertainment, and the [ref:buildings:instrument_maker_house]."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -16837,6 +16901,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "A granary means a surplus, and a surplus means an argument about whose it is. The tally of the fields and the herd turned a shared store into a due: a share set aside before the grain is divided, kept by those who count it and defended by those who no longer plough. Every settled people found the same answer — the levy in grain, in heads, in days of work — and with it the first office of the city."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "A guild is a sworn fellowship of masters of one craft: it fixes who may work, inspects the goods, and punishes false measures. It takes the apprentice in, works him up through journeyman to master, and guards the secrets of the trade. Butchers were among the earliest to charter, because meat spoils and deceives quickly — the guild took the slaughter out of the yards into a common, inspected slaughterhouse, where every carcass passed before the masters' eyes."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -17569,6 +17637,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Glassmaking"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Guilds"
 msgstr ""
 
 msgctxt "technologies.name"
