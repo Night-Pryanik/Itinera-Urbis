@@ -91,17 +91,32 @@
       "default_recipes": [ "sweets_confectioner" ]
     },
     {
+      "id": "butcher_house",
+      "name": "Butcher's House",
+      "description": "Kills and divides livestock in a small yard house: meat, hides and bones.",
+      "flavor": "Household butchery is the oldest stage of the craft: an animal is killed and divided in the yard, and nothing is wasted \u2014 fat to the chandler, hide to the tanner, guts to the string maker. When the tanner's pits demand hides by the stack, the yard house gives way to the slaughterhouse.",
+      "work_cost": 25,
+      "maintenance_cost": 22,
+      "additional_cost": [ { "planks": 80 } ],
+      "icon": "butcher_house.png",
+      "profession": "butcher",
+      "production_slots": 1.0,
+      "unlock_tech": "animal_husbandry",
+      "upgrades_into": "slaughterhouse",
+      "default_recipes": [  ]
+    },
+    {
       "id": "slaughterhouse",
       "name": "Slaughterhouse",
       "description": "Butchers livestock for meat, hides and bones to feed the city's crafts.",
       "flavor": "Butchery is as old as domestication: once animals are kept for milk or wool, their meat, hide and bones must eventually be processed. A slaughterhouse gathers that work in one place so that nothing of the animal is wasted. It links the pasture to the tanner, the soap maker and the kitchen.",
-      "work_cost": 25,
-      "maintenance_cost": 100.0,
-      "additional_cost": [ { "planks": 80 } ],
+      "work_cost": 50,
+      "maintenance_cost": 100,
+      "additional_cost": [ { "planks": 150 }, { "@processed_construction_materials": 100 } ],
       "icon": "slaughterhouse.png",
       "profession": "butcher",
-      "production_slots": 1.0,
-      "unlock_tech": "animal_husbandry",
+      "production_slots": 2.0,
+      "unlock_tech": "guilds",
       "default_recipes": [  ]
     },
     {

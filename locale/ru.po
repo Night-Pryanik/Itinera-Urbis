@@ -4531,6 +4531,10 @@ msgid "Horizontal foot-treadle looms weave different batches in parallel."
 msgstr "Горизонтальные станки с ножным переключением галев позволяют ткать разные партии параллельно."
 
 msgctxt "buildings.description"
+msgid "Kills and divides livestock in a small yard house: meat, hides and bones."
+msgstr "Забивает скот в небольшом дворе и разделывает туши: мясо, кожи и кости."
+
+msgctxt "buildings.description"
 msgid "Large wooden vats hold separate batches of fermenting drink or vinegar."
 msgstr "В больших деревянных чанах готовят отдельные партии напитков или уксуса."
 
@@ -4923,6 +4927,10 @@ msgid "Grinding grain between stones needs no engine, only a heavy upper stone a
 msgstr "Молоть зерно между камнями можно без всякого двигателя — нужен лишь тяжёлый верхний жернов и рука, которая его поворачивает. Ручные жернова известны там, где возделывают зерно: от речных долин Южной Азии до нагорий Америки — и они оставались в ходу задолго после появления больших мельниц. Небольшая мельница позволяет домохозяйству не зависеть от мастерской за дорогой."
 
 msgctxt "buildings.flavor"
+msgid "Household butchery is the oldest stage of the craft: an animal is killed and divided in the yard, and nothing is wasted — fat to the chandler, hide to the tanner, guts to the string maker. When the tanner's pits demand hides by the stack, the yard house gives way to the slaughterhouse."
+msgstr "Домашняя разделка — древнейшая ступень ремесла: животное забивают и разделывают во дворе, и ничто не пропадает даром — жир свечнику, кожу дубильщику, кишки струннику. Когда дубильные ямы требуют кожи штабелями, дворовый дом уступает место бойне."
+
+msgctxt "buildings.flavor"
 msgid "In a reverberatory furnace the fuel burns in one chamber and the flame is drawn down from a low roof over the ore in another, so the heat reaches the charge without coal or ash touching the metal. The fire bridge, the shallow hearth and the arched roof took shape among metalworkers who wanted to smelt and refine [ref:products:copper|copper], [ref:products:lead|lead] and [ref:products:tin|tin] with plentiful mineral fuel instead of scarce charcoal. The same hearth also served to melt and mix alloys, so one furnace could turn ore into metal and metal into [ref:products:bronze|bronze], [ref:products:brass|brass] or [ref:products:pewter|pewter]."
 msgstr "В отражательной печи топливо горит в одной камере, а пламя с низкого свода направляется на руду в другой, так что жар достигает шихты, не касаясь металла углём или золой. Огневая перемычка, неглубокий под и сводчатый потолок сложились у металлургов, которые хотели плавить и очищать [ref:products:copper|медь], [ref:products:lead|свинец] и [ref:products:tin|олово] на обильном минеральном топливе вместо скудного древесного угля. На том же поду можно было плавить и смешивать сплавы, так что одна печь превращала руду в металл, а металл — в [ref:products:bronze|бронзу], [ref:products:brass|латунь] или [ref:products:pewter|оловянно-свинцовый сплав]."
 
@@ -5125,6 +5133,10 @@ msgstr "Дом варщика"
 msgctxt "buildings.name"
 msgid "Builder's Yard"
 msgstr "Строительный двор"
+
+msgctxt "buildings.name"
+msgid "Butcher's House"
+msgstr "Дом мясника"
 
 msgctxt "buildings.name"
 msgid "Carpenter's House"
@@ -16434,6 +16446,10 @@ msgid "Allows you to build the [ref:buildings:silk_maker_house]: [ref:products:s
 msgstr "Позволяет строить [ref:buildings:silk_maker_house|дом шелковода]: [ref:products:silk_cocoon|коконы] → [ref:products:silk|шёлк]."
 
 msgctxt "technologies.description"
+msgid "Allows you to build the [ref:buildings:slaughterhouse] and upgrade [ref:buildings:butcher_house|butchers' houses] into it: the chartered guild gathers the yard butchers under one inspected roof."
+msgstr "Позволяет строить [ref:buildings:slaughterhouse|бойню] и улучшать в неё [ref:buildings:butcher_house|дома мясника]: гильдия по хартии собирает дворовых мясников под одной осматриваемой крышей."
+
+msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:smelter] and smelt metal out of ore."
 msgstr "Позволяет строить [ref:buildings:smelter|плавильню] и выплавлять металл из руды."
 
@@ -16836,6 +16852,10 @@ msgstr "Наместник мог покинуть свой пост ещё до
 msgctxt "technologies.flavor"
 msgid "A granary means a surplus, and a surplus means an argument about whose it is. The tally of the fields and the herd turned a shared store into a due: a share set aside before the grain is divided, kept by those who count it and defended by those who no longer plough. Every settled people found the same answer — the levy in grain, in heads, in days of work — and with it the first office of the city."
 msgstr "Амбар означает излишек, а излишек — спор о том, чей он. Учёт полей и стад превратил общий запас в повинность: долю, отложенную прежде, чем делят зерно, хранимую теми, кто считает, и защищаемую теми, кто уже не пашет. Каждый оседлый народ находил один и тот же ответ — побор зерном, с души, днями работы, — а вместе с ним и первую должность города."
+
+msgctxt "technologies.flavor"
+msgid "A guild is a sworn fellowship of masters of one craft: it fixes who may work, inspects the goods, and punishes false measures. Butchers were among the earliest to charter, because meat spoils and deceives quickly — the guild took the slaughter out of the yards into a common, inspected slaughterhouse, where every carcass passed before the masters' eyes."
+msgstr "Гильдия — присяжное братство мастеров одного ремесла: она определяет, кто вправе работать, осматривает товар и карает за неверную меру. Мясники были среди первых, кто получил хартию, потому что мясо быстро портится и легко обманывает: гильдия увела забой со дворов в общую осматриваемую бойню, где каждая туша проходила перед глазами мастеров."
 
 msgctxt "technologies.flavor"
 msgid "A hardened plate with a tapered hole turns a thick metal bar into a thin, even wire: pull the bar through and the wire issues from the far side, smooth and uniform in one length. The draw plate spread through the Middle Ages and gave both the smith and the jeweler a new material — wire for rigging and chains, for the delicate frames and settings of ornaments, and for instruments whose parts could now be cut to a hair's breadth. The steady pull through the plate did what hammering alone never could."
@@ -17568,6 +17588,10 @@ msgstr "Выдувание стекла"
 msgctxt "technologies.name"
 msgid "Glassmaking"
 msgstr "Стеклоделие"
+
+msgctxt "technologies.name"
+msgid "Guilds"
+msgstr "Гильдии"
 
 msgctxt "technologies.name"
 msgid "Gunpowder"

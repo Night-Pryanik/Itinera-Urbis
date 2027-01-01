@@ -4534,6 +4534,10 @@ msgid "Horizontal foot-treadle looms weave different batches in parallel."
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "Kills and divides livestock in a small yard house: meat, hides and bones."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "Large wooden vats hold separate batches of fermenting drink or vinegar."
 msgstr ""
 
@@ -4926,6 +4930,10 @@ msgid "Grinding grain between stones needs no engine, only a heavy upper stone a
 msgstr ""
 
 msgctxt "buildings.flavor"
+msgid "Household butchery is the oldest stage of the craft: an animal is killed and divided in the yard, and nothing is wasted — fat to the chandler, hide to the tanner, guts to the string maker. When the tanner's pits demand hides by the stack, the yard house gives way to the slaughterhouse."
+msgstr ""
+
+msgctxt "buildings.flavor"
 msgid "In a reverberatory furnace the fuel burns in one chamber and the flame is drawn down from a low roof over the ore in another, so the heat reaches the charge without coal or ash touching the metal. The fire bridge, the shallow hearth and the arched roof took shape among metalworkers who wanted to smelt and refine [ref:products:copper|copper], [ref:products:lead|lead] and [ref:products:tin|tin] with plentiful mineral fuel instead of scarce charcoal. The same hearth also served to melt and mix alloys, so one furnace could turn ore into metal and metal into [ref:products:bronze|bronze], [ref:products:brass|brass] or [ref:products:pewter|pewter]."
 msgstr ""
 
@@ -5127,6 +5135,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Builder's Yard"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Butcher's House"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -16436,6 +16448,10 @@ msgid "Allows you to build the [ref:buildings:silk_maker_house]: [ref:products:s
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Allows you to build the [ref:buildings:slaughterhouse] and upgrade [ref:buildings:butcher_house|butchers' houses] into it: the chartered guild gathers the yard butchers under one inspected roof."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:smelter] and smelt metal out of ore."
 msgstr ""
 
@@ -16837,6 +16853,10 @@ msgstr ""
 
 msgctxt "technologies.flavor"
 msgid "A granary means a surplus, and a surplus means an argument about whose it is. The tally of the fields and the herd turned a shared store into a due: a share set aside before the grain is divided, kept by those who count it and defended by those who no longer plough. Every settled people found the same answer — the levy in grain, in heads, in days of work — and with it the first office of the city."
+msgstr ""
+
+msgctxt "technologies.flavor"
+msgid "A guild is a sworn fellowship of masters of one craft: it fixes who may work, inspects the goods, and punishes false measures. Butchers were among the earliest to charter, because meat spoils and deceives quickly — the guild took the slaughter out of the yards into a common, inspected slaughterhouse, where every carcass passed before the masters' eyes."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -17569,6 +17589,10 @@ msgstr ""
 
 msgctxt "technologies.name"
 msgid "Glassmaking"
+msgstr ""
+
+msgctxt "technologies.name"
+msgid "Guilds"
 msgstr ""
 
 msgctxt "technologies.name"
