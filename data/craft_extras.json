@@ -48,7 +48,8 @@
     { "id": "fruit", "name": "Fruit" },
     { "id": "nut", "name": "Nuts" },
     { "id": "ivory", "name": "Ivory" },
-    { "id": "fur", "name": "Fur" }
+    { "id": "fur", "name": "Fur" },
+    { "id": "impregnation", "name": "Impregnation" }
   ],
   "craft_extras": [
     { "id": "lazurite_ore", "name": "Lazurite", "kind": "gemstone", "amount": 10, "unlock_tech": "jewelry" },
@@ -111,6 +112,15 @@
     // addition it is chosen in its own kind's radio group — alongside a dye and baleen.
     // It is a tradeable material and the clothing recipes are gated by their own technologies,
     // so a bought pelt can be sewn in without researching hunting.
-    { "id": "fur", "kind": "fur", "amount": 10 }
+    { "id": "fur", "kind": "fur", "amount": 10 },
+
+    // Waterproof dressings for clothing (data/crafts/crafts.json): tar, wax and tallow seal
+    // the cloth and leather against rain, while rubber gives a flexible waterproof skin.
+    // The three older dressings are applied as they are; rubber must be worked by chemistry
+    // first, so its record is gated even though rubber itself is tapped from the first age.
+    { "id": "tar", "kind": "impregnation", "amount": 10 },
+    { "id": "tallow", "kind": "impregnation", "amount": 10 },
+    { "id": "wax", "kind": "impregnation", "amount": 10 },
+    { "id": "rubber", "kind": "impregnation", "amount": 10, "unlock_tech": "chemistry" }
   ]
 }

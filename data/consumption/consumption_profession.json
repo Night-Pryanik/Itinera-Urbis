@@ -380,6 +380,15 @@
       "production_bonus": 0.15
     },
     {
+      // Ebonite is hard, acid-proof and electrically inert: the alchemist keeps it at the bench
+      // for vessels, tubes and fittings, and it wears so slowly that it is spent at a low rate.
+      "resource": "ebonite",
+      "profession": [ "alchemist" ],
+      "amount": 10,
+      "interval": 30,
+      "production_bonus": 0.15
+    },
+    {
       // Turpentine protects and dresses worked timber for carpenters and furniture makers
       // and dissolves oils and stains in the dyer's workshop.
       "resource": "turpentine",

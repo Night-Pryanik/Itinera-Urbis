@@ -851,6 +851,26 @@
       "icon": "rubber.png"
     },
     {
+      // Gutta-percha tapped from the palaquium: a thermoplastic latex that sets hard in the
+      // cold and softens in hot water, turned into glue and into ebonite with sulfur.
+      "id": "gutta_percha", "price": 16,
+      "name": "Gutta-Percha",
+      "description": "Gutta-percha is the latex of the trees of the genus Palaquium, evergreens of the equatorial forests of the Malay world. The bark is notched in a spiral and the thick, milky sap is caught in cups as it runs, then warmed and kneaded into a firm grey mass that takes a shape under the hand and holds it when it cools. It is not elastic like [ref:products:rubber|rubber]: cold makes it hard and tough, hot water softens it, and it can be pressed and pressed again; water and acids do not pass through it, and it does not conduct a current. The Malay name getah percha gave the material its name in European tongues.\n\nThe peoples of the Malay Peninsula, Sumatra, Borneo and Java cut gutta-percha from the living trees for knife handles, sheaths and moulded vessels long before it was carried to Europe. In the nineteenth century it became the covering of the submarine telegraph cables that joined the continents, and it was turned into soles, tubes, washers, dental points and insulators. The trade was so heavy that the wild stands of the forest were stripped, and plantations of the lowlands were planted to supply it.\n\nIn the town the sap is drawn where the [ref:resources:palaquium_tree|palaquium] stands, and the [ref:improvements:lumberjack_hut|Woodcutter's Camp] works those woods, with the [ref:professions:lumberjack|lumberjack] and his cutters tapping the trunks. The [ref:buildings:tar_distillery|Tar Distillery] softens the cakes into [ref:products:glue|glue], and the [ref:buildings:chemical_workshop|Chemical Workshop] cures them with [ref:products:sulfur|sulfur] into hard [ref:products:ebonite|ebonite].",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "wood_processing",
+      "icon": "gutta_percha.png"
+    },
+    {
+      "id": "ebonite", "price": 44,
+      "name": "Ebonite",
+      "description": "Ebonite is rubber cured hard with sulfur. Raw rubber, kneaded with a large share of sulfur and heated in moulds, loses its stickiness and its stretch and sets into a dense black-brown solid that takes a polish like ebony and no longer softens in the sun. It can be turned, drilled and filed like horn, it resists acids and seawater, and it is a poor conductor of both heat and current; the same hard rubber was also called vulcanite.\n\nThe change was found in the 1840s, when Charles Goodyear in America and Thomas Hancock in England heated rubber with sulfur and saw that it would no longer run in the heat. With more sulfur and a mould the product became hard ebonite, and it went into acid-proof vessels and battery jars, combs, pipe stems, knobs and insulators for electrical fittings, while the gutta-percha of the tropics covered the same bench in softer, thermoplastic form.\n\nIn the town, once [ref:technologies:chemistry|chemistry] is known, the [ref:buildings:chemical_workshop|Chemical Workshop] and the [ref:buildings:alchemist_house|Alchemist's House] cure [ref:products:rubber|rubber] or [ref:products:gutta_percha|gutta-percha] with [ref:products:sulfur|sulfur] into ebonite. The [ref:professions:alchemist|alchemist] keeps it at the bench for acid-proof vessels and fittings, and a steady supply raises his output.",
+      "type": "product",
+      "category": "material",
+      "unlock_tech": "chemistry",
+      "icon": "ebonite.png"
+    },
+    {
       "id": "eucalyptus_bark",
       "price": 5,
       "name": "Eucalyptus Bark",

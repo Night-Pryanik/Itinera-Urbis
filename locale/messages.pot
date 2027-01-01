@@ -5872,6 +5872,10 @@ msgid "Gemstones"
 msgstr ""
 
 msgctxt "craft_extra_kinds.name"
+msgid "Impregnation"
+msgstr ""
+
+msgctxt "craft_extra_kinds.name"
 msgid "Ivory"
 msgstr ""
 
@@ -6137,6 +6141,10 @@ msgstr ""
 
 msgctxt "crafts.description"
 msgid "Curdles boiled soybean milk with gypsum or salt and presses it into firm tofu."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Cures [ref:products:rubber] or [ref:products:gutta_percha] with [ref:products:sulfur] into hard [ref:products:ebonite]."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -7008,6 +7016,10 @@ msgid "Soaks ropes in tar to make them waterproof."
 msgstr ""
 
 msgctxt "crafts.description"
+msgid "Softens [ref:products:gutta_percha] into a sticky adhesive for wood, leather and pottery."
+msgstr ""
+
+msgctxt "crafts.description"
 msgid "Steam-distils deep-blue essential oil from chamomile blossoms."
 msgstr ""
 
@@ -7620,6 +7632,10 @@ msgid "Duck"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Ebonite"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Elixir"
 msgstr ""
 
@@ -7741,6 +7757,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Glue"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Glue (from gutta-percha)"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -11236,6 +11256,10 @@ msgid "Dense lead glass of high brilliance for lenses."
 msgstr ""
 
 msgctxt "resources.description"
+msgid "Ebonite is rubber cured hard with sulfur. Raw rubber, kneaded with a large share of sulfur and heated in moulds, loses its stickiness and its stretch and sets into a dense black-brown solid that takes a polish like ebony and no longer softens in the sun. It can be turned, drilled and filed like horn, it resists acids and seawater, and it is a poor conductor of both heat and current; the same hard rubber was also called vulcanite.\n\nThe change was found in the 1840s, when Charles Goodyear in America and Thomas Hancock in England heated rubber with sulfur and saw that it would no longer run in the heat. With more sulfur and a mould the product became hard ebonite, and it went into acid-proof vessels and battery jars, combs, pipe stems, knobs and insulators for electrical fittings, while the gutta-percha of the tropics covered the same bench in softer, thermoplastic form.\n\nIn the town, once [ref:technologies:chemistry|chemistry] is known, the [ref:buildings:chemical_workshop|Chemical Workshop] and the [ref:buildings:alchemist_house|Alchemist's House] cure [ref:products:rubber|rubber] or [ref:products:gutta_percha|gutta-percha] with [ref:products:sulfur|sulfur] into ebonite. The [ref:professions:alchemist|alchemist] keeps it at the bench for acid-proof vessels and fittings, and a steady supply raises his output."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "Ebony is the black heartwood of the ebonias, chiefly the genus Diospyros, and the best of it comes from Africa and from the Indian coasts. The tree is a handsome one, with a pale grey trunk and a crown of dark leaves, and its wood is the colour of the fruit's seed: a uniform black that runs deep into the trunk and fades to a greyish brown only in the thin sapwood outside. It is the densest timber most regions know, so heavy that a small block of it sinks in water, and it is hard enough to take the finest polish and to hold an edge such as no softer wood can.\n\nEbony was carried by trade from the earliest times, because it grew where it grew and nowhere else close to the workshops that wanted it. The ebony of the coast of Africa went from the inland forests to the ports of the Mediterranean and from there to the instrument makers, the turners and the cabinetmakers, and it served for the fingerboards and the keys of the harpsichords, the combs, the boxes, the chess pieces and the inlay panels of the European cabinet. The Indian ebony went to the workshops of the Mughal and the Deccan, which worked inlay and turned objects of it, and the peoples of the Malay world and of the islands had their own black timbers for the same purposes. The word itself travelled with the timber, a loan passed along the routes of the Mediterranean trade long before the wood was common in the workshops of the north.\n\nIn the town the ebony is felled at the [ref:improvements:lumberjack_hut|woodcutter's camp] by the [ref:professions:lumberjack|lumberjack]. The [ref:buildings:furniture_maker_house|furniture maker's house] takes it among the [ref:products:luxury_furniture|fine furniture] of the [ref:professions:furniture_maker|furniture maker], and the [ref:buildings:carpenter_workshop|carpenter's workshop] inlays it into the panels the [ref:professions:carpenter|carpenter] makes. Black wood is kept for the finest work alone."
 msgstr ""
 
@@ -11413,6 +11437,10 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "Gut is the cleaned intestine of the slaughtered beast, freed of the fat and of what the gut held, washed, scraped and dried. It is a limp, faintly greasy tube that shrinks as it dries and turns hard and yellowish in the store; the finest tubes of the sheep and of the goat are barely thicker than a cord, and a whole intestine is long enough to wind several times round the hand. The butcher keeps it because nothing else in the carcass will serve the string maker.\n\nGut strings are among the oldest strings ever made. The lyres and the lutes of the ancient world were strung with twisted gut, and the craft travelled with them across the Mediterranean and the Near East; in the Middle Ages the bow came into use, and the fiddle string made of gut became the voice of the whole European art of the instrument. Gut held its place through the classical period, in the lutes of Italy, the viols of France and the pipes of the German towns, where the string maker was a craftsman of some standing. In the nineteenth century the steel string, and later the wound string, began to displace it, and gut survives today as a choice for the voice rather than for the volume.\n\nIn the town the gut leaves the [ref:buildings:slaughterhouse|slaughterhouse] as one of the products of the butchering, and the [ref:professions:butcher|butcher] cleans and dries it before it is counted. The [ref:buildings:instrument_maker_house|Instrument Maker's House] is where it is twisted into strings, the [ref:professions:instrument_maker|instrument maker] measuring the thickness and the tension for each [ref:products:string_instruments|string instruments] that the workshop builds; a fiddle, a lute and a harp of that house all speak through gut."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Gutta-percha is the latex of the trees of the genus Palaquium, evergreens of the equatorial forests of the Malay world. The bark is notched in a spiral and the thick, milky sap is caught in cups as it runs, then warmed and kneaded into a firm grey mass that takes a shape under the hand and holds it when it cools. It is not elastic like [ref:products:rubber|rubber]: cold makes it hard and tough, hot water softens it, and it can be pressed and pressed again; water and acids do not pass through it, and it does not conduct a current. The Malay name getah percha gave the material its name in European tongues.\n\nThe peoples of the Malay Peninsula, Sumatra, Borneo and Java cut gutta-percha from the living trees for knife handles, sheaths and moulded vessels long before it was carried to Europe. In the nineteenth century it became the covering of the submarine telegraph cables that joined the continents, and it was turned into soles, tubes, washers, dental points and insulators. The trade was so heavy that the wild stands of the forest were stripped, and plantations of the lowlands were planted to supply it.\n\nIn the town the sap is drawn where the [ref:resources:palaquium_tree|palaquium] stands, and the [ref:improvements:lumberjack_hut|Woodcutter's Camp] works those woods, with the [ref:professions:lumberjack|lumberjack] and his cutters tapping the trunks. The [ref:buildings:tar_distillery|Tar Distillery] softens the cakes into [ref:products:glue|glue], and the [ref:buildings:chemical_workshop|Chemical Workshop] cures them with [ref:products:sulfur|sulfur] into hard [ref:products:ebonite|ebonite]."
 msgstr ""
 
 msgctxt "resources.description"
@@ -11741,6 +11769,10 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "Paired ground lenses in a metal tube that reveal the small world."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "Palaquium of the equatorial lowlands, the tree of the gutta-percha sap."
 msgstr ""
 
 msgctxt "resources.description"
@@ -14236,6 +14268,10 @@ msgid "Ducks"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Ebonite"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Ebony"
 msgstr ""
 
@@ -14521,6 +14557,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Guts"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Gutta-Percha"
 msgstr ""
 
 msgctxt "resources.name"
@@ -15005,6 +15045,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Oysters"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Palaquium"
 msgstr ""
 
 msgctxt "resources.name"
