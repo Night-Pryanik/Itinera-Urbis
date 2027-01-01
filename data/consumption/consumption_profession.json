@@ -213,7 +213,10 @@
         "cheesemaker",
         "baker",
         "instrument_maker",
-        "ropemaker"
+        "ropemaker",
+        "sugar_boiler",
+        "papyrus_maker",
+        "tobacco_worker"
       ],
       "amount": 10,
       "interval": 10,
@@ -324,7 +327,8 @@
         "furniture_maker",
         "paper_maker",
         "parchment_maker",
-        "bookbinder"
+        "bookbinder",
+        "papyrus_maker"
       ],
       "amount": 10,
       "interval": 10,
@@ -794,7 +798,7 @@
       // kettles, stills, soap pans, dye vats and the bakery's ovens without touching
       // molten iron directly.
       "resource": "coal",
-      "profession": [ "potter", "glassmaker", "brewer", "distiller", "soap_maker", "dyer", "baker" ],
+      "profession": [ "potter", "glassmaker", "brewer", "distiller", "soap_maker", "dyer", "baker", "sugar_boiler", "tobacco_worker" ],
       "amount": 10,
       "interval": 15,
       "production_bonus": 0.1
