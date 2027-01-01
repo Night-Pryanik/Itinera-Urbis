@@ -776,13 +776,13 @@
       "production_bonus": 0.15
     },
     {
-      // Millstones wear smooth under grinding and must be redressed and replaced:
-      // animal, water and wind mills grind grain between paired stones, the oilmaker
-      // crushes olives and oilseeds under edge-runner stones before pressing, and the
-      // hand mill's single stone dishes with daily turning, only slower.
+      // Millstones wear smooth under steady rotation and must be redressed and replaced:
+      // animal, water and wind mills grind grain between paired stones, and the oilmaker
+      // crushes olives and oilseeds under edge-runner stones before pressing. Hand mills
+      // turn too slowly to wear millstones out and ignore this rule.
       "resource": "millstone",
       "profession": [ "miller", "oilmaker" ],
-      "buildings": [ "animal_mill", "water_mill", "windmill", "oilmaker_house", "oil_mill", "hand_mill" ],
+      "buildings": [ "animal_mill", "water_mill", "windmill", "oilmaker_house", "oil_mill" ],
       "amount": 10,
       "interval": 30,
       "production_bonus": 0.15
