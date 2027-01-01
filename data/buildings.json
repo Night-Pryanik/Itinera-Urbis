@@ -735,6 +735,7 @@
       "maintenance_cost": 1.1,
       "additional_cost": [ { "planks": 120 } ],
       "icon": "papyrus_workshop.png",
+      "profession": "papyrus_maker",
       "production_slots": 1.0,
       "unlock_tech": "writing",
       "default_recipes": [  ]
@@ -936,6 +937,7 @@
       "maintenance_cost": 43.2,
       "additional_cost": [ { "planks": 100 }, { "@processed_construction_materials": 50 } ],
       "icon": "tobacco_workshop.png",
+      "profession": "tobacco_worker",
       "production_slots": 1.0,
       "unlock_tech": "tobacco_curing",
       "default_recipes": [ "tobacco" ]
@@ -1128,6 +1130,7 @@
       "maintenance_cost": 21.6,
       "additional_cost": [ { "planks": 100 }, { "@processed_construction_materials": 50 } ],
       "icon": "sugar_boiler.png",
+      "profession": "sugar_boiler",
       "production_slots": 1.0,
       "unlock_tech": "sugar_making",
       "default_recipes": [ "sugar" ]

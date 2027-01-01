@@ -9864,6 +9864,10 @@ msgid "The oilmaker is the worker who releases the oil that plants store in thei
 msgstr ""
 
 msgctxt "professions.description"
+msgid "The papyrus maker turns the stem of the papyrus sedge into sheets. The stalk is cut, the rind pared away, and the pith sliced into thin strips; the strips are laid side by side and crossed with a second layer, soaked, pressed and dried under weight until they fuse into one sheet. The maker then trims, grades and bundles the sheets for the scribes.\n\nKnives dull fast in pith, and the press wants steady hands: strips must be even or the sheet wrinkles, the crossing must be true or it tears at the fold. A thin sizing of glue laid over the sheet keeps the ink from feathering, and the maker sorts the harvest by grade - fine smooth sheets for records, coarser for wrapping and everyday notes. More than any other craft, this one follows the marsh: a season of stems makes a year of sheets.\n\nIn the city the papyrus maker works in the [ref:buildings:papyrus_workshop|Papyrus Workshop], where bundles of cut stems come from the wetlands and finished sheets go out to the scribes, the schools and the counting houses. The workshop also turns the thicker stems to woven mats and boats, so little of the plant is wasted. The craft is the one of [ref:technologies:writing|writing]."
+msgstr ""
+
+msgctxt "professions.description"
 msgid "The parchment maker works the skins of animals, above all of the calf, the goat and the sheep. A hide is soaked in a lime bath to loosen the hair, scraped clean of flesh and fat, washed and stretched on a frame, where it dries into a smooth and even sheet. The skill lies in the scraping: a skin that keeps traces of the flesh will spoil, and a skin stretched unevenly will cockle and crack as it dries.\n\nPrepared skins were among the oldest writing surfaces of the ancient world, used in Egypt and Mesopotamia for contracts and accounts and in the Mediterranean for the codex, which replaced the roll because its leaves could be opened at any page. The technique was carried across the Islamic world, where fine parchment was the surface of the most careful copying, and it survived the arrival of paper because it takes [ref:products:ink|ink], [ref:products:gold|gold] and scraping better than any fibre sheet. Paper took the ordinary trade; parchment kept the formal one.\n\nIn the town the skins are prepared in the [ref:buildings:parchment_workshop], where the [ref:products:hide|hide] of the [ref:buildings:slaughterhouse|slaughterhouse] and the [ref:products:lime|lime] that loosens the hair become the [ref:products:parchment|parchment], the surface on which the binder sews the [ref:products:book|book]. The craft is unlocked by [ref:technologies:parchment|parchment]."
 msgstr ""
 
@@ -9896,7 +9900,15 @@ msgid "The soapmaker makes soap: a thick cleansing paste worked out of fat or oi
 msgstr ""
 
 msgctxt "professions.description"
+msgid "The sugar boiler boils sweet juice down to sugar. Cane or beet juice is clarified and skimmed, then evaporated in broad pans over a steady fire until the syrup thickens and grains; struck at the right moment it sets into crystals in the cooling pan, and left longer it darkens into syrup strengths of every grade. The craft of the boiler is knowing the strike by eye: too soon, and the pan holds syrup; too late, and the sugar burns.\n\nThe pans are the boiler's wealth and wear: copper vessels blacken and thin at the boil, skimmers and ladles work constantly through the syrup, and the fire under several pans at once wants coal fed without pause. A boiler in full season burns fuel day and night while the juice lasts, and a careless fire ruins a strike that took a field of cane to gather.\n\nIn the city the sugar boiler works in the [ref:buildings:sugar_boiler|Sugar Boiler], where the pressed juice of the cane fields and beet patches comes in carts and leaves as sugar for the confectioner, the baker and the table. The same pans that strike sugar also boil the syrups of the carob and the malt, so the boiler's season follows every sweet harvest of the year. The craft is the one of [ref:technologies:sugar_making|sugar making]."
+msgstr ""
+
+msgctxt "professions.description"
 msgid "The tanner turns a raw hide into leather. The skin is soaked and limed to loosen the hair, cleaned and split, and then the tanning agent is worked into it: the hides are buried in a pit or a vat of oak bark, chestnut bark, myrobalan or [ref:products:sumac_leaves|sumac], or in a solution of [ref:products:alum|alum], and left there for weeks or months until the tannin has penetrated the whole thickness of the skin. The wet leather is then scraped, oiled and dried, and the smell of the yard is as notorious as its product.\n\nTanning is as old as the keeping of animals, and it was developed independently wherever hides were available. The pits of Mesopotamia and Egypt, the bark tanning of Europe, the alum tanneries of the medieval Mediterranean, the smoke and the brains used by the peoples of the Americas and of the Pacific, and the bark tanneries of West Africa all belong to one family of craft, each with its own agents and its own way of finishing the skin.\n\nIn the town the work is done in the [ref:buildings:leatherworker_house] and in the [ref:buildings:leatherworker_workshop], where separate vats and benches let fine skins be finished alongside the ordinary work. The [ref:products:hide|hide] of the [ref:buildings:slaughterhouse|slaughterhouse] is tanned with the [ref:products:oak_bark|oak bark], the [ref:products:chestnut_bark|chestnut bark], the [ref:products:galls|galls] and the [ref:products:alum|alum], and the result is the [ref:products:leather|leather], the finer [ref:products:morocco_leather|morocco leather] and the [ref:products:leather_clothes|leather clothes] cut from it. The craft is unlocked by [ref:technologies:leatherworking|leatherworking] and the fine leather by [ref:technologies:morocco_leather|morocco leather]."
+msgstr ""
+
+msgctxt "professions.description"
+msgid "The tobacco worker cures and cuts the leaf. Green leaf is picked, strung or laid in the curing barn, and dried slowly - by air, by sun or by a gentle fire below the racks - until it turns from green to brown and the harshness leaves it. Cured leaf is then aged, sorted by grade and cut, ready for smoking, chewing or snuff.\n\nCuring is judged by hand and nose: too damp and the leaf moulds, too hot and it burns, too fast and it stays green and bitter. The barn fires want feeding through the curing weeks, and the knives and presses that cut and pack the leaf wear quickly in a busy season. The worker's craft is patience measured in barns - a full curing house is a harvest hanging to dry.\n\nIn the city the tobacco worker works in the [ref:buildings:tobacco_workshop|Tobacco Workshop], where carts of green leaf arrive from the plantations and cured, cut tobacco goes out to the shops and the pipe smokers. The craft is the one of [ref:technologies:tobacco_curing|tobacco curing]."
 msgstr ""
 
 msgctxt "professions.description"
@@ -10004,6 +10016,10 @@ msgid "Distillation — boiling a liquid and cooling its vapour — was known in
 msgstr ""
 
 msgctxt "professions.flavor"
+msgid "Dried leaf alone is harsh and spoils quickly; curing is what makes tobacco keep. Growers in the Americas cured leaf by air, sun and smoke long before the plant reached other continents, and every land that took up the crop worked out its own curing barns and seasons. The curer's knowledge lives in the barn: heat, moisture and time turn a green harvest into leaf that keeps for years."
+msgstr ""
+
+msgctxt "professions.flavor"
 msgid "Extracting metal from ore by heat is an ancient, widespread art: copper was reduced from its ores in Anatolia, the Balkans, the Andes and Africa, each tradition developing its own furnace and flux. Smelters built clay shafts or bowl furnaces, layered ore with charcoal, and tapped the resulting metal or bloom. The basic chemistry changed little for millennia, though bellows, water power and larger furnaces steadily raised output. What changed most was scale, not the fundamental act of separating metal from stone."
 msgstr ""
 
@@ -10100,6 +10116,10 @@ msgid "Paper was invented in China, where craftsmen beat mulberry and other fibr
 msgstr ""
 
 msgctxt "professions.flavor"
+msgid "Papyrus grows in warm wetlands on several continents, and wherever its tall stems stood thick, people cut the pith into strips, crossed them in layers and pressed them into sheets. The sheet was light, cheap and quick to make beside dressed skins, so it became the everyday writing surface of the marsh countries. The craft asks little gear - a knife, water, a press and patience - which is why papyrus making stayed a small workshop trade along the rivers where the sedge grew thickest."
+msgstr ""
+
+msgctxt "professions.flavor"
 msgid "Perfumery grew from the preparation of aromatic resins, oils and flowers for ritual, medicine and adornment — practices documented in Egypt, India, Arabia, China and among Indigenous peoples of the Americas. Makers ground, steeped, macerated or distilled fragrant material, fixing scents in fats, oils or alcohol. Distillation improved and expanded the palette of essential oils; alcohol-based perfumes spread widely through trade. The desire to capture and preserve scent is near-universal, and the same techniques were reinvented in many places with local flowers, woods and resins."
 msgstr ""
 
@@ -10133,6 +10153,10 @@ msgstr ""
 
 msgctxt "professions.flavor"
 msgid "Stone dressing is prehistoric: hammerstones shaped rough blocks, and communities from the Nile to the Andes raised walls and tombs with them. Mortar was not universal — dry-stone work in many regions needed only skill and patience, while others used mud, lime or gypsum.\n\nMasons quarried, squared and set stone, cutting joints so weight passed cleanly into the wall. Tools changed slowly: bronze and iron chisels, wedges and levers did most of the work for ages. Their craft built houses, bridges, aqueducts and temples, and its proportions were often sacred knowledge passed between masters."
+msgstr ""
+
+msgctxt "professions.flavor"
+msgid "Sugar was made by boiling sweet juice down to crystals in South and Southeast Asia, and the craft travelled with the cane along the trade routes; beet and other sweet plants later gave it a second source in many lands. A good boiler judges the strike by eye and thread: take the pan too soon and the sugar stays syrup, too late and it darkens and burns. Skilled boilers were kept busy wherever juice was pressed, because the crystals, once struck, keep and travel as raw juice never could."
 msgstr ""
 
 msgctxt "professions.flavor"
@@ -10364,6 +10388,10 @@ msgid "Paper Maker"
 msgstr ""
 
 msgctxt "professions.name"
+msgid "Papyrus Maker"
+msgstr ""
+
+msgctxt "professions.name"
 msgid "Parchment Maker"
 msgstr ""
 
@@ -10424,6 +10452,10 @@ msgid "Stockman"
 msgstr ""
 
 msgctxt "professions.name"
+msgid "Sugar Boiler"
+msgstr ""
+
+msgctxt "professions.name"
 msgid "Swineherd"
 msgstr ""
 
@@ -10441,6 +10473,10 @@ msgstr ""
 
 msgctxt "professions.name"
 msgid "Teacher"
+msgstr ""
+
+msgctxt "professions.name"
+msgid "Tobacco Worker"
 msgstr ""
 
 msgctxt "professions.name"
