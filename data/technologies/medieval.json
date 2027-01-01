@@ -408,10 +408,10 @@
       "name": "Guilds",
       "era": "medieval",
       "science_cost": 50.0,
-      "prerequisites": [ [ "judiciary", "currency" ] ],
+      "prerequisites": [ [ "judiciary", "professional_schools" ] ],
       "icon": "guilds.png",
       "description": "Allows you to build the [ref:buildings:slaughterhouse] and upgrade [ref:buildings:butcher_house|butchers' houses] into it: the chartered guild gathers the yard butchers under one inspected roof.",
-      "flavor": "A guild is a sworn fellowship of masters of one craft: it fixes who may work, inspects the goods, and punishes false measures. Butchers were among the earliest to charter, because meat spoils and deceives quickly \u2014 the guild took the slaughter out of the yards into a common, inspected slaughterhouse, where every carcass passed before the masters' eyes."
+      "flavor": "A guild is a sworn fellowship of masters of one craft: it fixes who may work, inspects the goods, and punishes false measures. It takes the apprentice in, works him up through journeyman to master, and guards the secrets of the trade. Butchers were among the earliest to charter, because meat spoils and deceives quickly \u2014 the guild took the slaughter out of the yards into a common, inspected slaughterhouse, where every carcass passed before the masters' eyes."
     }
   ]
 }
