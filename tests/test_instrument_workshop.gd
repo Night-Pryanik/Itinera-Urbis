@@ -18,6 +18,7 @@ extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
 const BUILDING_ID := "instrument_maker_house"
+const MANUFACTORY_ID := "instrument_manufactory"
 const PRODUCT_ID := "string_instruments"
 const WIND_ID := "wind_instruments"
 const HARD_METALS := ["copper", "bronze", "brass", "iron", "steel"]
@@ -60,6 +61,18 @@ func _test_building(gd: Node) -> void:
     _check(building.get("default_recipes", []).has(PRODUCT_ID), "the house starts on gut-strung instruments")
     var icons = root.get_node("IconRegistry")
     _check(icons.get_texture(str(building.get("icon", ""))) != null, "the instrument maker's house icon loads")
+    _check(str(building.get("upgrades_into", "")) == MANUFACTORY_ID,
+        "the house upgrades into the instrument manufactory")
+    var manufactory: Dictionary = gd.get_building_data(MANUFACTORY_ID)
+    _check(not manufactory.is_empty(), "the instrument manufactory exists")
+    _check(str(manufactory.get("unlock_tech", "")) == "guilds",
+        "the instrument manufactory opens with Guilds")
+    _check(str(manufactory.get("profession", "")) == "instrument_maker",
+        "the instrument maker works in the manufactory")
+    _check(float(manufactory.get("production_slots", 0)) == 3.0,
+        "the manufactory has three production slots")
+    _check(icons.get_texture(str(manufactory.get("icon", ""))) != null,
+        "the instrument manufactory icon loads")
 
     var product: Dictionary = gd.products.get(PRODUCT_ID, {})
     _check(not product.is_empty(), "the string instruments are a product")
@@ -91,8 +104,8 @@ func _test_recipes(gd: Node, city: Node) -> void:
     for recipe in gd.crafts:
         if int(recipe.get("result", {}).get(PRODUCT_ID, 0)) > 0:
             count += 1
-            _check(recipe.get("produced_in", []) == [BUILDING_ID],
-                "the string instruments are made only in the house: " + str(recipe.get("id", "")))
+            _check(recipe.get("produced_in", []) == [BUILDING_ID, MANUFACTORY_ID],
+                "the string instruments are made only in the house and the manufactory: " + str(recipe.get("id", "")))
     _check(count == 3, "three recipes make string instruments (got %d)" % count)
 
     for recipe_id in expected:
@@ -128,8 +141,8 @@ func _test_wind_recipes(gd: Node, city: Node) -> void:
     for recipe in gd.crafts:
         if int(recipe.get("result", {}).get(WIND_ID, 0)) > 0:
             count += 1
-            _check(recipe.get("produced_in", []) == [BUILDING_ID],
-                "the wind instruments are made only in the house: " + str(recipe.get("id", "")))
+            _check(recipe.get("produced_in", []) == [BUILDING_ID, MANUFACTORY_ID],
+                "the wind instruments are made only in the house and the manufactory: " + str(recipe.get("id", "")))
     _check(count == 4, "four recipes make wind instruments (got %d)" % count)
 
     for recipe_id in expected:
@@ -171,8 +184,8 @@ func _test_percussion_recipes(gd: Node, city: Node) -> void:
     for recipe in gd.crafts:
         if int(recipe.get("result", {}).get(PERCUSSION_ID, 0)) > 0:
             count += 1
-            _check(recipe.get("produced_in", []) == [BUILDING_ID],
-                "the percussion instruments are made only in the house: " + str(recipe.get("id", "")))
+            _check(recipe.get("produced_in", []) == [BUILDING_ID, MANUFACTORY_ID],
+                "the percussion instruments are made only in the house and the manufactory: " + str(recipe.get("id", "")))
     _check(count == 3, "three recipes make percussion instruments (got %d)" % count)
 
     for recipe_id in expected:
