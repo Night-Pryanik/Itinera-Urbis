@@ -3,7 +3,7 @@
     {
       "id": "bread",
       "name": "Bread",
-      "produced_in": [ "bakery" ],
+      "produced_in": [ "baker_house", "bakery" ],
       "resources": { "flour": 10 },
       "result": { "bread": 20 },
       "time": 5
@@ -24,7 +24,7 @@
     {
       "id": "sweets_bakery",
       "name": "Bakery Sweets",
-      "produced_in": [ "bakery" ],
+      "produced_in": [ "baker_house", "bakery" ],
       "resources": [
         [ { "flour": 10 }, { "@sweet_fruits": 10 }, { "@nuts": 10 } ],
         { "@sweeteners": 10 }

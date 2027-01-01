@@ -4443,6 +4443,10 @@ msgid "Bakes bread from flour, the staple of the city diet."
 msgstr "Печёт хлеб из муки — основу рациона города."
 
 msgctxt "buildings.description"
+msgid "Bakes bread in a small yard oven: the staple of the city diet."
+msgstr "Печёт хлеб в небольшой дворовой печи: основа городского рациона."
+
+msgctxt "buildings.description"
 msgid "Bakes coal without air in a sealed brick kiln to drive off smoke and sulfur, leaving hard metallurgical coke."
 msgstr "Прокаливает каменный уголь без доступа воздуха в закрытой кирпичной печи, удаляя дым и серу и получая твёрдый металлургический кокс."
 
@@ -4879,6 +4883,10 @@ msgid "Bread needs only flour, water and fire, yet keeping a steady oven hot is 
 msgstr "Для хлеба нужны только мука, вода и огонь, но держать печь постоянно горячей — работа сама по себе. Общие печи известны с первых земледельческих городов во многих частях света; пекарня делает этот общий очаг постоянным местом в городе. Она превращает зерно, основной продукт питания, в еду, которую легко переносить и хранить."
 
 msgctxt "buildings.flavor"
+msgid "Bread needs only flour, water and fire, yet keeping even a small oven hot is work in itself. The yard baker tends one hearth for the household and the street; under the guild charter the bakers gather into the bakery, where several ovens and journeymen work under one inspected roof."
+msgstr "Хлебу нужны только мука, вода и огонь, но и маленькую печь держать горячей — труд сам по себе. Дворовый пекарь обслуживает один очаг для дома и улицы; по гильдейской хартии пекари собираются в пекарне, где несколько печей и подмастерьев работают под одной осматриваемой крышей."
+
+msgctxt "buildings.flavor"
 msgid "Butchery is as old as domestication: once animals are kept for milk or wool, their meat, hide and bones must eventually be processed. A slaughterhouse gathers that work in one place so that nothing of the animal is wasted. It links the pasture to the tanner, the soap maker and the kitchen."
 msgstr "Разделка скота известна с тех пор, как животных начали держать ради молока и шерсти: рано или поздно их мясо, шкуру и кости надо обработать. Скотобойня собирает эту работу в одном месте, чтобы ни одна часть животного не пропала. Она связывает пастбище с кожевником, мыловаром и кухней."
 
@@ -5097,6 +5105,10 @@ msgstr "Аптека"
 msgctxt "buildings.name"
 msgid "Art Workshop"
 msgstr "Художественная мастерская"
+
+msgctxt "buildings.name"
+msgid "Baker's House"
+msgstr "Дом пекаря"
 
 msgctxt "buildings.name"
 msgid "Bakery"
@@ -16446,8 +16458,8 @@ msgid "Allows you to build the [ref:buildings:silk_maker_house]: [ref:products:s
 msgstr "Позволяет строить [ref:buildings:silk_maker_house|дом шелковода]: [ref:products:silk_cocoon|коконы] → [ref:products:silk|шёлк]."
 
 msgctxt "technologies.description"
-msgid "Allows you to build the [ref:buildings:slaughterhouse] and upgrade [ref:buildings:butcher_house|butchers' houses] into it: the chartered guild gathers the yard butchers under one inspected roof."
-msgstr "Позволяет строить [ref:buildings:slaughterhouse|бойню] и улучшать в неё [ref:buildings:butcher_house|дома мясника]: гильдия по хартии собирает дворовых мясников под одной осматриваемой крышей."
+msgid "Allows you to build the [ref:buildings:slaughterhouse] and the [ref:buildings:bakery] and upgrade [ref:buildings:butcher_house|butchers' houses] and [ref:buildings:baker_house|bakers' houses] into them: the chartered guilds gather the yard butchers and bakers under inspected roofs."
+msgstr "Позволяет строить [ref:buildings:slaughterhouse|бойню] и [ref:buildings:bakery|пекарню] и улучшать в них [ref:buildings:butcher_house|дома мясника] и [ref:buildings:baker_house|дома пекаря]: гильдии по хартии собирают дворовых мясников и пекарей под осматриваемыми крышами."
 
 msgctxt "technologies.description"
 msgid "Allows you to build the [ref:buildings:smelter] and smelt metal out of ore."
