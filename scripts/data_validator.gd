@@ -692,7 +692,8 @@ const MODIFIER_FIELDS := {
         "building_production_multiplier": BUILDING_MAP,
         "profession_production_multiplier": PROFESSION_MAP,
         "building_production_slots": BUILDING_MAP,
-        "modifiers": {"array": {"target": LEAF, "type": LEAF, "value": LEAF, "mode": LEAF}},
+        "modifiers": {"array": {"target": LEAF, "type": LEAF, "value": LEAF, "mode": LEAF,
+                "carriers": {"array": LEAF}}},
     }},
     "terrain_modifiers": {"array": {
         "terrain_id": LEAF,

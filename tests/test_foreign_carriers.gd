@@ -19,6 +19,9 @@
 #      land carriers (a land-only capacity bonus).
 #   8. The unlocked road level gives a land voyage its time and incident effects, fixed at
 #      the departure; a sea voyage does not see the roads.
+#   9. Vulcanization gives its time and incident effects to the wheeled, animal-drawn land
+#      carrier only; the wheel-less pack train and the steam freight train do not get the
+#      rubber tyres, and the sea is left alone.
 extends SceneTree
 
 const WATCHDOG = preload("res://tests/watchdog.gd")
@@ -380,6 +383,86 @@ func _run() -> void:
     check(is_equal_approx(float(road_route.get("duration", 0.0)),
             300.0 * wagon_factor * (1.0 - best_time)),
             "the next departure takes the newly unlocked road level")
+
+    # 9. Vulcanization: solid rubber tyres need wheels. The wheeled horse wagon gets them,
+    # the pack train (no wheels) and the steam freight train on iron rails do not, and the
+    # sea is left alone.
+    var before_vulcan: Dictionary = city.get_voyage_effects("land")
+    var before_time := float(before_vulcan.get("voyage_time_reduction", 0.0))
+    var before_incident := float(before_vulcan.get("voyage_incident_reduction", 0.0))
+    var sea_before_vulcan: Dictionary = city.get_voyage_effects("sea")
+    # While Horse Collar is not researched the land carrier stays the pack train, which has
+    # no wheels: Vulcanization gives it nothing.
+    city.unlocked_technologies.erase("horse_collar")
+    if not city.unlocked_technologies.has("chemistry"):
+        city.unlocked_technologies.append("chemistry")
+    city.unlocked_technologies.append("vulcanization")
+    check(str(city.get_foreign_carrier("land").get("id", "")) == "pack_train",
+            "without Horse Collar the land carrier is the pack train")
+    var pack_vulcan: Dictionary = city.get_voyage_effects("land")
+    check(is_equal_approx(float(pack_vulcan.get("voyage_time_reduction", 0.0)), before_time)
+            and is_equal_approx(float(pack_vulcan.get("voyage_incident_reduction", 0.0)),
+                    before_incident),
+            "Vulcanization gives the wheel-less pack train nothing")
+    city.unlocked_technologies.erase("vulcanization")
+    city.unlocked_technologies.append("horse_collar")
+    city.unlocked_technologies.append("vulcanization")
+    var with_vulcan: Dictionary = city.get_voyage_effects("land")
+    check(is_equal_approx(float(with_vulcan.get("voyage_time_reduction", 0.0)) - before_time,
+            0.06)
+            and is_equal_approx(float(with_vulcan.get("voyage_incident_reduction", 0.0))
+                    - before_incident, 0.02),
+            "Vulcanization adds -6% time and -0.02 incident chance to the wheeled horse wagon")
+    check(is_equal_approx(float(with_vulcan.get("voyage_capacity_bonus", 0.0)), 0.25),
+            "Vulcanization leaves the cargo capacity bonus alone")
+    check(is_equal_approx(wagon_manager._effective_duration(partners.partner, with_vulcan),
+            300.0 * wagon_factor * (1.0 - before_time - 0.06)),
+            "the rubber tyres shorten the horse wagon's voyage")
+    gdata.game_balance["foreign_base_incident_chance"] = 0.4
+    check(is_equal_approx(wagon_manager._effective_incident_chance(with_vulcan, "land"),
+            (0.4 - before_incident - 0.02) * float(wagon.get("incident_chance_factor", 1.0))),
+            "the rubber tyres cut the horse wagon's incident chance")
+    gdata.game_balance["foreign_base_incident_chance"] = 0.0
+    var sea_with_vulcan: Dictionary = city.get_voyage_effects("sea")
+    check(is_equal_approx(float(sea_with_vulcan.get("voyage_time_reduction", 0.0)),
+            float(sea_before_vulcan.get("voyage_time_reduction", 0.0)))
+            and is_equal_approx(float(sea_with_vulcan.get("voyage_incident_reduction", 0.0)),
+                    float(sea_before_vulcan.get("voyage_incident_reduction", 0.0))),
+            "Vulcanization leaves a sea voyage alone")
+    # The departure fixes the rubber tyres: the wagon on its way keeps its duration, and the
+    # freight train unlocked later departs without the tyres' bonus.
+    var vulcan_manager = load("res://scripts/foreign_trade_manager.gd").new()
+    vulcan_manager.initialize(partners)
+    vulcan_manager.set_slot_limit(1)
+    city.add_to_storage("wheat", boosted, "common")
+    var vulcan_created: Dictionary = vulcan_manager.create_route("partner_1",
+            [_line("wheat", boosted)])
+    check(bool(vulcan_created.get("ok", false)), "a land route with the rubber tyres is created")
+    vulcan_manager.advance(0.1)
+    var vulcan_duration := 300.0 * wagon_factor * (1.0 - before_time - 0.06)
+    var vulcan_route: Dictionary = vulcan_manager.get_route(str(vulcan_created.get("route_id", "")))
+    check(is_equal_approx(float(vulcan_route.get("duration", 0.0)), vulcan_duration),
+            "the horse wagon's departure takes the rubber tyres' time reduction")
+    city.unlocked_technologies.append("steam_power")
+    var train: Dictionary = city.get_foreign_carrier("land")
+    var train_factor := float(train.get("time_factor", 1.0))
+    check(str(train.get("id", "")) == "freight_train",
+            "Steam Power brings the freight train")
+    var train_effects: Dictionary = city.get_voyage_effects("land")
+    check(is_equal_approx(float(train_effects.get("voyage_time_reduction", 0.0)), before_time)
+            and is_equal_approx(float(train_effects.get("voyage_incident_reduction", 0.0)),
+                    before_incident),
+            "the steam freight train does not get the rubber tyres' voyage effects")
+    check(int(city.get_foreign_carrier_capacity("land"))
+            == int(floor(float(train.get("capacity", 0)) * 1.25)),
+            "the Rolling Mill capacity bonus still applies to the freight train")
+    city.add_to_storage("wheat", boosted, "common")
+    vulcan_manager.advance(vulcan_duration + 0.01)
+    var train_route: Dictionary = vulcan_manager.get_route(str(vulcan_created.get("route_id", "")))
+    check(is_equal_approx(float(train_route.get("duration", 0.0)),
+            300.0 * train_factor * (1.0 - before_time))
+            and str(train_route.get("carrier_id", "")) == "freight_train",
+            "the next departure uses the freight train without the rubber tyres' bonus")
 
     _finish()
 
