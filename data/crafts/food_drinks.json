@@ -12,7 +12,7 @@
       // The same sweets can be made in either building with flour, sweet fruit or nuts on hand.
       "id": "sweets_confectioner",
       "name": "Confectioner's Sweets",
-      "produced_in": [ "confectioner_house" ],
+      "produced_in": [ "confectioner_house", "confectioner_workshop" ],
       "resources": [
         [ { "flour": 10 }, { "@sweet_fruits": 10 }, { "@nuts": 10 } ],
         { "@sweeteners": 10 }
@@ -37,7 +37,7 @@
       // The prestige recipe is available only after the sales of sweets earn its brand tier.
       "id": "branded_sweets",
       "name": "Marzipan",
-      "produced_in": [ "confectioner_house" ],
+      "produced_in": [ "confectioner_house", "confectioner_workshop" ],
       "resources": [ { "@nuts": 10 }, { "@sweeteners": 10 } ],
       "result": { "branded_sweets": 10 },
       "time": 10.0,
@@ -50,7 +50,7 @@
       // (data/craft_extras.json).
       "id": "chocolate",
       "name": "Chocolate",
-      "produced_in": [ "confectioner_house" ],
+      "produced_in": [ "confectioner_house", "confectioner_workshop" ],
       "resources": [ { "cocoa": 20 }, { "@sweeteners": 10 } ],
       "result": { "chocolate": 10 },
       "extra_kinds": [ "milk", "fruit", "nut" ],
@@ -64,7 +64,7 @@
       // The additions of the base recipe are open to it as well.
       "id": "branded_chocolate",
       "name": "Branded Chocolate",
-      "produced_in": [ "confectioner_house" ],
+      "produced_in": [ "confectioner_house", "confectioner_workshop" ],
       "resources": [ { "cocoa": 20 }, { "@sweeteners": 10 } ],
       "result": { "branded_chocolate": 10 },
       "extra_kinds": [ "milk", "fruit", "nut" ],

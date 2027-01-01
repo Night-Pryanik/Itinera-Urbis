@@ -9,7 +9,7 @@
       // which must be cleaned, twisted and dried before it can be strung.
       "id": "string_instruments",
       "name": "String Instruments (gut strings)",
-      "produced_in": [ "instrument_workshop" ],
+      "produced_in": [ "instrument_maker_house", "instrument_manufactory" ],
       "resources": { "planks": 20, "guts": 20 },
       "result": { "string_instruments": 10 },
       "time": 12.0,
@@ -19,7 +19,7 @@
     {
       "id": "string_instruments_silk",
       "name": "String Instruments (silk strings)",
-      "produced_in": [ "instrument_workshop" ],
+      "produced_in": [ "instrument_maker_house", "instrument_manufactory" ],
       "resources": { "planks": 20, "silk": 5 },
       "result": { "string_instruments": 10 },
       "time": 10.0,
@@ -31,7 +31,7 @@
       // steel, or the silver and gold of the costliest instruments.
       "id": "string_instruments_metal",
       "name": "String Instruments (metal strings)",
-      "produced_in": [ "instrument_workshop" ],
+      "produced_in": [ "instrument_maker_house", "instrument_manufactory" ],
       "resources": [
         { "planks": 20 },
         [
@@ -58,7 +58,7 @@
       // a metal horn must be hammered, bent and soldered, so it is the slowest.
       "id": "wind_instruments",
       "name": "Wind Instruments (wood)",
-      "produced_in": [ "instrument_workshop" ],
+      "produced_in": [ "instrument_maker_house", "instrument_manufactory" ],
       "resources": { "planks": 20 },
       "result": { "wind_instruments": 10 },
       "time": 10.0,
@@ -68,7 +68,7 @@
     {
       "id": "wind_instruments_reed",
       "name": "Wind Instruments (reed)",
-      "produced_in": [ "instrument_workshop" ],
+      "produced_in": [ "instrument_maker_house", "instrument_manufactory" ],
       "resources": [ [ { "bamboo": 20 }, { "papyrus_plant": 20 } ] ],
       "result": { "wind_instruments": 10 },
       "time": 8.0,
@@ -78,7 +78,7 @@
     {
       "id": "wind_instruments_ceramic",
       "name": "Wind Instruments (ceramic)",
-      "produced_in": [ "instrument_workshop" ],
+      "produced_in": [ "instrument_maker_house", "instrument_manufactory" ],
       "resources": [ [ { "kaolin": 20 }, { "clay": 20 } ] ],
       "result": { "wind_instruments": 10 },
       "time": 8.0,
@@ -90,7 +90,7 @@
       // iron and steel, or the silver and gold of ceremonial trumpets.
       "id": "wind_instruments_metal",
       "name": "Wind Instruments (metal)",
-      "produced_in": [ "instrument_workshop" ],
+      "produced_in": [ "instrument_maker_house", "instrument_manufactory" ],
       "resources": [
         [
           { "copper": 5 },
@@ -114,7 +114,7 @@
       // after Leatherworking, and cast or hammered gongs, cymbals and bells after Metallurgy.
       "id": "percussion_instruments",
       "name": "Percussion Instruments (wood)",
-      "produced_in": [ "instrument_workshop" ],
+      "produced_in": [ "instrument_maker_house", "instrument_manufactory" ],
       "resources": { "planks": 20 },
       "result": { "percussion_instruments": 10 },
       "time": 10.0,
@@ -124,7 +124,7 @@
     {
       "id": "percussion_instruments_leather",
       "name": "Percussion Instruments (leather)",
-      "produced_in": [ "instrument_workshop" ],
+      "produced_in": [ "instrument_maker_house", "instrument_manufactory" ],
       "resources": { "planks": 10, "leather": 10 },
       "result": { "percussion_instruments": 10 },
       "time": 8.0,
@@ -137,7 +137,7 @@
       // for the great cast bells.
       "id": "percussion_instruments_metal",
       "name": "Percussion Instruments (metal)",
-      "produced_in": [ "instrument_workshop" ],
+      "produced_in": [ "instrument_maker_house", "instrument_manufactory" ],
       "resources": [
         [
           { "copper": 5 },
