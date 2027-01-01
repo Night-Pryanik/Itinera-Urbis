@@ -174,6 +174,18 @@ var _tech_tooltip_hover_timer: float = 0.0
 var _tech_tooltip_leave_timer: float = 0.0
 var _tech_tooltip_locked: bool = false
 
+# The long tap on a small icon of the unlocked content of a technology button.
+# A finger has no hover, so the built-in tooltip of the icon is never shown on a
+# touch screen; a hold opens the same wrapping tooltip at the finger.
+const UNLOCK_LONG_TAP_MOVE_TOLERANCE: float = 12.0
+var _unlock_tooltip_panel: Panel = null
+var _unlock_tooltip_label: Label = null
+var _unlock_long_tap_index: int = -1
+var _unlock_long_tap_pos: Vector2 = Vector2.ZERO
+var _unlock_long_tap_icon: TextureRect = null
+var _unlock_long_tap_elapsed: float = 0.0
+var _unlock_long_tap_delay: float = TECH_TOOLTIP_DELAY
+
 var _search_field: LineEdit = null
 var _search_popup: PanelContainer = null
 var _search_scroll: ScrollContainer = null
@@ -282,6 +294,7 @@ func setup(parent: Control, current_lbl: Label, science_lbl: Label = null):
     _build_ui(parent)
     _setup_science_tooltip()
     _setup_tech_tooltip()
+    _setup_unlock_tooltip()
 
 func _init() -> void:
     # The metrics are always consistent with the zoom, even before the setup.
@@ -315,6 +328,7 @@ func _as_msdf_font(face: Font) -> Font:
 # The face of the interface has changed (the player has chosen another one): the distance
 # field is built from the new face and given to the labels of the tree.
 func _on_theme_changed() -> void:
+    _hide_unlock_tooltip()
     var face: Font = get_theme_font("font", "Label")
     if face == _msdf_source:
         return
@@ -602,6 +616,32 @@ func _setup_tech_tooltip() -> void:
     tech_tooltip_label.meta_underlined = false
     tech_tooltip_label.meta_clicked.connect(_on_tech_tooltip_meta_clicked)
     tech_tooltip_scroll.add_child(tech_tooltip_label)
+
+func _setup_unlock_tooltip() -> void:
+    # The panel of the long-tap tooltip of an unlocked-content icon. It repeats the
+    # surface of the built-in tooltip (SurfaceTooltip = UI_THEME.tooltip(): a 1 px
+    # border and 6/6/4/4 content margins) and wraps the text with the same builder
+    # as WrappedTooltip uses for the hover of these icons.
+    if _unlock_tooltip_panel != null:
+        return
+    _unlock_tooltip_panel = Panel.new()
+    _unlock_tooltip_panel.name = "UnlockIconTooltip"
+    _unlock_tooltip_panel.visible = false
+    # IGNORE: the tooltip must not swallow the touch that dismisses it.
+    _unlock_tooltip_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _unlock_tooltip_panel.z_index = 1100
+    _unlock_tooltip_panel.top_level = true
+    _unlock_tooltip_panel.theme_type_variation = &"SurfaceTooltip"
+    add_child(_unlock_tooltip_panel)
+
+    _unlock_tooltip_label = WrappedTooltip.build("")
+    _unlock_tooltip_label.set_anchors_preset(Control.PRESET_FULL_RECT)
+    # 1 px of border plus the content margins of UI_THEME.tooltip().
+    _unlock_tooltip_label.offset_left = 7
+    _unlock_tooltip_label.offset_top = 5
+    _unlock_tooltip_label.offset_right = -7
+    _unlock_tooltip_label.offset_bottom = -5
+    _unlock_tooltip_panel.add_child(_unlock_tooltip_label)
 
 # --- The tooltip of the breakdown of the science ("Science: X/sec") ---
 # A panel in the style of the other tooltips of the project (mouse_filter IGNORE — it does not interfere with
@@ -962,6 +1002,7 @@ func focus_tech(tech_id: String) -> void:
         if not _tech_nodes.has(tech_id):
             return
     _hide_tech_tooltip()
+    _hide_unlock_tooltip()
     # A zoom still in flight would move the tree while the scroll glides to the technology.
     if _zoom_animating:
         _settle_zoom()
@@ -1134,6 +1175,9 @@ func _input(event: InputEvent) -> void:
             if delta.length() < DRAG_THRESHOLD:
                 return
             _dragging = true
+            # Panning the tree dismisses the tooltip left by a long tap on an icon.
+            _cancel_unlock_long_tap()
+            _hide_unlock_tooltip()
             # The button under the cursor receives the release of this gesture. Its
             # pressed signal must not research anything.
             _suppress_click = true
@@ -1160,11 +1204,19 @@ func _handle_touch(event: InputEvent) -> void:
     if event is InputEventScreenTouch:
         var touch := event as InputEventScreenTouch
         if touch.pressed:
+            # A new gesture dismisses the tooltip left by the previous long tap.
+            _hide_unlock_tooltip()
+            # A short tap after a long tap must still select its technology.
+            _suppress_click = false
             _touches[touch.index] = touch.position
             if _touches.size() == 2 and not _pinching:
                 _begin_pinch()
+            else:
+                _begin_unlock_long_tap(touch.index, touch.position)
         else:
             _touches.erase(touch.index)
+            if touch.index == _unlock_long_tap_index:
+                _cancel_unlock_long_tap()
             if _pinching and _touches.size() < 2:
                 _end_pinch()
         return
@@ -1172,6 +1224,11 @@ func _handle_touch(event: InputEvent) -> void:
         var drag := event as InputEventScreenDrag
         if _touches.has(drag.index):
             _touches[drag.index] = drag.position
+        if drag.index == _unlock_long_tap_index \
+                and drag.position.distance_to(_unlock_long_tap_pos) \
+                        > UNLOCK_LONG_TAP_MOVE_TOLERANCE:
+            # A moving finger scrolls the tree: it is not inspecting an icon.
+            _cancel_unlock_long_tap()
         if not _pinching:
             return
         var pair := _pinch_pair()
@@ -1181,6 +1238,109 @@ func _handle_touch(event: InputEvent) -> void:
         var middle: Vector2 = (pair[0] + pair[1]) * 0.5
         zoom_to(_pinch_start_zoom * distance / _pinch_start_distance, middle)
         get_viewport().set_input_as_handled()
+
+# --- The long tap on the icons of the unlocked content ---
+# The engine shows tooltip_text only on mouse hover. On a touch screen a hold starts
+# the same delay as the hover of the tree, and then opens the same wrapping tooltip
+# at the finger. The tooltip stays until the next gesture, so the player has time to
+# read a long list of unlocked recipes after lifting the finger.
+
+func _begin_unlock_long_tap(index: int, pos: Vector2) -> void:
+    _cancel_unlock_long_tap()
+    if _pinching or _touches.size() != 1 or not is_visible_in_tree():
+        return
+    var icon := _find_unlock_icon_at(pos)
+    if icon == null or str(icon.tooltip_text).is_empty():
+        return
+    _unlock_long_tap_index = index
+    _unlock_long_tap_pos = pos
+    _unlock_long_tap_elapsed = 0.0
+    _unlock_long_tap_delay = _unlock_tooltip_delay()
+    _unlock_long_tap_icon = icon
+
+func _cancel_unlock_long_tap() -> void:
+    _unlock_long_tap_index = -1
+    _unlock_long_tap_icon = null
+    _unlock_long_tap_elapsed = 0.0
+
+func _process_unlock_long_tap(delta: float) -> void:
+    if _unlock_long_tap_index < 0:
+        return
+    var icon := _unlock_long_tap_icon
+    if not is_visible_in_tree() or _pinching or _touches.size() != 1 \
+            or not _touches.has(_unlock_long_tap_index) \
+            or icon == null or not is_instance_valid(icon):
+        _cancel_unlock_long_tap()
+        return
+    _unlock_long_tap_elapsed += delta
+    if _unlock_long_tap_elapsed < _unlock_long_tap_delay:
+        return
+    var tip := str(icon.tooltip_text)
+    _cancel_unlock_long_tap()
+    if tip.is_empty():
+        return
+    _show_unlock_tooltip(tip, _unlock_long_tap_pos)
+    # The emulated release of the finger must not select the technology: a long tap
+    # inspects an icon, a short tap presses its button as before.
+    _suppress_click = true
+
+func _unlock_tooltip_delay() -> float:
+    var main_map = get_tree().root.find_child("MainMap", true, false)
+    if main_map != null and main_map.has_method("get_hover_delay"):
+        return maxf(0.0, float(main_map.get_hover_delay()))
+    return TECH_TOOLTIP_DELAY
+
+# The icon of the unlocked content under a point of the viewport, or null.
+func _find_unlock_icon_at(pos: Vector2) -> TextureRect:
+    if _scroll == null or not _scroll.get_global_rect().has_point(pos):
+        return null
+    for entry in _tech_nodes.values():
+        var btn: Button = entry.get("button")
+        if btn == null or not is_instance_valid(btn) or not btn.get_global_rect().has_point(pos):
+            continue
+        var strip := btn.get_node_or_null("UnlockIconsScroll") as ScrollContainer
+        if strip == null or not strip.get_global_rect().has_point(pos):
+            continue
+        var row := strip.get_node_or_null("UnlockIconsRow") as HBoxContainer
+        if row == null:
+            continue
+        for child in row.get_children():
+            if child is TextureRect and child.get_global_rect().has_point(pos):
+                return child as TextureRect
+    return null
+
+func _show_unlock_tooltip(tip: String, pos: Vector2) -> void:
+    if _unlock_tooltip_panel == null or _unlock_tooltip_label == null or tip.is_empty():
+        return
+    _unlock_tooltip_label.text = tip
+    var wrap_width := minf(WrappedTooltip.natural_width(_unlock_tooltip_label, tip),
+            WrappedTooltip.DEFAULT_MAX_WIDTH)
+    _unlock_tooltip_label.custom_minimum_size = Vector2(wrap_width, 0.0)
+    # The wrapped height is measured at the width the label will actually get:
+    # a fresh label reports the height of one unwrapped line until it is laid out.
+    var font: Font = _unlock_tooltip_label.get_theme_font("font")
+    if font == null:
+        font = ThemeDB.fallback_font
+    var font_size: int = _unlock_tooltip_label.get_theme_font_size("font_size")
+    var text_size: Vector2 = font.get_string_size(
+            tip, HORIZONTAL_ALIGNMENT_LEFT, wrap_width, font_size,
+            TextServer.BREAK_WORD_BOUND | TextServer.BREAK_MANDATORY)
+    var panel_size := Vector2(wrap_width + 14.0, ceilf(text_size.y) + 10.0)
+    _unlock_tooltip_panel.size = panel_size
+    var viewport_size := get_viewport_rect().size
+    var tip_pos := pos + Vector2(15, 15)
+    if tip_pos.x + panel_size.x > viewport_size.x:
+        tip_pos.x = pos.x - panel_size.x - 15.0
+    if tip_pos.y + panel_size.y > viewport_size.y:
+        tip_pos.y = pos.y - panel_size.y - 15.0
+    tip_pos.x = clampf(tip_pos.x, 0.0, maxf(0.0, viewport_size.x - panel_size.x))
+    tip_pos.y = clampf(tip_pos.y, 0.0, maxf(0.0, viewport_size.y - panel_size.y))
+    _unlock_tooltip_panel.position = tip_pos
+    _unlock_tooltip_panel.show()
+
+func _hide_unlock_tooltip() -> void:
+    if _unlock_tooltip_panel != null:
+        _unlock_tooltip_panel.hide()
 
 func _begin_pinch() -> void:
     var pair := _pinch_pair()
@@ -1196,6 +1356,8 @@ func _begin_pinch() -> void:
     _pinching = true
     _pinch_start_distance = maxf(_pinch_distance(pair), PINCH_MIN_DISTANCE)
     _pinch_start_zoom = _zoom_visual
+    _cancel_unlock_long_tap()
+    _hide_unlock_tooltip()
     _drag_possible = false
     _dragging = false
 
@@ -1809,6 +1971,8 @@ func _update_era_header() -> void:
 
 func rebuild():
     _hide_tech_tooltip()
+    _hide_unlock_tooltip()
+    _cancel_unlock_long_tap()
     _hovered_tooltip_tech_id = ""
     hide_search_results()
     _stop_focus_scroll()
@@ -2077,7 +2241,12 @@ func _add_unlock_icons(btn: Button, tech_id: String):
         icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
         icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
         icon.texture = tex
-        icon.tooltip_text = item.get("tip", "")
+        var tip: String = str(item.get("tip", ""))
+        icon.tooltip_text = tip
+        # The same wrapping tooltip as the long tap uses on a touch screen: a long
+        # list of unlocked recipes does not run off the edge of the window.
+        if not tip.is_empty():
+            WrappedTooltip.attach(icon, tip)
         icon.mouse_filter = Control.MOUSE_FILTER_PASS
         row.add_child(icon)
 
@@ -2571,6 +2740,7 @@ func _on_tech_tooltip_mouse_exited(tech_id: String) -> void:
 func _show_tech_tooltip(tech_id: String, mouse_pos: Vector2, keep_position: bool = false) -> void:
     if tech_tooltip_panel == null or tech_tooltip_label == null:
         return
+    _hide_unlock_tooltip()
     var old_position := tech_tooltip_panel.position
     tech_tooltip_label.text = _tech_tooltip_text(tech_id)
     tech_tooltip_label.reset_size()
@@ -3306,6 +3476,8 @@ func _build_arrow_path(parent_right: Vector2, child_left: Vector2, parent_col: i
 func _process_tech_tooltip(delta: float) -> void:
     if not is_visible_in_tree():
         _hide_tech_tooltip()
+        _hide_unlock_tooltip()
+        _cancel_unlock_long_tap()
         _hovered_tooltip_tech_id = ""
         return
     var mouse_pos := get_viewport().get_mouse_position()
@@ -3327,6 +3499,7 @@ func _process_tech_tooltip(delta: float) -> void:
 
 func _process(_delta: float) -> void:
     _process_tech_tooltip(_delta)
+    _process_unlock_long_tap(_delta)
     _process_focus_animation(_delta)
 
     # ScrollContainer has no per-pixel scroll signal, so the pinned headings follow the
