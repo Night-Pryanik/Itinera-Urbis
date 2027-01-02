@@ -141,10 +141,48 @@ static func get_max_scroll_tech_mult() -> float:
             mult *= 1.0 + value / 100.0
     return mult
 
-## Cargo throughput (units/sec) of a sea trade route between harbors.
+## Cargo throughput (units/sec) of a sea trade route between harbors: the base
+## sea_trade_flow_rate scaled by the throughput of the best sea carrier the city can
+## send now (CityData.get_foreign_carrier). A carrier's throughput is its cargo per
+## voyage divided by its voyage time factor, so a larger or faster carrier moves more
+## cargo per second; the baseline carrier of the sea gives the base rate itself. A
+## carrier that is a good of the city counts only while the warehouse holds one
+## voyage's wear of it, the same availability rule as the distant trade.
 static func get_sea_trade_flow_rate() -> float:
     var rate := float(GameData.game_balance.get("sea_trade_flow_rate", 60.0))
-    return rate if rate > 0.0 else 60.0
+    if rate <= 0.0:
+        rate = 60.0
+    return rate * get_sea_carrier_throughput_mult()
+
+## The throughput of the best available sea carrier relative to the baseline sea
+## carrier (the first sea record of foreign_carriers): 1.0 when the baseline is the
+## best available or the carrier data is missing.
+static func get_sea_carrier_throughput_mult() -> float:
+    var carriers = GameData.game_balance.get("foreign_carriers", [])
+    if not (carriers is Array):
+        return 1.0
+    var baseline: Dictionary = {}
+    for carrier in carriers:
+        if carrier is Dictionary and str(carrier.get("mode", "")) == "sea":
+            baseline = carrier
+            break
+    if baseline.is_empty():
+        return 1.0
+    var base_throughput := _carrier_throughput(baseline)
+    if base_throughput <= 0.0:
+        return 1.0
+    var current: Dictionary = CityData.get_foreign_carrier("sea")
+    if current.is_empty():
+        return 1.0
+    return _carrier_throughput(current) / base_throughput
+
+## The cargo a carrier moves per unit of voyage time: capacity / time_factor.
+static func _carrier_throughput(carrier: Dictionary) -> float:
+    var capacity := float(carrier.get("capacity", 0.0))
+    var time_factor := float(carrier.get("time_factor", 1.0))
+    if time_factor <= 0.0:
+        time_factor = 1.0
+    return capacity / time_factor
 
 ## Tech multiplier for the per-hex charge of the outpost fee: reads
 ## data/modifiers.json, target = "outpost_fee_distance_cost" ("Bills of Exchange"

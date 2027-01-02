@@ -325,7 +325,8 @@ func _update_route_capacity_label() -> void:
 
 
 # The label of the section names the carrier of each transport mode now and its cargo, one
-# line per mode; the tooltip gives the share of the partner's round trip each carrier takes
+# line per mode; the tooltip gives the share of the partner's round trip each carrier takes,
+# the carrier good it spends per completed voyage (a carrier that is a good of the city)
 # and, when the city has a road level above the trail, the voyage effect of that road.
 func _update_carrier_label() -> void:
     var lines: Array = []
@@ -340,8 +341,14 @@ func _update_carrier_label() -> void:
                 else maxi(0, int(carrier.get("capacity", 100)))
         lines.append(tr("%s: %s — %d units per voyage") % [mode_name,
                 str(carrier.get("name", "")), maxi(0, capacity)])
-        tooltips.append(tr("%s: voyage time %d%% of the partner's round trip") % [mode_name,
-                int(round(clampf(float(carrier.get("time_factor", 1.0)), 0.01, 10.0) * 100.0))])
+        var tooltip := tr("%s: voyage time %d%% of the partner's round trip") % [mode_name,
+                int(round(clampf(float(carrier.get("time_factor", 1.0)), 0.01, 10.0) * 100.0))]
+        var wear := int(CityData.get_foreign_carrier_wear_amount(carrier)) \
+                if CityData.has_method("get_foreign_carrier_wear_amount") else 0
+        if wear > 0:
+            tooltip += "\n" + tr("%s: spends %d %s per completed voyage") % [mode_name, wear,
+                    GameData.get_product_name(str(carrier.get("item", "")))]
+        tooltips.append(tooltip)
     var road_level := int(GameData.get_max_unlocked_road_level())
     var road: Dictionary = GameData.get_road_by_level(road_level)
     var road_time := float(road.get("voyage_time_reduction", 0.0))

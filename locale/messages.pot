@@ -417,6 +417,9 @@ msgstr ""
 msgid "%s: quality priority — %s"
 msgstr ""
 
+msgid "%s: spends %d %s per completed voyage"
+msgstr ""
+
 msgid "%s: up to %d units/sec per section"
 msgstr ""
 
@@ -1734,7 +1737,16 @@ msgstr ""
 msgid "Foreign trade carrier \"%s\" breaks the progression of capacity and voyage time."
 msgstr ""
 
+msgid "Foreign trade carrier \"%s\" wears a non-positive number of units per voyage."
+msgstr ""
+
 msgid "Foreign trade carrier: broken progression"
+msgstr ""
+
+msgid "Foreign trade carrier: unknown carrier good"
+msgstr ""
+
+msgid "Foreign trade carrier: wear must be positive"
 msgstr ""
 
 msgid "Found %d problems. Some recipes, resources and technologies may work incorrectly — check the files in the res://data folder."
@@ -3771,6 +3783,9 @@ msgstr ""
 msgid "The vessel from %s was delayed by storms under repair (stops: %d); the cargo arrived whole. Sold for %d coins, bought for %d coins."
 msgstr ""
 
+msgid "The wear of a carrier that is a good of the city (game_balance.foreign_trade.foreign_carriers) must be a positive number of units of the carrier good."
+msgstr ""
+
 msgid "The widest coastal strip, in hexes."
 msgstr ""
 
@@ -4478,6 +4493,14 @@ msgid "Brews various low-alcohol drinks by fermentation."
 msgstr ""
 
 msgctxt "buildings.description"
+msgid "Builds [ref:products:draft_wagon|draft wagons] for the roads and the distant land trade."
+msgstr ""
+
+msgctxt "buildings.description"
+msgid "Builds decked seagoing ships for the distant trade and keeps the [ref:products:wooden_boat|wooden boats] of the coast on the stocks."
+msgstr ""
+
+msgctxt "buildings.description"
 msgid "Builds sturdy wooden boats rigged with cloth sails and rope."
 msgstr ""
 
@@ -4726,6 +4749,10 @@ msgid "A bloomery reduces iron ore below the melting point, leaving a spongy mas
 msgstr ""
 
 msgctxt "buildings.flavor"
+msgid "A boatyard builds for the river and the coast; a shipyard builds for the open sea. The difference is a decked hull that can carry a load through a following sea, a sternpost rudder that steers it, and a yard large enough to season timber, lay a keel and step a mast at once. Shipwrights of the Indian Ocean sewed their planks without iron, the shipwrights of the Celestial Empire built watertight bulkheads into their junks, and the northern yards raised the clinker-built merchant hull with its high sides and square sail. The shipyard of the city gathers those crafts under one roof: the [ref:professions:shipwright|shipwrights] build the ships of the distant trade and keep the wooden boats of the coast in repair."
+msgstr ""
+
+msgctxt "buildings.flavor"
 msgid "A bow is a thing of patience: the stave must season, the string must be twisted tight, and the wood must bend without breaking. The rack of staves drying by the wall is the sign of the shop, and the bowyer's craft is as old as the hunt and the battle that both ask for arrows."
 msgstr ""
 
@@ -4855,6 +4882,10 @@ msgstr ""
 
 msgctxt "buildings.flavor"
 msgid "A university is not a larger scriptorium: the work changes from copying what was written to teaching it and asking what else might be true. Houses of higher learning took different names in different regions — academies, madrasas, monastery schools, guilds of masters — but each kept texts, teachers and pupils together in one place."
+msgstr ""
+
+msgctxt "buildings.flavor"
+msgid "A wagon is a box on wheels, and the whole of the craft is in the wheels: a hub turned true, spokes that take the load, an axle that runs cool, and a metal tyre shrunk on hot to hold the rim together. The wainwright's shop grew wherever roads and loads did, from the ox-carts of the river valleys to the carriages of the cities. In the city the [ref:professions:coachbuilder|coachbuilders] build the draft wagon from [ref:products:planks|planks], a cover of [ref:products:fabric|cloth], [ref:products:canvas|canvas] or [ref:products:leather|leather], and fittings of hard metal; the wagon then carries the goods of the distant land trade."
 msgstr ""
 
 msgctxt "buildings.flavor"
@@ -5186,6 +5217,10 @@ msgid "Carpenter's Workshop"
 msgstr ""
 
 msgctxt "buildings.name"
+msgid "Carriage Workshop"
+msgstr ""
+
+msgctxt "buildings.name"
 msgid "Chandler's House"
 msgstr ""
 
@@ -5411,6 +5446,10 @@ msgstr ""
 
 msgctxt "buildings.name"
 msgid "Sewers"
+msgstr ""
+
+msgctxt "buildings.name"
+msgid "Shipyard"
 msgstr ""
 
 msgctxt "buildings.name"
@@ -6005,6 +6044,14 @@ msgstr ""
 
 msgctxt "crafts.description"
 msgid "Builds a boat from reeds."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Builds a decked seagoing hull from [ref:products:planks|planks], [ref:products:canvas|canvas] and [ref:products:ropes|ropes]."
+msgstr ""
+
+msgctxt "crafts.description"
+msgid "Builds a wagon from [ref:products:planks|planks], a cover of [ref:products:fabric|fabric], [ref:products:canvas|canvas] or [ref:products:leather|leather], and fittings of hard metal."
 msgstr ""
 
 msgctxt "crafts.description"
@@ -7536,6 +7583,10 @@ msgid "Coffee"
 msgstr ""
 
 msgctxt "crafts.name"
+msgid "Cogs"
+msgstr ""
+
+msgctxt "crafts.name"
 msgid "Coke"
 msgstr ""
 
@@ -7625,6 +7676,10 @@ msgstr ""
 
 msgctxt "crafts.name"
 msgid "Damascus Weapons"
+msgstr ""
+
+msgctxt "crafts.name"
+msgid "Draft Wagons"
 msgstr ""
 
 msgctxt "crafts.name"
@@ -8700,6 +8755,10 @@ msgid "Cog"
 msgstr ""
 
 msgctxt "game_balance.foreign_trade.foreign_carriers.name"
+msgid "Draft wagon"
+msgstr ""
+
+msgctxt "game_balance.foreign_trade.foreign_carriers.name"
 msgid "Freight train"
 msgstr ""
 
@@ -8709,10 +8768,6 @@ msgstr ""
 
 msgctxt "game_balance.foreign_trade.foreign_carriers.name"
 msgid "Galley"
-msgstr ""
-
-msgctxt "game_balance.foreign_trade.foreign_carriers.name"
-msgid "Horse wagon train"
 msgstr ""
 
 msgctxt "game_balance.foreign_trade.foreign_carriers.name"
@@ -9188,7 +9243,7 @@ msgid "Blacksmith and jeweler: +10% production"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
-msgid "Builder, ropemaker, boatbuilder: +10% production"
+msgid "Builder, ropemaker, shipwright: +10% production"
 msgstr ""
 
 msgctxt "modifiers.tech_modifiers.name"
@@ -9456,6 +9511,10 @@ msgid "Gums"
 msgstr ""
 
 msgctxt "product_groups.name"
+msgid "Hard Metals"
+msgstr ""
+
+msgctxt "product_groups.name"
 msgid "Heavy Greases"
 msgstr ""
 
@@ -9716,7 +9775,7 @@ msgid "A swineherd is the keeper of pigs. The pig is the most omnivorous of the 
 msgstr ""
 
 msgctxt "professions.description"
-msgid "A tar collector gathers the materials that give tar and resin from where they come to hand: bitumen and asphalt that seep from the earth, resin that bleeds from conifer bark, pitchy lumps drying on the trunk. The collector skims the seeps, scrapes the resin from the bark and digs the asphalt from its lakes, and carries the raw material in lumps and pots to the yard. Nothing is heated and nothing is burned here: the craft is finding where the earth gives up its tar, and taking it clean.\n\nIt is work of walking, waiting and watching. Seeps flow after rain and heat, resin runs when the sun is on the bark, and a collector who knows the ground comes back to the same trees and springs year after year. Knives and scrapers dull on resin and stone, pots crack under heavy lumps, and every load is carried a long way from the pit to the town. Bitumen gathered dirty, or resin cut thick with bark, carries grit into every later melt in the distiller's retorts.\n\nIn the city the tar collector works the [ref:improvements:tar_pit|tar pit], and from it draws [ref:products:bitumen|bitumen] for the distiller, the cooper and the boatbuilder. The pit opens with [ref:technologies:tar_burning|tar burning]."
+msgid "A tar collector gathers the materials that give tar and resin from where they come to hand: bitumen and asphalt that seep from the earth, resin that bleeds from conifer bark, pitchy lumps drying on the trunk. The collector skims the seeps, scrapes the resin from the bark and digs the asphalt from its lakes, and carries the raw material in lumps and pots to the yard. Nothing is heated and nothing is burned here: the craft is finding where the earth gives up its tar, and taking it clean.\n\nIt is work of walking, waiting and watching. Seeps flow after rain and heat, resin runs when the sun is on the bark, and a collector who knows the ground comes back to the same trees and springs year after year. Knives and scrapers dull on resin and stone, pots crack under heavy lumps, and every load is carried a long way from the pit to the town. Bitumen gathered dirty, or resin cut thick with bark, carries grit into every later melt in the distiller's retorts.\n\nIn the city the tar collector works the [ref:improvements:tar_pit|tar pit], and from it draws [ref:products:bitumen|bitumen] for the distiller, the cooper and the shipwright. The pit opens with [ref:technologies:tar_burning|tar burning]."
 msgstr ""
 
 msgctxt "professions.description"
@@ -9796,10 +9855,6 @@ msgid "The blacksmith works metal that has already been won from the ore, and sh
 msgstr ""
 
 msgctxt "professions.description"
-msgid "The boatbuilder frames a hull. The whole craft lies in a single question: how to make a shape that is light enough to float and stiff enough to carry, out of timber that the tree does not always spare. The answer was found again and again in different places, and the answers differ. Some hulls were hollowed out of a single trunk, some were bundles of reeds bound together and pushed up from the water, some were skin stretched over a frame of whips, some were planks sewn to a light frame, some were built of overlapping planks fastened with pegs or sewn with cord, and the choice depended less on the taste of the builder than on the tree, the water and the voyage.\n\nThe traditions are as old as the boats themselves: the dugout and the reed boat of the Nile and of the lakes, the sewn plank canoe of the Pacific and of Southeast Asia, the skin boat of the northern coasts, the pegged clinker hulls of the northern European harbours and the nailed carvel hulls that came later and let the ships grow. The tools were few — an adze, an axe, a drawknife, a saw, and the drill and the auger when iron came — and the joints were the whole of the builder's art, since a hull is a shell whose strength lies in the way its pieces hold one another. Timber was seasoned, sometimes for years, and the design was worked out in imagination and on the water long before it was drawn. Shipbuilding became a trade of guilds, of measurement and of standard planks, and its knowledge was carried from one yard to the next.\n\nIn the city the boatbuilder works in the [ref:buildings:boatyard|boatyard], where the timber of the [ref:improvements:lumberjack_hut|woodcutter's camp] is brought in and worked into the [ref:products:planks|planks] of the hull. The finished hull leaves the yard as the [ref:products:wooden_boat|wooden boat], and the seams are sealed with the [ref:products:tar|tar] and the [ref:products:resin|resin] of the [ref:buildings:tar_distillery|tar distillery]. The craft belongs to the trade of [ref:technologies:shipbuilding|shipbuilding], which the [ref:technologies:wood_processing|wood processing] of the [ref:professions:carpenter|carpenter] serves."
-msgstr ""
-
-msgctxt "professions.description"
 msgid "The bookbinder takes written sheets and makes a book of them: the leaves are folded and gathered into quires, the quires are sewn onto cords or tapes with a needle and thread, the spine is glued, and the whole block is pressed and cased in boards of wood or card covered with leather, cloth or pasted paper. The binder is a decorator as well, for the cover is tooled, stamped and gilded, and the sewing pattern of the spine is chosen as much for strength as for looks.\n\nBinding arose wherever writing was practised, and in more than one form. The Coptic and early Christian binders of the Mediterranean sewed folded quires into leather boards; the binders of East Asia folded the leaves of a long strip at one edge and stitched them there, a shape that is still the ordinary book in China, Korea and Japan; in Europe the sewn codex settled into the standard form and kept it. The press, the sewing frame and the tools for tooling leather came later and made the trade a specialised one, and the workshops followed the schools, the scriptoria and the market for books.\n\nIn the town the work is done in the [ref:buildings:bookbinder_workshop], where the [ref:products:paper|paper] and the [ref:products:parchment|parchment] of the scribes and the [ref:products:leather|leather] of the tanner are bound into the [ref:products:book|book], held together with [ref:products:glue|glue] and thread. The finished volumes fill the shelves of the [ref:buildings:library|library] and the [ref:buildings:scriptorium|scriptorium]. The craft is unlocked by [ref:technologies:bookbinding|bookbinding]."
 msgstr ""
 
@@ -9821,6 +9876,10 @@ msgstr ""
 
 msgctxt "professions.description"
 msgid "The cheesemaker turns milk into a good that keeps. Milk spoils within a day or two in a warm climate, and so everywhere that herds were kept the household found a way to hold it: the milk was let to sour, the curd was cut with a wire or a ladle, the whey was poured off, and the mass was pressed and salted. That the same answer was found independently in the highlands of East Africa, in the steppes of Central Asia, in the alpine pastures and in the Americas shows how simple the principle is. The craft that turned it into a trade is the cheesemaker's.\n\nThe cheesemaker works by control of three things: the milk, the rennet and the salt. Fresh milk of a morning and milk of an evening give different cheeses, and the fat and the casein of the breed decide much of the result. Rennet, taken from the stomach of a young calf and afterwards prepared in the stomach itself, sets the milk into a fine curd; sour milk and rennet milk give a different texture again. The curd is then gathered, pressed in a hoop, salted outside and sometimes inside, and left to ripen, which may take weeks or months, in a cool cellar. The cheese of the low countries was traded by weight and by the last, the cheese of the mountains was pressed in wooden vessels and carried down on pack animals, and the brine, the rind and the holes of the ageing wheel were all part of its character. The cheesemaker of the steppe pressed a soft cheese from mare's milk and set it aside for the winter.\n\nIn the city the cheesemaker works in the [ref:buildings:dairy|dairy], where the [ref:products:raw_milk|raw milk] of the [ref:improvements:pasture|pastures] is received, and where the [ref:products:rennet|rennet] from the [ref:buildings:slaughterhouse|slaughterhouse] and the [ref:products:salt|salt] of the [ref:improvements:salt_pond|salt pond] are used to set the curd. What leaves the dairy is [ref:products:cheese|cheese], sold fresh or aged, and [ref:products:tofu|tofu], the bean curd of the east, pressed in the same house. The whole craft is the one of [ref:technologies:cheese_making|cheese making]."
+msgstr ""
+
+msgctxt "professions.description"
+msgid "The coachbuilder builds wagons and carriages. The whole craft turns on the wheel: the hub must be turned true, the spokes must take the load of the box, the axle must run cool in its bed, and the metal tyre must be shrunk on hot to hold the rim together. Around the wheels the builder frames the box from [ref:products:planks|planks], covers it with [ref:products:fabric|cloth], [ref:products:canvas|canvas] or [ref:products:leather|leather], and fits the axles, tyres, hubs and bolts of hard metal.\n\nWagons and carriages were built wherever roads and loads were: the ox-carts of the river valleys, the horse-drawn wagons of the steppe and the plains, the stage carriages of the cities. The trade grew with the road and with the harness: a rigid collar on the neck of the animal let it pull a heavier load, and the wagon followed. In the city the coachbuilder works in the [ref:buildings:carriage_workshop|carriage workshop], where the finished [ref:products:draft_wagon|draft wagon] is built for the roads and the distant land trade. The craft belongs to the trade of [ref:technologies:horse_collar|horse collar], which the [ref:technologies:wood_processing|wood processing] of the [ref:professions:carpenter|carpenter] serves."
 msgstr ""
 
 msgctxt "professions.description"
@@ -9920,6 +9979,10 @@ msgid "The scholar's work is with texts: to copy them accurately, to correct the
 msgstr ""
 
 msgctxt "professions.description"
+msgid "The shipwright frames a hull, from the wooden boats of the coast to the decked ships of the distant trade. The whole craft lies in a single question: how to make a shape that is light enough to float and stiff enough to carry, out of timber that the tree does not always spare. The answer was found again and again in different places, and the answers differ. Some hulls were hollowed out of a single trunk, some were bundles of reeds bound together and pushed up from the water, some were skin stretched over a frame of whips, some were planks sewn to a light frame, some were built of overlapping planks fastened with pegs or sewn with cord, and the choice depended less on the taste of the builder than on the tree, the water and the voyage.\n\nThe traditions are as old as the boats themselves: the dugout and the reed boat of the Nile and of the lakes, the sewn plank canoe of the Pacific and of Southeast Asia, the skin boat of the northern coasts, the pegged clinker hulls of the northern European harbours and the nailed carvel hulls that came later and let the ships grow. The tools were few — an adze, an axe, a drawknife, a saw, and the drill and the auger when iron came — and the joints were the whole of the builder's art, since a hull is a shell whose strength lies in the way its pieces hold one another. Timber was seasoned, sometimes for years, and the design was worked out in imagination and on the water long before it was drawn. Shipbuilding became a trade of guilds, of measurement and of standard planks, and its knowledge was carried from one yard to the next.\n\nIn the city the shipwright works in the [ref:buildings:boatyard|boatyard] and its successor the [ref:buildings:shipyard|shipyard], where the timber of the [ref:improvements:lumberjack_hut|woodcutter's camp] is brought in and worked into the [ref:products:planks|planks] of the hull. The finished boat leaves the yard as the [ref:products:wooden_boat|wooden boat], and the larger yard builds the decked ships of the distant trade, such as the [ref:products:cog|cog], their seams sealed with the [ref:products:tar|tar] and the [ref:products:resin|resin] of the [ref:buildings:tar_distillery|tar distillery] and its hull sheathed in [ref:products:copper_sheet|copper sheet]. The craft belongs to the trade of [ref:technologies:shipbuilding|shipbuilding], which the [ref:technologies:wood_processing|wood processing] of the [ref:professions:carpenter|carpenter] serves."
+msgstr ""
+
+msgctxt "professions.description"
 msgid "The silkmaker raises the silkworm and takes the thread from its cocoon. The feeding of the leaves, the warmth of the rearing room and the moment of gathering the cocoons all decide the quality of the fibre, and the reeling itself is a delicate operation: the filament is softened in hot water, brushed from the cocoon as a single thread and wound onto a reel. The thread so obtained is raw silk, still to be spun, cleaned and thrown.\n\nSericulture began in China and spread slowly and unevenly westward along the trade routes, reaching the Iranian plateau and then the Mediterranean, where the Byzantines and the caliphate guarded the rearing houses as a state secret, and eastward again to Korea and Japan, which developed their own strains and their own methods of reeling. The thread was among the most valued goods of the ancient world, used as currency and as tribute, and the trees that feed the worm were planted wherever the craft was taken up.\n\nIn the town the sericulturist works in the [ref:buildings:silk_maker_house], where the [ref:products:silk_cocoon|silk cocoons] gathered from the mulberry groves are reeled into [ref:products:silk|silk]. The feed comes from the [ref:improvements:plantation|plantations], where the [ref:products:mulberries|mulberries] and the mulberry leaves are grown, and the same [ref:products:mulberry_bark|bark] serves the paper maker. The craft is unlocked by [ref:technologies:sericulture|sericulture]."
 msgstr ""
 
@@ -9936,7 +9999,7 @@ msgid "The tanner turns a raw hide into leather. The skin is soaked and limed to
 msgstr ""
 
 msgctxt "professions.description"
-msgid "The tar distiller heats bitumen, resinous wood and oil shale in closed retorts and lets the products run off in order: first the light oils, then tar and pitch, leaving rosin and charcoal behind. The fractions are caught separately - turpentine and spirit varnish, shale oil and kerosene, wood tar and glue - and the yard tars ropes and makes the bitumen grease the cartwrights buy.\n\nRetort fires want steady coal and a practised eye: too fierce and the charge burns to ash, too slack and the run stays thin and watery. Tar and oil are drawn off into barrels, and the shovels, ladles and still tools wear in the tarry heat. The distiller judges the run by smoke colour and smell, because pitch caught late is brittle and oil caught early carries water.\n\nIn the city the tar distiller works in the [ref:buildings:tar_distillery|Tar Distillery], where crude tar and bitumen from the tar pits arrive, and tar, oils and varnish go out to the coopers, the boatbuilders and the rope makers. The craft is the one of [ref:technologies:tar_burning|tar burning]."
+msgid "The tar distiller heats bitumen, resinous wood and oil shale in closed retorts and lets the products run off in order: first the light oils, then tar and pitch, leaving rosin and charcoal behind. The fractions are caught separately - turpentine and spirit varnish, shale oil and kerosene, wood tar and glue - and the yard tars ropes and makes the bitumen grease the cartwrights buy.\n\nRetort fires want steady coal and a practised eye: too fierce and the charge burns to ash, too slack and the run stays thin and watery. Tar and oil are drawn off into barrels, and the shovels, ladles and still tools wear in the tarry heat. The distiller judges the run by smoke colour and smell, because pitch caught late is brittle and oil caught early carries water.\n\nIn the city the tar distiller works in the [ref:buildings:tar_distillery|Tar Distillery], where crude tar and bitumen from the tar pits arrive, and tar, oils and varnish go out to the coopers, the shipwrights and the rope makers. The craft is the one of [ref:technologies:tar_burning|tar burning]."
 msgstr ""
 
 msgctxt "professions.description"
@@ -9968,6 +10031,10 @@ msgid "A lens is not made in the furnace: it is ground out of glass that is alre
 msgstr ""
 
 msgctxt "professions.flavor"
+msgid "A wagon is as old as the wheel and the draft animal, and every region that had both built its own: the two-wheeled cart of the steppe, the ox-wagon of the river valleys, the four-wheeled carriage of the cities. The craft was in the wheels — a hub turned true, spokes that carry the load, an axle that runs cool, a metal tyre shrunk on hot — and in the box that sits on them. The coachbuilder joins the timber of the frame, the cloth or leather of the cover and the metal of the fittings into a vehicle that can follow a road for days."
+msgstr ""
+
+msgctxt "professions.flavor"
 msgid "A watch is a machine that shrinks a tower clock into a pocket. The watchmaker cuts wheels, hardens pivots, seats them in ruby bearings and caps the works with a crystal cut from flint glass that will not scratch. The craft joins the jeweler's finish to the instrument maker's precision, and the result tells time wherever the wearer goes."
 msgstr ""
 
@@ -9996,7 +10063,7 @@ msgid "Between the wall and the sickroom stands the garden: beds of leaf and roo
 msgstr ""
 
 msgctxt "professions.flavor"
-msgid "Boats were built independently wherever waterways mattered: dugouts, reed bundles, skin frames and planked hulls appear in Africa, the Americas, Asia and the Pacific, often without contact. The problem was always the same — a frame light enough to float and stiff enough to carry.\n\nBuilders shaped timber, lashed or pegged the frame, added planks and sealed seams with tar, resin or clay; some traditions used no metal. Designs reflected local waters: shallow rivers, open coasts or islands. The craft travelled with trade, and each region kept its own way of joining a hull."
+msgid "Boats and ships were built independently wherever waterways mattered: dugouts, reed bundles, skin frames and planked hulls appear in Africa, the Americas, Asia and the Pacific, often without contact. The problem was always the same — a frame light enough to float and stiff enough to carry — and the larger answer was a decked hull with a rudder and a sail that could cross open water.\n\nBuilders shaped timber, lashed or pegged the frame, added planks and sealed seams with tar, resin or clay; some traditions used no metal. Designs reflected local waters: shallow rivers, open coasts or islands. The craft travelled with trade, and each region kept its own way of joining a hull, from the sewn planks of the Indian Ocean to the clinker strakes of the north."
 msgstr ""
 
 msgctxt "professions.flavor"
@@ -10292,10 +10359,6 @@ msgid "Blacksmith"
 msgstr ""
 
 msgctxt "professions.name"
-msgid "Boatbuilder"
-msgstr ""
-
-msgctxt "professions.name"
 msgid "Bookbinder"
 msgstr ""
 
@@ -10333,6 +10396,10 @@ msgstr ""
 
 msgctxt "professions.name"
 msgid "Clay Digger"
+msgstr ""
+
+msgctxt "professions.name"
+msgid "Coachbuilder"
 msgstr ""
 
 msgctxt "professions.name"
@@ -10481,6 +10548,10 @@ msgstr ""
 
 msgctxt "professions.name"
 msgid "Scholar"
+msgstr ""
+
+msgctxt "professions.name"
+msgid "Shipwright"
 msgstr ""
 
 msgctxt "professions.name"
@@ -10664,6 +10735,10 @@ msgid "A dark, hard volcanic building stone."
 msgstr ""
 
 msgctxt "resources.description"
+msgid "A decked seagoing ship of overlapping planks, driven by a square canvas sail and steered by a sternpost rudder. The [ref:professions:shipwright|shipwrights] of the [ref:buildings:shipyard|shipyard] build it for the distant trade: a cog carries 180 units per voyage and crosses in 90% of the galley's time. Ten units are one ship, and every completed voyage wears one unit out."
+msgstr ""
+
+msgctxt "resources.description"
 msgid "A fine crystalline stone that polishes to a shine."
 msgstr ""
 
@@ -10673,6 +10748,10 @@ msgstr ""
 
 msgctxt "resources.description"
 msgid "A fine, translucent gypsum, carved into ornaments."
+msgstr ""
+
+msgctxt "resources.description"
+msgid "A four-wheeled wagon with a cover of cloth, canvas or leather and metal-shod wheels, built to be drawn by any animal that can wear a harness: a horse, an ox, a camel or a deer. The [ref:professions:coachbuilder|coachbuilders] of the [ref:buildings:carriage_workshop|carriage workshop] build it for the distant land trade: a wagon carries 160 units per voyage and crosses faster than a pack train. Ten units are one wagon, and every completed voyage wears one unit out."
 msgstr ""
 
 msgctxt "resources.description"
@@ -11260,7 +11339,7 @@ msgid "Copper ore is the country rock through which the metal is scattered. Its 
 msgstr ""
 
 msgctxt "resources.description"
-msgid "Copper sheet is [ref:products:copper|copper] rolled or hammered thin into broad plates that can be bent over a curved hull and nailed plank by plank. In seawater the surface slowly gives up copper compounds that settle as a faint film: shipworm that bites the hull dies on the film, and weed and barnacles find nothing clean to hold. The bottom stays smoother for far longer than tarred wood, so a sheathed hull keeps its speed on long crossings instead of dragging a living reef.\n\nFleets that crossed warm seas learned the lesson the hard way: worm-eaten planking and fouled bottoms cost more sailings than storms. The first coppered hulls also taught a second lesson, when iron fasteners wasted where they met copper in seawater; the remedy was fasteners of copper alloy rather than iron. Tar, pitch and sacrificial wooden skins had all been tried before, and all of them the worm bored through or the sea stripped away.\n\nIn the town the [ref:buildings:forge|Forge] and the [ref:buildings:smithing_workshop|Smithing Workshop] hammer [ref:products:copper|copper] into sheet, and the [ref:buildings:smithing_manufactory|Smithing Manufactory] rolls it between powered rollers under [ref:technologies:copper_sheathing|Copper Sheathing], the [ref:professions:blacksmith|blacksmith] holding the craft. At the [ref:buildings:boatyard|boatyard] the [ref:professions:boatbuilder|boatbuilder] fits the sheets over the planking; while the sheets are supplied, distant voyages lose fewer cargoes and sail faster."
+msgid "Copper sheet is [ref:products:copper|copper] rolled or hammered thin into broad plates that can be bent over a curved hull and nailed plank by plank. In seawater the surface slowly gives up copper compounds that settle as a faint film: shipworm that bites the hull dies on the film, and weed and barnacles find nothing clean to hold. The bottom stays smoother for far longer than tarred wood, so a sheathed hull keeps its speed on long crossings instead of dragging a living reef.\n\nFleets that crossed warm seas learned the lesson the hard way: worm-eaten planking and fouled bottoms cost more sailings than storms. The first coppered hulls also taught a second lesson, when iron fasteners wasted where they met copper in seawater; the remedy was fasteners of copper alloy rather than iron. Tar, pitch and sacrificial wooden skins had all been tried before, and all of them the worm bored through or the sea stripped away.\n\nIn the town the [ref:buildings:forge|Forge] and the [ref:buildings:smithing_workshop|Smithing Workshop] hammer [ref:products:copper|copper] into sheet, and the [ref:buildings:smithing_manufactory|Smithing Manufactory] rolls it between powered rollers under [ref:technologies:copper_sheathing|Copper Sheathing], the [ref:professions:blacksmith|blacksmith] holding the craft. At the [ref:buildings:boatyard|boatyard] and the [ref:buildings:shipyard|shipyard] the [ref:professions:shipwright|shipwright] fits the sheets over the planking; while the sheets are supplied, distant voyages lose fewer cargoes and sail faster."
 msgstr ""
 
 msgctxt "resources.description"
@@ -11996,7 +12075,7 @@ msgid "Rennet is the curdling agent taken from the stomach of a young calf. It i
 msgstr ""
 
 msgctxt "resources.description"
-msgid "Resin is the sticky sap that a tree bleeds when it is wounded, and the commonest resin of all comes from the pine. The cut is made in the bark of the standing trunk and the sap runs out and hardens on the wound into a pale, brittle lump of resin, translucent and scented. It is not so much the sap as the volatile oils the tree makes against insects and rot, held in a heavy gum. The same thing runs from the lacquer tree of the eastern forests, where the craftspeople of China and Japan collect it from the scored bark of the living tree and filter and thicken it into the deep, glossy film they lay over carved and painted wood.\n\nThe uses of resin are old and mostly about fire and preservation. The resin of the pine was gathered for the tar of the ship caulker and the caulk of the cooper, and in the north the wood was burned in a closed kiln to make the charcoal of the smith, while the fragrant part of the resin was distilled for the turpentine of the painter and the rosin that sized the paper of the scribe. The varnish of the cabinetmaker came out of the same family of substances, and in the East the lacquer was the same idea carried further: a film that dries hard and takes the polish of a mirror, and that has kept the wooden bowls, boxes and caskets of the eastern workshops bright for centuries.\n\nIn the town the resin is drawn at the [ref:improvements:lumberjack_hut|woodcutter's camp] from the pines of the wood, without felling the tree. The [ref:buildings:tar_distillery|tar distillery] distils it, the [ref:professions:tar_distiller|tar distiller] minding the still, into the [ref:products:tar|tar] that waterproofs the [ref:products:tarred_ropes|ropes] of the [ref:professions:cooper|cooper] and the [ref:professions:boatbuilder|boatbuilder], and, in the closed still, into the [ref:products:turpentine|turpentine] and the [ref:products:rosin|rosin] of the painters, the paper makers and the varnish makers."
+msgid "Resin is the sticky sap that a tree bleeds when it is wounded, and the commonest resin of all comes from the pine. The cut is made in the bark of the standing trunk and the sap runs out and hardens on the wound into a pale, brittle lump of resin, translucent and scented. It is not so much the sap as the volatile oils the tree makes against insects and rot, held in a heavy gum. The same thing runs from the lacquer tree of the eastern forests, where the craftspeople of China and Japan collect it from the scored bark of the living tree and filter and thicken it into the deep, glossy film they lay over carved and painted wood.\n\nThe uses of resin are old and mostly about fire and preservation. The resin of the pine was gathered for the tar of the ship caulker and the caulk of the cooper, and in the north the wood was burned in a closed kiln to make the charcoal of the smith, while the fragrant part of the resin was distilled for the turpentine of the painter and the rosin that sized the paper of the scribe. The varnish of the cabinetmaker came out of the same family of substances, and in the East the lacquer was the same idea carried further: a film that dries hard and takes the polish of a mirror, and that has kept the wooden bowls, boxes and caskets of the eastern workshops bright for centuries.\n\nIn the town the resin is drawn at the [ref:improvements:lumberjack_hut|woodcutter's camp] from the pines of the wood, without felling the tree. The [ref:buildings:tar_distillery|tar distillery] distils it, the [ref:professions:tar_distiller|tar distiller] minding the still, into the [ref:products:tar|tar] that waterproofs the [ref:products:tarred_ropes|ropes] of the [ref:professions:cooper|cooper] and the [ref:professions:shipwright|shipwright], and, in the closed still, into the [ref:products:turpentine|turpentine] and the [ref:products:rosin|rosin] of the painters, the paper makers and the varnish makers."
 msgstr ""
 
 msgctxt "resources.description"
@@ -14192,6 +14271,10 @@ msgid "Coffee Beans"
 msgstr ""
 
 msgctxt "resources.name"
+msgid "Cog"
+msgstr ""
+
+msgctxt "resources.name"
 msgid "Coinage"
 msgstr ""
 
@@ -14333,6 +14416,10 @@ msgstr ""
 
 msgctxt "resources.name"
 msgid "Deer"
+msgstr ""
+
+msgctxt "resources.name"
+msgid "Draft Wagon"
 msgstr ""
 
 msgctxt "resources.name"
@@ -16380,7 +16467,7 @@ msgid "+10% to the production of agricultural workers: the [ref:professions:farm
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "+20% to resource production on [ref:improvements:farm|farms] and [ref:buildings:animal_mill|animal mills].\nReduces the effect of distance from the city on the work cost of building improvements by 20%.\nReplaces the pack train with the horse wagon in distant trade: 160 units per voyage and -19% voyage time."
+msgid "+20% to resource production on [ref:improvements:farm|farms] and [ref:buildings:animal_mill|animal mills].\nReduces the effect of distance from the city on the work cost of building improvements by 20%.\nUnlocks the [ref:buildings:carriage_workshop|carriage workshop], where [ref:professions:coachbuilder|coachbuilders] build the [ref:products:draft_wagon|draft wagon] for distant trade: 160 units per voyage and -19% voyage time."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -16712,7 +16799,7 @@ msgid "Germ theory names the agents of disease and remedies are found against th
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Raw [ref:products:rubber|rubber] mixed with [ref:products:sulfur|sulfur] and heated turns tough and elastic instead of sticky in the heat and brittle in the cold. Solid rubber tyres soften the road for the animal-drawn wagon of the distant trade: the horse wagon train gains -6% voyage time and -0.02 delay chance. A pack train has no wheels, so the tyres do nothing for it."
+msgid "Raw [ref:products:rubber|rubber] mixed with [ref:products:sulfur|sulfur] and heated turns tough and elastic instead of sticky in the heat and brittle in the cold. Solid rubber tyres soften the road for the animal-drawn wagon of the distant trade: the draft wagon gains -6% voyage time and -0.02 delay chance. A pack train has no wheels, so the tyres do nothing for it."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -16725,10 +16812,6 @@ msgstr ""
 
 msgctxt "technologies.description"
 msgid "Replaces the cog with the galleon in distant trade: 320 units per voyage and -15% voyage time."
-msgstr ""
-
-msgctxt "technologies.description"
-msgid "Replaces the galley with the cog in distant trade: 180 units per voyage and -10% voyage time."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -16760,7 +16843,7 @@ msgid "The master of the [ref:buildings:mint] now tests the metal as well as str
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "The motions of heavy bodies become rules: lever, pulley, falling water and the flight of a stone are weighed and numbered. Adds one production slot to the [ref:buildings:windmill]. [ref:professions:blacksmith|blacksmiths] gain +10% production where fresh water runs, water wheels driving their bellows and hammers. The pulley, the lever and the inclined plane likewise speed the [ref:professions:builder|builders], the [ref:professions:ropemaker|ropemakers] and the [ref:professions:boatbuilder|boatbuilders]: +10% production."
+msgid "The motions of heavy bodies become rules: lever, pulley, falling water and the flight of a stone are weighed and numbered. Adds one production slot to the [ref:buildings:windmill]. [ref:professions:blacksmith|blacksmiths] gain +10% production where fresh water runs, water wheels driving their bellows and hammers. The pulley, the lever and the inclined plane likewise speed the [ref:professions:builder|builders], the [ref:professions:ropemaker|ropemakers] and the [ref:professions:shipwright|shipwrights]: +10% production."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -16800,7 +16883,7 @@ msgid "Unlocks [ref:products:cement] and [ref:products:cement_concrete] in the [
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "Unlocks [ref:products:copper_sheet|copper sheets] rolled from [ref:products:copper|copper] in the [ref:buildings:smithing_manufactory|smithing manufactory]. While [ref:professions:boatbuilder|boatbuilders] at the [ref:buildings:boatyard|boatyard] are supplied with sheets, foreign voyages lose fewer cargoes and sail faster: the loss chance falls and the voyage time falls with it."
+msgid "Unlocks [ref:products:copper_sheet|copper sheets] rolled from [ref:products:copper|copper] in the [ref:buildings:smithing_manufactory|smithing manufactory]. While [ref:professions:shipwright|shipwrights] at the [ref:buildings:boatyard|boatyard] and the [ref:buildings:shipyard|shipyard] are supplied with sheets, foreign voyages lose fewer cargoes and sail faster: the loss chance falls and the voyage time falls with it."
 msgstr ""
 
 msgctxt "technologies.description"
@@ -16908,6 +16991,10 @@ msgid "Unlocks the [ref:buildings:sewers|sewers] and the [ref:buildings:public_b
 msgstr ""
 
 msgctxt "technologies.description"
+msgid "Unlocks the [ref:buildings:shipyard|shipyard], where [ref:professions:shipwright|shipwrights] build the [ref:products:cog|cog] for distant trade: 180 units per voyage and -10% voyage time."
+msgstr ""
+
+msgctxt "technologies.description"
 msgid "Unlocks the [ref:buildings:smithing_manufactory] (3 production slots) and upgrades [ref:buildings:smithing_workshop|smithing workshops] into it: powered rollers, hammers and finishing benches turn metal in several parallel batches.\nLand carriers of the distant trade carry 25% more cargo: rolled iron for axles, tyres and fittings."
 msgstr ""
 
@@ -16964,7 +17051,7 @@ msgid "Unlocks washing [ref:products:platinum_grains|platinum grains] with a [re
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "[ref:improvements:fishing_boats|Fishing boats]: +25% production.\nScouting: up to 7 tiles per area, up to 2 simultaneous expeditions, -30% distance surcharge on scouting cost, and +25% maximum map scroll distance from the city.\nAllows sea trade with coastal towns through [ref:improvements:harbor|harbors] without a road.\nForeign voyages ([ref:technologies:long_distance_trade|Foreign Trade]) are caught by storms less often under a compass course: -5% voyage storm chance."
+msgid "[ref:improvements:fishing_boats|Fishing boats]: +25% production.\nScouting: up to 7 tiles per area, up to 2 simultaneous expeditions, -30% distance surcharge on scouting cost, and +25% maximum map scroll distance from the city.\nAllows sea trade with coastal towns through [ref:improvements:harbor|harbors] without a road; the throughput of a sea route follows the best sea carrier available to the city.\nForeign voyages ([ref:technologies:long_distance_trade|Foreign Trade]) are caught by storms less often under a compass course: -5% voyage storm chance."
 msgstr ""
 
 msgctxt "technologies.flavor"
@@ -18204,7 +18291,7 @@ msgid "Automatically collects a poll tax from every citizen."
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
-msgid "Builder, ropemaker, boatbuilder: +10% production"
+msgid "Builder, ropemaker, shipwright: +10% production"
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
@@ -18216,15 +18303,15 @@ msgid "Compass: -5% voyage storm chance"
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"
+msgid "Draft wagon: -6% voyage time, -0.02 delay chance"
+msgstr ""
+
+msgctxt "technologies.unlock_effects.name"
+msgid "Draft wagon: 160 units per voyage, -19% voyage time"
+msgstr ""
+
+msgctxt "technologies.unlock_effects.name"
 msgid "Galleon: 320 units per voyage, -15% voyage time"
-msgstr ""
-
-msgctxt "technologies.unlock_effects.name"
-msgid "Horse wagon train: -6% voyage time, -0.02 delay chance"
-msgstr ""
-
-msgctxt "technologies.unlock_effects.name"
-msgid "Horse wagon: 160 units per voyage, -19% voyage time"
 msgstr ""
 
 msgctxt "technologies.unlock_effects.name"

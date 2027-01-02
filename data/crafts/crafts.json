@@ -903,12 +903,42 @@
     {
       "id": "wooden_boat",
       "name": "Wooden Boats",
-      "produced_in": [ "boatyard" ],
+      "produced_in": [ "boatyard", "shipyard" ],
       "resources": { "planks": 30, "canvas": 10, "ropes": 10 },
       "result": { "wooden_boat": 10 },
       "time": 12.0,
       "unlock_tech": "shipbuilding",
       "description": "Builds planked wooden boats rigged with cloth sails and rope."
+    },
+    {
+      // The sea carrier of the distant trade (see foreign_carriers in data/game_balance.json):
+      // the shipyard turns out a ship in a batch of ten units, and the shipwright's tarred
+      // ropes and copper sheets are his consumption, not the ingredients of the hull.
+      "id": "cog",
+      "name": "Cogs",
+      "produced_in": [ "shipyard" ],
+      "resources": { "planks": 80, "canvas": 30, "ropes": 30 },
+      "result": { "cog": 10 },
+      "time": 20.0,
+      "unlock_tech": "merchant_hulls",
+      "description": "Builds a decked seagoing hull from [ref:products:planks|planks], [ref:products:canvas|canvas] and [ref:products:ropes|ropes]."
+    },
+    {
+      // The land carrier of the distant trade: a wagon any harnessed draft animal can pull.
+      // The cover and the fittings are alternatives — any cloth, canvas or leather for the
+      // top, any hard metal of the forge for the axles, tyres, hubs and bolts.
+      "id": "draft_wagon",
+      "name": "Draft Wagons",
+      "produced_in": [ "carriage_workshop" ],
+      "resources": [
+        { "planks": 40 },
+        [ { "fabric": 20 }, { "canvas": 10 }, { "leather": 10 } ],
+        [ { "@hard_metals": 10 } ]
+      ],
+      "result": { "draft_wagon": 10 },
+      "time": 12.0,
+      "unlock_tech": "horse_collar",
+      "description": "Builds a wagon from [ref:products:planks|planks], a cover of [ref:products:fabric|fabric], [ref:products:canvas|canvas] or [ref:products:leather|leather], and fittings of hard metal."
     },
     {
       "id": "parchment",

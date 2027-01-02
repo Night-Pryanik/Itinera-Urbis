@@ -27,10 +27,10 @@
       "science_cost": 50.0,
       "prerequisites": [ [ "draft_animals", "plow" ] ],
       "icon": "horse_collar.png",
-      "description": "+20% to resource production on [ref:improvements:farm|farms] and [ref:buildings:animal_mill|animal mills].\nReduces the effect of distance from the city on the work cost of building improvements by 20%.\nReplaces the pack train with the horse wagon in distant trade: 160 units per voyage and -19% voyage time.",
+      "description": "+20% to resource production on [ref:improvements:farm|farms] and [ref:buildings:animal_mill|animal mills].\nReduces the effect of distance from the city on the work cost of building improvements by 20%.\nUnlocks the [ref:buildings:carriage_workshop|carriage workshop], where [ref:professions:coachbuilder|coachbuilders] build the [ref:products:draft_wagon|draft wagon] for distant trade: 160 units per voyage and -19% voyage time.",
       "flavor": "An ancient throat-and-girth strap pressed against a horse's windpipe the moment it leaned into a heavy load; the harder the animal pulled, the less it could breathe. Developed along the northern frontiers of China from earlier breast-strap harness and carried west across the steppe to medieval farms and roads, the padded rigid collar shifted the pull onto the shoulders, turning the horse into a fast, tireless draft partner for plow, mill and wagon alike.",
       "unlock_effects": [
-        { "icon": "horse_collar.png", "name": "Horse wagon: 160 units per voyage, -19% voyage time" }
+        { "icon": "horse_collar.png", "name": "Draft wagon: 160 units per voyage, -19% voyage time" }
       ]
     },
     {
@@ -263,7 +263,7 @@
       "science_cost": 60.0,
       "prerequisites": [ [ "cartography", "precision_instruments", "steel_making" ] ],
       "icon": "compass.png",
-      "description": "[ref:improvements:fishing_boats|Fishing boats]: +25% production.\nScouting: up to 7 tiles per area, up to 2 simultaneous expeditions, -30% distance surcharge on scouting cost, and +25% maximum map scroll distance from the city.\nAllows sea trade with coastal towns through [ref:improvements:harbor|harbors] without a road.\nForeign voyages ([ref:technologies:long_distance_trade|Foreign Trade]) are caught by storms less often under a compass course: -5% voyage storm chance.",
+      "description": "[ref:improvements:fishing_boats|Fishing boats]: +25% production.\nScouting: up to 7 tiles per area, up to 2 simultaneous expeditions, -30% distance surcharge on scouting cost, and +25% maximum map scroll distance from the city.\nAllows sea trade with coastal towns through [ref:improvements:harbor|harbors] without a road; the throughput of a sea route follows the best sea carrier available to the city.\nForeign voyages ([ref:technologies:long_distance_trade|Foreign Trade]) are caught by storms less often under a compass course: -5% voyage storm chance.",
       "flavor": "A magnetized steel needle balanced in a graduated bowl keeps a steady bearing under fog, clouds, and forest canopy alike. Described in Song-dynasty Chinese manuals for both land surveyors and mariners and carried across the Indian Ocean and Mediterranean, the magnetic compass turned open water and trackless wilderness into charted routes.",
       "unlock_effects": [
         {
@@ -383,7 +383,7 @@
       "science_cost": 60.0,
       "prerequisites": [ [ "compass", "rope_twisting" ] ],
       "icon": "merchant_hulls.png",
-      "description": "Replaces the galley with the cog in distant trade: 180 units per voyage and -10% voyage time.",
+      "description": "Unlocks the [ref:buildings:shipyard|shipyard], where [ref:professions:shipwright|shipwrights] build the [ref:products:cog|cog] for distant trade: 180 units per voyage and -10% voyage time.",
       "flavor": "A galley is long and light, built to be rowed along a coast; a merchant hull is deep and broad, framed to carry a full hold across open water without a bank of oars. The cog took a clinker-built hull of overlapping planks, a square of [ref:products:canvas|canvas] on its mast and a rudder on the sternpost, its high sides keeping a deck-load dry in a following sea. Deep merchant hulls answered the same need as the sewn-plank ships of the Indian Ocean, and the ropewalk let the yards rig them with cordage thick enough for a crossing. Bulk cargo over open water became a trade in its own right rather than a coastal errand.",
       "unlock_effects": [
         { "icon": "shipbuilding.png", "name": "Cog: 180 units per voyage, -10% voyage time" }
@@ -396,11 +396,11 @@
       "science_cost": 60.0,
       "prerequisites": [ [ "natural_philosophy" ] ],
       "icon": "physics.png",
-      "description": "The motions of heavy bodies become rules: lever, pulley, falling water and the flight of a stone are weighed and numbered. Adds one production slot to the [ref:buildings:windmill]. [ref:professions:blacksmith|blacksmiths] gain +10% production where fresh water runs, water wheels driving their bellows and hammers. The pulley, the lever and the inclined plane likewise speed the [ref:professions:builder|builders], the [ref:professions:ropemaker|ropemakers] and the [ref:professions:boatbuilder|boatbuilders]: +10% production.",
+      "description": "The motions of heavy bodies become rules: lever, pulley, falling water and the flight of a stone are weighed and numbered. Adds one production slot to the [ref:buildings:windmill]. [ref:professions:blacksmith|blacksmiths] gain +10% production where fresh water runs, water wheels driving their bellows and hammers. The pulley, the lever and the inclined plane likewise speed the [ref:professions:builder|builders], the [ref:professions:ropemaker|ropemakers] and the [ref:professions:shipwright|shipwrights]: +10% production.",
       "flavor": "For two thousand years the millwright and the smith knew their machines the way a rider knows his horse — by feel, and the knowledge died with the hands that held it. When natural philosophy turned from what things are made of to how they move, the machine acquired a theory of its own: Archimedes weighing a crown in his bath and reading the lever's law from a balance beam; Ibn al-Haytham shutting light into a darkened chamber to measure it; Buridan and Oresme in the schools asking why a thrown stone holds its flight, and answering with impetus rather than habit. Falling water, turning wheels, swinging pendulums: each became a quantity that could be set down in numbers before it was cut in wood. A mill built by rule outlasted a mill built by memory, and the craftsman's feel became the engineer's proof.",
       "unlock_effects": [
         { "icon": "production_bonus.png", "name": "Physics: blacksmiths +10% production only where fresh water is available" },
-        { "icon": "production_bonus.png", "name": "Builder, ropemaker, boatbuilder: +10% production" }
+        { "icon": "production_bonus.png", "name": "Builder, ropemaker, shipwright: +10% production" }
       ]
     },
     {

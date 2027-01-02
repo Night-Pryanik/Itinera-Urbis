@@ -31,9 +31,16 @@ var _failed := false
 # The autoloads are registered only when _initialize runs: _init is too early for GameData.
 func _initialize() -> void:
     WATCHDOG.arm(self)
+    call_deferred("_run")
+
+
+func _run() -> void:
+    await process_frame
+    var gdata = get_root().get_node("GameData")
+    gdata.load_all_data()
     # The autoload is looked up at run time: this file is compiled before the autoloads exist.
     partner_script = load("res://scripts/foreign_partner_manager.gd")
-    var balance: Dictionary = get_root().get_node("GameData").game_balance
+    var balance: Dictionary = gdata.game_balance
     var count_min := int(balance.get("foreign_partner_count_min", 4))
     var minutes_min := float(balance.get("foreign_voyage_minutes_min", 5.0))
     var minutes_max := float(balance.get("foreign_voyage_minutes_max", 10.0))
@@ -126,6 +133,23 @@ func _initialize() -> void:
     loaded_late.refresh_pools(2)
     check(JSON.stringify(_pools_of(loaded_late)) == JSON.stringify(_pools_of(fresh_late)),
             "a loaded game gets the pools of its current era")
+
+    # 6e. Every partner wants the carrier goods of the distant trade: at the medieval era the
+    # cog and the draft wagon are on the buy pool of every partner (a partner that produces
+    # the good itself has it on sale instead), so the city can export them; at era 0 the
+    # goods of the later era are not wanted yet.
+    for partner in fresh_late.get_partners():
+        for item in ["cog", "draft_wagon"]:
+            var sells: bool = (partner["sell_pool"] as Array).has(item)
+            var buys: bool = (partner["buy_pool"] as Array).has(item)
+            check(sells != buys,
+                    "the partner %s trades the carrier good %s in one direction" % [str(partner["id"]), item])
+    var era_zero = partner_script.new()
+    era_zero.generate(tiles, towns, 4, 4242, 0)
+    for partner in era_zero.get_partners():
+        check(not (partner["buy_pool"] as Array).has("cog")
+                and not (partner["buy_pool"] as Array).has("draft_wagon"),
+                "the carrier goods of a later era are not wanted at era 0")
 
     # 6d. The city of the player is never the name of a partner, even if it is a name of the list.
     var city_data = get_root().get_node("CityData")

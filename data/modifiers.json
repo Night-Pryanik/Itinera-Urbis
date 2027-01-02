@@ -154,15 +154,15 @@
       {
         // The pulley, the lever and the inclined plane, computed instead of
         // guessed: the builder's treadwheel crane, the ropemaker's laying
-        // machine and the boatbuilder's launch ways all trade force for
+        // machine and the shipwright's launch ways all trade force for
         // distance by the same reckoning. The miner, the quarryman and the
         // mason already work under the cogwheel's gearing, so Physics takes
         // up the trades it still owes their machine age.
         "tech_id": "physics",
         "icon": "production_bonus.png",
-        "name": "Builder, ropemaker, boatbuilder: +10% production",
+        "name": "Builder, ropemaker, shipwright: +10% production",
         "profession_production_multiplier": {
-          "builder": 1.1, "ropemaker": 1.1, "boatbuilder": 1.1
+          "builder": 1.1, "ropemaker": 1.1, "shipwright": 1.1
         }
       },
       {
@@ -334,8 +334,8 @@
         "icon": "vulcanization.png",
         "name": "Vulcanization: -6% land voyage time, -0.02 delay chance",
         "modifiers": [
-          { "target": "voyage_time_reduction", "type": "percent", "value": 6, "mode": "land", "carriers": ["horse_wagon"] },
-          { "target": "voyage_incident_reduction", "type": "percent", "value": 2, "mode": "land", "carriers": ["horse_wagon"] }
+          { "target": "voyage_time_reduction", "type": "percent", "value": 6, "mode": "land", "carriers": ["draft_wagon"] },
+          { "target": "voyage_incident_reduction", "type": "percent", "value": 2, "mode": "land", "carriers": ["draft_wagon"] }
         ]
       },
       {
