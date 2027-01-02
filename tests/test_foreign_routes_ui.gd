@@ -130,13 +130,22 @@ func _run() -> void:
                     + "Research new technologies to move larger, faster carriers.",
             "the tooltip gives the voyage time of each carrier: "
                     + tab.carrier_label.tooltip_text)
+    # The cog is a good of the city: the technology alone keeps the galley in service until
+    # the warehouse holds a cog to sail.
     city_data.unlocked_technologies.append("merchant_hulls")
+    tab.update_values()
+    check(tab.carrier_label.text
+            == "Sea: Galley — 100 units per voyage\nLand: Pack train — 60 units per voyage",
+            "Seagoing Hulls without a cog leaves the galley in service: " + tab.carrier_label.text)
+    city_data.add_to_storage("cog", 10, "common")
     tab.update_values()
     check(tab.carrier_label.text
             == "Sea: Cog — 180 units per voyage\nLand: Pack train — 60 units per voyage"
             and tab.carrier_label.tooltip_text
-                    .begins_with("Sea: voyage time 90% of the partner's round trip"),
-            "Seagoing Hulls switches the sea carrier to the cog: " + tab.carrier_label.text)
+                    .begins_with("Sea: voyage time 90% of the partner's round trip\n"
+                            + "Sea: spends 1 Cog per completed voyage"),
+            "Seagoing Hulls with a cog switches the sea carrier to the cog: "
+                    + tab.carrier_label.text)
     city_data.unlocked_technologies.append("ocean_galleons")
     tab.update_values()
     check(tab.carrier_label.text
@@ -147,12 +156,18 @@ func _run() -> void:
     city_data.unlocked_technologies.append("horse_collar")
     tab.update_values()
     check(tab.carrier_label.text
-            == "Sea: Galleon — 320 units per voyage\nLand: Horse wagon train — 160 units per voyage",
-            "Horse Collar switches the land carrier to the horse wagon: " + tab.carrier_label.text)
+            == "Sea: Galleon — 320 units per voyage\nLand: Pack train — 60 units per voyage",
+            "Horse Collar without a draft wagon leaves the pack train in service: "
+                    + tab.carrier_label.text)
+    city_data.add_to_storage("draft_wagon", 10, "common")
+    tab.update_values()
+    check(tab.carrier_label.text
+            == "Sea: Galleon — 320 units per voyage\nLand: Draft wagon — 160 units per voyage",
+            "Horse Collar with a draft wagon switches the land carrier: " + tab.carrier_label.text)
     city_data.unlocked_technologies.append("rolling_mill")
     tab.update_values()
     check(tab.carrier_label.text
-            == "Sea: Galleon — 320 units per voyage\nLand: Horse wagon train — 200 units per voyage"
+            == "Sea: Galleon — 320 units per voyage\nLand: Draft wagon — 200 units per voyage"
             and tab.carrier_label.tooltip_text
                     .contains("\nLand: voyage time 105% of the partner's round trip\n"),
             "the Rolling Mill raises the cargo of the land carrier only: "
@@ -163,6 +178,7 @@ func _run() -> void:
     check(tab.carrier_label.tooltip_text
             == "Sea: voyage time 85% of the partner's round trip\n"
                     + "Land: voyage time 105% of the partner's round trip\n"
+                    + "Land: spends 1 Draft Wagon per completed voyage\n"
                     + "Land roads (Cart Road): -4% voyage time, -0.02 delay chance\n"
                     + "Research new technologies to move larger, faster carriers.",
             "the land carrier tooltip names the unlocked road level: "

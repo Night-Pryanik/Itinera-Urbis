@@ -353,13 +353,18 @@
       // "sea" or "land"; a route uses the carriers of its partner's mode.
       // incident_chance_factor scales the base incident chance of a voyage: a land carrier
       // meets trouble on the road less often than a ship meets storms.
+      // A carrier that is a good of the city names it in "item" and the units of that good
+      // spent for one completed voyage in "wear": the tier is used only while the warehouse
+      // holds enough of the good for the voyage, and the wear is put aside at the departure
+      // (a voyage recalled before the partner gives it back). A carrier without "item" is
+      // not a good — the baseline of its mode — and is always available, costing nothing.
       "foreign_carriers": [
         { "id": "galley", "name": "Galley", "mode": "sea", "tech": "shipbuilding", "capacity": 100, "time_factor": 1.0, "incident_chance_factor": 1.0 },
-        { "id": "cog", "name": "Cog", "mode": "sea", "tech": "merchant_hulls", "capacity": 180, "time_factor": 0.9, "incident_chance_factor": 1.0 },
+        { "id": "cog", "name": "Cog", "mode": "sea", "tech": "merchant_hulls", "item": "cog", "wear": 1, "capacity": 180, "time_factor": 0.9, "incident_chance_factor": 1.0 },
         { "id": "galleon", "name": "Galleon", "mode": "sea", "tech": "ocean_galleons", "capacity": 320, "time_factor": 0.85, "incident_chance_factor": 1.0 },
         { "id": "steamship", "name": "Steamship", "mode": "sea", "tech": "steam_power", "capacity": 460, "time_factor": 0.8, "incident_chance_factor": 0.9 },
         { "id": "pack_train", "name": "Pack train", "mode": "land", "tech": "", "capacity": 60, "time_factor": 1.3, "incident_chance_factor": 0.5 },
-        { "id": "horse_wagon", "name": "Horse wagon train", "mode": "land", "tech": "horse_collar", "capacity": 160, "time_factor": 1.05, "incident_chance_factor": 0.55 },
+        { "id": "draft_wagon", "name": "Draft wagon", "mode": "land", "tech": "horse_collar", "item": "draft_wagon", "wear": 1, "capacity": 160, "time_factor": 1.05, "incident_chance_factor": 0.55 },
         { "id": "freight_train", "name": "Freight train", "mode": "land", "tech": "steam_power", "capacity": 520, "time_factor": 0.75, "incident_chance_factor": 0.45 }
       ],
 

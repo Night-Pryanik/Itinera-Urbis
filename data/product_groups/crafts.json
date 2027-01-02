@@ -289,6 +289,14 @@
       "products": [ "marble", "granite", "soapstone", "limestone", "sandstone" ]
     },
     {
+      // The hard metals of the forge — iron, its cast and steel forms and the copper
+      // alloys — stand for one another in the fittings of a wagon (axles, tyres, hubs,
+      // bolts). Copper is left out: it is too soft to hold a wearing edge.
+      "id": "hard_metals",
+      "name": "Hard Metals",
+      "products": [ "iron", "cast_iron", "steel", "bronze", "brass" ]
+    },
+    {
       // The metals cast into sculpture: bronze is the classic statuary metal, and the
       // other workable metals of the forge stand beside it. The art workshop spends the
       // metal while it casts its works.

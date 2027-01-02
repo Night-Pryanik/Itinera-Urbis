@@ -12,6 +12,15 @@
 # while the city has a harbor on the sea coast; a route to a sea partner whose harbor is gone
 # finishes its voyage and is removed when the carrier is back in port.
 #
+# The carrier of a voyage is the best the city can send at the departure (CityData
+# .get_foreign_carrier). A carrier that is a good of the city — the cog, the draft wagon —
+# needs enough of that good in the warehouse for one voyage's wear and spends it when the
+# voyage sails; the baseline carrier of the mode is always available and costs nothing. The
+# wear is put aside at the departure, so the same ship does not move two routes at once, and
+# a voyage recalled before the partner gives it back. The capacity of the voyage is fixed at
+# the departure with its carrier, and the sale and purchase cargo of the voyage never
+# exceeds it, even when the route was planned for a larger carrier.
+#
 # A voyage is a batch: nothing is settled while the carrier is on the way, and the whole result
 # comes at the arrival. A round trip has two halves of equal length: the carrier goes to the
 # partner (the first half) and comes home (the second half). Incidents hit a voyage several
@@ -371,23 +380,35 @@ func _depart(route: Dictionary) -> void:
     # A configured sale route waits for stock rather than sailing with no cargo to sell.
     if has_sale_line and available_cargo <= 0:
         return
+    var mode := _partner_mode(partner)
+    var carrier := _carrier(mode)
+    # The capacity is fixed at the departure with the carrier, before its wear is put aside:
+    # a route planned for a larger carrier than the one that sails loads only what the
+    # carrier of the voyage can take.
+    var capacity := _effective_capacity(mode)
+    _spend_carrier(str(carrier.get("id", "")))
     var cargo: Dictionary = {}
+    var loaded := 0
     for line in route["lines"]:
         if str(line["direction"]) != DIRECTION_SELL:
             continue
+        var room := capacity - loaded
+        if room <= 0:
+            break
         var product_id := str(line["product_id"])
-        var amount := mini(int(line["amount"]), city_data.get_storage_amount(product_id))
+        var amount := mini(mini(int(line["amount"]), city_data.get_storage_amount(product_id)), room)
         if amount <= 0:
             continue
         city_data.remove_from_storage(product_id, amount)
         cargo[product_id] = amount
+        loaded += amount
     route["cargo"] = cargo
     # The voyage settles by the lines it sailed with, even if the route is changed at sea.
     route["sailing_lines"] = _copy_lines(route["lines"])
     route["state"] = STATE_SAILING
     route["elapsed"] = 0.0
-    var mode := _partner_mode(partner)
-    route["carrier_id"] = str(_carrier(mode).get("id", ""))
+    route["carrier_id"] = str(carrier.get("id", ""))
+    route["capacity"] = capacity
     # The supply effects are fixed at departure, like the duration: the supply may
     # run out while the carrier is on the way, but it has already left.
     var effects := _voyage_effects(mode)
@@ -428,6 +449,7 @@ func _arrive(route: Dictionary) -> void:
         route["recalled"] = false
         for product_id in cargo:
             _city_data().add_to_storage(str(product_id), int(cargo[product_id]), "common")
+        _return_carrier(str(route.get("carrier_id", "")))
         return
     route["recalled"] = false
     # The deal is made at the partner before the return leg: the sale and the purchase count
@@ -451,12 +473,19 @@ func _arrive(route: Dictionary) -> void:
         sold_units[product_id] = sold
         revenue_total += revenue
         units += sold
+    var capacity := int(route.get("capacity", 0))
+    if capacity <= 0:
+        capacity = _effective_capacity(_partner_mode(partner))
+    var bought_total := 0
     for line in lines:
         if str(line["direction"]) != DIRECTION_BUY:
             continue
+        var room := capacity - bought_total
+        if room <= 0:
+            break
         var product_id := str(line["product_id"])
-        var amount := int(line["amount"])
-        if not _partner_sells(partner, product_id):
+        var amount := mini(int(line["amount"]), room)
+        if amount <= 0 or not _partner_sells(partner, product_id):
             continue
         var cost := int(round(amount * _partner_sell_price(partner, product_id)))
         if not _city_data().spend_treasury(cost):
@@ -464,6 +493,7 @@ func _arrive(route: Dictionary) -> void:
         bought_units[product_id] = amount
         cost_total += cost
         units += amount
+        bought_total += amount
         _city_data().add_to_storage(product_id, amount, "common")
     _reputation_units += units
     report["sold"] = sold_units
@@ -598,6 +628,42 @@ func _carrier_name(carrier_id: String, mode: String) -> String:
             if carrier is Dictionary and str(carrier.get("id", "")) == carrier_id:
                 return str(carrier.get("name", ""))
     return ""
+
+
+# The carrier good and the wear of one completed voyage of the carrier: {item, amount}
+# from the carrier record of the balance (CityData.get_foreign_carrier_record). Empty for
+# a carrier that is not a good of the city — the baseline of its mode.
+func _carrier_wear(carrier_id: String) -> Dictionary:
+    var city_data = _city_data()
+    if carrier_id.is_empty() or city_data == null \
+            or not city_data.has_method("get_foreign_carrier_record"):
+        return {}
+    var record: Dictionary = city_data.get_foreign_carrier_record(carrier_id)
+    var item := str(record.get("item", ""))
+    if item.is_empty():
+        return {}
+    return {"item": item, "amount": maxi(1, int(record.get("wear", 1)))}
+
+
+# Puts aside the wear of the carrier good when the voyage sails: the ship or the wagon is
+# out of the warehouse for the voyage, so no other route can send it at the same time.
+func _spend_carrier(carrier_id: String) -> void:
+    var wear := _carrier_wear(carrier_id)
+    if wear.is_empty():
+        return
+    var item := str(wear["item"])
+    var amount := mini(int(wear["amount"]), _city_data().get_storage_amount(item))
+    if amount > 0:
+        _city_data().remove_from_storage(item, amount)
+
+
+# Gives the wear of the carrier back: a voyage recalled before the partner never made its
+# trade and returns the ship or the wagon whole.
+func _return_carrier(carrier_id: String) -> void:
+    var wear := _carrier_wear(carrier_id)
+    if wear.is_empty():
+        return
+    _city_data().add_to_storage(str(wear["item"]), int(wear["amount"]), "common")
 
 
 # The voyage effects of the city for one mode (CityData.get_voyage_effects):

@@ -208,7 +208,8 @@
         "furniture_maker",
         "mason",
         "builder",
-        "boatbuilder",
+        "shipwright",
+        "coachbuilder",
         "artist",
         "cheesemaker",
         "baker",
@@ -265,6 +266,7 @@
         "lumberjack",
         "weaver",
         "silk_maker",
+        "coachbuilder",
         "potter"
       ],
       "amount": 10,
@@ -328,6 +330,7 @@
         "potter",
         "carpenter",
         "furniture_maker",
+        "coachbuilder",
         "paper_maker",
         "parchment_maker",
         "bookbinder",
@@ -339,9 +342,9 @@
     },
     {
       // Tar makes cask staves watertight for the cooper, seals hull seams for the
-      // boatbuilder and protects heavy sailcloth and stitched edges against rot.
+      // shipwright and protects heavy sailcloth and stitched edges against rot.
       "resource": "tar",
-      "profession": [ "cooper", "sailmaker", "boatbuilder" ],
+      "profession": [ "cooper", "sailmaker", "shipwright" ],
       "amount": 10,
       "interval": 10,
       "production_bonus": 0.1
@@ -399,7 +402,7 @@
       // Rosin pitches barrels inside, seals planked boat hulls against leaks, enriches
       // soap lather, sizes paper sheets against ink bleed and serves as soldering flux.
       "resource": "rosin",
-      "profession": [ "cooper", "soap_maker", "paper_maker", "blacksmith", "boatbuilder" ],
+      "profession": [ "cooper", "soap_maker", "paper_maker", "blacksmith", "shipwright" ],
       "amount": 10,
       "interval": 10,
       "production_bonus": 0.1
@@ -407,7 +410,7 @@
     {
       // Clear varnish seals finished furniture, woodwork and bound book covers.
       "resource": "spirit_varnish",
-      "profession": [ "furniture_maker", "carpenter", "bookbinder" ],
+      "profession": [ "furniture_maker", "carpenter", "coachbuilder", "bookbinder" ],
       "amount": 10,
       "interval": 15,
       "production_bonus": 0.15
@@ -416,7 +419,7 @@
       // Copper vitriol is brushed onto timber as an antiseptic wash against rot and mould.
       // Coopers are left out: a barrel holds food and drink.
       "resource": "blue_vitriol",
-      "profession": [ "carpenter", "furniture_maker", "boatbuilder" ],
+      "profession": [ "carpenter", "furniture_maker", "shipwright" ],
       "amount": 10,
       "interval": 15,
       "production_bonus": 0.05
@@ -426,7 +429,7 @@
       // supply does not speed the yard up — it changes the ships the yard turns
       // out: voyages are caught by storms less often and finish sooner (see the header).
       "resource": "copper_sheet",
-      "profession": [ "boatbuilder" ],
+      "profession": [ "shipwright" ],
       "amount": 30,
       "interval": 20,
       "production_bonus": 0.0,
@@ -470,7 +473,7 @@
         "tar_collector",
         "smelter",
         "blacksmith",
-        "boatbuilder",
+        "shipwright",
         "farmer",
         "planter",
         "vinedresser"
@@ -742,7 +745,7 @@
       // Rendered tallow curries tanned hides, tallows cask joints, waterproofs sailcloth
       // against spray and greases boat seams, oarlocks and launching skids.
       "resource": "tallow",
-      "profession": [ "tanner", "cooper", "sailmaker", "boatbuilder" ],
+      "profession": [ "tanner", "cooper", "sailmaker", "shipwright" ],
       "amount": 10,
       "interval": 10,
       "production_bonus": 0.1
@@ -751,7 +754,7 @@
       // Tarred ropes haul ore and stone from wet shafts and quarries, edge stitched sails
       // as rot-proof bolt-ropes and rig and caulk wooden and fishing boats.
       "resource": "tarred_ropes",
-      "profession": [ "miner", "quarryman", "fisherman", "sailmaker", "boatbuilder" ],
+      "profession": [ "miner", "quarryman", "fisherman", "sailmaker", "shipwright" ],
       "amount": 10,
       "interval": 15,
       "production_bonus": 0.15

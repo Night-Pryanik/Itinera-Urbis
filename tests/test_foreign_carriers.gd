@@ -130,14 +130,18 @@ func _run() -> void:
             == str(first.get("name", "")),
             "the route view names the carrier that moves")
 
-    # 2. The second tier: unlock while the first voyage is at sea.
+    # 2. The second tier: unlock while the first voyage is at sea. The cog is a good of the
+    # city, so the technology alone does not bring it: the ship must be in the warehouse.
     city.unlocked_technologies.append("merchant_hulls")
+    check(str(city.get_foreign_carrier("sea").get("id", "")) == str(first.get("id", "")),
+            "Seagoing Hulls without a cog in the warehouse leaves the galley in service")
+    city.add_to_storage("cog", 10, "common")
     var second: Dictionary = city.get_foreign_carrier("sea")
     var second_capacity := int(second.get("capacity", 0))
     var second_factor := float(second.get("time_factor", 1.0))
     check(second.get("id", "") != first.get("id", "")
             and second_capacity > first_capacity and second_factor < first_factor,
-            "Seagoing Hulls replaces the galley with a larger, faster hull")
+            "Seagoing Hulls with a cog in the warehouse replaces the galley with a larger, faster hull")
     check(is_equal_approx(manager._effective_duration(partners.partner, {}),
             300.0 * second_factor), "the second carrier shortens the voyage")
     check(manager._check_lines(partners.partner, [_line("wheat", second_capacity)]).is_empty(),
@@ -152,12 +156,14 @@ func _run() -> void:
             == str(first.get("name", "")),
             "the sailing route still names its original carrier")
 
-    # The next voyage after arrival uses the new carrier.
+    # The next voyage after arrival uses the new carrier and spends one unit of the cog.
     manager.advance(300.0)
     route = manager.get_route(str(created.get("route_id", "")))
     check(is_equal_approx(float(route.get("duration", 0.0)), 300.0 * second_factor)
             and str(route.get("carrier_id", "")) == str(second.get("id", "")),
             "the next departure uses the newly unlocked carrier")
+    check(city.get_storage_amount("cog") == 9,
+            "the departing cog puts one unit of its wear aside")
     check(str((manager.get_route_views()[0] as Dictionary).get("carrier", ""))
             == str(second.get("name", "")),
             "the route view names the new carrier")
@@ -266,19 +272,23 @@ func _run() -> void:
                     == str(land.get("name", "")),
             "the route view names the land mode and its carrier")
 
-    # 7. The medieval land tier: Horse Collar brings the horse wagon; Rolling Mill raises the
-    # cargo capacity of the land carriers (a land-only voyage capacity bonus).
+    # 7. The medieval land tier: Horse Collar brings the draft wagon; Rolling Mill raises the
+    # cargo capacity of the land carriers (a land-only voyage capacity bonus). The wagon is a
+    # good of the city, so the technology alone leaves the pack train in service.
     city.unlocked_technologies.append("horse_collar")
+    check(str(city.get_foreign_carrier("land").get("id", "")) == str(land.get("id", "")),
+            "Horse Collar without a draft wagon in the warehouse leaves the pack train in service")
+    city.add_to_storage("draft_wagon", 10, "common")
     var wagon: Dictionary = city.get_foreign_carrier("land")
     var wagon_capacity := int(wagon.get("capacity", 0))
     var wagon_factor := float(wagon.get("time_factor", 1.0))
-    check(str(wagon.get("id", "")) == "horse_wagon" and wagon_capacity > land_capacity
+    check(str(wagon.get("id", "")) == "draft_wagon" and wagon_capacity > land_capacity
             and wagon_factor < land_factor,
-            "Horse Collar replaces the pack train with a larger, faster horse wagon")
+            "Horse Collar with a draft wagon in the warehouse replaces the pack train with a larger, faster wagon")
     check(float(wagon.get("incident_chance_factor", 1.0)) > 0.0
             and float(wagon.get("incident_chance_factor", 1.0))
                     < float(first.get("incident_chance_factor", 1.0)),
-            "the horse wagon meets trouble less often than a ship")
+            "the draft wagon meets trouble less often than a ship")
     check(int(city.get_foreign_carrier_capacity("land")) == wagon_capacity,
             "without the capacity bonus the land capacity is the carrier's own")
     city.unlocked_technologies.append("rolling_mill")
@@ -305,12 +315,14 @@ func _run() -> void:
     wagon_manager.advance(0.1)
     var wagon_route: Dictionary = wagon_manager.get_route(str(wagon_created.get("route_id", "")))
     check(is_equal_approx(float(wagon_route.get("duration", 0.0)), 300.0 * wagon_factor)
-            and str(wagon_route.get("carrier_id", "")) == "horse_wagon",
-            "a land route is moved by the horse wagon")
+            and str(wagon_route.get("carrier_id", "")) == "draft_wagon",
+            "a land route is moved by the draft wagon")
+    check(city.get_storage_amount("draft_wagon") == 9,
+            "the departing draft wagon puts one unit of its wear aside")
     TranslationServer.set_locale("ru")
     gdata.load_all_data()
-    check(str(city.get_foreign_carrier("land").get("name", "")) == "Конный обоз",
-            "the horse wagon name is translated from its contextual data entry")
+    check(str(city.get_foreign_carrier("land").get("name", "")) == "Гужевая повозка",
+            "the draft wagon name is translated from its contextual data entry")
     TranslationServer.set_locale("en")
     gdata.load_all_data()
 
@@ -412,16 +424,16 @@ func _run() -> void:
             0.06)
             and is_equal_approx(float(with_vulcan.get("voyage_incident_reduction", 0.0))
                     - before_incident, 0.02),
-            "Vulcanization adds -6% time and -0.02 incident chance to the wheeled horse wagon")
+            "Vulcanization adds -6% time and -0.02 incident chance to the wheeled draft wagon")
     check(is_equal_approx(float(with_vulcan.get("voyage_capacity_bonus", 0.0)), 0.25),
             "Vulcanization leaves the cargo capacity bonus alone")
     check(is_equal_approx(wagon_manager._effective_duration(partners.partner, with_vulcan),
             300.0 * wagon_factor * (1.0 - before_time - 0.06)),
-            "the rubber tyres shorten the horse wagon's voyage")
+            "the rubber tyres shorten the draft wagon's voyage")
     gdata.game_balance["foreign_base_incident_chance"] = 0.4
     check(is_equal_approx(wagon_manager._effective_incident_chance(with_vulcan, "land"),
             (0.4 - before_incident - 0.02) * float(wagon.get("incident_chance_factor", 1.0))),
-            "the rubber tyres cut the horse wagon's incident chance")
+            "the rubber tyres cut the draft wagon's incident chance")
     gdata.game_balance["foreign_base_incident_chance"] = 0.0
     var sea_with_vulcan: Dictionary = city.get_voyage_effects("sea")
     check(is_equal_approx(float(sea_with_vulcan.get("voyage_time_reduction", 0.0)),
@@ -442,7 +454,7 @@ func _run() -> void:
     var vulcan_duration := 300.0 * wagon_factor * (1.0 - before_time - 0.06)
     var vulcan_route: Dictionary = vulcan_manager.get_route(str(vulcan_created.get("route_id", "")))
     check(is_equal_approx(float(vulcan_route.get("duration", 0.0)), vulcan_duration),
-            "the horse wagon's departure takes the rubber tyres' time reduction")
+            "the draft wagon's departure takes the rubber tyres' time reduction")
     city.unlocked_technologies.append("steam_power")
     var train: Dictionary = city.get_foreign_carrier("land")
     var train_factor := float(train.get("time_factor", 1.0))
@@ -463,6 +475,110 @@ func _run() -> void:
             300.0 * train_factor * (1.0 - before_time))
             and str(train_route.get("carrier_id", "")) == "freight_train",
             "the next departure uses the freight train without the rubber tyres' bonus")
+
+    # 10. The carrier good: a tier that is a good of the city (the cog, the draft wagon) is
+    # used only while the warehouse holds one voyage's wear of the good, the baseline carrier
+    # is always available and costs nothing, a completed voyage spends the wear, a voyage
+    # recalled before the partner gives it back, and one good moves one route at a time.
+    city.unlocked_technologies.clear()
+    city.unlocked_technologies.append("shipbuilding")
+    city.remove_from_storage("cog", city.get_storage_amount("cog"))
+    city.remove_from_storage("draft_wagon", city.get_storage_amount("draft_wagon"))
+    check(str(city.get_foreign_carrier("sea").get("id", "")) == "galley",
+            "the baseline galley needs no carrier good")
+    check(str(city.get_foreign_carrier("land").get("id", "")) == "pack_train",
+            "the baseline pack train needs no carrier good")
+    city.unlocked_technologies.append("merchant_hulls")
+    check(str(city.get_foreign_carrier("sea").get("id", "")) == "galley",
+            "without a cog in the warehouse the sea carrier stays the galley")
+    city.unlocked_technologies.append("horse_collar")
+    check(str(city.get_foreign_carrier("land").get("id", "")) == "pack_train",
+            "without a draft wagon in the warehouse the land carrier stays the pack train")
+
+    # A voyage recalled in the first half never reached the partner: the cog comes back whole.
+    partners.partner["mode"] = "sea"
+    city.add_to_storage("cog", 1, "common")
+    check(str(city.get_foreign_carrier("sea").get("id", "")) == "cog",
+            "one cog in the warehouse brings the cog carrier")
+    city.add_to_storage("wheat", 500, "common")
+    var recall_manager = load("res://scripts/foreign_trade_manager.gd").new()
+    recall_manager.initialize(partners)
+    recall_manager.set_slot_limit(1)
+    var recall_created: Dictionary = recall_manager.create_route("partner_1", [_line("wheat", 180)])
+    check(bool(recall_created.get("ok", false)), "a cog route is created")
+    recall_manager.advance(0.1)
+    check(city.get_storage_amount("cog") == 0,
+            "the departing cog puts its wear aside for the voyage")
+    check(str(city.get_foreign_carrier("sea").get("id", "")) == "galley",
+            "the city sends the galley while its only cog is at sea")
+    recall_manager.remove_route(str(recall_created.get("route_id", "")))
+    recall_manager.advance(1000.0)
+    check(city.get_storage_amount("cog") == 1 and recall_manager.get_routes().is_empty(),
+            "a voyage recalled before the partner returns the cog whole")
+
+    # One cog moves one route at a time: the second route falls back to the galley, and its
+    # cargo is bounded by the galley's capacity even though the route was planned for the cog.
+    city.add_to_storage("wheat", 500, "common")
+    var pair_manager = load("res://scripts/foreign_trade_manager.gd").new()
+    pair_manager.initialize(partners)
+    pair_manager.set_slot_limit(2)
+    var pair_first: Dictionary = pair_manager.create_route("partner_1", [_line("wheat", 180)])
+    var pair_second: Dictionary = pair_manager.create_route("partner_1", [_line("wheat", 180)])
+    check(bool(pair_first.get("ok", false)) and bool(pair_second.get("ok", false)),
+            "two routes planned for the cog are created while one cog is in stock")
+    pair_manager.advance(0.1)
+    var first_route: Dictionary = pair_manager.get_route(str(pair_first.get("route_id", "")))
+    var second_route: Dictionary = pair_manager.get_route(str(pair_second.get("route_id", "")))
+    check(str(first_route.get("carrier_id", "")) == "cog"
+            and int(first_route.get("capacity", 0)) == 180
+            and int((first_route.get("cargo", {}) as Dictionary).get("wheat", 0)) == 180,
+            "the one cog takes the first route with the cog's full cargo")
+    check(str(second_route.get("carrier_id", "")) == "galley"
+            and int(second_route.get("capacity", 0)) == 100
+            and int((second_route.get("cargo", {}) as Dictionary).get("wheat", 0)) == 100,
+            "the second route falls back to the galley and loads only the galley's cargo")
+    check(city.get_storage_amount("cog") == 0,
+            "the second route spends no cog that is not there")
+
+    # A completed voyage spends the cog: the next departure of the route uses the galley.
+    var done_manager = load("res://scripts/foreign_trade_manager.gd").new()
+    done_manager.initialize(partners)
+    done_manager.set_slot_limit(1)
+    city.add_to_storage("cog", 1, "common")
+    city.add_to_storage("wheat", 500, "common")
+    var done_created: Dictionary = done_manager.create_route("partner_1", [_line("wheat", 180)])
+    check(bool(done_created.get("ok", false)), "a second cog route is created")
+    done_manager.advance(0.1)
+    check(str(done_manager.get_route(str(done_created.get("route_id", ""))).get("carrier_id", "")) == "cog"
+            and city.get_storage_amount("cog") == 0,
+            "the cog route departs with the cog")
+    done_manager.advance(300.0)
+    var done_route: Dictionary = done_manager.get_route(str(done_created.get("route_id", "")))
+    check(city.get_storage_amount("cog") == 0 and str(done_route.get("carrier_id", "")) == "galley"
+            and int(done_route.get("capacity", 0)) == 100,
+            "a completed voyage spends the cog and the next departure falls back to the galley")
+
+    # The same for the land wagon: the pack train needs no good, the wagon spends its wear.
+    partners.partner["mode"] = "land"
+    city.add_to_storage("wheat", 500, "common")
+    city.add_to_storage("draft_wagon", 1, "common")
+    check(str(city.get_foreign_carrier("land").get("id", "")) == "draft_wagon",
+            "one draft wagon in the warehouse brings the draft wagon carrier")
+    var wagon_wear_manager = load("res://scripts/foreign_trade_manager.gd").new()
+    wagon_wear_manager.initialize(partners)
+    wagon_wear_manager.set_slot_limit(1)
+    var wagon_wear_created: Dictionary = wagon_wear_manager.create_route("partner_1",
+            [_line("wheat", 160)])
+    check(bool(wagon_wear_created.get("ok", false)), "a draft wagon route is created")
+    wagon_wear_manager.advance(0.1)
+    var wagon_wear_route: Dictionary = wagon_wear_manager.get_route(
+            str(wagon_wear_created.get("route_id", "")))
+    check(str(wagon_wear_route.get("carrier_id", "")) == "draft_wagon"
+            and int((wagon_wear_route.get("cargo", {}) as Dictionary).get("wheat", 0)) == 160
+            and city.get_storage_amount("draft_wagon") == 0,
+            "the draft wagon route departs with the wagon and puts its wear aside")
+    check(str(city.get_foreign_carrier("land").get("id", "")) == "pack_train",
+            "the land carrier falls back to the pack train while its only wagon is on the road")
 
     _finish()
 

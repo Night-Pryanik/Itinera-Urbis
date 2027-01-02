@@ -4546,9 +4546,9 @@ func _foreign_trade_slots_bonus() -> int:
     return maxi(0, bonus)
 
 # The carrier of the distant trade of one mode: the highest tier of foreign_carriers of
-# that mode whose technology is unlocked. The first record of a mode is its baseline and
-# applies before any tier is unlocked. Names in the records are localized at load by
-# data_loader.
+# that mode that is available to the city now (is_foreign_carrier_available). The first
+# record of a mode is its baseline and applies before any tier is unlocked. Names in the
+# records are localized at load by data_loader.
 func get_foreign_carrier(mode: String = "sea") -> Dictionary:
     var carriers = GameData.game_balance.get("foreign_carriers", [])
     if not (carriers is Array) or carriers.is_empty():
@@ -4560,14 +4560,45 @@ func get_foreign_carrier(mode: String = "sea") -> Dictionary:
             continue
         if baseline.is_empty():
             baseline = carrier
-        var tech_id := str(carrier.get("tech", ""))
-        if not tech_id.is_empty() and not is_tech_unlocked(tech_id):
+        if not is_foreign_carrier_available(carrier):
             continue
         if current.is_empty() or float(carrier.get("capacity", 0.0)) >= float(current.get("capacity", 0.0)):
             current = carrier
     if current.is_empty():
         return baseline
     return current
+
+
+# Whether the city can send the carrier on a voyage now: its technology is unlocked (an
+# empty technology is the baseline of its mode) and, when the carrier is a good of the
+# city (the "item" field of the record), the warehouse holds at least one voyage's wear
+# of that good (get_foreign_carrier_wear_amount). A ship or a wagon that is not in the
+# warehouse cannot sail, so the city falls back to the next tier below; a carrier without
+# an item — the baseline of its mode — is always available.
+func is_foreign_carrier_available(carrier: Dictionary) -> bool:
+    var tech_id := str(carrier.get("tech", ""))
+    if not tech_id.is_empty() and not is_tech_unlocked(tech_id):
+        return false
+    var item := str(carrier.get("item", ""))
+    if item.is_empty():
+        return true
+    return get_storage_amount(item) >= get_foreign_carrier_wear_amount(carrier)
+
+
+# The units of the carrier good one completed voyage wears out (the "wear" field of the
+# record, one when it is absent). A carrier without an item wears nothing.
+func get_foreign_carrier_wear_amount(carrier: Dictionary) -> int:
+    if str(carrier.get("item", "")).is_empty():
+        return 0
+    return maxi(1, int(carrier.get("wear", 1)))
+
+
+# The record of foreign_carriers by its id (an empty dictionary when unknown).
+func get_foreign_carrier_record(carrier_id: String) -> Dictionary:
+    for carrier in GameData.game_balance.get("foreign_carriers", []):
+        if carrier is Dictionary and str(carrier.get("id", "")) == carrier_id:
+            return carrier
+    return {}
 
 
 # The cargo capacity of the carrier of one mode per direction of a voyage: the carrier's

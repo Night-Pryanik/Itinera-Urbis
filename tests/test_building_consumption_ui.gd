@@ -966,21 +966,29 @@ func _test_building_scoped_consumption(state: Dictionary) -> void:
 # 7. Voyage effects of occupational consumption (copper sheets)
 # -------------------------------------------------------
 
-# Copper sheets consumed by the boatbuilder carry voyage effects instead of a
+# Copper sheets consumed by the shipwright carry voyage effects instead of a
 # production bonus: supplied, they shorten and de-risk foreign voyages (the
 # ForeignTradeManager fixes both at the departure); the yard's own multiplier
 # does not move. The expectations come from the registry entry, not from numbers.
 func _test_voyage_supply(state: Dictionary) -> void:
     var prof := str(_gdata.get_profession_for_building("boatyard"))
-    check(prof == "boatbuilder", "the boatyard assigns the boatbuilder profession", state)
-    if prof != "boatbuilder":
+    check(prof == "shipwright", "the boatyard assigns the shipwright profession", state)
+    check(str(_gdata.get_profession_for_building("shipyard")) == "shipwright",
+            "the shipyard assigns the shipwright profession", state)
+    if prof != "shipwright":
         return
+    var ropes_entry: Dictionary = {}
+    for e in _gdata.get_profession_consumption(prof, "shipyard"):
+        if str(e.get("display_key", "")) == "tarred_ropes":
+            ropes_entry = e
+            break
+    check(not ropes_entry.is_empty(), "the shipwright must consume tarred_ropes", state)
     var entry: Dictionary = {}
     for e in _gdata.get_profession_consumption(prof, "boatyard"):
         if str(e.get("display_key", "")) == "copper_sheet":
             entry = e
             break
-    check(not entry.is_empty(), "the boatbuilder must consume copper_sheet", state)
+    check(not entry.is_empty(), "the shipwright must consume copper_sheet", state)
     if entry.is_empty():
         return
     var amount := int(entry.get("amount", 0))
@@ -988,7 +996,7 @@ func _test_voyage_supply(state: Dictionary) -> void:
     var incident_red := float(entry.get("voyage_incident_reduction", 0.0))
     var time_red := float(entry.get("voyage_time_reduction", 0.0))
     check(is_equal_approx(float(entry.get("production_bonus", 0.0)), 0.0),
-            "copper_sheet must give the boatbuilder no production bonus", state)
+            "copper_sheet must give the shipwright no production bonus", state)
     check(incident_red > 0.0 and time_red > 0.0 and amount > 0 and interval > 0.0,
             "copper_sheet must carry positive voyage effects with a positive norm", state)
     if amount <= 0 or interval <= 0.0:

@@ -74,6 +74,7 @@ func generate(tile_data: Array, towns: Array, count: int, world_seed: int,
             if qualities.has(pid):
                 share_qualities[pid] = qualities[pid]
         var pools := TownEconomy.build_pools(partner_id, share, share_qualities, current_era)
+        _append_carrier_goods(pools, current_era)
         # The distance is a fraction of the range: the nearest partner is at the minimum.
         var distance := rng.randf()
         partners.append({
@@ -104,6 +105,7 @@ func refresh_pools(current_era: int) -> void:
     for partner in partners:
         var pools := TownEconomy.build_pools(str(partner["id"]), partner.get("base_ids", []),
                 partner.get("base_qualities", {}), current_era)
+        _append_carrier_goods(pools, current_era)
         partner["sell_pool"] = pools["sell_pool"]
         partner["buy_pool"] = pools["buy_pool"]
         partner["quality"] = pools["pool_quality"]
@@ -128,6 +130,37 @@ func deserialize(data: Variant) -> void:
     partners = []
     if data is Array:
         partners = (data as Array).duplicate(true)
+
+
+# The goods of the distant-trade carriers (the "item" of a carrier record in game_balance)
+# are wanted by every partner: a ship or a wagon is worth carrying home, and the city may
+# sell its surplus to any partner. A good the partner produces itself is already on sale
+# and is not bought back; the era gate is the one of the trade pools — a good of a later
+# era is not wanted yet. The carrier good is a good of the city, so a partner whose share
+# lets it build ships or wagons also offers them for sale (the closure of build_pools).
+func _append_carrier_goods(pools: Dictionary, current_era: int) -> void:
+    var sell_pool: Array = pools.get("sell_pool", [])
+    var buy_pool: Array = pools.get("buy_pool", [])
+    var quality: Dictionary = pools.get("pool_quality", {})
+    var changed := false
+    for carrier in GameData.game_balance.get("foreign_carriers", []):
+        if not (carrier is Dictionary):
+            continue
+        var item := str(carrier.get("item", ""))
+        if item.is_empty() or sell_pool.has(item) or buy_pool.has(item):
+            continue
+        if current_era >= 0:
+            var era := GameData.get_good_era_index(item)
+            if era >= 0 and era > current_era:
+                continue
+        buy_pool.append(item)
+        changed = true
+        if not quality.has(item):
+            quality[item] = TownEconomy.DEFAULT_QUALITY
+    if changed:
+        buy_pool.sort()
+    pools["buy_pool"] = buy_pool
+    pools["pool_quality"] = quality
 
 
 # The number of sea partners of a new game. The share of the sea on the map sets it: sea

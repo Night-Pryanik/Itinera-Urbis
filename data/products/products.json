@@ -280,6 +280,29 @@
       "icon": "wooden_boat.png"
     },
     {
+      // The sea carrier of the distant trade (see foreign_carriers in data/game_balance.json):
+      // one batch of ten units is a ship, and every completed voyage wears one unit out.
+      "id": "cog",
+      "price": 110,
+      "name": "Cog",
+      "description": "A decked seagoing ship of overlapping planks, driven by a square canvas sail and steered by a sternpost rudder. The [ref:professions:shipwright|shipwrights] of the [ref:buildings:shipyard|shipyard] build it for the distant trade: a cog carries 180 units per voyage and crosses in 90% of the galley's time. Ten units are one ship, and every completed voyage wears one unit out.",
+      "type": "product",
+      "category": "other",
+      "unlock_tech": "merchant_hulls",
+      "icon": "cog.png"
+    },
+    {
+      // The land carrier of the distant trade: a wagon any harnessed draft animal can pull.
+      "id": "draft_wagon",
+      "price": 70,
+      "name": "Draft Wagon",
+      "description": "A four-wheeled wagon with a cover of cloth, canvas or leather and metal-shod wheels, built to be drawn by any animal that can wear a harness: a horse, an ox, a camel or a deer. The [ref:professions:coachbuilder|coachbuilders] of the [ref:buildings:carriage_workshop|carriage workshop] build it for the distant land trade: a wagon carries 160 units per voyage and crosses faster than a pack train. Ten units are one wagon, and every completed voyage wears one unit out.",
+      "type": "product",
+      "category": "other",
+      "unlock_tech": "horse_collar",
+      "icon": "draft_wagon.png"
+    },
+    {
       "id": "parchment",
       "price": 16,
       "name": "Parchment",

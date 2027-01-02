@@ -107,9 +107,9 @@ because no town produces it.
   the next voyage starts at once.
 - Occupational consumption can carry voyage effects beside the production bonus:
   `voyage_incident_reduction` (an absolute cut of the per-roll incident chance) and
-  `voyage_time_reduction` (a fraction cut of the duration). While a boatyard's
-  boatbuilder is supplied with copper sheets, sea voyages are safer and faster; the
-  sheets give the yard no production bonus. Both effects are fixed at the departure
+  `voyage_time_reduction` (a fraction cut of the duration). While a shipwright of the
+  boatyard or the shipyard is supplied with copper sheets, sea voyages are safer and
+  faster; the sheets give the yard no production bonus. Both effects are fixed at the departure
   for the voyage that sails. Technology knowledge adds on top of the supply
   effects: Astronomy's star-wise course cuts both, and the Compass's steady
   bearing cuts the incident chance further (the voyage targets in
@@ -121,7 +121,7 @@ because no town produces it.
   sheets leave a land voyage alone. A target without `mode` applies to both modes. A voyage
   modifier may also name the carriers it acts on (`carriers`: carrier ids of the mode) and
   then acts only on them: Vulcanization's solid rubber tyres need wheels, so they name the
-  horse wagon (−6% voyage time, −0.02 incident chance), while the wheel-less pack train and
+  draft wagon (−6% voyage time, −0.02 incident chance), while the wheel-less pack train and
   the steam freight train on iron rails get nothing.
 - Land voyages also take the voyage effects of the **road level the city has reached**: the
   highest road level unlocked by its technologies (`GameData.get_max_unlocked_road_level`). The
@@ -154,23 +154,23 @@ voyage time reductions of that mode (Astronomy and the supplied professions). A 
 the carrier, the duration and the incident chance of that voyage, so researching a new technology
 at sea affects the next departure.
 
-| Carrier | Mode | Technology | Capacity | Voyage time | Incident chance |
-| --- | --- | --- | --- | --- | --- |
-| Galley | sea | Shipbuilding (Antiquity) | 100 | 100% (baseline) | 100% |
-| Cog | sea | Seagoing Hulls (Medieval, needs Compass + Rope Twisting) | 180 | 90% | 100% |
-| Galleon | sea | Ocean Galleons (Renaissance, needs Seagoing Hulls) | 320 | 85% | 100% |
-| Steamship | sea | Steam Power (Modern) | 460 | 80% | 90% |
-| Pack train | land | — (baseline) | 60 | 130% | 50% |
-| Horse wagon | land | Horse Collar (Medieval) | 160 | 105% | 55% |
-| Freight train | land | Steam Power (Modern) | 520 | 75% | 45% |
+| Carrier | Mode | Technology | Carrier good | Wear | Capacity | Voyage time | Incident chance |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Galley | sea | Shipbuilding (Antiquity) | — | — | 100 | 100% (baseline) | 100% |
+| Cog | sea | Seagoing Hulls (Medieval, needs Compass + Rope Twisting) | Cog | 1 | 180 | 90% | 100% |
+| Galleon | sea | Ocean Galleons (Renaissance, needs Seagoing Hulls) | — | — | 320 | 85% | 100% |
+| Steamship | sea | Steam Power (Modern) | — | — | 460 | 80% | 90% |
+| Pack train | land | — (baseline) | — | — | 60 | 130% | 50% |
+| Draft wagon | land | Horse Collar (Medieval) | Draft Wagon | 1 | 160 | 105% | 55% |
+| Freight train | land | Steam Power (Modern) | — | — | 520 | 75% | 45% |
 
 The sea is faster and more capacious, especially in the late game; the land carrier is slower
 and smaller but meets trouble less often: `incident_chance_factor` scales the per-roll incident
 chance of a voyage of that mode. The land progression has three tiers: the pack train is the baseline,
-the horse wagon (Horse Collar, Medieval) is its first upgrade, and the freight train
+the draft wagon (Horse Collar, Medieval) is its first upgrade, and the freight train
 (Steam Power, Modern) is the last. The Rolling Mill (Renaissance) adds a capacity bonus:
-land carriers carry 25% more cargo, which raises the pack train to 75 and the horse
-wagon to 200 units per voyage. Vulcanization (Renaissance) gives the horse wagon, the only
+land carriers carry 25% more cargo, which raises the pack train to 75 and the draft
+wagon to 200 units per voyage. Vulcanization (Renaissance) gives the draft wagon, the only
 animal-drawn carrier with wheels, −6% voyage time and −0.02 incident chance; the wheel-less
 pack train and the steam freight train are left alone. The unlocked road
 level works on top of the carrier, making land voyages faster and safer (see "Voyages").
@@ -181,9 +181,34 @@ where every sail carrier keeps the full incident chance). The train (520) still 
 galleon and the steamship, not just the wagon; the Railways technology (`railways`) adds
 the railroad road level on top of the land carrier, as the post roads do for the wagon.
 
-Carriers are types derived from technologies, not objects in the game: there is no construction,
-upkeep or separate loss. The data layout keeps the door open for those without changing the
-save format.
+### Carrier goods
+
+A tier may be tied to a good of the city: its record in `foreign_carriers` carries `item`
+(a product id) and `wear` (units of that good one completed voyage spends, 1 by default).
+The cog is built in the shipyard by the shipwright; the draft wagon is built in the
+carriage workshop by the coachbuilder. Ten units of the craft make one ship or one wagon,
+so a stock of 10 holds 10 voyages; the good has no use other than the distant trade.
+
+- **Availability.** A tier with an `item` is in service only while the technology is
+  unlocked and the warehouse holds at least one `wear` of the good (`CityData.is_foreign_carrier_available`).
+  `CityData.get_foreign_carrier(mode)` skips the tiers that are not available, so a city
+  without a cog falls back to the galley and a city without a draft wagon falls back to the
+  pack train; the baseline tiers have no `item` and are always available. The route window
+  and the departure both read the same function.
+- **Wear.** At the departure the manager puts the voyage's wear aside
+  (`ForeignTradeManager._spend_carrier`): the goods leave the warehouse at once and the
+  voyage's capacity is read before the wear is spent, so a single cog in stock still sails
+  with the cog's 180 units. A voyage that turns back in the first half of its way returns
+  the wear to the warehouse with the cargo (`_return_carrier`); a completed voyage keeps it.
+  The voyage carries its `carrier_id` and its fixed capacity in the save, so a reload in the
+  middle of a voyage returns the wear of a turned-back voyage and spends nothing twice.
+- **Exports and imports.** The carrier goods are ordinary products: the partners buy them
+  (`ForeignPartnerManager._append_carrier_goods` adds every carrier `item` to the buy pool
+  of every partner whose era has reached the good, unless the partner sells it itself — the
+  production closure of `TownEconomy.build_pools`). So the city can export its surplus ships
+  and wagons, and a partner whose share lets it build them offers them for sale (imports).
+- **Tooltip.** The carrier line of the distant-trade section names the wear in its tooltip
+  when the tier has an `item` ("%s: spends %d %s per completed voyage").
 
 ## Trader and route slots
 
@@ -242,18 +267,23 @@ What is in the game now, and where it lives.
   The voyage modifiers of the technologies (`data/modifiers.json`) and of the supplied
   professions (`data/consumption/consumption_profession.json`) carry the `mode` they act on,
   and a technology modifier may name the carriers it acts on (`carriers`: carrier ids of
-  `foreign_carriers`) to act only on them (Vulcanization on the horse wagon).
+  `foreign_carriers`) to act only on them (Vulcanization on the draft wagon). The carrier
+  records also name the carrier good (`item`) and its wear (`wear`), both checked by the
+  validator.
   The road levels (`data/roads.json`) carry the land voyage effects of the highest unlocked
   road level (`voyage_time_reduction`, `voyage_incident_reduction`, both between 0 and 1,
   checked by the validator as `road_voyage_effect`).
 - **Partners.** scripts/foreign_partner_manager.gd generates the partners with the towns of a new
   game: their unique goods, names, voyage times and modes (sea and land, by the sea share of the
   map and the land path of the city to the edge). The count is chosen in the new-game menu
-  (`CityData.world_partner_count`, scripts/main_menu.gd).
+  (`CityData.world_partner_count`, scripts/main_menu.gd). The carrier goods are added to the
+  buy pool of every partner (`_append_carrier_goods`, after the pools of the era are built and
+  on every `refresh_pools`).
 - **Routes and voyages.** scripts/foreign_trade_manager.gd keeps the routes, settles the voyages on
   arrival, rolls the storms of a voyage from the world seed (the rolls, the chance and the
   counts are fixed at the departure, after `CityData.get_voyage_effects`; a hit stops the
   carrier under repair while the repair time runs out, the sailing progress standing still),
+  spends the wear of the carrier good at the departure (returned when the voyage turns back),
   and keeps the reputation. `CityData.get_voyage_effects` gathers three sources: the supplied
   professions, the unlocked technology modifiers of the mode (a modifier with a `carriers`
   list is skipped when the current carrier of the mode is not in it),
@@ -305,9 +335,12 @@ What is in the game now, and where it lives.
   first tick, and the route survives the tick), and tests/test_foreign_carriers.gd (the carrier
   progression of both modes, cargo capacity, voyage time, stacking with technology effects, the
   carrier fixed at departure, the land carrier's slower, smaller and safer voyage, the harbor
-  gating of a sea route, the localized carrier names and the save round trip; the horse wagon
-  tier, the Rolling Mill capacity bonus on land only, the unlocked road-level voyage
-  effects with their departure fix, and Vulcanization's effects on the wheeled horse wagon
+  gating of a sea route, the localized carrier names and the save round trip; the cog and
+  draft wagon tiers and their carrier goods — availability with and without stock, the wear
+  spent at departure, returned on a turned-back recall and kept on a completed voyage, one
+  unit moving one route at a time, the fallback to the baseline tier; the Rolling Mill
+  capacity bonus on land only, the unlocked road-level voyage
+  effects with their departure fix, and Vulcanization's effects on the wheeled draft wagon
   only — the wheel-less pack train and the steam freight train get nothing). tests/test_road_levels.gd covers the Post Roads
   level 5 and the Postal Service technology that unlocks it.
 

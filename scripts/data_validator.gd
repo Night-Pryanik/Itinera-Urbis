@@ -824,6 +824,7 @@ const GAME_BALANCE_BLOCKS := {
         "foreign_voyage_minutes_min": LEAF,
         "foreign_voyage_minutes_max": LEAF,
         "foreign_carriers": {"array": {"id": LEAF, "name": LEAF, "mode": LEAF, "tech": LEAF,
+                "item": LEAF, "wear": LEAF,
                 "capacity": LEAF, "time_factor": LEAF, "incident_chance_factor": LEAF}},
         "foreign_base_capacity": LEAF,
         "foreign_base_incident_chance": LEAF,
@@ -1349,6 +1350,10 @@ static func check_title(kind: String) -> String:
             return TranslationServer.translate("Technology requires a nonexistent technology")
         "foreign_carrier_progression":
             return TranslationServer.translate("Foreign trade carrier: broken progression")
+        "foreign_carrier_item":
+            return TranslationServer.translate("Foreign trade carrier: unknown carrier good")
+        "foreign_carrier_wear":
+            return TranslationServer.translate("Foreign trade carrier: wear must be positive")
         "specialization_prerequisite":
             return TranslationServer.translate("Specialization requires a nonexistent specialization")
         "specialization_improvement":
@@ -1602,7 +1607,7 @@ func validate(gd: Object) -> Array:
     _validate_consumption(gd.consumption_rules, products, product_groups, professions,
             buildings, blacklisted_buildings, blacklisted_resources, problems)
     _validate_technologies(technologies, problems)
-    _validate_foreign_carriers(gd, technologies, problems)
+    _validate_foreign_carriers(gd, technologies, products, problems)
     _validate_tech_modifiers(gd.modifiers, technologies, problems)
     var legendary_person_records = gd.get("legendary_persons")
     if not (legendary_person_records is Array):
@@ -3022,8 +3027,11 @@ func _validate_technologies(technologies: Dictionary, problems: Array) -> void:
 
 # The carriers of the distant trade are an ordered progression within each mode: each tier
 # carries more and moves faster than the one before it of the same mode, and is unlocked by
-# an existing technology (an empty technology is the baseline of its mode).
-func _validate_foreign_carriers(gd, technologies: Dictionary, problems: Array) -> void:
+# an existing technology (an empty technology is the baseline of its mode). A carrier that
+# is a good of the city names an existing product in "item" and wears a positive number of
+# units of it for a completed voyage in "wear".
+func _validate_foreign_carriers(gd, technologies: Dictionary, products: Dictionary,
+        problems: Array) -> void:
     var balance = gd.get("game_balance")
     if not (balance is Dictionary):
         return
@@ -3041,6 +3049,14 @@ func _validate_foreign_carriers(gd, technologies: Dictionary, problems: Array) -
         var mode := str(carrier.get("mode", ""))
         _check_tech_ref(carrier.get("tech", ""), technologies, problems,
                 "game_balance", cname, cid, "foreign_carriers.tech")
+        var item := str(carrier.get("item", ""))
+        if not item.is_empty():
+            if not products.has(item):
+                _add(problems, "foreign_carrier_item", "product", item,
+                        "game_balance", cname, cid, "foreign_carriers.item")
+            elif int(carrier.get("wear", 1)) <= 0:
+                _add(problems, "foreign_carrier_wear", "", cid,
+                        "game_balance", cname, cid, "foreign_carriers.wear")
         var capacity := float(carrier.get("capacity", 0.0))
         var time_factor := float(carrier.get("time_factor", 0.0))
         var incident_factor := float(carrier.get("incident_chance_factor", 0.0))
@@ -3700,6 +3716,9 @@ static func build_text(problem: Dictionary) -> void:
         "foreign_carrier_progression":
             headline = TranslationServer.translate("Foreign trade carrier \"%s\" breaks the progression of capacity and voyage time.") % str(problem.get("source_name", ""))
             where = TranslationServer.translate("Every carrier from game_balance.foreign_trade.foreign_carriers must have a mode of sea or land, carry more units and have a smaller time_factor than the one before it of the same mode, and its tech must name an existing technology (empty is the baseline of the mode).")
+        "foreign_carrier_wear":
+            headline = TranslationServer.translate("Foreign trade carrier \"%s\" wears a non-positive number of units per voyage.") % str(problem.get("source_name", ""))
+            where = TranslationServer.translate("The wear of a carrier that is a good of the city (game_balance.foreign_trade.foreign_carriers) must be a positive number of units of the carrier good.")
         "food_variety_uncovered":
             headline = TranslationServer.translate("Food product \"%s\" belongs to no diet category.") % str(problem.get("ref_id", ""))
             where = TranslationServer.translate("Every non-branded product with category \"food\" must be listed in exactly one of the category_groups of the food_variety bonus.")
