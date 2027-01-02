@@ -904,8 +904,10 @@ func _test_multi_kind_ui(gd, city, state: Dictionary) -> void:
         var groups := {}
         for radio in popup.find_children("*", "CheckBox", true, false):
             groups[radio.button_group] = true
-        check(groups.size() == 3,
-            "each kind has its own radio group (got %d)" % groups.size(), state)
+        var expected_kinds: Array = gd.find_craft("wool_clothes").get("extra_kinds", [])
+        check(groups.size() == expected_kinds.size(),
+            "each kind has its own radio group (got %d, expected %d)"
+                    % [groups.size(), expected_kinds.size()], state)
 
     # Picking one good of each kind accumulates; replacing a kind keeps the other two.
     panel._on_extra_toggled(true, 0, 0, "dye", "woad", null, extras_btn)
@@ -1022,7 +1024,10 @@ func _test_always_visible_button(gd, city, state: Dictionary) -> void:
         var groups := {}
         for radio in radios:
             groups[radio.button_group] = true
-        check(groups.size() == 3, "every kind of the recipe has its radio group", state)
+        var expected_kinds: Array = gd.find_craft("wool_clothes").get("extra_kinds", [])
+        check(groups.size() == expected_kinds.size(),
+            "every kind of the recipe has its radio group (got %d, expected %d)"
+                    % [groups.size(), expected_kinds.size()], state)
         var woad_radio = null
         for radio in radios:
             if str(radio.get_meta("extra_product", "")) == "woad":

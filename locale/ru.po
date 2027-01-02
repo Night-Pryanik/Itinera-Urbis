@@ -5870,6 +5870,10 @@ msgid "Gemstones"
 msgstr "Самоцветы"
 
 msgctxt "craft_extra_kinds.name"
+msgid "Impregnation"
+msgstr "Пропитка"
+
+msgctxt "craft_extra_kinds.name"
 msgid "Ivory"
 msgstr "Слоновая кость"
 
@@ -6136,6 +6140,10 @@ msgstr "Создаёт глиняные таблички для записей"
 msgctxt "crafts.description"
 msgid "Curdles boiled soybean milk with gypsum or salt and presses it into firm tofu."
 msgstr "Сворачивает горячее соевое молоко гипсом или солью и прессует плотный тофу."
+
+msgctxt "crafts.description"
+msgid "Cures [ref:products:rubber] or [ref:products:gutta_percha] with [ref:products:sulfur] into hard [ref:products:ebonite]."
+msgstr "Вулканизирует [ref:products:rubber] или [ref:products:gutta_percha] с [ref:products:sulfur] в твёрдый [ref:products:ebonite]."
 
 msgctxt "crafts.description"
 msgid "Cures, ages and cuts tobacco leaf."
@@ -7006,6 +7014,10 @@ msgid "Soaks ropes in tar to make them waterproof."
 msgstr "Пропитывает верёвки смолой для водонепроницаемости"
 
 msgctxt "crafts.description"
+msgid "Softens [ref:products:gutta_percha] into a sticky adhesive for wood, leather and pottery."
+msgstr "Размягчает [ref:products:gutta_percha] в липкий клей для дерева, кожи и керамики."
+
+msgctxt "crafts.description"
 msgid "Steam-distils deep-blue essential oil from chamomile blossoms."
 msgstr "Перегоняет с паром густо-синее эфирное масло из соцветий ромашки."
 
@@ -7618,6 +7630,10 @@ msgid "Duck"
 msgstr "Утятина"
 
 msgctxt "crafts.name"
+msgid "Ebonite"
+msgstr "Эбонит"
+
+msgctxt "crafts.name"
 msgid "Elixir"
 msgstr "Снадобье"
 
@@ -7740,6 +7756,10 @@ msgstr "Стеклянная посуда (лесное стекло)"
 msgctxt "crafts.name"
 msgid "Glue"
 msgstr "Клей"
+
+msgctxt "crafts.name"
+msgid "Glue (from gutta-percha)"
+msgstr "Клей (из гуттаперчи)"
 
 msgctxt "crafts.name"
 msgid "Goat Meat"
@@ -11310,6 +11330,10 @@ msgid "Dense lead glass of high brilliance for lenses."
 msgstr "Плотное свинцовое стекло высокой прозрачности для линз."
 
 msgctxt "resources.description"
+msgid "Ebonite is rubber cured hard with sulfur. Raw rubber, kneaded with a large share of sulfur and heated in moulds, loses its stickiness and its stretch and sets into a dense black-brown solid that takes a polish like ebony and no longer softens in the sun. It can be turned, drilled and filed like horn, it resists acids and seawater, and it is a poor conductor of both heat and current; the same hard rubber was also called vulcanite.\n\nThe change was found in the 1840s, when Charles Goodyear in America and Thomas Hancock in England heated rubber with sulfur and saw that it would no longer run in the heat. With more sulfur and a mould the product became hard ebonite, and it went into acid-proof vessels and battery jars, combs, pipe stems, knobs and insulators for electrical fittings, while the gutta-percha of the tropics covered the same bench in softer, thermoplastic form.\n\nIn the town, once [ref:technologies:chemistry|chemistry] is known, the [ref:buildings:chemical_workshop|Chemical Workshop] and the [ref:buildings:alchemist_house|Alchemist's House] cure [ref:products:rubber|rubber] or [ref:products:gutta_percha|gutta-percha] with [ref:products:sulfur|sulfur] into ebonite. The [ref:professions:alchemist|alchemist] keeps it at the bench for acid-proof vessels and fittings, and a steady supply raises his output."
+msgstr "Эбонит — это каучук, отверждённый серой. Сырой каучук, смешанный с большой долей серы и нагретый в формах, теряет липкость и тягучесть и превращается в плотное чёрно-коричневое твёрдое вещество, которое полируется, как эбеновое дерево, и больше не размягчается на солнце. Его можно точить, сверлить и опиливать, как рог; он стоек к кислотам и морской воде и плохо проводит и тепло, и ток; тот же твёрдый каучук называли также вулканитом.\n\nЭто превращение нашли в 1840-х годах, когда Чарльз Гудьир в Америке и Томас Хэнкок в Англии нагрели каучук с серой и увидели, что на жаре он больше не течёт. С большей долей серы и в форме получался твёрдый эбонит, и он пошёл на кислотостойкую посуду и банки для батарей, гребни, мундштуки, ручки и изоляторы для электрических приборов, тогда как гуттаперча тропиков служила той же мастерской в более мягком, термопластичном виде.\n\nВ городе, когда уже известна [ref:technologies:chemistry|химия], [ref:buildings:chemical_workshop|химическая мастерская] и [ref:buildings:alchemist_house|дом алхимика] вулканизируют [ref:products:rubber|каучук] или [ref:products:gutta_percha|гуттаперчу] с [ref:products:sulfur|серой] в эбонит. [ref:professions:alchemist|алхимик] держит его при себе для кислотостойкой посуды и деталей, и постоянный запас повышает его выработку."
+
+msgctxt "resources.description"
 msgid "Ebony is the black heartwood of the ebonias, chiefly the genus Diospyros, and the best of it comes from Africa and from the Indian coasts. The tree is a handsome one, with a pale grey trunk and a crown of dark leaves, and its wood is the colour of the fruit's seed: a uniform black that runs deep into the trunk and fades to a greyish brown only in the thin sapwood outside. It is the densest timber most regions know, so heavy that a small block of it sinks in water, and it is hard enough to take the finest polish and to hold an edge such as no softer wood can.\n\nEbony was carried by trade from the earliest times, because it grew where it grew and nowhere else close to the workshops that wanted it. The ebony of the coast of Africa went from the inland forests to the ports of the Mediterranean and from there to the instrument makers, the turners and the cabinetmakers, and it served for the fingerboards and the keys of the harpsichords, the combs, the boxes, the chess pieces and the inlay panels of the European cabinet. The Indian ebony went to the workshops of the Mughal and the Deccan, which worked inlay and turned objects of it, and the peoples of the Malay world and of the islands had their own black timbers for the same purposes. The word itself travelled with the timber, a loan passed along the routes of the Mediterranean trade long before the wood was common in the workshops of the north.\n\nIn the town the ebony is felled at the [ref:improvements:lumberjack_hut|woodcutter's camp] by the [ref:professions:lumberjack|lumberjack]. The [ref:buildings:furniture_maker_house|furniture maker's house] takes it among the [ref:products:luxury_furniture|fine furniture] of the [ref:professions:furniture_maker|furniture maker], and the [ref:buildings:carpenter_workshop|carpenter's workshop] inlays it into the panels the [ref:professions:carpenter|carpenter] makes. Black wood is kept for the finest work alone."
 msgstr "Эбеновое дерево — чёрная ядровая древесина эбеновых, главным образом рода Diospyros, и лучшее из неё приходит из Африки и с индийских побережий. Дерево красиво, с бледно-серым стволом и кроной тёмных листьев, и его древесина цвета семени плода: ровная чернота, уходящая глубоко в ствол и гаснущая до серовато-коричневого лишь в тонкой внешней заболони. Это самая плотная древесина, какую знает большинство краёв, столь тяжёлая, что малый блок её тонет в воде, и достаточно твёрдая, чтобы принимать тончайшую полировку и держать кромку, какой не может ни одна более мягкая древесина.\n\nЭбеновое дерево несли торговлей с древнейших времён, потому что оно росло там, где росло, и нигде больше рядом с мастерскими, которые в нём нуждались. Эбеновое дерево африканского побережья шло из внутренних лесов в порты Средиземноморья, а оттуда к инструментальным мастерам, токарям и шкафным мастерам, и служило для грифов и клавиш клавесинов, гребней, шкатулок, шахматных фигур и инкрустационных панелей европейского шкафа. Индийское эбеновое дерево шло в мастерские Моголов и Декана, которые делали из него инкрустацию и точёные вещи, а народы малайского мира и островов имели свои чёрные древесины для тех же целей. Само слово странствовало вместе с древесиной — заимствование, переданное по путям средиземноморской торговли задолго до того, как древесина стала обычна в мастерских севера.\n\nВ городе эбеновое дерево валят в [ref:improvements:lumberjack_hut|лагере дровосеков] [ref:professions:lumberjack|дровосеки]. [ref:buildings:furniture_maker_house|дом мебельщика] берёт его среди [ref:products:luxury_furniture|тонкой мебели] [ref:professions:furniture_maker|мебельщика], а [ref:buildings:carpenter_workshop|мастерская плотника] инкрустирует его в панели, которые делает [ref:professions:carpenter|плотник]. Чёрная древесина бережётся только для тончайшей работы."
 
@@ -11488,6 +11512,10 @@ msgstr "Семена гуараны — тёмные блестящие кост
 msgctxt "resources.description"
 msgid "Gut is the cleaned intestine of the slaughtered beast, freed of the fat and of what the gut held, washed, scraped and dried. It is a limp, faintly greasy tube that shrinks as it dries and turns hard and yellowish in the store; the finest tubes of the sheep and of the goat are barely thicker than a cord, and a whole intestine is long enough to wind several times round the hand. The butcher keeps it because nothing else in the carcass will serve the string maker.\n\nGut strings are among the oldest strings ever made. The lyres and the lutes of the ancient world were strung with twisted gut, and the craft travelled with them across the Mediterranean and the Near East; in the Middle Ages the bow came into use, and the fiddle string made of gut became the voice of the whole European art of the instrument. Gut held its place through the classical period, in the lutes of Italy, the viols of France and the pipes of the German towns, where the string maker was a craftsman of some standing. In the nineteenth century the steel string, and later the wound string, began to displace it, and gut survives today as a choice for the voice rather than for the volume.\n\nIn the town the gut leaves the [ref:buildings:slaughterhouse|slaughterhouse] as one of the products of the butchering, and the [ref:professions:butcher|butcher] cleans and dries it before it is counted. The [ref:buildings:instrument_maker_house|Instrument Maker's House] is where it is twisted into strings, the [ref:professions:instrument_maker|instrument maker] measuring the thickness and the tension for each [ref:products:string_instruments|string instruments] that the workshop builds; a fiddle, a lute and a harp of that house all speak through gut."
 msgstr "Кишка — это очищенная кишка забитого животного, освобождённая от жира и от содержимого, промытая, выскобленная и высушенная. Это мягкая, чуть сальная трубка, которая сморщивается при высыхании и становится твёрдой и желтоватой в хранилище; самые тонкие трубки овцы и козы едва толще шнура, а целой кишки хватает, чтобы несколько раз обернуть её вокруг руки. Мясник сохраняет её, потому что ничто другое в туше не годится мастеру струн.\n\nКишечные струны — одни из древнейших струн, какие когда-либо делали. Лиры и лютни древнего мира натягивались на витые кишки, и ремесло путешествовало вместе с ними через Средиземноморье и Ближний Восток; в Средние века вошёл в употребление лук, и скрипичная струна из кишки стала голосом всего европейского искусства инструмента. Кишка удержала своё место через классический период — в лютнях Италии, виолах Франции и волынках немецких городов, где мастер струн был ремесленником с положением. В девятнадцатом веке стальная, а позже обвитая струна начали вытеснять её, и кишка живёт сегодня как выбор для голоса, а не для громкости.\n\nВ городе кишка покидает [ref:buildings:slaughterhouse|бойню] как один из продуктов забоя, и [ref:professions:butcher|мясник] чистит и сушит её, прежде чем её учтут. [ref:buildings:instrument_maker_house|Дом изготовителя инструментов] — там, где её скручивают в струны, [ref:professions:instrument_maker|мастер музыкальных инструментов] отмеряет толщину и натяжение для каждого [ref:products:string_instruments|струнного инструмента], который строит мастерская; скрипка, лютня и арфа этого дома все говорят через кишку."
+
+msgctxt "resources.description"
+msgid "Gutta-percha is the latex of the trees of the genus Palaquium, evergreens of the equatorial forests of the Malay world. The bark is notched in a spiral and the thick, milky sap is caught in cups as it runs, then warmed and kneaded into a firm grey mass that takes a shape under the hand and holds it when it cools. It is not elastic like [ref:products:rubber|rubber]: cold makes it hard and tough, hot water softens it, and it can be pressed and pressed again; water and acids do not pass through it, and it does not conduct a current. The Malay name getah percha gave the material its name in European tongues.\n\nThe peoples of the Malay Peninsula, Sumatra, Borneo and Java cut gutta-percha from the living trees for knife handles, sheaths and moulded vessels long before it was carried to Europe. In the nineteenth century it became the covering of the submarine telegraph cables that joined the continents, and it was turned into soles, tubes, washers, dental points and insulators. The trade was so heavy that the wild stands of the forest were stripped, and plantations of the lowlands were planted to supply it.\n\nIn the town the sap is drawn where the [ref:resources:palaquium_tree|palaquium] stands, and the [ref:improvements:lumberjack_hut|Woodcutter's Camp] works those woods, with the [ref:professions:lumberjack|lumberjack] and his cutters tapping the trunks. The [ref:buildings:tar_distillery|Tar Distillery] softens the cakes into [ref:products:glue|glue], and the [ref:buildings:chemical_workshop|Chemical Workshop] cures them with [ref:products:sulfur|sulfur] into hard [ref:products:ebonite|ebonite]."
+msgstr "Гуттаперча — это латекс деревьев рода палаквиум (Palaquium), вечнозелёных обитателей экваториальных лесов малайского мира. Кору надрезают по спирали, и густой молочный сок, стекая, собирают в чашечки, а затем прогревают и разминают в плотную серую массу, которая под рукой принимает нужную форму и держит её, остывая. Она не упруга, как [ref:products:rubber|каучук]: на холоде твёрдая и жёсткая, в горячей воде размягчается, и её можно прессовать снова и снова; вода и кислоты через неё не проходят, и ток она не проводит. Малайское название getah percha и дало материалу его имя в европейских языках.\n\nНароды Малайского полуострова, Суматры, Борнео и Явы вырезали гуттаперчу из живых деревьев на рукояти ножей, ножны и формованную посуду задолго до того, как её привезли в Европу. В девятнадцатом веке она стала оболочкой подводных телеграфных кабелей, соединивших континенты, и шла на подошвы, трубки, шайбы, стоматологические штифты и изоляторы. Спрос был так велик, что дикие заросли леса были вырублены, и для снабжения пришлось закладывать плантации в низинах.\n\nВ городе сок собирают там, где растёт [ref:resources:palaquium_tree|палаквиум], и эти леса разрабатывает [ref:improvements:lumberjack_hut|лагерь дровосеков], где [ref:professions:lumberjack|дровосек] с подручными надрезает стволы. [ref:buildings:tar_distillery|Смолокурня] размягчает плитки в [ref:products:glue|клей], а [ref:buildings:chemical_workshop|химическая мастерская] вулканизирует их с [ref:products:sulfur|серой] в твёрдый [ref:products:ebonite|эбонит]."
 
 msgctxt "resources.description"
 msgid "Gypsum is hydrated calcium sulfate, a soft white stone that can be scratched with a fingernail and crumbles to a chalky powder. It occurs as fine-grained, translucent masses in the beds of saline lakes and in the dry basins of the interior, where the water evaporates and leaves the salt behind. The best blocks come from quarries cut into the thick seams of the rock, where the stone can be lifted out in blocks soft enough to be worked but firm enough to be carved.\n\nGypsum is among the oldest materials of building. The plaster of the Egyptian temples was made of it, the sculptors of Mesopotamia cast their masks of the dead in it, and the Greeks cut the fine white band of their quarries into the transparent alabaster of small vessels and lamps. Roman builders mixed burnt gypsum with lime and sand and obtained a plaster that hardened within hours, which is why the technique spread with Roman building. The name plaster of Paris comes from the basin of Paris, where the stone was quarried in quantity, though the same burning was done wherever gypsum lay.\n\nIn the town the stone is cut in the [ref:improvements:quarry|quarry] as [ref:products:gypsum|Gypsum]. The [ref:buildings:lime_kilns|kiln] burns it into [ref:products:plaster|Gypsum Plaster], the white coat that the masons draw over brick and rubble, and the [ref:buildings:mason_workshop|Mason's Workshop] works the walls it holds together. A little of the powder goes to the [ref:buildings:dairy|Dairy], which uses it to set the curds firm in the making of [ref:products:cheese|Cheese]. The finest whitest pieces are polished for [ref:products:alabaster|Alabaster], the soft stone the carvers shape into vessels and figures."
@@ -11816,6 +11844,10 @@ msgstr "Опаловые украшения — украшение из камн
 msgctxt "resources.description"
 msgid "Paired ground lenses in a metal tube that reveal the small world."
 msgstr "Пара шлифованных линз в металлической трубе, открывающая глазу мир малых вещей."
+
+msgctxt "resources.description"
+msgid "Palaquium of the equatorial lowlands, the tree of the gutta-percha sap."
+msgstr "Палаквиум экваториальных низин, дерево гуттаперчевого сока."
 
 msgctxt "resources.description"
 msgid "Pale sand of pure silica, the glassmaker's feedstock."
@@ -14310,6 +14342,10 @@ msgid "Ducks"
 msgstr "Утки"
 
 msgctxt "resources.name"
+msgid "Ebonite"
+msgstr "Эбонит"
+
+msgctxt "resources.name"
 msgid "Ebony"
 msgstr "Эбен"
 
@@ -14596,6 +14632,10 @@ msgstr "Чёрный порох"
 msgctxt "resources.name"
 msgid "Guts"
 msgstr "Кишки"
+
+msgctxt "resources.name"
+msgid "Gutta-Percha"
+msgstr "Гуттаперча"
 
 msgctxt "resources.name"
 msgid "Gypsum"
@@ -15080,6 +15120,10 @@ msgstr "Устрица"
 msgctxt "resources.name"
 msgid "Oysters"
 msgstr "Устрицы"
+
+msgctxt "resources.name"
+msgid "Palaquium"
+msgstr "Палаквиум"
 
 msgctxt "resources.name"
 msgid "Palm Kernels"

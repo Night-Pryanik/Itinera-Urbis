@@ -1182,6 +1182,27 @@
       "color": [ 100, 150, 90 ]
     },
     {
+      // Gutta-percha of the equatorial rainforest: the latex of the living bark is tapped
+      // for the thermoplastic that softens in hot water and hardens into ebonite with sulfur.
+      "id": "palaquium_tree", "price": 14,
+      "name": "Palaquium",
+      "description": "Palaquium of the equatorial lowlands, the tree of the gutta-percha sap.",
+      "type": "raw",
+      "category": "technical_plants",
+      "group": "technical_plants",
+      "subgroup": "rubber_plants",
+      "allowed_terrain": [ "plain", "hill" ],
+      "allowed_cover": [
+        "none", "tropical_rainforest", "tropical_rainforest_sparse"
+      ],
+      "allowed_climate_zones": [ "tropical_wet" ],
+      "improved_by": ["lumberjack_hut"],
+      "tech_required": "wood_processing",
+      "produces": { "gutta_percha": 10 },
+      "icon": "palaquium_tree.png",
+      "color": [ 150, 130, 90 ]
+    },
+    {
       // The lacquer tree of the moist East Asian forests: the sap tapped from the living
       // bark filters and thickens into the urushi lacquer without felling the tree.
       "id": "toxicodendron_tree", "price": 14,
