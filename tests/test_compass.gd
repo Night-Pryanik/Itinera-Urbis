@@ -382,6 +382,23 @@ func _test_sea_trade(state: Dictionary) -> void:
         main_map._rebuild_town_roads()
         coastal_town["road_linked"] = false
 
+    # 5d) Local sea throughput follows the best sea carrier available: the galley gives the
+    #     base rate and a cog in the warehouse raises the route's throughput above it.
+    _cdata.unlocked_technologies.erase("merchant_hulls")
+    _cdata.unlocked_technologies.erase("ocean_galleons")
+    _cdata.unlocked_technologies.erase("steam_power")
+    _cdata.remove_from_storage("cog", _cdata.get_storage_amount("cog"))
+    var galley_rate: float = _mh.get_sea_trade_flow_rate()
+    _cdata.unlocked_technologies.append("merchant_hulls")
+    _cdata.add_to_storage("cog", 1, "common")
+    var route_with_cog: Dictionary = main_map.get_route_to_city(t_row, t_col)
+    check(bool(route_with_cog.get("ok", false)) and bool(route_with_cog.get("sea", false)),
+            "the sea route stays selected with a cog in the warehouse", state)
+    check(float(route_with_cog.get("avg_speed", 0.0)) > galley_rate
+            and is_equal_approx(float(route_with_cog.get("avg_speed", 0.0)),
+                    _mh.get_sea_trade_flow_rate()),
+            "a cog in the warehouse raises the sea route throughput above the galley", state)
+
     # 6) Demolishing the player's harbor closes sea trade immediately when no land road exists.
     td[p_row][p_col]["improvement"] = null
     check(not tm.is_trade_available(coastal_town, td, rows, cols),

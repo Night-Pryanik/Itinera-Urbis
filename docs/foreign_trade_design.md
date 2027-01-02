@@ -210,6 +210,20 @@ so a stock of 10 holds 10 voyages; the good has no use other than the distant tr
 - **Tooltip.** The carrier line of the distant-trade section names the wear in its tooltip
   when the tier has an `item` ("%s: spends %d %s per completed voyage").
 
+### Local sea trade
+
+The same sea carriers serve the sea trade routes between the city harbor and coastal towns
+(`MapHelpers.find_sea_trade_route`). The throughput of such a route is not fixed: the base
+`sea_trade_flow_rate` (60 units/sec) is the rate of the baseline sea carrier, and
+`MapHelpers.get_sea_trade_flow_rate()` scales it by the throughput of the best sea carrier
+available to the city (`CityData.get_foreign_carrier("sea")`) relative to the baseline
+(`capacity / time_factor`). So the galley gives 60 units/sec, a cog in the warehouse doubles
+it to 120, and the galleon and the steamship raise it further; a carrier good counts only
+while the warehouse holds one voyage's wear of it, and a carrier sent on a distant voyage
+stops serving the local routes until it is back or replaced. The sea route keeps competing
+with the land road by `avg_speed`: the better carrier makes the sea route win against better
+roads. Local trade does not spend wear — the carrier good is only checked for availability.
+
 ## Trader and route slots
 
 - The recipe "Foreign Trade" (`long_distance_trade`) runs in the Market, performed by a trader.

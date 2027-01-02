@@ -580,6 +580,33 @@ func _run() -> void:
     check(str(city.get_foreign_carrier("land").get("id", "")) == "pack_train",
             "the land carrier falls back to the pack train while its only wagon is on the road")
 
+    # 11. Local sea trade uses the best sea carrier available: the baseline galley gives the
+    # base sea_trade_flow_rate, a better carrier scales the throughput of a sea route by its
+    # throughput (capacity / time_factor) relative to the galley, and a carrier good must be
+    # in the warehouse to serve, as in the distant trade.
+    var mh = load("res://scripts/map_helpers.gd")
+    city.unlocked_technologies.clear()
+    city.unlocked_technologies.append("shipbuilding")
+    city.remove_from_storage("cog", city.get_storage_amount("cog"))
+    var base_rate := float(balance.get("sea_trade_flow_rate", 0.0))
+    check(base_rate > 0.0 and is_equal_approx(float(mh.get_sea_trade_flow_rate()), base_rate),
+            "the baseline galley sets the base local sea throughput")
+    city.unlocked_technologies.append("merchant_hulls")
+    check(is_equal_approx(float(mh.get_sea_trade_flow_rate()), base_rate),
+            "Seagoing Hulls without a cog in stock keeps the galley throughput")
+    city.add_to_storage("cog", 1, "common")
+    check(is_equal_approx(float(mh.get_sea_trade_flow_rate()),
+            base_rate * _carrier_throughput_mult("cog")),
+            "a cog in the warehouse scales local sea throughput by the cog's throughput")
+    city.unlocked_technologies.append("ocean_galleons")
+    check(is_equal_approx(float(mh.get_sea_trade_flow_rate()),
+            base_rate * _carrier_throughput_mult("galleon")),
+            "Ocean Galleons raises local sea throughput to the galleon")
+    city.unlocked_technologies.append("steam_power")
+    check(is_equal_approx(float(mh.get_sea_trade_flow_rate()),
+            base_rate * _carrier_throughput_mult("steamship")),
+            "Steam Power raises local sea throughput to the steamship")
+
     _finish()
 
 
@@ -598,6 +625,26 @@ func _add_sea_harbor_map() -> void:
     map.tile_data[1][2]["terrain"] = "sea"
     map.tile_data[1][1]["improvement"] = "harbor"
     get_root().add_child(map)
+
+
+# The throughput of a sea carrier relative to the baseline sea carrier of the balance:
+# (capacity / time_factor) of the carrier over that of the first sea record.
+func _carrier_throughput_mult(carrier_id: String) -> float:
+    var baseline: Dictionary = {}
+    var carrier: Dictionary = {}
+    for record in balance.get("foreign_carriers", []):
+        if not (record is Dictionary) or str(record.get("mode", "")) != "sea":
+            continue
+        if baseline.is_empty():
+            baseline = record
+        if str(record.get("id", "")) == carrier_id:
+            carrier = record
+    if baseline.is_empty() or carrier.is_empty():
+        return 1.0
+    var base_throughput := float(baseline.get("capacity", 0.0)) / maxf(0.01, float(baseline.get("time_factor", 1.0)))
+    if base_throughput <= 0.0:
+        return 1.0
+    return float(carrier.get("capacity", 0.0)) / maxf(0.01, float(carrier.get("time_factor", 1.0))) / base_throughput
 
 
 func _has_tech(tech_id: String) -> bool:

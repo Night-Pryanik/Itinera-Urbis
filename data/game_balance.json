@@ -312,11 +312,15 @@
       //                        Read by DeliveryManager.get_transit_time_per_hex().
       "transit_time_per_hex": 0.2,
 
-      // sea_trade_flow_rate — the cargo throughput (units/sec) of a sea trade route
+      // sea_trade_flow_rate — the base cargo throughput (units/sec) of a sea trade route
       //                        between a player harbor and a coastal town's harbor on
-      //                        the same sea body once "Compass" is researched.
-      //                        Transit delay still scales with water hex distance ×
-      //                        transit_time_per_hex.
+      //                        the same sea body once "Compass" is researched. The route
+      //                        uses the best sea carrier available to the city
+      //                        (CityData.get_foreign_carrier): the baseline carrier gives
+      //                        this base rate, and a better carrier scales it by its
+      //                        throughput (capacity / time_factor) relative to the
+      //                        baseline. Transit delay still scales with water hex
+      //                        distance × transit_time_per_hex.
       "sea_trade_flow_rate": 60.0
     },
 

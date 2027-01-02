@@ -17007,7 +17007,7 @@ msgid "Unlocks washing [ref:products:platinum_grains|platinum grains] with a [re
 msgstr ""
 
 msgctxt "technologies.description"
-msgid "[ref:improvements:fishing_boats|Fishing boats]: +25% production.\nScouting: up to 7 tiles per area, up to 2 simultaneous expeditions, -30% distance surcharge on scouting cost, and +25% maximum map scroll distance from the city.\nAllows sea trade with coastal towns through [ref:improvements:harbor|harbors] without a road.\nForeign voyages ([ref:technologies:long_distance_trade|Foreign Trade]) are caught by storms less often under a compass course: -5% voyage storm chance."
+msgid "[ref:improvements:fishing_boats|Fishing boats]: +25% production.\nScouting: up to 7 tiles per area, up to 2 simultaneous expeditions, -30% distance surcharge on scouting cost, and +25% maximum map scroll distance from the city.\nAllows sea trade with coastal towns through [ref:improvements:harbor|harbors] without a road; the throughput of a sea route follows the best sea carrier available to the city.\nForeign voyages ([ref:technologies:long_distance_trade|Foreign Trade]) are caught by storms less often under a compass course: -5% voyage storm chance."
 msgstr ""
 
 msgctxt "technologies.flavor"
