@@ -399,6 +399,243 @@
         projects, an empty slot spares the supplies. The same work also keeps the built city in repair: the 
         upkeep of every building falls by the builders' share, at most one percent for each built building 
         and never more than half."
+    },
+    {
+      "id": "town_trade",
+      "name": "Trade with towns",
+      "icon": "trade_tab.png",
+      "description": "The towns on the map are small settlements with their own crafts: they sell what their lands 
+        and workshops yield and buy what they lack. Trade with them lives in the Trade tab: the section 
+        “Local trade partners” lists every town the city knows, the section “Trade deals” lists the 
+        standing contracts and the deliveries on the road, and the town window opens from the town on 
+        the map or from its row in the list.\n\nA town can be traded with only when the city can reach 
+        it. There are two ways to open the trade:\n• A road from the city to the town. It is laid from 
+        the town’s panel on the map, as any other road, and reaches the town’s centre hex; once the 
+        road is built, the town’s rows become tradable.\n• A sea route. With [ref:technologies:compass] 
+        researched, a [ref:improvements:harbor|harbor] of the city and a harbor of the town on the same 
+        sea body open the trade without any road. A lake does not count: both harbors must stand on the 
+        sea.\n\nA town that is known but not yet reached by a road or a sea route stays in the list 
+        with a marker: it is visible, but its rows do not trade.\n\nThe town window has two columns, 
+        named after the town’s side of the deal:\n• Selling — what the town sells to the city: the 
+        resources of its lands and the crafts it makes from them. Each row shows the stock in the 
+        town’s warehouse and the quality stars the town holds the good at; the price is the price of 
+        that quality.\n• Buying — what the town buys from the city: the materials its own crafts lack 
+        and the goods its citizens consume. A row is tradable only while the city holds the goods, and 
+        the town pays the plain price of a unit — the city gives away its worst units first and keeps 
+        the better ones. A row named after a group, such as Fruits or Alcohol, is a real deal: the town 
+        accepts any member of the group, and the price shown is the average of the members.\n\nThe 
+        price in a row is the price the deal is settled at, with the city’s trade bonuses already 
+        counted in. The price the town pays for the city’s goods is raised by the trade specialization, 
+        by the fame of the good and by the [ref:technologies:banking] bonus to the external market 
+        income (+10%). The price the city pays for the town’s goods is lowered by the trade branch that 
+        makes the city’s purchases cheaper.\n\nA deal is made on the row of the good, and it comes in 
+        two kinds:\n• A one-time deal — the Permanent checkbox is off. It is settled at once: when the 
+        city buys, the coins leave the treasury, the goods leave the town’s warehouse and set off for 
+        the city along the route; when the city sells, the goods leave the city warehouse at once and 
+        the town pays at once.\n• A standing contract — the Permanent checkbox is on. The deal repeats 
+        every second: one side gives the chosen number of units per second, the other pays that number 
+        at the unit price per second. The price is frozen at the moment of signing: a later change of 
+        prices does not touch the contract.\n\nA town holds one contract per good. A new order for a 
+        good that already has a contract edits the contract’s amount and keeps its frozen price; an 
+        order in the opposite direction is refused — to reverse the deal, close the contract and sign a 
+        new one.\n\nA contract is not a debt: it is torn automatically as soon as one side cannot keep 
+        it — when the city’s treasury cannot pay, when the city’s warehouse runs out of the good it 
+        sells, when the town’s treasury cannot pay, or when the town runs out of the good it 
+        sells.\n\nA contract for the town’s goods is backed by what the town produces, not by the stock 
+        in its warehouse. Up to its comfort rate — about 30 units per second — a town serves an order 
+        without strain: the warehouse stays untouched and only breathes with the town’s own daily 
+        trade. Asked for more, the town strains: its output follows the order but falls short of it, 
+        and the shortfall drains the warehouse. The larger the order above the comfort rate, the faster 
+        the stock falls, and when the warehouse runs dry the contract is torn. No town gives more than 
+        its ceiling of 300 units per second, whatever the order. So a modest contract holds for years, 
+        while a huge one drains a town in minutes.\n\nGoods bought from a town do not appear in the 
+        city warehouse at once: they queue on the route from the town and are shipped along it — both a 
+        one-time purchase and the goods of a standing contract. A route has two independent properties 
+        — its throughput, in units per second, and its transit delay, the time a shipped load stays on 
+        the way before it starts to arrive:\n• On a land road the throughput is the average speed of 
+        the road’s segments: Trail 10 units/sec, Cart Road 30, Paved Roads 50, Great Highways 80, Post 
+        Roads 120, Railroad 320. The transit delay is the length of the route in hexes × 0.2 
+        seconds.\n• On a sea route the throughput depends on the best sea carrier available to the city 
+        (see Foreign trade): Galley 60 units/sec, Cog 120, Galleon 226, Steamship 345. The transit 
+        delay is the number of water hexes × 0.2 seconds.\n\nThe throughput is counted for each good 
+        separately and is not shared: two goods on one route each move at full speed, and two routes do 
+        not compete. If goods come faster than the route carries them, they wait in the queue and 
+        arrive later — nothing is lost.\n\nWhen a town can be reached both by land and by sea, the game 
+        picks the route with the higher throughput; if the throughput is equal, the shorter one with 
+        the smaller delay.\n\nA sea route does not spend the carrier: it only needs the best sea 
+        carrier to be available — for the cog, at least one cog in the warehouse. While the cog is away 
+        on a distant voyage it is not in the warehouse, and the sea routes to the towns fall back to 
+        the galley’s throughput until it is back.\n\nThe section Trade deals shows every standing 
+        contract — its amount, its cost or income per second and the delivery time of the route — and 
+        every one-time purchase whose goods are still on the road. A contract can be edited (amount 
+        only) or closed right from its row. A one-time purchase can be cancelled only in the part that 
+        has not been shipped yet: the units already dispatched are on the road and beyond recall, while 
+        the un-shipped part goes back into the town’s warehouse and its coins go back into the treasury 
+        — a cancellation is neither a loss nor a gain.\n\nHow to get the most from trade with towns:\n• 
+        Connect the towns you need: a road is a throughput limit, and the better the road, the faster 
+        the goods flow and the shorter the wait.\n• Match the contract to the town’s comfort rate: up 
+        to about 30 units per second the town serves without strain; above it the warehouse drains, and 
+        if the drain outlasts the stock the contract tears.\n• Remember that the contract’s price is 
+        frozen at signing: sign when the price favours the city, and close and re-sign the contract 
+        when the market moves.\n• Watch the route: a contract larger than the road can carry piles the 
+        goods up on the way, not in the warehouse.\n• Sell through the Buying column: it shows what the 
+        town lacks, and the city’s trade bonuses raise what the town pays.\n• Build a cog and keep one 
+        in the warehouse: with Compass it raises a sea route to a coastal town to 120 units/sec — the 
+        speed of post roads and faster than any road below them — and the cog is not spent on the local 
+        routes.\n\nSeen whole, trade with the towns is a road and a limit: the road sets how fast the 
+        goods move, the town sets how much it can give, and the contract fixes the price."
+    },
+    {
+      "id": "foreign_trade",
+      "name": "Foreign trade",
+      "icon": "long_distance_trade.png",
+      "description": "Beyond the map lie foreign partners: trading markets with no hexes, no roads and no sea routes 
+        of their own. A route to a partner is an abstract voyage: the carrier goes to the partner, 
+        makes the deal there and comes home, and the whole result is settled on its return. The system 
+        opens with the [ref:technologies:long_distance_trade] technology of Antiquity; the partners 
+        themselves are created together with the map — their number is chosen in the world settings at 
+        the start of a new game (six by default, from four to twelve).\n\nThe Foreign Trade technology 
+        unlocks the [ref:products:foreign_market_trade] recipe in the [ref:buildings:market|market], 
+        worked by a [ref:professions:trader|trader]. Each trader on that recipe gives the city one 
+        route slot — one route running at a time. The [ref:technologies:joint_stock_company] lets every 
+        such trader run one more route, and [ref:technologies:banking] gives every market a second 
+        trader place, which can stay on the internal market trade or run a voyage. The section Distant 
+        trade partners of the Trade tab shows how many routes the traders can run (Available trade 
+        routes); while no slot is free, the New foreign route action is disabled, and its tooltip says 
+        why.\n\nTaking the trader off the recipe lowers the number of route slots, and the routes over 
+        the new limit are retired from the end of the list: a route in port is removed at once and its 
+        goods stay in the warehouse, while a voyage at sea completes and its route is removed when the 
+        carrier is back. The route has to be created again once a slot is free; while a leaving route 
+        still holds its place, a new route waits for it to dock.\n\nEvery partner is either a sea or a 
+        land partner, and the partner’s mode decides the transport of the route: its carrier, its 
+        voyage effects and its incident chance. How many partners are at sea depends on the map: the 
+        more sea, the more sea partners, and at least two partners stay on land; a city with no land 
+        path to the edge of the map, cut off by water, has only sea partners.\n\nA land partner is 
+        always open. A sea partner needs the city to have a [ref:improvements:harbor|harbor] on the sea 
+        coast — a harbor on a lake does not count: a closed partner stays in the list, disabled, with 
+        the reason. If the harbor is lost, a route in port is removed at once, and a voyage already at 
+        sea finishes and is removed when the carrier is back in port.\n\nA partner sells only what it 
+        has of its own: a share of the unique resources of the map — the resources no town’s ring holds 
+        — and the goods made from them. It buys the materials its own production lacks, and also the 
+        carrier goods of the distant trade. So the profit is in what a partner lacks and in the goods 
+        only it sells.\n\nA partner buys any good of its buying pool at twice the local price. It sells 
+        its goods at the price of the quality it holds them at — the stars of the row. Reputation with 
+        the partners is one common track for all of them: it grows with the total volume of goods 
+        traded, a thousand units for a level, and every level makes the partners pay 2% more for the 
+        city’s goods and ask 2% less for their own, up to 50%. Reputation changes prices only: it opens 
+        no goods and speeds no voyages.\n\nThe city’s own trade bonuses work here as in the towns: the 
+        trade specialization, the fame of the good and Banking’s bonus to the external market income 
+        raise what the partner pays; the trade specialization of the city’s purchases lowers what the 
+        partner asks.\n\nA route is a standing deal with one partner: a list of goods, each with a 
+        direction — sell to the partner or buy from the partner. It is made once in the New foreign 
+        route window: choose the partner (the list shows the round trip of each), stage the goods into 
+        the route plan and confirm the departure. The plan must fit the carrier: the sale lines 
+        together no more than its cargo capacity, and the purchase lines together no more than the same 
+        capacity. A good can be in a route only once and only in the direction the partner trades it, 
+        and the city must already hold the goods of the sale lines when the route is created. To change 
+        a route, recall it and make a new one.\n\nA voyage is a batch, not a flow: nothing is settled 
+        while the carrier is on the way, and the whole result comes when it returns. A round trip takes 
+        from five to ten minutes depending on the distance of the partner, and it has two halves of 
+        equal length: the carrier goes to the partner, the deal is made there, and it comes home. The 
+        hold is counted for each direction separately: the carrier takes up to its capacity of goods to 
+        sell, unloads them at the partner and loads up to the same capacity of goods bought 
+        there.\n\nThe sale goods are taken from the warehouse at the departure: if the city holds only 
+        a part of the planned amount, the carrier takes what is there, and if there is nothing of the 
+        sale goods at all, the route waits in port instead of sailing empty. At the partner the sale 
+        comes first: its revenue goes into the treasury and can pay for the purchases of the same 
+        voyage. A purchase the treasury cannot pay is skipped — the city does not go into debt.\n\nThe 
+        carrier, the cargo capacity, the duration and the incident chance of a voyage are fixed at the 
+        departure: a technology researched or a supply delivered while the carrier is at sea works from 
+        the next voyage.\n\nTrouble — a storm at sea, a delay on land — is rolled several times over 
+        the sailing: four rolls by default, each with a base chance of about 35%, scaled by the carrier 
+        (a land carrier meets trouble about half as often as a ship meets storms). A hit stops the 
+        carrier for a stop of 15% of the sailing time — the row says “Storm damage: under repair” at 
+        sea and “Delayed on the way” on land — and then the voyage goes on. Incidents only cost time: 
+        the cargo and the deal are never lost, and on arrival the next voyage starts at once.\n\nA 
+        route can be recalled from its row, and what the recall does depends on where the carrier 
+        is:\n• in port — the route is removed at once, and its goods stay in the warehouse;\n• in the 
+        first half of the voyage, on the way to the partner — the carrier turns back before the 
+        partner: no trade happens, it returns home in the time it has already sailed, the cargo and the 
+        carrier’s wear come back to the warehouse, and the route is removed when it docks;\n• in the 
+        second half, on the way home — the carrier is already returning: the recall only closes the 
+        route when the voyage arrives, and the voyage settles as usual.\n\nThe carrier of a mode is the 
+        best the city can send at the departure: the highest tier whose technology is unlocked — and, 
+        for a tier that is a good of the city, whose stock the warehouse actually holds. Each tier 
+        carries more per voyage in each direction and crosses faster, and the steamship meets trouble 
+        less often.\n\nSea carriers:\n• [ref:technologies:shipbuilding] (Antiquity) — the Galley, the 
+        baseline: always available, 100 units per direction, the full round-trip time, the full 
+        incident chance.\n• [ref:technologies:merchant_hulls] (Medieval, needs Compass and Rope 
+        Twisting) — the [ref:products:cog]: 180 units, 90% of the time, the full incident chance; 
+        spends 1 Cog per completed voyage.\n• [ref:technologies:ocean_galleons] (Renaissance, needs 
+        Seagoing Hulls) — the Galleon: 320 units, 85% of the time, the full incident chance.\n• 
+        [ref:technologies:steam_power] (Modern) — the Steamship: 460 units, 80% of the time, 90% of the 
+        incident chance.\n\nLand carriers:\n• the Pack train, the baseline: no technology, always 
+        available, 60 units, 130% of the round-trip time, 50% of the incident chance.\n• 
+        [ref:technologies:horse_collar] (Medieval) — the [ref:products:draft_wagon]: 160 units, 105% of 
+        the time, 55% of the incident chance; spends 1 Draft Wagon per completed voyage.\n• Steam Power 
+        (Modern) — the Freight train: 520 units, 75% of the time, 45% of the incident chance.\n\nThe 
+        sea is faster and carries more, especially in the late game; the land carrier is slower and 
+        smaller but meets trouble about half as often. The modern carriers both come from Steam Power, 
+        and the freight train still carries more than the galleon and the steamship.\n\nThe tooltip of 
+        the carrier line of the section shows its cargo, its time share, the wear it spends and, for a 
+        land carrier, the unlocked road level with its effects.\n\nWhat else makes a voyage larger, 
+        faster or safer:\n• [ref:technologies:rolling_mill] (Renaissance) adds 25% to the cargo of land 
+        carriers: the pack train carries 75, the draft wagon 200, the freight train 650. Sea carriers 
+        get nothing from it.\n• [ref:technologies:vulcanization] (Renaissance) shoes the draft wagon — 
+        the only animal-drawn carrier on wheels — in solid rubber tyres: -6% voyage time and -0.02 of 
+        the per-roll incident chance. The wheel-less pack train and the freight train on iron rails get 
+        nothing.\n• [ref:technologies:astronomy] (Antiquity) gives sea voyages -5% time and -0.05 of 
+        the per-roll incident chance.\n• [ref:technologies:compass] (Medieval) gives sea voyages 
+        another -0.05 of the per-roll incident chance.\n• [ref:technologies:copper_sheathing] (Modern) 
+        unlocks [ref:products:copper_sheet|copper sheets]: while a 
+        [ref:professions:shipwright|shipwright] of a [ref:buildings:boatyard|boatyard] or a 
+        [ref:buildings:shipyard|shipyard] is supplied with them, sea voyages are -10% time and -0.05 of 
+        the per-roll incident chance; the supply gives the yard no production bonus.\n• Roads shorten 
+        and secure land voyages: a land voyage takes the effects of the highest road level the city has 
+        unlocked, and the road does not have to be built to the edge of the map — the unlocked road 
+        level of the realm is what counts. Cart Road (Wheel) gives -4% time and -0.02 chance; Paved 
+        Roads (Road Paving) -8% and -0.04; Great Highways (Road Administration) -12% and -0.06; Post 
+        Roads (Postal Service) -16% and -0.08; Railroad (Railways) -16% and -0.08. The Trail gives 
+        nothing, and sea voyages ignore roads.\n\nThe time reductions add up within a mode, and the 
+        incident chance is counted as the base 35% less the reductions, multiplied by the carrier’s own 
+        factor: for a ship, Astronomy, Compass and copper sheets together bring the per-roll chance 
+        from 35% down to 20%.\n\nTwo carriers are not only technologies but goods of the city: the cog 
+        and the draft wagon. Researching Seagoing Hulls or Horse Collar is not enough to sail them — 
+        the ship or the wagon must be built and be in the warehouse at the moment the route departs.\n• 
+        The cog is built in the [ref:buildings:shipyard|shipyard] by the 
+        [ref:professions:shipwright|shipwright]: 80 [ref:products:planks|planks], 30 
+        [ref:products:canvas|canvas] and 30 ropes make 10 cogs in 20 seconds. The draft wagon is built 
+        in the [ref:buildings:carriage_workshop|carriage workshop] by the 
+        [ref:professions:coachbuilder|coachbuilder]: 40 planks, a cover of 
+        [ref:products:fabric|fabric], canvas or [ref:products:leather|leather], and 10 units of hard 
+        metal make 10 wagons in 12 seconds. One unit of the good is one ship or one wagon; ten units 
+        hold ten voyages.\n• Every completed voyage spends one unit of the carrier good. The unit is 
+        put aside at the departure — and the cargo capacity is read before it is spent, so a single cog 
+        in the warehouse still sails with the cog’s full 180 units. A voyage recalled in the first half 
+        returns the wear together with the cargo; a completed voyage keeps it.\n• A tier without its 
+        good in stock is not in service: the city falls back to the previous tier — the galley at sea, 
+        the pack train on land — and a route planned for a larger carrier loads only what the carrier 
+        that actually sails can take. One cog moves one route at a time: a cog at sea is not in the 
+        warehouse, so the other routes sail with the galley, and the sea routes to the towns lose the 
+        cog’s throughput until it is back.\n• Cog and Draft Wagon are ordinary goods besides: every 
+        partner buys them as soon as the city’s era has reached the good, unless the partner sells them 
+        itself, so a surplus of ships and wagons can be exported, and a partner whose share lets it 
+        build them offers them for sale.\n\nThe tooltip of the carrier line names the wear: a tier with 
+        a carrier good shows how many units of it one completed voyage spends.\n\nHow to get the most 
+        from foreign trade:\n• Put a trader on the Foreign Market Trade recipe in the market: no 
+        trader, no route slot; every extra trader, the Joint-Stock Company and Banking’s second place 
+        add routes.\n• Build the carrier you mean to use and keep a spare in the warehouse: the best 
+        unlocked carrier sails only while its good is in stock, otherwise the city falls back to the 
+        previous tier.\n• Plan the route to the carrier’s capacity: the sale lines and the purchase 
+        lines each have the full capacity, so one voyage can sell a full load and bring back a full 
+        load.\n• Choose the partner by mode: sea partners take more and go faster, land partners meet 
+        trouble half as often and gain from roads, the Rolling Mill and Vulcanization.\n• Trade in what 
+        a partner lacks: a partner pays twice the local price for any good of its buying pool, and 
+        sells only its unique goods.\n• Trade for reputation: every thousand units moves the prices 2% 
+        in the city’s favour, up to 50%.\n• Keep a harbor on the sea coast: a sea partner is closed 
+        without it, and a route already at sea finishes its voyage and closes.\n\nSeen whole, foreign 
+        trade is a wager of time: a trader opens a route, a carrier built in the city carries it, and 
+        the voyage pays for the wait when a full load comes home."
     }
   ]
 }
