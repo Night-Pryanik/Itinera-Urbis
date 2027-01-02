@@ -951,6 +951,16 @@ func _test_building_scoped_consumption(state: Dictionary) -> void:
     _gdata.consumption_rules.remove_at(_gdata.consumption_rules.size() - 1)
     _cdata.total_population = prev_pop
 
+    # The remaining producing buildings that had no profession now assign one,
+    # and the profession's rules consume at work. (The hand mill above remains
+    # the exception: turned by hand, it has no profession.)
+    for special_id in ["lime_kilns", "tar_distillery", "dryer_house"]:
+        var special_prof := str(_gdata.get_profession_for_building(special_id))
+        check(not special_prof.is_empty(),
+            "\"%s\" must assign a profession" % special_id, state)
+        check(not _gdata.get_profession_consumption(special_prof, special_id).is_empty(),
+            "\"%s\" profession must have consumption rules" % special_id, state)
+
 
 # -------------------------------------------------------
 # 7. Voyage effects of occupational consumption (copper sheets)
